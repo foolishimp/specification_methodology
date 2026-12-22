@@ -1,22 +1,9 @@
-import chain from '../../../../../examples/build-chain/project.json' with {type:'json'}
-import chainModels from '../../../../../examples/build-chain/models.json' with {type:'json'}
-import recovery from '../../../../../examples/project-recovery/project.json' with {type:'json'}
-import recoveryModels from '../../../../../examples/project-recovery/models.json' with {type:'json'}
-import roadmap from '../../../../../examples/roadmap/project.json' with {type:'json'}
-import roadmapModels from '../../../../../examples/roadmap/models.json' with {type:'json'}
-import work from '../../../../../examples/workstreams/project.json' with {type:'json'}
-import workModels from '../../../../../examples/workstreams/models.json' with {type:'json'}
+import files from './files.mjs'
 import {examples} from '../examples.ts'
 import {Model, content, findModel, key, pin} from '../model.ts'
-import {Project, createProject, problem, update} from '../state.ts'
+import {Project, problem} from '../state.ts'
 import type {Shelf} from '../storage.ts'
-
-// The original two models have no project file. Use the ordinary visit operations.
-function investigation(){
-  let project=createProject('stdo','STDO investigation')
-  for(const model of examples)project=update(project,examples,{type:'add',pin:pin(model)}).project
-  return update(project,examples,{type:'select',ref:{model:'stdo-method',revision:'1',item:'work-authority'}}).project
-}
+import {exampleWorld} from '../../world-models/index.ts'
 
 function validate(source:unknown,data:unknown){
   const p=Project.safeParse(source)
@@ -30,13 +17,24 @@ function validate(source:unknown,data:unknown){
   return {project,models}
 }
 
-export const starters=[
-  {key:'chain',title:'The build chain',question:'Can replay change a saved project?',data:validate(chain,chainModels)},
-  {key:'stdo',title:'STDO investigation',question:'Who can authorise a task to start?',data:validate(investigation(),examples)},
-  {key:'recovery',title:'Project recovery',question:'Why did the trail return without the evidence?',data:validate(recovery,recoveryModels)},
-  {key:'roadmap',title:'Multiverse roadmap',question:'Which modules support a shortcut for Back?',data:validate(roadmap,roadmapModels)},
-  {key:'workstreams',title:'Parallel work',question:'What does the canvas team need from others?',data:validate(work,workModels)}
-] as const
+type Bundle=NonNullable<ReturnType<typeof validate>>
+function bind(design:Bundle|null,link:typeof files[number]['scenario']){
+  if(!link)return link
+  const data=validate(link.project,link.models)
+  if(!design||!data||design.project.id===data.project.id||
+    data.project.members.some(m=>design.project.members.some(p=>key(m)===key(p))))return null
+  if(link.sample){
+    try{
+      if(JSON.stringify(exampleWorld(link.sample))!==JSON.stringify(link.inputs))return null
+    }catch{return null}
+  }
+  return {data,sample:link.sample,token:link.token}
+}
+
+export const starters=files.map(({key,question,provenance,project,models=examples,scenario})=>{
+  const data=validate(project,models)
+  return {key,question,provenance,title:data?.project.name??'Unavailable example',data,scenario:bind(data,scenario)}
+})
 export type Starter=typeof starters[number]
 
 const prefix=(starter:Starter)=>'starter.'+starter.key+'.'
@@ -53,6 +51,20 @@ function collision(model:Model,shelf:Shelf){
   if(current.length>1||current.length===1&&content(current[0])!==content(model)||
     shelf.issues.some(issue=>issue.startsWith('multiverse.v1.model.'+key(target)+' · ')))
     return model.id+' · Rev '+model.revision+' conflicts with a local record. Try the starter in a clean browser profile.'
+}
+
+type Scenario={data:Bundle,sample?:string,error?:never}|{error:string,data?:never}
+export function scenarioFor(project:Project,shelf:Shelf):Scenario|undefined{
+  const entry=starters.find(s=>project.id.startsWith(prefix(s)))
+  if(!entry||entry.scenario===undefined)return
+  const link=entry.scenario
+  if(!link||!entry.data||!project.id.startsWith(prefix(entry)+link.token+'.')||
+    project.members.length!==entry.data.project.members.length||sources(project).length!==project.members.length||
+    project.members.some(m=>!findModel(shelf.catalog,m)))
+    return {error:'Scenario unavailable. Check the original design and its source revisions.'}
+  if(link.data.models.some(m=>collision(m,shelf)))
+    return {error:'Scenario unavailable. A source conflicts with this library. Try a clean profile.'}
+  return {data:link.data,sample:link.sample}
 }
 
 // Never expose bundled revisions in the global picker or repair unrelated imports.
@@ -73,7 +85,8 @@ export function startCopy(starter:string,id:string,shelf:Shelf){
     const error=collision(model,shelf)
     if(error)return {error}
   }
-  const project={...entry.data.project,id:prefix(entry)+id}
+  const token=entry.scenario?entry.scenario.token+'.':''
+  const project={...entry.data.project,id:prefix(entry)+token+id}
   if(shelf.projects.some(p=>p.id===project.id))return {error:'That copy already exists. Start again for a new copy.'}
   return {project}
 }

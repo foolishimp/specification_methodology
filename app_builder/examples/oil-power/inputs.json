@@ -1,0 +1,312 @@
+{
+  "format": "world/2",
+  "id": "oil",
+  "name": "Oil P&L",
+  "purpose": "Simulation of Shipment 42. Try a different index, hedge, credit or pump reading. No submission or live action.",
+  "nodes": [
+    {
+      "id": "firm",
+      "kind": "oil@1/firm",
+      "name": "Firm D42 volume",
+      "claim": "Quantity under contract.",
+      "source": "Shipment 42 simulation · North Quay · D42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 120,
+      "y": 74,
+      "params": {
+        "value": "1000",
+        "unit": "bbl"
+      }
+    },
+    {
+      "id": "hedged",
+      "kind": "oil@1/hedged",
+      "name": "Hedge volume",
+      "claim": "Cash hedge with Bay Swap Co.",
+      "source": "Shipment 42 simulation · H42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 120,
+      "y": 226,
+      "params": {
+        "value": "800",
+        "unit": "bbl"
+      }
+    },
+    {
+      "id": "index",
+      "kind": "oil@1/index",
+      "name": "Index X",
+      "claim": "Closing reference. Try 74 for the earlier estimate.",
+      "source": "Shipment 42 simulation · D42 and H42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 120,
+      "y": 378,
+      "params": {
+        "value": "78",
+        "unit": "USD/bbl"
+      }
+    },
+    {
+      "id": "accepted",
+      "kind": "oil@1/accepted",
+      "name": "Accepted volume",
+      "claim": "Customer quantity accepted for D42.",
+      "source": "Shipment 42 simulation · North Quay receipt",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 120,
+      "y": 530,
+      "params": {
+        "value": "1000",
+        "unit": "bbl"
+      }
+    },
+    {
+      "id": "shipped",
+      "kind": "oil@1/shipped",
+      "name": "Shipped volume",
+      "claim": "Shipped barrels from L42. Exclude the 20 bbl kept in inventory.",
+      "source": "Shipment 42 simulation · Shipment 42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 120,
+      "y": 682,
+      "params": {
+        "value": "1000",
+        "unit": "bbl"
+      }
+    },
+    {
+      "id": "power",
+      "kind": "energy@1/power",
+      "name": "Pump power",
+      "claim": "Constant pump demand.",
+      "source": "Shipment 42 simulation · P3 meter",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 752,
+      "y": 74,
+      "params": {
+        "value": "5",
+        "unit": "kW"
+      }
+    },
+    {
+      "id": "limit",
+      "kind": "oil@1/limit",
+      "name": "Hedge limit",
+      "claim": "Check the strategy cap on firm D42 volume without changing the valuation.",
+      "source": "Shipment 42 simulation · H42 strategy",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "firm",
+        "hedged"
+      ],
+      "x": 436,
+      "y": 74,
+      "params": {
+        "value": "80"
+      }
+    },
+    {
+      "id": "open",
+      "kind": "oil@1/open",
+      "name": "Open exposure",
+      "claim": "Net barrels exposed to X.",
+      "source": "Shipment 42 simulation · Trading book",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "firm",
+        "hedged"
+      ],
+      "x": 436,
+      "y": 226,
+      "params": {}
+    },
+    {
+      "id": "hedge",
+      "kind": "oil@1/hedge",
+      "name": "Cash hedge H42",
+      "claim": "Receive fixed and pay X.",
+      "source": "Shipment 42 simulation · H42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "hedged",
+        "index"
+      ],
+      "x": 436,
+      "y": 378,
+      "params": {
+        "value": "76"
+      }
+    },
+    {
+      "id": "physical",
+      "kind": "oil@1/physical",
+      "name": "Sale D42",
+      "claim": "North Quay pays X plus a premium on the accepted quantity.",
+      "source": "Shipment 42 simulation · D42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "accepted",
+        "index",
+        "shipped"
+      ],
+      "x": 436,
+      "y": 530,
+      "params": {
+        "value": "2"
+      }
+    },
+    {
+      "id": "duration",
+      "kind": "energy@1/duration",
+      "name": "Pump interval",
+      "claim": "Hours of pump use.",
+      "source": "Shipment 42 simulation · P3 log",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 752,
+      "y": 226,
+      "params": {
+        "value": "3",
+        "unit": "h"
+      }
+    },
+    {
+      "id": "freight",
+      "kind": "settlement@1/money",
+      "name": "Freight",
+      "claim": "Carrier cost for the shipment.",
+      "source": "Shipment 42 simulation · F42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 1068,
+      "y": 530,
+      "params": {
+        "cents": "2000"
+      }
+    },
+    {
+      "id": "credit",
+      "kind": "settlement@1/money",
+      "name": "Customer credit",
+      "claim": "Agreed adjustment for late recording. Use zero for the forecast.",
+      "source": "Shipment 42 simulation · C42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 752,
+      "y": 682,
+      "params": {
+        "cents": "500"
+      }
+    },
+    {
+      "id": "receivable",
+      "kind": "oil@1/receivable",
+      "name": "Receivable",
+      "claim": "Net D42 and C42 only.",
+      "source": "Shipment 42 simulation · North Quay",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "physical",
+        "credit"
+      ],
+      "x": 752,
+      "y": 530,
+      "params": {}
+    },
+    {
+      "id": "cost",
+      "kind": "oil@1/cost",
+      "name": "Production cost",
+      "claim": "Cost of the shipped quantity.",
+      "source": "Shipment 42 simulation · L42",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "shipped"
+      ],
+      "x": 436,
+      "y": 682,
+      "params": {
+        "value": "60"
+      }
+    },
+    {
+      "id": "energy",
+      "kind": "energy@1/energy",
+      "name": "Pump energy",
+      "claim": "Power over the pump interval.",
+      "source": "Shipment 42 simulation · P3",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "power",
+        "duration"
+      ],
+      "x": 1068,
+      "y": 74,
+      "params": {}
+    },
+    {
+      "id": "charge",
+      "kind": "oil@1/charge",
+      "name": "Power cost",
+      "claim": "Charge for pump consumption.",
+      "source": "Shipment 42 simulation · P3 tariff",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "energy"
+      ],
+      "x": 1068,
+      "y": 226,
+      "params": {
+        "value": "0.20"
+      }
+    },
+    {
+      "id": "pnl",
+      "kind": "oil@1/pnl",
+      "name": "Net P&L",
+      "claim": "Shipment contribution in USD. No cash movement or posting.",
+      "source": "Shipment 42 simulation · Management accounts",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "receivable",
+        "hedge",
+        "cost",
+        "freight",
+        "charge"
+      ],
+      "x": 752,
+      "y": 387,
+      "params": {}
+    }
+  ],
+  "links": [],
+  "outputs": [
+    "pnl",
+    "open",
+    "limit"
+  ]
+}

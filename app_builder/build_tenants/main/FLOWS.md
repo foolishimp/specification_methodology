@@ -2,6 +2,28 @@
 
 Open **World Builder → Projects** or go straight to `#projects`. Choose an example or create an empty project.
 
+## Compare two designs
+
+Start **The build chain** to inspect the real software, or **Oil and power** to explore a fictional application from production to accounting. Each card shows the route through its own models. Try the same actions on both.
+
+| Action | The build chain | Oil and power |
+|---|---|---|
+| Search and inspect | Find **Can replay change a saved project?** | Find **On-demand P&L**. |
+| Follow an input | Follow **storage-check** to **Observe storage**. | Follow **valuation** to its supplying operation. |
+| Compare a choice in Play | At **Keep the project intact**, choose **Save a project**. | At **Sale terms**, choose **Open exposure**. |
+
+Open **Sources** to pause. Check what supports the step, compare the first changed visit, then close Play. On the working project, open **Evidence**, save and reopen. **Back** should return to the input you followed.
+
+## Try a shipment inside the design
+
+**Oil and power** opens at **Application structure**. Use **Play** to inspect the [design](../../examples/oil-app/SOURCES.md). It needs a quantity for each shipment. A particular number of barrels belongs to a scenario.
+
+1. Choose **Scenario** beside Play. **Simulation record · Shipment 42** opens a supplied, read-only example. Follow [the shipment](../../examples/oil-power/SOURCES.md) through the pump readings, valuation, customer credit and proposed ledger batch. The order follows an investigation. Check the evidence for event times.
+2. Choose **Try inputs**. Change the price index from 78 to 79 and recalculate. The [separate calculation](../../.ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md#try-it) should raise the shipment contribution from $15,897 to $16,097. Open **Calculation steps** to see how the sale and hedge leave 200 barrels exposed.
+3. Choose **View record** to discard the trial. Close the record to resume the design. **Save** and **Files** in the design preserve its own members and visits. No entry is posted.
+
+The [catalogue](../../examples/starters.json) pairs this starter with a specific record and calculation sample. A saved starter copy needs the [same binding](../../.ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md) and exact design revisions to offer **Scenario**. If those sources change, the design remains readable. Ordinary imports remain standalone and cannot establish a new binding. To read the example separately, import its [models](../../examples/oil-power/models.json) and [project](../../examples/oil-power/project.json). The [journal](../../examples/oil-power/subledger.json) is evidence.
+
 ## Follow the build chain
 
 Can replay change a saved project? Start **The build chain** to follow a Method rule through STDO Builder to Multiverse and the code that moves a replay one step. The question opens at the end of the investigation.
@@ -12,7 +34,7 @@ Can replay change a saved project? Start **The build chain** to follow a Method 
 
 For another investigation, start Play again and choose **4 · UX routes**. Select **Which frames include the rule?** under the incoming **checks** connection. Compare its evidence with the [source notes](../../examples/build-chain/SOURCES.md).
 
-The [trace requirement](../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) calls for an investigation that crosses models while retaining source identities and evidence. The first card shows STDO Method → STDO Builder → Multiverse in text and a diagram. It is one keyboard action. The [starter catalogue](code/projects/starters/catalogue.ts) validates the [project](../../examples/build-chain/project.json) and [model revisions](../../examples/build-chain/models.json) before opening a fresh copy through the existing `start` action. No new navigation rule, save path or live Builder command is involved. These examples describe the selected sources, with each owner’s authority unchanged.
+The [trace requirement](../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) calls for an investigation that crosses models while retaining source identities and evidence. The [starter catalogue](code/projects/starters/catalogue.ts) validates the [project](../../examples/build-chain/project.json) and [model revisions](../../examples/build-chain/models.json) before opening a fresh copy through the existing `start` action. Reading a Builder operation here gives no authority to perform it.
 
 ### Inspect a larger project
 
@@ -48,6 +70,8 @@ Play compares destinations by exact revision and item. A shorter route or missin
 
 Each owner changes their module and its tests together. A integrates the [host](code/projects/Projects.tsx), shared navigation, browser effects, stylesheets and test registration. Send A a failing example first if a shared interface needs to change.
 
+For each shared change, run the [paired investigation](../../specification/requirements/CANVAS_FLOWS.md#check-both-cases-after-a-shared-change) and test unfamiliar data. The [common browser journey](tests/projects-portability.mjs) imports the two designs, the separate simulation record and an unregistered museum archive with different keys. Withhold one source and offer a newer namesake. Check the gap, a separate answer, recovery with the exact revision and the unchanged records from earlier cases. Keep subject rules and quantities in model data or their owning calculation contracts.
+
 From `build_tenants/main` with [dependencies and Chromium ready](tests/README.md#tests), build in your own copy and run the checks for your part. The Play pair covers both the route and controls.
 
 ```sh
@@ -55,6 +79,9 @@ unset STDO_G7_SANDBOX
 npm run build
 node --test tests/projects-starters.test.ts tests/projects-starters.mjs
 node --test tests/projects-chain.test.ts tests/projects-chain.mjs
+node --test tests/projects-portability.test.ts tests/projects-portability.mjs
+node --test tests/projects-oil-app.test.ts tests/projects-oil-power.test.ts tests/projects-oil-book.test.ts
+node --test tests/projects-run.test.ts tests/projects-run.mjs
 node --test tests/projects-feedback.test.ts tests/projects-feedback.mjs
 node --test tests/projects-trail.test.ts tests/projects-trail.mjs
 node --test tests/projects-play.test.ts tests/projects-play.mjs

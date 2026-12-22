@@ -62,6 +62,10 @@ For example, a procedure requires a person to review each request and enter a re
 
 An **application revision** records the requirements and intended outcome. As the author develops it, they add exact model and algorithm revisions, mappings, process flows, relationships that affect behaviour, rules, computational requirements and proposed ways of performing the work. Each saved change preserves its predecessor. A view refers to a revision. The owner can compare alternatives and trace each decision to its source before asking for a build.
 
+**Constructing the application** defines what it can do. Its author specifies the inputs a process needs, their types and units, who supplies them, which rules apply and how to produce and verify the outputs. A modeller can inspect this structure before any case exists.
+
+**Simulating a case within the application** binds particular values, starting conditions and decisions to a chosen revision. The case keeps its own state, events, results and evidence. Changing an input creates a trial. Changing the governing rule creates a new design revision. A person can compare cases, distinguish a supplied record from a fresh calculation and return to the unchanged design.
+
 People can bring fresh observations of the work back into World Builder, compare them with the intended application and use the findings to revise requirements in App Builder. The history preserves the identity and revisions of the application and each contributing model. A proposal, assignment, simulation or completed build alone cannot establish that the work now meets a requirement.
 
 ## Boundary

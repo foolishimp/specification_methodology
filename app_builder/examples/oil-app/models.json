@@ -1,0 +1,822 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-process",
+    "revision": "1",
+    "title": "Business process",
+    "summary": "Follow the requirements and handoffs for an oil sale, from custody to accounts.",
+    "owner": "Application author",
+    "items": [
+      {
+        "id": "application",
+        "title": "Application structure",
+        "kind": "Business requirement",
+        "summary": "Trace an oil delivery from production to customer acceptance and a proposed ledger entry. Inspect how the work is organised and who can decide.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Application author · Business requirement",
+            "detail": "Each capability owns its rules. Choose a handoff to inspect its inputs and outputs. A case supplies the actual records and decisions."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "stock"
+        },
+        "kind": "relation",
+        "label": "supply"
+      },
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "relation",
+        "label": "contract"
+      },
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-valuation",
+          "revision": "1",
+          "item": "exposure"
+        },
+        "kind": "relation",
+        "label": "assess risk"
+      },
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-results",
+          "revision": "1",
+          "item": "contribution"
+        },
+        "kind": "relation",
+        "label": "request P&L"
+      },
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-delivery",
+          "revision": "1",
+          "item": "acceptance"
+        },
+        "kind": "relation",
+        "label": "fulfil"
+      },
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-regulation",
+          "revision": "1",
+          "item": "monitor"
+        },
+        "kind": "relation",
+        "label": "observe"
+      },
+      {
+        "from": "application",
+        "to": {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "batch"
+        },
+        "kind": "relation",
+        "label": "prepare accounts"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-production",
+    "revision": "1",
+    "title": "Production and shipping",
+    "summary": "Release eligible stock, reserve it once and track custody until discharge.",
+    "owner": "Operations team",
+    "items": [
+      {
+        "id": "measure",
+        "title": "Production intake",
+        "kind": "Meter service",
+        "summary": "Collect gross liquid, separated water, volume basis and lot identity from the field and separator. Ask the lab for a grade.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Operations team · Meter service",
+            "detail": "Inputs must refer to the same lot and compatible volume units. Hold the lot if the assay or basis is missing."
+          }
+        ]
+      },
+      {
+        "id": "stock",
+        "title": "Available stock",
+        "kind": "Inventory calculation",
+        "summary": "Subtract water from gross liquid on the declared basis. Admit saleable oil only after a grade check. Deduct outstanding reservations when promising stock.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Operations team · Inventory calculation",
+            "detail": "Preserve physical inventory until a measured load leaves the tank. Return available barrels by lot and grade."
+          }
+        ],
+        "requires": [
+          "intake"
+        ]
+      },
+      {
+        "id": "dispatch",
+        "title": "Dispatch a load",
+        "kind": "Dispatcher and carrier",
+        "summary": "Match a load order to available stock. The dispatcher reserves a lot. The carrier signs for the measured load and hands custody to the receiving terminal.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Operations team · Dispatcher and carrier",
+            "detail": "Keep the nomination, loading gauge, voyage and discharge records distinct. Return delivered lot identity and volume for a buyer check."
+          }
+        ],
+        "requires": [
+          "stock",
+          "order"
+        ]
+      },
+      {
+        "id": "power",
+        "title": "Meter electricity",
+        "kind": "Meter and tariff service",
+        "summary": "Match pump power to its operating interval. For constant power, multiply kW by hours to obtain kWh. Apply the tariff to that energy.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Operations team · Meter and tariff service",
+            "detail": "Require the same pump and operation. Without a valid duration keep the power reading and withhold the charge."
+          }
+        ]
+      },
+      {
+        "id": "cost",
+        "title": "Shipment costs",
+        "kind": "Cost calculation",
+        "summary": "Multiply shipped volume by the lot unit cost. Add freight and auxiliary electricity in a common currency.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Operations team · Cost calculation",
+            "detail": "Exclude retained stock. Require the freight charge and metered cost for the same load."
+          }
+        ],
+        "requires": [
+          "load",
+          "energy"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "stock",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "measure"
+        },
+        "kind": "input",
+        "label": "meter and assay",
+        "input": "intake"
+      },
+      {
+        "from": "dispatch",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "stock"
+        },
+        "kind": "input",
+        "label": "check stock",
+        "input": "stock"
+      },
+      {
+        "from": "dispatch",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "order terms",
+        "input": "order"
+      },
+      {
+        "from": "cost",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "dispatch"
+        },
+        "kind": "input",
+        "label": "quantity",
+        "input": "load"
+      },
+      {
+        "from": "cost",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "power"
+        },
+        "kind": "input",
+        "label": "power charge",
+        "input": "energy"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-deals",
+    "revision": "1",
+    "title": "Trade strategy",
+    "summary": "Define a physical sale and select a separate instrument to limit exposure.",
+    "owner": "Trading desk",
+    "items": [
+      {
+        "id": "sale",
+        "title": "Sale terms",
+        "kind": "Commercial agreement",
+        "summary": "A trader agrees a customer, delivery point, grade, quantity unit, event, deadline and pricing basis. Send the order to dispatch and the terms to valuation.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Trading desk · Commercial agreement",
+            "detail": "Require an index, premium, currency and fixing convention. The customer obligation survives any hedge."
+          }
+        ]
+      },
+      {
+        "id": "hedge",
+        "title": "Hedge policy",
+        "kind": "Trading mandate",
+        "summary": "The risk owner sets the eligible instruments and cover limit. The trader records the fixed and floating legs, covered volume, counterparty and approvals.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Trading desk · Trading mandate",
+            "detail": "Compare covered volume to eligible firm volume under the selected mandate. A changed limit needs a new policy revision and a review of affected positions."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "sale",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "relation",
+        "label": "manage risk"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-valuation",
+    "revision": "1",
+    "title": "Risk and valuation",
+    "summary": "Assess open volume, enforce cover policy and value the sale and hedge at a common cut.",
+    "owner": "Risk team",
+    "items": [
+      {
+        "id": "exposure",
+        "title": "Open exposure",
+        "kind": "Risk calculation",
+        "summary": "For matching index terms subtract hedge volume from committed volume. Compare cover with the mandate and refer any excess to the risk owner.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Risk team · Risk calculation",
+            "detail": "Retain basis and counterparty risks. A review request grants no authority to trade."
+          }
+        ],
+        "requires": [
+          "sale",
+          "hedge"
+        ]
+      },
+      {
+        "id": "quote",
+        "title": "Market input",
+        "kind": "Market data service",
+        "summary": "Supply the permitted index observation as of the requested time, with origin, units and currency.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Risk team · Market data service",
+            "detail": "A later fixing cannot fill an earlier gap. Missing market evidence leaves the price calculation open."
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "title": "Value the legs",
+        "kind": "Valuation algorithm",
+        "summary": "Value the sale as eligible volume times index plus premium per barrel. Value the swap as covered volume times the difference between fixed and floating rates.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Risk team · Valuation algorithm",
+            "detail": "Use consistent units, currency and valuation time. Return the legs separately and retain the sign of each cash flow."
+          }
+        ],
+        "requires": [
+          "sale",
+          "hedge",
+          "index"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "exposure",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "commitment",
+        "input": "sale"
+      },
+      {
+        "from": "exposure",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "input",
+        "label": "cover",
+        "input": "hedge"
+      },
+      {
+        "from": "value",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "terms",
+        "input": "sale"
+      },
+      {
+        "from": "value",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "input",
+        "label": "instrument",
+        "input": "hedge"
+      },
+      {
+        "from": "value",
+        "to": {
+          "model": "oil-valuation",
+          "revision": "1",
+          "item": "quote"
+        },
+        "kind": "input",
+        "label": "benchmark",
+        "input": "index"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-results",
+    "revision": "1",
+    "title": "On-demand P&L",
+    "summary": "Reconstruct a contribution for a chosen time without mixing forecasts and settled facts.",
+    "owner": "Management accounts",
+    "items": [
+      {
+        "id": "basis",
+        "title": "Choose the basis",
+        "kind": "Analyst request",
+        "summary": "The analyst selects a valuation time and asks for planned or actual contribution. Tag every input with its source and time of availability.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Management accounts · Analyst request",
+            "detail": "Use only the known plan for a forecast. Actuals require supported delivery, charges and agreed adjustments."
+          }
+        ]
+      },
+      {
+        "id": "contribution",
+        "title": "On-demand P&L",
+        "kind": "Contribution algorithm",
+        "summary": "Combine the sale and signed swap result. Deduct the applicable cost and eligible credits. Show each component, open exposure and any missing inputs.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Management accounts · Contribution algorithm",
+            "detail": "Preserve the selected basis. Leave a dependent total unresolved if its input is absent. Retain independent measures."
+          }
+        ],
+        "requires": [
+          "basis",
+          "valuation",
+          "cost",
+          "adjustment"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "contribution",
+        "to": {
+          "model": "oil-results",
+          "revision": "1",
+          "item": "basis"
+        },
+        "kind": "input",
+        "label": "requested view",
+        "input": "basis"
+      },
+      {
+        "from": "contribution",
+        "to": {
+          "model": "oil-valuation",
+          "revision": "1",
+          "item": "value"
+        },
+        "kind": "input",
+        "label": "value the legs",
+        "input": "valuation"
+      },
+      {
+        "from": "contribution",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "cost"
+        },
+        "kind": "input",
+        "label": "cost rule",
+        "input": "cost"
+      },
+      {
+        "from": "contribution",
+        "to": {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "credit"
+        },
+        "kind": "input",
+        "label": "credit rule",
+        "input": "adjustment"
+      },
+      {
+        "from": "contribution",
+        "to": {
+          "model": "oil-valuation",
+          "revision": "1",
+          "item": "exposure"
+        },
+        "kind": "relation",
+        "label": "show exposure"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-delivery",
+    "revision": "1",
+    "title": "Customer fulfilment",
+    "summary": "Verify the delivered lot, distinguish event times and retain the customer decision.",
+    "owner": "Customer operations",
+    "items": [
+      {
+        "id": "acceptance",
+        "title": "Buyer acceptance",
+        "kind": "Buyer decision",
+        "summary": "The receiving team matches quantity and grade to the order. An authorised buyer accepts, refuses or holds the delivery and records a reason.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Customer operations · Buyer decision",
+            "detail": "Return accepted volume, outstanding obligation and the decision time. A missing decision cannot settle the order."
+          }
+        ],
+        "requires": [
+          "custody"
+        ]
+      },
+      {
+        "id": "deadline",
+        "title": "Delivery rule",
+        "kind": "Contract policy",
+        "summary": "Compare the event selected by the deal with its deadline. Preserve physical completion, recording and acceptance as distinct events.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Customer operations · Contract policy",
+            "detail": "The reviewer can use an entry only once it is visible. If the agreed event changes, retain the prior rule and review its consumers."
+          }
+        ],
+        "requires": [
+          "terms"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "acceptance",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "dispatch"
+        },
+        "kind": "input",
+        "label": "verify receipt",
+        "input": "custody"
+      },
+      {
+        "from": "acceptance",
+        "to": {
+          "model": "oil-regulation",
+          "revision": "1",
+          "item": "monitor"
+        },
+        "kind": "relation",
+        "label": "inspect reporting"
+      },
+      {
+        "from": "deadline",
+        "to": {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "selected event",
+        "input": "terms"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-regulation",
+    "revision": "1",
+    "title": "Regulatory observation",
+    "summary": "Follow a local reporting policy and keep disposition with the authorised officer.",
+    "owner": "Compliance team",
+    "items": [
+      {
+        "id": "rule",
+        "title": "Observation policy",
+        "kind": "Policy owner",
+        "summary": "Identify the jurisdiction, event pair, reporting limit, filing route and accountable officer.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Compliance team · Policy owner",
+            "detail": "Publish a new rule revision for a changed limit. Recheck dependent monitors and preserve earlier filings."
+          }
+        ]
+      },
+      {
+        "id": "monitor",
+        "title": "Report an exception",
+        "kind": "Monitoring service",
+        "summary": "Compare the observed event delay with the reporting limit. Ask a person to review any exception and retain its timestamps and source records.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Compliance team · Monitoring service",
+            "detail": "Wait for both observations before stating a complete delay. Contract timing and regulatory reporting use separate tests."
+          }
+        ],
+        "requires": [
+          "policy"
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Officer review",
+        "kind": "Human decision",
+        "summary": "The observer files the exception. A designated officer records its disposition or requests further evidence.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Compliance team · Human decision",
+            "detail": "A filing receipt establishes receipt alone. Keep clearance open until the authorised decision arrives."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "monitor",
+        "to": {
+          "model": "oil-regulation",
+          "revision": "1",
+          "item": "rule"
+        },
+        "kind": "input",
+        "label": "reporting rule",
+        "input": "policy"
+      },
+      {
+        "from": "monitor",
+        "to": {
+          "model": "oil-delivery",
+          "revision": "1",
+          "item": "deadline"
+        },
+        "kind": "relation",
+        "label": "compare terms"
+      },
+      {
+        "from": "monitor",
+        "to": {
+          "model": "oil-regulation",
+          "revision": "1",
+          "item": "review"
+        },
+        "kind": "relation",
+        "label": "request review"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-accounts",
+    "revision": "1",
+    "title": "Financial adjustments",
+    "summary": "Trace eligible entries to their sources and prepare an unposted corporate ledger proposal.",
+    "owner": "Finance team",
+    "items": [
+      {
+        "id": "credit",
+        "title": "Agree a credit",
+        "kind": "Commercial decision",
+        "summary": "Review the fulfilment evidence and agreed terms. Require explicit authority for a credit and retain the invoice reference.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Finance team · Commercial decision",
+            "detail": "A missed deadline can trigger review. It cannot assign an adjustment by itself."
+          }
+        ],
+        "requires": [
+          "delivery",
+          "rule"
+        ]
+      },
+      {
+        "id": "net",
+        "title": "Eligible offsets",
+        "kind": "Netting policy",
+        "summary": "Apply authorised adjustments only to the matching customer invoice in the same currency and eligible set. Keep other counterparties separate.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Finance team · Netting policy",
+            "detail": "Return receivable and payable lines with their sources. An offset needs both matching terms and a recorded approval."
+          }
+        ],
+        "requires": [
+          "adjustment",
+          "legs"
+        ]
+      },
+      {
+        "id": "batch",
+        "title": "Ledger proposal",
+        "kind": "Accounting service",
+        "summary": "Map each subledger line to a debit and credit account. Prepare a balanced corporate ledger batch and send the proposal to finance for review.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Design intent",
+            "source": "Finance team · Accounting service",
+            "detail": "Require the entity, period, currency, source identities, account mapping and duplicate check. Proposal and approval remain separate from posting."
+          }
+        ],
+        "requires": [
+          "offsets",
+          "cost"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "credit",
+        "to": {
+          "model": "oil-delivery",
+          "revision": "1",
+          "item": "acceptance"
+        },
+        "kind": "input",
+        "label": "buyer decision",
+        "input": "delivery"
+      },
+      {
+        "from": "credit",
+        "to": {
+          "model": "oil-delivery",
+          "revision": "1",
+          "item": "deadline"
+        },
+        "kind": "input",
+        "label": "test delivery",
+        "input": "rule"
+      },
+      {
+        "from": "net",
+        "to": {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "credit"
+        },
+        "kind": "input",
+        "label": "agreed credit",
+        "input": "adjustment"
+      },
+      {
+        "from": "net",
+        "to": {
+          "model": "oil-valuation",
+          "revision": "1",
+          "item": "value"
+        },
+        "kind": "input",
+        "label": "gross legs",
+        "input": "legs"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "net"
+        },
+        "kind": "input",
+        "label": "netting",
+        "input": "offsets"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "cost"
+        },
+        "kind": "input",
+        "label": "charges",
+        "input": "cost"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-results",
+          "revision": "1",
+          "item": "contribution"
+        },
+        "kind": "relation",
+        "label": "reconcile"
+      }
+    ]
+  }
+]

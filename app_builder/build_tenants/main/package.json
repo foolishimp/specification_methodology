@@ -7,7 +7,7 @@
     "build": "tsc && node code/preview.mjs",
     "start": "node code/preview.mjs --serve",
     "test": "./tests/run.sh",
-    "test:browser": "node --test --test-concurrency=3 tests/browser.mjs tests/theme.mjs tests/manager.mjs tests/repair.mjs tests/stack.mjs tests/experiment.mjs tests/explorer.mjs tests/canvas.mjs tests/world-host.mjs tests/world-view.mjs tests/projects.mjs tests/projects-starters.mjs tests/projects-trail.mjs tests/projects-feedback.mjs tests/projects-upgrade.mjs tests/projects-play.mjs tests/projects-compare.mjs tests/projects-play-joint.mjs tests/projects-chain.mjs",
+    "test:browser": "node --test --test-concurrency=3 tests/browser.mjs tests/theme.mjs tests/manager.mjs tests/repair.mjs tests/stack.mjs tests/experiment.mjs tests/explorer.mjs tests/canvas.mjs tests/world-host.mjs tests/world-view.mjs tests/projects.mjs tests/projects-starters.mjs tests/projects-trail.mjs tests/projects-feedback.mjs tests/projects-upgrade.mjs tests/projects-play.mjs tests/projects-compare.mjs tests/projects-play-joint.mjs tests/projects-chain.mjs tests/projects-portability.mjs tests/projects-run.mjs",
     "test:handoff": "node --test tests/bridge.mjs tests/handoff-browser.mjs"
   },
   "dependencies": {

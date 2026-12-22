@@ -50,6 +50,30 @@ If the deal requires **acceptance** by 18:00, the recording service and reviewer
 
 In a copy, have the service record the transfer at 17:57. This meets the **recording** cutoff and leaves three minutes for review under the acceptance rule. Check the reviewer’s availability and authority separately. Take over as reviewer. Acceptance remains open until a new simulated decision. The original 18:15 decision stays with the original case.
 
+## Construct an oil and power application
+
+**Proposed verification.** Start with [Oil and power](../../examples/oil-app/SOURCES.md). Inspect the [application revision](../PRODUCT.md#how-requirements-evolve) without opening a case. Ask how the producer hands custody to a carrier, who can accept a delivery and which inputs a valuation needs. Follow each policy to its owner. Remove the valuation model and withhold the dependent profit calculation while retaining the stock and acceptance rules.
+
+The application calls for a quantity of oil measured on a declared basis. A particular load of 1,000 barrels belongs to a simulation. Change the load for a trial, then change the rule for eligible deliveries in a separate design revision. Check that the original design and saved case remain identifiable and unchanged.
+
+## Follow Shipment 42 from well to ledger
+
+Choose **Scenario** in the application to inspect [Shipment 42](../../examples/oil-power/SOURCES.md). Join the [delivery cutoff](#when-was-the-oil-delivered) and [meter exercise](#one-framework-three-measures) for one fictional producer, one terminal day and US dollars. Can a modeller explain how the same shipment affects seven decisions?
+
+| Question | What to check |
+|---|---|
+| What did the producer ship? | Trace 1,050 barrels of liquid through separation and the grade check to 1,020 saleable barrels. Follow 1,000 onto the barge and through discharge. Reserving the load leaves stock in place. Loading leaves 20 barrels ashore. |
+| Which promises did the desk make? | Separate sale D42 to North Quay from swap H42 with another party. The sale covers 1,000 barrels at index X plus $2. The swap fixes X on 800 barrels. |
+| What remains at risk? | Revalue both legs at the same time. A $1 rise in X adds $200 after hedging. Reduce the firm volume and let the risk team recheck its 80% limit. |
+| What was the profit or loss at each point? | Ask for the shipment contribution at 14:00 using only the plan and prices then available. Reconcile the $15,597 forecast with $15,897 after the final price, actual costs and credit. |
+| Did the customer receive the order? | Follow the buyer’s quantity, quality and acceptance evidence. Zero barrels remain due. The separate $500 credit concerns late recording. Changing the delivery event changes the test and calls for a fresh credit decision. |
+| What did the observer report? | Compare a 12-minute entry delay with Tidewater’s invented five-minute limit. Find the filing and identify the officer who must decide. Leave clearance open. |
+| What may finance submit? | Net the credit against D42 alone. Trace the $79,500 receivable and separate swap payable into a balanced proposal. A missing account review, duplicate check or approval holds submission. |
+
+Remove the run log. Withhold pump energy and dependent actual costs while keeping the deadline and forecast readable. Try 4 kW in a copy and keep its 12 kWh separate. Use the same navigation and evidence checks on [the build chain](../../examples/build-chain/SOURCES.md), with each domain supplying its own rules and units.
+
+In [T-011](../../.ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md), **Try inputs** runs a selected calculation on demand. Close the scenario and return to the same design view. [T-010](../../.ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md#try-it) offers a separate simulated run of that calculation in **World Builder → Sample → Oil P&L**. A simulation supplies no authority to trade, certify or post.
+
 ## Two promises, one lot
 
 Can local success coexist with a shortage? Trades A and B each require 100 tonnes at the same time. Both qualify for the same exclusive lot of 100 tonnes. There are no other supplies or prior claims in this exercise.

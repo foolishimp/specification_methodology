@@ -1,10 +1,12 @@
 import {createRuntime,emptyWorld,type World,type WorldNode} from '../world-core.ts'
+import {oil} from './oil.ts'
+import files from '../projects/starters/files.mjs'
 import {measures} from './measures.ts'
 import {energy,manufacturing} from './production.ts'
 import {settlement} from './settlement.ts'
 
 export {legacyWorld,legacyTrace} from './legacy.ts'
-export const runtime=createRuntime([measures,settlement,energy,manufacturing])
+export const runtime=createRuntime([measures,settlement,energy,manufacturing,oil])
 export const defaultKind='measure@1/measure'
 const makeNode=runtime.makeNode
 
@@ -62,6 +64,17 @@ const samples=[
   {id:'manufacturing',label:'Manufacturing throughput',create:(id:string)=>pair(id,'manufacturing','Manufacturing throughput','Measure accepted pieces per operating hour.',
     ['accepted','90','Accepted count'],['1.5','Operating log'],'throughput')}
 ]
+
+// Scenario data is optional. Keep the construction and available operations
+// usable without a case, and never shadow an existing or ambiguous sample.
+for(const {scenario} of files){
+  const sample=scenario?.sample
+  if(!sample||samples.some(s=>s.id===sample)||files.filter(f=>f.scenario?.sample===sample).length!==1)continue
+  const world=runtime.World.safeParse(scenario.inputs)
+  if(!world.success||world.data.id!==sample||!world.data.name.trim())continue
+  samples.push({id:sample,label:world.data.name,create:(id:string)=>runtime.World.parse({...world.data,id})})
+}
+
 export const examples=samples.map(({id,label})=>({id,label}))
 export function exampleWorld(example:string,id=example){
   const sample=samples.find(s=>s.id===example)

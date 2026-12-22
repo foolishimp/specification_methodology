@@ -1,0 +1,124 @@
+{
+  "description": "Fictional corporate ledger proposal for Shipment 42. Amounts are whole USD.",
+  "entity": "Example Producer",
+  "currency": "USD",
+  "period": "Day 42",
+  "batch": "B42",
+  "status": "unsent",
+  "idempotencyKey": "Example Producer/Day 42/B42",
+  "holds": [
+    "duplicate check",
+    "account mapping review",
+    "owner approval"
+  ],
+  "netSet": {
+    "key": "North Quay/D42/USD",
+    "invoice": "D42",
+    "credit": "C42",
+    "exclusions": [
+      "L42",
+      "F42",
+      "P3",
+      "H42"
+    ]
+  },
+  "accounts": {
+    "1100": "Receivables",
+    "1200": "Inventory",
+    "2100": "Carrier payable",
+    "2110": "Utility payable",
+    "2200": "Hedge payable",
+    "4000": "Revenue",
+    "4100": "Allowance",
+    "5000": "Cost of sales",
+    "5100": "Freight",
+    "5200": "Power",
+    "5300": "Swap loss"
+  },
+  "pairs": [
+    {
+      "id": "invoice",
+      "deal": "D42",
+      "adjustment": null,
+      "source": {
+        "model": "oil-profit",
+        "revision": "1",
+        "item": "gross"
+      },
+      "netSet": "North Quay/D42/USD",
+      "debit": "1100",
+      "credit": "4000",
+      "amount": 80000
+    },
+    {
+      "id": "credit",
+      "deal": "D42",
+      "adjustment": "C42",
+      "source": {
+        "model": "oil-fulfilment",
+        "revision": "1",
+        "item": "credit"
+      },
+      "netSet": "North Quay/D42/USD",
+      "debit": "4100",
+      "credit": "1100",
+      "amount": 500
+    },
+    {
+      "id": "stock",
+      "deal": "L42",
+      "adjustment": null,
+      "source": {
+        "model": "oil-profit",
+        "revision": "1",
+        "item": "inventory"
+      },
+      "netSet": null,
+      "debit": "5000",
+      "credit": "1200",
+      "amount": 60000
+    },
+    {
+      "id": "barge",
+      "deal": "F42",
+      "adjustment": null,
+      "source": {
+        "model": "oil-supply",
+        "revision": "1",
+        "item": "freight"
+      },
+      "netSet": null,
+      "debit": "5100",
+      "credit": "2100",
+      "amount": 2000
+    },
+    {
+      "id": "pump",
+      "deal": "P3",
+      "adjustment": null,
+      "source": {
+        "model": "oil-supply",
+        "revision": "1",
+        "item": "electricity"
+      },
+      "netSet": null,
+      "debit": "5200",
+      "credit": "2110",
+      "amount": 3
+    },
+    {
+      "id": "swap",
+      "deal": "H42",
+      "adjustment": null,
+      "source": {
+        "model": "oil-profit",
+        "revision": "1",
+        "item": "swap"
+      },
+      "netSet": null,
+      "debit": "5300",
+      "credit": "2200",
+      "amount": 1600
+    }
+  ]
+}

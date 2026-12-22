@@ -195,7 +195,8 @@ test('Choose a subset from the saved outputs without carrying another result int
 for(const [example,id,field,value,initial,changed] of [
   ['settlement','price','cents','3.60','$4,250.00','$4,500.00'],
   ['energy','power','value','4','15 kWh','12 kWh'],
-  ['manufacturing','accepted','value','75','60 pieces/h','50 pieces/h']
+  ['manufacturing','accepted','value','75','60 pieces/h','50 pieces/h'],
+  ['oil','index','value','79','$15,897.00','$16,097.00']
 ]){
   test(example+' uses the same picker, revision comparison and isolated pinned rerun',async t=>{
     const p=await open(t)
@@ -215,7 +216,8 @@ for(const [example,id,field,value,initial,changed] of [
       assert.ok((await p.innerText('.world-app-results')).includes(initial))
       const text=await p.innerText('body')
       assert.doesNotMatch(text,/Model library|Review build|Gas settlement|Scenario inputs|Price fixings/i)
-      if(example!=='settlement')assert.doesNotMatch(text,/\bUSD\b|\bG7\b|\bpricing\b|\bapproval\b|\$/i)
+      if(example!=='settlement')assert.doesNotMatch(text,/\bG7\b|\bpricing\b|\bapproval\b/i)
+      if(!initial.includes('$'))assert.doesNotMatch(text,/\bUSD\b|\$/i)
       await fit(p)
     }
     await check()

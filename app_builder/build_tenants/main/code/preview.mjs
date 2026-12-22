@@ -1,16 +1,22 @@
 import {build} from 'esbuild'
+import starters from './projects/starters/files.mjs'
 import {pageTitle,productName} from './brand.ts'
 import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {createServer} from 'node:http'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
-const files=await build({entryPoints:['code/browser.tsx'],bundle:true,minify:true,write:false,jsx:'automatic',target:'es2022',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}})
+// Include only registered data. The native file reader never runs in the page.
+const examples={name:'examples',setup(bundler){
+  bundler.onLoad({filter:/[\\/]projects[\\/]starters[\\/]files\.mjs$/},
+    ()=>({loader:'json',contents:JSON.stringify(starters)}))
+}}
+const files=await build({plugins:[examples],entryPoints:['code/browser.tsx'],bundle:true,minify:true,write:false,jsx:'automatic',target:'es2022',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}})
 const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2','base64')
 const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css',
   'code/world.css','code/world-host.css','code/projects/projects.css','code/projects/starters/style.css',
   'code/projects/trail/style.css','code/projects/feedback/style.css','code/projects/play/style.css',
-  'code/projects/compare/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
+  'code/projects/play/scenario-run.css','code/projects/compare/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
 const buildId=createHash('sha256').update(files.outputFiles[0].contents).update(css).update(font,'base64').digest('hex').slice(0,12)
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">

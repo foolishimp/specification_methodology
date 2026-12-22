@@ -28,11 +28,10 @@ export function modelGrid(cards:Member[],size:Active['size']){
   const columns=Math.max(1,Math.min(cards.length,Math.floor((width+gap)/226)))
   const w=(width+gap)/columns-gap,h=columns===1?77:88
   const height=Math.ceil(cards.length/columns)*(h+gap)-gap
-  const scale=Math.min(1,(size.height-108)/height)
   const points=new Map(cards.map(({target},i)=>[key(target),{
     x:w/2+(i%columns)*(w+gap),y:h/2+Math.floor(i/columns)*(h+gap)
   }]))
-  return {points,width,height,scale,w,h,lines:[]}
+  return {points,width,height,scale:1,w,h,lines:[]}
 }
 
 // Each model here was checked against its member stamp by the map. Never

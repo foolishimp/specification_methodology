@@ -1,4 +1,4 @@
-import {useLayoutEffect,useMemo,useReducer,useRef} from 'react'
+import {useId,useLayoutEffect,useMemo,useReducer,useRef} from 'react'
 import {ArrowRight,ChevronLeft,ChevronRight,GitBranch,Layers3,List,Map as MapIcon,Pause,
   Play as PlayIcon,RotateCcw,Route,Search,TriangleAlert,X} from 'lucide-react'
 import {Compare} from '../compare/Compare.tsx'
@@ -7,15 +7,17 @@ import type {Active,Panel} from '../host.ts'
 import type {Model} from '../model.ts'
 import type {Project} from '../state.ts'
 import {begin,choices,readVisits,step,type Action,type Replay} from './route.ts'
+import {ScenarioRun} from './ScenarioRun.tsx'
 
 // T-006 · Only local playback messages enter this controller. No host navigation.
-type Message=Action|{type:'open',project:Project}|{type:'close'}|{type:'timeline'}|{type:'visit',index:number}
-type Player={replay:Replay|null,focus:'open'|'launcher'|'stop'|'timeline'|null}
+type Message=Action|{type:'open',project:Project}|{type:'close'}|{type:'timeline'}|{type:'visit',index:number}|{type:'trial'}
+type Player={replay:Replay|null,focus:'open'|'launcher'|'stop'|'timeline'|null,trial?:boolean}
 const initial:Player={replay:null,focus:null}
 function update(state:Player,msg:Message,catalog:readonly Model[]):Player{
   if(msg.type==='open')return {replay:begin(msg.project),focus:'open'}
   if(!state.replay)return state
   if(msg.type==='close')return {replay:null,focus:'launcher'}
+  if(msg.type==='trial')return {replay:step(state.replay,{type:'pause'},catalog),trial:!state.trial,focus:null}
   if(msg.type==='timeline')return {replay:step(state.replay,{type:'pause'},catalog),focus:'timeline'}
   const replay=step(state.replay,msg.type==='visit'?{type:'seek',index:msg.index}:msg,catalog)
   if(replay===state.replay)return state
@@ -57,7 +59,7 @@ function usePlayer(s:Active){
       window.removeEventListener('pagehide',pause)
     }
   },[replay])
-  return {launcher,dialog,transport,stop,selected,replay,send}
+  return {launcher,dialog,transport,stop,selected,replay,send,trial:state.trial}
 }
 
 type Controls=ReturnType<typeof usePlayer> & {replay:Replay}
@@ -167,30 +169,39 @@ function Stage({s,replay:r,stop,send,selected}:Controls & {s:Active}){
   </div>
 }
 
-export function Play({s}:Panel){
+export function Play({s,scenario}:Panel & {scenario?:{sample?:string}}){
   const player=usePlayer(s)
-  const {launcher,dialog,replay,send}=player
+  const {launcher,dialog,replay,send,trial}=player
+  const titleId=useId()
+  const title=scenario?'Simulation record · '+s.project.name:'Play and replay'
+  const label=scenario?'Scenario':'Play'
   const close=()=>send({type:'close'})
   return <>
-    <button className="pv-play" ref={launcher} aria-label="Play" aria-haspopup="dialog"
-      title="Play and replay" onClick={()=>send({type:'open',project:s.project})}>
-      <PlayIcon fill="currentColor"/>Play
+    <button className={'pv-play'+(scenario?' pv-scenario':'')} ref={launcher} aria-label={label} aria-haspopup="dialog"
+      title={scenario?'Inspect a supplied scenario':title} onClick={()=>send({type:'open',project:s.project})}>
+      {scenario?<Layers3/>:<PlayIcon fill="currentColor"/>}{label}
     </button>
-    {replay&&<dialog ref={dialog} className="pv-play-dialog" aria-labelledby="pv-play-title"
+    {replay&&<dialog ref={dialog} className="pv-play-dialog" aria-labelledby={titleId}
       onCancel={e=>{if(e.target===e.currentTarget){e.preventDefault();close()}}}
       onKeyDown={e=>{
         if((e.ctrlKey||e.metaKey)&&['s','k'].includes(e.key.toLowerCase()))e.preventDefault()
         e.stopPropagation()
       }}>
-      <div className="pv-play-head">
-        <h2 id="pv-play-title"><PlayIcon fill="currentColor"/>Play and replay</h2>
-        <span title={s.project.name}>{s.project.name}</span>
-        <button className="pv-play-jump" onClick={()=>send({type:'timeline'})}><List/>Steps</button>
+      <div className={'pv-play-head'+(scenario?' pv-record-head':'')}>
+        <h2 id={titleId}>{scenario?<Layers3/>:<PlayIcon fill="currentColor"/>}{title}</h2>
+        {!scenario&&<span title={s.project.name}>{s.project.name}</span>}
+        {scenario?.sample&&<button className="btn primary" onClick={()=>send({type:'trial'})}>
+          {trial?'View record':'Try inputs'}</button>}
+        {!trial&&<button className="pv-play-jump" onClick={()=>send({type:'timeline'})}><List/>Steps</button>}
         <button className="icon" aria-label="Close" title="Close" onClick={close}><X/></button>
       </div>
-      <Transport {...player} replay={replay}/>
-      <Stage {...player} replay={replay} s={s}/>
-      <p className="pv-play-foot">Closing Play discards the branch and leaves your project unchanged.</p>
+      {trial&&scenario?.sample?<ScenarioRun sample={scenario.sample}/>:<>
+        <Transport {...player} replay={replay}/>
+        <Stage {...player} replay={replay} s={s}/>
+      </>}
+      <p className="pv-play-foot">{trial?'Trial only. Returning to the record clears your changes.':
+        scenario?'Supplied example · read-only. Close to return to your design.':
+        'Closing Play discards the branch and leaves your project unchanged.'}</p>
     </dialog>}
   </>
 }

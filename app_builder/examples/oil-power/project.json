@@ -1,0 +1,446 @@
+{
+  "format": "multiverse.project/1",
+  "id": "oil-power",
+  "name": "Shipment 42",
+  "members": [
+    {
+      "model": "oil-terminal",
+      "revision": "1",
+      "stamp": "d055384fd7bee8fc"
+    },
+    {
+      "model": "oil-log",
+      "revision": "1",
+      "stamp": "96bbec5c7bbe2a16"
+    },
+    {
+      "model": "oil-deal",
+      "revision": "1",
+      "stamp": "74f234c1fdac628e"
+    },
+    {
+      "model": "oil-meter",
+      "revision": "1",
+      "stamp": "ab5fb3cd4de8ed79"
+    },
+    {
+      "model": "oil-clock",
+      "revision": "1",
+      "stamp": "fb6b7b3efd513f76"
+    },
+    {
+      "model": "oil-supply",
+      "revision": "1",
+      "stamp": "0cf98ea7ea62fb7d"
+    },
+    {
+      "model": "oil-fulfilment",
+      "revision": "1",
+      "stamp": "f69f141332924bd6"
+    },
+    {
+      "model": "oil-controls",
+      "revision": "1",
+      "stamp": "15c9b8f185bc8e47"
+    },
+    {
+      "model": "oil-book",
+      "revision": "1",
+      "stamp": "65a14ec1f8fe6771"
+    },
+    {
+      "model": "oil-risk",
+      "revision": "1",
+      "stamp": "3c3a2e05cf498d59"
+    },
+    {
+      "model": "oil-profit",
+      "revision": "1",
+      "stamp": "9d2185b43249efe5"
+    },
+    {
+      "model": "oil-ledger",
+      "revision": "1",
+      "stamp": "e2b46467433b11f8"
+    }
+  ],
+  "kept": [
+    {
+      "model": "oil-deal",
+      "revision": "1",
+      "item": "timing"
+    },
+    {
+      "model": "oil-terminal",
+      "revision": "1",
+      "item": "transfer"
+    },
+    {
+      "model": "oil-profit",
+      "revision": "1",
+      "item": "final"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "oil-ledger",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "oil-ledger",
+      "revision": "1",
+      "item": "batch"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-terminal\",\"1\",\"reviewer\"]-out-[\"finish\",\"relation\",null,\"ask at cutoff\",\"[\\\"oil-terminal\\\",\\\"1\\\",\\\"reviewer\\\"]\"]",
+      "active": {
+        "model": "oil-terminal",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-terminal",
+        "revision": "1",
+        "item": "finish"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-log\",\"1\",\"entry\"]-out-[\"reviewer\",\"relation\",null,\"look ahead\",\"[\\\"oil-log\\\",\\\"1\\\",\\\"entry\\\"]\"]",
+      "active": {
+        "model": "oil-terminal",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-terminal",
+        "revision": "1",
+        "item": "reviewer"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-deal\",\"1\",\"timing\"]-in-[\"timing\",\"input\",\"entry\",\"time of entry\",\"[\\\"oil-log\\\",\\\"1\\\",\\\"entry\\\"]\"]",
+      "active": {
+        "model": "oil-log",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-log",
+        "revision": "1",
+        "item": "entry"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-terminal\",\"1\",\"transfer\"]-out-[\"timing\",\"relation\",null,\"check the pump\",\"[\\\"oil-terminal\\\",\\\"1\\\",\\\"transfer\\\"]\"]",
+      "active": {
+        "model": "oil-deal",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-deal",
+        "revision": "1",
+        "item": "timing"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-meter\",\"1\",\"power\"]-out-[\"transfer\",\"relation\",null,\"metered by\",\"[\\\"oil-meter\\\",\\\"1\\\",\\\"power\\\"]\"]",
+      "active": {
+        "model": "oil-terminal",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-terminal",
+        "revision": "1",
+        "item": "transfer"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-clock\",\"1\",\"interval\"]-out-[\"power\",\"relation\",null,\"see run time\",\"[\\\"oil-clock\\\",\\\"1\\\",\\\"interval\\\"]\"]",
+      "active": {
+        "model": "oil-meter",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-meter",
+        "revision": "1",
+        "item": "power"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-meter\",\"1\",\"energy\"]-in-[\"energy\",\"input\",\"interval\",\"duration\",\"[\\\"oil-clock\\\",\\\"1\\\",\\\"interval\\\"]\"]",
+      "active": {
+        "model": "oil-clock",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-clock",
+        "revision": "1",
+        "item": "interval"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-controls\",\"1\",\"observation\"]-in-[\"observation\",\"relation\",null,\"same transfer\",\"[\\\"oil-meter\\\",\\\"1\\\",\\\"energy\\\"]\"]",
+      "active": {
+        "model": "oil-meter",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-meter",
+        "revision": "1",
+        "item": "energy"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-supply\",\"1\",\"shipped\"]-out-[\"observation\",\"input\",\"shipment\",\"check load\",\"[\\\"oil-supply\\\",\\\"1\\\",\\\"shipped\\\"]\"]",
+      "active": {
+        "model": "oil-controls",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-controls",
+        "revision": "1",
+        "item": "observation"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-supply\",\"1\",\"lot\"]-out-[\"shipped\",\"relation\",null,\"drawn from\",\"[\\\"oil-supply\\\",\\\"1\\\",\\\"lot\\\"]\"]",
+      "active": {
+        "model": "oil-supply",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-supply",
+        "revision": "1",
+        "item": "shipped"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-book\",\"1\",\"sale\"]-in-[\"sale\",\"relation\",null,\"draws on\",\"[\\\"oil-supply\\\",\\\"1\\\",\\\"lot\\\"]\"]",
+      "active": {
+        "model": "oil-supply",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-supply",
+        "revision": "1",
+        "item": "lot"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-book\",\"1\",\"hedge\"]-out-[\"sale\",\"relation\",null,\"hedged separately by\",\"[\\\"oil-book\\\",\\\"1\\\",\\\"hedge\\\"]\"]",
+      "active": {
+        "model": "oil-book",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-book",
+        "revision": "1",
+        "item": "sale"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-risk\",\"1\",\"exposure\"]-in-[\"exposure\",\"input\",\"swap\",\"offset by\",\"[\\\"oil-book\\\",\\\"1\\\",\\\"hedge\\\"]\"]",
+      "active": {
+        "model": "oil-book",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-book",
+        "revision": "1",
+        "item": "hedge"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-profit\",\"1\",\"forecast\"]-in-[\"forecast\",\"input\",\"exposure\",\"checks sensitivity with\",\"[\\\"oil-risk\\\",\\\"1\\\",\\\"exposure\\\"]\"]",
+      "active": {
+        "model": "oil-risk",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-risk",
+        "revision": "1",
+        "item": "exposure"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-fulfilment\",\"1\",\"delivered\"]-in-[\"delivered\",\"relation\",null,\"compare plan\",\"[\\\"oil-profit\\\",\\\"1\\\",\\\"forecast\\\"]\"]",
+      "active": {
+        "model": "oil-profit",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-profit",
+        "revision": "1",
+        "item": "forecast"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-fulfilment\",\"1\",\"credit\"]-in-[\"credit\",\"input\",\"delivery\",\"delivered\",\"[\\\"oil-fulfilment\\\",\\\"1\\\",\\\"delivered\\\"]\"]",
+      "active": {
+        "model": "oil-fulfilment",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-fulfilment",
+        "revision": "1",
+        "item": "delivered"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-profit\",\"1\",\"final\"]-in-[\"final\",\"input\",\"credit\",\"allows for\",\"[\\\"oil-fulfilment\\\",\\\"1\\\",\\\"credit\\\"]\"]",
+      "active": {
+        "model": "oil-fulfilment",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-fulfilment",
+        "revision": "1",
+        "item": "credit"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-ledger\",\"1\",\"net\"]-in-[\"net\",\"relation\",null,\"compare with\",\"[\\\"oil-profit\\\",\\\"1\\\",\\\"final\\\"]\"]",
+      "active": {
+        "model": "oil-profit",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-profit",
+        "revision": "1",
+        "item": "final"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-ledger\",\"1\",\"batch\"]-in-[\"batch\",\"input\",\"net\",\"includes\",\"[\\\"oil-ledger\\\",\\\"1\\\",\\\"net\\\"]\"]",
+      "active": {
+        "model": "oil-ledger",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-ledger",
+        "revision": "1",
+        "item": "net"
+      }
+    }
+  ]
+}

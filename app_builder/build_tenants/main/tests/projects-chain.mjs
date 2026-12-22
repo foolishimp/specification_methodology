@@ -135,8 +135,8 @@ async function upload(p,data){
   await enter(p,'Import JSON')
   await (await picker).setFiles({name:'archive.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
 }
-function archive(){
-  const models=Array.from({length:7},(_,i)=>({
+function archive(length=7){
+  const models=Array.from({length},(_,i)=>({
     format:'multiverse.model/1',id:'record-'+i,revision:String(i+2),title:'Archive '+i,owner:'Curator',
     summary:'Synthetic model '+i,items:[{id:'file-'+i,title:'Letter '+i,kind:'Note',summary:'Archive note',basis:'observed',evidence:[]}],
     links:[]
@@ -152,6 +152,107 @@ function archive(){
     view:{active:null,selection:null,query:'',layer:'map',scrollY:0,focus:'location',x:0,y:0,zoom:1}}
   return {models,project,pairs}
 }
+
+// T-009 · A larger map of models must remain readable even when the viewport
+// has less height than the model grid and the separate connections area.
+test('The map scrolls to the thirteenth model at full size and restores keyboard focus',async t=>{
+  const p=await session(t,1024,'light')
+  await p.setViewportSize({width:1024,height:768})
+  const {models,project}=archive(13)
+  await upload(p,models)
+  await p.getByRole('heading',{name:'Archive 12'}).waitFor()
+  await upload(p,project)
+  await enter(p,'Open Collection · archive')
+  const baseline=await writes(p)
+  for(const width of [1024,900,1280]){
+    await p.setViewportSize({width,height:768})
+    await p.waitForFunction(()=>{
+      const panel=document.querySelector('#project-map')
+      const card=panel.querySelector('button')
+      return Math.abs(card.getBoundingClientRect().width-card.offsetWidth)<1
+    },null,{timeout:1800})
+    await checkModels(p,models)
+  }
+  const panel=map(p),cards=panel.getByRole('button')
+  await cards.first().focus()
+  for(let i=1;i<models.length;i++)await p.keyboard.press('Tab')
+  const visible=async locator=>assert.ok(await locator.evaluate(el=>{
+    const r=el.getBoundingClientRect()
+    return el===document.activeElement&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+  }))
+  await visible(cards.last())
+  await p.keyboard.press('Enter')
+  await enter(p,'Back')
+  await visible(cards.last())
+  await p.keyboard.press('Tab')
+  await visible(button(p,'Zoom out'))
+  await links(p).getByRole('button').first().focus()
+  await visible(links(p).getByRole('button').first())
+  assert.deepEqual(await writes(p),baseline)
+})
+
+async function clearLabels(p){
+  await p.evaluate(()=>document.fonts.ready)
+  assert.ok(await map(p).evaluate(panel=>{
+    const boxes=[...panel.querySelectorAll('button,.pv-label')].map(el=>el.getBoundingClientRect())
+    return boxes.every((a,i)=>boxes.every((b,j)=>i===j||a.left>=b.right||a.top>=b.bottom||a.right<=b.left||a.bottom<=b.top))
+  }),'Labels and cards must stay separate')
+}
+
+test('Two nearby incoming relationships get distinct label positions',async t=>{
+  const p=await session(t,1024,'dark')
+  await p.setViewportSize({width:1024,height:768})
+  const {models,project}=archive()
+  const model=models[0],destination={...pin(model),item:'review'}
+  model.items=['review','earlier','early'].map(id=>({...model.items[0],requires:undefined,id,title:id}))
+  model.links=['needs review','ask about review'].map((label,i)=>({from:model.items[i+1].id,to:destination,label,kind:'relation'}))
+  project.members=[{...pin(model),stamp:stamp(model)}]
+  project.view={...project.view,active:pin(model),selection:destination}
+  await upload(p,model)
+  await p.getByRole('heading',{name:'Archive 0'}).waitFor()
+  await upload(p,project)
+  await enter(p,'Open Collection · archive')
+  assert.equal(await map(p).locator('.pv-label').count(),2)
+  await clearLabels(p)
+})
+
+test('A broad fan uses both sides of the selected item without reversing its outgoing links',async t=>{
+  const p=await session(t,1280,'light')
+  await p.setViewportSize({width:1280,height:800})
+  const {models,project}=archive(8)
+  models[0].items[0].requires=undefined
+  models[0].items[0].title='Archive receipt history'
+  for(const [i,m] of models.entries())m.links=i?[]:models.slice(1).map((dest,j)=>({
+    from:'file-0',to:{...pin(dest),item:'file-'+(j+1)},label:'Open file '+(j+1),kind:'relation'
+  }))
+  project.members=models.map(m=>({...pin(m),stamp:stamp(m)}))
+  project.view={...project.view,active:pin(models[0]),selection:{...pin(models[0]),item:'file-0'}}
+  await upload(p,models)
+  await p.getByRole('heading',{name:'Archive 7'}).waitFor()
+  await upload(p,project)
+  await enter(p,'Open Collection · archive')
+  await clearLabels(p)
+  const panel=map(p)
+  assert.equal(await panel.getByRole('button').count(),8)
+  assert.ok(await panel.evaluate(el=>{
+    const active=el.querySelector('[aria-current]').getBoundingClientRect()
+    const paths=[...el.querySelectorAll('path.pv-line')]
+    const ends=paths.map(path=>{
+      const length=path.getTotalLength()
+      const end=path.getPointAtLength(length),before=path.getPointAtLength(length-3)
+      return end.x-before.x+end.y-before.y
+    })
+    return active.width>150&&ends.length===7&&ends.some(x=>x>0)&&ends.some(x=>x<0)
+  }))
+  const title=panel.locator('[aria-current] strong')
+  assert.ok(await title.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1))
+  await p.setViewportSize({width:320,height:820})
+  await p.locator('.pv-map-panel.pv-narrow').waitFor()
+  await clearLabels(p)
+  assert.ok(await title.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1))
+  assert.ok(await panel.evaluate(el=>[...el.querySelectorAll('button')].every(card=>
+    card.getBoundingClientRect().height>=73)))
+})
 
 test('Repeated pairs and a reverse connection keep separate labels, roles and exact endpoints',async t=>{
   const p=await session(t,390,'light')

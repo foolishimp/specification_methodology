@@ -187,6 +187,11 @@
 .pv-card-label .pv-sign{width:30px;height:30px;border-radius:8px}
 .pv-card-label .pv-sign svg{height:16px;width:16px}
 .pv-card-label strong{display:block;color:var(--ink);font-size:14px;letter-spacing:-.18px;margin:3px 0}
+.pv-node:not(.pv-world-node) .pv-card-label strong{
+  white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;margin:2px 0
+}
+.pv-narrow .pv-card-label strong{font-size:13px}
+.pv-narrow .pv-card-label small{line-height:1.2}
 .pv-card-label small{font-size:11.5px}
 .pv-card-label small:first-child{color:var(--tone);font-weight:600}
 .pv-world-node .pv-mini svg{display:none}
@@ -397,7 +402,14 @@
 
 /* Larger projects keep the model grid and the directed links at separate scales. */
 .pv-single-view{display:contents}
-.pv-peer-view{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:var(--surface)}
+@media(min-width:751px){
+  .pv-single-view:has(.pv-narrow){display:block;min-height:0;overflow:auto}
+  .pv-single-view .pv-narrow{height:max(100%,var(--pv-height))}
+}
+.pv-peer-view{display:flex;flex-direction:column;min-height:0;overflow:auto;background:var(--surface)}
+.pv-peer-view .pv-map-panel{flex:1 0 var(--pv-height)}
+.pv-peer-view .pv-geometry{top:50%}
+.pv-peer-view .pv-map{touch-action:pan-y}
 .pv-node.pv-peer{padding:10px 14px;gap:7px;justify-content:center}
 .pv-peer-heading,.pv-peer-links h3,.pv-peer-link{display:flex;align-items:center;gap:9px}
 .pv-node .pv-peer-heading strong{
@@ -412,7 +424,7 @@
 .pv-peer:disabled b{color:var(--pv-ochre);background:var(--pv-warm)}
 .pv-peer small{display:flex;gap:4px;white-space:nowrap}
 .pv-peer small span{overflow:hidden;text-overflow:ellipsis}
-.pv-peer-links{display:flex;flex-direction:column;max-height:32dvh;border-top:1px solid var(--edge)}
+.pv-peer-links{display:flex;flex:none;flex-direction:column;max-height:32dvh;border-top:1px solid var(--edge)}
 .pv-peer-links h3{
   flex:none;padding:12px 20px;font-size:14px;line-height:1.35;font-weight:600;letter-spacing:-.15px;
   border-bottom:1px solid var(--edge)
@@ -439,7 +451,7 @@
 .pv-peer-link.pv-input small{color:var(--pv-sky)}
 .pv-peer-link.pv-evidence small{color:var(--pv-mint)}
 @media(max-width:750px){
-  .pv-peer-view{display:block}
+  .pv-peer-view{display:block;overflow:visible}
   .pv-peer-view .pv-map-panel{height:var(--pv-height)}
   .pv-peer-links{max-height:52dvh;border-bottom:1px solid var(--edge)}
 }

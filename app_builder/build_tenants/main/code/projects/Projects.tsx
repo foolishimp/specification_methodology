@@ -1,3 +1,4 @@
+import {useMemo} from 'react'
 import {ArrowLeft, ArrowRight, Check, ChevronRight, Download, FileJson, FolderOpen, History, Import,
   Layers3, List, Map as MapIcon, Monitor, Pin as PinIcon, Plus, RefreshCw, Save, Search,
   TriangleAlert, X} from 'lucide-react'
@@ -10,7 +11,7 @@ import {problem, search, type Project, type View} from './state.ts'
 import {Inspector, Results, ItemList} from './Inspector.tsx'
 import {ProjectMap, Preview, tone} from './Map.tsx'
 import {Starters} from './starters/Starters.tsx'
-import {forProject} from './starters/catalogue.ts'
+import {forProject,scenarioFor} from './starters/catalogue.ts'
 import {Trail} from './trail/Trail.tsx'
 import {Feedback} from './feedback/Feedback.tsx'
 import {Play} from './play/Play.tsx'
@@ -171,6 +172,7 @@ function Overlay({s,send}:Panel){
 
 function Toolbar({s,send}:Panel){
   const {project,shelf}=s
+  const scenario=useMemo(()=>scenarioFor(project,shelf),[project.id,project.members,shelf])
   const v=project.view
   const setQuery=(query:string)=>send({type:'navigate',msg:{type:'view',patch:{query}}})
   const clear=()=>{setQuery('');send({type:'focus',place:'search'})}
@@ -189,6 +191,8 @@ function Toolbar({s,send}:Panel){
           <History/>Trail · {project.trail.length}
         </button>
         <Play s={s} send={send}/>
+        {scenario?.data&&<Play scenario={scenario} send={send} s={{...s,project:scenario.data.project,
+          confirmed:null,shelf:{projects:[],issues:[],catalog:scenario.data.models}}}/>}
       </div>
       <div className="pv-search">
         <Search/>
@@ -210,6 +214,7 @@ function Toolbar({s,send}:Panel){
       </div>
       <button className="btn" aria-label="Add models" title="Add models" onClick={()=>send({type:'dialog',dialog:'models'})}><Plus/><span>Add models</span></button>
     </div>
+    {scenario?.error&&<div className="pv-warning" role="status"><TriangleAlert/>{scenario.error}</div>}
     {!!project.kept.length&&<div className="pv-kept"><PinIcon/><b>Kept</b>
       {project.kept.map(item=>{
         const missing=problem(project,shelf.catalog,item)

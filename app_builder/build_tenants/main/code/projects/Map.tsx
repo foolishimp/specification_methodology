@@ -123,31 +123,44 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
   const compact=size.width<570
   if(compact&&!worlds){
     const layout=stacked({groups,cards,edges},size.width)
-    return {...layout,scale:Math.min(1,(size.height-106)/layout.height)}
+    return {...layout,scale:1}
   }
-  const columns=[0],rows=[0]
-  const suppliers=new Set(edges.filter(e=>e.link.input).map(e=>e.to))
-  for(let i=1;i<groups.length;i++){
-    const branch=groups[i-1].length>1||groups[i].length>1
-    columns.push(columns[i-1]+w+(worlds?194:branch?216:164))
-    const namedBranch=!worlds&&branch&&groups[i].some(id=>suppliers.has(id))
-    rows.push(rows[i-1]+h+(namedBranch?156:68))
+  function plan(groups:string[][]){
+    const columns=[0],rows=[0]
+    const suppliers=new Set(edges.filter(e=>e.link.input).map(e=>e.to))
+    for(let i=1;i<groups.length;i++){
+      const branch=groups[i-1].length>1||groups[i].length>1
+      columns.push(columns[i-1]+w+(worlds?194:branch?216:164))
+      const namedBranch=!worlds&&branch&&[...groups[i-1],...groups[i]].some(id=>suppliers.has(id))
+      rows.push(rows[i-1]+h+(namedBranch?156:branch&&!worlds?104:68))
+    }
+    function arrange(vertical:boolean){
+      const longest=Math.max(1,...groups.map(g=>g.length))
+      const width=vertical?longest*(w+22)-22:columns[columns.length-1]+w
+      const height=vertical?rows[rows.length-1]+h:longest*(h+24)-24
+      const points=new Map<string,Point>()
+      groups.forEach((group,i)=>group.forEach((id,j)=>{
+        const index=j-(group.length-1)/2
+        points.set(id,vertical?{x:width/2+index*(w+22),y:h/2+rows[i]}
+          :{x:w/2+columns[i],y:height/2+index*(h+24)})
+      }))
+      const scale=Math.min((size.width-(compact?24:62))/width,compact?1:(size.height-108)/height,1.1)
+      return {width,height,points,vertical,scale}
+    }
+    const across=arrange(false),down=arrange(true)
+    return down.scale>across.scale&&!(worlds&&across.scale>=.9)?down:across
   }
-  function arrange(vertical:boolean){
-    const longest=Math.max(1,...groups.map(g=>g.length))
-    const width=vertical?longest*(w+22)-22:columns[columns.length-1]+w
-    const height=vertical?rows[rows.length-1]+h:longest*(h+24)-24
-    const points=new Map<string,Point>()
-    groups.forEach((group,i)=>group.forEach((id,j)=>{
-      const index=j-(group.length-1)/2
-      points.set(id,vertical?{x:width/2+index*(w+22),y:h/2+rows[i]}
-        :{x:w/2+columns[i],y:height/2+index*(h+24)})
-    }))
-    const scale=Math.min((size.width-(compact?24:62))/width,compact?1:(size.height-108)/height,1.1)
-    return {width,height,points,vertical,scale}
+
+  let best=plan(groups)
+  // A single fan may read better around the selected item. Keep the same
+  // endpoints and arrows, and change the arrangement only if the scale improves.
+  const primary=cards.find(c=>c.primary)
+  const fan=groups.find(g=>g.length>1)
+  if(primary&&fan&&groups.length===2&&edges.length===fan.length){
+    const split=Math.ceil(fan.length/2)
+    const balanced=plan([fan.slice(0,split),[key(primary.target)],fan.slice(split)])
+    if(balanced.scale>best.scale)best=balanced
   }
-  const across=arrange(false),down=arrange(true)
-  const best=down.scale>across.scale&&!(worlds&&across.scale>=.9)?down:across
   const {vertical,points}=best
   const lines=edges.map(edge=>{
     const a=points.get(edge.from)!,b=points.get(edge.to)!
@@ -163,7 +176,7 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
     if(vertical){
       const ax=a.x+offset, bx=b.x+offset
       const start=a.y+dy*h/2, end=b.y-dy*(h/2+2)
-      const side=!worlds&&fanIn!==fanOut&&Math.abs(end-start)>150?112*dy:0
+      const side=!worlds&&fanIn!==fanOut?Math.min(112,Math.abs(end-start)-30)*dy:0
       const before=fanIn?start+side:start, after=fanOut?end-side:end
       const bend=side?(before+after)/2:mid.y
       path='M'+ax+' '+start+(before===start?'':'V'+before)+'C'+ax+' '+bend+' '+bx+' '+bend+' '+bx+' '+after
@@ -229,7 +242,7 @@ export function ProjectMap({s,send}:Panel){
   const change=(step:number)=>adjust({zoom:Math.min(2,Math.max(.5,Math.round((zoom+step)*100)/100))})
   const compact=s.size.width<570
   const plot=<div className={'pv-map-panel'+(compact?' pv-narrow':'')}
-    style={{'--pv-height':(peers?height+118:Math.min(800,height+118))+'px'} as CSSProperties}>
+    style={{'--pv-height':(height+118)+'px'} as CSSProperties}>
     <section className="pv-map" id="project-map" aria-label="Project map" aria-describedby="pv-instructions" tabIndex={0}
       data-place="canvas" data-dragging={!!s.drag} style={{backgroundPosition:x+'px '+y+'px'}}
       onKeyDown={e=>{
