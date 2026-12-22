@@ -3,6 +3,7 @@ import { ArrowDownToLine, BookOpen, FileText, Hand, Layers3, Link2, Maximize, Mi
 import {findItem, findModel, key, ref, type Item, type Link, type Model, type Pin, type Ref} from './model.ts'
 import {connections, problem} from './state.ts'
 import type {Active,Panel} from './host.ts'
+import {needsGrid,modelGrid,ModelLinks} from './ModelOverview.tsx'
 
 // The preview follows up to two actual local links. Labels and geometry never resolve identities.
 export function Preview({model}:{model:Model}){
@@ -50,13 +51,16 @@ function scene(s:Active):Graph{
   const {selection,active}=project.view
   const edges:Edge[]=[]
   if(!active||problem(project,catalog,active)){
+    const pins=new Set(project.members.map(key))
     const cards=project.members.map(target=>{
       const issue=problem(project,catalog,target)
       const model=!issue&&findModel(catalog,target)
       if(!model)return {target,title:target.model,caption:'Rev '+target.revision,issue:issue??'Unavailable'}
+      // Larger projects list their links separately, including unresolved endpoints.
       for(const link of model.links){
         const destination={model:link.to.model,revision:link.to.revision}
-        if(key(destination)!==key(target)&&!problem(project,catalog,link.to))
+        if(key(destination)!==key(target)&&pins.has(key(destination))&&
+          (project.members.length>2||!problem(project,catalog,link.to)))
           edges.push({from:key(target),to:key(destination),link})
       }
       return {target,title:model.title,caption:model.owner+' · Rev '+model.revision,model}
@@ -182,25 +186,30 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
   return {...best,lines,w,h}
 }
 
-function Node({send,card,point,w,h}:Panel & {card:Card,point:Point,w:number,h:number}){
+function Node({send,card,point,w,h,number}:Panel & {card:Card,point:Point,w:number,h:number,number?:number}){
   const {title,target,model,item,issue,primary,caption,via}=card
   const place='node-'+key(target)
   const activate=()=>send({type:'navigate',origin:place,msg:'item' in target
     ?via?{type:'follow',link:via}:{type:'select',ref:target}:{type:'open',pin:{model:target.model,revision:target.revision}}})
   const Icon=issue||item?.basis==='unknown'?TriangleAlert:model?Layers3:FileText
-  return <button className={'pv-node '+tone(target)+(model?' pv-world-node':'')}
+  return <button className={'pv-node '+tone(target)+(number?' pv-peer':model?' pv-world-node':'')}
     aria-current={primary?'location':undefined} disabled={!!issue} title={issue??title+' · '+caption}
-    aria-label={title+' · '+caption+('item' in target?' · '+target.item:' · '+target.model)}
+    aria-label={number?number+' · '+title+' · '+target.model+' · Rev '+target.revision+
+      ('item' in target?' · '+target.item:'')+(issue?' · Unavailable':'')
+      :title+' · '+caption+('item' in target?' · '+target.item:' · '+target.model)}
     data-place={place} onClick={primary?()=>send({type:'focus',place:'location'}):activate}
     style={{left:point.x-w/2,top:point.y-h/2,width:w,height:h}}>
-    {model&&<Preview model={model}/>}
-    <span className="pv-card-label">
-      <span className={issue||item?.basis==='unknown'?'pv-sign pv-unknown':'pv-sign'}><Icon/></span>
-      <span>{!model&&<small>{issue?'Unavailable':item?.kind}{item?.basis==='unknown'?' · Unknown':''}</small>}
-        <strong>{title}</strong>
-        <small>{caption}</small>
+    {number?<><span className="pv-peer-heading"><b>{number}</b><strong>{issue?'Unavailable':title}</strong></span>
+      <small><span>{item?item.kind+' · '+item.id:target.model}</span> · Rev {target.revision}</small></>:<>
+      {model&&<Preview model={model}/>}
+      <span className="pv-card-label">
+        <span className={issue||item?.basis==='unknown'?'pv-sign pv-unknown':'pv-sign'}><Icon/></span>
+        <span>{!model&&<small>{issue?'Unavailable':item?.kind}{item?.basis==='unknown'?' · Unknown':''}</small>}
+          <strong>{title}</strong>
+          <small>{caption}</small>
+        </span>
       </span>
-    </span>
+    </>}
   </button>
 }
 
@@ -211,15 +220,16 @@ export function ProjectMap({s,send}:Panel){
   const graph=scene(s)
   if(!graph.cards.length)return <section className="pv-missing" aria-label="Project map"><p>This model has no items.</p>
     <button className="btn" onClick={()=>send({type:'navigate',msg:{type:'overview'}})}>Project overview</button></section>
-  const sceneLayout=layout(graph,s.size)
+  const peers=needsGrid(graph)
+  const sceneLayout=peers?modelGrid(graph.cards,s.size):layout(graph,s.size)
   const {w,h,points,width,height,lines}=sceneLayout
   const {x,y,zoom,selection,active}=s.project.view
   const scale=Math.max(0.62,sceneLayout.scale)*zoom
   const adjust=(patch:{x?:number,y?:number,zoom?:number})=>send({type:'navigate',msg:{type:'view',patch}})
   const change=(step:number)=>adjust({zoom:Math.min(2,Math.max(.5,Math.round((zoom+step)*100)/100))})
   const compact=s.size.width<570
-  return <div className={'pv-map-panel'+(compact?' pv-narrow':'')}
-    style={{'--pv-height':Math.min(800,height+118)+'px'} as CSSProperties}>
+  const plot=<div className={'pv-map-panel'+(compact?' pv-narrow':'')}
+    style={{'--pv-height':(peers?height+118:Math.min(800,height+118))+'px'} as CSSProperties}>
     <section className="pv-map" id="project-map" aria-label="Project map" aria-describedby="pv-instructions" tabIndex={0}
       data-place="canvas" data-dragging={!!s.drag} style={{backgroundPosition:x+'px '+y+'px'}}
       onKeyDown={e=>{
@@ -252,10 +262,13 @@ export function ProjectMap({s,send}:Panel){
             <Icon/><span>{input&&<b>Input {input}</b>}{label}{input&&' · '+to.item}</span>
           </span>
         })}
-        {graph.cards.map(card=><Node key={key(card.target)} card={card} point={points.get(key(card.target))!} w={w} h={h} s={s} send={send}/>)}
+        {graph.cards.map((card,i)=><Node key={key(card.target)} number={peers?i+1:undefined}
+          card={card} point={points.get(key(card.target))!} w={w} h={h} s={s} send={send}/>)}
       </div>
     </section>
-    <div className="pv-map-title">{selection?'Connected items':active?'Model overview':'Project overview'}</div>
+    <div className="pv-map-title">{peers?(graph.cards[0].item?'Model overview · '+graph.cards.length+' items':
+      'Project overview · '+graph.cards.length+' models'):
+      selection?'Connected items':active?'Model overview':'Project overview'}</div>
     <div className="pv-zoom">
       <button data-place="zoom-out" aria-label="Zoom out" disabled={zoom<=.5} onClick={()=>change(-.25)}><Minus/></button>
       <span>{Math.round(zoom*100)}%</span>
@@ -263,5 +276,10 @@ export function ProjectMap({s,send}:Panel){
       <button data-place="fit" aria-label="Reset map" title="Reset map" onClick={()=>adjust({zoom:1,x:0,y:0})}><Maximize/></button>
     </div>
     <span id="pv-instructions"><Hand/>Drag or use arrow keys to pan</span>
+  </div>
+  // Keep #project-map mounted so its ResizeObserver survives entry and Back.
+  return <div className={peers?'pv-peer-view':'pv-single-view'}>
+    {plot}
+    {peers&&<ModelLinks cards={graph.cards} edges={graph.edges} tone={tone} send={send}/>}
   </div>
 }

@@ -4,13 +4,29 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Model, pin, ref, stamp} from '../code/projects/model.ts'
 import {Project, createProject, update} from '../code/projects/state.ts'
-import {begin, choices, current, describe, describer, step, type Action, type Replay} from '../code/projects/play/route.ts'
+import {begin, choices, current, describe, describer, readVisits, step, type Action, type Replay} from '../code/projects/play/route.ts'
 
 const data=(name:string)=>JSON.parse(readFileSync(new URL('../../../examples/project-recovery/'+name+'.json',import.meta.url),'utf8'))
 const original=Project.parse(data('project'))
 const catalog=Model.array().parse(data('models'))
 const visits=[...original.trail,original.view]
 const start=begin(original)
+
+test('Only the verified reading carries a supported item. Comparison and choices keep their public descriptions',()=>{
+  const [from,to]=catalog
+  const route=readVisits(original,catalog)
+  assert.equal(route.length,visits.length)
+  assert.equal(route[0].item,undefined)
+  assert.equal(route[1].item,undefined)
+  assert.deepEqual(route.at(-1)?.item,to.items.find(i=>i.id==='gap'))
+  assert.equal('item' in describe(original.view,original,catalog),false)
+  assert.ok(choices(start,catalog).every(c=>!('item' in c)))
+  for(const sources of [[from],[from,{...to,title:'Changed'}],[to]]){
+    const blocked=readVisits(original,sources).at(-1)!
+    assert.ok(blocked.problem)
+    assert.equal(blocked.item,undefined)
+  }
+})
 function run(initial:Replay,...actions:Action[]){
   return actions.reduce((r,a)=>step(r,a,catalog),initial)
 }

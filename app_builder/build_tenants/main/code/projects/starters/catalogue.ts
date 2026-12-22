@@ -1,3 +1,5 @@
+import chain from '../../../../../examples/build-chain/project.json' with {type:'json'}
+import chainModels from '../../../../../examples/build-chain/models.json' with {type:'json'}
 import recovery from '../../../../../examples/project-recovery/project.json' with {type:'json'}
 import recoveryModels from '../../../../../examples/project-recovery/models.json' with {type:'json'}
 import roadmap from '../../../../../examples/roadmap/project.json' with {type:'json'}
@@ -29,6 +31,7 @@ function validate(source:unknown,data:unknown){
 }
 
 export const starters=[
+  {key:'chain',title:'The build chain',question:'Can replay change a saved project?',data:validate(chain,chainModels)},
   {key:'stdo',title:'STDO investigation',question:'Who can authorise a task to start?',data:validate(investigation(),examples)},
   {key:'recovery',title:'Project recovery',question:'Why did the trail return without the evidence?',data:validate(recovery,recoveryModels)},
   {key:'roadmap',title:'Multiverse roadmap',question:'Which modules support a shortcut for Back?',data:validate(roadmap,roadmapModels)},

@@ -51,6 +51,45 @@ async function upload(p,data){
 }
 
 for(const [width,theme] of [[1280,'light'],[320,'dark']]){
+  test('Read the current step, pause for sources and seek to a closed disclosure at '+width+'px',async t=>{
+    const p=await session(t,width,theme)
+    await enter(p,'Start The build chain')
+    await enter(p,'Play')
+    const d=dialog(p)
+    const stop=d.getByRole('region',{name:'Current step'})
+    const sources=stop.locator('details')
+    assert.match(await stop.innerText(),/observed/i)
+    assert.match(await stop.innerText(),/Who decides what happens/)
+    assert.equal(await sources.getAttribute('open'),null)
+    await p.evaluate(()=>{
+      const set=window.setTimeout
+      window.setTimeout=(fn,ms,...args)=>{
+        if(ms!==1800)return set(fn,ms,...args)
+        window.advance=fn
+        return -1
+      }
+    })
+    await enter(d,'Play')
+    await sources.locator('summary').press('Enter')
+    assert.ok(await button(d,'Play').isVisible())
+    await p.evaluate(()=>window.advance())
+    await selected(d,1,'The effect boundary')
+    assert.match(await sources.innerText(),/stdo:\/\/releases\/v3.3.3\/standards\/UX.md/)
+    assert.equal(await sources.locator('a').count(),0)
+    await fit(sources)
+    await slider(d).press('End')
+    await selected(d,9,'Can replay change a saved project?')
+    assert.equal(await sources.getAttribute('open'),null)
+    assert.match(await stop.innerText(),/derived/i)
+    assert.match(await stop.innerText(),/No write occurred on the tested Play route/)
+    await sources.locator('summary').press('Space')
+    await enter(d,/Step 4\b.*UX routes/i)
+    assert.equal(await sources.getAttribute('open'),null)
+    assert.ok(await d.getByRole('heading',{name:'UX routes'}).evaluate(el=>el===document.activeElement))
+    await enter(d,'Close')
+    assert.deepEqual(await p.evaluate(()=>window.writes),[])
+  })
+
   test('Follow a different route, switch between endings and resume the project at '+width+'px',async t=>{
     const p=await session(t,width,theme)
     await enter(p,'Start Project recovery')
@@ -172,6 +211,7 @@ test('A project with missing sources never borrows the bundled titles or offers 
   await slider(d).press('End')
   assert.match(await d.innerText(),/recovery · Rev 1 is unavailable/)
   assert.doesNotMatch(await d.innerText(),/Moving a project|Missing evidence/)
+  assert.equal(await d.locator('details').count(),0)
   assert.equal(await d.getByRole('region',{name:'Route choices'}).locator('button:enabled').count(),0)
   await enter(d,'Close')
   assert.match(await inspector(p).innerText(),/Location unavailable/)

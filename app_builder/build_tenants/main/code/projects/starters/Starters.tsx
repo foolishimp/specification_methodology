@@ -1,10 +1,28 @@
-import {ArrowUpRight, BookOpenCheck, Flag, FolderOpen, UsersRound} from 'lucide-react'
+import {ArrowRight,ArrowUpRight,BookOpenCheck,Flag,FolderOpen,Layers3,UsersRound,Workflow} from 'lucide-react'
 import type {Dispatch} from '../host.ts'
 import {starters, type Starter} from './catalogue.ts'
 
+function BuildChain({starter}:{starter:Starter}){
+  const {title,question,data}=starter
+  return <>
+    <span className="pv-chain-copy">
+      <strong>{title}<ArrowUpRight aria-hidden="true"/></strong>
+      <small id="pv-question-chain">{question}</small>
+      {data&&<span className="pv-chain-size">{data.models.length} models · {data.project.trail.length+1} steps</span>}
+    </span>
+    <span className="pv-chain-path" id="pv-chain-path">
+      <span><BookOpenCheck aria-hidden="true"/><span><span className="pv-chain-prefix">STDO </span>Method</span></span>
+      <ArrowRight aria-hidden="true"/>
+      <span><Workflow aria-hidden="true"/><span><span className="pv-chain-prefix">STDO </span>Builder</span></span>
+      <ArrowRight aria-hidden="true"/>
+      <span><Layers3 aria-hidden="true"/><span>Multiverse</span></span>
+    </span>
+  </>
+}
+
 // Each miniature is decorative. The same question and action are available in text.
 const symbols={stdo:BookOpenCheck,recovery:FolderOpen,roadmap:Flag,workstreams:UsersRound}
-function Illustration({kind}:{kind:Starter['key']}){
+function Illustration({kind}:{kind:keyof typeof symbols}){
   const Symbol=symbols[kind]
   return <span className="pv-starter-art" aria-hidden="true">
     <svg viewBox="0 0 230 100" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -38,14 +56,18 @@ export function Starters({send,disabled}:{send:Dispatch,disabled:boolean}){
   return <section className="pv-starters" aria-labelledby="pv-start-heading">
     <div><h2 id="pv-start-heading">Start with an example</h2><p>Each opens a fresh copy. Save to keep it.</p></div>
     <div className="pv-starter-grid">
-      {starters.map(({key,title,question})=>
-        <button key={key} className={'pv-starter pv-starter-'+key} disabled={disabled}
-          aria-label={'Start '+title} aria-describedby={'pv-question-'+key}
+      {starters.map(starter=>{
+        const {key,title,question}=starter
+        return <button key={key} className={'pv-starter pv-starter-'+key} disabled={disabled}
+          aria-label={'Start '+title} aria-describedby={key==='chain'?'pv-question-chain pv-chain-path':'pv-question-'+key}
           onClick={()=>send({type:'start',starter:key})}>
-          <Illustration kind={key}/>
-          <strong>{title}<ArrowUpRight aria-hidden="true"/></strong>
-          <small id={'pv-question-'+key}>{question}</small>
-        </button>)}
+          {key==='chain'?<BuildChain starter={starter}/>:<>
+            <Illustration kind={key}/>
+            <strong>{title}<ArrowUpRight aria-hidden="true"/></strong>
+            <small id={'pv-question-'+key}>{question}</small>
+          </>}
+        </button>
+      })}
     </div>
   </section>
 }

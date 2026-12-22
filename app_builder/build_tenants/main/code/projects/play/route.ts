@@ -48,14 +48,24 @@ function lookup(p:Project,catalog:Catalog){
     }
     return {title:'item' in target?'Item unavailable':'Revision unavailable',detail,problem:problem(p,catalog,target)}
   }
-  return {source,explain}
-}
-export function describer(p:Project,catalog:Catalog){
-  const {explain}=lookup(p,catalog)
-  return (view:View):Description=>{
+  function describeView(view:View):Description{
     const target=view.selection??view.active
     return target?explain(target):{title:'Project overview',detail:p.name,problem:null}
   }
+  return {source,explain,describeView}
+}
+export function describer(p:Project,catalog:Catalog){
+  return lookup(p,catalog).describeView
+}
+// Only the reading panel needs item content. Keep comparisons and choice descriptions small.
+export function readVisits(p:Project,catalog:Catalog){
+  const {describeView,source}=lookup(p,catalog)
+  return [...p.trail,p.view].map(view=>{
+    const info=describeView(view)
+    const target=view.selection
+    const item=target&&!info.problem?source(target)?.items.get(target.item):undefined
+    return {view,...info,item}
+  })
 }
 export function describe(view:View,p:Project,catalog:Catalog):Description{
   return describer(p,catalog)(view)

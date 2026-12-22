@@ -6,7 +6,7 @@ import {compare} from '../compare/compare.ts'
 import type {Active,Panel} from '../host.ts'
 import type {Model} from '../model.ts'
 import type {Project} from '../state.ts'
-import {begin,choices,describer,step,type Action,type Replay} from './route.ts'
+import {begin,choices,readVisits,step,type Action,type Replay} from './route.ts'
 
 // T-006 · Only local playback messages enter this controller. No host navigation.
 type Message=Action|{type:'open',project:Project}|{type:'close'}|{type:'timeline'}|{type:'visit',index:number}
@@ -92,15 +92,12 @@ function Transport({replay:r,send,transport}:Controls){
 function Stage({s,replay:r,stop,send,selected}:Controls & {s:Active}){
   const {catalog}=s.shelf
   const project=r[r.track]!
-  const visits=useMemo(()=>{
-    const describe=describer(project,catalog)
-    return [...project.trail,project.view].map(view=>({view,...describe(view)}))
-  },[project,catalog])
+  const visits=useMemo(()=>readVisits(project,catalog),[project,catalog])
   const fork=useMemo(()=>{
     const result=r.branch&&compare(r.original,r.branch,catalog)
     return result?.kind==='different'?result.index-1:null
   },[r.original,r.branch,catalog])
-  const active=visits[r.index],{view}=active
+  const active=visits[r.index],{view,item}=active
   const options=choices(r,catalog)
   const Icon=view.query?Search:!view.active?Layers3:view.layer==='list'?List:MapIcon
   const body=useRef<HTMLDivElement>(null),detail=useRef<HTMLElement>(null)
@@ -116,13 +113,22 @@ function Stage({s,replay:r,stop,send,selected}:Controls & {s:Active}){
   const review=<Compare s={s} replay={r} pause={()=>send({type:'pause'})}/>
   return <div className="pv-play-body" ref={body}>
     <section className="pv-play-detail" aria-label="Current step" ref={detail}>
-      <div className="pv-play-stop" role="status" aria-atomic="true">
-        <div className="pv-play-eyebrow"><Icon/>{view.layer==='list'?'List':'Map'} · Step {r.index+1}
-          {r.index===visits.length-1&&<span>{r.track==='branch'?'Latest step':'End of route'}</span>}</div>
-        <h3 ref={stop} tabIndex={-1}>{active.title}</h3>
-        <p>{active.detail}</p>
-        {view.query&&<p>Search “{view.query}”</p>}
-        {active.problem&&<p className="pv-play-gap"><TriangleAlert/>{active.problem}</p>}
+      <div className="pv-play-stop">
+        <div role="status" aria-atomic="true">
+          <div className="pv-play-eyebrow"><Icon/>{view.layer==='list'?'List':'Map'} · Step {r.index+1}
+            {r.index===visits.length-1&&<span>{r.track==='branch'?'Latest step':'End of route'}</span>}</div>
+          <h3 ref={stop} tabIndex={-1}>{active.title}</h3>
+          <p>{active.detail}{item&&<> · {item.basis}</>}</p>
+          {view.query&&<p>Search “{view.query}”</p>}
+          {item&&<p className="pv-play-reading">{item.summary}</p>}
+          {active.problem&&<p className="pv-play-gap"><TriangleAlert/>{active.problem}</p>}
+        </div>
+        {!!item?.evidence.length&&<details key={r.track+r.index} className="pv-play-sources">
+          <summary onClick={()=>send({type:'pause'})}>Sources ({item.evidence.length})</summary>
+          {item.evidence.map((e,i)=><div key={i}>
+            <h4>{e.title}</h4><p>{e.detail}</p><small>{e.source}</small>
+          </div>)}
+        </details>}
       </div>
       {r.branch&&review}
       <section className="pv-play-options" aria-label="Route choices">

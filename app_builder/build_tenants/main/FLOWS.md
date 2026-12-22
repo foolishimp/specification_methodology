@@ -1,6 +1,26 @@
 # Upgrade one part of Projects
 
-Open **World Builder → Projects** or go straight to `#projects`. Try the first three parts in one investigation.
+Open **World Builder → Projects** or go straight to `#projects`. Choose an example or create an empty project.
+
+## Follow the build chain
+
+Can replay change a saved project? Start **The build chain** to follow a Method rule through STDO Builder to Multiverse and the code that moves a replay one step. The question opens at the end of the investigation.
+
+1. Open **Play** and step along the original route from **The effect boundary**. On a phone, **Steps** jumps to the list. Inspect the active step and open its sources to pause and check the evidence.
+2. At **5 · Keep the project intact**, follow **choose Save → Save a project**. Compare step 6 with **Replay a trail**. Follow **requests → Request a write** and **checks → Confirm the save**. These visits describe a write. They leave the saved record alone.
+3. Switch to **Original** and seek the final step. Close Play and choose **Save** in the project to keep your copy. Choose **Back** to inspect **Observe storage**. Return to **Projects**, discard the unsaved move and reopen your saved copy to check the original question, selection and trail.
+
+For another investigation, start Play again and choose **4 · UX routes**. Select **Which frames include the rule?** under the incoming **checks** connection. Compare its evidence with the [source notes](../../examples/build-chain/SOURCES.md).
+
+The [trace requirement](../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) calls for an investigation that crosses models while retaining source identities and evidence. The first card shows STDO Method → STDO Builder → Multiverse in text and a diagram. It is one keyboard action. The [starter catalogue](code/projects/starters/catalogue.ts) validates the [project](../../examples/build-chain/project.json) and [model revisions](../../examples/build-chain/models.json) before opening a fresh copy through the existing `start` action. No new navigation rule, save path or live Builder command is involved. These examples describe the selected sources, with each owner’s authority unchanged.
+
+### Inspect a larger project
+
+Choose **Overview** on the [map](code/projects/Map.tsx). Three or more models use an ordered grid, so increasing the number of links cannot place labels over models. Open a numbered model to inspect its items. Below the grid, **Connections between models** lists each relationship once, from the source item to its exact target. Repeated and reverse links have separate rows. Select either available end to inspect it. **Back** restores the previous view and control. A missing revision retains its identity and cannot supply another model’s title. Panning and zooming affect the grid. The list of connections keeps a readable size.
+
+Crowded model overviews use the [same layout](code/projects/ModelOverview.tsx) for items and **Connections within this model**. This separates links that skip a level or share endpoints. Open an item to see its immediate neighbourhood, including its links to other models. Simple paths and selected items keep their existing layout.
+
+## Try three parts together
 
 | Owner and ticket | Try it | Module and interface |
 |---|---|---|
@@ -34,6 +54,7 @@ From `build_tenants/main` with [dependencies and Chromium ready](tests/README.md
 unset STDO_G7_SANDBOX
 npm run build
 node --test tests/projects-starters.test.ts tests/projects-starters.mjs
+node --test tests/projects-chain.test.ts tests/projects-chain.mjs
 node --test tests/projects-feedback.test.ts tests/projects-feedback.mjs
 node --test tests/projects-trail.test.ts tests/projects-trail.mjs
 node --test tests/projects-play.test.ts tests/projects-play.mjs

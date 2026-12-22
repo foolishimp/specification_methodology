@@ -18,6 +18,7 @@ const begin=(starter:string,contents=library,uuid=id)=>{
   return transition(request,{type:'started',starter,id:uuid,shelf:contents})
 }
 const startData=[
+  ['chain','build-chain','Can replay change a saved project?'],
   ['stdo','','Authority to start'],
   ['recovery','project-recovery','Missing evidence'],
   ['roadmap','roadmap','Try direct Back'],

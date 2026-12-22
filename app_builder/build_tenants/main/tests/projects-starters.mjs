@@ -30,15 +30,21 @@ async function download(page,name){
   return JSON.parse(await readFile(await (await result).path(),'utf8'))
 }
 const starters=[
+  ['The build chain','Can replay change a saved project?'],
   ['STDO investigation','Authority to start'],['Project recovery','Missing evidence'],
   ['Multiverse roadmap','Try direct Back'],['Parallel work','B · Canvas & skins']
 ]
 for(const [width,theme] of [[1280,'light'],[320,'dark']]){
-  test('Four keyboard starters open above the fold without writing · '+width,async t=>{
+  test('Five keyboard starters open above the fold without writing · '+width,async t=>{
     const page=await session(t,width,theme)
     const launch=button(page,'Start Parallel work')
     await launch.waitFor()
     assert.ok((await launch.boundingBox()).y<page.viewportSize().height)
+    const blank=await button(page,'Create project').boundingBox()
+    assert.ok(blank.y+blank.height<=page.viewportSize().height)
+    const featured=page.getByRole('region',{name:'Start with an example'}).getByRole('button').first()
+    assert.equal(await featured.getAttribute('aria-label'),'Start The build chain')
+    assert.match(await featured.textContent(),/STDO Method[\s\S]*STDO Builder[\s\S]*Multiverse/)
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
     assert.deepEqual(result.violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary])]),[])

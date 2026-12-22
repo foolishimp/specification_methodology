@@ -264,7 +264,19 @@ test('An invalid draft is named without hiding verified records or rewriting the
     localStorage.setItem(key+'copy',JSON.stringify(bad))
     localStorage.setItem(key+'broken','invalid')
   },worldKey)
-  const before=await p.evaluate(()=>JSON.stringify(localStorage))
+  // A reload can change key enumeration order. Keep the complete keys and raw values.
+  const entries=()=>p.evaluate(()=>Object.entries(localStorage).sort(([a],[b])=>a<b?-1:a>b?1:0))
+  const before=await entries()
+  await p.addInitScript(()=>{
+    window.storageWrites=[]
+    for(const op of ['setItem','removeItem','clear']){
+      const method=Storage.prototype[op]
+      Storage.prototype[op]=function(...args){
+        if(this===localStorage)window.storageWrites.push(op)
+        return method.apply(this,args)
+      }
+    }
+  })
   await p.reload()
   assert.equal(await p.locator('.world-app').count(),1)
   assert.match(await p.innerText('body'),/Unverified copy/)
@@ -274,7 +286,8 @@ test('An invalid draft is named without hiding verified records or rewriting the
   await p.click('.world-app-source')
   await p.click('#world-open')
   assert.match(await p.getByRole('dialog').innerText(),/1 result\b/)
-  assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),before)
+  assert.deepEqual(await entries(),before)
+  assert.deepEqual(await p.evaluate(()=>window.storageWrites),[])
 })
 
 test('A custom measure with incompatible units has no result comparison',async t=>{
