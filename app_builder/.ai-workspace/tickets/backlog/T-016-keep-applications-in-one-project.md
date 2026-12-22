@@ -16,7 +16,7 @@
 | intake_source | Jim asked “i think Multiverse needs its own project format to retain a project state, that may contain multiple world models and apps within a project”. |
 | triaged_at | 2026-12-22T16:38:21+11:00 |
 | created_at | 2026-12-22T16:38:21+11:00 |
-| updated_at | 2026-12-22T16:55:47+11:00 |
+| updated_at | 2026-12-22T17:42:15+11:00 |
 
 The Executive assigned this local increment on `5f04f6415005fdfc5f557d00e05af096ce41e885` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). Managed execution stays `drafted`. Jim retains judgement.
 
@@ -65,3 +65,13 @@ The Executive transferred the project between Chromium and WebKit in both direct
 A fresh assistant with only the kit and four-application file recovered the active step, original request, assumptions, open decision and three exact sources. It found the other use of `stdo-ux` revision 1 item `proof` in `embed-review` step `return`. The full command line response ran to about 788 lines. Its index names model consumers. Finding the exact item took further scoped reads.
 
 The Executive checked the project, expanded sources, fourth flow and **Changes** at 1376 px in light mode and 346 px in dark mode. Automated checks reported no violations. All 19 uncertain contrast results passed when retested in view. Manual accessibility, other surfaces, provider qualification and owner judgement remain open. No new Builder action, acceptance or release followed.
+
+## Five applications
+
+The [portable project](../../../examples/self-evolution/project.json) has SHA-256 `5dcc047c37611b2ed168124652781b3706a00e21b4bb2dc483391daec0f89905`. It contains five applications, eleven reviews and sixteen source revisions. The kit reproduced it by [adding a source and revising the fifth application](../../../examples/self-evolution/SOURCES.md#revision-4). The four earlier histories and all three earlier reviews of `self-evolution` matched their inputs. The export resumed revision 4 at `interaction`. See [map and return checks](T-015-inspect-the-map-from-a-review.md#return-from-the-interaction-map).
+
+## Bug items
+
+| ID | Source | Severity | Priority and reason | Cause and owner | State | Disposition and proof to return |
+|---|---|---|---|---|---|---|
+| B-006-F3 | [Fable’s review](T-012-conversation-to-next-multiverse.md#fable-review-6) · B-006 §F3 | S5 | Before relying on imported identity. The legacy `multiverse.project/1` member check guards against accidental drift. A match alone cannot establish original content. | Transfer assurance · T-016 project owner with [T-001](T-001-build-the-phase-1-multiverse-prototype.md#evidence-for-closing-phase-1) | open | The concern remains untested. Check v1 import with unchanged, changed and missing members. Return the user-visible limit or evidence for a stronger claim. Keep this separate from the v2 proposal histories above. |

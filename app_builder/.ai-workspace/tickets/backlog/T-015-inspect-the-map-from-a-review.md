@@ -16,7 +16,7 @@
 | intake_source | Jim asked to “focus on the core world model canvas and navigation” and observed “i coudl embed the capabiity”. |
 | triaged_at | 2026-12-22T16:00:55+11:00 |
 | created_at | 2026-12-22T16:00:55+11:00 |
-| updated_at | 2026-12-22T16:11:13+11:00 |
+| updated_at | 2026-12-22T17:42:15+11:00 |
 
 The Executive assigned this local increment on `cb3709dccdf3ce362ee7287aad7ae053f810cb12` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). Managed execution stays `drafted`. Owner judgement remains open.
 
@@ -40,3 +40,9 @@ The five map checks passed alongside 28 review, host and Projects checks in a pr
 In Chromium and WebKit the Executive followed two links in a fresh museum loan example and retraced them. Both items called *Permission* retained their identities. An absent link stayed unavailable. A proposal without steps also opened. Feedback still addressed the original selection.
 
 The [integrated candidate](T-014-resume-a-proposal-after-restart.md#candidate-for-review) repeated these checks in both browsers. The path from map to source, Back and Close restored focus. Private unshared text stayed out of the download. A shared note led to one proposed revision. External host and manual accessibility evaluation remain open.
+
+## Return from the interaction map
+
+In the [revision 4 walkthrough](../../../examples/self-evolution/SOURCES.md#revision-4), Chromium and WebKit opened **One intention, three routes**, followed both the candidate and adjustment to **What must match?**, inspected the stale target and returned with **Back**. Both reopened all four revisions and played nine proposal steps and four oil steps.
+
+From the same starting selection, pointer, Enter and MCP `multiverse_step` followed by `multiverse_export` produced byte-identical exports of the [whole project](T-016-keep-applications-in-one-project.md#five-applications) within each case. Chromium reached **Compare the two versions** with three sources. WebKit reached **Review the record** in Oil and power with two. These observations cover selection and inspection. Conversation interpretation, queue execution and authorised effects remain open.

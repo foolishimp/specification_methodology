@@ -16,7 +16,7 @@
 | intake_source | Jim asked to use the conversation as the primary interaction, with “human interaction -> (stable muliverse poc) -> ( building next multiverse )”. |
 | triaged_at | 2026-12-22T15:26:16+11:00 |
 | created_at | 2026-12-22T15:26:16+11:00 |
-| updated_at | 2026-12-22T15:37:03+11:00 |
+| updated_at | 2026-12-22T17:44:29+11:00 |
 
 The Executive assigned the local proof on `e607e139e03b7cde8c4ee23d601a453ac47ffc55` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) and [Product Definition](../../../stdo_app_builder.json) on installed Method 3.3.3. Writers share a host. Managed execution remains `drafted`. Jim retains owner decisions. [Phase 1](T-001-build-the-phase-1-multiverse-prototype.md) and its open checks keep their own scope.
 
@@ -71,3 +71,28 @@ The Executive reported 370 passing checks and two matching kit builds. The six d
 | Receipt SHA-256 | `e7dd7c1e247b7dc9f1c3539bb2aed2f07c760347bc60232b509fc8b2b9692c9e` |
 
 The Executive supplied the interpretation. The frozen kit constructed the review and ticket words. Builder recorded one backlog ticket, `261222-153654-092f-proposal-review-a-multiverse`. A fresh process read the original board and returned the identical receipt. A separate process with an empty environment verified the retained copies. No work started. The proposed integration, choice of live host, successor comparison and owner judgement remain open.
+
+## Self-evolution through the working kit
+
+Jim approved [event sourcing for Multiverse](../../../build_tenants/main/design/DESIGN.md#event-sourcing-in-multiverse). The [fifth application](../../../examples/self-evolution/SOURCES.md#explore-the-proposal) models how to challenge a change before implementation. The team saved two design checkpoints using the existing kit. No new build or Builder request followed.
+
+| Checkpoint | Local commit | Published Multiverse commit |
+|---|---|---|
+| [Revisions 1–3](../../../examples/self-evolution/SOURCES.md#revisions-1-to-3) | `9bcf922fdbf7096bc662a17c86d93c25b08ad94e` | `a5f24af5c125160b4d591b67d7d606a94cffb659` |
+| [Revision 4](../../../examples/self-evolution/SOURCES.md#revision-4) | `c37033ab43825209fc321ad9b446cee96257f061` | `c5a7f6e76222034a78dd588f0f530c7e9af6ee07` |
+
+The four open decisions concern [what a player can change](T-018-explore-a-layered-canvas.md), [which events and permissions support a branch](T-019-rebuild-and-branch-from-events.md), [what Lean can establish and what needs outside evidence](T-020-check-executable-world-rules.md), and [when the user must choose an action](T-021-compose-contextual-actions.md). Jim retains those decisions. The [review history](T-017-develop-a-requirement-into-a-flow.md#the-fifth-application) records proposals. Implementation, red-team challenge and acceptance remain open.
+
+Jim’s “ok accepted checkin and push” and “everything should go up that is multiverse dont lose history if reasonable” continue to cover scoped Multiverse commits and history-preserving publication to `origin/codex/multiverse-t-001` only. Leave the separate migration and unrelated work untouched. This authority grants no release or deployment.
+
+## Fable review 6
+
+Claude Fable 5.2 reported B-006 in `B-006-independent-qa-review-6.md`, SHA-256 `3abc672dc0c9d1256574e3f24b7f1c8ba7bcd6973a45af61bb50b2990c4617f1`. Fable read source, records and Git history at local `6e2c56bc2ac21fe84e4be98e74a05e8bccb10294`, published `1fb0172ccd60198de6226ca99fa9d8dd416b8fcf`, and the working files at 17:03 Sydney on 22 December 2026. At `c37033ab4` Fable also rechecked the quoted text and tracked bindings. Fable ran no product checks and did not assess the new functionality. Fable owns the findings and severity. The Executive assigned priority and disposition here and in [T-008](T-008-trace-the-build-chain.md#bug-items) and [T-016](T-016-keep-applications-in-one-project.md#bug-items).
+
+**Ungraded observations.** T-001 through T-017 stayed in backlog and independent evaluation remains open. Jim’s scoped publication authority is recorded above. Assess the path in the earlier B-001 publication separately for privacy, preserving the original report and history. The rehearsal stopped at intake. The team built [the successor](T-013-embed-the-builder-review.md) directly. Self-hosting remains open.
+
+## Bug items
+
+| ID | Source | Severity | Priority and reason | Cause and owner | State | Disposition and proof to return |
+|---|---|---|---|---|---|---|
+| B-006-F2 | [B-006 §F2](#fable-review-6) | S4 | First, before relying on intake claims. A saved ticket and receipt establish consistency with a review. The original board evidence is temporary. | Evidence retention and status wording · T-012 intake owner with [T-013](T-013-embed-the-builder-review.md#historical-intake) | open | Preserve the original intake evidence durably or record what is unavailable. Recheck after restart. Correct the public status and design so copies alone show historical consistency only. Return exact matching, missing and mismatched cases with no new request. |
