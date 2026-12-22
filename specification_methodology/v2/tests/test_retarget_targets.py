@@ -1042,6 +1042,29 @@ class HistoricalDestinations(unittest.TestCase):
                 self.assertEqual((b.root / OLD).read_bytes(), body.replace(b"(x.md)", b"(sub/x.md)"))
                 self.assertEqual((b.root / other).read_bytes(), body)
 
+    def test_an_unmerged_intermediate_cannot_hide_a_different_reading(self):
+        with tempfile.TemporaryDirectory() as folder:
+            b = setup.Bench(Path(folder))
+            old = b.page("sub/fee.md", "# Fee\n\n[Tax](x.md)\n")
+            b.page("sub/x.md", "# Tax\n")
+            b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+            b.names()
+            setup.committed_pair(b.root)
+            b.move(old, OLD)
+            # In an add/add conflict diff-files can show only the stage 2
+            # link beside the unmerged row. Stage 3 holds the competing one.
+            left = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], cwd=b.root,
+                                           input="# Fee\n\n[Tax](other.md)\n", text=True).strip()
+            right = setup.run_git(b.root, "rev-parse", "HEAD:" + old)
+            other = f"{REQ}/middle/fee.md"
+            subprocess.run(["git", "update-index", "--index-info"], cwd=b.root, text=True, check=True,
+                           input=f"100644 {left} 2\t{other}\n100644 {right} 3\t{other}\n")
+            before = setup.tree(b)
+            for write in (False, True):
+                with self.assertRaisesRegex(StdoError, "middle/fee.md is unmerged"):
+                    rt.retarget(b.definition, old, OLD, write=write)
+                self.assertEqual(setup.tree(b), before)
+
     def test_intermediate_copy_stub_or_staged_page(self):
         for variant in ("copy", "copy and edit", "stub", "index", "replacement"):
             with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:

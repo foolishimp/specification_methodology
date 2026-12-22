@@ -888,7 +888,9 @@ def _changes(root: Path, head: str | None) -> set[tuple[Path, bytes]]:
                           "--ignore-submodules=all", "--raw", "-z", "--", ".")
         rows = iter(data.split(b"\0")[:-1])
         for info, name in zip(rows, rows, strict=True):
-            mode, _, obj, _, _ = info.split()
+            mode, _, obj, _, status = info.split()
+            if status == b"U":
+                raise StdoError(f"retarget: {os.fsdecode(name)} is unmerged in the index; nothing is written")
             if mode in (b":100644", b":100755"):
                 changed.add((root / os.fsdecode(name), obj))
     return changed
