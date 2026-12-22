@@ -12,7 +12,7 @@ body{background:var(--bg);--host-text:#53586b;--host-positive:#117258;--host-fai
 .mh-head h1{font-size:19px;font-weight:620;letter-spacing:-.55px}
 .mh-tag{font-size:12px;font-weight:550;background:var(--switch-track);color:var(--host-text);padding:4px 9px;border-radius:6px}
 .mh-head label{gap:12px;position:relative;color:var(--host-text);margin:0 0 0 auto;white-space:nowrap}
-.mh-head select{cursor:pointer;appearance:none;font-size:13px;font-weight:540;color:var(--ink);border-color:var(--button-stroke);
+.mh-head select{cursor:pointer;appearance:none;overflow:hidden;font-size:13px;font-weight:540;color:var(--ink);border-color:var(--button-stroke);
   padding:8px 33px 8px 12px;margin:0;max-width:min(370px,43vw)}
 .mh-head label svg{position:absolute;right:10px;pointer-events:none;width:16px}
 .mh-head .icon{width:38px;height:38px;border:1px solid var(--button-stroke);color:var(--ink);border-radius:9px}

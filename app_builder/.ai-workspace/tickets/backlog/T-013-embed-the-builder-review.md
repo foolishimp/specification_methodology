@@ -16,7 +16,7 @@
 | intake_source | Jim wrote “i just realised if our builder was a microfronted + mcp interface” and “i coudl embed the capabiity”. |
 | triaged_at | 2026-12-22T15:40:06+11:00 |
 | created_at | 2026-12-22T15:40:06+11:00 |
-| updated_at | 2026-12-22T15:49:52+11:00 |
+| updated_at | 2026-12-22T15:53:20+11:00 |
 
 The Executive assigned the local successor on `2e0f72e256b90c509e83ecd25327d8f2187dfaeb` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). This direct grant covers Multiverse only. Managed execution stays `drafted`. Use the [exact request and evidence](../../../examples/embedding/SOURCES.md) from the [frozen predecessor](T-012-conversation-to-next-multiverse.md#seed-and-handoff). Preserve both versions for comparison.
 
@@ -63,3 +63,9 @@ An SDK client connected to the extracted kit over stdio. It read the complete or
 The Executive’s separate local SDK AppBridge check used the final kit over stdio in Chromium and WebKit. A selected correction produced revision 2 without a receipt. Reopening revision 1 recovered its own receipt. A host without handback support offered the copy route. The Apps, tools-only and unsupported HTML modes agreed on all eight sources, corrections and a fresh library example.
 
 Both subjects worked through the served reference host and standalone page on wide Chromium and phone-sized WebKit. These checks and the 320 and 1344 px keyboard probes found no site storage writes. Offline host tests recorded no external requests. GET and POST to the old handoff route returned 404. The operator still chooses what to share and must export any correction to keep it after disconnect. No external assistant account, live delivery or owner decision was exercised.
+
+A clean export of published successor `992e60187da6cfc0466da0c0e10db97bd7525d5e` initially lacked a cached dependency. With a populated private cache, `npm ci --offline --no-fund --no-audit` and `npm run successor` reproduced all 16 files byte for byte. The tracked Method and Builder bindings stayed intact.
+
+**Narrow-screen correction.** WebKit made the reference host 377 px wide at viewport widths of 320–375 px. The review selector now keeps its focus without horizontal page scrolling. The Executive checked 28 widths from 320 to 1370 px per subject in both Chromium and WebKit. At 320 px both subjects returned corrections with separate evidence and no storage writes. Only `embed.html` and its manifest changed. The standalone page and embedded review resource kept their identities.
+
+**Candidate for local review.** All 379 checks passed again without skips. Two 16-file packs matched manifest SHA-256 `8583ce935ba164fa49334c42a0ff255d425d78a603bdec2b8ff5420a55e32037`. Use `multiverse-candidate.zip` with SHA-256 `01661831b70f0781b93b4e771d4e522cf05b4682b6b924c74a163a674cc88d03`. A fresh extraction reproduced the original proposal and verified its receipt. The stdio checks recovered all eight sources, refused the conflicting revision after restart and accepted revision 3 without carrying the earlier receipt forward.
