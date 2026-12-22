@@ -2,6 +2,18 @@
 
 Open **World Builder → Projects** or go straight to `#projects`. Choose an example or create an empty project.
 
+## Return to work you delegated
+
+Open **Review** from Projects, or go to `#review`. The [conversation review](design/EXECUTIVE.md) opens on a proposal for the next Multiverse. Its second revision demonstrates a possible correction. The feedback in that example is illustrative.
+
+1. Compare **Your request** with the **Executive interpretation**. Check the assumptions and the question waiting for you. **Changes** shows the previous revision and the correction that led to this one.
+2. Choose a step in **Flow and sources**. Check who decides, what the program does and which exact source supports the step. **Play** follows the proposed route. Follow a source into the underlying models and close Play to get back to the review.
+3. In **Builder proposal** inspect the scope, checks still due and exact proposed text. This page cannot lodge a ticket, start work or accept a result.
+4. Select **Give feedback**, write a correction and copy the note into the conversation with the Executive. It names the review, revision and selected step. Nothing is sent automatically. Draft notes live only on this page.
+5. Use **Download review** to keep the review and its predecessor together. **Open review** checks the supplied JSON before replacing the current view. A standalone review HTML file opens its embedded review directly. The page leaves the Projects library unchanged.
+
+Choose **Oil and power** in the examples menu to follow the same route for a fictional business design. Open its separate **Scenario** to try a change in the supplied simulation. The recorded design and original values stay intact.
+
 ## Compare two designs
 
 Start **The build chain** to inspect the real software, or **Oil and power** to explore a fictional application from production to accounting. Each card shows the route through its own models. Try the same actions on both.

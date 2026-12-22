@@ -42,6 +42,8 @@ Build submits only that reviewed revision and permitted effects to the separate 
 
 After reviewing an experiment, an author may propose a revision and link the comparison to it. Confirm that the prior revision and its build state remain unchanged. Trace any later claim of actual improvement to new evidence from the implemented revision.
 
+For [conversational authoring](../PRODUCT.md#authoring-by-conversation), compare the original request with the proposed outcome, assumptions, open decisions and checks. Correct one step and verify the previous review is still readable. Before an authorised backlog intake, show the exact revision and text. Reject a change to either after review. Recording a proposal confers no permission to start a build.
+
 For every required deliverable identify the responsible party, supported route and acceptance check. Show all mandatory scenarios, including failed and untested ones, beside the selected run. Record which checks are due at submission and which require the built system. If the timing of a material obligation is undecided, leave readiness unresolved. An outstanding later check cannot be reported as passed.
 
 ## REQ-BUILD-002 Observe and resume Builder work
@@ -52,6 +54,8 @@ For every required deliverable identify the responsible party, supported route a
 Show the resulting work identity, accepted inputs, current step, checks, findings, required owner decisions and output references from STDO Builder's records. Distinguish submitted, running, waiting, blocked, failed and completed work. A decision names the exact subject, consequences and owner. Route it through STDO Builder, retain rejection reasons and read back its result. Support returning after restart, viewing earlier results and rechecking changed inputs. Keep build completion, acceptance, release and deployment distinct.
 
 Reopening one authorised request in another session must lead to the same work. Two independently authorised requests may have the same description. If reliable correlation or protection against duplicate submission is unavailable, explain the [target limitation](DECISIONS.md#r04-can-a-lost-reply-cause-a-second-request) before offering an effect. An uncertain prior result requires observation or escalation.
+
+For backlog intake, distinguish the expected proposal from the ticket and lane actually observed at the intended target. Interrupt the reply after the write. Recover the matching record by inspection alone or report the uncertainty. Repeat with an altered ticket and with an unavailable target. Neither case establishes a match.
 
 ## REQ-BUILD-003 Preserve project history
 

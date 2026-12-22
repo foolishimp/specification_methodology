@@ -68,6 +68,18 @@ An **application revision** records the requirements and intended outcome. As th
 
 People can bring fresh observations of the work back into World Builder, compare them with the intended application and use the findings to revise requirements in App Builder. The history preserves the identity and revisions of the application and each contributing model. A proposal, assignment, simulation or completed build alone cannot establish that the work now meets a requirement.
 
+## Authoring by conversation
+
+A person can design an application in conversation with the Executive. Acting as `human_proxy`, the Executive translates the request into a proposed revision in Multiverse. Keep the person’s words distinct from that interpretation. Show which decisions belong to whom and leave unanswered questions open. Only a decision from the responsible owner can settle them.
+
+The assistant can use Multiverse as a tool. From Multiverse a person can also select a step and take a specific question and its evidence back to the assistant. Use the existing host for conversation, delegation and coordination. The project and its decision rights stay independent of that host.
+
+On returning after an absence or in another session, reopen the project, see the result and its evidence, recover the decisions already made and identify what still needs attention. Resuming a review grants no new authority.
+
+The person can inspect the model, try a path through it and give feedback on a particular step. The Executive uses the feedback to revise the design while preserving its predecessor. An authorised request can carry the exact reviewed proposal to a separate STDO Builder backlog. Intake, implementation, verification and acceptance each have their own evidence.
+
+When the application being improved is [Multiverse itself](GOALS.md#towards-self-hosting), keep the working version available. Use it to prepare the change and compare the successor on the same task. The person can then use either version to continue the conversation.
+
 ## Boundary
 
 Multiverse owns model and application authoring, revision history, experiments and build requests. This Product defines these terms within `urn:stdo-app-builder:bounded-context:main` under the [selected definition](../stdo_app_builder.json). Source owners retain authority over their publications. Policy owners decide which rules apply. The person authorised to commission a build may differ from the application author or a person authorised to act in the modelled process.

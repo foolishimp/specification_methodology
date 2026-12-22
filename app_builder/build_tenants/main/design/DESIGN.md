@@ -291,6 +291,16 @@ Opening the G7 canvas directly includes all seven entities. From Explore it take
 
 **Compose** retains a paused snapshot in memory. [App Builder](../code/timeline.tsx) can reopen a copy or combine a fixing and a settlement date from two snapshots while retaining both source IDs. Reload clears these snapshots. A [scenario fork](../code/experiment.tsx) starts from an identified saved G7 run. The saved alternative retains its origin and cannot be submitted. [World Builder](#world-builder) provides the editable graph and separately stored drafts.
 
+## Conversation and successor review
+
+[T-012](../../../.ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md) adds a [review](EXECUTIVE.md) the Executive can prepare from a conversation. Keep inspection, trial and feedback local. The person decides what to return to chat. A correction preserves the earlier review and names its predecessor. Keep the user’s words, interpretation and unresolved decisions visible together.
+
+Reuse the assistant host for chat and delegation. A portable skill guides the Executive to open the project and its records from a private folder. In the other direction, **Give feedback** prepares a scoped handback from the selected step. The person chooses what to share. After a session change, verify the exact review, recover supporting evidence and decisions and show the latest result. Surface a missing record as a gap. Opening the folder starts no work.
+
+The standalone [intake adapter](../code/executive/builder.mjs) validates the review and previews the exact proposal and digest offline. A separate, explicitly authorised rehearsal checks the digest, a clean private Multiverse checkout and the pinned standalone Builder. Reserve one attempt before invoking `ticket`. Reconcile the expected words against the backlog file and `show` on that checkout. Preserve the attempt on interruption. Subsequent inspection can identify a matching ticket or leave the outcome unknown. This path has no run or answer operation.
+
+Freeze the predecessor before using its output. Keep the proposal, observed receipt and later implementation separate. Compare the same task and a control on both identified builds. Record which steps a person or a Writer performed. Return the candidate for review without replacing the earlier kit.
+
 ## Local G7 ticket handoff
 
 The [test target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target) covers the reviewed original G7 baseline and one explicitly enabled private loopback sandbox. Ordinary operation is disconnected. The [handoff contract](../code/handoff.ts) admits inspection, preparation of exact text and submission with a matching review token. Only separate user confirmation requests a ticket. Cancellation, stale input or a response for a different dialog cannot authorise a write. Check the original target for a receipt before any retry. A generic failure can leave completion unknown.

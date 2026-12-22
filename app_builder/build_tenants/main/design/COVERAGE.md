@@ -94,6 +94,10 @@ Each row names a partial journey or the missing case. The [UX contract](../../..
 
 The ordinary suite runs disconnected. The [private handoff](../../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) exercised one isolated backlog and its receipt. The [bridge checks](../tests/bridge.mjs) and [browser journey](../tests/handoff-browser.mjs) require separate disposable targets. A receipt establishes no run, approval or completion.
 
+### Conversation and successor review
+
+[T-012](../../../.ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md) adds a [separate local probe](DESIGN.md#conversation-and-successor-review) for REQ-BUILD-001 and REQ-BUILD-002. [Adapter tests](../tests/executive-builder.test.ts) exercise preview, refusal and reconciliation with a substitute. Keep the actual installed Builder receipt, successor comparison, human review and remaining delivery obligations separately evidenced. The G7 receipt above covers its original target only.
+
 ### Independent observations
 
 Follow [B-001](../../../.ai-workspace/tickets/backlog/B-001-independent-qa-review-1.md) for method and recovery limits, [B-002](../../../.ai-workspace/tickets/backlog/B-002-independent-qa-review-2.md) for ambiguous failures, [B-003](../../../.ai-workspace/tickets/backlog/B-003-independent-qa-review-3.md) for navigation, [B-004](../../../.ai-workspace/tickets/backlog/B-004-independent-qa-review-4.md) for damaged records, test sensitivity and layout and [B-005](../../../.ai-workspace/tickets/backlog/B-005-independent-qa-review-5.md) for library recovery and repeatability. Each verdict applies to its own subject. Independent evaluation of this build remains open.

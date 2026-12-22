@@ -1,0 +1,98 @@
+{
+  "id": "next-multiverse",
+  "revision": "2",
+  "title": "Build the next Multiverse",
+  "request": "human interaction -> (stable muliverse poc) -> ( building next multiverse ) the compiler analogy is apt",
+  "interpretation": "Use the Multiverse you have today to describe a change to Multiverse itself. The Executive can turn that conversation into a proposal for STDO Builder.",
+  "outcome": "Keep today’s version working while you compare a proposed change in a separate build.",
+  "assumptions": [
+    "The current version stays available while a separate candidate is prepared."
+  ],
+  "questions": [
+    "What should we ask both versions to do so you can judge the change?"
+  ],
+  "constraints": [
+    "Keep the original request alongside each interpretation.",
+    "Only a separately authorised action can create a ticket."
+  ],
+  "checks": [
+    "Reopen the proposal and confirm the original request and sources.",
+    "Check that reading the proposal leaves the backlog unchanged.",
+    "Try the same task in both builds and record what changed and what stayed the same."
+  ],
+  "proposal": "Add a comparison to the review. Keep the original request, proposed change and check results for both versions together. Leave the choice of version with the owner.",
+  "steps": [
+    {
+      "id": "frame",
+      "title": "Frame the request",
+      "kind": "mixed",
+      "owner": "You and the Executive",
+      "action": "Check the proposed outcome against your own words. Return any correction in the same conversation.",
+      "sources": [
+        {
+          "model": "builder",
+          "revision": "1",
+          "item": "owner"
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "Trace the change",
+      "kind": "program",
+      "owner": "Multiverse",
+      "action": "Follow the change through its source models. Keep the original project intact while you try a different route.",
+      "sources": [
+        {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "obligation"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "effects"
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "title": "Prepare a proposal",
+      "kind": "mixed",
+      "owner": "Executive and STDO Builder",
+      "action": "Prepare the exact words for intake. A separate grant is required before Builder can record a ticket.",
+      "sources": [
+        {
+          "model": "builder",
+          "revision": "1",
+          "item": "work"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "permission"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare both builds",
+      "kind": "human",
+      "owner": "You",
+      "action": "Once a candidate is available, try the same task in both versions. Decide whether to keep the current version or ask for another change.",
+      "sources": [
+        {
+          "model": "builder",
+          "revision": "1",
+          "item": "judge"
+        },
+        {
+          "model": "builder",
+          "revision": "1",
+          "item": "owner"
+        }
+      ]
+    }
+  ],
+  "feedback": "Illustrative correction · Show me what changed before asking me to switch versions."
+}

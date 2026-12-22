@@ -14,8 +14,15 @@
       "2ade23a74d932b38 implementation-trace",
       "36bb1661518c12fd import-a-model"
     ],
+    "build_tenants/main/code/executive/README.md": [
+      "050264864308cccf work-from-a-stable-multiverse"
+    ],
+    "build_tenants/main/code/executive/SKILL.md": [
+      "0b660701e4166afd make-a-proposal"
+    ],
     "build_tenants/main/design/COVERAGE.md": [
       "d6600334c5a3616a canvas-authoring",
+      "7002e4f4d225e5f6 conversation-and-successor-review",
       "4647a69d26843096 independent-observations",
       "89565a3262361ca4 interactions",
       "d84782b2e0a58fc1 local-test-ticket",
@@ -28,6 +35,7 @@
     ],
     "build_tenants/main/design/DESIGN.md": [
       "996dff7946fd5031 canvas-authoring",
+      "34537735293c860f conversation-and-successor-review",
       "666046498dd26ded design",
       "0e30fe5cd6ae79f7 explore-the-g7-example",
       "c1dcd0a0ec3a056c interaction-contract",
@@ -36,6 +44,12 @@
       "3234a4a32b2b8dd0 proof-plan-and-limits",
       "26ea2b90992de42a proposed-shared-canvas-and-project-state",
       "ebda30e6f9909d12 world-builder"
+    ],
+    "build_tenants/main/design/EXECUTIVE.md": [
+      "85e8010a33fc9439 actions-and-effects",
+      "181c0dea12777455 checks-and-limits",
+      "7ea6e568ea55a247 contract",
+      "bbfa4f87da761848 conversation-to-proposal"
     ],
     "build_tenants/main/tests/README.md": [
       "54a8dc67509a5cde project-review",
@@ -49,13 +63,14 @@
       "486203b491cd06bd first-demonstration",
       "b251acd19a99244f phase-1-discovery",
       "5c187fe9f7146b08 scope-limit",
-      "b9cacb08b897cb98 towards-self-hosting"
+      "4b36a39776a14a2a towards-self-hosting"
     ],
     "specification/INTENT.md": [
       "c16dceb1cc3582be outcomes",
       "11e5df8fd2a152ca purpose"
     ],
     "specification/PRODUCT.md": [
+      "c087ee862e25d72c authoring-by-conversation",
       "1a535ccd058ce1be boundary",
       "72c0ff000f1a50e1 how-peer-models-compose",
       "99c6dd3c48b31f87 how-requirements-evolve",
@@ -121,6 +136,7 @@
       "98f5e3d2ada02c11 risk-and-ambiguity-register"
     ],
     "specification/requirements/DELIVERY.md": [
+      "5ed6843e4f80b049 req-build-001-review-the-exact-build",
       "9ae816c95ddde3e8 req-build-002-observe-and-resume-builder-work",
       "053e9fab711274c5 req-build-003-preserve-project-history",
       "e3c1e5a0499a5d7f req-run-001-exercise-a-process",
@@ -166,10 +182,24 @@
       "implementation-trace",
       "import-a-model"
     ],
+    "build_tenants/main/code/executive/README.md": [
+      "keep-a-revision",
+      "package-a-development-copy",
+      "try-the-supplied-briefs",
+      "work-from-a-stable-multiverse",
+      "write-a-brief"
+    ],
+    "build_tenants/main/code/executive/SKILL.md": [
+      "help-the-human-design-in-conversation",
+      "make-a-proposal",
+      "start-or-resume",
+      "try-an-input"
+    ],
     "build_tenants/main/design/COVERAGE.md": [
       "canvas-authoring",
       "choose-resources-participants-and-rules",
       "compose-an-application-and-follow-shared-work",
+      "conversation-and-successor-review",
       "earlier-local-study",
       "evidence",
       "explore-the-g7-example",
@@ -193,6 +223,7 @@
     "build_tenants/main/design/DESIGN.md": [
       "architectural-decision",
       "canvas-authoring",
+      "conversation-and-successor-review",
       "design",
       "explore-the-g7-example",
       "implementation-baseline",
@@ -212,6 +243,12 @@
       "world-builder",
       "world-model-manager-interaction-study",
       "world-model-stack-study"
+    ],
+    "build_tenants/main/design/EXECUTIVE.md": [
+      "actions-and-effects",
+      "checks-and-limits",
+      "contract",
+      "conversation-to-proposal"
     ],
     "build_tenants/main/tests/README.md": [
       "project-review",
@@ -239,6 +276,7 @@
       "purpose"
     ],
     "specification/PRODUCT.md": [
+      "authoring-by-conversation",
       "behaviour-of-the-whole-system",
       "boundary",
       "from-a-business-outcome-to-a-mixed-organisation",

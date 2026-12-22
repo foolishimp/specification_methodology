@@ -1,0 +1,213 @@
+// The host supplies a verified Packet. The review never mounts a Projects session.
+import {useId,useLayoutEffect,useMemo,useReducer,useRef} from 'react'
+import {ArrowRight,ArrowUpRight,BookOpen,CircleHelp,ClipboardList,
+  CodeXml,Download,GitCompareArrows,Layers3,MessageCircle,UserRound,UsersRound} from 'lucide-react'
+import {initial,type Active} from '../../projects/host.ts'
+import {findItem,findModel,key} from '../../projects/model.ts'
+import {Play} from '../../projects/play/Play.tsx'
+import type {Starter} from '../../projects/starters/catalogue.ts'
+import {compareReviews,proposalText,type Brief,type Packet,type Review} from '../review.ts'
+import {ReviewNote} from './ReviewNote.tsx'
+
+type Step=Brief['steps'][number]
+type Section='Overview'|'Flow and sources'|'Changes'|'Builder proposal'
+type Command={kind:'focus'}|{kind:'download',packet:Packet}
+type State={section:Section,step:number,cmd?:Command,notice?:string}
+type Message={type:'section',section:Section}|{type:'step',step:number}
+  |{type:'download',packet:Packet}|{type:'result',ok:boolean}
+type Send=(m:Message)=>void
+type Props={packet:Packet,example?:boolean,scenario?:Starter['scenario']}
+
+function update(s:State,m:Message):State{
+  switch(m.type){
+    case 'section':return {...s,section:m.section,cmd:undefined}
+    case 'step':return {section:'Flow and sources',step:m.step,cmd:{kind:'focus'}}
+    case 'download':return {...s,cmd:{kind:'download',packet:m.packet}}
+    case 'result':return {...s,cmd:undefined,notice:m.ok?'Download requested.':'Download unavailable. Check this browser’s file permissions.'}
+  }
+}
+
+function panel({project,models}:Pick<Review,'project'|'models'>):Active{
+  return {...initial,commands:[],project,confirmed:project,shelf:{catalog:models,projects:[],issues:[]}}
+}
+const icons={human:UserRound,program:CodeXml,mixed:UsersRound}
+const roles={human:'Human',program:'Program',mixed:'Human + program'}
+function Steps({steps,selected,send}:{steps:Step[],selected?:number,send:Send}){
+  if(!steps.length)return <p>No steps proposed yet. Review the request before deciding how to proceed.</p>
+  return <ol className="mv-steps">
+    {steps.map(({id,kind,title},i)=>{
+      const Icon=icons[kind]
+      return <li key={id}>
+        <button onClick={()=>send({type:'step',step:i})} aria-current={selected===i?'step':undefined}>
+          <span className={'mv-badge mv-'+kind}><Icon/></span>
+          <span><small>{i+1} · {roles[kind]}</small><strong>{title}</strong></span>
+        </button>
+        {i>0&&<ArrowRight aria-hidden="true"/>}
+      </li>
+    })}
+  </ol>
+}
+function Lines({values}:{values:string[]}){
+  return <ul className="mv-lines">{values.map((text,i)=><li key={i}>{text}</li>)}</ul>
+}
+function Summary({review,previous,send}:{review:Review,previous:Review|null,send:Send}){
+  const {brief:b}=review
+  return <>
+    <div className="mv-grid">
+      <section className="mv-card mv-understanding">
+        <h2><MessageCircle/>Your request</h2>
+        <blockquote>{b.request}</blockquote>
+        <h2><Layers3/>Executive interpretation</h2>
+        <p>{b.interpretation}</p>
+        {!!b.assumptions?.length&&<details>
+          <summary>Assumptions ({b.assumptions.length})</summary>
+          <Lines values={b.assumptions}/>
+        </details>}
+      </section>
+      <section className="mv-card mv-question">
+        <h2><CircleHelp/>{b.questions.length?'Open questions':'Your next step'}</h2>
+        {b.questions.length?<Lines values={b.questions}/>:<p>No questions raised. Check that the interpretation matches your intent.</p>}
+        <p>Use <strong>Give feedback</strong> to take your answer back to the conversation.</p>
+        {previous&&<div className="mv-changed">
+          <button onClick={()=>send({type:'section',section:'Changes'})}>
+            <GitCompareArrows/>Since revision {previous.brief.revision}<ArrowUpRight/>
+          </button>
+          <p>{b.feedback}</p>
+        </div>}
+      </section>
+    </div>
+    <section className="mv-plan">
+      <h2>Proposed flow</h2>
+      <Steps steps={b.steps} send={send}/>
+    </section>
+  </>
+}
+function Flow({review,selected,send}:{review:Review,selected:number,send:Send}){
+  const {brief,models}=review
+  const step=brief.steps[selected]
+  return <div className="mv-flow">
+    <section><h2>Proposed flow</h2><Steps steps={brief.steps} selected={selected} send={send}/></section>
+    {step&&<section className="mv-card mv-detail" aria-label="Step detail" key={step.id}>
+      <small>Step {selected+1} · {roles[step.kind]} · {step.owner}</small>
+      <h2 tabIndex={-1}>{step.title}</h2>
+      <p>{step.action}</p>
+      <h3><BookOpen/>Sources</h3>
+      {!step.sources.length&&<p>No sources cited. This step comes from the conversation.</p>}
+      {step.sources.map(ref=>{
+        const model=findModel(models,ref)!
+        const item=findItem(models,ref)!
+        return <details key={key(ref)}>
+          <summary><strong>{item.title}</strong><small>{model.title} · Rev {ref.revision} · {item.basis}</small></summary>
+          <p>{item.summary}</p>
+          <small>{ref.model} · Rev {ref.revision} · {ref.item}</small>
+          {item.evidence.map(({title,source,detail},i)=><div key={i} className="mv-evidence">
+            <h4>{title}</h4><p>{detail}</p><small>{source}</small>
+          </div>)}
+          {!item.evidence.length&&<p>No evidence recorded for this item.</p>}
+        </details>
+      })}
+    </section>}
+  </div>
+}
+function Changes({review,previous}:{review:Review,previous:Review}){
+  const changes=compareReviews(previous,review)
+  return <section className="mv-compare">
+    <div className="mv-card">
+      <h2><GitCompareArrows/>Revision {previous.brief.revision} → {review.brief.revision}</h2>
+      <p>{review.brief.feedback}</p>
+      {changes.length?<Lines values={changes}/>:<p>No change to the proposal.</p>}
+    </div>
+    <div className="mv-grid">
+      {[previous,review].map(r=><section className="mv-card" key={r.id}>
+        <h2>Revision {r.brief.revision}</h2>
+        <h3>{r.brief.title}</h3>
+        <p>{r.brief.outcome}</p>
+        <p>{r.brief.proposal}</p>
+        <details><summary>Full proposal</summary><pre>{proposalText(r)}</pre></details>
+      </section>)}
+    </div>
+  </section>
+}
+function Proposal({review}:{review:Review}){
+  const {brief:b}=review
+  return <section className="mv-card mv-proposal">
+    <h2><ClipboardList/>Proposal for STDO Builder</h2>
+    <p>{b.proposal}</p>
+    <p className="mv-limit">For backlog consideration only. Filing a ticket needs a separate decision.
+      This review cannot start work, approve or release a build.</p>
+    <div className="mv-grid">
+      <div><h3>Constraints</h3>{b.constraints.length?<Lines values={b.constraints}/>:<p>None specified.</p>}</div>
+      <div><h3>Checks to run</h3>{b.checks.length?<Lines values={b.checks}/>:<p>None specified.</p>}</div>
+    </div>
+    <details><summary>Exact proposal text</summary><pre>{proposalText(review)}</pre></details>
+  </section>
+}
+
+export function ReviewView(props:Props){
+  return <Review key={props.packet.review.id} {...props}/>
+}
+
+function Review({packet,example,scenario}:Props){
+  const {review,previous}=packet,{brief:b}=review
+  const [s,send]=useReducer(update,{section:'Overview',step:0})
+  const root=useRef<HTMLElement>(null),region=useId()
+  const active=useMemo(()=>panel(review),[review])
+  const {cmd}=s
+  useLayoutEffect(()=>{
+    if(cmd?.kind==='focus')root.current?.querySelector<HTMLElement>('.mv-detail h2')?.focus()
+    if(cmd?.kind==='download'){
+      try{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(cmd.packet,null,2)+'\n'],{type:'application/json'}))
+        const a=document.createElement('a')
+        a.href=url
+        a.download='review.json'
+        a.click()
+        setTimeout(()=>URL.revokeObjectURL(url),0)
+        send({type:'result',ok:true})
+      }catch{send({type:'result',ok:false})}
+    }
+  },[cmd])
+  const sections:Section[]=['Overview','Flow and sources']
+  if(previous)sections.push('Changes')
+  sections.push('Builder proposal')
+  return <main ref={root} className="pv mv-review">
+    <div className="mv-body">
+      <div className="mv-intro">
+        <div>
+          <div className="mv-kicker"><span>{example?'Example proposal':'Proposal'}</span>Revision {b.revision}</div>
+          <h1>{b.title}</h1>
+          <p>{b.outcome}</p>
+        </div>
+        <div className="mv-actions">
+          <ReviewNote review={review} step={s.section==='Flow and sources'&&b.steps.length?s.step:-1}/>
+          <button className="btn" aria-label="Download review" title="Download review.json" onClick={()=>send({type:'download',packet})}><Download/></button>
+        </div>
+      </div>
+      <div className="mv-nav">
+        <nav aria-label="Review sections">
+          {sections.map(section=><button key={section} aria-controls={region}
+            aria-current={s.section===section?'page':undefined} onClick={()=>send({type:'section',section})}>{section}</button>)}
+        </nav>
+        <div className="mv-play">
+          <Play s={active} send={()=>{}}/>
+          {scenario?.data&&<Play s={panel(scenario.data)} send={()=>{}} scenario={scenario}/>}
+        </div>
+      </div>
+      <div id={region} className="mv-section" key={s.section}>
+        {s.section==='Overview'&&<Summary review={review} previous={previous} send={send}/>}
+        {s.section==='Flow and sources'&&<Flow review={review} selected={s.step} send={send}/>}
+        {s.section==='Changes'&&previous&&<Changes review={review} previous={previous}/>}
+        {s.section==='Builder proposal'&&<Proposal review={review}/>}
+      </div>
+      <div className="mv-foot">
+        <details><summary>Review identity</summary>
+          <p>{b.id} · Revision {b.revision}</p>
+          <p>SHA-256 · {review.id}</p>
+          {previous&&<p>Previous · {previous.id}</p>}
+          <p>The identity checks the supplied content. It cannot establish who approved it.</p>
+        </details>
+        <span role="status">{s.notice}</span>
+      </div>
+    </div>
+  </main>
+}

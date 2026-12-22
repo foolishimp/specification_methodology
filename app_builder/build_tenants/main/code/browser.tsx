@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom'
 import { Canvas } from './canvas-view.tsx'
 import { WorldHost } from './world-host.tsx'
 import { WorldApps } from './world-app.tsx'
+import { ReviewPage } from './executive/ui/ReviewPage.tsx'
 import { Projects } from './projects/Projects.tsx'
 import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
@@ -23,9 +24,10 @@ let worldDirty=false
 const changedWorld=(dirty:boolean)=>{worldDirty=dirty}
 function Workspace({s,send}:Props){
   const assembly=!worldRoute&&!s.canvas&&!s.explore&&!s.stack&&s.page==='builder'
-  const title=pageTitle(worldRoute?.hash==='#projects'?'Projects · World Builder':
+  const title=pageTitle(worldRoute?.hash==='#review'?'Review':worldRoute?.hash==='#projects'?'Projects · World Builder':
     worldRoute?.hash==='#apps'?'World drafts · App Builder':assembly?'App Builder':'World Builder')
   useLayoutEffect(()=>{document.title=title},[title])
+  if(worldRoute?.hash==='#review')return <ReviewPage/>
   if(worldRoute?.hash==='#projects')return <Projects onExit={leaveWorld} onDirty={changedWorld}/>
   if(worldRoute?.hash==='#apps')return <WorldApps/>
   if(worldRoute)return <WorldHost key={worldRoute.visit} sourceId={worldRoute.hash.split('/')[1]}
@@ -189,7 +191,7 @@ function route(){
     worldDirty=false
     worldRoute=undefined
   }
-  if(hash==='#world'||hash.startsWith('#world/')||hash==='#apps'||hash==='#projects'){
+  if(hash==='#world'||hash.startsWith('#world/')||hash==='#apps'||hash==='#projects'||hash==='#review'){
     displayWorld(hash,fromApps)
     return
   }
@@ -208,6 +210,7 @@ function route(){
     if(state.storage==='reading')send({type:'start'})
   }
 }
+if(!location.hash&&document.getElementById('mv-review')?.textContent)history.replaceState(null,'','#review')
 route()
 if(location.hash==='#stack')send({type:'stack'})
 window.addEventListener('hashchange',route)

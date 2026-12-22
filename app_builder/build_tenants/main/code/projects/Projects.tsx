@@ -1,6 +1,6 @@
 import {useMemo} from 'react'
 import {ArrowLeft, ArrowRight, Check, ChevronRight, Download, FileJson, FolderOpen, History, Import,
-  Layers3, List, Map as MapIcon, Monitor, Pin as PinIcon, Plus, RefreshCw, Save, Search,
+  Layers3, List, Map as MapIcon, MessagesSquare, Pin as PinIcon, Plus, RefreshCw, Save, Search,
   TriangleAlert, X} from 'lucide-react'
 import {Brand} from '../library.tsx'
 import {ThemeToggle} from '../theme.tsx'
@@ -52,7 +52,7 @@ function Header({s,send}:Props){
       <ChevronRight className="pv-separator"/>
       <h1 title={project.name}>{project.name}</h1>
     </>:<><button className="pv-home" onClick={()=>send({type:'exit'})}><ArrowLeft/>World Builder</button>
-      <span className="pv-device"><Monitor/>This browser</span></>}
+      <a className="mv-review-link" href="#review"><MessagesSquare/>Review</a></>}
     <div className="pv-tools">
       <Feedback s={s}/>
       {project&&<>

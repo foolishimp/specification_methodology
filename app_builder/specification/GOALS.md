@@ -30,6 +30,8 @@ STDO supplies the first material to explore. Model the Method, its constitutiona
 5. **Capture a needed improvement.** Turn a difficulty observed in use into an [unrealised requirement](PRODUCT.md#how-requirements-evolve) for Multiverse. Keep the observation, the affected revision and a way to check the improvement.
 6. **Help build the successor.** Compose the change in the current version and use the reviewed composition as input to an [authorised STDO Builder handoff](requirements/DELIVERY.md#req-build-001-review-the-exact-build). Reopen the project in the successor, inspect its behaviour against the requirement and repeat from there.
 
+The next local proof is [T-012](../.ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md). Start with a conversation. Freeze a working Multiverse, use it to prepare one improvement to itself and trace the reviewed request into a private Builder backlog. Use that request to build a separate candidate. Bring both versions and the evidence back to the person who asked for the change.
+
 Demonstrate that a model change affects the built software. For example, if a modeller needs search by alias, vary just that rule in the composition. With the same project and queries, show which build finds the item by its alias and that both find it by its original name. Trace the difference to the model revision and record any manual steps.
 
 Requirements overlays, computational requirements overlays, build proposals and animated simulations should each extend the shared canvas and navigation. The [first demonstration](#first-demonstration) remains a wider delivery goal.
@@ -60,6 +62,6 @@ Use the [industry cases](requirements/USE_CASES.md) to test the vocabulary and p
 
 ## Scope limit
 
-Phase 1 ends with project recovery, navigation and inspection across models. Self-hosting, simulations and commissioning a build from Multiverse are later goals. The [wider obligations](requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build) remain open for separate evaluation.
+Phase 1 ends with project recovery, navigation and inspection across models. The local successor experiment has its own scope. Full self-hosting, general simulation, commissioning a build from Multiverse and the [wider obligations](requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build) remain open for separate evaluation.
 
 One private workspace, one process, a small set of example policies and bounded simulations are sufficient for the G7 demonstration. A second industry application, a general library of policy and scheduling models, production operation and deployment are outside this wave. The example supplies no authority over real trades, people or systems.
