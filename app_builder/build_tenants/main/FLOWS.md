@@ -2,6 +2,21 @@
 
 Open **World Builder → Projects** or go straight to `#projects`. Choose an example or create an empty project.
 
+## Keep several applications together
+
+In the local preview choose **Projects → Assistant workspace** or open [Multiverse and oil](http://127.0.0.1:4184/embed.html#project). Offline, open `embed.html`, choose **Projects** and **Try example project**. The [example](../../examples/one-project/SOURCES.md) brings three proposals into one project.
+
+1. Under **World models**, open **stdo-ux · Rev 1** and **The effect boundary**. Follow its uses in the two Multiverse proposals. Both cite the same revision. **Work streams** is a separate model added to the project.
+2. In **Keep applications in one project**, select **Follow a shared source**. Use **Give feedback** and **Share with host**. Leave the proposed wording unfinished.
+3. In **Oil and power**, compare A and B under **Revision history**. A holds the batch. B isolates the disputed delivery. Leave B selected and choose **Download project**.
+4. Open a fresh host and choose **Open file**. Check that oil B is active. Return to the first application and find its pending note. Finish the wording, create a revision and check that the oil alternatives remain intact.
+
+For your own work choose **New project**, give it a name and choose **Create project**. Add models first or start with an application. **Download history** keeps one application. **Download project** includes the others, their shared drafts and source material. Keep that file private. Open it with the [assistant tools](code/executive/README.md) only when the whole project can be shared.
+
+## From a request to a proposed flow
+
+The [fourth application](../../examples/one-project/SOURCES.md#develop-the-fourth-application) develops Jim’s request to upgrade parts of Multiverse in parallel. Open the four-application project. In **Upgrade Multiverse in parallel**, start at **Compare both versions**. Choose **Changes**. Inspect the five proposed steps and the sources for each. Reopen revision 1 under **Revision history** to see the request before anyone chose a process. Return to revision 2 to compare the checks. The adoption question stays open.
+
 ## Return to work you delegated
 
 Open **Review** from Projects, or go to `#review`. The [conversation review](design/EXECUTIVE.md) opens on a proposal for the next Multiverse. Its second revision demonstrates a possible correction. The feedback in that example is illustrative.

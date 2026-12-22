@@ -185,6 +185,23 @@ label.mv-examples{margin:0 0 0 auto;min-width:0;position:relative;gap:10px;font-
 .mv-wording .mv-grid strong{font-size:13px;color:var(--pv-text)}
 .mv-wording .mv-grid>div+div strong{color:var(--accent-dark)}
 .mv-wording .mv-grid p{margin-top:5px;color:var(--ink)}
+.mv-compare{overflow-wrap:anywhere}
+.mv-delta,.mv-terms{border-top:1px solid var(--edge);margin-top:16px}
+.mv-delta h4{margin-right:5px;font-size:15px}
+.mv-delta code{font:12px/1.55 var(--mono);color:var(--pv-text)}
+.mv-delta h4 code{margin-left:6px}
+.mv-delta-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mv-delta-tags span{padding:3px 9px;color:var(--accent-dark);background:var(--soft);border-radius:12px;font-weight:600;font-size:12px}
+.mv-delta .mv-grid>div:only-child{grid-column:1/-1}
+.mv-pin{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin-top:8px}
+.mv-terms ul{list-style:none;padding:0;margin-top:8px}
+.mv-terms li{display:grid;grid-template-columns:minmax(125px,auto) minmax(0,1fr);gap:6px 14px;padding:9px 0;
+  border-bottom:1px solid var(--edge);line-height:1.55;font-size:14px}
+.mv-pin b,.mv-terms b{color:var(--accent-dark);font-weight:600;font-size:12px}
+@media(max-width:560px){
+  .mv-terms li{grid-template-columns:1fr}
+  .mv-delta .mv-grid>div{padding:11px 12px}
+}
 
 @media(max-width:435px){
   .mv-body:has(.pv-scenario) .mv-actions .btn{padding-inline:6px}

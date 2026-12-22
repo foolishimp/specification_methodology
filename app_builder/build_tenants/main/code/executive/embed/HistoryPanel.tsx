@@ -3,7 +3,7 @@ import {useState} from 'react'
 import type {History} from '../history.ts'
 import type {Packet,Review} from '../review.ts'
 import {handback} from '../ui/handback.ts'
-import {packet,type Send,type State} from './workspace.ts'
+import {currentBook,packet,workspace,type Send,type State} from './workspace.ts'
 
 function Lineage({history,previous,send,busy}:{history:History,previous:Packet['previous'],send:Send,busy:boolean}){
   const labels=new Map(history.reviews.map(r=>[r.id,r.brief.revision]))
@@ -72,7 +72,7 @@ function Guide({review}:{review:Review}){
 }
 
 export function HistoryPanel({s,send,close}:{s:State,send:Send,close:()=>void}){
-  const book=s.books[s.index],{review,previous}=packet(book),h=book.history
+  const book=currentBook(s),{review,previous}=packet(book),h=book.history
   return <section id="host-context" className="mh-context" aria-label="Host context">
     <div className="mh-label"><h2><Inbox/>Host context</h2>
       <button className="icon" aria-label="Close context" onClick={close}><X/></button>
@@ -81,7 +81,7 @@ export function HistoryPanel({s,send,close}:{s:State,send:Send,close:()=>void}){
       {h.pending?<Draft h={h} send={send} busy={!!s.command}/>:<Guide review={review}/>}
       <div className="mh-source">
         <h3>Before you leave</h3>
-        <p><strong>Download history</strong> to keep every branch, the shared note and draft wording.
+        <p><strong>{workspace(s)?'Download project':'Download history'}</strong> to keep every branch, the shared note and draft wording.
           Use <strong>Open file</strong> to resume or attach the JSON in your conversation.</p>
         <p>Local only. Nothing is sent to an assistant or Builder.</p>
       </div></>:<div className="mh-empty"><h3>Read only</h3>

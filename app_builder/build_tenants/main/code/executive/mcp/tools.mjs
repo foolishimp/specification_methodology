@@ -39,6 +39,32 @@ function describe(data,partial){
 
 export function reviewServer(session,html){
   const server=new McpServer({name:'multiverse',version:'1.0.0'})
+  const reviewSelection=z.strictObject({expected:id.optional(),...session.project?{app:text.optional()}:{}})
+  const cursor=reviewSelection.extend({step:text.nullable().optional()})
+  if(session.project){
+    server.registerTool('multiverse_project',{
+      description:'List the project applications and exact source revisions with their consumers. Use the application ID to read one proposal.',
+      inputSchema:z.strictObject({}),annotations:readOnly,
+      outputSchema:z.strictObject({id:text,name:text,active:text.nullable(),
+        applications:z.array(z.strictObject({id:text,title:text,revision:text,current:id})),
+        sources:z.array(z.strictObject({id:text,revision:text,title:text,owner:text,explicit:z.boolean(),
+          items:z.array(z.strictObject({id:text,title:text})),consumers:z.array(z.strictObject({app:text,id,revision:text}))}))})
+    },()=>{
+      const data=session.project()
+      return message(data,[data.name+' · '+(data.active??'No active application'),
+        ...data.applications.map(a=>a.title+' · '+a.id+' · '+a.revision+' · '+a.current),
+        ...data.sources.map(m=>m.title+' · '+m.id+' · '+m.revision+' · '+m.consumers.length+' uses')].join('\n'))
+    })
+    server.registerTool('multiverse_export',{
+      description:'Return the entire project including all applications, branches, sources and pending notes. Optionally select a reopening point. No files are written.',
+      inputSchema:cursor,annotations:readOnly,
+      outputSchema:z.strictObject({format:z.literal('multiverse.project/2'),id:text,name:text,active:text.nullable(),
+        applications:z.array(z.looseObject({current:id})),models:z.array(z.looseObject({id:text,revision:text}))})
+    },args=>{
+      const project=session.exportProject(args)
+      return message(project,'Save all structured content for '+project.name+' to keep the whole project. No file was written.')
+    })
+  }
   server.registerTool('multiverse_step',{
     description:'Read one proposed step by ID and inspect the exact evidence it cites.',
     inputSchema:z.strictObject({expected:id,step:text}),outputSchema:detail,annotations:readOnly
@@ -57,7 +83,7 @@ export function reviewServer(session,html){
   })
   server.registerTool('multiverse_history',{
     description:'Return a portable history for one proposal. Select an optional review ID and step. Keep structuredContent to resume after disconnect.',
-    inputSchema:z.strictObject({expected:id.optional(),step:text.nullable().optional()}),
+    inputSchema:cursor,
     outputSchema:z.strictObject({format:z.literal('multiverse.history/1'),reviews:z.array(z.looseObject({id})),
       current:id,step:text.nullable(),pending:Correction.nullable()}),annotations:readOnly
   },args=>{
@@ -85,10 +111,12 @@ export function reviewServer(session,html){
       else server.registerTool(name,config,handler)
     }
     view('multiverse_review','Read the selected proposal. Supply a full review ID to reopen a proposal in this session.',
-      z.strictObject({expected:id.optional()}),({expected})=>session.read(expected),readOnly)
+      reviewSelection,({expected,app})=>session.read(expected,app),readOnly)
     view('multiverse_propose','Propose one corrected step action or use step null to replace the whole proposal text. Keep multiverse_history before disconnecting.',
       z.strictObject({expected:id,step:text.nullable(),revision:text,feedback:text,action:text}),session.propose)
-    view('multiverse_create','Prepare a new proposal in memory. Empty steps are allowed. Only sources from the selected review are available.',
+    if(session.project)view('multiverse_revise','Develop the current application into a flow or revise it. Give the current review digest and full proposed brief including feedback. Keep the original request and open questions.',
+      z.strictObject({expected:id,brief:Brief}),session.revise)
+    view('multiverse_create','Prepare a new proposal in memory. Empty steps are allowed. Cite only sources from the selected project or review.',
       z.strictObject({brief:Brief}),session.create)
   }
   return server

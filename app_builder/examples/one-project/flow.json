@@ -1,0 +1,137 @@
+{
+  "id": "parallel-upgrades",
+  "revision": "2",
+  "title": "Upgrade Multiverse in parallel",
+  "request": "my main next step is to identify the parallel work streams, i want to parallelise this project, much of it is independent of other pieces",
+  "interpretation": "Give each work stream a change it can test alone. Check the handovers before bringing changes together in the next Multiverse.",
+  "outcome": "Bring an independently tested change back into a working Multiverse and show what it changes for the modeller.",
+  "questions": [
+    "Which changes should be adopted after comparison with the working version?"
+  ],
+  "constraints": [
+    "Keep the working version and its saved projects available during the trial.",
+    "A proposed change cannot answer an owner decision."
+  ],
+  "checks": [
+    "Reopen the same saved visit in both versions. Compare the selected item, focus and evidence.",
+    "Change one return target in a copy. Identify the first different visit and keep both traces.",
+    "A comparison starts no new work and leaves the original project intact."
+  ],
+  "proposal": "Try one navigation upgrade. Have the navigation and canvas teams prepare their parts separately, replay the same saved visit and return any difference for review.",
+  "steps": [
+    {
+      "id": "scope",
+      "title": "Choose a saved visit",
+      "kind": "human",
+      "owner": "Modeller",
+      "action": "Choose the visit to Missing evidence. State which item, keyboard focus and view Back should restore.",
+      "sources": [
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "A"
+        },
+        {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "obligation"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "Prepare the two changes",
+      "kind": "mixed",
+      "owner": "Navigation and canvas teams",
+      "action": "Navigation supplies the saved position and action. Canvas supplies named focus targets. Each team checks its part against the same example before they combine the changes.",
+      "sources": [
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "A"
+        },
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "B"
+        },
+        {
+          "model": "builder",
+          "revision": "1",
+          "item": "work"
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "Compare both versions",
+      "kind": "program",
+      "owner": "Replay component",
+      "action": "Replay the same inputs in the two versions without reissuing writes. Report the first different visit, selection or focus target and retain both traces.",
+      "sources": [
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "H"
+        },
+        {
+          "model": "calculus",
+          "revision": "1",
+          "item": "replay"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "proof"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Return the evidence",
+      "kind": "mixed",
+      "owner": "Executive and modeller",
+      "action": "Show the change next to the reported difficulty. Keep observations separate from interpretations and leave unresolved requirements visible.",
+      "sources": [
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "C"
+        },
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "E"
+        },
+        {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "I"
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Decide on the upgrade",
+      "kind": "human",
+      "owner": "Product owner",
+      "action": "Review the candidate and the earlier behaviour together. Decide separately whether to adopt the change, request another revision or keep the current version.",
+      "sources": [
+        {
+          "model": "builder",
+          "revision": "1",
+          "item": "owner"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "permission"
+        }
+      ]
+    }
+  ],
+  "feedback": "i want to organise the seperate flows have them deliver and upgrade their submodules of the poc",
+  "assumptions": [
+    "Navigation and canvas are the first pair to try. The other streams can work from the same agreed examples."
+  ]
+}

@@ -180,3 +180,58 @@ test('An invalid embedded packet never impersonates a demonstration',async t=>{
   await heading(p,packet.review.brief.title)
   assert.deepEqual(await download(p),packet)
 })
+
+// T-017 · Compare a first flow and a later revision without changing the original.
+for(const [width,theme] of [[1180,'light'],[320,'dark']]){
+  test('Proposed flow keeps step identities, exact pins and earlier obligations · '+width,async t=>{
+    const {exampleProject}=await import('../../../examples/one-project/example.mjs')
+    const {sources}=await import('../code/executive/project.ts')
+    const models=sources(await exampleProject()).map(s=>s.model)
+    const brief=async file=>JSON.parse(await readFile('../../examples/one-project/'+file+'.json','utf8'))
+    const original=await makeReview(await brief('requirement'),models)
+    const plan=await makeReview(await brief('flow'),models,original)
+    assert.equal(original.brief.steps.length,0)
+    const p=await open(t,await standalone(t,{review:plan,previous:original}),width,theme)
+    await enter(p,'Changes')
+    const region=p.getByRole('region',{name:'Flow changes'})
+    const rows=region.getByRole('article')
+    assert.equal(await rows.count(),5)
+    for(const [i,s] of plan.brief.steps.entries()){
+      const text=await rows.nth(i).innerText()
+      for(const value of ['Added step',s.title,s.id,s.owner,s.action,...s.sources.map(r=>r.model+' · Rev '+r.revision+' · '+r.item)])
+        assert.ok(text.includes(value),value)
+    }
+    await fit(p)
+    const b=plan.brief,[scope,split,replay,back,choose]=b.steps
+    const moved={...replay,kind:'mixed',owner:'Trial group',action:'Ask a modeller to compare both visits.',
+      sources:[{...replay.sources[0],revision:'2'},replay.sources[1]]}
+    const added={...split,id:'another-team',owner:'Second team'}
+    const extra={...models.find(m=>m.id==='workstreams'),revision:'2'}
+    const review=await makeReview({...b,revision:'trial',feedback:'Compare responsibilities.',
+      checks:[b.checks[0],'Inspect both visits.'],constraints:[b.constraints[1],'Keep the old recording.'],
+      steps:[moved,scope,added,back,choose]},[...models,extra],plan)
+    await upload(p,{review,previous:plan})
+    await p.getByText('Revision trial',{exact:false}).first().waitFor()
+    await enter(p,'Changes')
+    assert.equal(await rows.count(),4)
+    const motion=rows.filter({hasText:'Trial group'})
+    const text=await motion.innerText()
+    for(const value of ['Moved 3 → 1','Reassigned','Program','Human + program',replay.owner,replay.action,moved.action,
+      'workstreams · Rev 1 · H','workstreams · Rev 2 · H','stdo-ux · Rev 1 · proof'])
+      assert.ok(text.includes(value),value)
+    assert.equal(await motion.getByText('Source added').count(),1)
+    assert.equal(await motion.getByText('Source removed').count(),2)
+    const namesakes=rows.filter({hasText:split.title})
+    assert.equal(await namesakes.count(),2)
+    assert.match(await namesakes.filter({hasText:split.id}).innerText(),/Removed step/)
+    assert.match(await namesakes.filter({hasText:added.id}).innerText(),/Added step/)
+    const terms=p.getByRole('region',{name:'Checks and constraints'})
+    for(const value of [b.checks[1],b.checks[2],b.constraints[0]])
+      assert.match(await terms.getByRole('listitem').filter({hasText:value}).innerText(),/Removed/)
+    for(const value of [review.brief.checks[1],review.brief.constraints[1]])
+      assert.match(await terms.getByRole('listitem').filter({hasText:value}).innerText(),/Added/)
+    await fit(p)
+    await accessibility(t,p)
+    assert.deepEqual(await download(p),{review,previous:plan})
+  })
+}

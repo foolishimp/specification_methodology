@@ -30,9 +30,13 @@ Record the build, inputs, elapsed time, route, wrong turns, assistance, explanat
 
 This index connects selected cases to parts of the [requirements](../../../specification/requirements/README.md). The [capability map](../design/COVERAGE.md#requirements) records specific limits. Individual test attribution, full interactions, QA and STDO evaluation remain open. The disconnected runner alone cannot establish the private handoff result.
 
+For [several applications in one project](../FLOWS.md#keep-several-applications-together), try an empty project and a model before adding applications. Export with a draft on one application and a different application active. Restart without the old session. Check the original branches, selected steps, feedback, shared revision and open decisions. Try a conflicting model under the same pin. The open work must remain intact.
+
 | Cases | Observation | Requirements exercised in part |
 |---|---|---|
 | [Project data](projects-examples.test.ts), [navigation and files](projects.test.ts) | Exact revisions, missing inputs, drift, recovery and independent claims | REQ-MODEL-001, REQ-MODEL-003, REQ-MODEL-005, REQ-BUILD-003, REQ-UX-001 |
+| [Portable project](executive-project.test.ts), [browser transfer](executive-project.mjs), [assistant commands](executive-cli.mjs), [MCP](executive-mcp.mjs) | Per-application history, exact shared sources, selected project and scope of a correction | REQ-BUILD-003, REQ-MODEL-003, REQ-UX-001 |
+| [Structural revision](executive-mcp.mjs), [flow comparison](executive-view.mjs) | From zero steps to a mixed flow, compare owners, order, namesakes, changed pins and proposed withdrawals | REQ-FLOW-001, REQ-BUILD-003 |
 | [Host replay](projects-host.test.ts), [browser investigation](projects.mjs) | Ordered commands, uncertain saves, keyboard return, file transfer and narrow views | REQ-UX-001, REQ-UX-002, REQ-UX-003, REQ-UX-004, REQ-BUILD-003 |
 | [Editor](world-view.mjs), [saved worlds](world-host.mjs), [revision history](world-storage.test.ts) | Author, reopen and compare local models and drafts. Retain earlier results and keyboard focus | REQ-MODEL-001, REQ-MODEL-002, REQ-COMPOSE-006, REQ-FLOW-001, REQ-BUILD-003, REQ-UX-001, REQ-UX-003 |
 | [Measures](measure.test.ts), [dependencies](world.test.ts) | Validate model-specific units, missing ports and cycles | REQ-MODEL-005, REQ-FLOW-002, REQ-COMPOSE-001, REQ-COMPOSE-005 |

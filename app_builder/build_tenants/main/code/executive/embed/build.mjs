@@ -2,6 +2,8 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import {exampleProject} from '../../../../../examples/one-project/example.mjs'
+import {verifyWorkspace} from '../project.ts'
 import {examples} from '../mcp/demo.mjs'
 
 async function bundle(entry,styles,font,example){
@@ -13,7 +15,7 @@ async function bundle(entry,styles,font,example){
     .map(path=>readFile('code/'+path+'.css','utf8')))).join('\n')
   const id=createHash('sha256').update(script).update(css).update(font,'base64').digest('hex').slice(0,12)
   const data=example?'<script id="mv-demo" type="application/octet-stream">'+
-    Buffer.from(JSON.stringify(example)).toString('base64')+'</script>':''
+    Buffer.from(JSON.stringify(example)).toString('base64')+'</script><script id="mv-project" type="application/octet-stream"></script>':''
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="multiverse-build" content="${id}">
@@ -28,7 +30,7 @@ export async function embeddedReview(font){
   const resource=await bundle('app',['projects/projects','projects/play/style',
     'projects/feedback/style','projects/compare/style','executive/ui/style','executive/map/style'],font)
   await writeFile('dist/review.html',resource)
-  const html=await bundle('host',[],font,{resource,results:await examples()})
+  const html=await bundle('host',['executive/embed/projects'],font,{resource,results:await examples(),example:await verifyWorkspace(await exampleProject())})
   await writeFile('dist/embed.html',html)
   return html
 }

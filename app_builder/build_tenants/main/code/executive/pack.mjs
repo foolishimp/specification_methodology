@@ -4,7 +4,7 @@ import {lstatSync,mkdirSync,readFileSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import catalogue from '../projects/starters/files.mjs'
-import {checkKit,hash,json,readJson,template,writeNew} from './files.mjs'
+import {checkKit,hash,json,projectTemplate,readJson,template,writeNew} from './files.mjs'
 
 const main=fileURLToPath(new URL('../../',import.meta.url))
 const briefs=join(main,'../../examples/briefs')
@@ -21,8 +21,8 @@ const adapter={name:'intake-verifier',setup(bundler){
 
 export async function pack(out){
   const {html,build:buildId}=template(join(main,'dist/index.html'))
-  const kit={'index.html':html}
-  for(const name of ['review.html','embed.html'])kit[name]=readFileSync(join(main,'dist',name))
+  const kit={'index.html':html,'review.html':readFileSync(join(main,'dist/review.html')),
+    'embed.html':projectTemplate(join(main,'dist/embed.html')).html}
   for(const name of ['review.json','receipt.json','ticket.md']){
     kit['embedding/'+name]=readFileSync(join(main,'../../examples/embedding',name))
   }

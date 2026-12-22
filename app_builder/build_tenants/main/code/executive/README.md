@@ -6,7 +6,7 @@ Use the [conversation guide](SKILL.md) with an existing assistant or run the loc
 
 Open `embed.html` to try the supplied examples in a local reference host. The examples use previously obtained SDK results. Choose **Open file** to review your own history or packet. Use **Download history** to keep work before you close or reload. The host cannot contact Builder.
 
-For an interactive connection, point a host that supports local stdio MCP servers at the packed `mcp.mjs`. The operator chooses one packet or history at launch. For example, adapt this configuration locally to the host's format.
+For an interactive connection, point a host that supports local stdio MCP servers at the packed `mcp.mjs`. The operator chooses one project, history or packet at launch. For example, adapt this configuration locally to the host's format.
 
 ```json
 {
@@ -20,13 +20,35 @@ For an interactive connection, point a host that supports local stdio MCP server
 ```
 
 - `--sample` selects the earlier Multiverse proposal with its recorded backlog observation. Use Node 22.18 or later. From a development copy, the equivalent command after building is `node code/executive/mcp/server.mjs --sample`.
+- To continue a project, launch with `--project /absolute/path/project.json`. Add `--expect-project SHA256` to bind the whole file and optionally `--app ID` to open one application. Use `multiverse_project` for the list of applications and the owners, consumers and items of each source revision. A recorded intake requires a separate matching `--receipt` and `--ticket`.
 - To select your own review, replace `--sample` with `--packet /absolute/path/review.json`. Add `--expect FULL_ID` to require a particular digest. Only supply `--receipt RECEIPT.json --ticket TICKET.md` together for the recorded intake of that review. A mismatch stops the connection. The selected review includes its cited publications and any preceding review. Share it only with a permitted host.
 - Use `--history /absolute/path/history.json` for a proposal with alternatives. Add `--expect-history SHA256` to check the entire file and `--expect FULL_ID` to check its current review. A separately supplied receipt and ticket can refer to any exact review retained there.
 - Call `multiverse_review` with `{}`. A compatible host can display the proposal. Other clients get text and structured data. Ask to inspect a named step, such as `embed`, and check its evidence. The display shares a note only when requested. The host decides what it can retain.
-- Use `multiverse_propose` to correct one step or the proposal text. Give the chosen parent’s full `expected` digest, the step ID or JSON `null` in `step`, the person's `feedback`, the replacement `action` and a new `revision` string. Invoke `multiverse_review` with the returned digest as `expected` to revisit the copy. Omitting it opens the review selected at launch. The Builder observation stays on its own review.
-- Before disconnecting, call `multiverse_history` with the desired review ID in `expected` and, optionally, the step ID in `step`. Save its entire `structuredContent` as a private JSON file. It includes all known alternatives for that proposal, their sources and any pending note. The server keeps work only in memory.
+- Use `multiverse_propose` to correct one step or the proposal text. Give the chosen parent’s full `expected` digest, the step ID or JSON `null` in `step`, the person's `feedback`, the replacement `action` and a new `revision` string. Invoke `multiverse_review` with the returned digest as `expected` to revisit the copy. Omitting it opens the current application in a project or the review selected at launch. The Builder observation stays on its own review.
+- In a project session, call `multiverse_review` with an `app` ID to inspect one application. Give `multiverse_create` a first `brief`, even if `steps` is empty. For structural changes, call `multiverse_revise` with the current `expected` digest and the complete replacement `brief`. The original request and open questions remain. Use **Changes** to compare earlier checks, constraints and responsibilities. If another revision is current, read it before proposing more work.
+- To resume the whole project, call `multiverse_export` with optional `app`, review `expected` and `step`. Save its entire `structuredContent` as JSON. It includes all the applications and their unfinished shared notes. The server has no file-writing tool.
+- To keep just one application before disconnecting, call `multiverse_history` with the desired review ID in `expected` and, optionally, the step ID in `step`. Save its entire `structuredContent` as a private JSON file. It includes all known alternatives for that proposal, their sources and any pending note. The server keeps work only in memory.
 
 The tools exchange data over the process's input and output. No account, network service or global installation is included. No client tool can select a file path, submit work or issue an owner answer.
+
+## Keep a project
+
+A `multiverse.project/2` file holds complete proposal histories, their pinned publications and any separate `multiverse.model/1` files you add. Empty projects and projects with only world models are valid. The Projects shelf’s older `multiverse.project/1` is a separate record of a visit. It does not contain the source models.
+
+To begin with one application, run these commands from the kit.
+
+```sh
+work=$(mktemp -d)
+node proxy.mjs create --starter oil-app --brief briefs/oil.json --out "$work/oil"
+node proxy.mjs compose --name "My project" --history "$work/oil/history.json" --out "$work/start"
+node proxy.mjs resume --project "$work/start/project.json"
+```
+
+- To start empty, omit `--history`. Repeat `--history FILE` for applications and `--models FILE` for one or more native publications in each file. A review packet is usable only if it includes all its ancestors. Give `--id ID` to select a reproducible project identity when creating it. Otherwise the tool generates a fresh ID. `--active APP` chooses an application by its brief ID.
+- Keep the file digest reported as `projectSha256`. For an existing project use `compose --project FILE --expect-project SHA256` with the additions or new `--name` and a fresh `--out` directory. A file digest covers all applications, their selections and drafts. It establishes no authority or currentness outside the supplied material.
+- Use `catalog`, `search` or `inspect` with `--project FILE` to explore the available publications. Use `resume --project FILE --app APP` to open one proposal. Use `create --project FILE --expect-project SHA256 --brief FILE --out NEW_DIRECTORY` to add a requirement. Cite only existing project sources.
+- Use `correct --project FILE --expect-project SHA256 --app APP --expect FULL_ID --correction REPLY.json --out NEW_DIRECTORY` for a scoped change. See the [reply format](#resume-a-history) below. To develop the whole flow use `revise` with the same options and `--brief REVISED.json` in place of `--correction`. The revised brief must retain the exact request, application ID and open questions. Give the person's feedback and a fresh revision. Resolve any pending note separately. Earlier obligations stay in their original reviews. Every successful command writes a complete new project to `NEW_DIRECTORY/project.json`.
+- `present --project FILE --expect-project SHA256 --out NEW_DIRECTORY` creates one standalone `index.html` with every application, source and shared draft. Share the page only with permitted readers. **Download project** keeps later changes. For a page limited to one selected application, use `render --project FILE --app APP --out NEW_DIRECTORY` and share only its `index.html`. Neither command opens a browser or submits work.
 
 ## Resume a history
 

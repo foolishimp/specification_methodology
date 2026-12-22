@@ -1,0 +1,82 @@
+{
+  "id": "one-project",
+  "revision": "1",
+  "title": "Keep applications in one project",
+  "request": "i think Multiverse needs its own project format to retain a project state, that may contain multiple world models and apps within a project",
+  "interpretation": "Let a modeller and the Executive carry several application proposals and their world models together. Resume the exact branch of each application in the next session.",
+  "outcome": "Open one project file after an interruption. Find a shared source, revise one application and see that the others are intact.",
+  "assumptions": [
+    "A project can start empty, contain models alone or include several application proposals.",
+    "The operator can choose which file to keep and who may inspect its contents."
+  ],
+  "questions": [
+    "Which proposed changes, if any, should the owner adopt?"
+  ],
+  "constraints": [
+    "Retain the original request, complete branches, selected step, shared note and draft wording for each application.",
+    "Resolve each source revision exactly. Sharing a source leaves ownership and decisions with their original owners.",
+    "Keep work local until explicitly exported. Opening a project cannot submit a ticket, start work or grant approval."
+  ],
+  "checks": [
+    "Open an empty project, a project containing one world model and a project with several applications.",
+    "Find the same pinned evidence in two proposals and distinguish a separate revision.",
+    "Correct one step. Reopen the project in a fresh browser and assistant session and compare every other application with its original.",
+    "Reject a conflicting source, a stale correction and a damaged branch without losing the open work."
+  ],
+  "proposal": "Add a portable Multiverse project that holds world models and application histories. Let the modeller inspect shared evidence and resume a chosen application without disturbing the others.",
+  "steps": [
+    {
+      "id": "collect",
+      "title": "Choose what belongs together",
+      "kind": "human",
+      "owner": "Modeller",
+      "action": "Name the project. Choose the existing world models and application histories to include.",
+      "sources": [
+        {"model": "multiverse", "revision": "1", "item": "obligation"}
+      ]
+    },
+    {
+      "id": "inspect",
+      "title": "Follow a shared source",
+      "kind": "mixed",
+      "owner": "Modeller and Multiverse",
+      "action": "Check the exact source revision each application uses. Inspect its evidence and return to the selected application.",
+      "sources": [
+        {"model": "stdo-ux", "revision": "1", "item": "effects"},
+        {"model": "calculus", "revision": "1", "item": "update"}
+      ]
+    },
+    {
+      "id": "correct",
+      "title": "Revise one application",
+      "kind": "mixed",
+      "owner": "Modeller and Executive",
+      "action": "Select the application and branch before proposing a correction. Retain the note and keep earlier alternatives available.",
+      "sources": [
+        {"model": "builder", "revision": "1", "item": "owner"},
+        {"model": "stdo-ux", "revision": "1", "item": "permission"}
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Keep a project copy",
+      "kind": "mixed",
+      "owner": "Modeller and Multiverse",
+      "action": "On request, export all application histories, sources, selections and shared drafts into one private file.",
+      "sources": [
+        {"model": "multiverse", "revision": "1", "item": "save"}
+      ]
+    },
+    {
+      "id": "resume",
+      "title": "Resume after an interruption",
+      "kind": "program",
+      "owner": "Multiverse",
+      "action": "Verify the supplied file before replacing the open project. Restore the active application and each earlier selection. Leave unresolved decisions open.",
+      "sources": [
+        {"model": "multiverse-computation", "revision": "1", "item": "previous"},
+        {"model": "stdo-ux", "revision": "1", "item": "receipt"}
+      ]
+    }
+  ]
+}

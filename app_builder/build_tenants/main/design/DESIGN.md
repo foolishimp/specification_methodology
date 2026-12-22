@@ -31,6 +31,8 @@ The [next build](../../../specification/GOALS.md#next-build-priority) starts wit
 
 On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record.
 
+The [portable proposal project](ONE_PROJECT.md) implements a limited slice of this design for the reference host and assistant. It carries complete application histories and exact source models, including models added before an application exists. The earlier browser library below keeps its own saved views.
+
 ### Projects in World Builder
 
 **T-001 candidate.** The [first pass](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) uses the installed UX profile and the [existing stack](#architectural-decision) for an offline investigation. Projects reads examples and [imported data](../code/README.md#import-a-model). World editing, simulation and application drafts remain separate. Evaluation is open. No exemption applies.

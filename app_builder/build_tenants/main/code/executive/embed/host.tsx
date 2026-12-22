@@ -2,17 +2,19 @@
 import {AppBridge,PostMessageTransport} from '@modelcontextprotocol/ext-apps/app-bridge'
 import {useLayoutEffect,useReducer,useRef,useState,type RefObject} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ChevronDown,Download,FolderOpen,Layers3,Moon,PanelRight,Sun} from 'lucide-react'
+import {ArrowLeft,ChevronDown,Download,Folders,Layers3,Moon,PanelRight,Sun} from 'lucide-react'
 import {cursorKey,cursorRequest,handback,type Correction} from '../ui/handback.ts'
+import {ProjectHub,PickFile} from './ProjectHub.tsx'
+import {verifyWorkspace,type Workspace} from '../project.ts'
 import type {Packet} from '../review.ts'
 import {HistoryPanel} from './HistoryPanel.tsx'
-import {accepts,openBook,packet,update,type State} from './workspace.ts'
+import {accepts,appLabel,currentBook,openBook,packet,update,workspace,type State} from './workspace.ts'
 import {run} from './transfer.ts'
 
 type Result=Parameters<AppBridge['sendToolResult']>[0]&{structuredContent:{packet:Packet}}
 type Theme='light'|'dark'
 const bytes=Uint8Array.from(atob(document.getElementById('mv-demo')!.textContent!),c=>c.charCodeAt(0))
-const {resource,results}:{resource:string,results:Result[]}=JSON.parse(new TextDecoder().decode(bytes))
+const {resource,results,example}:{resource:string,results:Result[],example:Workspace}=JSON.parse(new TextDecoder().decode(bytes))
 
 // Only the selected review crosses into the frame. Look up any receipt by full digest.
 // A new selection gets a new transport. Theme and draft changes keep the existing one.
@@ -23,7 +25,7 @@ function Pane({s,theme,frame,receive}:{s:State,theme:Theme,frame:RefObject<HTMLI
   useLayoutEffect(()=>{accept.current=receive})
   useLayoutEffect(()=>{
     const el=frame.current!,target=el.contentWindow!
-    const book=s.books[s.index],p=packet(book),{review}=p
+    const book=currentBook(s),p=packet(book),{review}=p
     const original=results.find(r=>r.structuredContent.packet.review.id===review.id)
     const output=original??{content:[{type:'text' as const,text:review.brief.title}],
       structuredContent:{id:review.id,packet:p,intake:{status:'unavailable',review:review.id,revision:review.brief.revision}}}
@@ -53,7 +55,7 @@ function Pane({s,theme,frame,receive}:{s:State,theme:Theme,frame:RefObject<HTMLI
   useLayoutEffect(()=>{bridge.current?.setHostContext({theme,displayMode:'inline'})},[theme])
   return <div className="mh-frame">
     <div className="mh-bar">
-      <Layers3/><strong>Multiverse</strong><span>{s.index<results.length?'Local example':'Opened file'}</span>
+      <Layers3/><strong>Multiverse</strong><span>{workspace(s)?.name??(s.index<results.length?'Local example':'Opened file')}</span>
       <small className={'mh-'+phase} role="status">
         {phase==='connecting'?'Connecting…':phase==='connected'?'Connected':'Connection failed'}
       </small>
@@ -62,12 +64,21 @@ function Pane({s,theme,frame,receive}:{s:State,theme:Theme,frame:RefObject<HTMLI
   </div>
 }
 
-function Host({initial}:{initial:State}){
+function Host({initial,sample}:{initial:State,sample:Workspace}){
   const [s,send]=useReducer(update,initial)
   const [theme,paint]=useState<Theme>(()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
-  const frame=useRef<HTMLIFrameElement>(null),file=useRef<HTMLInputElement>(null),toggle=useRef<HTMLButtonElement>(null)
-  const {command}=s,book=s.books[s.index],h=book.history
+  const frame=useRef<HTMLIFrameElement>(null),toggle=useRef<HTMLButtonElement>(null)
+  const {command}=s,book=currentBook(s),h=book.history
+  const w=workspace(s),gallery=s.hub==='projects'
   const id=s.index+'-'+packet(book).review.id
+  const entering=useRef(false)
+  useLayoutEffect(()=>{
+    if(s.hub)entering.current=true
+    else if(entering.current){
+      document.querySelector<HTMLSelectElement>('.mh-head select')?.focus()
+      entering.current=false
+    }
+  },[s.hub])
   useLayoutEffect(()=>{document.documentElement.dataset.theme=theme},[theme])
   useLayoutEffect(()=>{if(command)void run(command,frame.current?.contentWindow??null,send)},[command])
   function receive(note:Correction){
@@ -79,43 +90,64 @@ function Host({initial}:{initial:State}){
     send({type:'received',note})
   }
   const close=()=>{send({type:'panel',open:false});toggle.current?.focus()}
+  const download=<button className="btn primary" disabled={!!command||(!h&&!w)}
+    onClick={()=>send({type:w?'export':'download'})}>
+    <Download/>{w?'Download project':'Download history'}
+  </button>
   return <>
-    <header className="mh-head">
+    <header className={'mh-head'+(s.hub?' mp-head':' mp-edit')}>
       <span className="mh-icon"><PanelRight/></span>
       <h1>Assistant workspace</h1>
-      <label>Review in host
-        <select value={s.index} disabled={!!command} onChange={e=>send({type:'book',index:Number(e.currentTarget.value)})}>
-          {s.books.map((b,i)=><option key={i} value={i}>
-            {i>=results.length?'File '+(i-results.length+1)+' · ':''}{packet(b).review.brief.title}
-          </option>)}
-        </select><ChevronDown aria-hidden="true"/>
-      </label>
-      <input type="file" accept=".json,application/json" ref={file} hidden aria-label="Review or history JSON"
-        onChange={e=>{
-          const selected=e.currentTarget.files?.[0]
-          e.currentTarget.value=''
-          if(selected)send({type:'read',file:selected})
-        }}/>
-      <button className="btn" disabled={!!command} onClick={()=>file.current?.click()}
-        title="Open history.json or review.json"><FolderOpen/>Open file</button>
-      <button className="btn primary" disabled={!!command||!h} onClick={()=>send({type:'download'})}>
-        <Download/>Download history
-      </button>
+      {s.hub?<><button className="btn" onClick={()=>send({type:'reviews'})} disabled={!!command}>
+        <ArrowLeft/>Reviews</button><PickFile s={s} send={send}/>{!gallery&&download}</>:<>
+        <button className="btn mp-projects" disabled={!!command} onClick={()=>send({type:'projects'})}>
+          <Folders/>Projects</button>
+        {w?<label>Application
+          <select aria-label="Application" value={w.active!} disabled={!!command} onChange={e=>send({type:'app',id:e.currentTarget.value})}>
+            {w.applications.map(history=>{
+              const {brief}=packet({history}).review
+              return <option key={brief.id} value={brief.id}>{appLabel(w,brief)}</option>
+            })}
+          </select><ChevronDown aria-hidden="true"/>
+        </label>:<>
+          <label>Review in host
+            <select value={s.index} disabled={!!command} onChange={e=>send({type:'book',index:Number(e.currentTarget.value)})}>
+              {s.books.map((b,i)=><option key={i} value={i}>
+                {i>=results.length?'File '+(i-results.length+1)+' · ':''}{packet(b).review.brief.title}
+              </option>)}
+            </select><ChevronDown aria-hidden="true"/>
+          </label>
+          <PickFile s={s} send={send}/>
+        </>}
+        {download}
+      </>}
       <button className="icon" aria-label="Dark mode" aria-pressed={theme==='dark'}
         onClick={()=>paint(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</button>
     </header>
     {(s.error||s.status)&&<p className="mh-message" role={s.error?'alert':'status'}>{s.error||s.status}</p>}
-    <main><div className={'mh-workspace'+(s.panel?' mh-open':'')}>
+    {s.hub?<ProjectHub s={s} send={send} example={sample}/>:<main><div className={'mh-workspace'+(s.panel?' mh-open':'')}>
       <Pane key={id} frame={frame} s={s} theme={theme} receive={receive}/>
       <button className="mh-toggle" aria-expanded={s.panel} aria-controls="host-context" ref={toggle}
         onClick={()=>s.panel?close():send({type:'panel',open:true})}>
         <PanelRight/>Host context <span role="status">{h?.pending?'Draft ready':'Revision '+packet(book).review.brief.revision}</span>
       </button>
       <HistoryPanel s={s} send={send} close={close} key={"panel-"+id}/>
-    </div></main>
+    </div></main>}
   </>
 }
 const root=createRoot(document.getElementById('root')!)
-Promise.all(results.map(r=>openBook(r.structuredContent.packet))).then(
-  books=>root.render(<Host initial={{books,index:0,panel:false,view:'resume'}}/>),
-  ()=>root.render(<p role="alert">The local examples could not be verified.</p>))
+async function start(){
+  document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+  const [books,sample]=await Promise.all([Promise.all(results.map(r=>openBook(r.structuredContent.packet))),verifyWorkspace(example)])
+  const initial:State={books,index:0,panel:false,view:'resume',projects:[]}
+  const encoded=document.getElementById('mv-project')!.textContent
+  let state=initial
+  if(encoded){
+    const data=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+    const project=await verifyWorkspace(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data)))
+    state=update(initial,{type:'example',project})
+    if(project.active)state=update(state,{type:'app',id:project.active})
+  }else if(location.hash==='#project')state=update(initial,{type:'example',project:sample})
+  root.render(<Host sample={sample} initial={state}/>)
+}
+start().catch(()=>root.render(<p role="alert">Could not verify the enclosed project or its examples. Ask for a complete copy.</p>))

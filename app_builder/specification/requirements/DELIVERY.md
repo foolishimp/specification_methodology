@@ -74,6 +74,8 @@ Save and reopen an empty or populated [Multiverse project](../PRODUCT.md#multive
 
 For one [conversational proposal](../PRODUCT.md#authoring-by-conversation), explicitly export its history and reopen it in a fresh host or assistant session. Recover every branch, the selected revision and step, any pending correction and the original request without chat history. Refuse a broken parent link, conflicting revision or correction for a different selection. Preserve the open work on refusal. Inspection alone writes no history.
 
+Carry several application histories and independently selected world models in one portable project. Identify the active application and retain each application’s own selection and shared draft. From a model revision, find the applications and revisions that use it. Correct one proposal, reopen the project on another host and check that every other history and source remains intact.
+
 Check the format version and referenced revisions before relying on them. Explain an unsupported version and preserve the original. If a reference is missing, show the affected uses, withhold dependent results and keep verified independent work readable. Never substitute a newer revision. Restore access to the exact reference and recheck it before use.
 
 On opening or rebinding a project, verify its Product, configured workflows and tool identities before offering writes. Expose unavailable or drifting bindings and allow inspection of retained records. Keep local provenance for model and application changes, run traces, requests, decisions and failures. Show which records refer to retired revisions. A user can archive a project without losing those links. Reinstallation cannot replay earlier writes.

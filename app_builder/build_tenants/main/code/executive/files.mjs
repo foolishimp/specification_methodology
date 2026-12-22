@@ -4,18 +4,26 @@ import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {proposalText,verifyPacket} from './review.ts'
 import {startHistory,verifyHistory} from './history.ts'
+import {projectIndex,verifyWorkspace} from './project.ts'
 
 export const json=value=>JSON.stringify(value,null,2)+'\n'
 export const hash=value=>createHash('sha256').update(value).digest('hex')
 export const readJson=path=>JSON.parse(readFileSync(path,'utf8'))
 const marker='<script id="mv-review" type="application/octet-stream"></script>'
 
-export function template(path){
+const projectMarker='<script id="mv-project" type="application/octet-stream"></script>'
+export function template(path,slot=marker){
   const html=readFileSync(path,'utf8')
   const build=html.match(/<meta name="multiverse-build" content="([0-9a-f]{12})">/)?.[1]
-  if(!build||html.split(marker).length!==2||html.includes('<meta name="stdo-handoff"'))
-    throw Error('Expected a disconnected Multiverse template with one empty review marker.')
+  if(!build||html.split(slot).length!==2||html.includes('<meta name="stdo-handoff"')||!html.includes("default-src 'none'"))
+    throw Error('Expected a disconnected Multiverse template with one empty marker.')
   return {html,build}
+}
+
+export function projectTemplate(path){
+  const page=template(path,projectMarker)
+  if(page.html.split('id="mv-project"').length!==2)throw Error('Ambiguous project payload.')
+  return page
 }
 
 // Exclusivity applies even when repeating a command after a lost response.
@@ -37,6 +45,13 @@ export function writeNew(out,files){
 }
 
 const encode=packet=>Buffer.from(JSON.stringify(packet)).toString('base64')
+export function present({workspace,projectSha256},out,source){
+  const {html,build}=projectTemplate(source)
+  const payload=projectMarker.replace('</script>',encode(workspace)+'</script>')
+  const page=html.replace(projectMarker,()=>payload)
+  const directory=writeNew(out,{'index.html':page})
+  return {directory,page:pathToFileURL(join(directory,'index.html')).href,build,projectSha256,htmlSha256:hash(page)}
+}
 function records(packet){
   const {review}=packet
   return {'review.json':json(packet),'brief.json':json(review.brief),'models.json':json(review.models),
@@ -53,12 +68,29 @@ export function render(packet,out,source,history){
 }
 
 // The raw digest covers draft, cursor and siblings too. Check the same bytes we parse.
+function checkedFile(path,name,expected){
+  const body=readFileSync(lstatSync(path).isDirectory()?join(path,name):path)
+  const digest=hash(body)
+  if(expected!==undefined&&expected!==digest)throw Error('The file changed. Reopen it before correcting.')
+  return {digest,value:JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(body))}
+}
 export async function readHistory(path,expected){
-  const body=readFileSync(lstatSync(path).isDirectory()?join(path,'history.json'):path)
-  const historySha256=hash(body)
-  if(expected!==undefined&&expected!==historySha256)throw Error('History file changed. Reopen it before correcting.')
-  const history=await verifyHistory(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(body)))
-  return {history,historySha256}
+  const {digest,value}=checkedFile(path,'history.json',expected)
+  return {history:await verifyHistory(value),historySha256:digest}
+}
+export async function readApplication(path){
+  const {value}=checkedFile(path,'history.json')
+  return value?.format==='multiverse.history/1'?verifyHistory(value):startHistory(value)
+}
+export async function readProject(path,expected){
+  const {digest,value}=checkedFile(path,'project.json',expected)
+  return {workspace:await verifyWorkspace(value),projectSha256:digest}
+}
+export async function writeProject(out,workspace){
+  const verified=await verifyWorkspace(workspace)
+  const body=json(verified)
+  const dir=writeNew(out,{'project.json':body})
+  return {project:join(dir,'project.json'),projectSha256:hash(body),workspace:projectIndex(verified)}
 }
 
 // Only a supplied directory opts in to its history. An explicitly named

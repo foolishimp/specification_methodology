@@ -9,6 +9,7 @@ import type {Embedding} from './handback.ts'
 import {compareReviews,proposalText,type Brief,type Packet,type Review} from '../review.ts'
 import {ReviewMap} from '../map/ReviewMap.tsx'
 import {ReviewNote} from './ReviewNote.tsx'
+import {FlowChanges} from './FlowChanges.tsx'
 
 type Step=Brief['steps'][number]
 type Section='Overview'|'Flow and sources'|'Changes'|'Builder proposal'
@@ -116,24 +117,19 @@ function Flow({review,selected,send}:{review:Review,selected:number,send:Send}){
 }
 function Changes({review,previous}:{review:Review,previous:Review}){
   const changes=compareReviews(previous,review)
-  const wording=review.brief.steps.flatMap(step=>{
-    const before=previous.brief.steps.find(s=>s.id===step.id)
-    return !before||before.action===step.action?[]:[{title:step.title,id:step.id,before:before.action,after:step.action}]
-  })
-  if(previous.brief.proposal!==review.brief.proposal)wording.push({title:'Whole proposal',id:'',
-    before:previous.brief.proposal,after:review.brief.proposal})
   return <section className="mv-compare">
     <div className="mv-card">
       <h2><GitCompareArrows/>Revision {previous.brief.revision} → {review.brief.revision}</h2>
       <p>{review.brief.feedback}</p>
-      {wording.map(w=><section className="mv-wording" key={w.id}>
-        <h3>{w.title}{w.id&&' · '+w.id}</h3>
+      {changes.length?<details><summary>Change summary</summary><Lines values={changes}/></details>:<p>No change to the proposal.</p>}
+      <FlowChanges previous={previous.brief} proposed={review.brief} roles={roles}/>
+      {previous.brief.proposal!==review.brief.proposal&&<section className="mv-wording">
+        <h3>Whole proposal</h3>
         <div className="mv-grid">
-          <div><strong>Previous wording</strong><p>{w.before}</p></div>
-          <div><strong>Proposed wording</strong><p>{w.after}</p></div>
+          <div><strong>Previous wording</strong><p>{previous.brief.proposal}</p></div>
+          <div><strong>Proposed wording</strong><p>{review.brief.proposal}</p></div>
         </div>
-      </section>)}
-      {changes.length?<Lines values={changes}/>:<p>No change to the proposal.</p>}
+      </section>}
     </div>
     <div className="mv-grid">
       {[previous,review].map(r=><section className="mv-card" key={r.id}>

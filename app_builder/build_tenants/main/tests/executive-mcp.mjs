@@ -200,3 +200,130 @@ test('A partial pair is still readable and cannot impersonate a complete history
   assert.deepEqual((await get(next,'review')).packet,c.packet)
   assert.ok((await call(next,'history')).isError)
 })
+
+test('A selected project scopes review data, can create against a named world and exports all applications on request',async t=>{
+  const {exampleProject}=await import('../../../examples/one-project/example.mjs')
+  const {verifyWorkspace,addModels}=await import('../code/executive/project.ts')
+  const {createHash}=await import('node:crypto')
+  const dir=scratch(t)
+  const extra={format:'multiverse.model/1',id:'orchard',revision:'8',title:'Garden',owner:'Trust',summary:'Grass',links:[],
+    items:[{id:'pear',title:'Pears',kind:'Produce',basis:'observed',summary:'A productive orchard.',evidence:[]}]}
+  const project=await addModels(await exampleProject(),extra)
+  const oil=project.applications[2]
+  const pending={expected:oil.current,step:'adjust',revision:'C',feedback:'Private oil question.',action:'Inspect the line.'}
+  oil.pending=pending
+  const file=JSON.stringify(project)
+  const sha=createHash('sha256').update(file).digest('hex')
+  writeFileSync(join(dir,'review-project.json'),file)
+  const args=['--project','review-project.json','--expect-project',sha,
+    '--receipt',join(sample,'receipt.json'),'--ticket',join(sample,'ticket.md')]
+  const client=await open(t,dir,args,apps)
+  const index=await get(client,'project')
+  assert.equal(index.id,project.id)
+  assert.equal(index.active,project.active)
+  assert.equal(index.applications.length,3)
+  assert.ok(index.sources.some(s=>s.consumers.length>=2))
+  assert.ok(!JSON.stringify(index).includes(pending.feedback))
+  assert.deepEqual(await get(client,'export'),project)
+  const active=await get(client,'review')
+  assert.equal(active.id,project.applications[0].current)
+  assert.ok(!JSON.stringify(active).includes(oil.current))
+  assert.ok(!JSON.stringify(active).includes(pending.feedback))
+  assert.ok(!JSON.stringify(active).includes(extra.items[0].summary))
+  assert.deepEqual((await get(client,'review',{app:'embed-review'})).intake.ticket,receipt.ticket)
+  assert.equal(active.intake.status,'unavailable')
+  const oilId=oil.reviews[0].brief.id
+  assert.deepEqual(await get(client,'history',{app:oilId}),oil)
+  assert.ok((await call(client,'review',{app:oilId,expected})).isError)
+  assert.ok((await call(client,'export',{app:'no-such-app'})).isError)
+  assert.ok((await call(client,'export',{path:'elsewhere'})).isError)
+  const edit={expected,step:'embed',revision:'2',feedback:'Second option.',action:'Offer an alternative.'}
+  const next=await get(client,'propose',edit)
+  assert.equal(next.intake.status,'unavailable')
+  assert.equal((await get(client,'review',{app:'embed-review'})).id,next.id)
+  const brief={id:'visitor',revision:'1',title:'Visit',request:'Can we pick?',interpretation:'Ask the owner.',
+    outcome:'A decision',proposal:'Verify permission.',questions:['Who can agree?'],checks:[],constraints:[],
+    steps:[{id:'collect',title:'Harvest',owner:'Trust',kind:'human',action:'Ask the gardener.',
+      sources:[{model:extra.id,revision:extra.revision,item:'pear'}]}]}
+  const fresh=await get(client,'create',{brief})
+  assert.deepEqual(fresh.packet.review.models.slice(1),[extra])
+  assert.equal(fresh.intake.status,'unavailable')
+  assert.ok((await call(client,'create',{brief})).isError)
+  const selected=await get(client,'export',{app:'visitor',step:'collect'})
+  const saved=await verifyWorkspace(selected)
+  assert.equal(saved.active,'visitor')
+  assert.equal(saved.applications[3].step,'collect')
+  assert.deepEqual(saved.applications[0],project.applications[0])
+  assert.deepEqual(saved.applications[2],oil)
+  assert.equal(saved.applications[1].current,next.id)
+  assert.deepEqual(saved.models,project.models)
+  assert.ok(!JSON.stringify(saved).includes(receipt.ticket.path))
+  assert.deepEqual(readdirSync(dir),['review-project.json'])
+  assert.equal(read(join(dir,'review-project.json')),file)
+  writeFileSync(join(dir,'export.json'),JSON.stringify(saved))
+  const after=await open(t,dir,['--project','export.json','--expect',fresh.id])
+  assert.equal((await get(after,'review')).id,fresh.id)
+  assert.equal((await get(after,'builder_status',{expected})).status,'unavailable')
+  assert.deepEqual((await get(after,'step',{expected:fresh.id,step:'collect'})).sourceDetails[0].ref,brief.steps[0].sources[0])
+  assert.deepEqual(await get(after,'history',{app:oilId}),oil)
+  assert.deepEqual((await get(after,'export',{expected,step:'embed'})).applications[1].current,expected)
+  await assert.rejects(open(t,dir,['--project','export.json','--expect-project',sha]))
+  await assert.rejects(open(t,dir,['--project','export.json','--packet',join(sample,'review.json')]))
+  await assert.rejects(open(t,dir,['--project','export.json','--app','unknown']))
+  writeFileSync(join(dir,'broken.json'),JSON.stringify({...saved,models:[{...extra,owner:'School'}]}))
+  await assert.rejects(open(t,dir,['--project','broken.json']))
+})
+
+test('An empty project exposes its index and supports a first requirement after restart',async t=>{
+  const dir=scratch(t)
+  const file={format:'multiverse.project/2',id:'unknown-site',name:'New site',active:null,models:[],applications:[]}
+  writeFileSync(join(dir,'empty.json'),JSON.stringify(file))
+  const c=await open(t,dir,['--project','empty.json'])
+  assert.deepEqual(await get(c,'export'),file)
+  assert.ok((await call(c,'review')).isError)
+  const brief={id:'site',revision:'r',title:'Move a school',request:'Where?',interpretation:'Select a site.',
+    outcome:'A new site',proposal:'Assess locations.',steps:[],checks:[],questions:['Which land?'],constraints:[]}
+  const first=await get(c,'create',{brief})
+  assert.equal((await get(c,'review')).id,first.id)
+  assert.equal((await get(c,'export')).active,brief.id)
+  const old=await open(t,dir,['--sample'])
+  assert.ok(!(await old.listTools()).tools.some(tool=>tool.name==='multiverse_export'))
+})
+
+test('A project client can turn a fourth requirement into a mixed flow and revise it without rewriting the others',async t=>{
+  const {exampleProject}=await import('../../../examples/one-project/example.mjs')
+  const input=await exampleProject()
+  const dir=scratch(t)
+  writeFileSync(join(dir,'source.json'),JSON.stringify(input))
+  const client=await open(t,dir,['--project','source.json'])
+  const brief={id:'investigate',revision:'1',title:'A question',request:'What can change?',
+    interpretation:'Separate inspection from delivery.',outcome:'A decision',proposal:'Make the effect clear.',
+    questions:['Who authorises this?'],steps:[],constraints:['No writes.'],checks:['Review authority.']}
+  const original=await get(client,'create',{brief})
+  const step={id:'find',title:'Inspect',kind:'program',owner:'Reader',action:'Locate the policy.',
+    sources:[{model:'stdo-ux',revision:'1',item:'effects'}]}
+  const decide={id:'human',title:'Inspect',kind:'human',owner:'Owner',action:'Inspect the policy.',sources:[]}
+  const first={...brief,revision:'plan',feedback:'Separate locating from deciding.',steps:[step,decide]}
+  const req={expected:original.id,brief:first}
+  for(const invalid of [{request:'Different'},{questions:[]},{revision:'1'},
+    {steps:[{...step,sources:[{...step.sources[0],revision:'2'}]}]}])
+    assert.ok((await call(client,'revise',{...req,brief:{...first,...invalid}})).isError)
+  const plan=await get(client,'revise',req)
+  assert.equal(plan.packet.previous.id,original.id)
+  assert.deepEqual(plan.packet.review.brief,first)
+  assert.ok((await call(client,'revise',req)).isError)
+  assert.equal((await get(client,'step',{expected:plan.id,step:'find'})).sourceDetails[0].title,'The effect boundary')
+  const revised={...first,revision:'trial',feedback:'Change who starts.',steps:[decide,{...step,owner:'Desk',kind:'mixed'}]}
+  const second=await get(client,'revise',{expected:plan.id,brief:revised})
+  assert.equal(second.packet.previous.id,plan.id)
+  assert.equal(second.intake.status,'unavailable')
+  const file=await get(client,'export')
+  assert.deepEqual(file.applications.slice(0,3),input.applications)
+  assert.deepEqual(file.applications[3].reviews.map(r=>r.brief),[brief,first,revised])
+  assert.deepEqual(readdirSync(dir),['source.json'])
+  writeFileSync(join(dir,'result.json'),JSON.stringify(file))
+  const after=await open(t,dir,['--project','result.json'])
+  assert.equal((await get(after,'review')).id,second.id)
+  assert.equal((await get(after,'review',{expected:original.id})).packet.review.brief.steps.length,0)
+  assert.deepEqual((await get(after,'export')).applications[3].reviews[1].brief.questions,brief.questions)
+})
