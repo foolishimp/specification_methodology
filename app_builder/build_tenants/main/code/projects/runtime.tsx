@@ -13,7 +13,8 @@ function interpret(c:Command,send:Dispatch,onExit:Boundary['onExit']){
     case 'import':return send({type:'receipt',command:c,receipt:importJSON(c.text,examples)})
     case 'exit':return queueMicrotask(onExit)
     case 'identity':return send({type:'created',id:crypto.randomUUID()})
-    case 'modal':return document.querySelector<HTMLDialogElement>('.pv dialog')?.showModal()
+    case 'starter':return send({type:'started',starter:c.starter,id:crypto.randomUUID(),shelf:load(examples)})
+    case 'modal':return document.querySelector<HTMLDialogElement>('.pv dialog.pv-dialog')?.showModal()
     case 'focus':{
       const targets=Array.from(document.querySelectorAll<HTMLElement>('.pv [data-place]'))
       const target=targets.find(el=>el.dataset.place===c.place)??targets.find(el=>el.dataset.place==='location')
@@ -62,7 +63,7 @@ export function useProjects({onExit,onDirty}:Boundary){
   },[mapOpen])
   useLayoutEffect(()=>{
     const keydown=(e:KeyboardEvent)=>{
-      if(e.defaultPrevented||s.dialog||!s.project||!(e.metaKey||e.ctrlKey))return
+      if(e.defaultPrevented||s.dialog||!s.project||!(e.metaKey||e.ctrlKey)||document.querySelector('.pv dialog[open]'))return
       if(e.key.toLowerCase()==='k'&&s.project.members.length){
         e.preventDefault()
         send({type:'focus',place:'search'})

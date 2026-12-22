@@ -2,17 +2,20 @@
 import {findItem, findModel, key, pin, type Model, type Pin} from './model.ts'
 import {createProject, problem, update, type Msg, type Project} from './state.ts'
 import type {Receipt, Shelf} from './storage.ts'
+import {forProject, importConflict, startCopy} from './starters/catalogue.ts'
 
 export type Dialog='files'|'models'|'trail'|'leave'
 type Save={kind:'save',id:number,project:Project,previous:Project|null}
 type Import={kind:'import',id:number,text:string}
 export type Command=Save|Import|{kind:'load',restore?:boolean}|{kind:'identity'|'pick'|'modal'|'exit'}
+  |{kind:'starter',starter:string}
   |{kind:'focus',place:string,scrollY?:number}
   |{kind:'read',id:number,file:File}
   |{kind:'download',data:Model[]|Project,name:string}
   |{kind:'capture',pointer:number}
 export type Message=
   |{type:'loaded',shelf:Shelf,restore?:boolean}
+  |{type:'start',starter:string}|{type:'started',starter:string,id:string,shelf:Shelf}
   |{type:'name',name:string}|{type:'created',id:string}|{type:'resume',project:Project}
   |{type:'dialog',dialog:Dialog}|{type:'close'|'exit'|'create'|'shelf'|'discard'|'refresh'|'save'|'clear'|'pick'}
   |{type:'file',file:File}|{type:'read',id:number,text:string}|{type:'error',id?:number,error:string}
@@ -94,9 +97,9 @@ export function transition(state:Host,m:Message):Host{
   const {project,shelf}=s
   switch(m.type){
     case 'loaded': {
-      const next={...s,shelf:m.shelf}
+      const next={...s,shelf:project?forProject(m.shelf,project):m.shelf}
       // The new inspector must be mounted before the browser tries to focus it.
-      const gap=unavailable(project,m.shelf)
+      const gap=unavailable(project,next.shelf)
       if(!s.dialog&&(m.restore||state===initial||gap!==unavailable(project,shelf)))
         next.commands=[focus(gap?'location':s.place,project?.view.scrollY)]
       if(!s.uncertain)return next
@@ -114,7 +117,16 @@ export function transition(state:Host,m:Message):Host{
       if(importing(s))return s
       return s.name.trim()?{...s,commands:[{kind:'identity'}]}:error(s,'Enter a project name.')
     case 'created':return resume(s,createProject(m.id,s.name.trim()),null)
-    case 'resume':return importing(s)?s:resume(s,m.project,m.project)
+    case 'start':
+      if(project||importing(s)||s.uncertain)return s
+      return {...s,commands:[{kind:'starter',starter:m.starter}]}
+    case 'started':{
+      if(project||importing(s)||s.uncertain)return s
+      const copy=startCopy(m.starter,m.id,m.shelf)
+      if(!copy.project)return error({...s,shelf:m.shelf},copy.error)
+      return resume({...s,shelf:forProject(m.shelf,copy.project)},copy.project,null)
+    }
+    case 'resume':return importing(s)?s:resume({...s,shelf:forProject(shelf,m.project)},m.project,m.project)
     case 'dialog':return show(s,m.dialog)
     case 'close':return {...s,chosen:[],dialog:null,reading:false,notice:s.reading?null:s.notice,
       commands:[focus(s.place,project?.view.scrollY)]}
@@ -163,6 +175,10 @@ export function transition(state:Host,m:Message):Host{
       if(m.type==='read'&&(!s.reading||m.id!==s.sequence))return s
       if(s.uncertain||s.pending)return error(s,'Refresh stored records before another write.')
       if(m.type==='save'&&(!project||s.reading))return s
+      if(m.type==='read'&&project){
+        const issue=importConflict(project,m.text)
+        if(issue)return error({...s,reading:false},issue)
+      }
       const command:Save|Import=m.type==='read'?{kind:'import',id:m.id,text:m.text}
         :{kind:'save',id:s.sequence+1,project:projectForSave({...s,project:project!}),previous:s.confirmed}
       return {...s,sequence:command.id,reading:false,pending:command,commands:[command]}

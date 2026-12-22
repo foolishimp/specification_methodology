@@ -2,13 +2,18 @@ import {build} from 'esbuild'
 import {pageTitle,productName} from './brand.ts'
 import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {createServer} from 'node:http'
+import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const files=await build({entryPoints:['code/browser.tsx'],bundle:true,minify:true,write:false,jsx:'automatic',target:'es2022',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}})
 const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2','base64')
-const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css','code/world.css','code/world-host.css','code/projects/projects.css'].map(path=>readFile(path,'utf8')))).join('\n')
+const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css',
+  'code/world.css','code/world-host.css','code/projects/projects.css','code/projects/starters/style.css',
+  'code/projects/trail/style.css','code/projects/feedback/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
+const buildId=createHash('sha256').update(files.outputFiles[0].contents).update(css).update(font,'base64').digest('hex').slice(0,12)
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
+<meta name="multiverse-build" content="${buildId}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>${pageTitle('World Builder')}</title>

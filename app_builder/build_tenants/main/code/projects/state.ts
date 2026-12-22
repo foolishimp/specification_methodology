@@ -148,6 +148,7 @@ const Msg=z.discriminatedUnion('type',[
   z.strictObject({type:z.literal('select'),ref:Ref,fromFocus}),
   z.strictObject({type:z.literal('follow'),link:Link,fromFocus}),
   z.strictObject({type:z.literal('back')}),
+  z.strictObject({type:z.literal('retrace'),steps:z.number().int().positive()}),
   z.strictObject({type:z.enum(['keep','unkeep']),ref:Ref}),
   z.strictObject({type:z.literal('view'),patch:Patch})
 ])
@@ -186,7 +187,13 @@ export function update(project:Project,catalog:Catalog,message:Msg):{project:Pro
         return refuse('This connection does not belong to the current selection.')
       return visit(msg.link.to,msg.fromFocus)
     }
-    case 'back':return trail.length?change({view:trail.at(-1)!,trail:trail.slice(0,-1)}):refuse('No previous visit.')
+    case 'back':
+    case 'retrace':{
+      const steps=msg.type==='back'?1:msg.steps
+      const at=trail.length-steps
+      if(at<0)return refuse(steps===1?'No previous visit.':'That visit is no longer on this trail.')
+      return change({view:trail[at],trail:trail.slice(0,at)})
+    }
     case 'keep':{
       const issue=problem(project,catalog,msg.ref)
       if(issue)return refuse(issue)

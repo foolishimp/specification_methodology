@@ -9,6 +9,10 @@ import {findItem, findModel, key, pin, type Model} from './model.ts'
 import {problem, search, type Project, type View} from './state.ts'
 import {Inspector, Results, ItemList} from './Inspector.tsx'
 import {ProjectMap, Preview, tone} from './Map.tsx'
+import {Starters} from './starters/Starters.tsx'
+import {forProject} from './starters/catalogue.ts'
+import {Trail} from './trail/Trail.tsx'
+import {Feedback} from './feedback/Feedback.tsx'
 
 type Props={s:Host,send:Dispatch}
 const count=(n:number,word:string)=>n+' '+word+(n===1?'':'s')
@@ -45,13 +49,16 @@ function Header({s,send}:Props){
     {project?<><button className="pv-home" onClick={()=>send({type:'shelf'})}><FolderOpen/>Projects</button>
       <ChevronRight className="pv-separator"/>
       <h1 title={project.name}>{project.name}</h1>
-      <div className="pv-tools">
+    </>:<><button className="pv-home" onClick={()=>send({type:'exit'})}><ArrowLeft/>World Builder</button>
+      <span className="pv-device"><Monitor/>This browser</span></>}
+    <div className="pv-tools">
+      <Feedback s={s}/>
+      {project&&<>
         <span className={dirty(s)?'pv-dirty':'pv-saved'} role="status">{dirty(s)?<>Unsaved changes</>:<><Check/>Saved</>}</span>
         <button className="btn" aria-label="Files" title="Import or export JSON" onClick={()=>send({type:'dialog',dialog:'files'})}><FileJson/><span>Files</span></button>
         <button className="btn primary" disabled={!!s.uncertain||s.reading} onClick={()=>send({type:'save'})}><Save/>Save</button>
-      </div>
-    </>:<><button className="pv-home" onClick={()=>send({type:'exit'})}><ArrowLeft/>World Builder</button>
-      <span className="pv-device"><Monitor/>This browser</span></>}
+      </>}
+    </div>
     <ThemeToggle/>
   </header>
 }
@@ -79,9 +86,10 @@ function Shelf({s,send}:Props){
   return <main className="pv-shelf">
     <div className="pv-welcome">
       <div><h1 tabIndex={-1} data-place="location">Projects</h1>
-        <p>Bring world models together and pick up where you left off.</p></div>
+        <p>Explore a question or bring your own models together.</p></div>
       <ImportButton s={s} send={send}/>
     </div>
+    <Starters send={send} disabled={!!s.uncertain||importing(s)}/>
     <form className="pv-create" onSubmit={e=>{e.preventDefault();send({type:'create'})}}>
       <label htmlFor="project-name">Project name</label>
       <div><input id="project-name" maxLength={80} value={s.name} placeholder="Name your project" autoComplete="off"
@@ -95,7 +103,7 @@ function Shelf({s,send}:Props){
         <button key={project.id} disabled={importing(s)} aria-label={'Open '+project.name+' · '+project.id} onClick={()=>send({type:'resume',project})}>
           <span className="pv-sign"><FolderOpen/></span>
           <span><strong>{project.name}</strong>
-            <small>{count(project.members.length,'model')} · {place(project,s.shelf.catalog,project.view)}</small>
+            <small>{count(project.members.length,'model')} · {place(project,forProject(s.shelf,project).catalog,project.view)}</small>
             {s.shelf.projects.some(p=>p.name===project.name&&p.id!==project.id)&&<small>{project.id}</small>}
           </span>
           <ArrowRight/>
@@ -124,16 +132,6 @@ function Choose({s,send}:Panel){
         onClick={()=>send({type:'add',pins:s.chosen})}><Plus/>Add {s.chosen.length?count(s.chosen.length,'model'):'models'}</button>}
     </div>
   </>
-}
-
-function Trail({s}:Panel){
-  const {project,shelf}=s
-  return <ol className="pv-trail">{[...project.trail,project.view].map((v,i)=>
-    <li key={i} aria-current={i===project.trail.length?'location':undefined}>
-      <strong>{place(project,shelf.catalog,v)}</strong>
-      <small>{v.active&&v.active.model+' · Rev '+v.active.revision}{v.selection&&' · '+v.selection.item}
-        {v.query&&' · Search “'+v.query+'”'}</small>
-    </li>)}</ol>
 }
 
 function Overlay({s,send}:Panel){
@@ -245,6 +243,7 @@ export function Projects(boundary:Boundary){
   const {s,send}=useProjects(boundary)
   const active=s.project&&{...s,project:s.project}
   return <div className={'pv'+(active?.project.members.length?' pv-open':'')} onFocusCapture={e=>{
+    if(e.target.closest('dialog.pv-feedback-dialog'))return
     const place=e.target.dataset.place
     if(place&&place!==s.place)send({type:'focused',place})
   }}>
