@@ -781,11 +781,12 @@ directly after it, so no citer changes; `stdo retarget` rewrites the citers
 of a moved or renamed page. The template records the Product's adoption of
 the rule in `constitution.stdo.adopted`, so a breach fails
 `stdo check-references` from the first page.
-Before moving a page or section, check its callers and record its original
-links. Preview the repair and inspect the actual destinations, including
-folders. A link can resolve to the wrong file. After repeated moves or
-a restore, compare the earlier paths in Git with your saved edits.
-If a conflict holds the plan, check the incoming links too. See
+
+Before a move, check callers and bring the names record up to date.
+After moving a page by hand, keep its original record and preview
+`stdo retarget` with the old and new paths. Check callers and the original
+targets of the page’s own links. A link can open the wrong file,
+especially after a restore. See
 [Preview a page move](../../../release/release-note.md#preview-a-page-move)
 and [Resolve a held plan](../../../release/release-note.md#resolve-a-held-plan)
 for the commands, recovery and limits.

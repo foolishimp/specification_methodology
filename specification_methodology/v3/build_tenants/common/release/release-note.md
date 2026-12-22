@@ -2,12 +2,11 @@
 
 Kind: release note
 
-A moved link can open the wrong file even when the reference check passes.
-The manager now looks for conflicting destinations after links are inserted
-or removed, a page is copied or moved again, or a section moves between
-existing pages. A tracked folder can also supply evidence of a different
-destination. If the evidence conflicts, `stdo retarget` holds the whole
-plan for you to inspect. The standards and frame rules are unchanged.
+Move a page by hand, then give `stdo retarget` its old and new paths.
+The manager checks links to the page and preserves the original targets
+of links inside it. An unrelated page that stayed put cannot block the
+repair just because its contents match. A conflicting destination still
+stops the whole plan before any write. Standards and frame rules are unchanged.
 
 The native tag is `specification_methodology/v3.3.4`, profile `stable-v1`.
 Its predecessor and the Method used to build it are
@@ -18,78 +17,66 @@ manifest against the exact release assets before adopting this cut.
 
 ## Preview a page move
 
-**Check every destination before writing, especially after a restore.**
-In 3.3.2 a restored names record and its matching receipt could let a
-second repair adjust a link twice. This manager checks the original and
-receiving pages, including committed and staged evidence where available.
-A page staged at the new location can still contain its original links.
-An ordinary unambiguous move needs the current names record with the
-original links. It needs no receipt. An optional
-`--from-record` must match the old page's entry and cannot establish
-freshness or settle a target conflict.
+**Already moved the page with a current names record?** Keep the record
+as it was before the move. Go straight to the preview in step 3.
+Use one writer, save your edits and substitute the definition filename
+and actual paths for FILE, OLD and NEW.
 
-The manager checks the latest commit and staging area. Even a stub at
-an old path or a surviving copy at an intermediate path can matter.
-For example, a link to `x.md` on a page moved out of `sub/` and then into
-`other/` might refer to `sub/x.md`, `x.md` or `other/x.md`. Compare all
-three and any earlier locations shown in `prior_targets`. Verify the
-actual path spellings, including accented filenames. An unrelated,
-unchanged page with the same heading and link alone does not establish
-a copy. An identical page can still cause a hold.
+1. If the record needs updating, run `stdo record-names --definition FILE --write`
+   while the page is still in place.
+2. Check callers with `stdo check-references --definition FILE --cited OLD`.
+   Move the page by hand.
+3. Preview with `stdo retarget --definition FILE OLD NEW`. Check every
+   change and kept link. If the plan is clear and inputs still match, run
+   `stdo retarget --definition FILE OLD NEW --write`.
+4. Inspect the files and run `stdo check-references --definition FILE`.
+   Even a link to the wrong document can pass the reference check. Open
+   each destination to verify it.
 
-For a section move, compare the links under its heading in each page.
-For a folder link, look for tracked files inside the folder even if it is
-missing from the working tree. A rooted link such as `/specification/PRODUCT.md`
-stays rooted during a relative link repair. Check it separately and correct
-it by hand if reported.
+A heading can move on its own. Omit NEW when each cited anchor has
+exactly one other page that now holds it.
 
-For a plain move already committed, preview it in a full clone. An
-unchanged page moved alone in the latest commit can be recognised when
-the parent, matching names record and intended target remain available.
-A shallow clone, a changed link or a conflicting target can require a
-manual correction. These checks cover selected Git snapshots. They
-cannot recover every earlier version or infer the author's choice.
+For example, move `sub/fee.md` to `fee.md`. A caller beside the new page
+should now link to `fee.md`. On a clear move, `x.md` inside the page
+still names `sub/x.md` even when that file is missing. Restore it if
+needed. The new page can be untracked. An ordinary move needs no Git
+history or receipt. An optional `--from-record` must match the old
+entry and cannot settle a conflict.
 
-If a partial restore erases all evidence of an uncommitted choice and
-its target disappears, the files can look exactly
-like a first move. The manager follows the unique committed relationship.
-In preview and write, including JSON, it warns beside each rebased link
-that lost uncommitted intent cannot be recovered. Even a link to the
-wrong document can pass the reference check. Compare the paths with the
-originals and any saved edits. If unsure, stop and consult the author.
+Already committed the move? Preview in a full clone. The manager needs
+evidence of a plain transfer and no conflicting target. Further edits
+or a missing parent can require hand repair.
 
-Use one writer. Back up local edits and keep pages and names record
-together. Before moving a page, run `stdo record-names --definition FILE
---write` and `stdo check-references --definition FILE --cited OLD`.
-After moving it, preview `stdo retarget --definition FILE OLD NEW`.
-Review changes and kept links, then repeat with `--write` only on a
-clear plan with unchanged inputs. Inspect the resulting files and run
-`stdo check-references --definition FILE`. Replace FILE, OLD and NEW with
-the definition filename and actual paths.
+**After a partial restore, compare the preview with saved edits.** A
+restore can erase every trace of a different choice. If the result
+looks like a plain move, the manager preserves the unique committed
+relationship. Preview and write, including JSON, warn beside each
+rebased link that lost uncommitted intent cannot be recovered.
 
 ## Resolve a held plan
 
-A conflict or uncertain companion move holds the entire plan, including
-otherwise clear edits. The hold exits 2 and writes nothing. A write fault
-can also exit 2. Inspect the recovery report and files before retrying.
-Exit 1 can leave edits with work outstanding.
+An ambiguity hold exits 2 and writes nothing. Compare the reported line
+with the original, working, staged and committed copies where available.
+If you staged `fee.md` before moving it again to `other/fee.md`, the
+link `x.md` could mean `sub/x.md`, `x.md` or `other/x.md`. Check every
+path shown, including `prior_targets`. For a section, inspect the page
+it left. For a folder, look for tracked files inside it. The manager
+checks selected changes and cannot reconstruct every earlier version.
 
-Compare both paths on the reported line and inspect the committed,
-staged and working copies. A matching heading alone cannot establish
-a joint move. Restore any missing target still intended. Correct outgoing
-and incoming links by hand, including any unintended link to the moved
-page itself. For every old path confirmed retired, add one `--drop PATH`
-to the same `stdo record-names --definition FILE --write` command.
-Review the record and check references again. The printed example
-covers one retirement.
+A matching heading alone cannot prove a joint move. Repair interlinked
+pages one at a time where possible. One repair can retire a name needed
+by the next. If a plan holds, confirm the intended targets, restore any
+missing files and correct incoming and outgoing links by hand. Add one
+`--drop PATH` per confirmed retirement to the same
+`stdo record-names --definition FILE --write` command. Inspect the record
+and run the check again.
 
-A folder command changes citations of the folder itself. A folder gets
-no receipt. Omit `--from-record` and handle its pages separately.
-Page order could break a sibling link in 3.3.2. For pages that cite one
-another, the first repair can retire a name needed by the second.
-Where possible, move and repair one page at a time. If both moved and
-the second repair holds, finish by hand. Check every destination even
-when a command succeeds.
+A folder command handles citations of the folder itself. Omit
+`--from-record` and handle its pages separately. Rooted links stay
+rooted during relative link repair. Correct reported ones by hand.
+
+Exit 1 can leave edits with work outstanding. A write fault can also
+exit 2. Inspect the recovery report and files before retrying.
 
 See the rule in
 [PRODUCT_DEFINITION, Citers, names record and moves](../standards/PRODUCT_DEFINITION.md#citers-names-record-and-moves).

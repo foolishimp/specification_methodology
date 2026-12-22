@@ -9,7 +9,7 @@ Skills form the public release. Builder follows a separate private track.
 
 | Stream | Outcome |
 |---|---|
-| Public manager | Preserve the intended reference through edits and repeated moves. If the destination is uncertain, stop before writing and explain how to retry (B-014). |
+| Public manager | After a hand move, use the old and new paths to repair incoming links and preserve outgoing targets. Stop before writing if targets conflict and explain how to resolve them (B-014). |
 | Private Builder | Keep each file’s identity intact even for names containing a newline (T-027). Reject direct self-dependencies at every graph depth (T-030). Review parent paths (T-026), repeated lookups (T-028) and settings order (T-029). Share logic only where tests establish equivalent behaviour. |
 | Independent review | Prepare regression cases and controls, then check each fixed build from a clean installation. Verify actual destinations and unchanged files even when the reference checker passes. |
 
