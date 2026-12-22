@@ -9,7 +9,7 @@ being built has a different role. Each other Product keeps its own basis.
 Verify the manifest digest in `constitution.stdo.basis` and the complete
 native installation. The manifest inventories the installed `plugins/spec/`
 package, including the workflow skills and `scripts/read_basis.py`.
-The [predecessor release](../../../releases/3.3.2/RELEASE.md) names its assets.
+The [predecessor release](../../../releases/3.3.3/RELEASE.md) names its assets.
 Use [the tool guide](TOOLS.md) for the separate companion Products.
 
 ## Enter future work

@@ -10,7 +10,7 @@ no Product Definition.
 
 The [3.3.3 release contract](releases/3.3.3/RELEASE.md) names the selected
 native cut and its predecessor. The v3 [construction basis](specification_methodology/v3/development/BUILDER.md)
-is the installed 3.3.2 Method. Companion construction bases remain in each
+now uses the installed 3.3.3 Method. Companion construction bases remain in each
 Product Definition. Two current Purpose Context indexes bind the exact
 3.3.3 native manifest `14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383`.
 
