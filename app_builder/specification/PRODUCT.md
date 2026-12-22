@@ -28,6 +28,12 @@ Feature subsystems use the same revision, selection and return path. The author 
 
 Showing or hiding an overlay changes only the view. Changing a rule in the proposal requires a new revision. In the [G7 review](requirements/TRADE.md#handover-and-recovery), pause when the case waits for a reviewer. Follow the wait to the 16:30 deadline, check the reviewer’s availability from 16:40 and return to the same event. Hiding the deadline leaves the ten-minute gap intact.
 
+### Skins for the infinite canvas
+
+A skin gives a world a recognisable look across World Builder, App Builder and Play. An author can choose a background for the infinite canvas and a different widget icon for each category. The skin belongs to the project view and can be [saved or changed](requirements/UX.md#req-ux-001-keep-both-views-consistent) without changing the model.
+
+In the [oil delivery exercise](requirements/USE_CASES.md#when-was-the-oil-delivered), a harbour scene helps players recognise the world at a glance. Zoomed out, they can scan for a tank, a document or a person to find a facility, an agreement or a reviewer. Zooming in reveals names and connections. The artwork supplies no domain rules. Any location or distance that affects delivery must come from the model.
+
 ## Multiverse projects
 
 A **project** is the unit people save and reopen. It can start empty. Multiverse owns a [versioned project format](requirements/DELIVERY.md#req-build-003-preserve-project-history) that can hold several world models and applications, including an application with only a requirement. Each member has its own identity and revision history. Opening an application in either workspace brings up the same model and history. An application can compose several models by reference. Two applications can share a model revision or deliberately select different revisions of it.

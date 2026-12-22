@@ -9,6 +9,8 @@ On the [shared canvas](../PRODUCT.md#one-canvas-for-both-workspaces), support ov
 
 Opening a feature subsystem retains that context. Showing or hiding a requirements or computational requirements overlay leaves the underlying obligations, bindings and results unchanged. A rule edit requires a separate authorised action, a new revision and reassessment of affected results and build readiness.
 
+Save the [canvas skin](../PRODUCT.md#skins-for-the-infinite-canvas) with the project view. Bind widget icons to stable category identities so a renamed category keeps its icon and a namesake can have a different one. Switching or restoring a skin preserves pan, zoom, selection, kept items, focus, trail and any paused run. It leaves categories, status, visibility, authority and inputs unchanged and starts no work.
+
 When reopening a project, restore the active model or application, revision, selection, trail, items kept in context, viewport and layer. Keeping an item in view cannot change which model revision an application uses. If the saved location is unavailable, explain the gap and offer a route to the project overview.
 
 Opening an algorithm from a process in App Builder must reveal the same identified model revision in World Builder and a return path to the selected step. Show confirmed changes consistently wherever the changed record is used. Consumers pinned to an earlier revision retain it and can inspect the difference. Distinguish local navigation, unsaved drafts, pending actions and confirmed records. Only an admitted typed action on the owning contract can change a record. Missing authority, a stale revision, an invalid payload or an absent action must leave it unchanged and explain the next available step.
@@ -29,9 +31,13 @@ For every consequential action show the subject and the action's identity. Disti
 
 Every action, including connecting steps, inspecting evidence, comparing runs and responding to STDO Builder, must work from the keyboard. Provide a structured reading order and a list equivalent for spatial flows. Give controls accessible names and visible focus. Announce changes and blocking reasons in text, move focus predictably on navigation and restore it on return. Use WCAG AA contrast and never use colour alone to convey state.
 
+Let people choose or remove the background and icons by keyboard. Keep names, categories and status available in text. Use a plain background or a labelled widget if artwork is missing, contrast fails or a category is unknown. Keep the item reachable in the list.
+
 ## REQ-UX-004 Prove interaction behaviour
 
 - **Status** Active
 - **Category** Verification
 
 For both surfaces, replay representative successful, refused, interrupted, resumed and superseded interactions from the declared initial state. Check the final view state and the complete ordered commands, including the absence of a command on refusal. Supply time, identities and responses as inputs. Demonstrate keyboard completion, focus recovery and source traceability for the [trade scenarios](TRADE.md). Independent evaluation of design and behaviour remains separate from these examples.
+
+Ask modellers to identify the world, find an agreement in the overview and follow it to the reviewer. Try a plain view, the background alone, category icons alone and both together. Record what they recognise, time to the correct choice, mistakes and hesitation. While Play is paused, switch skins and make one icon unavailable. Verify the same event, view position, keyboard route and available actions, with no change to run inputs or results.

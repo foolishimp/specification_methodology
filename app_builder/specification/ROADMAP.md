@@ -12,7 +12,7 @@ These proposed capabilities serve both World Builder and App Builder. Their exch
 
 | Module | Takes | Returns |
 |---|---|---|
-| [Projects and canvas](requirements/UX.md#req-ux-001-keep-both-views-consistent) | [Revision history](requirements/DELIVERY.md#req-build-003-preserve-project-history), references and visits | A shared view and return path. Try direct keyboard Back, peek without changing the trail and find uses of a revision in [nested operations](requirements/COMPOSITION.md#req-compose-006-govern-nested-changes). |
+| [Projects and canvas](requirements/UX.md#req-ux-001-keep-both-views-consistent) | [Revision history](requirements/DELIVERY.md#req-build-003-preserve-project-history), references and visits | A shared view and return path. Try direct keyboard Back, peek without changing the trail and find uses of a revision in [nested operations](requirements/COMPOSITION.md#req-compose-006-govern-nested-changes). Choose [skins for the infinite canvas](PRODUCT.md#skins-for-the-infinite-canvas) with backgrounds and widget icons by category. |
 | [Evidence and induction](requirements/MODELS.md#req-model-002-propose-and-compare-revisions) | Permitted records, examples, sources and owners | Proposed categories, models and requirements for review. Distinguish observations from inferences and preserve exceptions, conflicts and gaps. |
 | [Model composition](requirements/COMPOSITION.md#req-compose-001-select-peers-by-behaviour) | Categories for discovery, selected peer revisions and explicit mappings | Reusable operations and [business flows](requirements/APPLICATION.md#req-flow-001-define-an-application). Check meanings, units, authority and effects at each connection. Expose broken paths. |
 | [Requirements and constraints](PRODUCT.md#how-requirements-evolve) | Stated or recovered obligations, owners and [rules at each layer](requirements/APPLICATION.md#req-overlay-001-apply-an-owned-rule) | Applicable limits, conflicts, unresolved questions and added work. Track adoption, realisation and verification separately. |
@@ -58,6 +58,8 @@ Map the operator, meter service, calculation and reviewer onto a blueprint. Keep
 [Scripted UI replay](../scripts/t001-transfer/README.md#continuity-replay) checks supplied messages and commands. For real history, reconstruct an actual case from permitted records, such as a consenting modeller’s recorded session. Separate occurrence, recording and what each role could know. Re-enact with the original inputs and decisions. Compare predictions with observations in animation or text. Keep the first divergence or evidence gap for model review.
 
 Test the distinction on the oil example. At 18:00 the operator knows of the 17:55 transfer. The reviewer cannot yet see the 18:07 entry. In a copy, take over a decision or redesign the handover. Moving entry to 17:57 meets the cutoff for recording but requires a fresh simulated decision. The original 18:15 acceptance stays with the original case.
+
+**Optional experiment.** Pause at 18:00 and switch from an oil terminal scene to a plain grid. Can players identify the operator and recording service by their labels with and without category icons? Check that the selection, trace, access rights and information available to each role stay the same.
 
 ### 6. Check portability
 

@@ -1,28 +1,28 @@
 {
   "format": "multiverse.project/1",
-  "id": "7990472e-5ed9-45fd-b8d6-4e5a6c7a3bd3",
+  "id": "a58c959f-d1cc-40ad-bde7-e6787c43a3c6",
   "name": "Multiverse roadmap",
   "members": [
     {
       "model": "roadmap-milestones",
-      "revision": "1",
-      "stamp": "ee652b1790395486"
+      "revision": "2",
+      "stamp": "64753104bcd5da27"
     },
     {
       "model": "roadmap-modules",
-      "revision": "1",
-      "stamp": "8928f1cd23935ba8"
+      "revision": "2",
+      "stamp": "360efa8590bb722c"
     }
   ],
   "kept": [
     {
       "model": "roadmap-milestones",
-      "revision": "1",
+      "revision": "2",
       "item": "replay"
     },
     {
       "model": "roadmap-milestones",
-      "revision": "1",
+      "revision": "2",
       "item": "today"
     }
   ],
@@ -36,11 +36,11 @@
     "focus": "location",
     "active": {
       "model": "roadmap-milestones",
-      "revision": "1"
+      "revision": "2"
     },
     "selection": {
       "model": "roadmap-milestones",
-      "revision": "1",
+      "revision": "2",
       "item": "back"
     }
   },
@@ -52,7 +52,7 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "node-[\"roadmap-milestones\",\"1\"]",
+      "focus": "node-[\"roadmap-milestones\",\"2\"]",
       "active": null,
       "selection": null
     },
@@ -63,10 +63,10 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "node-[\"roadmap-milestones\",\"1\",\"replay\"]",
+      "focus": "node-[\"roadmap-milestones\",\"2\",\"replay\"]",
       "active": {
         "model": "roadmap-milestones",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": null
     },
@@ -77,14 +77,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"roadmap-milestones\",\"1\",\"delivery\"]-in-[\"delivery\",\"relation\",null,\"revisit timing\",\"[\\\"roadmap-milestones\\\",\\\"1\\\",\\\"replay\\\"]\"]",
+      "focus": "edge-[\"roadmap-milestones\",\"2\",\"delivery\"]-in-[\"delivery\",\"relation\",null,\"revisit timing\",\"[\\\"roadmap-milestones\\\",\\\"2\\\",\\\"replay\\\"]\"]",
       "active": {
         "model": "roadmap-milestones",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "roadmap-milestones",
-        "revision": "1",
+        "revision": "2",
         "item": "replay"
       }
     },
@@ -95,14 +95,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"roadmap-milestones\",\"1\",\"today\"]-in-[\"today\",\"relation\",null,\"later on paper\",\"[\\\"roadmap-milestones\\\",\\\"1\\\",\\\"delivery\\\"]\"]",
+      "focus": "edge-[\"roadmap-milestones\",\"2\",\"today\"]-in-[\"today\",\"relation\",null,\"later on paper\",\"[\\\"roadmap-milestones\\\",\\\"2\\\",\\\"delivery\\\"]\"]",
       "active": {
         "model": "roadmap-milestones",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "roadmap-milestones",
-        "revision": "1",
+        "revision": "2",
         "item": "delivery"
       }
     },
@@ -113,14 +113,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"roadmap-milestones\",\"1\",\"back\"]-out-[\"today\",\"relation\",null,\"could inform\",\"[\\\"roadmap-milestones\\\",\\\"1\\\",\\\"back\\\"]\"]",
+      "focus": "edge-[\"roadmap-milestones\",\"2\",\"back\"]-out-[\"today\",\"relation\",null,\"could inform\",\"[\\\"roadmap-milestones\\\",\\\"2\\\",\\\"back\\\"]\"]",
       "active": {
         "model": "roadmap-milestones",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "roadmap-milestones",
-        "revision": "1",
+        "revision": "2",
         "item": "today"
       }
     }

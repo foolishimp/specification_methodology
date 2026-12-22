@@ -43,7 +43,7 @@ To try recovery yourself, use a fresh browser profile. Import only **project.jso
 
 ### Explore the Multiverse roadmap
 
-This data-only snapshot of the [Multiverse roadmap](specification/ROADMAP.md) lets you explore how proposed features such as replay would use different modules.
+Search for **skin** in this data-only snapshot of the [Multiverse roadmap](specification/ROADMAP.md) to explore backgrounds and category icons. Skins and replay are proposed features.
 
 1. In **Projects**, choose **Import JSON** for [models.json](examples/roadmap/models.json), then for [project.json](examples/roadmap/project.json). Open **Multiverse roadmap**.
 2. From **Try direct Back**, follow **tests return in** to **Projects & canvas**.
