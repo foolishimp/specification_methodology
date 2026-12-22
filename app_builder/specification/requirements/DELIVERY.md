@@ -9,12 +9,18 @@ The author can choose a saved revision, provide a small scenario, bound its work
 
 For a [build proposal](../PRODUCT.md#one-canvas-for-both-workspaces), replay the matching run as animation on the canvas or as an ordered text account without motion. Both modes must expose the same events, timing, causes and outcomes. Support pause and single steps from the keyboard. From a wait, follow the affected operation to its requirement or constraint and return to the same paused event. Playback starts no new execution and grants no approval or permission to build.
 
+In either workspace a player can [reconstruct a case](../PRODUCT.md#play-from-reality) from permitted observations. Distinguish when an event happened, when it was recorded and what each role could know at the time. Show later evidence separately. Preserve gaps, disputed order and conflicting accounts. Withhold restricted details even when playing another role.
+
+Re-enact the [oil delivery](USE_CASES.md#when-was-the-oil-delivered) with pinned inputs, rules and recorded decisions. Keep the observed outcomes separate for comparison. In both animation and text, locate the first point where a prediction differs from the record. If a gap prevents comparison, identify the missing evidence. Test that the reviewer cannot use the later entry at the cutoff.
+
 ## REQ-RUN-002 Contain and reproduce experiments
 
 - **Status** Active
 - **Category** Constraint / Guarantee
 
 A toy run binds the revision, scenario, model and algorithm identities, clock, calendar, any randomness, permitted resources and simulated effect responses. Repeat with those inputs to reproduce the same ordered observations. Stop at an unmet precondition or exhausted bound. Record a proposed external effect as a simulated observation only. Runs cannot submit work, publish, book, pay, deploy or act on live systems.
+
+At a chosen point let the player take over a role or change a rule, blueprint or part in a copy. Preserve earlier events and the original record under its access and retention rules. Carry forward only inputs known to be independent of the change. Recompute affected outcomes, seek new simulated decisions or leave them unknown. Verify that a changed handover cannot inherit a later recorded acceptance. The original must still replay unchanged.
 
 ## REQ-RUN-003 Explain progress and interruption
 
@@ -33,6 +39,8 @@ On the same process compare a normal run, reduced capacity and an interrupted ha
 The owner sees the outcome, target workspace, model pins, mappings, flow, execution choices, applicable overlays, constraint results, chosen run and outstanding checks together before selecting Build. Identify the requested software, human procedures, controls and recovery instructions and the target's ability to deliver each. An unsupported required deliverable blocks submission. The owner can return to editing without side effects. Build requires confirmed authority, published inputs, an available target workflow, an unblocked process, a matching completed run and satisfied submission conditions. Explain each unmet condition and link to its cause.
 
 Build submits only that reviewed revision and permitted effects to the separate STDO Builder application. Revalidate at submission. A change in any material input, evidence, authority or target cancels readiness until reviewed again. Repeated activation cannot create duplicate work. A successful run alone grants no execution authority.
+
+After reviewing an experiment, an author may propose a revision and link the comparison to it. Confirm that the prior revision and its build state remain unchanged. Trace any later claim of actual improvement to new evidence from the implemented revision.
 
 For every required deliverable identify the responsible party, supported route and acceptance check. Show all mandatory scenarios, including failed and untested ones, beside the selected run. Record which checks are due at submission and which require the built system. If the timing of a material obligation is undecided, leave readiness unresolved. An outstanding later check cannot be reported as passed.
 

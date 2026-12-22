@@ -5,6 +5,8 @@ Use **World Builder** to create a model, inspect its evidence and test a hypothe
 
 **STDO Builder** is the separate application that manages authorised delivery work. The local Multiverse build runs disconnected. Its simulations cannot publish, commission work, approve a payment or contact a live target.
 
+See the proposed [modules](specification/ROADMAP.md#modules) and [roadmap](specification/ROADMAP.md#roadmap) for how Multiverse could let you replay a real case in **Play** and design a system from business rules through to people, services and code.
+
 ## Start Multiverse
 <a id="try-the-local-preview"></a>
 

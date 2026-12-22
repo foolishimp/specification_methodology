@@ -45,7 +45,7 @@
     ],
     "specification/GOALS.md": [
       "7f6665d3dcbb4a4a challenges-before-expansion",
-      "bfcdc7bb044affed epic--bootstrap-multiverse",
+      "1a0d98474c455399 epic--bootstrap-multiverse",
       "486203b491cd06bd first-demonstration",
       "b251acd19a99244f phase-1-discovery",
       "5c187fe9f7146b08 scope-limit",
@@ -53,15 +53,17 @@
     ],
     "specification/INTENT.md": [
       "c16dceb1cc3582be outcomes",
-      "f2e31417254e74ef purpose"
+      "11e5df8fd2a152ca purpose"
     ],
     "specification/PRODUCT.md": [
       "1a535ccd058ce1be boundary",
       "72c0ff000f1a50e1 how-peer-models-compose",
       "99c6dd3c48b31f87 how-requirements-evolve",
-      "3e3a14b40b252845 multiverse",
+      "f529012603e0212a layers-of-realisation",
+      "ede89e350e26c548 multiverse",
       "134dbbbf55a60e78 multiverse-projects",
       "1ced4e750a5c0327 one-canvas-for-both-workspaces",
+      "c2a3b75ffebeade2 play-from-reality",
       "a9e4ec3e2fbe9c35 reference-frame-authority",
       "cfcf6b341d212262 the-computational-calculus"
     ],
@@ -70,10 +72,10 @@
       "7dc608631819e170 project-configuration"
     ],
     "specification/requirements/APPLICATION.md": [
-      "d962b4516c64745d req-compute-002-compare-realisations",
+      "9f21d2d70992a6c8 req-compute-002-compare-realisations",
       "4a2778824d4ecbe6 req-compute-003-combine-human-and-machine-work",
       "01f8aebbfc8ab70b req-flow-001-define-an-application",
-      "32d5c35454d39f7e req-overlay-001-apply-an-owned-rule"
+      "9d1875e2f7a93205 req-overlay-001-apply-an-owned-rule"
     ],
     "specification/requirements/CANVAS_FLOWS.md": [
       "9e8fada1caa1c6d9 first-pass-checks",
@@ -119,7 +121,7 @@
     "specification/requirements/DELIVERY.md": [
       "9ae816c95ddde3e8 req-build-002-observe-and-resume-builder-work",
       "053e9fab711274c5 req-build-003-preserve-project-history",
-      "9ce75c94d69b5b7f req-run-001-exercise-a-process",
+      "e3c1e5a0499a5d7f req-run-001-exercise-a-process",
       "4a2778824d4ecbe6 req-run-003-explain-progress-and-interruption"
     ],
     "specification/requirements/MODELS.md": [
@@ -128,7 +130,7 @@
       "9d48c8bbbf4b30f9 req-model-005-keep-domain-measures-in-peer-models"
     ],
     "specification/requirements/README.md": [
-      "e3be6fcfa6137f19 interaction-requirements"
+      "811f8252554c0a83 interaction-requirements"
     ],
     "specification/requirements/USE_CASES.md": [
       "32d5c35454d39f7e delivery-and-liquidity-move-separately",
@@ -136,7 +138,8 @@
       "61b578d226dbaff7 industry-use-cases",
       "36c768fe815f9921 one-chain-from-capital-to-returns",
       "65387b680fe55e2c one-framework-three-measures",
-      "7a6e7e55eb392475 two-promises-one-lot"
+      "7a6e7e55eb392475 two-promises-one-lot",
+      "48fd06848d5c35cd when-was-the-oil-delivered"
     ],
     "specification/requirements/UX.md": [
       "9ce75c94d69b5b7f req-ux-001-keep-both-views-consistent",
@@ -238,10 +241,12 @@
       "how-concerns-compound",
       "how-peer-models-compose",
       "how-requirements-evolve",
+      "layers-of-realisation",
       "multiverse",
       "multiverse-projects",
       "one-canvas-for-both-workspaces",
       "ownership-and-lifetime",
+      "play-from-reality",
       "reference-frame-authority",
       "stdo-app-builder",
       "teleology-epistemology-and-ontology",
@@ -362,6 +367,7 @@
       "one-chain-from-capital-to-returns",
       "one-framework-three-measures",
       "two-promises-one-lot",
+      "when-was-the-oil-delivered",
       "which-contract-is-being-fulfilled"
     ],
     "specification/requirements/UX.md": [

@@ -32,6 +32,24 @@ Follow gas from a funded project through energy supply and fertiliser manufactur
 | Settle the obligations | Trading and financial services reconcile deliveries, invoices, receipts and each foreign exchange obligation by currency and date. | One shipment arrives late. Identify what is missing at the FX deadline even if later receipts balance the books. |
 | Return or reinvest capital | Financial services follows operating cash, debt service, permitted distributions and funds available for another cycle. | A receivable is included as spendable cash. Expose the timing assumption and the party that can confirm settlement. |
 
+## When was the oil delivered?
+
+This synthetic [Play exercise](DELIVERY.md#req-run-001-exercise-a-process) uses one shipment, one day and one local clock. A terminal operator sees the physical transfer finish at 17:55. A service records it at 18:07, when the reviewer can first see the entry. The reviewer accepts at 18:15.
+
+Try three invented deal terms against an 18:00 cutoff. Use the same evidence in each replay.
+
+| Event the deal requires | Result with the full record |
+|---|---|
+| Transfer finishes | Met, five minutes early |
+| Service records the transfer | Missed by seven minutes |
+| Reviewer accepts | Missed by fifteen minutes |
+
+Pause at 18:00. The operator knows the transfer finished. The reviewer cannot yet establish that fact. A replay showing the entry to the reviewer at 17:55 diverges there. Without a rule choosing the event, leave the deal outcome unresolved.
+
+If the deal requires **acceptance** by 18:00, the recording service and reviewer share the five minutes after transfer. Review can start only once the entry is available.
+
+In a copy, have the service record the transfer at 17:57. This meets the **recording** cutoff and leaves three minutes for review under the acceptance rule. Check the reviewer’s availability and authority separately. Take over as reviewer. Acceptance remains open until a new simulated decision. The original 18:15 decision stays with the original case.
+
 ## Two promises, one lot
 
 Can local success coexist with a shortage? Trades A and B each require 100 tonnes at the same time. Both qualify for the same exclusive lot of 100 tonnes. There are no other supplies or prior claims in this exercise.

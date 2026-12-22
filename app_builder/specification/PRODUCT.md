@@ -1,15 +1,17 @@
 # Multiverse
 <a id="stdo-app-builder"></a>
 
-[Goals](GOALS.md) · [Intent](INTENT.md) · [Requirements](requirements/README.md) · [Build register](requirements/DECISIONS.md) · [Use cases](requirements/USE_CASES.md) · [Project frame](REFERENCE_FRAME_BASIS.md)
+[Goals](GOALS.md) · [Intent](INTENT.md) · [Modules](ROADMAP.md#modules) · [Roadmap](ROADMAP.md#roadmap) · [Requirements](requirements/README.md) · [Build register](requirements/DECISIONS.md) · [Use cases](requirements/USE_CASES.md) · [Project frame](REFERENCE_FRAME_BASIS.md)
 
-**Multiverse** lets people build world models and use them together. A model can answer a question in its own right.
+**Multiverse is a tool for axiomatic systems design.** People state the outcome they want, the rules that must hold and the choices they can make. They use the same world models to learn through play and to build real systems. A model can answer a question in its own right.
 
 **An application is a compound world model in the Applications category.** It exists from its first requirement, recovered or newly expressed, even before anyone chooses a process flow or a way to carry it out.
 
 **World Builder** is the general workspace for modelling. A modeller can define a category or a particular model directly, or infer common structure from evidence and examples. Both are useful without an application. The modeller can inspect sources and algorithms, test examples, compare revisions, compose peers, identify affected consumers and propose a revision for publication. Only the owning workflow can confirm publication.
 
 **App Builder** extends World Builder. An author develops requirements for an application and composes operations from selected model revisions into **process flows**. The flows describe what happens. The **computation** that enacts each step can be human, programmatic or a mixture of both. An operator can simulate alternatives. An authorised owner can review the proposed procedures, software and controls, commission the work and follow its progress.
+
+**Play** is the game within both workspaces. A person can learn the rules of a world by trying to achieve an outcome within its limits. They can experiment with a single model, [replay a real case](#play-from-reality) or test a design for a working system. Play and authoring share the project, canvas and exact model revisions. Play has no authority to act on the world.
 
 **Domain measures belong to world models.** Pricing is one feature a model in a category can offer. A peer model can supply any other measure. Each model owner defines the measure and its behaviour in a specific revision. Categories help people find models. Membership grants no behaviour, compatibility or authority.
 
@@ -81,6 +83,7 @@ STDO owns the general rules for world models, executable operations, composition
 | Business process | The outcome and the ordered, conditional or concurrent operations that produce it, including permitted effects. |
 | Mapping | An explicit interpretation of one output as another input, with its authority, time, transformations, losses and unresolved meanings. |
 | Computational world model | A peer model supplying ways to perform work, the laws for combining them, their effects, costs and demands on an execution environment. |
+| Machinery blueprint | A reusable plan that wraps business functions in procedures and computational patterns. It describes the parts required, their connections and the choices left to the author. |
 | Overlay | The application of identified rules from a model or policy to a particular scope, with conditions, authority and required evidence. |
 | Realisation | The way people and programs carry out the work using procedures, algorithms, equipment and services. A selected realisation describes a plan. Evidence of actual performance establishes how far it fulfils a requirement. |
 | Toy run | A bounded experiment on a revision, scenario and assumptions. Its trace explains values, events, waits, resource use and outcomes. |
@@ -130,6 +133,16 @@ The author first specifies what the process must achieve. For each operation or 
 
 An author can compare degrees of automation while preserving the required outcome and authority. Moving a calculation to software does not confer a person's right to approve it.
 
+### Layers of realisation
+
+An author can compose a business flow before choosing any machinery. Composition describes how the parts work together. Constraints set the limits. A realisation describes how people and machines would do the work. Evidence shows what we can establish about the result.
+
+For example, a flow might require an oil producer to deliver a shipment, record the transfer and obtain acceptance. A reusable blueprint could wrap the deal’s delivery test in a procedure that reads a meter service, checks the record and asks a person to decide. The deal model owns the test. The blueprint names the authority a reviewer needs. The owner of the decision grants that authority.
+
+Each part can have its own blueprint. One branch may end at a human procedure or an existing service. Another may refine a calculation into a program that uses a library and native code on a particular computer. At every level the author can trace inherited obligations, add local constraints and see what is still open. Compare [alternative technology stacks](requirements/APPLICATION.md#req-compute-002-compare-realisations) against the same obligations before substituting parts.
+
+In the [oil delivery case](requirements/USE_CASES.md#when-was-the-oil-delivered), the physical model defines transfer and the deal defines the cutoff. The organisation assigns a reviewer. A regulatory model may require records and an IT model may limit where a service can run. Each owner supplies the rules for its world. A [scoped mapping](requirements/APPLICATION.md#req-overlay-001-apply-an-owned-rule) identifies which rules constrain a particular step and how. The mapping transfers no authority.
+
 ## How concerns compound
 
 An overlay can constrain a choice or introduce work. The same revision can draw on several independently owned models of security, regulation or operations. The author can follow each addition back to its originating rule and forward to the people, software, resources and evidence it affects.
@@ -163,6 +176,16 @@ The owner examines three questions together.
 A trace can expose a circular wait even when every operation works alone. One successful trace establishes only the case explored.
 
 The process defines the outcome. Its operating model explains how work can progress. STDO Builder's work graph governs how the application itself is constructed and checked. A decision in one has no automatic effect in another.
+
+## Play from reality
+
+Start with a question such as “Could the reviewer have known the shipment arrived on time?” A player can explore the answer in a [bounded experiment](requirements/DELIVERY.md#req-run-001-exercise-a-process) on the shared canvas. Animation and text show the same sequence.
+
+1. **Reconstruct the case.** Use permitted observations. Keep the event, its recording and the information available to each role at each decision distinct. Mark later evidence, gaps and conflicts. A player sees only information they may access.
+2. **Test the model.** Pin the revisions, inputs and recorded decisions to re-enact the case. Compare the model’s predictions with observations and inspect the first divergence. Leave the comparison open where evidence is insufficient.
+3. **Try a different choice.** Take over a role at a decision or redesign part of the flow in a branch. Preserve the past and the original evidence. Recompute affected events or leave them unresolved. A later outcome from the original case is a comparison point, never a predetermined result for the changed branch.
+
+After review, an author can propose a revision based on the experiment. Commissioning a real change still requires the [owner’s Build decision](requirements/DELIVERY.md#req-build-001-review-the-exact-build). After implementation, fresh observations can test the revised model and inform the next change.
 
 ## Ownership and lifetime
 

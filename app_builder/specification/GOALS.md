@@ -10,6 +10,8 @@ Decide whether [Multiverse](PRODUCT.md) and its [requirements](requirements/READ
 
 An owner should be able to distinguish a change in how someone looks at work from a change in what the organisation actually does. Use the [risk and ambiguity register for this build](requirements/DECISIONS.md) to challenge the proposal before adopting it. Design, implementation, independent evaluation and release each require separate evidence.
 
+The proposed [modules](ROADMAP.md#modules) and [roadmap](ROADMAP.md#roadmap) connect this work to Play and the design of real systems. The current Phase 1 scope stays with project recovery, navigation and inspection.
+
 ## Next build priority
 
 ### Phase 1 discovery

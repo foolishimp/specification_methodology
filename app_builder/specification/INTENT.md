@@ -3,11 +3,15 @@
 
 ## Purpose
 
-Multiverse lets people build and test an account of the world they need to understand. A modeller can define categories and individual models directly or infer shared structure from evidence and examples. They can compare or combine models in World Builder without committing to an application.
+Multiverse is both a game for learning how systems behave and a tool for building real ones. Its purpose is **axiomatic systems design**. People describe what a system must achieve, what must hold at each level and which choices remain open.
+
+In World Builder a modeller builds and tests an account of the world they need to understand. They can define categories and individual models directly or infer shared structure from evidence and examples. They can compare or combine models without committing to an application.
 
 People can recover requirements from existing applications, documents and human processes, including requirements that remain unmet. In App Builder they develop requirements for the world they want to bring about. They can trace what they kept, changed or added and see how far the work fulfils each requirement.
 
-An author assembles the application by composing algorithms from independently owned models into process flows, deciding which work people and machines perform and exploring how the whole process behaves before commissioning it.
+An author composes a business flow from independently owned models before choosing how to carry it out. They can refine each part as far as needed, from a reusable [blueprint](PRODUCT.md#layers-of-realisation) to a particular mix of people, existing services and code. Each choice must respect the obligations it inherits.
+
+[Play](PRODUCT.md#play-from-reality) lets people experiment in either workspace. They can start with a made-up case or reconstruct a real one, take a participant’s role and try a different decision. What they learn can guide a proposal for the same system.
 
 Multiverse aims to make software uniform across projects by limiting application builds to a [shared set of computational patterns and algorithms](PRODUCT.md#the-computational-calculus). Teams can refactor a shared pattern once, trace every application that uses it and upgrade those applications consistently.
 

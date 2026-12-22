@@ -9,9 +9,9 @@ Start with the [seven canvas user flows](CANVAS_FLOWS.md) to identify what peopl
 | Define categories and models | [World Builder](MODELS.md) | Which structure was inferred from evidence or specified directly, what remains uncertain and who owns each model |
 | Compose peer models | [Composition and hierarchy](COMPOSITION.md) | Which operations are shared, when a higher level adds behaviour and how a composition becomes reusable |
 | Assess risk | [Exposure and response](COMPOSITION.md#req-risk-001-assess-and-reassess-exposure) | Which commitments are exposed and what risk remains after a response |
-| Assemble an application in App Builder | [Composition and computation](APPLICATION.md) | How operations connect, who performs them and where each constraint applies |
+| Assemble an application in App Builder | [Composition and computation](APPLICATION.md) | How operations connect, which blueprints and parts realise them and where each constraint applies |
 | Account for added work | [Concern overlays](APPLICATION.md#concern-overlays) | Which rule requires each control and what new obligations it creates |
-| Experiment and build | [Runs and handoff](DELIVERY.md) | Which work waits or fails, how it recovers and exactly what a build will use |
+| Experiment and build | [Runs and handoff](DELIVERY.md) | What a role could know in Play, which work waits or fails, how it recovers and exactly what a build will use |
 | Use either surface | [Interaction guarantees](UX.md) | Every change has a lawful action, a visible result and a way to recover |
 | Walk the example | [Trade scenarios](TRADE.md) | Expected intermediate values, failed cases, alternatives and decision boundaries |
 | Challenge the scope | [Risk and ambiguity register](DECISIONS.md) | Each issue, what could fail, who decides and what would demonstrate that the response works |
@@ -22,3 +22,5 @@ Start with the [seven canvas user flows](CANVAS_FLOWS.md) to identify what peopl
 Each model contributes its own algorithms. A business operation defines the desired result. The [computational calculus](../PRODUCT.md#the-computational-calculus) supplies reusable [patterns and algorithms](COMPUTATIONAL_PATTERNS.md) to compose and apply business functions. The execution environment identifies who or what can carry out the work. Rules can constrain or add work at each level.
 
 The classified requirements define the proposed obligations. Each Product build has one register. Keep the ambiguity, risk, treatment and subsequent decision in the same entry even when the interpretation is settled before the treatment is verified. The scenarios exercise those obligations. Their numbers, roles and policies apply only to the named cases. A required behaviour can be part of the intended Product even when its full demonstration is outside the first delivery.
+
+The proposed [layers of realisation](../PRODUCT.md#layers-of-realisation) and [Play from reality](../PRODUCT.md#play-from-reality) need design, interaction review and fresh tests. The [first-round coverage](../../build_tenants/main/design/COVERAGE.md#requirements) traces 30 requirement identifiers and 15 interaction cases. Reusing an identifier supplies no evidence for its added obligations.

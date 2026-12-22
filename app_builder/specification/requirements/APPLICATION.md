@@ -9,6 +9,8 @@ In App Builder the author can save an application in the Applications category w
 
 The author can state the outcome and intended users, select multiple model revisions, choose their algorithms, bind starting inputs and connect outputs to subsequent steps. Trace requirements to the steps intended to fulfil them and back. Keep requirements with no corresponding step visible. Show ordered steps, parallel branches, joins, conditions, terminal outcomes and declared effects. Let the author inspect a step from its source or its consumers, edit the flow and save, duplicate or reopen an incomplete revision. Removing a selection must identify broken connections.
 
+Save a business flow with the machinery undecided. Reopen it and compare two ways of performing a step. Keep the original business functions, required outcomes and decision rights identifiable through both alternatives.
+
 ## REQ-FLOW-002 Validate the meaning of connections
 
 - **Status** Active
@@ -31,6 +33,10 @@ Cover workload size and arrival rate, latency and deadlines, throughput, permitt
 - **Category** Capability
 
 For each domain operation show the candidate computational algorithm, its laws and resource model, and the target environment that can execute it. Let the author select [permitted patterns and algorithms](COMPUTATIONAL_PATTERNS.md) at an exact revision of the [computational calculus](../PRODUCT.md#the-computational-calculus). Show each selected operation separately from the business functions or patterns it takes as arguments.
+
+The author can bind a business function to a [machinery blueprint](../PRODUCT.md#layers-of-realisation) and refine any part through further blueprints. Allow branches of different depths. Trace each choice to its owner and revision, inherited obligations, local limits and remaining latitude. Show how the parts together meet the original obligation and where proof runs out.
+
+**Check.** Compare an existing cloud service with a library running in native code for the same function. Check meaning, failure behaviour, effects, location and resource limits for each stack. If both return the expected value but the service processes data outside a permitted location, identify the violated rule and reject that binding. Keep the alternative subject to its own checks.
 
 Check the composition against every applicable layer and show which choices remain open. An author can explore an alternative in a draft. Refer any proposed exception to the owner of the shared rule. Show the reason and block [Build](DELIVERY.md#req-build-001-review-the-exact-build) for the affected revision if a choice falls outside the manifest, conflicts with a rule or lacks evidence required at submission.
 
@@ -57,6 +63,8 @@ At each handover show the case and revision, information exchanged, responsible 
 - **Category** Governance
 
 The author can apply several overlays to the same revision. Each rule identifies its owner, source revision, scope, effective conditions, obligation or preference and evidence needed to judge it. Show why it applies, does not apply or remains undecided. Distinguish a supplied policy from an experimental assumption. Include security, regulatory and organisational governance, operational recovery, resilience, observability and cost where applicable.
+
+Follow each applicable rule through its explicit mappings to the affected parts at every layer. In the [delivery exercise](USE_CASES.md#when-was-the-oil-delivered), trace a physical event to the deal’s cutoff. Changing which event counts must leave the physical record, the reviewer’s authority and unrelated constraints intact.
 
 A conflict between mandatory rules, unknown material applicability or a missing required authority blocks the affected build request. Identify the conflicting sources, affected work and decision owner. A change of plan cannot silently waive a rule.
 
