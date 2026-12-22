@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:56+11:00 |
 | created_at | 2026-12-22T17:42:56+11:00 |
-| updated_at | 2026-12-22T17:44:34+11:00 |
+| updated_at | 2026-12-22T18:25:00+11:00 |
 
 ## What did I ask to happen?
 
@@ -33,3 +33,9 @@ Preview the actor, mode, receiver, target revision, relation, rules, permission 
 - Have an independent reviewer compare all six traces. Within each case, matching conditions must give the same domain result and ordered commands, including zero submissions. Keep route provenance. Check each route’s focus and feedback separately.
 
 Bring the traces and first mismatch to Jim for a focused follow-up ticket or an explicit stop. [T-012](T-012-conversation-to-next-multiverse.md) coordinates. [T-017](T-017-develop-a-requirement-into-a-flow.md) holds the observations. Discussion only. Execution stays `drafted`. Goals, intent, Product, requirements and release scope stand.
+
+## Paper study
+
+Read [the six traces](../../../examples/self-evolution/interaction-study.md#six-paper-traces) and open [revision 5](../../../examples/self-evolution/SOURCES.md#revision-5). [The peer challenge](T-012-conversation-to-next-multiverse.md#peer-challenge) exposed a missed Select. Start on a different step for each attempt. Verify the selected revision and step before Inspect. After a correct selection, Inspect can still fail if moved focus changes its target. Recheck the original link and permission. Stop on a changed premise or ambiguous target.
+
+The current viewer can display both proposed paths and restore the actual visit. It cannot demonstrate the proposed queue. Try [two paper cards](../../../examples/self-evolution/interaction-study.md#smallest-next-experiment) first. Ask the modeller to predict the target and return, then withdraw access in a separate attempt. Bring the first mismatch to Jim before choosing shortcuts or automatic actions.

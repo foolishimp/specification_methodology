@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:23+11:00 |
 | created_at | 2026-12-22T17:42:23+11:00 |
-| updated_at | 2026-12-22T17:44:34+11:00 |
+| updated_at | 2026-12-22T18:25:00+11:00 |
 
 ## Can I change perspective without losing my place?
 
@@ -33,3 +33,9 @@ On the infinite canvas, compare cinematic semantic zoom with a direct jump and v
 Bring both storyboards and the first lost location, if any, to Jim. He decides which route merits a follow-up ticket or whether to stop. [T-012](T-012-conversation-to-next-multiverse.md) coordinates the work. [T-017](T-017-develop-a-requirement-into-a-flow.md) retains the revision observations.
 
 Discussion only. Execution stays `drafted`. Goals, intent, Product, requirements and release scope stand.
+
+## Paper study
+
+Open [The way back](../../../examples/self-evolution/canvas-study.html) locally. On Oil and power, A and B reach the same credit rule from steps with the same ID. A single return address per source loses an origin. The [existing viewer checks](../../../examples/self-evolution/SOURCES.md#revision-5) recovered the right link for both visits. Closing the map discarded the temporary trail.
+
+Propose temporary visits by default and an explicit choice to save a place. Ask a modeller to locate the source and return unaided by the direct list and the layered route with a paused event. Bring the first drift in selection, focus or time to Jim before choosing a route. The Writer checked layout at ten Chromium widths and six WebKit widths between 320 and 1440 px. No clipping, overlapping SVG labels or horizontal overflow was observed. Usability and accessibility still need evaluation.

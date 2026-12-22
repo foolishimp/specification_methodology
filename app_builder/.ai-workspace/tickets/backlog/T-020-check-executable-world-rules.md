@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:56+11:00 |
 | created_at | 2026-12-22T17:42:56+11:00 |
-| updated_at | 2026-12-22T17:43:19+11:00 |
+| updated_at | 2026-12-22T18:25:00+11:00 |
 
 ## Which rule would the proof cover?
 
@@ -31,3 +31,9 @@ Take one transition from [T-019](T-019-rebuild-and-branch-from-events.md). State
 - Separately consider a direct call after permission was withdrawn. Require a fresh authority check at the effect boundary. Expect refusal with no dispatch, even with an earlier approval.
 
 Bring a claim, trust assumptions, counterexamples and remaining gaps to Jim. He decides whether to commission a bounded proof experiment or stop. [T-012](T-012-conversation-to-next-multiverse.md) coordinates. [T-017](T-017-develop-a-requirement-into-a-flow.md) holds the observations. Discussion only. Execution stays `drafted`. Goals, intent, Product, requirements and release scope stand.
+
+## Paper study
+
+[What could Lean prove?](../../../examples/self-evolution/replay-study.md#what-could-lean-prove) tests the wording against the [lost reply](T-019-rebuild-and-branch-from-events.md#paper-study). A disconnected handler could receive no calls while a retry waits in a live queue. Check isolation before any recovery handler starts, include the initial live queue in the claim and inspect the receiver separately. A consistent but false approval still needs independent evidence.
+
+Ask Jim whether to isolate one restart transition in executable Lean. Before relying on any proof, identify the definitions, assumptions and exact executable and check the real effect boundary. No proof or security verdict follows from this study.

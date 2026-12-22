@@ -16,7 +16,7 @@
 | intake_source | Jim asked to use the conversation as the primary interaction, with “human interaction -> (stable muliverse poc) -> ( building next multiverse )”. |
 | triaged_at | 2026-12-22T15:26:16+11:00 |
 | created_at | 2026-12-22T15:26:16+11:00 |
-| updated_at | 2026-12-22T17:44:29+11:00 |
+| updated_at | 2026-12-22T18:25:00+11:00 |
 
 The Executive assigned the local proof on `e607e139e03b7cde8c4ee23d601a453ac47ffc55` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) and [Product Definition](../../../stdo_app_builder.json) on installed Method 3.3.3. Writers share a host. Managed execution remains `drafted`. Jim retains owner decisions. [Phase 1](T-001-build-the-phase-1-multiverse-prototype.md) and its open checks keep their own scope.
 
@@ -96,3 +96,18 @@ Claude Fable 5.2 reported B-006 in `B-006-independent-qa-review-6.md`, SHA-256 `
 | ID | Source | Severity | Priority and reason | Cause and owner | State | Disposition and proof to return |
 |---|---|---|---|---|---|---|
 | B-006-F2 | [B-006 §F2](#fable-review-6) | S4 | First, before relying on intake claims. A saved ticket and receipt establish consistency with a review. The original board evidence is temporary. | Evidence retention and status wording · T-012 intake owner with [T-013](T-013-embed-the-builder-review.md#historical-intake) | open | Preserve the original intake evidence durably or record what is unavailable. Recheck after restart. Correct the public status and design so copies alone show historical consistency only. Return exact matching, missing and mismatched cases with no new request. |
+
+## Design challenge before implementation
+
+Jim’s earlier “i want to discuss this scope, and red team challenge it before implementing” prompted a further proposal. The Executive resumed that request on the [existing project](../../../examples/self-evolution/project.json) under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) at local `127ca9c40117e379602815b2deae92da1f866194` with published project inputs at `6794bf648751e8701655d22deacf9378fe23b73b`. The [new file](../../../examples/self-evolution/challenge-project.json) preserves that input separately. The [reproduction record](../../../examples/self-evolution/SOURCES.md#reproduce-the-challenge) holds the exact identities and checks.
+
+The Writers used native `stdo-work` on the shared host under the working Method 3.3.3. MV18-V drew [two routes](T-018-explore-a-layered-canvas.md#paper-study). MV19-E traced [replay](T-019-rebuild-and-branch-from-events.md#paper-study) and [the proof boundary](T-020-check-executable-world-rules.md#paper-study). MV21-D compared [six interactions](T-021-compose-contextual-actions.md#paper-study) and used the frozen kit to revise the proposal through local MCP. The Executive supplied the interpretation. Jim retains the decision to narrow the work, commission an experiment or stop. The studies leave implementation, verification and acceptance open. Managed execution stays `drafted`.
+
+### Peer challenge
+
+MV-CHALLENGE was a same-family reading of two written studies. It found three gaps before implementation. The authors revised the studies. The peer did not assess the corrections or test a runtime.
+
+| Original study SHA-256 | What could pass incorrectly | Revised check |
+|---|---|---|
+| [Interaction](../../../examples/self-evolution/interaction-study.md) · `7bb92cd0207e888390fc2aee3280b041e329d371b39d39ca64a551fe4cb54e53` | Both targets were already selected. | Start elsewhere. Verify selection before Inspect on every route. |
+| [Replay](../../../examples/self-evolution/replay-study.md) · `c50addc17160dcff77d5144cef0c4e2cb30dc2cb16a0364a2d63035a827b1a21` | Two saves can have identical visits and different Kept items. A retry could escape before the first replay step. | Vary only Kept and check its order. Isolate replay before restoration or refuse entry. |
