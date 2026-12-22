@@ -7,7 +7,7 @@ Open **World Builder → Projects** or go straight to `#projects`. Choose an exa
 Open **Review** from Projects, or go to `#review`. The [conversation review](design/EXECUTIVE.md) opens on a proposal for the next Multiverse. Its second revision demonstrates a possible correction. The feedback in that example is illustrative.
 
 1. Compare **Your request** with the **Executive interpretation**. Check the assumptions and the question waiting for you. **Changes** shows the previous revision and the correction that led to this one.
-2. Choose a step in **Flow and sources**. Check who decides, what the program does and which exact source supports the step. **Play** follows the proposed route. Follow a source into the underlying models and close Play to get back to the review.
+2. Choose a step in **Flow and sources**. Check who decides, what the program does and which exact source supports the step. **Play** follows the proposed route. Open the [Map](design/REVIEW_MAP.md) and follow **informed by** into the source. Read its evidence, use **Back** and close the map to give feedback on the original step.
 3. In **Builder proposal** inspect the scope, checks still due and exact proposed text. This page cannot lodge a ticket, start work or accept a result.
 4. Select **Give feedback**, write a correction and copy the note into the conversation with the Executive. It names the review, revision and selected step. Nothing is sent automatically. Draft notes live only on this page.
 5. Use **Download review** to keep the review and its predecessor together. **Open review** checks the supplied JSON before replacing the current view. A standalone review HTML file opens its embedded review directly. The page leaves the Projects library unchanged.
@@ -16,14 +16,23 @@ Choose **Oil and power** in the examples menu to follow the same route for a fic
 
 ## Review a change inside a host
 
-Open [the local host](http://127.0.0.1:4184/embed.html) or open `dist/embed.html` offline. The host loads the same [review](code/executive/ui/ReviewView.tsx) as the standalone page, inside an isolated MCP App. The local selector plays back two tool results recorded at build time. The host and view exchange the selected result and feedback through the MCP Apps SDK. Neither an assistant account nor a Builder connection is needed.
+Open [the local host](http://127.0.0.1:4184/embed.html) or open `dist/embed.html` offline. The host loads the same [review](code/executive/ui/ReviewView.tsx) as the standalone page, inside an isolated MCP App. The examples use tool results recorded at build time. Choose **Resume a proposal after restart** under **Review in host** to explore this change itself. The host and view exchange the selected result and feedback through the MCP Apps SDK. Neither an assistant account nor a Builder connection is needed.
 
 1. Expand **Builder record**. Match the proposed change and exact revision to the recorded backlog ticket. That observation grants no permission to run, approve or release.
-2. Under **Flow and sources** choose **Check the Builder record**. Open one of its sources or use **Play** to explore the proposal. Close Play to return to your selected step.
+2. Under **Flow and sources** choose **Check the Builder record**. The [same map](../../.ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md) works here. Open **Map** and follow **A lost reply**. Close the map to return to your selected step.
 3. Choose **Give feedback** and type a correction. Inspect the note. Only **Share with host** updates **Host context**. It carries the review identity, revision, selected step and correction for a future turn. This example keeps the note on the page. It cannot send a chat message or change the review. If sharing is unavailable use **Copy note** or select the text manually.
-4. Change **Review in host** to **Oil and power**. Check that the new review inherits neither the earlier ticket nor the note. Reopen the first review and confirm that the original proposal is intact.
+4. Change **Review in host** to **Oil and power**. Check that the new review inherits neither the earlier ticket nor the note. Return to the first review to continue with the note you shared.
 
 The [view resource](code/executive/embed/app.tsx) contains no example data. It receives a review only after the host connects and checks its identity and cited sources before display. A changed ticket digest or different revision withholds the observation. A failed review check leaves the work pane unavailable. Opening a view requests no storage or Builder operation.
+
+### Resume a proposal after restart
+
+Use **Download history** before leaving. Keep the resulting `history.json` or attach it to your conversation with the Executive. This file includes every branch of the current proposal, the selected step, source material, shared feedback and draft wording. Only share it with someone who may see those details. The host keeps no automatic copy.
+
+1. After **Share with host**, close the note. On a phone open **Host context**. Check the original wording and enter **Proposed wording**. Your feedback remains separate. Choose **Create revision** and read the change in **Changes**.
+2. Go **Back to revision 1** and try another correction. For a change to the whole proposal, use **Give feedback** in **Overview**. For a step, use it in **Flow and sources**. The **Revision history** selector lets you revisit either alternative. A pending correction stays with the revision you started from.
+3. Use **Download history**, open the host in a fresh tab and choose **Open file**. Select your history. Check the chosen step or revision, the shared note, its alternatives and the questions still open. A matching Builder record appears only on its original revision.
+4. **Open file** also accepts a standalone `review.json`. A review whose earlier ancestors are missing remains readable. Obtain the complete history to continue from that point.
 
 ## Compare two designs
 

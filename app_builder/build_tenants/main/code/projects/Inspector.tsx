@@ -5,6 +5,8 @@ import {connections,gaps,problem,recovery,search} from './state.ts'
 import type {Active,Panel} from './host.ts'
 import {tone} from './Map.tsx'
 
+type Inspection=Panel & {readOnly?:boolean}
+
 function claim(s:Active,item:Item,target:Ref){
   return item.basis==='derived'&&gaps(s.project,s.shelf.catalog,target).length?'Conclusion withheld. Inspect missing support.':item.summary
 }
@@ -79,7 +81,7 @@ function Restore({s,send}:Panel){
   </div>
 }
 
-function Overview({s,send}:Panel){
+function Overview({s,send,readOnly}:Inspection){
   const {members}=s.project
   const missing=members.some(p=>recovery(s.project,s.shelf.catalog,p)==='import')
   return <>
@@ -88,7 +90,7 @@ function Overview({s,send}:Panel){
     <p>Open a model to explore its items. Follow a connection to see what comes next.</p>
     <h3>Models <span>{members.length}</span></h3>
     <ul>{members.map(p=><li key={key(p)}><OpenModel s={s} send={send} target={p} origin={'model-'+key(p)}/></li>)}</ul>
-    {missing&&<Restore s={s} send={send}/>}
+    {missing&&!readOnly&&<Restore s={s} send={send}/>}
   </>
 }
 
@@ -111,7 +113,7 @@ function ModelDetails({send,model}:Panel & {model:Model}){
 }
 
 const roles={relation:['Relationship',Link2],input:['Input',ArrowDownToLine],evidence:['Evidence',BookOpen]} as const
-function Neighbours({s,send,target}:Panel & {target:Ref}){
+function Neighbours({s,send,target,readOnly}:Inspection & {target:Ref}){
   const edges=connections(s.project,s.shelf.catalog,target)
   const {catalog}=s.shelf
   const absent=edges.some(e=>e.problem&&!findModel(catalog,e.ref))
@@ -133,8 +135,8 @@ function Neighbours({s,send,target}:Panel & {target:Ref}){
         <small>{!issue&&model?model.title:to.model} · Rev {to.revision} · {to.item}</small>
       </>
       return <li key={origin}>{issue?
-        <div className="pv-blocked">{contents}<p>{issue}</p>
-          {available&&<button className="btn" onClick={()=>send({type:'add',pins:[pin(model)]})}><Plus/>Add {model.title}</button>}
+        <div className="pv-blocked">{contents}<p>{readOnly?'The exact item is unavailable in this review.':issue}</p>
+          {!readOnly&&available&&<button className="btn" onClick={()=>send({type:'add',pins:[pin(model)]})}><Plus/>Add {model.title}</button>}
         </div>:
         <button data-place={origin}
           onClick={()=>send({type:'navigate',origin,msg:out?{type:'follow',link}:{type:'select',ref:to}})}>
@@ -142,11 +144,11 @@ function Neighbours({s,send,target}:Panel & {target:Ref}){
         </button>}
       </li>
     })}</ul>
-    {absent&&<Restore s={s} send={send}/>}
+    {absent&&!readOnly&&<Restore s={s} send={send}/>}
   </>
 }
 
-function ItemDetails({s,send,model,target}:Panel & {model:Model,target:Ref}){
+function ItemDetails({s,send,model,target,readOnly}:Inspection & {model:Model,target:Ref}){
   const item=findItem(s.shelf.catalog,target)!
   const kept=s.project.kept.some(r=>key(r)===key(target))
   const issues=gaps(s.project,s.shelf.catalog,target)
@@ -155,9 +157,9 @@ function ItemDetails({s,send,model,target}:Panel & {model:Model,target:Ref}){
     <Location title={item.title}/>
     <div className="pv-item-bar">
       <span>{item.kind} · {item.id}</span>
-      <button className="btn" data-place="keep" aria-pressed={kept} onClick={()=>send({type:'navigate',msg:{type:kept?'unkeep':'keep',ref:target}})}>
+      {!readOnly&&<button className="btn" data-place="keep" aria-pressed={kept} onClick={()=>send({type:'navigate',msg:{type:kept?'unkeep':'keep',ref:target}})}>
         {kept?<><Check/>Kept</>:<><PinIcon/>Keep</>}
-      </button>
+      </button>}
     </div>
     <p>{claim(s,item,target)}</p>
     <div className="pv-basis-row">
@@ -168,7 +170,7 @@ function ItemDetails({s,send,model,target}:Panel & {model:Model,target:Ref}){
     </div>
     {issues.length>0&&<div className="pv-gap"><b><TriangleAlert/>Missing support</b>
       {issues.map((issue,i)=><p key={i}>{issue}</p>)}</div>}
-    <Neighbours s={s} send={send} target={target}/>
+    <Neighbours s={s} send={send} target={target} readOnly={readOnly}/>
     <h3 tabIndex={-1} data-place="evidence">Evidence <span>{item.evidence.length}</span></h3>
     {item.evidence.map((e,i)=><article className="pv-evidence" key={i}>
       <h4><BookOpen/>{e.title}</h4><p>{e.detail}</p><small>{e.source}</small>
@@ -178,16 +180,16 @@ function ItemDetails({s,send,model,target}:Panel & {model:Model,target:Ref}){
   </>
 }
 
-export function Inspector({s,send}:Panel){
+export function Inspector({s,send,readOnly}:Inspection){
   const {active,selection}=s.project.view
   const target=selection??active
   const issue=target&&problem(s.project,s.shelf.catalog,target)
   const model=active&&findModel(s.shelf.catalog,active)
   return <section className="pv-inspector" aria-label="Inspector" key={target?key(target):'project'}>
-    {issue?<><Location title="Location unavailable"/><p>{issue}</p>
+    {issue?<><Location title="Location unavailable"/><p>{readOnly?'This source is unavailable in the review.':issue}</p>
       <p>Your place and other models are preserved.</p>
-      {target&&recovery(s.project,s.shelf.catalog,target)==='import'&&<Restore s={s} send={send}/>}</>
-      :model?selection?<ItemDetails s={s} send={send} model={model} target={selection}/>:
-        <ModelDetails s={s} send={send} model={model}/>:<Overview s={s} send={send}/>}
+      {!readOnly&&target&&recovery(s.project,s.shelf.catalog,target)==='import'&&<Restore s={s} send={send}/>}</>
+      :model?selection?<ItemDetails s={s} send={send} model={model} target={selection} readOnly={readOnly}/>:
+        <ModelDetails s={s} send={send} model={model}/>:<Overview s={s} send={send} readOnly={readOnly}/>}
   </section>
 }

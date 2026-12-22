@@ -46,6 +46,8 @@ For [conversational authoring](../PRODUCT.md#authoring-by-conversation), compare
 
 Compare the standalone review with a tool response and an [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) view for the same revision. All three must identify the same steps, sources and open decisions. Keep the tools usable when the host cannot display the view. Return the selected step, revision and correction only on request. Refuse stale selections. Accept only material the operator chose to provide.
 
+Use the actual shared note to prepare a correction. Show the note and the proposed replacement separately. Compare the affected step or whole proposal with its parent. Return to that parent and create a second alternative without overwriting the first.
+
 For every required deliverable identify the responsible party, supported route and acceptance check. Show all mandatory scenarios, including failed and untested ones, beside the selected run. Record which checks are due at submission and which require the built system. If the timing of a material obligation is undecided, leave readiness unresolved. An outstanding later check cannot be reported as passed.
 
 ## REQ-BUILD-002 Observe and resume Builder work
@@ -61,12 +63,16 @@ For backlog intake, distinguish the expected proposal from the ticket and lane a
 
 When a host has only a saved receipt and ticket, identify the observation as historical. Verify both against the exact reviewed proposal. Missing evidence, changed bytes or a successor revision must leave that match unconfirmed. Reading the record must issue no ticket, run or owner answer.
 
+After reopening a proposal history, visit each branch and return to the revision named by the evidence. Show the recorded intake only there. Without the matching record, leave intake unresolved.
+
 ## REQ-BUILD-003 Preserve project history
 
 - **Status** Active
 - **Category** Governance
 
 Save and reopen an empty or populated [Multiverse project](../PRODUCT.md#multiverse-projects) in its own versioned format. Preserve the identity and history of each model and application, including incomplete revisions. Resolve each reference to the selected identity and revision. Retain proposals, run traces and evidence against their exact subjects. Keep [resumable views](UX.md#req-ux-001-keep-both-views-consistent) separate from those records. Preserve unresolved outcomes for inspection without restarting playback, execution or submission.
+
+For one [conversational proposal](../PRODUCT.md#authoring-by-conversation), explicitly export its history and reopen it in a fresh host or assistant session. Recover every branch, the selected revision and step, any pending correction and the original request without chat history. Refuse a broken parent link, conflicting revision or correction for a different selection. Preserve the open work on refusal. Inspection alone writes no history.
 
 Check the format version and referenced revisions before relying on them. Explain an unsupported version and preserve the original. If a reference is missing, show the affected uses, withhold dependent results and keep verified independent work readable. Never substitute a newer revision. Restore access to the exact reference and recheck it before use.
 

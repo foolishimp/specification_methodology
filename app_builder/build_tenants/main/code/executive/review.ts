@@ -22,6 +22,7 @@ const digest=z.string().regex(/^[0-9a-f]{64}$/)
 const Body=z.strictObject({format:z.literal('multiverse.review/1'),previous:digest.nullable(),
   brief:Brief,models:Model.array(),project:Project})
 const Review=Body.extend({id:digest})
+export {Review as ReviewSchema}
 export type Review=z.infer<typeof Review>
 const Packet=z.strictObject({review:Review,previous:Review.nullable()})
 export type Packet=z.infer<typeof Packet>
@@ -101,7 +102,7 @@ export async function verifyReview(value:unknown):Promise<Review>{
   return expected
 }
 
-function checkRevision(before:Review,after:Review){
+export function checkRevision(before:Review,after:Review){
   const a=before.brief,b=after.brief
   if(before.id!==after.previous)throw Error('The predecessor does not match this review.')
   if(a.id!==b.id||a.request!==b.request)throw Error('A revision must preserve the original request and identity.')

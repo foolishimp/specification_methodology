@@ -28,3 +28,18 @@ The [CLI](../code/executive/proxy.mjs) accepts declarative JSON. It never interp
 ## Checks and limits
 
 Use the [interaction cases](../../../contracts/ux/REVIEW.md) with two designs and fresh, unrelated data. Test that a changed interpretation can keep its source, a changed authority cannot be inferred, tampered content and a stale parent fail before writing, and the original plan can be reopened. Confirm identical results from a copied kit outside the checkout with Node alone. Compare the offered proposal text and the separate intake preview exactly. This slice exercises proposals and feedback. It leaves publication, adoption, commissioning, review of the resulting implementation and release to their owners.
+
+## Resume one proposal
+
+[T-014](../../../.ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md) adds a [portable history](../code/executive/history.ts) to the two-review packet. The file has one initial review, subsequent reviews in parent order and a current review ID. Two alternatives can name the same predecessor. Keep a selected step ID or the whole proposal. A pending note independently names the exact review and step where the modeller shared it. Changing the view leaves the note in place.
+
+| Action | What the reader can verify |
+|---|---|
+| Open an exported history | Recompute each review, check a single unchanged request and ID, unique revisions and consistent source pins. An absent parent, corrupt selection or unrecognised format blocks replacement of the open work. |
+| Edit feedback | Keep the modeller's words separate from a proposed action and revision name. Retain the draft across navigation until deliberately changed, discarded or applied. |
+| Propose an alternative | Require the selected parent and the note's original scope. Replace only the chosen action or the proposed change. Keep the request, questions, siblings and earlier evidence intact. |
+| Save and resume | Write a new history explicitly. Compare its file digest against an independently retained value when available. A file alone cannot prove that a newer alternative does not exist elsewhere. |
+
+The browser, assistant command and [MCP session](MCP.md#history-across-sessions) share these checks. The assistant can export the selected ordinary review packet with its immediate parent and a standalone page. A packet missing earlier ancestors remains readable with its limited context. It cannot establish a complete history. An application with no published sources may still have a history.
+
+Use the [history cases](../tests/executive-history.test.ts) to exercise a pending note, a whole-proposal correction, two branches from one parent, a restart and damage to an unselected revision. Also try a different proposal with no ticket. A history grants no answer or Builder action.

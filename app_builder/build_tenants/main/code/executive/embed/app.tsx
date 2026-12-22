@@ -4,7 +4,7 @@ import {createRoot} from 'react-dom/client'
 import {z} from 'zod'
 import {proposalText,verifyPacket,type Review} from '../review.ts'
 import {ReviewView} from '../ui/ReviewView.tsx'
-import type {Embedding} from '../ui/handback.ts'
+import {cursorKey,cursorRequest,type Embedding} from '../ui/handback.ts'
 
 const observed=z.strictObject({status:z.literal('observed'),review:z.string(),revision:z.string(),
   ticket:z.strictObject({lane:z.literal('backlog'),sha256:z.string().regex(/^[0-9a-f]{64}$/),
@@ -23,14 +23,22 @@ async function matchingTicket(review:Review,observation:unknown){
 const root=createRoot(document.getElementById('root')!)
 const app=new App({name:'Multiverse review',version:'1.0.0'},{},{autoResize:false})
 let generation=0
+let selection:{id:string,step:string|null}|undefined
+window.addEventListener('message',event=>{
+  if(event.source!==window.parent||event.data?.type!==cursorRequest||!event.ports[0]||
+    !app.getHostCapabilities()?.experimental?.[cursorRequest])return
+  // A download requested while the new frame is mounting waits for readiness.
+  if(selection)event.ports[0].postMessage(selection.id===event.data.id?selection:null)
+})
 function status(text:string,failed=false){
+  selection=undefined
   generation++
   root.render(<p className="mv-reading" role={failed?'alert':'status'}>{text}</p>)
 }
 function theme(){
   document.documentElement.dataset.theme=app.getHostContext()?.theme??(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
 }
-async function show(data?:Record<string,unknown>){
+async function show(data?:Record<string,unknown>,meta?:unknown){
   status('Checking review…')
   const request=generation
   try{
@@ -38,7 +46,15 @@ async function show(data?:Record<string,unknown>){
     if(packet.review.id!==data?.id)throw Error('Different review')
     const ticket=await matchingTicket(packet.review,data.intake)
     if(request!==generation)return
-    const embedding:Embedding={ticket}
+    const cursor=z.strictObject({step:z.string().nullable(),compare:z.boolean()}).safeParse(meta)
+    const embedding:Embedding={ticket,step:cursor.data?.step,compare:cursor.data?.compare,
+      select:step=>{
+        if(request!==generation)return
+        const first=!selection
+        selection={id:packet.review.id,step}
+        if(first&&app.getHostCapabilities()?.experimental?.[cursorRequest])
+          window.parent.postMessage({type:cursorRequest+'/ready'},'*')
+      }}
     if(app.getHostCapabilities()?.updateModelContext?.text){
       embedding.share=async(context,text)=>{
         if(request!==generation)throw Error('Review changed')
@@ -52,7 +68,7 @@ async function show(data?:Record<string,unknown>){
 }
 
 app.ontoolinput=()=>status('Waiting for the review…')
-app.ontoolresult=result=>void show(result.isError?undefined:result.structuredContent)
+app.ontoolresult=result=>void show(result.isError?undefined:result.structuredContent,result._meta?.[cursorKey])
 app.ontoolcancelled=()=>status('The host cancelled this review.',true)
 app.onhostcontextchanged=theme
 app.onteardown=async()=>{generation++;root.unmount();return {}}

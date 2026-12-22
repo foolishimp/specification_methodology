@@ -309,6 +309,16 @@ Following the [MCP Apps contract](https://modelcontextprotocol.io/extensions/app
 
 Only the offline consistency check consumes the retained Builder records. The host can see which proposal the evidence supports. It cannot inspect the current board through this route, write a ticket, initiate delivery or answer a decision.
 
+### Resume a proposal
+
+[T-014](../../../.ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md) makes the local host a place to prepare an alternative. The [history](../code/executive/history.ts) owns the immutable reviews, exact parent identities, current review, selected step and at most one pending correction. A branch starts from the selected review. The Executive or modeller supplies replacement wording separately from the shared note. Show both old and proposed words, preserve the original request, open decisions, authorities and source references.
+
+The [host](../code/executive/embed/host.tsx) owns a set of open histories for this tab. Each history has its own draft. Switching reviews leaves an existing correction bound to its original target. Return to that target to finish it or explicitly discard it. Show a correction only after the view sends it by an explicit MCP Apps context update. Plain inspection, typing and selecting a step do not send a note. Return only the selected packet and its own verified intake observation to the sandboxed view.
+
+The host interprets messages for opening a file, receiving feedback, changing the proposed wording, comparing, branching and downloading. Async checks must finish against their originating selection. Keep the open work when reading or verification fails. A download captures the selected step from the connected view and writes a single history file by user action. It includes shared feedback, proposed wording, branches and their sources. Unshared text stays private to the view. The history contains no Builder receipt. On reopen, match a separately available observation to its exact review again.
+
+The [browser checks](../tests/executive-history.mjs) cover the keyboard path, the narrow host panel, a fresh session, competing alternatives, pending changes, damaged files and evidence isolation. The [coverage record](COVERAGE.md) keeps wider project continuity and decision authority separate.
+
 ## Local G7 ticket handoff
 
 The [test target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target) covers the reviewed original G7 baseline and one explicitly enabled private loopback sandbox. Ordinary operation is disconnected. The [handoff contract](../code/handoff.ts) admits inspection, preparation of exact text and submission with a matching review token. Only separate user confirmation requests a ticket. Cancellation, stale input or a response for a different dialog cannot authorise a write. Check the original target for a receipt before any retry. A generic failure can leave completion unknown.

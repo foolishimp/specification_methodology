@@ -80,6 +80,8 @@ On returning after an absence or in another session, reopen the project, see the
 
 The person can inspect the model, try a path through it and give feedback on a particular step. The Executive uses the feedback to revise the design while preserving its predecessor. An authorised request can carry the exact reviewed proposal to a separate STDO Builder backlog. Intake, implementation, verification and acceptance each have their own evidence.
 
+An author can keep several alternatives for one proposal. Preserve the exact feedback, whether it concerns the whole proposal or a particular step, and the revision the person saw. A portable history lets the person and the Executive resume at the selected branch after a restart, compare changes and return to the original. Keep a pending correction distinct from a proposed revision and an owner’s decision.
+
 When the application being improved is [Multiverse itself](GOALS.md#towards-self-hosting), keep the working version available. Use it to prepare the change and compare the successor on the same task. The person can then use either version to continue the conversation.
 
 ## Boundary

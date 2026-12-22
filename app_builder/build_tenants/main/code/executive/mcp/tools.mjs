@@ -2,6 +2,7 @@ import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js'
 import {getUiCapability,registerAppResource,registerAppTool,RESOURCE_MIME_TYPE} from '@modelcontextprotocol/ext-apps/server'
 import {z} from 'zod'
 import {Brief} from '../review.ts'
+import {Correction} from '../history.ts'
 
 export const uri='ui://multiverse/review.html'
 const id=z.string().regex(/^[0-9a-f]{64}$/)
@@ -22,7 +23,7 @@ function status(observation){
     '\nTicket SHA-256 '+observation.ticket.sha256+'\nThis observation establishes intake only.':
     'No verified Builder record for this revision.'
 }
-function describe(data){
+function describe(data,partial){
   const b=data.packet.review.brief
   return message(data,[b.title+' · Revision '+b.revision,'Review '+data.id,
     'Request · '+b.request,'Interpretation · '+b.interpretation,'Intended outcome · '+b.outcome,
@@ -32,7 +33,8 @@ function describe(data){
     ...b.steps.map(s=>s.id+' · '+s.title+' · '+s.kind+' · '+s.owner),
     ...b.checks.map(c=>'Proposed check · '+c),
     ...b.questions.map(q=>'Open question · '+q),status(data.intake),
-    'Keep the returned packet to reopen this exact review. Nothing was submitted.'].join('\n'))
+    partial?'Earlier ancestors missing. This review is readable. Open the full history to continue.':
+      'Retain multiverse_history for this review to resume with all alternatives. Nothing was submitted.'].join('\n'))
 }
 
 export function reviewServer(session,html){
@@ -53,6 +55,18 @@ export function reviewServer(session,html){
     const observation=session.read(expected).intake
     return message(observation,status(observation))
   })
+  server.registerTool('multiverse_history',{
+    description:'Return a portable history for one proposal. Select an optional review ID and step. Keep structuredContent to resume after disconnect.',
+    inputSchema:z.strictObject({expected:id.optional(),step:text.nullable().optional()}),
+    outputSchema:z.strictObject({format:z.literal('multiverse.history/1'),reviews:z.array(z.looseObject({id})),
+      current:id,step:text.nullable(),pending:Correction.nullable()}),annotations:readOnly
+  },args=>{
+    const h=session.history(args)
+    return message(h,['Selected '+h.current+' · '+(h.step??'whole proposal'),
+      ...h.reviews.map(r=>r.brief.revision+' · '+r.id+(r.previous?' from '+r.previous:'')),
+      ...h.pending?['Pending on '+h.pending.expected+' · '+(h.pending.step??'whole proposal'),h.pending.feedback]:[],
+      'Save this history to continue in another session. It contains no Builder receipt.'].join('\n'))
+  })
   const meta={ui:{csp:{connectDomains:[],resourceDomains:[]}}}
   const resource=registerAppResource(server,'Multiverse review',uri,{_meta:meta},async()=>({
     contents:[{uri,mimeType:RESOURCE_MIME_TYPE,text:html(),_meta:meta}]
@@ -63,14 +77,17 @@ export function reviewServer(session,html){
     if(apps)resource.enable()
     function view(name,description,inputSchema,action,annotations=draft){
       const config={description,inputSchema,outputSchema:output,annotations}
-      const handler=async args=>describe(await action(args))
+      const handler=async args=>{
+        const data=await action(args)
+        return describe(data,data.packet.previous?.previous&&!session.complete(data.id))
+      }
       if(apps)registerAppTool(server,name,{...config,_meta:{ui:{resourceUri:uri}}},handler)
       else server.registerTool(name,config,handler)
     }
     view('multiverse_review','Read the selected proposal. Supply a full review ID to reopen a proposal in this session.',
       z.strictObject({expected:id.optional()}),({expected})=>session.read(expected),readOnly)
-    view('multiverse_propose','Propose a new revision with one corrected action. Retain the returned packet before disconnecting.',
-      z.strictObject({expected:id,step:text,revision:text,feedback:text,action:text}),session.propose)
+    view('multiverse_propose','Propose one corrected step action or use step null to replace the whole proposal text. Keep multiverse_history before disconnecting.',
+      z.strictObject({expected:id,step:text.nullable(),revision:text,feedback:text,action:text}),session.propose)
     view('multiverse_create','Prepare a new proposal in memory. Empty steps are allowed. Only sources from the selected review are available.',
       z.strictObject({brief:Brief}),session.create)
   }

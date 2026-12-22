@@ -177,3 +177,16 @@ label.mv-examples{margin:0 0 0 auto;min-width:0;position:relative;gap:10px;font-
   .mv-play:has(.pv-scenario) .pv-play svg{display:none}
   .mv-review-head{gap:6px;padding-inline:10px}
 }
+.mv-wording{padding:15px 0 18px;border-bottom:1px solid var(--edge)}
+.mv-wording h3{margin:0}
+.mv-wording .mv-grid{margin-top:10px;gap:12px}
+.mv-wording .mv-grid>div{padding:13px 16px;background:var(--surface-2);border-radius:9px}
+.mv-wording .mv-grid>div+div{background:var(--stack-tint)}
+.mv-wording .mv-grid strong{font-size:13px;color:var(--pv-text)}
+.mv-wording .mv-grid>div+div strong{color:var(--accent-dark)}
+.mv-wording .mv-grid p{margin-top:5px;color:var(--ink)}
+
+@media(max-width:435px){
+  .mv-body:has(.pv-scenario) .mv-actions .btn{padding-inline:6px}
+  .mv-play:has(.pv-scenario)>button{padding-inline:6px}
+}

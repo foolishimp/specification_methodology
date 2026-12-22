@@ -1,8 +1,9 @@
 import {createHash} from 'node:crypto'
-import {lstatSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {existsSync,lstatSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {proposalText,verifyPacket} from './review.ts'
+import {startHistory,verifyHistory} from './history.ts'
 
 export const json=value=>JSON.stringify(value,null,2)+'\n'
 export const hash=value=>createHash('sha256').update(value).digest('hex')
@@ -41,12 +42,34 @@ function records(packet){
   return {'review.json':json(packet),'brief.json':json(review.brief),'models.json':json(review.models),
     'project.json':json(review.project),'proposal.txt':proposalText(review)}
 }
-export function render(packet,out,source){
+export function render(packet,out,source,history){
   const {html,build}=template(source)
   const page=html.replace(marker,()=>marker.replace('</script>',encode(packet)+'</script>'))
-  const dir=writeNew(out,{...records(packet),'index.html':page})
+  const body=history&&json(history)
+  const dir=writeNew(out,{...records(packet),'index.html':page,...body?{'history.json':body}:{}})
   return {id:packet.review.id,revision:packet.review.brief.revision,build,directory:dir,
+    ...body?{history:join(dir,'history.json'),historySha256:hash(body)}:{limitation:'Earlier ancestors missing. Keep the original history.'},
     packet:join(dir,'review.json'),page:pathToFileURL(join(dir,'index.html')).href}
+}
+
+// The raw digest covers draft, cursor and siblings too. Check the same bytes we parse.
+export async function readHistory(path,expected){
+  const body=readFileSync(lstatSync(path).isDirectory()?join(path,'history.json'):path)
+  const historySha256=hash(body)
+  if(expected!==undefined&&expected!==historySha256)throw Error('History file changed. Reopen it before correcting.')
+  const history=await verifyHistory(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(body)))
+  return {history,historySha256}
+}
+
+// Only a supplied directory opts in to its history. An explicitly named
+// packet never lets us discover other reviews in neighbouring files.
+export async function knownHistory(path,packet){
+  if(lstatSync(path).isDirectory()&&existsSync(join(path,'history.json'))){
+    const {history}=await readHistory(path)
+    if(history.current!==packet.review.id)throw Error('The history and packet name different reviews.')
+    return history
+  }
+  return packet.previous?.previous?undefined:startHistory(packet)
 }
 
 export async function readPacket(path,expected){

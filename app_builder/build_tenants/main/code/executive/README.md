@@ -1,12 +1,12 @@
 # Work from a stable Multiverse
 
-Use the [conversation guide](SKILL.md) with an existing assistant or run the local commands yourself. A kit needs Node 22.18 or later. It includes an offline viewer, two standalone command files, example briefs and a manifest. No package installation or global configuration is required.
+Use the [conversation guide](SKILL.md) with an existing assistant or run the local commands yourself. A kit needs Node 22.18 or later. It includes an offline viewer, three standalone command files, example briefs and a manifest. No package installation or global configuration is required.
 
 ## Use an existing MCP host
 
-Open `embed.html` to try the supplied examples in a local reference host. The examples use previously obtained SDK results. This demonstration cannot read other files or contact Builder.
+Open `embed.html` to try the supplied examples in a local reference host. The examples use previously obtained SDK results. Choose **Open file** to review your own history or packet. Use **Download history** to keep work before you close or reload. The host cannot contact Builder.
 
-For an interactive connection, point a host that supports local stdio MCP servers at the packed `mcp.mjs`. The operator chooses one packet at launch. For example, adapt this configuration locally to the host's format.
+For an interactive connection, point a host that supports local stdio MCP servers at the packed `mcp.mjs`. The operator chooses one packet or history at launch. For example, adapt this configuration locally to the host's format.
 
 ```json
 {
@@ -21,11 +21,33 @@ For an interactive connection, point a host that supports local stdio MCP server
 
 - `--sample` selects the earlier Multiverse proposal with its recorded backlog observation. Use Node 22.18 or later. From a development copy, the equivalent command after building is `node code/executive/mcp/server.mjs --sample`.
 - To select your own review, replace `--sample` with `--packet /absolute/path/review.json`. Add `--expect FULL_ID` to require a particular digest. Only supply `--receipt RECEIPT.json --ticket TICKET.md` together for the recorded intake of that review. A mismatch stops the connection. The selected review includes its cited publications and any preceding review. Share it only with a permitted host.
+- Use `--history /absolute/path/history.json` for a proposal with alternatives. Add `--expect-history SHA256` to check the entire file and `--expect FULL_ID` to check its current review. A separately supplied receipt and ticket can refer to any exact review retained there.
 - Call `multiverse_review` with `{}`. A compatible host can display the proposal. Other clients get text and structured data. Ask to inspect a named step, such as `embed`, and check its evidence. The display shares a note only when requested. The host decides what it can retain.
-- Use `multiverse_propose` to correct one step. Give the full current `expected` digest, the step ID in `step`, the person's `feedback`, the replacement `action` and a new `revision` string. Invoke `multiverse_review` with the returned digest as `expected` to revisit the copy. Omitting it always opens the original. The Builder observation stays on its own review.
-- Keep the complete `structuredContent.packet` as JSON to continue after disconnect. The server keeps drafts only in memory. Run `node proxy.mjs render --packet REVIEW.json --out NEW_DIRECTORY` to make a portable page. You can also start a new connection with the retained file.
+- Use `multiverse_propose` to correct one step or the proposal text. Give the chosen parent’s full `expected` digest, the step ID or JSON `null` in `step`, the person's `feedback`, the replacement `action` and a new `revision` string. Invoke `multiverse_review` with the returned digest as `expected` to revisit the copy. Omitting it opens the review selected at launch. The Builder observation stays on its own review.
+- Before disconnecting, call `multiverse_history` with the desired review ID in `expected` and, optionally, the step ID in `step`. Save its entire `structuredContent` as a private JSON file. It includes all known alternatives for that proposal, their sources and any pending note. The server keeps work only in memory.
 
 The tools exchange data over the process's input and output. No account, network service or global installation is included. No client tool can select a file path, submit work or issue an owner answer.
+
+## Resume a history
+
+Keep the history and its reported SHA-256 separately. Only share the material with a permitted host. The review ID identifies one version. The file digest also covers alternatives, selection and unfinished feedback. Without an external reference, a valid file alone cannot reveal whether a newer alternative exists.
+
+1. Run `node proxy.mjs resume --history history.json`. Inspect the request, revision list, current step and any pending note. With a known digest, add `--expect-history SHA256`.
+2. Prepare a private `reply.json`. Copy the exact target review ID into `expected` and the person's words into `feedback`. Set `step` to the original step ID, or JSON `null` for the whole proposal. Use a new revision label and supply the replacement wording in `action`. When a note is pending, its original target and feedback must match.
+3. Run `node proxy.mjs correct --history history.json --expect-history SHA256 --expect FULL_ID --correction reply.json --out NEW_DIRECTORY`. Use the digest of the input file and the target's full ID. To answer a note on an earlier review or branch from it, also give `--select FULL_ID` with that same target. The command writes a fresh history, the selected review packet and a standalone page. The input stays intact.
+4. Reopen the new `history.json` in the host. To give someone a standalone page of one earlier review, use `node proxy.mjs render --history history.json --select FULL_ID --out NEW_DIRECTORY`. The HTML includes the selected packet and its immediate parent. The separate history file carries the other branches. A packet missing earlier ancestors remains readable but cannot rebuild those ancestors.
+
+An illustrative reply has this shape. Replace the placeholder ID and the wording with the actual exchange.
+
+```json
+{
+  "expected": "FULL_ID",
+  "step": "share",
+  "feedback": "Keep the quoted note as I wrote it.",
+  "action": "Show the original note beside the proposed change.",
+  "revision": "B"
+}
+```
 
 ## Write a brief
 
@@ -67,9 +89,9 @@ The supplied correction illustrates a possible response. It records no owner dec
 
 ## Keep a revision
 
-Each new directory contains a standalone `index.html`, the portable `review.json` with the immediate predecessor, the exact `brief.json`, importable `models.json` and `project.json`, and `proposal.txt`. Every packet includes the full text of cited publications. Keep private material local and share only with permission.
+Keep `history.json` whenever available. Each new directory also contains a standalone `index.html`, the portable `review.json` with the immediate predecessor, the exact `brief.json`, importable `models.json` and `project.json`, and `proposal.txt`. Every packet includes the full text of cited publications. Keep private material local and share only with permission.
 
-- `verify --packet DIR` reconstructs the proposal and checks its outputs. Use `--expect FULL_ID` to detect a different review or `--models FILE` to compare retained sources. A content digest identifies bytes. It does not establish authorship, authority or the latest revision in another directory.
+- `verify --packet DIR` reconstructs the proposal and checks its outputs. Use `--expect FULL_ID` to detect a different review or `--models FILE` to compare retained sources. Use `verify --history FILE` to check all branches. A content digest identifies bytes. It does not establish authorship, authority or the latest revision in another directory.
 - `render --packet REVIEW.json --out NEW_DIRECTORY` rebuilds a page from a verified packet. If a write is interrupted, inspect what remains. Use a new directory and the retained packet, or recreate it from the exact inputs. No command overwrites an output.
 - `fields --sample energy` lists input keys. Repeat `--set` on a trial for multiple fields. Each argument is a JSON array of three strings, the node, key and value. Blank means unknown. A result with issues may retain independent outputs.
 - Intake is separate. An offline preview proves only what would be proposed. A recorded backlog entry proves intake alone. Retain the original workspace, evidence and exact review if a response is uncertain.

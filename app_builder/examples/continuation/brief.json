@@ -1,0 +1,82 @@
+{
+  "id": "resume-proposal",
+  "revision": "1",
+  "title": "Resume a proposal after restart",
+  "request": "my machine rebooted -- recover where we were at\n\nyou can see the recursion, human interaction ->  (stable muliverse poc) -> ( building next multiverse ) the compiler analogy is apt\n\nim currently out, continue on - dont block",
+  "interpretation": "After an interruption, let the modeller and the Executive pick up the same proposal, selected correction and alternatives without relying on the previous chat.",
+  "outcome": "Reopen the chosen branch in another session. See the original request, what changed, which note prompted it and which decisions remain open.",
+  "assumptions": [
+    "One portable history covers one proposal. Its author may want to keep competing revisions.",
+    "The operator can choose a private file and supply any retained Builder receipt and ticket separately."
+  ],
+  "questions": [
+    "Which alternative, if any, should the owner adopt?"
+  ],
+  "constraints": [
+    "Keep feedback in the person's own words and show the Executive's interpretation separately.",
+    "Only an explicit export or operator-selected file may retain or restore the history.",
+    "A receipt applies to the exact proposal revision it names. Reading history cannot submit a ticket, start a run or grant approval."
+  ],
+  "checks": [
+    "Start with an actual shared step note. Compare the proposed replacement with the original action.",
+    "Return to the original, propose a whole-proposal alternative and preserve both branches.",
+    "Export the history, close the session and recover the same branch and pending correction in the reference host, MCP tools and command line.",
+    "Try a stale correction, a missing parent and an altered receipt. Preserve valid work and withhold unsupported claims.",
+    "Repeat on an unrelated proposal. Verify that opening the history issues no work or automatic save."
+  ],
+  "proposal": "Turn a shared note into a proposed revision, compare alternatives and let the operator carry the selected work between sessions in one portable history.",
+  "steps": [
+    {
+      "id": "share",
+      "title": "Share a correction",
+      "kind": "human",
+      "owner": "Modeller",
+      "action": "Select a step or the whole proposal. Share the exact note with the identity of the review it concerns.",
+      "sources": [
+        {"model": "stdo-ux", "revision": "1", "item": "effects"}
+      ]
+    },
+    {
+      "id": "propose",
+      "title": "Prepare a revision",
+      "kind": "mixed",
+      "owner": "Executive",
+      "action": "Propose a replacement against the selected parent. Keep the original note visible and leave adoption to the owner.",
+      "sources": [
+        {"model": "builder", "revision": "1", "item": "owner"}
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare alternatives",
+      "kind": "mixed",
+      "owner": "Modeller and Executive",
+      "action": "Inspect what changed. Reopen the original, try another correction and choose which branch to continue.",
+      "sources": [
+        {"model": "multiverse", "revision": "1", "item": "obligation"},
+        {"model": "multiverse", "revision": "1", "item": "play"}
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Keep the history",
+      "kind": "mixed",
+      "owner": "Modeller and Multiverse",
+      "action": "Export the proposal history to a private file on request. Include the selected revision, step and unfinished correction.",
+      "sources": [
+        {"model": "multiverse", "revision": "1", "item": "save"}
+      ]
+    },
+    {
+      "id": "resume",
+      "title": "Resume after restart",
+      "kind": "program",
+      "owner": "Multiverse",
+      "action": "Validate the selected history, restore the chosen branch and match available evidence to its own revision. Leave uncertain intake unresolved.",
+      "sources": [
+        {"model": "stdo-ux", "revision": "1", "item": "receipt"},
+        {"model": "calculus", "revision": "1", "item": "replay"}
+      ]
+    }
+  ]
+}

@@ -3,23 +3,46 @@
 body{background:var(--bg);--host-text:#53586b;--host-positive:#117258;--host-faint:#e6f7f1}
 :root[data-theme=dark] body{--host-text:#c2c9de;--host-positive:#8ae3c0;--host-faint:#173b34}
 #root *{min-width:0;overflow-wrap:anywhere}
-.mh-head,.mh-icon,.mh-head label,.mh-bar,.mh-bar small,.mh-label,.mh-context h2,.mh-received h3,.mh-art{
+.mh-head,.mh-icon,.mh-head label,.mh-bar,.mh-bar small,.mh-label,.mh-context h2,.mh-received h3{
   display:flex;align-items:center
 }
 .mh-head{flex:none;background:var(--surface);border-bottom:1px solid var(--edge);
-  padding:14px 2vw;gap:13px;min-height:70px}
+  padding:14px 2vw;gap:11px;min-height:64px}
 .mh-icon{flex:none;width:35px;height:35px;justify-content:center;background:var(--ink);color:var(--surface);border-radius:10px}
 .mh-head h1{font-size:19px;font-weight:620;letter-spacing:-.55px}
-.mh-tag{font-size:12px;font-weight:550;background:var(--switch-track);color:var(--host-text);padding:4px 9px;border-radius:6px}
+.mh-head .btn{min-height:40px}
+.mh-message{padding:7px 2vw;font-size:13px;font-weight:530;color:var(--accent-dark);background:var(--stack-tint)}
+.mh-message[role=alert]{color:var(--ink);background:var(--surface-2);border-left:4px solid var(--accent)}
+.mh-context{scroll-padding-block:16px}
+.mh-context>:is(.mh-lineage,.mh-received,.mh-empty,.mh-source){flex-shrink:0}
+.mh-label{background:var(--surface)}
+.mh-lineage{padding:15px 19px 12px;border-bottom:1px solid var(--edge)}
+.mh-lineage label{margin:0}
+.mh-lineage span{display:flex;gap:7px;align-items:center;color:var(--host-text)}
+.mh-lineage svg{width:15px;height:15px}
+.mh-lineage select,.mh-submit input{overflow:hidden;border-color:var(--button-stroke);font-size:13px}
+.mh-lineage button,.mh-discard button{color:var(--accent-dark);font-size:12.5px;min-height:30px;padding:3px 0;margin-top:6px}
+.mh-lineage button:hover,.mh-discard button:hover{text-decoration:underline}
+.mh-discard{display:flex;justify-content:space-between;gap:9px}
+.mh-received .mh-old{padding-left:12px;border-left:2px solid var(--stack-edge);margin-top:12px}
+.mh-old b{font-size:12px;color:var(--host-text);font-weight:550}
+.mh-received .mh-old p{padding:0;margin:4px 0 0;background:none;line-height:1.52;font-size:13px}
+.mh-received textarea{border-color:var(--button-stroke);font-size:14px}
+.mh-submit{display:grid;grid-template-columns:minmax(96px,1fr) auto;align-items:end;gap:12px}
+.mh-submit .btn{min-height:40px;padding:6px 10px;font-size:13px;white-space:normal}
+.mh-received>button{margin-top:12px}
+.mh-received label{margin:12px 0 0}
+.mh-received h3{flex-wrap:wrap}
+.mh-received small{white-space:pre-wrap}
 .mh-head label{gap:12px;position:relative;color:var(--host-text);margin:0 0 0 auto;white-space:nowrap}
 .mh-head select{cursor:pointer;appearance:none;overflow:hidden;font-size:13px;font-weight:540;color:var(--ink);border-color:var(--button-stroke);
-  padding:8px 33px 8px 12px;margin:0;max-width:min(370px,43vw)}
+  padding:8px 33px 8px 12px;margin:0;max-width:min(320px,27vw)}
 .mh-head label svg{position:absolute;right:10px;pointer-events:none;width:16px}
 .mh-head .icon{width:38px;height:38px;border:1px solid var(--button-stroke);color:var(--ink);border-radius:9px}
 main{flex:1;min-height:0}
 .mh-workspace{
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(242px,22vw,320px);gap:clamp(15px,1.55vw,26px);
-  max-width:1660px;height:100%;margin:auto;padding:clamp(15px,1.8vw,30px) 2vw;grid-template-rows:minmax(0,1fr)
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,26vw,390px);gap:clamp(15px,1.55vw,26px);
+  max-width:1660px;height:100%;margin:auto;padding:clamp(13px,1.5vw,24px) 1.75vw;grid-template-rows:minmax(0,1fr)
 }
 .mh-frame,.mh-context{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);
   border-radius:16px;overflow:hidden;box-shadow:0 2px 6px #19163c08,0 8px 28px #19163c04}
@@ -38,11 +61,9 @@ main{flex:1;min-height:0}
 .mh-context p,.mh-context small{color:var(--host-text);font-size:13px;margin-top:7px}
 .mh-empty,.mh-received,.mh-source{padding:20px}
 .mh-empty,.mh-received{flex:1}
-.mh-art{margin:7px 0 22px;gap:5px;color:var(--accent-dark)}
-.mh-art svg:not(:nth-child(2)){height:42px;width:42px;background:var(--soft);padding:10px;border-radius:12px}
-.mh-art svg:last-child{color:var(--host-positive);background:var(--host-faint);margin-top:15px}
+.mh-empty>svg{width:40px;height:40px;padding:10px;margin-bottom:14px;border-radius:11px;color:var(--accent-dark);background:var(--soft)}
 .mh-received h3{color:var(--host-positive);gap:6px}
-.mh-received p{padding:13px;color:var(--ink);background:var(--stack-tint);border-radius:11px;margin:14px 0 20px;font-size:14px;white-space:pre-wrap}
+.mh-received p{padding:11px;color:var(--ink);background:var(--stack-tint);border-radius:11px;margin:10px 0 13px;font-size:14px;white-space:pre-wrap}
 .mh-received strong{display:block;font-size:13px}
 .mh-received small{display:block;font-size:12px}
 .mh-received small:last-child{font-family:var(--mono);font-size:11px}
@@ -52,7 +73,9 @@ main{flex:1;min-height:0}
 @media(max-width:960px){
   .mh-head{gap:9px;padding:10px 14px;min-height:60px}
   .mh-head h1{font-size:16px}
-  .mh-tag{display:none}
+  .mh-head h1,.mh-icon{display:none}
+  .mh-head label{flex:1}
+  .mh-head select{max-width:none;flex:1}
   .mh-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:12px;gap:8px}
   .mh-context,.mh-open .mh-frame{display:none}
   .mh-open .mh-context{display:flex;grid-row:1}
@@ -62,8 +85,12 @@ main{flex:1;min-height:0}
   .mh-toggle span{margin-left:auto;font-size:12px}
   .mh-empty{flex:none}
 }
-@media(max-width:680px){
-  .mh-icon,.mh-head h1{display:none}
+@media(max-width:700px){
+  .mh-head{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px 9px;padding-block:8px}
+  .mh-head .icon{grid-column:2;grid-row:1;justify-self:end}
+  .mh-head label{grid-row:1;grid-column:1/-1;padding-right:48px}
+  .mh-head .btn{padding:6px;font-size:12.5px;gap:6px;min-height:36px}
+  .mh-message{padding:6px 12px;font-size:12px}
   .mh-head label{width:100%;gap:7px;font-size:12px}
   .mh-head select{max-width:none;flex:1;width:0;font-size:12px;padding-left:9px}
   .mh-head{padding-inline:11px}
@@ -72,4 +99,12 @@ main{flex:1;min-height:0}
   .mh-workspace{padding:0;gap:0}
   .mh-frame{border:none;border-radius:0}
   .mh-toggle{border-radius:0;padding:12px 14px}
+  .mh-toggle span{max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mh-context{border-radius:0;border:none}
+}
+
+@media(max-width:390px){
+  .mh-bar>span{display:none}
+  .mh-submit{grid-template-columns:minmax(90px,1fr) auto}
+  .mh-head .btn{white-space:normal}
 }

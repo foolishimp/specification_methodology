@@ -4,7 +4,11 @@ import type {Review} from '../review.ts'
 // associate a correction with a review. No other draft or host state is included.
 export type Correction={review:string,revision:string,step:string|null,feedback:string}
 export type Intake={path:string,sha256:string,lane:'backlog'}
-export type Embedding={ticket?:Intake,share?:(context:Correction,text:string)=>Promise<void>}
+// Private view selection is read only when the local host downloads a file.
+export const cursorRequest='multiverse/history-cursor'
+export const cursorKey='multiverse/selection'
+export type Embedding={ticket?:Intake,step?:string|null,compare?:boolean,select?:(step:string|null)=>void,
+  share?:(context:Correction,text:string)=>Promise<void>}
 
 export function handback(review:Review,index:number,feedback:string){
   const {brief:b}=review

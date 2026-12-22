@@ -19,12 +19,13 @@
     ],
     "build_tenants/main/code/executive/SKILL.md": [
       "0b660701e4166afd make-a-proposal",
+      "51eea2dce1a8f0fd start-or-resume",
       "0b660701e4166afd when-the-host-already-offers-multiverse-tools"
     ],
     "build_tenants/main/design/COVERAGE.md": [
       "d6600334c5a3616a canvas-authoring",
-      "e4b3436be8ab63c1 conversation-and-successor-review",
-      "4647a69d26843096 independent-observations",
+      "3e7ab43b867e6f4c conversation-and-successor-review",
+      "66104c58471e7c9f independent-observations",
       "89565a3262361ca4 interactions",
       "d84782b2e0a58fc1 local-test-ticket",
       "3d95da03e3af5d19 measure-portability",
@@ -45,18 +46,25 @@
       "0fe4161f4f1b6a2a projects-in-world-builder",
       "3234a4a32b2b8dd0 proof-plan-and-limits",
       "26ea2b90992de42a proposed-shared-canvas-and-project-state",
+      "f92a907f6afe32dc resume-a-proposal",
       "ebda30e6f9909d12 world-builder"
     ],
     "build_tenants/main/design/EXECUTIVE.md": [
       "85e8010a33fc9439 actions-and-effects",
       "181c0dea12777455 checks-and-limits",
       "7ea6e568ea55a247 contract",
-      "bbfa4f87da761848 conversation-to-proposal"
+      "bbfa4f87da761848 conversation-to-proposal",
+      "b7aac3085b8cd767 resume-one-proposal"
     ],
     "build_tenants/main/design/MCP.md": [
       "4daae1581bf9d40b a-multiverse-review-inside-an-assistant",
       "284a3d19b19de965 check-the-successor",
+      "d36053f774c6fb68 history-across-sessions",
       "90cd4d660cc965a6 who-chooses-the-subject"
+    ],
+    "build_tenants/main/design/REVIEW_MAP.md": [
+      "ebcd4887e3e0f8f7 inspect-a-proposal-on-the-map",
+      "828fabe06755ca16 proof"
     ],
     "build_tenants/main/tests/README.md": [
       "54a8dc67509a5cde project-review",
@@ -145,7 +153,7 @@
     "specification/requirements/DELIVERY.md": [
       "5ed6843e4f80b049 req-build-001-review-the-exact-build",
       "9ae816c95ddde3e8 req-build-002-observe-and-resume-builder-work",
-      "053e9fab711274c5 req-build-003-preserve-project-history",
+      "7fb168ca79b84a27 req-build-003-preserve-project-history",
       "e3c1e5a0499a5d7f req-run-001-exercise-a-process",
       "4a2778824d4ecbe6 req-run-003-explain-progress-and-interruption"
     ],
@@ -192,6 +200,7 @@
     "build_tenants/main/code/executive/README.md": [
       "keep-a-revision",
       "package-a-development-copy",
+      "resume-a-history",
       "try-the-supplied-briefs",
       "use-an-existing-mcp-host",
       "work-from-a-stable-multiverse",
@@ -247,6 +256,7 @@
       "proposed-shared-canvas-and-project-state",
       "provisional-implementation-checkpoint",
       "repair-checks",
+      "resume-a-proposal",
       "revision-comparison-and-recovery",
       "ux-r1-repair-scope",
       "ux-r1b-comparison-basis",
@@ -258,14 +268,22 @@
       "actions-and-effects",
       "checks-and-limits",
       "contract",
-      "conversation-to-proposal"
+      "conversation-to-proposal",
+      "resume-one-proposal"
     ],
     "build_tenants/main/design/MCP.md": [
       "a-multiverse-review-inside-an-assistant",
       "check-the-successor",
+      "history-across-sessions",
       "optional-display",
       "tool-contract",
       "who-chooses-the-subject"
+    ],
+    "build_tenants/main/design/REVIEW_MAP.md": [
+      "boundary",
+      "enter-and-return",
+      "inspect-a-proposal-on-the-map",
+      "proof"
     ],
     "build_tenants/main/tests/README.md": [
       "project-review",

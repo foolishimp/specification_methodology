@@ -1,4 +1,4 @@
-// Build-time only. Obtain both display inputs through the same SDK as a host.
+// Build-time only. Obtain the display inputs through the same SDK as a host.
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {InMemoryTransport} from '@modelcontextprotocol/sdk/inMemory.js'
 import {RESOURCE_MIME_TYPE} from '@modelcontextprotocol/ext-apps/server'
@@ -36,7 +36,9 @@ export async function examples(){
   const index=readJson(new URL('briefs/index.json',root))
   const {file,starter}=index.find(e=>!e.previous)
   if(!/^[a-z0-9-]+$/.test(file))throw Error('Expected a registered brief.')
-  const brief=readJson(new URL('briefs/'+file+'.json',root))
-  const review=await makeReview(brief,starters.find(s=>s.key===starter).data.models)
-  return [await result(original),await result(await session({review,previous:null}))]
+  async function proposal(path,key){
+    const review=await makeReview(readJson(new URL(path,root)),starters.find(s=>s.key===key).data.models)
+    return result(await session({review,previous:null}))
+  }
+  return Promise.all([result(original),proposal('briefs/'+file+'.json',starter),proposal('continuation/brief.json','chain')])
 }

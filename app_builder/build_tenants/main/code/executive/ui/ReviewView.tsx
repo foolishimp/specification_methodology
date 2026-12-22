@@ -7,6 +7,7 @@ import {findItem,findModel,key} from '../../projects/model.ts'
 import {Play} from '../../projects/play/Play.tsx'
 import type {Embedding} from './handback.ts'
 import {compareReviews,proposalText,type Brief,type Packet,type Review} from '../review.ts'
+import {ReviewMap} from '../map/ReviewMap.tsx'
 import {ReviewNote} from './ReviewNote.tsx'
 
 type Step=Brief['steps'][number]
@@ -115,10 +116,23 @@ function Flow({review,selected,send}:{review:Review,selected:number,send:Send}){
 }
 function Changes({review,previous}:{review:Review,previous:Review}){
   const changes=compareReviews(previous,review)
+  const wording=review.brief.steps.flatMap(step=>{
+    const before=previous.brief.steps.find(s=>s.id===step.id)
+    return !before||before.action===step.action?[]:[{title:step.title,id:step.id,before:before.action,after:step.action}]
+  })
+  if(previous.brief.proposal!==review.brief.proposal)wording.push({title:'Whole proposal',id:'',
+    before:previous.brief.proposal,after:review.brief.proposal})
   return <section className="mv-compare">
     <div className="mv-card">
       <h2><GitCompareArrows/>Revision {previous.brief.revision} → {review.brief.revision}</h2>
       <p>{review.brief.feedback}</p>
+      {wording.map(w=><section className="mv-wording" key={w.id}>
+        <h3>{w.title}{w.id&&' · '+w.id}</h3>
+        <div className="mv-grid">
+          <div><strong>Previous wording</strong><p>{w.before}</p></div>
+          <div><strong>Proposed wording</strong><p>{w.after}</p></div>
+        </div>
+      </section>)}
       {changes.length?<Lines values={changes}/>:<p>No change to the proposal.</p>}
     </div>
     <div className="mv-grid">
@@ -165,7 +179,11 @@ function Record({embedding,review}:{embedding:Embedding,review:Review}){
 
 function Review({packet,example,scenario,embedding}:Props){
   const {review,previous}=packet,{brief:b}=review
-  const [s,send]=useReducer(update,{section:'Overview',step:0})
+  const selected=b.steps.findIndex(t=>t.id===embedding?.step)
+  const [s,send]=useReducer(update,{section:previous&&embedding?.compare?'Changes':
+    selected>=0?'Flow and sources':'Overview',step:Math.max(0,selected)})
+  const scope=s.section==='Flow and sources'&&b.steps.length?s.step:s.section==='Changes'?selected:-1
+  useLayoutEffect(()=>{embedding?.select?.(b.steps[scope]?.id??null)},[embedding,scope,b])
   const root=useRef<HTMLElement>(null),region=useId()
   const active=useMemo(()=>panel(review),[review])
   const {cmd}=s
@@ -195,7 +213,7 @@ function Review({packet,example,scenario,embedding}:Props){
           <p>{b.outcome}</p>
         </div>
         <div className="mv-actions">
-          <ReviewNote review={review} embedding={embedding} step={s.section==='Flow and sources'&&b.steps.length?s.step:-1}/>
+          <ReviewNote review={review} embedding={embedding} step={scope}/>
           {!embedding&&<button className="btn" aria-label="Download review" title="Download review.json" onClick={()=>send({type:'download',packet})}><Download/></button>}
         </div>
       </div>
@@ -206,6 +224,7 @@ function Review({packet,example,scenario,embedding}:Props){
             aria-current={s.section===section?'page':undefined} onClick={()=>send({type:'section',section})}>{section}</button>)}
         </nav>
         <div className="mv-play">
+          <ReviewMap review={review} step={scope}/>
           <Play s={active} send={()=>{}}/>
           {scenario?.data&&<Play s={panel(scenario.data)} send={()=>{}} scenario={scenario}/>}
         </div>
