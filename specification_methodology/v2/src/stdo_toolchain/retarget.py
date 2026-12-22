@@ -827,15 +827,14 @@ def _names_follow(moved: rb._Moved, old: Path, here: Path) -> bool:
             and all(sole(moved.holders(name)) == here for name in names))
 
 
-def _local_git(root: Path, *args: str, unborn: bool = False, data: bytes | None = None) -> bytes:
+def _local_git(root: Path, *args: str, unborn: bool = False) -> bytes:
     """Read this checkout only, without a caller's repository overrides, replacements or network."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="",
                GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0")
     try:
         result = subprocess.run(["git", "--literal-pathspecs", *args], cwd=root, env=env,
-                                stdin=subprocess.DEVNULL if data is None else None, input=data,
-                                capture_output=True, check=False)
+                                stdin=subprocess.DEVNULL, capture_output=True, check=False)
     except OSError as exc:
         raise StdoError(f"retarget: cannot check the committed original: {exc}; nothing is written") from exc
     if result.returncode and not (unborn and result.returncode == 1):
@@ -877,12 +876,21 @@ def _index_entry(root: Path, path: Path) -> bytes | None:
     return None
 
 
-def _same_blob(text: str, obj: bytes) -> bool:
-    """Compare the text already read with a Git blob, without reopening a working path."""
-    data = text.encode("utf-8")
+def _page_blob(path: Path, text: str, algorithm: bytes) -> bytes:
+    """Hash the command's one reading. Preserve its BOM, line endings and UTF-8 bytes."""
+    current = _page_model.read(path)
+    if not isinstance(current, _page_model.Page) or current.text != text:
+        raise StdoError("retarget: a page changed during planning; nothing is written")
+    data = _page_model.encode(current, text)
+    # Git includes the object kind and byte count, even for a working copy.
     content = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
-    digest = hashlib.sha1(content, usedforsecurity=False) if len(obj) == 40 else hashlib.sha256(content)
-    return digest.hexdigest().encode("ascii") == obj
+    if algorithm == b"sha1":
+        digest = hashlib.sha1(content, usedforsecurity=False)
+    elif algorithm == b"sha256":
+        digest = hashlib.sha256(content)
+    else:
+        raise StdoError("retarget: cannot identify the repository's object format; nothing is written")
+    return digest.hexdigest().encode("ascii")
 
 
 @dataclass
@@ -891,6 +899,7 @@ class _SourceSearch:
     bound: rb.Surfaces
     pages: rb._Pages
     receiving: Path
+    algorithm: bytes
     blob: bytes
     recorded: set[str]
 
@@ -916,7 +925,7 @@ class _SourceSearch:
                 if (not rb._markdown(path) or not any(path.is_relative_to(p) for _, p in self.bound.surfaces)
                         or any(path.is_relative_to(p) for p in self.bound.records)):
                     continue
-                if path in self.pages.texts and _same_blob(self.pages.texts[path], obj):
+                if path in self.pages.texts and _page_blob(path, self.pages.texts[path], self.algorithm) == obj:
                     continue
             if path not in self.pages.texts and not rb._through_symlink(path, root):
                 # On a folding filesystem an unrelated page can have another
@@ -1055,11 +1064,8 @@ class _History:
             return {}
         names = rb.names_path(bound.definition)
         candidates: set[tuple[Path, bytes]] = set()
-        current = _page_model.read(page)
-        if not isinstance(current, _page_model.Page) or current.text != pages.texts[page]:
-            raise StdoError("retarget: the receiving page changed during planning; nothing is written")
-        blob = _local_git(self.root, "hash-object", "--stdin",
-                          data=_page_model.encode(current, current.text)).strip()
+        algorithm = _local_git(self.root, "rev-parse", "--show-object-format").strip()
+        blob = _page_blob(page, pages.texts[page], algorithm)
         for revision, entry in ((self.head, self.entry), (None, self.staged)):
             if revision == "":
                 continue
@@ -1072,7 +1078,7 @@ class _History:
             recorded = {path for path, past in witness.items()
                         if any(units.get(key) == value and original.get(key) != value
                                for key, value in past.items())}
-            search = _SourceSearch(bound, pages, page, blob, recorded)
+            search = _SourceSearch(bound, pages, page, algorithm, blob, recorded)
             found = search.candidates(revision)
             if revision is None:
                 self.searched.append((search, found))

@@ -569,7 +569,9 @@ unit at both the source and an unchanged neighbour, that match alone
 says nothing moved between them. An identical blob still counts.
 A stub can hide a prior location.
 The page that gave up a section may still exist. Retain Git's exact name
-and object ID. Match a heading and the path of its relative link, even
+and object ID. Use Git's reported object format and the page reader's
+original bytes for blob comparison, including the UTF-8 byte order
+mark and line endings. Match a heading and the path of its relative link, even
 if other links changed. Each different target found this way holds the
 plan. List it alongside the old and current readings. Recheck staged
 candidate membership and identities before the first write.

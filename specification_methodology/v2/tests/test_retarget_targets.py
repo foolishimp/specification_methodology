@@ -982,6 +982,20 @@ class HistoricalDestinations(unittest.TestCase):
                 self.assert_held(b, old, new, f"{REQ}/sub/x.md", str(Path(new).parent / "x.md"),
                                  f"{REQ}/x.md" if place == "intermediate" else None)
 
+    def test_git_page_identity_uses_the_repository_format_and_exact_bytes(self):
+        for algorithm in ("sha1", "sha256"):
+            with self.subTest(algorithm=algorithm), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                setup.run_git(root, "init", "-q", "--object-format=" + algorithm)
+                page = root / "fee.md"
+                text = "# Fée\r\n\r\n[Tax](x.md)\n"
+                for encoding in ("utf-8", "utf-8-sig"):
+                    page.write_bytes(text.encode(encoding))
+                    oid = setup.run_git(root, "hash-object", "--no-filters", "--", page)
+                    self.assertEqual(rt._page_blob(page, text, algorithm.encode()), oid.encode())
+                with self.assertRaises(StdoError):
+                    rt._page_blob(page, text, b"unknown")
+
     def test_distinct_unchanged_page_sharing_a_link_unit_is_not_a_copy(self):
         for variant in ("ordinary", "staged", "edited"):
             with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
