@@ -32,7 +32,7 @@ Separately granted Writers perform exact scoped file/Git effects. Existing owner
 authorization persists; routines do not require repeated approval. Reviewers
 assess exact closed subjects without repairing their own assessment targets.
 
-Read the [STDO 3.3.3 release contract](releases/3.3.3/RELEASE.md) and the
+Read the [STDO 3.3.4 release contract](releases/3.3.4/RELEASE.md) and the
 exact qualification and publication evidence for the requested operation.
 The historical `stack_release.json` and archived constructor families retain
 their original scope. Preserve published evidence, installed files, existing
