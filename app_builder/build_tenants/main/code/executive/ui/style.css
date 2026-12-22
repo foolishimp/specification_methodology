@@ -221,3 +221,64 @@ label.mv-examples{margin:0 0 0 auto;min-width:0;position:relative;gap:10px;font-
   .mv-body:has(.pv-scenario) .mv-actions .btn{padding-inline:6px}
   .mv-play:has(.pv-scenario)>button{padding-inline:6px}
 }
+
+/* Log is another modal above the active review, map or trace. */
+.mv-play>.mv-log-open,.mv-map .mv-log-open{
+  background:var(--surface);color:var(--ink);border:1px solid var(--button-stroke);
+  white-space:nowrap;border-radius:8px;flex:none
+}
+.mv-log-open svg{width:16px;height:16px}
+.mv-map .mv-log-open{margin-left:auto;padding:7px 10px;min-height:35px;font-size:13px}
+.mv-map .mv-log-open:hover,.mv-play>.mv-log-open:hover{color:var(--accent-dark);border-color:var(--accent)}
+.mv-play:has(.pv-scenario){gap:6px}
+@media(max-width:435px){
+  .mv-play:has(.pv-scenario)>button svg{display:none}
+  .mv-play:has(.pv-scenario)>button{padding-inline:4px;font-size:11.5px}
+}
+dialog.mv-log{
+  --aqua:#82ebd5;--stroke:#31525e;--paper:#091c25;
+  width:min(710px,94vw);max-width:100vw;height:min(740px,90dvh);max-height:100dvh;
+  background:#0e2933;color:#f3fcfb;color-scheme:dark;border:1px solid var(--stroke);
+  padding:21px 23px 18px;overflow:auto;overscroll-behavior:contain
+}
+dialog.mv-log::backdrop{background:#031319ad;backdrop-filter:blur(4px)}
+.mv-log[open]{display:grid;grid-template-rows:auto auto minmax(115px,1fr) auto auto;gap:14px}
+.mv-log>*{min-width:0}
+.mv-log header,.mv-log header>div,.mv-log-controls,.mv-log p{display:flex;align-items:center;gap:10px}
+.mv-log header>div{color:var(--aqua);background:#1d4c50;border-radius:10px;padding:9px}
+.mv-log header h2{font-size:21px;letter-spacing:-.6px}
+.mv-log header button{margin-left:auto}
+.mv-log :focus-visible{outline:2px solid #b5fff0;outline-offset:3px}
+.mv-log button{border:1px solid #43626b;color:#f3fcfb;border-radius:8px;padding:7px 11px;
+  min-height:38px;font-weight:560;font-size:13px;white-space:nowrap}
+.mv-log button:hover{background:#1d4350}
+.mv-log button svg,.mv-log p svg{width:16px;height:16px}
+.mv-log p{align-items:start;gap:8px;font-size:13px;color:#d0e5e8}
+.mv-log p svg{color:var(--aqua);margin-top:2px}
+.mv-log-latest{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px}
+.mv-log-latest strong{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--aqua)}
+.mv-log-latest span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-log textarea{
+  width:100%;height:100%;min-height:0;resize:none;border:1px solid var(--stroke);border-radius:10px;
+  margin:0;padding:16px;background:var(--paper);color:#e6f9f7;font:13px/1.55 var(--mono);
+  overflow-wrap:anywhere;white-space:pre-wrap;scroll-margin:8px
+}
+.mv-log textarea::selection{background:#b1faf0;color:#062331}
+.mv-log-controls button:first-child{background:var(--aqua);color:#042228;border-color:var(--aqua);font-weight:650}
+.mv-log-controls button:first-child:hover{background:#a9fbea}
+.mv-log-controls button:last-child{margin-left:auto;border-color:transparent;color:#ffcca2}
+.mv-log [role=status]{color:#bfd8dd;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:520px),(max-height:520px){
+  dialog.mv-log{width:100%;height:100dvh;border-radius:0;border:0;padding:13px;gap:10px}
+  .mv-log header h2{font-size:19px}
+  .mv-log header>div{padding:7px}
+  .mv-log textarea{padding:11px;font-size:12px}
+  .mv-log-controls{gap:6px}
+  .mv-log-controls button{padding:7px 9px;gap:5px;font-size:12px}
+  .mv-log-controls button:last-child{padding-inline:3px}
+  .mv-log p,.mv-log [role=status]{font-size:12px}
+  .mv-log-latest{margin-top:7px;font-size:12px}
+}
+@media(max-width:360px){
+  .mv-log-controls button:not(:first-child) svg{display:none}
+}

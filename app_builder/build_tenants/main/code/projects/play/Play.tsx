@@ -168,9 +168,15 @@ function Stage({s,replay:r,stop,send,selected}:Controls & {s:Active}){
   </div>
 }
 
-export function Play({s,scenario}:Panel & {scenario?:{trial?:ReactNode}}){
+export function Play({s,scenario,onVisit}:Panel & {scenario?:{trial?:ReactNode},onVisit?:(open:boolean)=>void}){
   const player=usePlayer(s)
   const {launcher,dialog,replay,send,trial}=player
+  const showing=useRef(false)
+  useLayoutEffect(()=>{
+    if(showing.current===!!replay)return
+    showing.current=!!replay
+    onVisit?.(showing.current)
+  },[replay,onVisit])
   const titleId=useId()
   const title=scenario?'Simulation record · '+s.project.name:'Play and replay'
   const label=scenario?'Scenario':'Play'

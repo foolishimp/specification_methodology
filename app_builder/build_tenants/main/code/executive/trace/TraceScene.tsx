@@ -6,10 +6,12 @@ import {describe,identity,relation} from './Records.tsx'
 import type {Choice,Trace} from './trace.ts'
 
 type Camera=Partial<Pick<View,'x'|'y'|'zoom'|'focus'>>
+type Via='keyboard'|'pointer'
+const via=(e:MouseEvent):Via=>e.detail?'pointer':'keyboard'
 type Point={x:number,y:number}
 type Props={
   t:Trace,links:Choice[],flight:string|null,arriving:boolean,locked:boolean,
-  move:(patch:Camera)=>void,
+  move:(patch:Camera,source:Via)=>void,
   activate:(c:Choice,focus:string,event:MouseEvent)=>void,
   inspect:(c:Choice)=>void,show:()=>void
 }
@@ -103,19 +105,19 @@ export function TraceScene({t,links,flight,arriving,locked,move,activate,inspect
   const style:CSSProperties={transform:'translate('+x+'px,'+y+'px) scale('+zoom+')'}
   const flightStyle:CSSProperties=flight?{transform:'scale('+scale+') translate('+
     shift(target.x,w,x)+'px,'+shift(target.y,h,y)+'px)'}:{}
-  const pan=(px:number,py:number)=>move({x:clamp(px,-w*zoom,w*zoom),y:clamp(py,-h*zoom,h*zoom)})
-  const changeZoom=(n:number)=>move({zoom:clamp(Math.round((zoom+n)*10)/10,.5,2)})
-  const fit=()=>move({x:0,y:0,zoom:1})
+  const pan=(px:number,py:number,source:Via)=>move({x:clamp(px,-w*zoom,w*zoom),y:clamp(py,-h*zoom,h*zoom)},source)
+  const changeZoom=(n:number,source:Via)=>move({zoom:clamp(Math.round((zoom+n)*10)/10,.5,2)},source)
+  const fit=(source:Via)=>move({x:0,y:0,zoom:1},source)
   function keyboard(e:React.KeyboardEvent){
     if(locked||e.altKey||e.metaKey||e.ctrlKey)return
     switch(e.key){
-      case 'ArrowLeft':pan(x+36,y);break
-      case 'ArrowRight':pan(x-36,y);break
-      case 'ArrowUp':pan(x,y+36);break
-      case 'ArrowDown':pan(x,y-36);break
-      case '+':case '=':changeZoom(.2);break
-      case '-':changeZoom(-.2);break
-      case '0':fit();break
+      case 'ArrowLeft':pan(x+36,y,'keyboard');break
+      case 'ArrowRight':pan(x-36,y,'keyboard');break
+      case 'ArrowUp':pan(x,y+36,'keyboard');break
+      case 'ArrowDown':pan(x,y-36,'keyboard');break
+      case '+':case '=':changeZoom(.2,'keyboard');break
+      case '-':changeZoom(-.2,'keyboard');break
+      case '0':fit('keyboard');break
       default:return
     }
     e.preventDefault()
@@ -123,7 +125,7 @@ export function TraceScene({t,links,flight,arriving,locked,move,activate,inspect
   return <section className="trace-scene" aria-label="Trace canvas">
     <div ref={stage} className="trace-stage" tabIndex={0} data-focus="canvas" onKeyDown={keyboard}
       aria-label="Pan with arrow keys. Zoom with plus and minus. Press zero to fit." role="group"
-      onWheel={e=>{if(!locked&&!e.ctrlKey)changeZoom(e.deltaY>0?-.1:.1)}}
+      onWheel={e=>{if(!locked&&!e.ctrlKey)changeZoom(e.deltaY>0?-.1:.1,'pointer')}}
       onPointerDown={e=>{
         if(locked||e.button!==0||e.isPrimary===false||(e.target as Element).closest('button'))return
         drag.current={pointer:e.pointerId,x:e.clientX-x,y:e.clientY-y}
@@ -131,7 +133,7 @@ export function TraceScene({t,links,flight,arriving,locked,move,activate,inspect
       }}
       onPointerMove={e=>{
         const d=drag.current
-        if(!locked&&d?.pointer===e.pointerId)pan(e.clientX-d.x,e.clientY-d.y)
+        if(!locked&&d?.pointer===e.pointerId)pan(e.clientX-d.x,e.clientY-d.y,'pointer')
       }}
       onLostPointerCapture={()=>{drag.current=null}}>
       <div className="trace-camera" style={style}>
@@ -177,19 +179,19 @@ export function TraceScene({t,links,flight,arriving,locked,move,activate,inspect
       <span>{current.level}</span>
       {pages>1&&<div className="trace-pager">
         <button aria-label="Previous connections" disabled={locked||page===0}
-          onClick={()=>move({focus:'page.'+(page-1)})}><ChevronLeft/></button>
+          onClick={e=>move({focus:'page.'+(page-1)},via(e))}><ChevronLeft/></button>
         <span>{from+1}–{from+portion.length} / {links.length}</span>
         <button aria-label="More connections" disabled={locked||page===pages-1}
-          onClick={()=>move({focus:'page.'+(page+1)})}><ChevronRight/></button>
+          onClick={e=>move({focus:'page.'+(page+1)},via(e))}><ChevronRight/></button>
       </div>}
     </div>
     <div className="trace-zoom">
       <button aria-label="Zoom out" title="Zoom out (−)" disabled={locked||zoom<=.5}
-        onClick={()=>changeZoom(-.2)}><Minus/></button>
+        onClick={e=>changeZoom(-.2,via(e))}><Minus/></button>
       <span>{Math.round(zoom*100)}%</span>
       <button aria-label="Zoom in" title="Zoom in (+)" disabled={locked||zoom>=2}
-        onClick={()=>changeZoom(.2)}><Plus/></button>
-      <button aria-label="Fit" title="Fit the canvas (0)" disabled={locked} onClick={fit}><Maximize/></button>
+        onClick={e=>changeZoom(.2,via(e))}><Plus/></button>
+      <button aria-label="Fit" title="Fit the canvas (0)" disabled={locked} onClick={e=>fit(via(e))}><Maximize/></button>
     </div>
   </section>
 }

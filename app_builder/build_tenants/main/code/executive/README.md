@@ -41,6 +41,14 @@ In **Flow and sources**, open **Trace** from a step or one of its sources. Follo
 
 For MCP, start with `--project`. Call `multiverse_trace` with `app`, the full review digest in `expected` and the opening `step` ID. Omit the step to start at the application. Read the returned `choices`. To visit one, repeat those inputs with the returned `place` string and that choice’s exact key in a one-element `route` array. To preview siblings instead, put their keys in `queue`. On the next call supply the latest place and `action` set to `next`, `cancel` or `back`. Each call returns a new place. Use the same text in the viewer. No inspection changes the proposal or submits work.
 
+## Show where you got stuck
+
+Choose **Log** in the review or inside **Trace**. The **Navigation log** keeps recent visits, returns and refused actions for this review. Even after **Back**, the log still shows the attempt. Read the preview before sharing. Identifiers and titles can reveal what you were working on.
+
+1. Choose **Copy log**. If the browser blocks it, select and copy **Log text** manually.
+2. Paste into your conversation and add what you expected to happen. Nothing is sent automatically.
+3. Use **Clear log** to remove the history without moving. Closing Trace keeps the log in this review. Changing reviews or reloading clears it. The log stays out of project downloads. Use **Save place** to resume a visit.
+
 ## Keep a project
 
 A `multiverse.project/2` file holds complete proposal histories, their pinned publications and any separate `multiverse.model/1` files you add. Empty projects and projects with only world models are valid. The Projects shelf’s older `multiverse.project/1` is a separate record of a visit. It does not contain the source models.

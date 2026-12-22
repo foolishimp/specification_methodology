@@ -8,8 +8,9 @@ import type {Review} from '../review.ts'
 import {begin,choices,openPlace,savePlace,update,type Action,type Choice,type Trace} from './trace.ts'
 import {Comparison,describe,Evidence,identity,LinkList,relation} from './Records.tsx'
 import {TraceScene} from './TraceScene.tsx'
+import {LogButton,type NavigationLog} from './NavigationLog.tsx'
 
-type Props={review:Review,step:string|null,source?:Ref,button:HTMLButtonElement,close:()=>void}
+type Props={review:Review,step:string|null,source?:Ref,button:HTMLButtonElement,close:()=>void,log:NavigationLog}
 type Panel='sources'|'steps'|'queue'|'compare'|'replay'|'save'|'inspect'|'trail'
 type Flight={target:string,title:string,action:Action,from:string}
 const duration=610
@@ -72,7 +73,8 @@ function Queue({t,locked,send}:{t:Trace,locked:boolean,send:(action:Action)=>voi
 }
 
 export function TraceDialog(props:Props){
-  const {button,review,step,close}=props
+  const {button,review,step,close,log}=props
+  const opened=useRef(false)
   const {brief}=review
   const dialog=useRef<HTMLDialogElement>(null),reader=useRef<HTMLElement>(null)
   const [t,set]=useState(()=>initial(props))
@@ -101,6 +103,10 @@ export function TraceDialog(props:Props){
   useLayoutEffect(()=>{
     const el=dialog.current!
     el.showModal()
+    if(!opened.current){
+      log.trace(t,'open',!!t.error,props.source)
+      opened.current=true
+    }
     return ()=>{el.close();button.focus({preventScroll:true})}
   },[button])
   useLayoutEffect(()=>{
@@ -118,9 +124,9 @@ export function TraceDialog(props:Props){
     setPanel(next);read(expand)
     if(reader.current)reader.current.scrollTop=0
     if(next==='save'){
-      try{text(savePlace(t))}
-      catch(e){text('');warn(reason(e))}
-    }
+      try{text(savePlace(t));log.trace(t,'save')}
+      catch(e){text('');warn(reason(e));log.trace({...t,error:reason(e)},'save',true)}
+    }else if(next!=='inspect')log.trace(t,next==='sources'&&!selected?'steps':next)
   }
   function toggle(next:Panel){show(panel===next?'sources':next,panel!==next)}
   function recover(next:Trace){
@@ -133,17 +139,30 @@ export function TraceDialog(props:Props){
     if(flight)return
     try{
       const next=openPlace(review,step,raw)
+      log.trace(next,'restore')
       set(next);warn('');say('Place restored.');recover(next)
-    }catch(e){warn(reason(e))}
+    }catch(e){log.trace({...t,error:reason(e)},'restore',true);warn(reason(e))}
   }
-  function send(action:Action,animated=false){
+  function destination(action:Action){
+    switch(action.type){
+      case 'visit':case 'append':return links.find(c=>c.key===action.key)?.ref
+      case 'step':return {model:review.models[0].id,revision:brief.revision,item:action.step}
+      case 'keep':return action.ref
+      case 'next':return queue[0]?.ref
+      case 'back':return trail.at(-1)?.selection??undefined
+    }
+  }
+  function send(action:Action,animated=false,via?:'pointer'|'keyboard'){
     if(flight&&!animated)return
     warn('');say('');arrive(animated)
     const movement=['visit','step','overview','next'].includes(action.type)
     const scrollY=reader.current?.scrollTop??0
     const start=movement&&scrollY!==view.scrollY?update(t,{type:'view',patch:{scrollY}}):t
     const next=update(start,action)
-    if(next.error){warn(next.error);return}
+    // The camera's input device is diagnostic only. Keep replay and places unchanged.
+    const observation=action.type==='view'?{...action,via}:action
+    if(next.error){log.trace({...t,error:next.error},observation,true,destination(action));warn(next.error);return}
+    log.trace(next,observation)
     set(next)
     if(movement||action.type==='back'){
       recover(next)
@@ -171,8 +190,16 @@ export function TraceDialog(props:Props){
     return ()=>window.clearTimeout(timer)
   },[flight])
   function stop(){
-    if(flight)aim({name:flight.from,scroll:reader.current?.scrollTop??0})
+    if(flight){
+      log.trace(t,'stop',false,destination(flight.action))
+      aim({name:flight.from,scroll:reader.current?.scrollTop??0})
+    }
     fly(null);say('Movement stopped. You are still at '+here.title+'.')
+  }
+  function dismiss(){
+    if(flight)log.trace(t,'stop',false,destination(flight.action))
+    log.trace(t,'close')
+    close()
   }
   function append(c:Choice){send({type:'append',key:c.key})}
   function keep(ref:Ref){send({type:'keep',ref})}
@@ -182,6 +209,7 @@ export function TraceDialog(props:Props){
     travel({type:'visit',key:c.key,fromFocus:from,via:e.detail?'pointer':'keyboard'},c.key,c.title,from)
   }
   function examine(c:Choice,from='map-'+c.key){
+    log.trace(t,'context',false,c.ref)
     inspect({...c,from});show('inspect');aim({name:'inspect',scroll:0})
   }
   const back=trail.at(-1)
@@ -198,7 +226,7 @@ export function TraceDialog(props:Props){
     data-x={view.x} data-y={view.y} data-zoom={view.zoom}
     data-kept={kept.length} data-queued={queue.length} data-cursor={t.cursor}
     data-branch={t.branch} data-moving={!!flight}
-    onCancel={e=>{e.preventDefault();if(flight)stop();else close()}}>
+    onCancel={e=>{e.preventDefault();if(flight)stop();else dismiss()}}>
     <header className="trace-bar">
       <div className="trace-brand"><Orbit/>Trace</div>
       <div className="trace-origin">
@@ -210,8 +238,9 @@ export function TraceDialog(props:Props){
         {tools.map(({name,id,Icon,count})=>
           <button key={id} aria-label={name} title={name} aria-pressed={panel===id} disabled={!!flight}
             onClick={()=>toggle(id)}><Icon/>{name}{count>0&&<span>{count}</span>}</button>)}
+        <LogButton log={log} disabled={!!flight}/>
       </div>
-      <button className="trace-close" aria-label="Close trace" title="Close trace (Esc)" onClick={close}><X/></button>
+      <button className="trace-close" aria-label="Close trace" title="Close trace (Esc)" onClick={dismiss}><X/></button>
     </header>
     <div className="trace-path">
       <button aria-label="Back" title={back?'Back to '+backName:'Start of your route'}
@@ -223,13 +252,13 @@ export function TraceDialog(props:Props){
         <Route/><span>{back?backName:'Origin'}</span><ChevronRight/><strong>{here.title}</strong>
       </button>
       <div className="trace-mode">
-        <button aria-pressed={!motion} disabled={!!flight} onClick={()=>cinematic(false)}><List/>Direct</button>
-        <button aria-pressed={motion} disabled={!!flight} onClick={()=>cinematic(true)}><Clapperboard/>Cinematic</button>
+        <button aria-pressed={!motion} disabled={!!flight} onClick={()=>{log.trace(t,'direct');cinematic(false)}}><List/>Direct</button>
+        <button aria-pressed={motion} disabled={!!flight} onClick={()=>{log.trace(t,'cinematic');cinematic(true)}}><Clapperboard/>Cinematic</button>
       </div>
     </div>
     <div className="trace-work" data-reading={reading}>
       <TraceScene t={t} links={links} flight={flight?.target??null} arriving={arriving}
-        move={patch=>send({type:'view',patch})} locked={locked} activate={activate} inspect={examine}
+        move={(patch,via)=>send({type:'view',patch},false,via)} locked={locked} activate={activate} inspect={examine}
         show={()=>{if(!flight){show('sources');aim({name:'location',scroll:0})}}}/>
       <section className="trace-desk" aria-label="Trace inspector">
         <div className="trace-selected">
@@ -248,7 +277,8 @@ export function TraceDialog(props:Props){
           <button aria-pressed={panel==='steps'||(!selected&&panel==='sources')} disabled={!!flight}
             onClick={()=>show(selected?'steps':'sources')}><ListOrdered/>Steps</button>
           <button aria-pressed={panel==='trail'} disabled={!!flight} onClick={()=>show('trail')}><Compass/>Path</button>
-          <button className="trace-toggle" disabled={!!flight} onClick={()=>read(!reading)}>
+          <button className="trace-toggle" disabled={!!flight}
+            onClick={()=>{log.trace(t,reading?'show canvas':'hide canvas');read(!reading)}}>
             {reading?'Show canvas':'Hide canvas'}
           </button>
         </div>
@@ -268,7 +298,9 @@ export function TraceDialog(props:Props){
             {here.model&&<small>{here.model.title} · {here.model.owner}</small>}
             <p>{here.summary}</p>
             {here.item&&<details open={here.level==='Source'}>
-              <summary>Evidence · {here.item.evidence.length}</summary>
+              <summary onClick={e=>log.trace(t,e.currentTarget.closest('details')?.open?'hide evidence':'show evidence')}>
+                Evidence · {here.item.evidence.length}
+              </summary>
               <Evidence item={here.item}/>
             </details>}
             <h3>{selected?'Connected records':'Proposed steps'} · {links.length}</h3>

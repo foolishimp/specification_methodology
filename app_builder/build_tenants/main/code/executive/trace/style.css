@@ -34,6 +34,7 @@ dialog.trace-dialog{
 .trace-origin small{margin-top:2px}
 .trace-origin small span:last-child{display:none}
 .trace-tools{gap:3px;flex:none}
+.trace-tools .mv-log-open{color:var(--tide);border-color:#33635f}
 .trace-tools button span{background:#234e52;border-radius:25px;padding:1px 6px;font-size:11px;color:#c0fff1}
 .trace-dialog .trace-close{border-color:var(--line);padding-inline:9px;flex:none}
 .trace-path{gap:5px;padding-block:9px;background:#0c252e}
@@ -231,7 +232,7 @@ dialog.trace-dialog{
   .trace-kicker svg{width:14px;height:14px}
 }
 @media(max-width:415px){
-  .trace-tools button:has(span) svg,.trace-mode button svg{display:none}
+  .trace-tools button:not(.mv-log-open) svg,.trace-mode button svg{display:none}
   .trace-bar{padding-inline:9px;gap:6px 9px}
   .trace-path{padding-inline:8px}
   .trace-tools button{font-size:11.5px;padding-inline:4px;gap:4px}
@@ -239,6 +240,8 @@ dialog.trace-dialog{
 }
 @media(max-width:355px){
   .trace-tools button svg,.trace-path button svg{display:none}
+  .trace-tools button{padding-inline:3px;font-size:11px;gap:2px}
+  .trace-tools button span{padding:1px 3px}
   .trace-path button{padding-inline:5px}
   .trace-tabs{gap:12px}
   .trace-tabs .lucide{display:none}
