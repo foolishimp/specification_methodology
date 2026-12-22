@@ -131,7 +131,7 @@ class _Plan:
 
     # A conflicting destination blocks every edit, including incoming links.
     conflicts: list[dict[str, Any]] = field(default_factory=list)
-    history: _History | None = None
+    diff: _Diff | None = None
     observed: dict[Path, tuple[int, ...] | None] = field(default_factory=dict)
     readers: dict[Path, tuple[int, ...] | None] = field(default_factory=dict)
 
@@ -849,10 +849,8 @@ def _head(root: Path) -> str | None:
     return _local_git(root, "rev-parse", "--verify", "--quiet", "HEAD^{commit}", unborn=True).strip().decode("ascii")
 
 
-def _positions(text: str, citations: Any) -> dict[tuple[int, int], tuple[str, int]]:
-    """Address relative links in the same order and units as the names record."""
-    return {span: (name, index) for name, spans in rb._link_units(text, citations).items()
-            for index, span in enumerate(spans)}
+def _headings(text: str, citations: Any) -> dict[tuple[int, int], str]:
+    return {span: key for key, spans in rb._link_units(text, citations).items() for span in spans}
 
 
 def _index_entry(root: Path, path: Path) -> bytes | None:
@@ -875,251 +873,160 @@ def _index_entry(root: Path, path: Path) -> bytes | None:
     return None
 
 
-def _changes(root: Path, head: str | None) -> set[tuple[Path, bytes]]:
-    """Earlier regular files in the two local diffs. Keep Git's exact names and object IDs."""
-    changed = set()
-    if head is None:
-        return changed
-    comparisons: list[tuple[str, ...]] = [("diff-files",)]
-    if head:
-        comparisons.append(("diff-index", "--cached", head))
-    for command in comparisons:
-        data = _local_git(root, *command, "--relative", "--no-renames", "--no-abbrev",
-                          "--ignore-submodules=all", "--raw", "-z", "--", ".")
-        rows = iter(data.split(b"\0")[:-1])
-        for info, name in zip(rows, rows, strict=True):
-            mode, _, obj, _, status = info.split()
-            if status == b"U":
-                raise StdoError(f"retarget: {os.fsdecode(name)} is unmerged in the index; nothing is written")
-            if mode in (b":100644", b":100755"):
-                changed.add((root / os.fsdecode(name), obj))
-    return changed
+def _delta(root: Path, *command: str) -> dict[Path, tuple[bytes | None, bytes | None]]:
+    """The two object IDs for each changed path. Empty marks a non-regular file."""
+    def entry(mode: bytes, obj: bytes) -> bytes | None:
+        return obj if mode in (b"100644", b"100755") else None if mode == b"000000" else b""
+
+    data = _local_git(root, *command, "--relative", "--no-renames", "--no-abbrev", "--raw", "-z", "--", ".")
+    rows = iter(data.split(b"\0")[:-1])
+    changes = {}
+    for info, name in zip(rows, rows, strict=True):
+        old, new, before, after, status = info.split()
+        if status == b"U":
+            raise StdoError(f"retarget: {os.fsdecode(name)} is unmerged in the index; nothing is written")
+        changes[root / os.fsdecode(name)] = entry(old[1:], before), entry(new, after)
+    return changes
 
 
-_Slot = tuple[str, int]
-_Links = dict[_Slot, Path]
-_Route = tuple[str, str]  # heading and relative path, independent of the position under it
+class _Diff:
+    """One Product's local differences and named endpoints. Repeat these observations before writing."""
 
+    def __init__(self, root: Path):
+        self.root, self.head = root, _head(root)
+        self.entries: dict[Path, tuple[bytes | None, bytes | None]] = {}
+        self.changed: set[tuple[Path, bytes]] = set()
+        self.commit: dict[Path, tuple[bytes | None, bytes | None]] = {}
+        if self.head is None:
+            return
+        commands = [("diff-files",)]
+        if self.head:
+            commands.append(("diff-index", "--cached", self.head))
+            self.commit = _delta(root, "diff-tree", "-r", "--no-commit-id", self.head)
+        for command in commands:
+            rows = _delta(root, *command, "--ignore-submodules=all")
+            self.changed.update((path, obj) for path, (obj, _) in rows.items() if obj)
 
-def _routes(citations: Any, positions: dict[tuple[int, int], _Slot]) -> dict[_Route, Path]:
-    return {(positions[c.span][0], rel): c.target for c in citations if (rel := _relative(c)) is not None}
-
-
-@dataclass
-class _PastPage:
-    targets: _Links = field(default_factory=dict)
-    # A staged rename can retain the spelling from the original directory.
-    carried: _Links = field(default_factory=dict)
-    units: dict[str, str] = field(default_factory=dict)
-    unchanged: bool = False
-    routes: dict[_Route, Path] = field(default_factory=dict)
-    seen: set[tuple[str | None, Path]] = field(default_factory=set)
-
-
-@dataclass
-class _History:
-    """A committed or staged relationship can disprove an apparent first move."""
-    root: Path
-    head: str | None
-    old: Path
-    entries: dict[Path, bytes | None] = field(default_factory=dict)
-    index: dict[Path, bytes | None] = field(default_factory=dict)
-    links: dict[tuple[Path, bytes], _PastPage] = field(default_factory=dict)
-    records: dict[bytes, dict[str, dict[str, str]]] = field(default_factory=dict)
-    changes: set[tuple[Path, bytes]] = field(default_factory=set)
-    transfer_parent: str | None = None
-    pairs: dict[tuple[Path, Path], bool] = field(default_factory=dict)
-
-    def entry(self, path: Path) -> bytes | None:
-        """Object id for a committed regular file, empty for another kind, None for absence."""
-        if not self.head:
-            return None
+    def at(self, path: Path) -> tuple[bytes | None, bytes | None]:
+        """Committed and staged entries, including folders and absence."""
+        if self.head is None or not path.is_relative_to(self.root):
+            return None, None
         if path not in self.entries:
             name = path.relative_to(self.root).as_posix()
-            row = _local_git(self.root, "ls-tree", "-z", self.head, "--", name)
-            oid = None
+            row = _local_git(self.root, "ls-tree", "-z", self.head, "--", name) if self.head else b""
+            obj = None
             if row:
-                mode, _, obj = row.partition(b"\t")[0].split()
-                oid = obj if mode in (b"100644", b"100755") else b""
-            self.entries[path] = oid
+                mode, _, oid = row.partition(b"\t")[0].split()
+                obj = oid if mode in (b"100644", b"100755") else b""
+            self.entries[path] = obj, _index_entry(self.root, path)
         return self.entries[path]
 
-    def staged(self, path: Path) -> bytes | None:
-        if self.head is None:
-            return None
-        if path not in self.index:
-            self.index[path] = _index_entry(self.root, path)
-        return self.index[path]
+    def recheck(self) -> None:
+        now = _Diff(self.root)
+        if (now.head, now.commit) != (self.head, self.commit):
+            raise StdoError("retarget: the committed revision changed during planning; nothing is written. "
+                            "Run the check again")
+        if now.changed != self.changed or any(now.at(path) != pair for path, pair in self.entries.items()):
+            raise StdoError("retarget: the Git index changed during planning; nothing is written. "
+                            "Run the check again")
 
-    def page(self, bound: Any, pages: Any, path: Path, basis_root: Any, member: Any) -> tuple[_PastPage, _PastPage]:
-        """Read HEAD and the index through the same reader, once per path and blob."""
-        staged = self.staged(path)
-
-        return (self.version(bound, pages, path, basis_root, member, self.entry(path), staged),
-                self.version(bound, pages, path, basis_root, member, staged, staged))
-
-    def version(self, bound: Any, pages: Any, path: Path, basis_root: Any, member: Any,
-                obj: bytes | None, staged: bytes | None = None) -> _PastPage:
-        if obj is None:
-            return _PastPage()
+    def record(self, obj: bytes | None) -> dict[str, dict[str, str]]:
         if not obj:
-            raise StdoError("retarget: the committed page is not a regular file; nothing is written")
-        if (path, obj) not in self.links:
-            page = _page_model.decode(_local_git(self.root, "cat-file", "blob", obj.decode("ascii")))
+            return {}
+        try:
+            data = json.loads(_local_git(self.root, "cat-file", "blob", obj.decode("ascii")))
+        except ValueError as exc:
+            raise StdoError("retarget: cannot read the Git names record; nothing is written") from exc
+        return (rb._read_witness(data.get("links")) or {}) if isinstance(data, dict) else {}
+
+
+_Route = tuple[str, str]  # heading and relative spelling
+
+
+@dataclass
+class _Links:
+    routes: dict[_Route, Path] = field(default_factory=dict)
+    units: dict[str, str] = field(default_factory=dict)
+    unchanged: bool = False
+
+    def names(self, target: Path, heading: str | None) -> bool:
+        """A matching target anywhere in the moved text can veto a write."""
+        return any(path == target and (heading is None or heading == key) for (key, _), path in self.routes.items())
+
+
+def _compare(diff: _Diff, bound: Any, pages: Any, old: Path, receivers: set[Path], listed: Any,
+             basis_root: Any, member: Any) -> tuple[dict[Path, tuple[_Links, _Links]], dict[_Route, set[Path]]]:
+    """Compare the supplied places and collect other readings only for links or names actually removed."""
+    def links(path: Path, obj: bytes | None = None) -> _Links:
+        source = pages
+        if obj is not None:
+            if not obj:
+                raise StdoError("retarget: the committed page is not a regular file; nothing is written")
+            page = _page_model.decode(_local_git(bound.root, "cat-file", "blob", obj.decode("ascii")))
             if not isinstance(page, _page_model.Page):
                 raise StdoError("retarget: cannot read a Git version of the page; nothing is written")
             source = dataclasses.replace(pages, texts={path: page.text},
                                          documents={path: rb._json_document(path, page.text)})
-            # A rooted link needs the same Product root as the working reader.
-            # It stays out of the relative link evidence.
-            citations = rb._citations_through(bound, source, path, basis_root, member, rb._Targets())[0]
-            positions = _positions(page.text, citations)
+        if path not in source.texts:
+            return _Links()
+        text = source.texts[path]
+        citations = rb._citations_through(bound, source, path, basis_root, member, rb._Targets())[0]
+        headings = _headings(text, citations)
+        routes = {(headings[c.span], rel): c.target for c in citations if (rel := _relative(c)) is not None}
+        return _Links(routes, rb._link_witness(text, citations), text == pages.texts.get(path))
 
-            def readings(location: Path) -> _Links:
-                return {positions[c.span]: target for c in citations
-                        if (target := _from_old(c, location)) is not None}
-
-            past = _PastPage(readings(path), units=rb._link_witness(page.text, citations),
-                             unchanged=pages.texts.get(path) == page.text)
-            # An edit can change the ordinal of a surviving link, or put a
-            # new heading above it. Only a contradiction can use this wider
-            # evidence. Confirming a joint move still needs the exact slot.
-            past.routes = _routes(citations, positions)
-            past.seen = {(scope, target) for (key, _), target in past.targets.items() for scope in (key, None)}
-            if obj == staged and path != self.old:
-                past.carried = readings(self.old)
-            self.links[path, obj] = past
-        return self.links[path, obj]
-
-    def witness(self, obj: bytes | None) -> dict[str, dict[str, str]]:
-        if not obj:
-            return {}
-        if obj not in self.records:
-            try:
-                data = json.loads(_local_git(self.root, "cat-file", "blob", obj.decode("ascii")))
-            except ValueError as exc:
-                raise StdoError("retarget: cannot read the Git names record; nothing is written") from exc
-            self.records[obj] = (rb._read_witness(data.get("links")) or {}) if isinstance(data, dict) else {}
-        return self.records[obj]
-
-    def transported(self, definition: Path, was: str, page: Path, key: str,
-                    staged: _PastPage, same_original: bool) -> bool:
-        """The staged spelling may be an ordinary transfer. A target can still contradict it."""
-        witness = self.witness(self.staged(rb.names_path(definition)))
-        unit = witness.get(rb._shown(self.old, self.root), {}).get(was)
-        if unit is not None:
-            return unit == staged.units.get(key)
-        return same_original and key not in witness.get(rb._shown(page, self.root), {})
-
-    def alternatives(self, bound: Any, pages: Any, receivers: set[Path], listed: Any,
-                     basis_root: Any, member: Any) -> dict[_Route, set[Path]]:
-        """A competing origin needs a change, either a removed link or a reverted record."""
-        self.changes = _changes(self.root, self.head)
-        names = rb.names_path(bound.definition)
-        old = rb._shown(self.old, self.root)
-        readings: dict[_Route, set[Path]] = {}
-
-        def current(path: Path, recorded: dict[str, str] | None = None) -> dict[_Route, Path]:
-            if path not in pages.texts or path in receivers:
-                return {}
-            links = rb._citations_through(bound, pages, path, basis_root, member, rb._Targets())[0]
-            text = pages.texts[path]
-            routes = _routes(links, _positions(text, links))
-            if recorded is None:
-                return routes
-            units = rb._link_witness(text, links)
-            return {r: target for r, target in routes.items() if recorded.get(r[0]) == units[r[0]]}
-
-        for path, obj in self.changes:
-            if path == names and old in listed:
-                # A copy may survive a record rollback. Require a matching
-                # witness at an address the record has replaced with the source.
-                prior = self.witness(obj)
-                if old in prior:
+    endpoints = {}
+    for path in {old, *receivers}:
+        head, staged = diff.at(path)
+        original = links(path, head) if head is not None else _Links()
+        index = original if staged == head else links(path, staged) if staged is not None else _Links()
+        endpoints[path] = original, index
+    readings: dict[_Route, set[Path]] = {}
+    source_name = rb._shown(old, bound.root)
+    for path, obj in diff.changed:
+        if path == rb.names_path(bound.definition) and source_name in listed:
+            prior = diff.record(obj)
+            if source_name in prior:
+                continue
+            for name in prior.keys() - listed.keys():
+                other = bound.root / name
+                if other not in pages.texts or other in receivers:
                     continue
-                for name in prior.keys() - listed.keys():
-                    for route, target in current(self.root / name, prior[name]).items():
+                now = links(other)
+                for route, target in now.routes.items():
+                    if prior[name].get(route[0]) == now.units[route[0]]:
                         readings.setdefault(route, set()).add(target)
-            elif (path != self.old and path not in receivers and rb._markdown(path)
-                  and any(path.is_relative_to(p) for _, p in bound.surfaces)
-                  and not any(path.is_relative_to(p) for p in bound.records)):
-                before = self.version(bound, pages, path, basis_root, member, obj)
-                if not before.unchanged:
-                    for route in before.routes.keys() - current(path).keys():
-                        readings.setdefault(route, set()).add(before.routes[route])
-        return readings
-
-    def parent(self) -> str | None:
-        if self.head:
-            row = _local_git(self.root, "rev-list", "--parents", "-1", self.head).split()
-            if len(row) == 2:
-                return row[1].decode("ascii")
-        return None
-
-    def plain_transfer(self, definition: Path, page: Path, committed: _PastPage) -> bool:
-        """Only an unchanged page moved alone from the recorded source in a single-parent commit."""
-        obj = self.entry(page)
-        if (not self.head or not obj or not committed.unchanged or self.staged(page) != obj
-                or self.entry(self.old) is not None or self.staged(self.old) is not None):
-            return False
-        names = rb.names_path(definition)
-        record = self.entry(names)
-        if not record or self.staged(names) != record:
-            return False
-        witness = self.witness(record)
-        if (witness.get(rb._shown(self.old, self.root)) != committed.units
-                or rb._shown(page, self.root) in witness):
-            return False
-        parent = self.parent()
-        if not parent:
-            return False
-        prior = _History(self.root, parent, self.old)
-        if prior.entry(self.old) != obj or prior.entry(page) is not None:
-            return False
-        changed = _local_git(self.root, "diff-tree", "--no-renames", "--name-only", "--no-commit-id",
-                             "--relative", "-r", "-z", parent, self.head, "--", ".")
-        if changed.count(b"\0") != 2:
-            return False
-        self.transfer_parent = parent
-        return True
-
-    def retained_target(self, page: Path, here: Path) -> bool:
-        """Git can retain a separate file or a folder through a tracked descendant."""
-        if here in (self.old, page) or not here.is_relative_to(self.root):
-            return False
-        return self.staged(here) is not None or self.entry(here) is not None
-
-    def recheck(self) -> None:
-        if _head(self.root) != self.head or (self.transfer_parent and self.parent() != self.transfer_parent):
-            raise StdoError("retarget: the committed revision changed during planning; nothing is written. "
-                            "Run the check again")
-        if (any(_index_entry(self.root, path) != obj for path, obj in self.index.items())
-                or _changes(self.root, self.head) != self.changes):
-            raise StdoError("retarget: the Git index changed during planning; nothing is written. "
-                            "Run the check again")
-
-    def follows(self, old: Path, here: Path) -> bool:
-        """A new, regular file with the committed companion's exact bytes."""
-        if not self.head or not old.is_relative_to(self.root) or not here.is_relative_to(self.root):
-            return False
-        pair = old, here
-        if pair not in self.pairs:
-            obj = self.entry(old)
-            self.pairs[pair] = bool(obj and self.entry(here) is None
-                                    and stat.S_ISREG(_stamp(here, self.root)[2])
-                                    and _local_git(self.root, "hash-object", "--no-filters", "--",
-                                                   here.relative_to(self.root).as_posix()).strip() == obj)
-        return self.pairs[pair]
+        elif (path not in endpoints and rb._markdown(path)
+              and any(path.is_relative_to(p) for _, p in bound.surfaces)
+              and not any(path.is_relative_to(p) for p in bound.records)):
+            before = links(path, obj)
+            if not before.unchanged:
+                for route in before.routes.keys() - links(path).routes.keys():
+                    readings.setdefault(route, set()).add(before.routes[route])
+    return endpoints, readings
 
 
-def _link_action(*, old_exists: bool, live_here: bool, conflicting_record: bool, replay: bool = False) -> str:
-    """A second adjustment of an observed relationship can redirect even a dead link."""
-    return first_match(
-        (replay, "ask"),
-        (not live_here, "rebase"),
-        (old_exists or conflicting_record, "ask"),
-        otherwise="keep",
-    )
+def _joint(diff: _Diff, moved: rb._Moved, old: Path, page: Path, target: Path, here: Path) -> bool:
+    """The original companion has identical bytes at a new, previously absent address."""
+    if not target.is_relative_to(diff.root) or not here.is_relative_to(diff.root):
+        return False
+    if moved.recorded_names:
+        if rb._shown(here, diff.root) in moved.listed:
+            if not (_names_follow(moved, old, page) and _names_follow(moved, target, here)):
+                return False
+        elif rb._markdown(target) and moved.unknown(target):
+            return False
+    obj = diff.at(target)[0]
+    return bool(obj and diff.at(here)[0] is None and stat.S_ISREG(_stamp(here, diff.root)[2])
+                and _local_git(diff.root, "hash-object", "--no-filters", "--",
+                               here.relative_to(diff.root).as_posix()).strip() == obj)
+
+
+def _link_action(*, live_here: bool, competing: bool, joint: bool) -> str:
+    """Decide only what these observations permit. Contradictory inputs always hold."""
+    if competing or live_here != joint:
+        return "ask"
+    return "keep" if live_here else "rebase"
 
 
 def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any,
@@ -1152,7 +1059,6 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
         if not (move.old in pages.texts and move.anchor in (targets.anchors(move.old) or ())):
             if (holder := sole(moved.elsewhere(move.anchor, move.old))) is not None:
                 receivers.add(holder)
-    alternatives: dict[_Route, set[Path]] = {}
     for page in sorted(receivers):
         # in the old page's folder a link names what it named, save a moved section's link to a name it carried
         if ((page.parent == move.old.parent and move.kind != "heading") or withheld.get(page, "not read")
@@ -1168,9 +1074,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if not inside:
                 continue
         citations, _, linked = rb._citations_through(bound, pages, page, basis_root, member, targets)
-        positions = _positions(text, citations)
-        versions = None
-        transfer = False
+        headings = _headings(text, citations)
+        units = rb._link_witness(text, citations)
         for citation in citations:
             if inside is not None and citation.line not in inside:
                 continue  # a link of the receiving page, there before the move
@@ -1206,46 +1111,46 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                     plan.observed[path] = _target_state(path, bound.root)
             live = targets.resolves(citation)
             exists = plan.observed[target] is not None
-            if plan.history is None:
-                plan.history = _History(bound.root, _head(bound.root), move.old)
-                alternatives = plan.history.alternatives(bound, pages, receivers, moved.listed, basis_root, member)
-            if versions is None:
-                versions = (plan.history.page(bound, pages, move.old, basis_root, member),
-                            plan.history.page(bound, pages, page, basis_root, member))
-                if move.kind == "page":
-                    transfer = (page == move.new or len(receivers) == 1) and plan.history.plain_transfer(
-                        bound.definition, page, versions[1][0])
-            originals, (committed_here, staged_here) = versions
-            slot = positions[citation.span]
-            key, index = slot
+            if plan.diff is None:
+                plan.diff = _Diff(bound.root)
+                ends, alternatives = _compare(plan.diff, bound, pages, move.old, receivers, moved.listed,
+                                               basis_root, member)
+                record, staged_record = plan.diff.at(rb.names_path(bound.definition))
+                witness = plan.diff.record(staged_record)
+                held = witness.get(rb._shown(move.old, bound.root), {})
+            diff = plan.diff
+            originals = ends[move.old]
+            committed, staged = ends[page]
+            key = headings[citation.span]
             was = (move.anchor or "") if move.kind == "heading" and key == (move.new_anchor or move.anchor) else key
-            previous, staged = (version.targets.get((was, index)) for version in originals)
-            # A whole page can gain a heading. For a section keep the evidence
-            # local to that heading, excluding the receiver's unrelated text.
-            source = (was if inside is not None else None, citation.target)
-            receiver = (key if inside is not None else None, citation.target)
             prior = alternatives.get((key, _relative(citation)), set()) - {target}
-            replay = (bool(prior) or any(source in version.seen for version in originals)
-                      or staged_here.carried.get(slot) == citation.target)
-            # A plain transfer also carries a broken original. A different
-            # target in the index or at HEAD still vetoes the write below.
-            if receiver in committed_here.seen and not (transfer and not live and target.is_relative_to(bound.root)):
-                replay = True
-            if not replay and receiver in staged_here.seen:
-                replay = not plan.history.transported(bound.definition, was, page, key, staged_here,
-                                                      from_old in (previous, staged))
-            if not replay and not live:
-                replay = plan.history.retained_target(page, citation.target)
-            conflict = False
-            if live and not exists and moved.recorded_names:
-                conflict = rb._markdown(target) and moved.unknown(target)
-                if rb._shown(citation.target, bound.root) in moved.listed:
-                    conflict = not (_names_follow(moved, move.old, page)
-                                    and _names_follow(moved, target, citation.target))
-            if live and not exists and not conflict:
-                conflict = previous != target or not plan.history.follows(target, citation.target)
-            action = _link_action(old_exists=exists, live_here=live, conflicting_record=conflict,
-                                  replay=replay)
+            here = citation.target
+            scope = key if inside is not None else None
+            unit = units[key]
+            competing = bool(prior) or any(v.names(here, was if inside is not None else None) for v in originals)
+            if not live and here not in (move.old, page) and diff.at(here) != (None, None):
+                competing = True
+
+            # A committed receiver must be the whole unchanged page moved alone.
+            if committed.names(here, scope):
+                obj, index = diff.at(page)
+                direct = (move.kind == "page" and (page == move.new or len(receivers) == 1)
+                          and not live and target.is_relative_to(bound.root)
+                          and diff.commit == {move.old: (obj, None), page: (None, obj)}
+                          and diff.at(move.old) == (None, None) and obj == index and committed.unchanged
+                          and record == staged_record and held == committed.units
+                          and rb._shown(page, bound.root) not in witness)
+                competing |= not direct
+
+            # Compare the whole link unit. A matching ordinal alone cannot identify a relationship.
+            if key in staged.units or staged.names(here, scope):
+                matches = held.get(was) == unit
+                if was not in held and key not in witness.get(rb._shown(page, bound.root), {}):
+                    matches = any(v.units.get(was) == unit for v in originals)
+                competing |= staged.units.get(key) != unit or not matches
+            joint = (live and not exists and originals[0].units.get(was) == unit and target == from_old
+                     and _joint(diff, moved, move.old, page, target, here))
+            action = _link_action(live_here=live, competing=competing, joint=joint)
             if action == "keep":
                 # The committed link and file agree. Re-basing would turn a live link dead.
                 plan.kept.append({**item, "reason": (
@@ -1422,8 +1327,8 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         if _target_state(path, bound.root) != state:
             raise StdoError(f"retarget: target {rb._shown(path, bound.root)} changed during planning; "
                             "nothing is written. Run the check again")
-    if plan.history is not None:
-        plan.history.recheck()
+    if plan.diff is not None:
+        plan.diff.recheck()
     if _read_set(bound) != plan.readers:
         raise StdoError("retarget: the set or state of readers or name holders changed during planning; "
                         "nothing is written. Run the check again")

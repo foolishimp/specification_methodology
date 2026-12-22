@@ -520,70 +520,41 @@ shown). A receipt supplied with `--from-record` must match the old page's
 record. A move needs no separate receipt. The same pure selections in
 `decisions.py` serve the check and the plan. The reference tooling design,
 Computational calculus for a move, binds their laws and actual call sites.
-The private successor compares a historical link with its current
-reading before a second adjustment, including when the original target
-has gone. A conflicting destination or unsupported joint move holds the
-whole plan, including the record. The reference tooling design,
-Pages and files moved together, states the committed companion test. The manager
-classifies a moved relative link from its original directory before treating
-it as incoming or self-referential. It checks the declared readers, possible
-name holders and target observations again before the first write, as the
-reference tooling design specifies. A changed observation requires a new
-plan. The manager keeps no private move history.
+The declared places identify the move. Read each moved link from both
+directories. Equal targets need no change. For distinct targets,
+`retarget._link_action` takes three observations. Does the link resolve
+here? Is there competing evidence? Is a joint move established? Any
+conflict or disagreement between the first and third answers holds the
+whole plan. Otherwise keep a live link or propose a new spelling for a
+broken one, subject to the origin and receipt checks above. This total
+eight-case decision grants no write and makes no claim to recover intent.
+The reference tooling design, Pages and files moved together, describes
+what the author can resolve by hand.
 
-Read the original and receiving pages at HEAD and in the index.
-A committed destination can contradict a proposed adjustment even
-when a preceding link disappears or a heading changes. Compare
-destinations across the moved page. For a section compare only its
-heading, using its original name at the source and its receiving name
-here. These readings can stop a write. Only the exact slot within the
-heading can establish a companion relationship. Give the historical
-reader the same Product root as the working reader so it can distinguish
-rooted links, which remain for the checker to diagnose.
+`_Diff` compares HEAD, index and working files. `_compare` reads the old
+and receiving pages with the Product reader. Compare targets across the
+whole moved page or within the moved heading. A matching target can stop
+a rewrite even after links have shifted. A separate target still in Git,
+including a tracked folder, can support the current reading when the
+target is locally missing. A link removed from another page or a removed
+record entry still matching that page can show another target. An
+untouched neighbour alone cannot. Preserve Git's exact names, including
+distinct Unicode spellings. Stop on an unresolved index row.
 
-Staging a rename can put the original spelling at the receiving path
-before the first repair. Read the staged destination from the original
-directory too. A staged destination alone supplies no contrary reading
-if its unit matches the staged original witness, or if neither place
-has a staged witness and the link still names the observed original
-when read from there. For literal Git paths compare canonically
-equivalent spellings only among the rows Git selected. This preserves
-independent entries where the index distinguishes them. A committed
-destination still counts except for a proven plain transfer.
-Matching spellings cannot rule out a completed repair. Before re-basing
-a broken link, `_own_links` also asks `_History` about its current target.
-A separate tracked file or folder there corroborates the competing
-reading even if deleted locally. A tree at HEAD or an indexed descendant
-below the exact folder name suffices. Exclude the moving page and paths
-outside the Product. Recheck every observed index absence before writing.
-Without competing evidence a staged first move and an indistinguishable
-restore follow the same original target.
-Staging cannot prove a joint move. The existing committed companion,
-current names and byte checks still decide whether to keep a live link.
+Compare complete heading link lists. Staged text must agree with its
+staged source witness, or with the observed source unit when neither
+place has a staged witness. A committed receiver requires an exact diff
+that deletes only the old page and adds the same blob at the new place,
+with unchanged staged and working text and original witness. A joint
+move needs the same committed source unit, compatible names and the
+old companion's exact bytes at a previously absent address. A matching
+link position or heading cannot establish that.
 
-The declared paths identify the move. Even a byte-identical page in a
-different folder supplies no competing origin by remaining there.
-For a second move, compare the index with HEAD and the working files
-with the index once per plan. Use the earlier path and object ID from
-each changed row. Another declared Markdown page can contradict the
-move if it lost the same relative link under the same heading. Edits
-that keep the link there supply no such evidence. A copy can survive
-a repair when a names record is put back. In that case require the
-earlier record to identify the other address in place of the source
-and match the link unit still there. Show conflicting targets together.
-
-An unchanged transfer committed alone can still need its first repair.
-Require one available parent, the matching page blob moved within the
-Product, unchanged staged and working text, and the committed and staged
-original witness. Preserve a broken original as a broken link to the
-same path. Competing target evidence still holds the whole plan.
-
-`retarget._History` caches each selected Git page. The two local diffs
-supply changed entries once for all receivers. Git's own lookup cost
-still applies. Before writing, recheck the changes, endpoints, observed
-targets, commit and any parent used. Keep no state beyond the plan.
-The existing single-writer limit and the checks outside Git still apply.
-`TargetMoves` and `HistoricalDestinations` exercise these controls.
+Before writing, recheck the differences and observed entries, including
+absences, targets and the reader and holder populations. A change requires
+a new plan. Keep no private move history. The single-writer limit applies.
+`TargetMoves`, `HistoricalDestinations` and `SelectionLaws` exercise these
+controls.
 
 When conflicting targets hold a page move and the names record still
 lists the missing old page, `retarget._hold` shows how to retire that

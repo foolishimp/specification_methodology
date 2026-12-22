@@ -620,6 +620,22 @@ class TargetMoves(unittest.TestCase):
                                      (new, 3, tax, other))
                     self.assertEqual(before, setup.tree(b))
 
+    def test_joint_move_cannot_be_proven_by_a_shared_first_slot(self):
+        self.fixture()
+        b = self.b
+        b.page("fee.md", "# Fee\n\n[Tax](tax.md) and [Rates](rates.md)\n")
+        # The names record matches the resulting single link. Only the committed unit differs.
+        setup.committed_pair(b.root)
+        b.move(OLD, NEW)
+        b.move(TAX, OTHER)
+        (b.root / NEW).write_text("# Fee\n\n[Tax](tax.md)\n")
+        before = setup.tree(b)
+        for write in (False, True):
+            with self.assertRaises(rt._Held) as hold:
+                rt.retarget(b.definition, OLD, NEW, write=write)
+            self.assertEqual(hold.exception.listing["hold"], "ambiguous")
+            self.assertEqual(before, setup.tree(b))
+
     def test_changed_head_invalidates_the_plan_before_writing(self):
         self.fixture()
         b = self.b
@@ -1212,8 +1228,19 @@ class SelectionLaws(unittest.TestCase):
     def test_no_live_link_can_be_rebased_to_a_different_target(self):
         from itertools import product
 
+        # Preserve all sixteen former observations on the smaller decision domain.
         for exists, live, distinct, replay in product((False, True), repeat=4):
-            result = rt._link_action(old_exists=exists, live_here=live, conflicting_record=distinct, replay=replay)
+            joint = live and not exists and not distinct
+            result = rt._link_action(live_here=live, competing=replay, joint=joint)
             self.assertEqual(result == "rebase", not live and not replay)
             self.assertEqual(result == "ask", replay or (live and (exists or distinct)))
             self.assertEqual(result == "keep", live and not exists and not distinct and not replay)
+
+    def test_every_link_decision_including_inconsistent_inputs(self):
+        from itertools import product
+
+        for live, competing, joint in product((False, True), repeat=3):
+            result = rt._link_action(live_here=live, competing=competing, joint=joint)
+            self.assertEqual(result == "rebase", not live and not competing and not joint)
+            self.assertEqual(result == "keep", live and not competing and joint)
+            self.assertEqual(result == "ask", competing or (live != joint))
