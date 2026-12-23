@@ -3,7 +3,7 @@
 Kind: release note
 
 **Private release candidate.** Use the included offline installer and
-inventory. The public distribution described below requires separate
+inventory. Public distribution requires separate
 qualification and publication. Existing projects stay on their verified pin.
 
 [Start in Codex or Claude](../plugins/spec/references/GETTING_STARTED.md#how-to-use-stdo) with the intended outcome and an explicit role. For coordination,

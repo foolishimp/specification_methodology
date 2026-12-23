@@ -44,7 +44,7 @@ decisions you reserve. Choose the role for the work. Builder is optional.
 | Assess a frozen result | `$stdo-review` | `/stdo-review` | Findings against the specified claim |
 
 Use `stdo-context` for scoped governing material after intake. Claude also
-has a manual `refresh` Skill. If the host does not list a Skill, verify the
+has a manual `stdo-refresh` Skill. If the host does not list a Skill, verify the
 installation and open the corresponding `SKILL.md` directly.
 
 ### Work directly with the native coding agent
@@ -133,6 +133,8 @@ role or establish that a client has loaded the entry.
 
 ## Contents
 
+- [How to use STDO](#how-to-use-stdo)
+- [Check project startup](#check-project-startup)
 - [The Operating Loop](#the-operating-loop)
 - [Keep The Ticket And Context In Step](#keep-the-ticket-and-context-in-step)
 - [Coordinate Work And Review](#coordinate-work-and-review)
