@@ -1,0 +1,70 @@
+/* Only the paired page includes this stylesheet. Reserve the notice's height
+   before sharing so an answer never resizes the scene or the reader. */
+#root *{min-width:0;overflow-wrap:anywhere}
+.sc-start,.sc-project{background:#071b24;color:#ecfaf8}
+.sc-start{min-height:100dvh;display:grid;place-items:center;padding:26px;
+  background:radial-gradient(ellipse at 33% 24%,#184d51,transparent 55%),#071b24}
+.sc-start section{max-width:460px;padding:clamp(22px,5vw,44px);background:#0b242d;
+  border:1px solid #37616a;border-radius:22px;box-shadow:0 25px 70px #02191c55}
+.sc-start section>div,.sc-open,.sc-end,.sc-project,.sc-project>div,.sc-status,
+.sc-strip,.sc-actions,.sc-label strong,.sc-visit header,.sc-visit header span,.sc-visit h2,
+.sc-visit h3,.sc-edge,.sc-edge span{display:flex;align-items:center;gap:9px}
+.sc-start section>div{font-size:18px;color:#79ebd5;font-weight:650;margin-bottom:32px}
+.sc-start section>div svg,.sc-project>div svg{width:28px;height:28px;color:#79ebd5}
+.sc-start p{margin-top:16px;color:#bdd8dc;font-size:15px}
+.sc-start p[role=alert]{color:#ffcd97}
+.sc-open{cursor:pointer;background:#79ebd5;color:#07272a;border-radius:9px;
+  justify-content:center;font-weight:620;padding:13px;margin-top:28px;position:relative}
+.sc-open:focus-within{outline:3px solid white;outline-offset:4px}
+.sc-open input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.sc-project{padding:13px 4%;gap:12px;flex-wrap:wrap;color-scheme:dark}
+.sc-project>div{margin-right:auto;font-size:17px}
+.sc-project select{max-width:100%;border:1px solid #43626b;border-radius:8px;padding:8px;background:#102c35}
+.sc-status{padding:9px 4%;background:#def7f3;color:#12524f;font-size:13px}
+.sc-end{color:#c1d9dc;min-height:36px;padding:6px}
+.trace-dialog[open]{grid-template-rows:auto auto 66px minmax(0,1fr)}
+.sc-strip{padding:6px clamp(14px,2vw,30px);justify-content:space-between;gap:12px;
+  background:#103337;border-bottom:1px solid #38605c;position:relative}
+.sc-label{font-size:13px;max-height:100%;overflow:auto;color:#d5eae9;line-height:1.45}
+.sc-label strong{font-size:13px;color:#82f3d9;margin-bottom:2px}
+.sc-label b{color:#fff}
+.sc-actions{flex:none;gap:5px}
+.sc-actions button{border-color:#416669;color:#e6f3f2}
+.sc-actions .sc-follow,.sc-actions .sc-share{background:#84ead2;color:#052831;font-weight:650}
+.sc-actions .sc-end{border-color:transparent}
+.sc-follow[aria-disabled=true]{opacity:.68;cursor:default}
+.sc-visit{color:var(--foam);background:#0c252e;width:min(580px,94%);max-height:90dvh;
+  border:1px solid #43626b;border-radius:18px;padding:0;box-shadow:0 20px 75px #02121490}
+.sc-visit::backdrop{background:#02151bc7}
+.sc-visit header{justify-content:space-between;color:var(--tide);padding:14px 20px;
+  background:#102e37;border-bottom:1px solid var(--line)}
+.sc-visit header button{border-color:#538182}
+.sc-story{padding:clamp(18px,4vw,32px);overflow-wrap:anywhere}
+.sc-story small{color:#b5d2d5}
+.sc-story h2{font-size:23px;margin:9px 0 4px}
+.sc-story h2 svg.lucide{color:var(--tide);width:25px;height:25px}
+.sc-story p{line-height:1.6;color:#d2e4e7;font-size:15px;margin:14px 0}
+.sc-edge{flex-wrap:wrap;color:#b5d2d5;margin-top:16px}
+.sc-edge strong{border-radius:7px;padding:6px 9px;border:1px solid #41686d;color:#ecfaf8}
+.sc-edge span{font-size:13px;color:var(--tide)}
+.sc-story article{margin-top:22px;border-left:3px solid var(--sand);background:#19353c;
+  padding:20px;border-radius:0 10px 10px 0}
+.sc-story h3{color:var(--sand);font-size:15px}
+.sc-story article p{color:white}
+@media(max-width:820px){
+  .sc-actions .sc-end span{display:none}
+  .sc-project select:first-of-type{order:3;flex-basis:100%}
+}
+@media(max-width:650px){
+  .trace-dialog[open]{grid-template-rows:auto auto 113px minmax(0,1fr)}
+  .sc-strip{flex-direction:column;align-items:stretch;gap:3px;padding:6px 14px}
+  .sc-label{font-size:12px;max-height:59px}
+  .sc-label strong{display:inline-flex;gap:5px;margin:0 6px 0 0;font-size:12px}
+  .sc-actions{justify-content:flex-end}
+  .sc-actions button{padding:5px 9px;font-size:12px}
+  .sc-actions .sc-end{margin-left:auto}
+  .sc-project>div{width:100%}
+  .sc-project select{flex:auto}
+  .sc-visit header{padding:12px}
+  .sc-visit header span{font-size:12px}
+}

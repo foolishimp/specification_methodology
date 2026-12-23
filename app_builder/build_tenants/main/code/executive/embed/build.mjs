@@ -7,11 +7,12 @@ import {verifyWorkspace} from '../project.ts'
 import {examples} from '../mcp/demo.mjs'
 
 async function bundle(entry,styles,font,example){
-  const result=await build({entryPoints:['code/executive/embed/'+entry+'.tsx'],
+  const sidecar=entry==='sidecar'
+  const result=await build({entryPoints:[sidecar?'code/executive/sidecar/view.tsx':'code/executive/embed/'+entry+'.tsx'],
     bundle:true,minify:true,write:false,jsx:'automatic',target:'es2022',legalComments:'inline',
     define:{'process.env.NODE_ENV':'"production"'}})
   const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
-  const css=(await Promise.all(['style',...styles,'executive/embed/'+entry]
+  const css=(await Promise.all(['style',...styles,sidecar?'executive/sidecar/style':'executive/embed/'+entry]
     .map(path=>readFile('code/'+path+'.css','utf8')))).join('\n')
   const id=createHash('sha256').update(script).update(css).update(font,'base64').digest('hex').slice(0,12)
   const data=example?'<script id="mv-demo" type="application/octet-stream">'+
@@ -20,15 +21,17 @@ async function bundle(entry,styles,font,example){
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="multiverse-build" content="${id}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none';${example?" frame-src 'self' about:;":''}">
-<title>${example?'Local assistant host':'Review'} · Multiverse</title><link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none';${example?" frame-src 'self' about:;":sidecar?" connect-src 'self';":''}">
+<title>${example?'Local assistant host':sidecar?'Sidecar':'Review'} · Multiverse</title><link rel="icon" href="data:,">
 <style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900;font-display:swap}${css}</style>
 </head><body><div id="root"></div>${data}<script>${script}</script></body></html>`
 }
 
 export async function embeddedReview(font){
-  const resource=await bundle('app',['projects/projects','projects/play/style',
-    'projects/feedback/style','projects/compare/style','executive/ui/style','executive/map/style','executive/trace/style'],font)
+  const styles=['projects/projects','projects/play/style',
+    'projects/feedback/style','projects/compare/style','executive/ui/style','executive/map/style','executive/trace/style']
+  const resource=await bundle('app',styles,font)
+  await writeFile('dist/sidecar.html',await bundle('sidecar',styles,font))
   await writeFile('dist/review.html',resource)
   const html=await bundle('host',['executive/embed/projects'],font,{resource,results:await examples(),example:await verifyWorkspace(await exampleProject())})
   await writeFile('dist/embed.html',html)

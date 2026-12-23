@@ -2,6 +2,30 @@
 
 Use the [conversation guide](SKILL.md) with an existing assistant or run the local commands yourself. A kit needs Node 22.18 or later. It includes an offline viewer, three standalone command files, example briefs and a manifest. No package installation or global configuration is required.
 
+## Pair with a conversation
+
+Use a local stdio MCP host on the same machine as the browser. Start one server for one conversation. The sidecar has four tools and one browser session. The modeller chooses the file in the browser. The operator can pin the expected SHA-256 with `--expect-project`. Leave out that pair of arguments to open another project.
+
+```json
+{
+  "mcpServers": {
+    "multiverse": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/kit/mcp.mjs", "--sidecar", "--expect-project", "79cc29a7b90e8ca49321c0cf95725cd864454ee900eeafc9dc77cd00c92882dc"]
+    }
+  }
+}
+```
+
+That pin selects the Multiverse and oil challenge project. In a development checkout, build once and substitute the absolute path to `code/executive/mcp/server.mjs` for `mcp.mjs`. Keep the host's own tool permissions. The [conversation guide](SKILL.md#explain-a-shared-selection) describes the four calls.
+
+1. Ask the host to open Multiverse. Follow its private single-use link within two minutes. Choose **Open project** and the saved project JSON. The tab verifies the file and pairs using its fingerprint. Keep this link private.
+2. In **Trace**, select an item with evidence and choose **Share selection**. The session receives the exact review and record identifiers, item text, cited evidence and incoming link. Ask “Explain this.” Keep exploring. Only a fresh share can change the subject.
+3. Check the originating route under **Evidence ready**. Say “Show me” or choose **Follow** to see the highlighted source. Press **Back** or Escape to recover the view you left.
+4. **Withdraw**, close Trace or **Disconnect** to stop sharing. A host may retain earlier messages. After an interruption, ask for another link, reopen the saved project and share again. An idle tab that stops responding may take up to 30 seconds to expire. A changed file needs a new verification. The viewer uses the copy you opened.
+
+This mode reaches only its own loopback service. It has no tool to read the project, log or drafts, send an edit, run a command or commission work. Never combine `--sidecar` with a file-reading mode. [Save place](#trace-evidence) remains available for a manual transfer.
+
 ## Use an existing MCP host
 
 Open `embed.html` to try the supplied examples in a local reference host. The examples use previously obtained SDK results. Choose **Open file** to review your own history or packet. Use **Download history** to keep work before you close or reload. The host cannot contact Builder.

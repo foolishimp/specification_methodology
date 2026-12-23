@@ -17,6 +17,10 @@ Opening an algorithm from a process in App Builder must reveal the same identifi
 
 When a shared operation is reached through more than one hierarchy, keep the current path visible. Explain whether a proposed edit changes this view, a use of the operation or its published source. Show affected consumers before an authorised change. Restoring focus after navigation must not reissue a consequential command.
 
+In [conversation](../PRODUCT.md#authoring-by-conversation), pair one session with one verified project. Show what the assistant can see. Share only the chosen item, its cited evidence and the identifiers needed to distinguish the project, application, revision and incoming link. Keep later browsing, feedback drafts, saved places and logs private. Let the person keep exploring. A reply identifies the original visit even when the same item is open by another route. Receiving it leaves the camera, current selection and keyboard focus alone.
+
+Each explicit “Show me” or Follow may open the cited evidence once. One Back recovers the visit immediately before following, including the current path, camera, zoom, panel, scroll and focus. Inspection authorises no edit, execution or submission.
+
 ## REQ-UX-002 Recover interrupted actions
 
 - **Status** Active
@@ -24,12 +28,16 @@ When a shared operation is reached through more than one hierarchy, keep the cur
 
 For every consequential action show the subject and the action's identity. Distinguish confirmed completion, confirmed absence of effect and unknown completion. Correlate late results to the original request. On interruption or an ambiguous result, restore the pending item and consult the owner before retrying or starting dependent work. If ownership cannot be established, keep the action unresolved. Never substitute an optimistic local result for that observation.
 
+Withdrawal, target revision change or disconnection ends a pending share. Explain what stopped, reject late answers and moves, and require a fresh share after reconnecting to a verified project. Never replay a command on reconnect. A person can still inspect the project independently of the session.
+
 ## REQ-UX-003 Operate without a pointer
 
 - **Status** Active
 - **Category** Capability
 
 Every action, including connecting steps, inspecting evidence, comparing runs and responding to STDO Builder, must work from the keyboard. Provide a structured reading order and a list equivalent for spatial flows. Give controls accessible names and visible focus. Announce changes and blocking reasons in text, move focus predictably on navigation and restore it on return. Use WCAG AA contrast and never use colour alone to convey state.
+
+Announce the item and the route with the answer. Keep sharing, withdrawal, following, return and disconnection available by keyboard with motion off.
 
 Let people choose or remove the background and icons by keyboard. Keep names, categories and status available in text. Use a plain background or a labelled widget if artwork is missing, contrast fails or a category is unknown. Keep the item reachable in the list.
 
@@ -39,5 +47,7 @@ Let people choose or remove the background and icons by keyboard. Keep names, ca
 - **Category** Verification
 
 For both surfaces, replay representative successful, refused, interrupted, resumed and superseded interactions from the declared initial state. Check the final view state and the complete ordered commands, including the absence of a command on refusal. Supply time, identities and responses as inputs. Demonstrate keyboard completion, focus recovery and source traceability for the [trade scenarios](TRADE.md). Independent evaluation of design and behaviour remains separate from these examples.
+
+For the [sidecar journeys](../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md), compare the intended visit, actual disclosure, evidence, intervening navigation and exact return. Include identical destinations reached through different links. Separate host and uncoached modeller observations from scripted checks.
 
 Ask modellers to identify the world, find an agreement in the overview and follow it to the reviewer. Try a plain view, the background alone, category icons alone and both together. Record what they recognise, time to the correct choice, mistakes and hesitation. While Play is paused, switch skins and make one icon unavailable. Verify the same event, view position, keyboard route and available actions, with no change to run inputs or results.

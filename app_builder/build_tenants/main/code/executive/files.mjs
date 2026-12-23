@@ -120,7 +120,7 @@ export async function readPacket(path,expected){
 
 export function checkKit(root){
   const manifest=readJson(join(root,'manifest.json'))
-  if(manifest.format!=='multiverse.seed/1'||!['proxy.mjs','index.html','builder.mjs','SKILL.md','mcp.mjs','review.html','embed.html','embedding/review.json','embedding/receipt.json','embedding/ticket.md'].every(f=>manifest.files?.[f]))
+  if(manifest.format!=='multiverse.seed/1'||!['proxy.mjs','index.html','builder.mjs','SKILL.md','mcp.mjs','review.html','sidecar.html','embed.html','embedding/review.json','embedding/receipt.json','embedding/ticket.md'].every(f=>manifest.files?.[f]))
     throw Error('Incomplete seed manifest.')
   for(const [file,digest] of Object.entries(manifest.files)){
     const path=join(root,file)

@@ -46,6 +46,17 @@ Repeat with the [candidate design](../../build_tenants/main/design/DESIGN.md#pro
 
 Hide an original revision while a newer one is available. Save and reopen, restore the original and check focus and the recovered path immediately and after another save and restart. For conflicting content at the same revision, verify that the import writes nothing and follow the clean browser profile instructions. Compare ordered commands and outcomes on save, conflict, interruption and recovery. Retain the unaided trial results separately from automated replay and Jim’s decision.
 
+## A delayed answer
+
+Open the [same project](../../examples/self-evolution/challenge-project.json) in a standalone canvas alongside the conversation. Pair, inspect the disclosure and share the selected record. Ask “Explain this.” Follow the second route before the reply.
+
+| Review | Shared visit | Visit at reply |
+|---|---|---|
+| Where should Back take me? | One record, two origins → Follow the layers → Ledger proposal | Back twice → Go straight there → Ledger proposal |
+| Review adjustments | Agree a credit | Back → Ledger proposal |
+
+Ask the modeller to identify the subject before following. Observe where they expect to return. Check the cited line against the named source. Try “Show me” and the local Follow control separately. Compare the actual camera, focus, scroll and selected link across receipt and one Back. Repeat with keyboard and reduced motion. Withdraw while waiting, change the review revision and disconnect in separate runs. Check what the tool can still read, including after reconnect. Retain uncertainty about material already seen by the host.
+
 ## Required design evidence
 
 The [working design](../../build_tenants/main/design/DESIGN.md) and [coverage map](../../build_tenants/main/design/COVERAGE.md) identify the current candidate and its limits. For a bounded UI experiment, the [PoC sprint guide](../POC.md) describes when proof can wait until close. A trial leaves these obligations in force.

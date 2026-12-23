@@ -4,6 +4,14 @@ Install dependencies with `npm ci` at the tenant root and make Playwright Chromi
 
 The separate `npm run test:handoff` exercises the [bridge](bridge.mjs) and [ticket journey](handoff-browser.mjs) with a private installed `STDO_PREFIX` and disposable local targets. It can create a real test ticket. Use only within the [private target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target).
 
+## Sidecar checks
+
+After `npm run build`, run `node --test tests/sidecar.test.ts tests/executive-sidecar.mjs`. The [replay](sidecar.test.ts) and [browser journeys](executive-sidecar.mjs) use the unchanged [challenge project](../../../examples/self-evolution/challenge-project.json). A local SDK client starts the stdio server. No provider, clipboard or remote service is needed.
+
+To check an extracted kit, set `MV_TEST_SIDECAR` to its absolute `mcp.mjs` path. Set `MV_SIDECAR_WEBKIT=1` for Playwright WebKit. To retain the observed tool subject and before/after comparison plus four screenshots per keyboard journey, set `MV_SIDECAR_PROOF` to a new empty private directory. The test refuses to overwrite evidence.
+
+The [walkthrough](../../../contracts/ux/REVIEW.md#a-delayed-answer) still needs a modeller and Max. Check which item the person recognises before any prompt that discloses the route. Observe the words, tool calls, source citation, consent, actual return and what happens on interruption.
+
 ## Project review
 
 The [T-001 investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation) and Jim’s decision are pending. For a focused automated check after building, run `node --test tests/projects*.test.ts tests/projects.mjs` from the tenant root.

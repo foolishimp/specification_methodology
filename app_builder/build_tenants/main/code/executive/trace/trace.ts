@@ -79,6 +79,25 @@ function at(t:Trace,source:Ref|null):Choice[]{
   }))
 }
 export function choices(t:Trace):Choice[]{return at(t,t.project.view.selection)}
+
+// Recover only the edge actually taken. A queued sibling need not have
+// departed from the preceding trail entry. Branches carry their own prefix.
+export function incoming(t:Trace):Choice|null{
+  let r=begin(t.review,t.step)
+  const stack:(Choice|null)[]=[]
+  const lookup:Lookup=new Map()
+  for(const event of t.events.slice(0,t.cursor)){
+    switch(event.type){
+      case 'visit':stack.push(resolve(r,r.project.view.selection,event.key,lookup));break
+      case 'next':stack.push(r.queue[0]);break
+      case 'back':stack.pop();break
+      case 'step':case 'overview':stack.push(null);break
+    }
+    const {project,queue}=apply(r,event,lookup)
+    r={...r,project,queue}
+  }
+  return stack.at(-1)??null
+}
 // Use one lookup per origin inside a synchronous reconstruction only.
 type Lookup=Map<string,Choice[]>
 function resolve(t:Trace,source:Ref|null,k:string,lookup?:Lookup){

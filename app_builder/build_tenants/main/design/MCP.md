@@ -27,6 +27,46 @@ In project mode, [`multiverse_trace`](../code/executive/mcp/tools.mjs) binds `ap
 
 Return the selection, record and evidence when present, choices, queue and updated place. The caller carries the place separately from any project export. A failed [inspection](../tests/executive-mcp.mjs) cannot publish a partial visit. The [kit guide](../code/executive/README.md#trace-evidence) describes the browser handoff.
 
+## Local sidecar
+
+[T-024](../../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md) adds an opt-in `--sidecar` mode to the same stdio entry. Use the existing Node and MCP SDK for one process per conversation. A dedicated browser page reuses React, TypeScript, the verified project reader and Trace. This keeps a private draft out of the host and avoids adding a second chat. The other modes retain their own tool sets and disconnected pages.
+
+| Tool | Binding and effect |
+|---|---|
+| `multiverse_sidecar_open` | Issue a short-lived single-use loopback link. Refuse a second connected viewer. The person opens a saved project in the browser. |
+| `multiverse_sidecar_selection` | Read only the active share. Treat item text as data. The returned identity binds one visit, including the original link. |
+| `multiverse_sidecar_cite` | Accept the current share ID and one evidence index from that record. Return the citation receipt. Answer the person in the conversation only on success. |
+| `multiverse_sidecar_show` | Only on a separate explicit request, use the current share and receipt to request one guided view. A local Follow consumes the same opportunity. |
+
+The process owns the session and validated share, the browser owns the verified model and private navigation, and the conversation host owns its words. A tool result can establish that the process accepted a request. Only the browser can establish display. A trusted local host must honour consent, surface refusals and suppress a withdrawn pending answer. No tool can retract data already read or control unrelated host output.
+
+```mermaid
+sequenceDiagram
+  participant H as Conversation
+  participant S as Session
+  participant V as Standalone Trace
+  H->>S: Open
+  V->>S: Pair using one-use link and verified file digest
+  V->>S: Share selection A
+  H->>S: Read A
+  S->>V: Check live share
+  V->>S: Confirm request and share ID
+  S-->>H: Return the selected evidence
+  V->>V: Explore B privately
+  H->>S: Cite A
+  S-->>V: Correlated marker
+  V->>S: Confirm request and share ID
+  S-->>H: Citation receipt
+  H->>S: Show on request
+  S-->>V: One guided visit
+  V->>S: Confirm request and share ID
+  V->>V: Back to B
+```
+
+Listen only on IPv4 loopback on an ephemeral port. Require exact Host and browser Origin, bounded JSON, a single-use fragment and then a fresh session capability. No file endpoint, cross-origin access, remote resources, storage or arbitrary commands. The launch link is private. The operator can require the exact file SHA-256. The browser verifies the project and its histories before pairing. A monotonic sequence orders share changes. Reject older operations, invalid citations and expired or superseded capabilities. Poll only for correlated state. Expire inactive sessions, drop on disconnect and close with stdio. A lost response stops further use of that connection. Reopen and verify the saved file for a fresh session. Pending commands never cross sessions.
+
+The opening link expires after two minutes and a quiet session after 30 seconds without a heartbeat. The lease alone cannot confirm a live share. For each tool read, citation or guided request, challenge the tab with a fresh ID and await its acknowledgement of that specific request and share. Allow only one in flight. A withdrawal or disconnect rejects the pending result. After four seconds without acknowledgement, drop the session and withhold the result. Even a positive acknowledgement establishes receipt in the tab only. The person may already have moved on.
+
 ## Optional display
 
 Negotiate the MCP Apps extension. An eligible host receives `ui://multiverse/review.html` on review results. The HTML resource contains the shared component and styles. It obtains the selected data from the tool result. A tools-only host receives the same text and structured data without a resource link. The offline demonstration uses real client results over a linked pair of in-memory transports. It demonstrates the display contract without claiming installation in any external assistant.

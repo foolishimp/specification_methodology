@@ -22,6 +22,7 @@ const adapter={name:'intake-verifier',setup(bundler){
 export async function pack(out){
   const {html,build:buildId}=template(join(main,'dist/index.html'))
   const kit={'index.html':html,'review.html':readFileSync(join(main,'dist/review.html')),
+    'sidecar.html':readFileSync(join(main,'dist/sidecar.html')),
     'embed.html':projectTemplate(join(main,'dist/embed.html')).html}
   for(const name of ['review.json','receipt.json','ticket.md']){
     kit['embedding/'+name]=readFileSync(join(main,'../../examples/embedding',name))

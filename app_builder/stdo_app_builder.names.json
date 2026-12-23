@@ -15,17 +15,19 @@
       "36bb1661518c12fd import-a-model"
     ],
     "build_tenants/main/code/executive/README.md": [
+      "c578b5d82e74dfe6 pair-with-a-conversation",
       "050264864308cccf work-from-a-stable-multiverse"
     ],
     "build_tenants/main/code/executive/SKILL.md": [
       "6c16bcfad6929560 continue-a-project",
+      "19bf46e7ad94b9c3 explain-a-shared-selection",
       "0b660701e4166afd make-a-proposal",
       "51eea2dce1a8f0fd start-or-resume",
       "0b660701e4166afd when-the-host-already-offers-multiverse-tools"
     ],
     "build_tenants/main/design/COVERAGE.md": [
       "d6600334c5a3616a canvas-authoring",
-      "0ed18c575e53cc26 conversation-and-successor-review",
+      "951a2c8f0009ba07 conversation-and-successor-review",
       "66104c58471e7c9f independent-observations",
       "89565a3262361ca4 interactions",
       "d84782b2e0a58fc1 local-test-ticket",
@@ -62,6 +64,7 @@
       "4daae1581bf9d40b a-multiverse-review-inside-an-assistant",
       "284a3d19b19de965 check-the-successor",
       "d36053f774c6fb68 history-across-sessions",
+      "f9d1f4eb5075bd41 local-sidecar",
       "fa311f068788920b read-only-project-trace",
       "90cd4d660cc965a6 who-chooses-the-subject"
     ],
@@ -73,6 +76,7 @@
       "4ea7f94639cd830a one-project-several-applications"
     ],
     "build_tenants/main/design/REVIEW_MAP.md": [
+      "f4346fe2d6235deb guided-evidence",
       "ebcd4887e3e0f8f7 inspect-a-proposal-on-the-map",
       "2db41584994ba809 navigation-log",
       "828fabe06755ca16 proof",
@@ -89,6 +93,7 @@
     "build_tenants/main/tests/README.md": [
       "54a8dc67509a5cde project-review",
       "0e9a130a0c26cbf6 scoring-key-for-the-observer",
+      "a9b5ec160346ca74 sidecar-checks",
       "0efcf3f8687569dd test-trace",
       "bc79163caf458514 tests"
     ],
@@ -198,8 +203,8 @@
       "48fd06848d5c35cd when-was-the-oil-delivered"
     ],
     "specification/requirements/UX.md": [
-      "d76b22644d8e5fad req-ux-001-keep-both-views-consistent",
-      "36c768fe815f9921 req-ux-004-prove-interaction-behaviour"
+      "9220d3b440d5ce5d req-ux-001-keep-both-views-consistent",
+      "0843f2b61d83409d req-ux-004-prove-interaction-behaviour"
     ]
   },
   "pages": {
@@ -222,6 +227,7 @@
       "keep-a-project",
       "keep-a-revision",
       "package-a-development-copy",
+      "pair-with-a-conversation",
       "resume-a-history",
       "show-where-you-got-stuck",
       "trace-evidence",
@@ -232,6 +238,7 @@
     ],
     "build_tenants/main/code/executive/SKILL.md": [
       "continue-a-project",
+      "explain-a-shared-selection",
       "help-the-human-design-in-conversation",
       "make-a-proposal",
       "start-or-resume",
@@ -301,6 +308,7 @@
       "a-multiverse-review-inside-an-assistant",
       "check-the-successor",
       "history-across-sessions",
+      "local-sidecar",
       "optional-display",
       "read-only-project-trace",
       "tool-contract",
@@ -316,6 +324,7 @@
     "build_tenants/main/design/REVIEW_MAP.md": [
       "boundary",
       "enter-and-return",
+      "guided-evidence",
       "inspect-a-proposal-on-the-map",
       "navigation-log",
       "proof",
@@ -334,6 +343,7 @@
       "project-review",
       "questions-for-the-modeller",
       "scoring-key-for-the-observer",
+      "sidecar-checks",
       "test-trace",
       "tests"
     ],

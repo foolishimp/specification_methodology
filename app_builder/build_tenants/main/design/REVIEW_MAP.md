@@ -59,6 +59,25 @@ stateDiagram-v2
 
 **Try to disprove it.** Start away from the target on each route. Compare exact steps, citations and empty domain commands for an upgrade and an oil adjustment. Reach the same ledger rule from two steps and check each return focus. Vary only Kept, replay with a bad link, then offer an otherwise valid place to a sibling review. Refuse the wrong subject. Closing must leave feedback addressed to the launching step. The [Lean rule](TRACE_POLICY.md) covers which operations the reducer admits under its assumptions. Host isolation, external authorisation, lost service replies and [wider UX evaluation](../../../contracts/ux/REVIEW.md#required-design-evidence) stay open.
 
+## Guided evidence
+
+This candidate applies STDO UX and DESIGN_MODULE to [a delayed answer](../../../contracts/ux/REVIEW.md#a-delayed-answer) under [REQ-UX-001 through 004](../../../specification/requirements/UX.md). The [sidecar contract](MCP.md#local-sidecar) owns transport. The optional Trace control has no authority in the embedded or manual viewer.
+
+```mermaid
+flowchart LR
+  Project[Verified project] --> Review --> Trace
+  Trace -->|Explicit projection| Share
+  Share -->|Session message| Broker
+  Broker -->|Receipt| Marker
+  Marker -->|Follow once| Evidence
+  Evidence -->|Back| Trace
+```
+
+- **State and messages.** Keep the private Trace, exact selected projection and one pending, cited, viewing or returned share separate. Recover the incoming choice from actual trace events, including a queued visit, rewind and Back. Never infer a link from the target's name. A share carries a new identity, application and review pin, model revision, item, incoming link and that item's evidence. A later visit emits nothing about its destination.
+- **Update and effects.** File selection and verification, pair, share, withdraw, observation, explicit follow, Back, review change, loss and disconnect drive typed transitions. Use the existing React host with a separate effect adapter for File, fetch, timers, identity supply and modal focus. Correlate observations with the live share and sequence. Clear locally before asking the server to withdraw. Drop results after supersession. Never retry an uncertain write. No domain command is available here.
+- **Reading and return.** Reserve space for a polite text marker with the original title and incoming origin. Leave the current view mounted. On consent show a temporary evidence diagram and the original source text. Back or Escape closes that view and restores the previous control without reconstructing the canvas from an item ID. Keep queue, branch, reader scroll, zoom and draft intact. Use labelled native controls, visible focus, text alternatives and no required animation.
+- **Disproof.** Replay the message sequence and compare commands. Exercise the actual stdio tools and browser on both routes with motion off. Check a same-item collision, queued origin, bad receipt, withdrawal, revision change, loss and reconnect. Compare the observed projection and state before and after return. Independent evaluation, live host consent and the uncoached trial remain separate.
+
 ## Navigation log
 
 [T-023](../../../.ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md) helps a modeller answer “where did I get stuck?” after backing out. **Log** opens **Navigation log** from the review and from inside **Trace**. Both use the same short, chronological record for the verified review.

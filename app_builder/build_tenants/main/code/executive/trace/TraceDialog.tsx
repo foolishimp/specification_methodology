@@ -10,7 +10,9 @@ import {Comparison,describe,Evidence,identity,LinkList,relation} from './Records
 import {TraceScene} from './TraceScene.tsx'
 import {LogButton,type NavigationLog} from './NavigationLog.tsx'
 
-type Props={review:Review,step:string|null,source?:Ref,button:HTMLButtonElement,close:()=>void,log:NavigationLog}
+export type TraceAccessory=React.ComponentType<{trace:Trace,locked:boolean}>
+type Props={review:Review,step:string|null,source?:Ref,button:HTMLButtonElement,close:()=>void,log:NavigationLog,
+  accessory?:TraceAccessory}
 type Panel='sources'|'steps'|'queue'|'compare'|'replay'|'save'|'inspect'|'trail'
 type Flight={target:string,title:string,action:Action,from:string}
 const duration=610
@@ -73,7 +75,7 @@ function Queue({t,locked,send}:{t:Trace,locked:boolean,send:(action:Action)=>voi
 }
 
 export function TraceDialog(props:Props){
-  const {button,review,step,close,log}=props
+  const {button,review,step,close,log,accessory:Accessory}=props
   const opened=useRef(false)
   const {brief}=review
   const dialog=useRef<HTMLDialogElement>(null),reader=useRef<HTMLElement>(null)
@@ -256,6 +258,7 @@ export function TraceDialog(props:Props){
         <button aria-pressed={motion} disabled={!!flight} onClick={()=>{log.trace(t,'cinematic');cinematic(true)}}><Clapperboard/>Cinematic</button>
       </div>
     </div>
+    {Accessory&&<Accessory trace={t} locked={!!flight}/>}
     <div className="trace-work" data-reading={reading}>
       <TraceScene t={t} links={links} flight={flight?.target??null} arriving={arriving}
         move={(patch,via)=>send({type:'view',patch},false,via)} locked={locked} activate={activate} inspect={examine}
