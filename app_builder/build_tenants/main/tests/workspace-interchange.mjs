@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 import {build} from 'esbuild'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
@@ -286,3 +286,94 @@ test('Changing project membership revokes the old selection and a fresh invitati
   assert.ok((await call('selection')).isError)
   await press(p,'Disconnect')
 })
+
+// A portable project moves between two isolated profiles by file, with no
+// conversation disclosure or authority to replace the reader's private work.
+async function transferFile({p,page},file){
+  const choose=page.waitForEvent('filechooser')
+  await press(p,'Import JSON')
+  await (await choose).setFiles({name:'shared.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))})
+}
+async function portableFile({p,page},label='Export project'){
+  const start=page.waitForEvent('download')
+  await press(p,label)
+  const file=await start
+  return JSON.parse(readFileSync(await file.path(),'utf8'))
+}
+for(const [name,subject,other] of cases){
+  test('T-025 · share a named view by file and return privately · '+name,async t=>{
+    const writer=await start(t,false)
+    const {p}=writer
+    await press(p,'Start '+name)
+    await press(p,'Connect to conversation')
+    await ready(p,'Nothing shared')
+    await press(p,'Zoom in')
+    const zoom=await p.locator('.pv-zoom span').innerText()
+    await press(p,'Files')
+    const clean=await portableFile(writer)
+    assert.deepEqual(clean.views,[])
+    assert.equal(clean.format,'multiverse.model-project/1')
+    await press(p,'Share view')
+    await p.getByLabel('View name').fill('Cancelled view')
+    await press(p,'Cancel')
+    assert.deepEqual(await portableFile(writer),clean)
+    await press(p,'Share view')
+    const title='First inspection'
+    await p.getByLabel('View name').fill(title)
+    const editor=p.locator('.pv-view-editor')
+    assert.ok((await editor.innerText()).includes(subject))
+    assert.ok((await editor.innerText()).includes(zoom))
+    await press(p,'Add to project')
+    const shared=await portableFile(writer)
+    assert.equal(shared.views[0].name,title)
+    assert.deepEqual(Object.keys(shared).sort(),['format','id','members','name','views'])
+    await press(p,'Close')
+    await press(p,'Save')
+    await p.locator('.pv-saved').waitFor()
+    await p.locator('.pv-links button').filter({hasText:other}).first().press('Enter')
+    await p.getByRole('searchbox',{name:'Search project'}).fill('My private question')
+    await press(p,'Files')
+    assert.deepEqual(await portableFile(writer),shared)
+    await press(p,'Update '+title)
+    await press(p,'Confirm update')
+    assert.notDeepEqual((await portableFile(writer)).views[0].selection,shared.views[0].selection)
+    await press(p,'Retire '+title)
+    await press(p,'Confirm retirement')
+    assert.deepEqual(await portableFile(writer),clean)
+    assert.ok((await writer.call('selection')).isError)
+    assert.equal(writer.wire.filter(m=>m.type==='share').length,0)
+
+    const reader=await start(t,true)
+    const panel=reader.p
+    await transferFile(reader,clean)
+    await press(panel,'Open '+name+' · '+clean.id)
+    await press(panel,'Connect to conversation')
+    await ready(panel,'Nothing shared')
+    await press(panel,'Zoom out')
+    const search=panel.getByRole('searchbox',{name:'Search project'})
+    await search.fill('Private reader marker')
+    await press(panel,'Save')
+    await panel.locator('.pv-saved').waitFor()
+    await press(panel,'Files')
+    const before=await portableFile(reader,'Export private copy')
+    assert.equal(before.view.query,'Private reader marker')
+    assert.equal(before.view.selection,null)
+    await transferFile(reader,shared)
+    await button(panel,'Visit '+title).waitFor()
+    assert.ok(await panel.locator('.pv-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    if(process.env.MV_INTERCHANGE_PROOF)await reader.page.screenshot({
+      path:resolve(process.env.MV_INTERCHANGE_PROOF,'shared-'+shared.views[0].selection.model+'.png')})
+    await button(panel,'Visit '+title).click()
+    await panel.locator('.pv-inspector h2').filter({hasText:subject}).waitFor()
+    assert.equal(await panel.locator('.pv-zoom span').innerText(),zoom)
+    await press(panel,'Back')
+    assert.equal(await search.inputValue(),'Private reader marker')
+    await panel.locator('.pv-saved').waitFor()
+    await press(panel,'Files')
+    assert.deepEqual(await portableFile(reader,'Export private copy'),before)
+    assert.deepEqual(await portableFile(reader),clean)
+    assert.equal(reader.wire.filter(m=>m.type==='share').length,0)
+    assert.ok((await reader.call('selection')).isError)
+    assert.ok(!JSON.stringify(reader.wire).includes('Private reader marker'))
+  })
+}

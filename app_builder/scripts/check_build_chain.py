@@ -35,6 +35,22 @@ LOCAL = {
     "build_tenants/main/code/workspace-store.ts": "8916fff54e544af189f25834107623d6e2c6e7aaf727db2182fc7d755443cb5f",
 }
 
+# T-025 adds named views to the local save and readback path. Check all
+# changed inputs together. The original publication retains its own pins.
+SHARED_VIEWS = {
+    "build_tenants/main/code/projects/host.ts": "185fa38e956a838635ca6671680c7cd10594644b75127fa21ba2dc89b15d078e",
+    "build_tenants/main/code/projects/Projects.tsx": "01705301dcc4c040722d3dd0174cd1bea54a04ff11abd6c973e67596dcbc7988",
+    "build_tenants/main/code/projects/runtime.tsx": "f8e47622e24ca4a8f9e15215bbda2861338999487d2dfa6ae2bbb2c436102874",
+    "build_tenants/main/code/projects/storage.ts": "b334bc230daf8fa8bb6ff220455faa9fc1353b73c0a1250cdc1b2db2785cea05",
+    "build_tenants/main/code/projects/views.ts": "012c591dd8c211b74e21cb0e64843b0970fdcda52db0c3baca3aae2f3367ead0",
+    "build_tenants/main/code/projects/SharedViews.tsx": "ece6dc8a0ca9a1f8621e93aacc6df85b66a91bf8d21b0b6d8359abb9d40cae43",
+    "build_tenants/main/code/projects/projects.css": "84706cbbc4c8db5ddfbd869be7b07ac301b08d9fbdf0a1b881ee3ae339e136b3",
+    "build_tenants/main/tests/projects-host.test.ts": "91dc451f653b67b62b7e8f8c857adbf8abf03e46ad54c771df3278d563429217",
+    "build_tenants/main/tests/project-views.test.ts": "d880fcb03592edb811113f963cd4e7ab16cc45258ade80f7e2c410d4bdd25ac2",
+    "build_tenants/main/tests/projects-starters.mjs": "a0847cfc0adf511d114b77739e9b909eec5252c270d61b1051dced284f9265a9",
+    "build_tenants/main/tests/workspace-interchange.mjs": "0caf9b8e5a1aeecf2c6511cbe7c533c707d5198f7bd5b5335f350289248de870",
+}
+
 # Current publications and their historical copies have separate content
 # identities. Reopening an old project must not retarget its references.
 PUBLICATIONS = {
@@ -92,7 +108,10 @@ def settings():
 
 
 def project():
-    for name, digest in LOCAL.items():
+    has_views = (ROOT / "build_tenants/main/code/projects/views.ts").exists()
+    sources = {**LOCAL, **SHARED_VIEWS} if has_views else LOCAL
+    snapshot = "T-025 named views" if has_views else "73f969125"
+    for name, digest in sources.items():
         exact(ROOT, name, digest)
     graph = json.loads((ROOT / ".stdo-builder/graph.json").read_bytes())
     vectors = {v["name"]: v for v in graph["vectors"]}
@@ -101,7 +120,7 @@ def project():
             frame = vectors["write-" + asset]["frames"][role]
             ux = [m["section"] for m in frame["method"] if m["file"] == "standards/UX.md"]
             check(len(ux) == 13 and SECTIONS.issubset(ux), f"unexpected UX routes for {asset} {role}")
-    return f"{len(LOCAL)} Multiverse source files (73f969125) and 8 declared frames"
+    return f"{len(sources)} Multiverse source files ({snapshot}) and 8 declared frames"
 
 
 def example():

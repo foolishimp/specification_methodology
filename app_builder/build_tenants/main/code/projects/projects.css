@@ -468,3 +468,18 @@
 .pv-assistant{color:var(--accent-dark);display:inline-flex;gap:5px;align-items:center;text-decoration:none;font-weight:560}
 .pv-assistant:hover{text-decoration:underline}
 .pv-assistant svg{width:16px}
+
+/* Project files · private and shared places */
+.pv-view-header,.pv-view-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.pv-view-header{padding-top:18px;border-top:1px solid var(--edge);margin:20px 0 5px}
+.pv-view-header>svg{color:var(--accent)}
+.pv-view-header button{margin-left:auto}
+.pv-view-row,.pv-view-editor{border:1px solid var(--edge);background:var(--surface-2);border-radius:12px;padding:14px;margin:10px 0}
+.pv-view-row>div:first-child{flex:1 1 220px;min-width:0}
+.pv-view-target{display:grid;gap:2px;color:var(--muted);font-size:13px;overflow-wrap:anywhere;margin:6px 0}
+.pv-view-target strong{color:var(--ink);font-weight:500}
+.pv-view-editor label,.pv-view-editor input{display:block;width:100%}
+.pv-view-editor input{margin:6px 0 14px}
+.pv-view-editor .actions{justify-content:flex-end}
+.pv-views h3{margin-top:18px}
+.pv-views .text{min-height:32px}

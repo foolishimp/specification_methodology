@@ -18,6 +18,8 @@ Run `node --test tests/sidecar-memory.test.ts tests/sidecar-recovery.mjs` for th
 
 Use `node --test tests/workspace-interchange.mjs tests/interchange-calculus.test.ts` for the [workspace and pattern comparison](../../../examples/sidecar-calculus/README.md). The host uses the SDK over stdio and a sandboxed AppBridge. To capture the shelf and evidence states, set `MV_INTERCHANGE_PROOF` to an existing private output directory. The sandbox test uses sample data and keeps the design local. Run the host checks against an extracted kit with the same `MV_TEST_SIDECAR` setting.
 
+After a build, run `node --test tests/project-views.test.ts tests/projects-starters.mjs tests/workspace-interchange.mjs` for [named model views](../design/DESIGN.md#personal-and-shared-views). These checks cover the three file formats, local save conflicts, a fresh recipient and two readers exchanging a project without sharing a selection over MCP.
+
 ## Project review
 
 The [T-001 investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation) and Jim’s decision are pending. For a focused automated check after building, run `node --test tests/projects*.test.ts tests/projects.mjs` from the tenant root.

@@ -29,7 +29,11 @@ To investigate why a requested task might wait in a project of your own, use the
 2. Open either model on the **Map** or in the **List**. Explore an item, choose **Keep** and follow a named connection. Try **Search project** to find a familiar item. Compare its source with the evidence you reach in the other model.
 3. Choose **Save** at the evidence. Wait for **Saved**, close the tab, reopen **Projects** and pick your saved project. Try **Back** to retrace the steps you took.
 
-**Save** keeps this project in the current browser profile and origin. Under **Files**, **Export project** downloads the current view, trail and references. **Export models** downloads the matching model data. Take both files to another browser. Use **Import JSON** for the models, then the project. If a revision is missing, import that exact revision to restore it. You can also [bring your own model](build_tenants/main/code/README.md#import-a-model).
+**Save** keeps your place and any named views in this browser profile and origin. For a personal backup, **Files → Export private copy** includes your search, kept items and trail. This older format omits named views.
+
+To show someone one item, select it, choose **Files → Share view**, name the view and check the preview. Choose **Add to project**, then **Export project**. The file carries the project name, ID, exact model references and any views you added. Your private place stays out of the file. These steps send nothing to the assistant.
+
+Choose **Export models** if the recipient needs the matching model data. In a fresh profile, use **Projects → Import JSON** for the models, then the project. Open it and choose **Files → Visit** beside a view. If you already have the same project open, use **Files → Import JSON** to preview incoming views. **Back** restores your place after a visit. You can also [bring your own model](build_tenants/main/code/README.md#import-a-model).
 
 In Projects you can inspect examples and imported models. Use the [world editor](#build-a-world) separately to author a model, simulate it or create an App Builder draft. Exploring the STDO examples starts no work.
 

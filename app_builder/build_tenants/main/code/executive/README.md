@@ -36,6 +36,14 @@ After **Close project**, **Reopen** verifies the last chosen file again. If the 
 
 **Save** on the model canvas is separate. It keeps the investigation in this browser profile and origin. With storage blocked by an embedded sandbox, **Session only** means projects, world revisions and drafts remain available until that panel closes. Use **Files** to export a model investigation and its models. Browser saves do not automatically transfer between origins. Pairing never survives a restart.
 
+### Pass on a model view
+
+In **Projects**, open a model investigation and select an item. Choose **Files → Share view**, enter a name and check the item, layer, pan and zoom. Choose **Add to project** or **Cancel**. **Update** and **Retire** apply to the open copy. Save locally to keep your changes. Earlier downloads stay as they were.
+
+**Export project** writes a `multiverse.model-project/1` file with the project ID, name, exact model references and confirmed views. **Export models** supplies the data separately. In a fresh profile, use **Projects → Import JSON** for the models first, then the project. Open the project and look under **Files**. From an open copy with the same ID and model revisions, use **Files → Import JSON** to inspect the incoming views without replacing your own. Choose **Visit** and then **Back** to return to your place.
+
+For a personal backup, **Export private copy** includes the current view, searches, kept items and trail in `multiverse.project/1`. It omits named views. Neither download sends a selection to the conversation. Application histories use the separate [application project](#keep-a-project) format.
+
 ### Resume a private Trace
 
 Use a separate browser profile for each person. In your local MCP configuration, set the server arguments to `["/absolute/path/to/kit/mcp.mjs", "--sidecar", "--port", "4190"]` or choose another dedicated free port. Reserve the port for Multiverse. Open the private browser link in the same profile each time. Anyone using that profile and address can read its saved places. Clearing site data removes them.

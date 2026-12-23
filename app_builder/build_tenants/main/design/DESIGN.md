@@ -49,6 +49,12 @@ Keep stable identity separate from the path used to locate a file and the digest
 
 Earlier Projects exports can contain a view and trail. Portable proposal files carry application and step selections. Preserve those originals and identify what they contain before transfer. Offer an earlier place for inspection without assigning it to every reader or automatically publishing it. Verify migration and privacy against [two real profiles](../../../contracts/ux/REVIEW.md#two-people-one-project) before relying on the split.
 
+**Model projects.** In Files, Export project builds `multiverse.model-project/1` from ID, title, stamped members and explicitly confirmed named views. A view carries only its name, target item, layer, pan and zoom. Its audience is whoever receives the file and has the matching model revisions. The preview shows exactly those settings. Confirm, update and retire edit the open copy only. A new export carries the new set. Earlier files remain unchanged. No assistant command or request for access follows.
+
+A fresh import starts at overview. With the same project already open, import checks the ID and complete stamped membership before offering a temporary visit. Check availability and the selected claim again on opening. Push the reader’s own view and focus once. Back restores them. A stale, ambiguous or unavailable view cannot redirect the reader. No incoming view replaces a saved record or an active share.
+
+Save in the local profile keeps the private working copy. An envelope couples any named views to its checked prior version and readback. A private-only copy keeps the existing local format. The separate **Export private copy** request preserves the version 1 location, search, kept items and trail. It excludes named views. No automatic conversion of prior files or change to application projects.
+
 ### Projects in World Builder
 
 **T-001 candidate.** The [first pass](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) uses the installed UX profile and the [existing stack](#architectural-decision) for an offline investigation. Projects reads examples and [imported data](../code/README.md#import-a-model). World editing, simulation and application drafts remain separate. Evaluation is open. No exemption applies.

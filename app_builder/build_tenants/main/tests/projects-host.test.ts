@@ -89,8 +89,8 @@ test('An unavailable visit preserves its working focus through save, export and 
   const unavailable=replay([{type:'loaded',shelf:missing},{type:'resume',project:selected},{type:'focused',place:'location'}])
   const write=transition(unavailable.state,{type:'save'})
   assert.deepEqual(write.commands,[{kind:'save',id:1,project:selected,previous:selected}])
-  const copy=transition(unavailable.state,{type:'export',models:false})
-  assert.deepEqual(copy.commands,[{kind:'download',name:'project.json',data:selected}])
+  const copy=transition(unavailable.state,{type:'privateCopy'})
+  assert.deepEqual(copy.commands,[{kind:'download',name:'private-project.json',data:selected}])
   const back=replay([
     {type:'focused',place:'overview'},{type:'navigate',msg:{type:'overview'}},
     {type:'navigate',msg:{type:'back'}},{type:'focused',place:'location'}

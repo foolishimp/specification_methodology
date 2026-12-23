@@ -1,10 +1,11 @@
 import {workspaceStore} from '../workspace-store.ts'
 import {z} from 'zod'
 import {Model, content, findModel, key, pin, stamp} from './model.ts'
+import {Local,Portable,modelProjectFormat,localRecord,overview,type NamedView,type Sharing} from './views.ts'
 import {Project, cleanProfileAdvice} from './state.ts'
 
 export type Store=Pick<Storage,'length'|'key'|'getItem'|'setItem'>
-export type Shelf={projects:Project[],catalog:Model[],issues:string[]}
+export type Shelf={projects:Project[],catalog:Model[],issues:string[],shared?:{id:string,views:NamedView[]}[]}
 export type Receipt={status:'completed'|'not_effected'|'completion_unknown',message:string}
 const projectPrefix='multiverse.v1.project.'
 const modelPrefix='multiverse.v1.model.'
@@ -32,6 +33,7 @@ export function load(examples:readonly Model[],store=browserStore()):Shelf{
 }
 function inspect(examples:readonly Model[],store:Store|undefined){
   const projects:Project[]=[],issues:string[]=[]
+  const shared:NonNullable<Shelf['shared']>=[]
   const available=new Map<string,Model>(),conflicts=new Set<string>()
   let readable=!!store
   function include(model:Model){
@@ -60,18 +62,19 @@ function inspect(examples:readonly Model[],store:Store|undefined){
         continue
       }
       try{
-        const schema=id.startsWith(projectPrefix)?Project:Model
-        const result=schema.safeParse(JSON.parse(raw??''))
+        const result=(id.startsWith(projectPrefix)?Local:Model).safeParse(JSON.parse(raw??''))
         if(!result.success){issues.push(id+' · '+invalid(result.error));continue}
         const record=result.data
-        if(id!==(record.format==='multiverse.project/1'?projectKey(record):modelKey(record))){
+        if(id!==('project' in record?projectKey(record.project):modelKey(record))){
           issues.push(id+' · The identity differs from the storage key.')
-        }else if(record.format==='multiverse.project/1')projects.push(record)
-        else include(record)
+        }else if('project' in record){
+          projects.push(record.project)
+          if(record.views.length)shared.push({id:record.project.id,views:record.views})
+        }else include(record)
       }catch{issues.push(id+' · Cannot read this record. Check the original data.')}
     }
   }catch{readable=false;issues.push(inaccessible)}
-  const shelf={projects,catalog:[...available.values()],issues}
+  const shelf={projects,catalog:[...available.values()],issues,...(shared.length?{shared}:{})}
   return {shelf,readable,conflicts}
 }
 
@@ -91,31 +94,32 @@ function write(store:Store,{id,previous,value}:Write):Receipt{
   return uncertain('Could not verify '+id+'. Refresh and check the stored record before retrying.')
 }
 
-export function save(project:Project,previous:Project|null,store=browserStore()):Receipt{
+export function save(project:Project,previous:Project|null,store=browserStore(),sharing?:Sharing):Receipt{
   if(!store)return refuse(inaccessible)
-  const proposed=Project.safeParse(project)
+  const proposed=Local.safeParse(localRecord(project,sharing?.views??[]))
   if(!proposed.success)return refuse(invalid(proposed.error))
-  const id=projectKey(proposed.data)
+  const id=projectKey(proposed.data.project)
   let before:string|null
   try{before=store.getItem(id)}catch{return refuse(inaccessible)}
   if(previous===null&&before!==null)return refuse('A record already exists for this project ID. Open the saved project.')
   if(previous!==null){
     if(before===null)return refuse(conflict)
-    const prior=Project.safeParse(previous)
+    const prior=Local.safeParse(localRecord(previous,sharing?.previous??[]))
     let observed
-    try{observed=Project.safeParse(JSON.parse(before))}catch{return refuse(conflict)}
-    if(!prior.success||!observed.success||prior.data.id!==proposed.data.id||
+    try{observed=Local.safeParse(JSON.parse(before))}catch{return refuse(conflict)}
+    if(!prior.success||!observed.success||prior.data.project.id!==proposed.data.project.id||
       JSON.stringify(observed.data)!==JSON.stringify(prior.data))return refuse(conflict)
   }
-  return write(store,{id,previous:before,value:JSON.stringify(proposed.data)})
+  return write(store,{id,previous:before,value:JSON.stringify(localRecord(proposed.data.project,proposed.data.views))})
 }
 
 const Models=z.array(Model).min(1).refine(
   models=>new Set(models.map(modelKey)).size===models.length,'Duplicate model and revision'
 )
 
-export function exportJSON(data:Project|Model|Model[]):string{
+export function exportJSON(data:Project|Portable|Model|Model[]):string{
   const valid=Array.isArray(data)?Models.parse(data):
+    data.format===modelProjectFormat?Portable.parse(data):
     data.format==='multiverse.project/1'?Project.parse(data):Model.parse(data)
   return JSON.stringify(valid,null,2)
 }
@@ -124,6 +128,11 @@ export function importJSON(text:string,examples:readonly Model[],store=browserSt
   if(!store)return refuse(inaccessible)
   let data:unknown
   try{data=JSON.parse(text)}catch{return refuse('Invalid JSON. Choose a project or model file.')}
+  if(data&&typeof data==='object'&&'format' in data&&data.format===modelProjectFormat){
+    const file=Portable.safeParse(data)
+    if(!file.success)return refuse(invalid(file.error))
+    return save(overview(file.data),null,store,{views:file.data.views,previous:[]})
+  }
   if(data&&typeof data==='object'&&'format' in data&&data.format==='multiverse.project/1'){
     const parsed=Project.safeParse(data)
     if(!parsed.success)return refuse(invalid(parsed.error))

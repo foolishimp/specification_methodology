@@ -47,6 +47,8 @@ python3.13 -IB scripts/check_build_chain.py
 node scripts/probe_build_chain.mjs
 ```
 
-The [first check](../../scripts/check_build_chain.py) only reads files. It verifies the 16 source files, eight graph frames, publications, bindings and installation members. The probe repeats that check before loading the installed pure Builder functions and invoking the reader. The offline starters need neither installation.
+The [first check](../../scripts/check_build_chain.py) only reads files. It verifies the source files, eight graph frames, publications, bindings and installation members. The probe repeats that check before loading the installed pure Builder functions and invoking the reader. The offline starters need neither installation.
+
+The revision 2 publication checked 16 source files. The [T-025 recheck](../../.ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md#named-views-in-model-projects) checks 22 together because named views now participate in local save and readback. Mixing the earlier host or storage adapter with the new views fails verification. The published evidence and examples keep their original bytes.
 
 The [original models](rev-1/models.json) and [original project](rev-1/project.json) retain their exact bytes. For a revision 1 brief in the current command line kit, pass `--models examples/build-chain/rev-1/models.json` from `app_builder`. Use `--starter chain` for revision 2. A frozen review keeps its own models. A saved starter copy can recover its old publications only with their matching revisions and stamps.

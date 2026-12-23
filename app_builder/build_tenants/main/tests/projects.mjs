@@ -211,7 +211,7 @@ test('Portable JSON preserves source identities and open location, with recovery
   assert.match(await inspector(p).innerText(),/Box b/)
   await enter(p,'Save')
   await enter(p,'Files')
-  const project=await download(p,'Export project')
+  const project=await download(p,'Export private copy')
   const models=await download(p,'Export models')
   assert.deepEqual(project,await saved(p))
   assert.deepEqual(models,[source,records])
@@ -387,7 +387,7 @@ async function portableRoom(t){
   assert.equal(await where(original),'evidence')
   await original.keyboard.press('Control+s')
   await enter(original,'Files')
-  return download(original,'Export project')
+  return download(original,'Export private copy')
 }
 
 for(const via of ['import','refresh']){
@@ -403,7 +403,7 @@ for(const via of ['import','refresh']){
     await p.keyboard.press('Control+s')
     assert.deepEqual(await saved(p),project)
     await enter(p,'Files')
-    assert.deepEqual(await download(p,'Export project'),project)
+    assert.deepEqual(await download(p,'Export private copy'),project)
     await p.keyboard.press('Escape')
     await enter(p,'Overview')
     await p.keyboard.press('Control+s')

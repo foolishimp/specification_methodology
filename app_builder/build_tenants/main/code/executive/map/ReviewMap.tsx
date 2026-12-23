@@ -16,7 +16,7 @@ function initial({review,step}:Props):State{
   const source=review.project
   // The review trail contains the ordered steps. Back belongs to this visit only.
   const view=source.trail[step]??{...source.view,selection:null}
-  return {project:{...source,trail:[],view},confirmed:source,shelf:{catalog:review.models,issues:[],projects:[]},
+  return {project:{...source,trail:[],view},views:[],confirmedViews:[],confirmed:source,shelf:{catalog:review.models,issues:[],projects:[]},
     name:'',chosen:[],place:'location',dialog:null,notice:null,commands:[],pending:null,uncertain:null,
     sequence:0,reading:false,size:{width:800,height:560}}
 }

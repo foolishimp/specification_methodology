@@ -18,7 +18,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-23T15:13:22+11:00 |
 | created_at | 2026-12-23T15:13:22+11:00 |
-| updated_at | 2026-12-23T16:38:00+11:00 |
+| updated_at | 2026-12-23T19:48:29+11:00 |
 
 ## Whose place do I recover?
 
@@ -41,6 +41,26 @@
 **closure_law.** Return the working candidate and evidence for independent evaluation and Jim’s decision. The accepted first round and its six Phase 1 checks retain their scope.
 
 ## Work record
+
+### Named views in model projects
+
+**23 December 2026 · MV-025-W.** On Jim’s continuation the released Executive recovered the [existing grant](T-024-multiverse-sidecar.md#host-independent-interchange-and-recovery). The separate direct Writer on this client checkpointed [the world models](T-008-trace-the-build-chain.md#world-models-on-335) at `9a78ccf5e6a12e739d238f45a27fae89345c60f7`. Eight pre-existing migration edits remain separate. Continue in the main tenant on that checkpoint with the same installed definition, released 3.3.5 Method and frame. Work covers model project files, sharing, return, tests, source rechecks, local package, documentation, names and scoped local checkpoint. Preserve earlier records. No migration of users’ files, desktop automation, dispatch, client configuration, owner decision or lane change.
+
+**Criteria.** Apply [the memory requirements](../../../specification/requirements/DELIVERY.md#who-remembers-what) at [Projects](../../../build_tenants/main/design/DESIGN.md#personal-and-shared-views). Check a cancelled preview, a named view, ordinary export before and after private movement, a second reader with a different private trail, one Back, updating and retiring, conflicts, refused references and a fresh profile. Exercise the build chain and oil and power. Capture MCP observations separately. Return findings here. The application Trace journeys, independent assessment and owner acceptance remain distinct.
+
+**Basis check.** The Executive checked 71,311 tokens across 27 selected inputs. High effort for the boundaries between older files, private recovery and disclosure. The running session’s actual effort and total consumption are unknown. The workflow query `a6563232d22f6241b41324e0c9251ab06ae202d79dd1da1c22c21abe3e639aa6` refused applicability without adopted defaults. The installed owners apply directly. No new client.
+
+**Writer return.** Follow [Pass on a model view](../../../build_tenants/main/code/executive/README.md#pass-on-a-model-view). **Save** keeps the local working copy. **Export project** takes the ID, name, stamped model references and confirmed views. **Export models** supplies the data separately. **Export private copy** preserves the older personal record with no named views. Updating or retiring a view affects future exports from that copy. A downloaded copy remains with its reader. The application history already owns `multiverse.project/2`. Model-only files use `multiverse.model-project/1`. Each reader refused the other format even for the same ID.
+
+**Observed transfer.** For The build chain and Oil and power, [two isolated clients](../../../build_tenants/main/tests/workspace-interchange.mjs) exchanged a file from a browser to a sandboxed MCP App. Cancellation left the export unchanged. Private movement and search after confirmation also preserved it. The reader visited the chosen item and camera. One Back restored the entire private copy and its saved status. Neither connection sent a share. Both selection requests were refused. A [fresh STDO investigation](../../../build_tenants/main/tests/projects-starters.mjs) opened at overview, kept the chosen view through a reload and returned to overview on Back.
+
+**Repairs and checks.** A different project ID now points the reader to the shelf without writing. The [replay](../../../build_tenants/main/tests/project-views.test.ts) refused stale edits, a changed stamp and unsupported evidence. A failed write kept the previous record. A lost reply required readback of the private place and names together. Checking the two file formats initially caught the earlier browser build. A rebuild passed. The [source check](../../../examples/build-chain/SOURCES.md#check-the-source-snapshot) passed 22 Multiverse inputs, eight frames, 15 publication files and 22 exact reader responses. Two disposable copies substituting the earlier host or storage failed as expected.
+
+**Local candidate.** Under the main tenant, `dist/multiverse-lab/t025-views/` contains the kit, three model and project pairs, the challenge example, an uninstalled local MCP configuration and evidence. Two packs of build `8659aac4d60e` matched byte for byte. Kit manifest SHA-256 `2ee28ccd540cedcbfb95b6a94060cdec6916b2d300aecf701dd6636fa3b17f7d`. The sibling `multiverse-t025-views.zip` has SHA-256 `db38711f1c8759026b01c85bb1c415b4fd101824e301e5e4e7c3a6625f4bbfa8` and excludes the configuration and observations. Importing all three extracted examples in one temporary store checked ten distinct revision 2 models, the exported values, Visit and Back.
+
+**Self-check.** The disconnected main suite passed 280 Node and service checks and 223 headless Chromium checks. The extracted kit passed 29 sidecar, interchange and recovery checks in Chromium and 29 in Playwright WebKit, all without skips. See `evidence/{chromium,webkit}/` beside the kit. Local SDK clients used stdio and a scripted host. No desktop automation or live host trial.
+
+**Executive disposition.** Keep this candidate for independent review with the 3.3.5 migration edits separate. Use the [two-person walkthrough](../../../contracts/ux/REVIEW.md#two-people-one-project) to check consent, return and the two exports. Next, extend the same distinction to application Trace. Preserve earlier files and verify migration separately. Profile preferences, bookmarks, actual folder retention, independent evaluation, B-005-F1 and Jim’s decision remain open. Neither ticket changes lane.
 
 ### First private return from Trace
 

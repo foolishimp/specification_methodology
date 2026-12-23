@@ -35,7 +35,7 @@ function update(s:State,m:Message):State{
 
 // A read-only playback surface has no starter registry or persistence host.
 function panel({project,models}:Data):Active{
-  return {project,confirmed:project,shelf:{catalog:models,projects:[],issues:[]},
+  return {project,views:[],confirmedViews:[],confirmed:project,shelf:{catalog:models,projects:[],issues:[]},
     name:'',chosen:[],place:project.view.focus,dialog:null,notice:null,commands:[],pending:null,
     uncertain:null,sequence:0,reading:false,size:{width:0,height:0}}
 }

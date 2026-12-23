@@ -16,6 +16,7 @@ import {forProject,scenarioFor} from './starters/catalogue.ts'
 import {Trail} from './trail/Trail.tsx'
 import {Feedback} from './feedback/Feedback.tsx'
 import {ScenarioRun} from './play/ScenarioRun.tsx'
+import {SharedViews} from './SharedViews.tsx'
 import {Play} from './play/Play.tsx'
 
 type Props={s:Host,send:Dispatch}
@@ -60,7 +61,7 @@ function Header({s,send}:Props){
       {project&&<>
         <span className={dirty(s)?'pv-dirty':'pv-saved'} role="status">{dirty(s)?<>Unsaved changes</>:<><Check/>Saved</>}</span>
         <button className="btn" aria-label="Files" title="Import or export JSON" onClick={()=>send({type:'dialog',dialog:'files'})}><FileJson/><span>Files</span></button>
-        <button className="btn primary" disabled={!!s.uncertain||s.reading} onClick={()=>send({type:'save'})}><Save/>Save</button>
+        <button className="btn primary" title="Save this private working copy here" disabled={!!s.uncertain||s.reading} onClick={()=>send({type:'save'})}><Save/>Save</button>
       </>}
     </div>
     <ThemeToggle/>
@@ -164,15 +165,14 @@ function Overlay({s,send}:Panel){
       {s.dialog==='files'&&<>
         <h3>{s.project.name}</h3>
         <small>{s.project.id}</small>
-        <p>The project file keeps your current view and references to the models. Take both files to open the same investigation in another browser.</p>
-        <div className="actions">
-          <button className="btn" onClick={()=>send({type:'export',models:false})}><Download/>Export project</button>
-          <button className="btn" disabled={!s.project.members.length} onClick={()=>send({type:'export',models:true})}><Download/>Export models</button>
-        </div>
+        <SharedViews s={s} send={send}/>
         <h3>Local library</h3>
-        <p>Import a project or its exact model revisions. Imports stay in {lifetime}. Conflicting records stay unchanged.</p>
+        <p>Import models or inspect a matching project file. Use the Projects shelf for a different project.</p>
         <div className="actions"><ImportButton s={s} send={send}/>
           <button className="btn" onClick={()=>send({type:'refresh'})}><RefreshCw/>Refresh library</button></div>
+        <h3>My private copy</h3>
+        <p>Save keeps your place in {lifetime}. A private export includes your search, trail, camera, focus and kept items in the original format. It omits named views.</p>
+        <button className="btn" onClick={()=>send({type:'privateCopy'})}><Download/>Export private copy</button>
       </>}
     </div>
   </dialog>

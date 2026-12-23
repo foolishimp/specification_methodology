@@ -50,7 +50,7 @@ for(const {key:starter,folder,project:embedded} of file('starters')){
     assert.equal(project.id,'starter.'+starter+'.'+(binding?binding.token+'.':'')+id)
     assert.deepEqual(project,{...source,id:project.id})
     assert.deepEqual(transition(state,{type:'export',models:true}).commands,[{kind:'download',name:'models.json',data:models}])
-    assert.deepEqual(transition(state,{type:'export',models:false}).commands,[{kind:'download',name:'project.json',data:project}])
+    assert.deepEqual(transition(state,{type:'privateCopy'}).commands,[{kind:'download',name:'private-project.json',data:project}])
     const save=transition(state,{type:'save'})
     assert.deepEqual(save.commands,[{kind:'save',id:1,project,previous:null}])
     const stored={...library,projects:[project]}

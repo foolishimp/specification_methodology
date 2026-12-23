@@ -9,7 +9,7 @@ export type Boundary={onExit:()=>void,onDirty:(unsaved:boolean)=>void}
 function interpret(c:Command,send:Dispatch,onExit:Boundary['onExit']){
   switch(c.kind){
     case 'load':return send({type:'loaded',shelf:load(examples),restore:c.restore})
-    case 'save':return send({type:'receipt',command:c,receipt:save(c.project,c.previous)})
+    case 'save':return send({type:'receipt',command:c,receipt:save(c.project,c.previous,undefined,c.sharing)})
     case 'import':return send({type:'receipt',command:c,receipt:importJSON(c.text,examples)})
     case 'exit':return queueMicrotask(onExit)
     case 'identity':return send({type:'created',id:crypto.randomUUID()})
