@@ -1,5 +1,7 @@
 # Standards Templates
 
+[**How to use STDO**](../../plugins/spec/references/GETTING_STARTED.md#how-to-use-stdo)
+
 **Starting a project with the candidate.** Select the Product Definition,
 verify its pinned Method and [check the project entries](../../plugins/spec/references/GETTING_STARTED.md#check-project-startup)
 for Codex and Claude. Keep work, coordination and independent review in

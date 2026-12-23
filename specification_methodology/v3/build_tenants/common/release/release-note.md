@@ -6,7 +6,7 @@ Kind: release note
 inventory. The public distribution described below requires separate
 qualification and publication. Existing projects stay on their verified pin.
 
-Start with the intended outcome and an explicit role. For coordination,
+[Start in Codex or Claude](../plugins/spec/references/GETTING_STARTED.md#how-to-use-stdo) with the intended outcome and an explicit role. For coordination,
 establish the mandate, Executive reference frame and context before acting.
 Delegation cannot enlarge a role. Retain the receiving model unless explicitly
 selected. Choose and record sufficient effort for each assignment within
