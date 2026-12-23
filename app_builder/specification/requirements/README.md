@@ -12,6 +12,7 @@ Start with the [seven canvas user flows](CANVAS_FLOWS.md) to identify what peopl
 | Assemble an application in App Builder | [Composition and computation](APPLICATION.md) | How operations connect, which blueprints and parts realise them and where each constraint applies |
 | Account for added work | [Concern overlays](APPLICATION.md#concern-overlays) | Which rule requires each control and what new obligations it creates |
 | Experiment and build | [Runs and handoff](DELIVERY.md) | What a role could know in Play, which work waits or fails, how it recovers and exactly what a build will use |
+| Save, resume and share | [Who remembers what](DELIVERY.md#who-remembers-what) | What travels with the project, what stays personal, what expires and how to forget a place |
 | Use either surface | [Interaction guarantees](UX.md) | Every change has a lawful action, a visible result and a way to recover |
 | Walk the example | [Trade scenarios](TRADE.md) | Expected intermediate values, failed cases, alternatives and decision boundaries |
 | Challenge the scope | [Risk and ambiguity register](DECISIONS.md) | Each issue, what could fail, who decides and what would demonstrate that the response works |

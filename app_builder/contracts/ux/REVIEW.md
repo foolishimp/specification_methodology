@@ -46,6 +46,20 @@ Repeat with the [candidate design](../../build_tenants/main/design/DESIGN.md#pro
 
 Hide an original revision while a newer one is available. Save and reopen, restore the original and check focus and the recovered path immediately and after another save and restart. For conflicting content at the same revision, verify that the import writes nothing and follow the clean browser profile instructions. Compare ordered commands and outcomes on save, conflict, interruption and recovery. Retain the unaided trial results separately from automated replay and Jim’s decision.
 
+## Two people, one project
+
+Exercise [T-025](../../.ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md) with two isolated local profiles and a clean recipient. Use the same [Multiverse and oil project](../../examples/self-evolution/challenge-project.json). Compare visible state, saved records and ordered effects after each step. Give each profile a recognisable private bookmark and a distinct appearance preference.
+
+| Action | Expected observation |
+|---|---|
+| Both open **Where should Back take me?** | Reach **Ledger proposal** through **Follow the layers** at 120% in the first profile and **Go straight there** at 80% in the second. Keep different panels open. |
+| Save, close and restart both clients | **Resume** recovers each person's own route, camera, panels and focus. Back reveals their distinct origins. The clean recipient gets the declared project start or overview. Search the export for both private markers, paths and session data. Expect none. |
+| Preview **Share view**, cancel, then deliberately share the first view | Cancellation changes nothing. Only the chosen view travels. The second person can inspect it and return in one Back. Change or retire the shared view. Confirm that neither person's private position changes. No sidecar messages are sent. |
+| Forget one place with another tab open | Cancel first. Then forget, close the stale tab and restart. The forgotten position stays absent. Keep both users' bookmarks and preferences, the second person's return point and the project intact. Remove one bookmark, recent shortcut and preference separately and check the same isolation. |
+| Try a second project with the same name | Preferences follow the local user. The first project's return point stays with that project. Move the original file, locate it again and check its identity before offering the saved place. |
+| Interrupt a write, deny access or damage one local record | Show which save or removal took effect. Retain the last confirmed project and other verified records. Refuse an unavailable revision, offer the overview and recover after restoring the exact source. Check that the next valid save can complete. |
+| Repeat in **Review adjustments** with a pending sidecar question, then with cited evidence awaiting a visit | Resume the first profile at **Agree a credit** and the second at **Ledger proposal**. Verify that no question or guided move is replayed, the old share and receipt are unusable, the log is empty and no Play or Build command runs. |
+
 ## Completing an interaction
 
 Use the installed DESIGN_MODULE, **Entity and lifecycle completeness** and review question DQ-42, under the [existing frame](../../specification/REFERENCE_FRAME_BASIS.md). UX, **State transitions** and **Msg-replay proof** supply the outcome and replay checks. Trace the lawful lifecycle through the actual controls a person can reach. A complete operation in the model can still leave someone stranded in the interface.

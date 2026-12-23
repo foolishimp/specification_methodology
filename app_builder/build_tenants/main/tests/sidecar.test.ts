@@ -20,6 +20,27 @@ const a=go(go(meeting,'layers'),'batch')
 const b=go(go(meeting,'jump'),'batch')
 const selected=()=>point(a)!
 
+// T-025 prerequisite only. These are independent place values in memory.
+// Profile storage, restart, explicit sharing and forgetting need separate checks.
+test('T-025 · two saved visits recover independent cameras and Back targets without editing the project',()=>{
+  const before=JSON.stringify(project)
+  const oil=open('delivery-review')
+  for(const [first,second] of [[a,b],[go(oil,'credit'),go(oil,'batch')]]){
+    const visits=[first,second].map((t,i)=>update(t,{type:'view',patch:{zoom:i===0?1.2:0.8}}))
+    const places=visits.map(t=>savePlace(t))
+    for(const i of [1,0]){
+      const t=visits[i]
+      const recovered=openPlace(t.review,t.step,places[i])
+      assert.equal(recovered.project.view.zoom,i===0?1.2:0.8)
+      assert.deepEqual(point(recovered),point(t))
+      const back=update(recovered,{type:'back'})
+      assert.equal(back.error,null)
+      assert.deepEqual(back.project.view.selection,point(t)!.via!.origin)
+    }
+  }
+  assert.equal(JSON.stringify(project),before)
+})
+
 test('T-024 · projection keeps the exact incoming edge across Back, replay and queue',()=>{
   const left=selected(),right=point(b)!
   assert.deepEqual(left.ref,right.ref)

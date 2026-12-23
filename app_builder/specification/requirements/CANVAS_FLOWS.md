@@ -10,7 +10,7 @@ The Product owner supplied the opening flow. The other six are proposals. Each d
 | 4 | **Investigate a question across models** | I bring related items from several models into my own view. I can see where each came from, which links help answer my question and which connections I still need to establish. |
 | 5 | **Start a model from evidence** | I start a new model in my project from a document, an existing system or someone’s account of their work. I map what I know, mark what is missing and browse the partial model to decide what to investigate next. |
 | 6 | **Explore a possible change** | I try a change in a draft of an existing model. I follow its connections to see who or what would be affected and compare the draft with the unchanged original. |
-| 7 | **Resume an investigation** | I leave a question open and later reopen the project. I recognise the place I reached, the path I followed and the items I kept in view. I can pick up the investigation there. |
+| 7 | **Resume an investigation** | Someone else explores the project after me. When I return, I can [resume my own place](DELIVERY.md#who-remembers-what), retrace my path and see the items I kept in view. I can open a view they shared and come back to mine. |
 
 Use each flow to identify the initial [requirements](README.md), then work through the decisions and exceptions that need detailed requirements.
 

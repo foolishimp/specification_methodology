@@ -27,11 +27,27 @@ The [next build](../../../specification/GOALS.md#next-build-priority) starts wit
 | Members | Each world model has an identity, owner, revisions and predecessors, including incomplete drafts. An application has one entry shared by both workspaces. |
 | Revision pins | Each use links a consuming revision to the exact source model and revision. Several uses can refer to the same source. |
 | Work and evidence | Proposals, shared operations, runs, traces, evidence and decision records linked to their subjects. Keep unresolved outcomes identifiable. |
-| Resumable view | Active member and revision, selection, trail, items kept in view, viewport, layer and focus. Items kept in view confer no revision pin. |
+| Project views | Declared starting view and explicitly shared perspectives with exact targets. A person's private return point belongs to their local profile. |
 
 On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record.
 
 The [portable proposal project](ONE_PROJECT.md) implements a limited slice of this design for the reference host and assistant. It carries complete application histories and exact source models, including models added before an application exists. The earlier browser library below keeps its own saved views.
+
+### Personal and shared views
+
+[T-025](../../../.ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md) is the proposed split for [Stream A](../../../specification/WORKSTREAMS.md#p0-project-persistence-and-recovery). Apply the [memory scopes](../../../specification/requirements/DELIVERY.md#who-remembers-what) to both workspaces. Storage location alone cannot establish ownership. Even in one local library, saving work and remembering a place need separate records and separate results.
+
+| Operation | What to resolve | What may change |
+|---|---|---|
+| Save project | Project identity, expected version and authorised work | Persist the verified project and its declared views. Construct the export from project fields only. A private move cannot change the export. |
+| Resume | Local profile and project identity, then exact member, revision, incoming link and visibility | Restore the private view after validation. A new user starts at the declared opening view or overview. Preserve a broken reference for repair without silently retargeting it. |
+| Share view | Preview the permitted references and view settings with their audience | Save a named project view on confirmation. Open it over a private return point. No implicit publish, assistant disclosure or change to another person's default. |
+| Forget | Local profile, optional project, exact entry and last confirmed version | Remove only the selected local record. Check the result and reject stale writes from other tabs. A stale writer cannot recreate a removed entry on close. |
+| End session | Active session, outstanding requests and permissions | Expire temporary state. Reconcile lasting effects from their owning records. Never restore a session capability from a project or local preference. |
+
+Keep stable identity separate from the path used to locate a file and the digest used to verify its current bytes. Recheck identity on a move. When two copies cannot be distinguished, explain the conflict before attaching personal state. Keep personal data out of both files. A shared machine needs an isolated local profile or a clearly temporary mode.
+
+Earlier Projects exports can contain a view and trail. Portable proposal files carry application and step selections. Preserve those originals and identify what they contain before transfer. Offer an earlier place for inspection without assigning it to every reader or automatically publishing it. Verify migration and privacy against [two real profiles](../../../contracts/ux/REVIEW.md#two-people-one-project) before relying on the split.
 
 ### Projects in World Builder
 

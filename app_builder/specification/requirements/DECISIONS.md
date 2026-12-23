@@ -99,6 +99,8 @@ Before retaining sensitive inputs, the data owner must decide which evidence may
 - **Mitigate** — Define allowed evidence, retention and viewer rights. Preserve permitted references and flag claims that can no longer be verified.
 - **Verify** — Withdraw access and expire a source record. Check views, traces and archived exports for leakage or substituted values. Exact replay may legitimately become impossible.
 
+Apply this check to [personal and shared views](DELIVERY.md#who-remembers-what). After access changes, try a recent file, a private bookmark and a previously shared view. Keep restricted labels and evidence out of the result. Retain only references the person is still permitted to hold. Forgetting local state leaves the project's authorised decision history intact.
+
 ## Choices that can remain open for the first demonstration
 
 ### R09 Which commitment may use a shared resource?

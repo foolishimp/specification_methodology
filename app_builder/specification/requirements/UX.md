@@ -11,9 +11,11 @@ On the [shared canvas](../PRODUCT.md#one-canvas-for-both-workspaces), support ov
 
 Opening a feature subsystem retains that context. Showing or hiding a requirements or computational requirements overlay leaves the underlying obligations, bindings and results unchanged. A rule edit requires a separate authorised action, a new revision and reassessment of affected results and build readiness.
 
-Save the [canvas skin](../PRODUCT.md#skins-for-the-infinite-canvas) with the project view. Bind widget icons to stable category identities so a renamed category keeps its icon and a namesake can have a different one. Switching or restoring a skin preserves pan, zoom, selection, kept items, focus, trail and any paused run. It leaves categories, status, visibility, authority and inputs unchanged and starts no work.
+Save the [canvas skin](../PRODUCT.md#skins-for-the-infinite-canvas) with the project view. Keep personal display preferences local. Bind widget icons to stable category identities so a renamed category keeps its icon and a namesake can have a different one. Switching or restoring a skin preserves pan, zoom, selection, kept items, focus, trail and any paused run. It leaves categories, status, visibility, authority and inputs unchanged and starts no work.
 
-When reopening a project, restore the active model or application, revision, selection, trail, items kept in context, viewport and layer. Keeping an item in view cannot change which model revision an application uses. If the saved location is unavailable, explain the gap and offer a route to the project overview.
+**Resume** restores [my place in this project](DELIVERY.md#who-remembers-what) across restarts. Recover the active model or application, exact revision, selection, incoming link, Back trail, kept items, pan, zoom, layer, panels, scroll and keyboard focus. Keeping an item in view cannot change which model revision an application uses. With no personal place, use the project's declared opening view or overview. If the saved location is unavailable, explain the gap, preserve [permitted references](DECISIONS.md#r07-what-can-still-be-proved-after-access-changes) for recovery and offer the overview.
+
+**Share view** previews the exact perspective, references and intended audience. Let me cancel, name and share it, revisit it, update it or retire it when authorised. Opening someone else's view is a visit. One Back returns to my preceding position. Keep my private trail and bookmarks out of the shared view. Sharing a selection with the assistant remains a separate choice.
 
 Opening an algorithm from a process in App Builder must reveal the same identified model revision in World Builder and a return path to the selected step. Show confirmed changes consistently wherever the changed record is used. Consumers pinned to an earlier revision retain it and can inspect the difference. Distinguish local navigation, unsaved drafts, pending actions and confirmed records. Only an admitted typed action on the owning contract can change a record. Missing authority, a stale revision, an invalid payload or an absent action must leave it unchanged and explain the next available step.
 
@@ -34,6 +36,8 @@ Withdrawal, target revision change or disconnection ends a pending share. Explai
 
 Help people return to the last project location within the available privacy and access limits. Explain what is remembered and how to forget it. Keep the current project usable until a replacement has been verified and chosen. Let people cancel, recover from a changed or unavailable file, or close the project without modifying its source. Opening the project locally must remain possible when pairing fails.
 
+Before forgetting, show exactly which shortcut, preference, bookmark or private place will be removed and what will remain. Allow cancellation. Report the actual result. Restarting or closing a stale tab must not recreate forgotten state. A fresh deliberate choice may remember it again.
+
 ## REQ-UX-003 Operate without a pointer
 
 - **Status** Active
@@ -53,6 +57,8 @@ Let people choose or remove the background and icons by keyboard. Keep names, ca
 For both surfaces, replay representative successful, refused, interrupted, resumed and superseded interactions from the declared initial state. Check the final view state and the complete ordered commands, including the absence of a command on refusal. Supply time, identities and responses as inputs. Demonstrate keyboard completion, focus recovery and source traceability for the [trade scenarios](TRADE.md). Independent evaluation of design and behaviour remains separate from these examples.
 
 For every new or changed interaction, [walk each reachable outcome](../../contracts/ux/REVIEW.md#completing-an-interaction) from the person's starting point. Show how they finish, leave or continue from there, what they retain or lose, and the actual effects.
+
+For [two people using one project](../../contracts/ux/REVIEW.md#two-people-one-project), verify isolation, explicit sharing, restart, failed writes and selective forgetting. Compare actual exports and commands as well as the views people see.
 
 For the [sidecar journeys](../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md), compare the intended visit, actual disclosure, evidence, intervening navigation and exact return. Include identical destinations reached through different links. Separate host and uncoached modeller observations from scripted checks.
 

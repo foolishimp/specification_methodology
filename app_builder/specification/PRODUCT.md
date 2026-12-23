@@ -40,7 +40,9 @@ In the [oil delivery exercise](requirements/USE_CASES.md#when-was-the-oil-delive
 
 A **project** is the unit people save and reopen. It can start empty. Multiverse owns a [versioned project format](requirements/DELIVERY.md#req-build-003-preserve-project-history) that can hold several world models and applications, including an application with only a requirement. Each member has its own identity and revision history. Opening an application in either workspace brings up the same model and history. An application can compose several models by reference. Two applications can share a model revision or deliberately select different revisions of it.
 
-The project keeps those choices, proposals, runs and evidence together. It also remembers where the person was on the canvas. Returning to a view leaves the work and its history intact. Reopening a project starts no execution.
+The project keeps those choices, proposals, runs, evidence and deliberately shared views together. Two people can explore the same project and each resume where they left off. Multiverse remembers the person's preferences across projects and their private place in each project. Pairing and permission to guide the canvas belong to the current session. [Who remembers what](requirements/DELIVERY.md#who-remembers-what) determines what survives a restart and what travels with the project.
+
+**Save project** preserves the work. **Resume** restores my own place. **Share view** lets me choose a perspective for someone else to open. Returning to a view leaves the work and its history intact. Reopening a project starts no execution.
 
 Project membership leaves ownership, publication and authority with each source. The STDO Product Definition governs construction of Multiverse. The STDO Builder workspace holds authorised delivery work. A project can refer to that work without acquiring permission to perform it.
 

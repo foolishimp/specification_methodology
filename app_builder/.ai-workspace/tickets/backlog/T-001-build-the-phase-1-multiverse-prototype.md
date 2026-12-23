@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-23T12:16:19+11:00 |
+| updated_at | 2026-12-23T15:14:00+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. [STDO Builder](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) has no recorded admission, dispatch or owner answer for this ticket.
 
@@ -24,13 +24,14 @@ On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing c
 
 ## Resume Multiverse
 
-**23 December 2026.** Start with the [main tenant](../../../build_tenants/main/design/DESIGN.md) and the [checkout guide](../../../README.md#working-in-a-checkout). The [T-008 checkpoint](T-008-trace-the-build-chain.md#binding-checkpoint) at `9deb75b61db883656f3511457a95315cce5d8df7` records the Method 3.3.3 and standalone W52B bindings used for the local PoC. The working application code is unchanged from `76787d8a9`.
+**23 December 2026.** Start with the [main tenant](../../../build_tenants/main/design/DESIGN.md) and the [checkout guide](../../../README.md#working-in-a-checkout). The [T-008 checkpoint](T-008-trace-the-build-chain.md#binding-checkpoint) at `9deb75b61db883656f3511457a95315cce5d8df7` records the Method 3.3.3 and standalone W52B bindings used for the local PoC. The interactive sidecar is checkpointed at `476b6baef`.
 
 | Where to resume | What to try |
 |---|---|
 | [Trace](T-022-trace-a-review-without-effects.md#candidate-for-review) and [Log](T-023-share-a-navigation-log.md#candidate-for-review) | Reach the same ledger proposal by two routes. Use Back and inspect the log. The modeller chooses which text to share. |
 | [Conversation and review](T-012-conversation-to-next-multiverse.md#conversation-and-canvas) | Keep Max as the conversation host. The standalone and embedded reviews can already show a saved project. |
-| [T-024 · multiverse.sidecar](T-024-multiverse-sidecar.md) | Next 1.0 usability trial. Share A, move to B and receive a delayed answer about A. Follow it only on request, then return to B. Repeat with the oil and power example. Live pairing remains a proposal. |
+| [T-024 · multiverse.sidecar](T-024-multiverse-sidecar.md) | P0. Share A, move to B and receive a delayed answer about A. Follow it only on request, then return to B. Repeat with the oil and power example. Live Max evaluation remains open. |
+| [T-025 · Project and personal memory](T-025-project-and-personal-memory.md) | P0. Two people resume different visits in the same project. Share a view deliberately and forget one person's place without changing the other person's work. |
 
 **Still open.** Protect verified work when one saved record is unreadable (B-005-F1). Investigate the [intermittent zoom reset](#keyboard-zoom-recheck), recheck the [changed build-chain sources](T-008-trace-the-build-chain.md#binding-checkpoint) and retain the [intake](T-012-conversation-to-next-multiverse.md#bug-items) and [legacy import](T-016-keep-applications-in-one-project.md#bug-items) limits. The [Phase 1 closing criteria](#evidence-for-closing-phase-1), independent evaluation and owner decisions remain in force. This checkpoint changes no ticket lane.
 

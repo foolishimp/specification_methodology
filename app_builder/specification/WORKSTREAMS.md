@@ -4,6 +4,12 @@
 
 In **Projects**, choose **Import JSON** for [models.json](../examples/workstreams/models.json), then [project.json](../examples/workstreams/project.json). Open **Parallel work**.
 
+## P0 Project persistence and recovery
+
+[T-025 · Project and personal memory](../.ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md) runs alongside [T-024 · Sidecar](../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md). Stream A owns the distinction between saved work, local preferences, each person's place in each project and temporary session state. For every remembered value, apply the [ownership and recovery rules](requirements/DELIVERY.md#who-remembers-what).
+
+Start with [two people opening one project](../contracts/ux/REVIEW.md#two-people-one-project). B supplies distinct camera positions and focus targets. H checks that reopening an experiment leaves playback stopped. The sidecar checks that reconnecting restores no share or permission. Return separate evidence for **Save project**, **Resume**, **Share view** and forgetting local state.
+
 ## Start with four sessions
 
 | Session | First question |
@@ -19,7 +25,7 @@ With more capacity, start D, F, G and I independently. Each stream shares a shor
 
 | Stream | Exclusive output and client | First independent check | What waits for integration |
 |---|---|---|---|
-| **A Project state and navigation** | Project references, saved visits and navigation actions for B and H | In [Project recovery](../README.md#explore-how-multiverse-recovers-a-project), reopen without the models. Restore the exact revision and intended focus. | Restoring focus in a rendered view needs B’s named targets. |
+| **A Project state and navigation** | Project references, [memory scopes](#p0-project-persistence-and-recovery), saved visits and navigation actions for B and H | In [Project recovery](../README.md#explore-how-multiverse-recovers-a-project), reopen without the models. Restore the exact revision and intended focus. | Restoring focus in a rendered view needs B’s named targets. |
 | **B Canvas and skins** | Map, list, focus targets and [skins](PRODUCT.md#skins-for-the-infinite-canvas) for A and H | Sketch the oil scene with and without icons. Keep the operator identifiable by keyboard and text. | Saving a skin needs A’s view. Icons need stable category IDs from the source. Pausing needs H’s event. |
 | **C Evidence and induction** | Sourced observations and candidate interpretations for D and E | From the [keyboard observations](../scripts/t001-transfer/README.md#keyboard-observations), recover five Tab presses on one route. Leave human difficulty unknown. | Attaching the interpretation to a saved subject needs A’s exact reference. |
 | **D Model composition** | Explicit operation bindings and composed flows for G and H | In [G7](requirements/TRADE.md#select-and-compose), remove the fixing. Withhold the amount and preserve the due date. | Connecting a saved project to operations needs A’s pins and verified source contracts. |

@@ -11,6 +11,8 @@ The [world editor](../code/world-view.tsx) offers search, navigation along data 
 
 ### Project investigation
 
+**P0 gap.** [T-025](../../../.ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md) extends REQ-BUILD-003 and REQ-UX-001 to 004. The [saved visit check](../tests/sidecar.test.ts) reconstructs distinct camera positions and Back destinations in memory. [Independent personal recovery](DESIGN.md#personal-and-shared-views) still needs the [two-profile cases](../../../contracts/ux/REVIEW.md#two-people-one-project) for durable recall, selective forgetting and private export.
+
 [Projects](DESIGN.md#projects-in-world-builder) is a local T-001 candidate for exploring read-only model revisions. [Navigation and storage checks](../tests/projects.test.ts) cover identity, missing mappings, view recovery and conflicts. [Sample checks](../tests/projects-examples.test.ts) distinguish observations from missing inputs. [Host replay](../tests/projects-host.test.ts) and the [browser journey](../tests/projects.mjs) exercise commands, focus, restart and file transfer.
 
 These checks cover parts of the [first pass](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks). The [unaided trials](../tests/README.md#project-review), independent transfer after build freeze, full accessibility evaluation and Jim’s decision remain open. Projects has separate storage from the editor and App Builder. Shared authoring, application membership, run history and workflow bindings still need evidence.

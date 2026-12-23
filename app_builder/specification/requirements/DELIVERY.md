@@ -74,8 +74,23 @@ Save and reopen an empty or populated [Multiverse project](../PRODUCT.md#multive
 
 For one [conversational proposal](../PRODUCT.md#authoring-by-conversation), explicitly export its history and reopen it in a fresh host or assistant session. Recover every branch, the selected revision and step, any pending correction and the original request without chat history. Refuse a broken parent link, conflicting revision or correction for a different selection. Preserve the open work on refusal. Inspection alone writes no history.
 
-Carry several application histories and independently selected world models in one portable project. Identify the active application and retain each application’s own selection and shared draft. From a model revision, find the applications and revisions that use it. Correct one proposal, reopen the project on another host and check that every other history and source remains intact.
+Carry several application histories and independently selected world models in one portable project. Preserve the saved starting application, each application's declared selection and shared draft independently of each reader's last visit. From a model revision, find the applications and revisions that use it. Correct one proposal, reopen the project on another host and check that every other history and source remains intact.
 
 Check the format version and referenced revisions before relying on them. Explain an unsupported version and preserve the original. If a reference is missing, show the affected uses, withhold dependent results and keep verified independent work readable. Never substitute a newer revision. Restore access to the exact reference and recheck it before use.
 
 On opening or rebinding a project, verify its Product, configured workflows and tool identities before offering writes. Expose unavailable or drifting bindings and allow inspection of retained records. Keep local provenance for model and application changes, run traces, requests, decisions and failures. Show which records refer to retired revisions. A user can archive a project without losing those links. Reinstallation cannot replay earlier writes.
+
+### Who remembers what
+
+For every value Multiverse remembers, identify its owner, where it applies, how long it survives, who can read or change it, how to recover it and how to remove or retire it. Distinguish the two durable owners, the project and the local user. Some personal choices apply to one project only.
+
+| Scope and owner | What survives | Recovery and removal |
+|---|---|---|
+| Project · authorised project contributors | Models, applications, revision pins, experiments, decisions, evidence and explicitly shared views travel with the saved work. | Reopen the verified history. Change or retire shared views under project authority. Preserve evidence and the history of earlier decisions. |
+| Local user · this person's local profile | Recent projects, last folder, appearance, shortcuts and workspace defaults can survive a restart across projects. | Let the person inspect, change, reset or forget these choices. Removing a shortcut leaves the file and its contents intact. Identify any browser-managed history that remains. |
+| Local user in one project · this person | The private return point, actual path, camera, panels, kept items, focus and personal bookmarks belong to this person and project. | Resume only against verified identities and permitted revisions. Let the person replace or forget that place and manage bookmarks separately. Preserve other projects and other people's places. |
+| Session · participants in the current interaction | Active pairing, pending questions, temporary visits, navigation log and permission to follow evidence expire with their interaction or session. | Withdraw, dismiss or disconnect. A restart requires fresh consent. Keep separately recorded unresolved work available for reconciliation without replaying it. |
+
+**Save project** includes only project content. Exclude private locations, local paths, preferences, unshared notes, conversation state and capabilities from ordinary project saves, transfers and exports. **Share view** is a deliberate choice of what to add to the project. Check the reader's access again when opening it. Sharing a view grants no access to restricted records and sends nothing to an assistant.
+
+If the client cannot isolate or retain personal state, explain the limitation and allow temporary use. A failure to remember or forget a place must leave confirmed work intact. A project save and a personal save have separate outcomes. Protect the last confirmed copy of each and report which operation succeeded, failed or remains uncertain.
