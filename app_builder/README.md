@@ -98,10 +98,12 @@ The default suite builds the app and runs Node and disconnected browser checks. 
 
 ## Working in a checkout
 
-The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. For governed work, set `STDO_PREFIX` to the verified private installation and run the following from `app_builder/`. The binding and receipt belong to this checkout.
+The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. Use the [private development installation](../README.md#use-the-private-development-installation) and leave `STDO_G7_SANDBOX` unset. The old bridge experiment requires its original private preview and test target.
+
+From `app_builder/`, run the following for a fresh checkout or to verify an existing binding. The direct Skills receipt belongs to this checkout. The separate standalone Builder reads the project’s graph, registry and role choices. These commands stop at inspection.
 
 ```sh
-export PATH="${STDO_PREFIX:?select the private installation}/bin:$PATH"
+. ../scripts/stdo-env.sh
 python3 -B scripts/bind.py "$STDO_PREFIX"
 stdo status --definition stdo_app_builder.json --verify
 stdo-sdlc doctor .
@@ -113,7 +115,9 @@ stdo-builder show .
 
 If a changed definition makes an existing receipt stale, use `python3 -B scripts/bind.py "$STDO_PREFIX" --refresh /absolute/new/private-backup-dir`. Choose an absent directory outside Git with an existing parent.
 
-Use a dedicated clean checkout of the parent repository for a managed run. Builder switches branches and records commits. Triage the independent QA reports before dispatch. The [pending owner decision](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) belongs to its original isolated checkout.
+The refresh applies only within the same installation. Preserve any older binding and use a fresh checkout for a different installation. The protected Hello profile cannot run this custom graph.
+
+Use a dedicated clean checkout of the parent repository for any separately authorised Builder run. Builder switches branches and records commits. Triage the independent QA reports before dispatch. The [pending owner decision](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) belongs to its original isolated checkout.
 
 | Start here | What it covers |
 |---|---|

@@ -5,7 +5,7 @@
 
 **The design can proceed from published STDO rules.** STDO defines how meaning is established, how operations can compose, what a transformation must preserve and how a realisation is justified. A model owner supplies a particular operation. A policy owner decides who may use it and under what conditions. In World Builder a modeller can describe a model directly or infer its structure from evidence. App Builder draws on those models to assemble an application.
 
-This is a reading of the [selected Method](stdo_app_builder.json) for the [Multiverse project frame](specification/REFERENCE_FRAME_BASIS.md#project-configuration). The source links identify the installed STDO 3.3.2 release. The examples are proposed consumer checks. They confer no decision, publication or execution authority.
+This is a reading of the [selected Method](stdo_app_builder.json) for the [Multiverse project frame](specification/REFERENCE_FRAME_BASIS.md#project-configuration). The source links resolve to the same sections in the newly selected release. The examples are proposed consumer checks. They confer no decision, publication or execution authority.
 
 ## Teleology → epistemology → ontology
 
@@ -23,7 +23,7 @@ Apply all three questions again at the level of a composition. Each of two local
 
 **How this fits STDO.** P2 makes adequacy relative to a purpose. The world-model flow qualifies observations before publishing bounded entities. Constitutional-set sufficiency explicitly includes epistemology and ontology alongside axioms, taxonomy and semantics. That rule applies to the complete governing set. The three questions do not replace it. The design profile's ontology-first rule uses the accepted ontology to govern design after the intended outcome and supporting claims have been established.
 
-**Sources** · [Purpose and justification](stdo://releases/v3.3.2/standards/FOUNDATIONS.md#commitments) · [Constitutional-set sufficiency](stdo://releases/v3.3.2/standards/PRODUCT_DEFINITION.md#constitutional-set-sufficiency) · [Evidence hierarchy](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#evidence-hierarchy) · [Observation through publication](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#flow) · [Entity admissibility](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#admissibility) · [Ontology-first design](stdo://releases/v3.3.2/standards/DESIGN_MODULE.md#ontology-first-design)
+**Sources** · [Purpose and justification](stdo://releases/v3.3.3/standards/FOUNDATIONS.md#commitments) · [Constitutional-set sufficiency](stdo://releases/v3.3.3/standards/PRODUCT_DEFINITION.md#constitutional-set-sufficiency) · [Evidence hierarchy](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#evidence-hierarchy) · [Observation through publication](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#flow) · [Entity admissibility](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#admissibility) · [Ontology-first design](stdo://releases/v3.3.3/standards/DESIGN_MODULE.md#ontology-first-design)
 
 ## What is a world model and when is an operation executable?
 
@@ -41,7 +41,7 @@ A published description can support inspection. To perform it, identify an opera
 
 STDO explicitly treats universal algorithmic capture of meaning as a hypothesis. A useful description of behaviour through algorithms does not establish that the steps alone exhaust the model's meaning.
 
-**Sources** · [World models](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#what-a-world-model-is) · [Published units](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#units) · [Three accounts](stdo://releases/v3.3.2/standards/FOUNDATIONS.md#accounts-of-a-construction) · [Hypotheses](stdo://releases/v3.3.2/standards/FOUNDATIONS.md#hypotheses) · [Admission](stdo://releases/v3.3.2/standards/ACTIVATION.md#admission)
+**Sources** · [World models](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#what-a-world-model-is) · [Published units](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#units) · [Three accounts](stdo://releases/v3.3.3/standards/FOUNDATIONS.md#accounts-of-a-construction) · [Hypotheses](stdo://releases/v3.3.3/standards/FOUNDATIONS.md#hypotheses) · [Admission](stdo://releases/v3.3.3/standards/ACTIVATION.md#admission)
 
 ## When can peer operations compose?
 
@@ -54,7 +54,7 @@ In G7 a USD price per barrel is still a number, but it cannot price MMBtu withou
 
 STDO requires explicit laws where behaviour is combined. The relevant model or design must state which operations allow reordering, parallel execution, retries or repetition, how many results are expected, and what happens to effects. Composing two steps does not prove that exchanging their order or executing either one twice is safe.
 
-**Sources** · [Composition law](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#composition-law) · [P1, P4a, P4b and P6](stdo://releases/v3.3.2/standards/FOUNDATIONS.md#commitments) · [Typed composition](stdo://releases/v3.3.2/standards/AXIOMATIC_CALCULUS.md#ac-016-typed-composition) · [Refinement](stdo://releases/v3.3.2/standards/ACTIVATION.md#refinement) · [Higher-order design](stdo://releases/v3.3.2/standards/DESIGN_MODULE.md#atomic-functions-and-higher-order-composition)
+**Sources** · [Composition law](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#composition-law) · [P1, P4a, P4b and P6](stdo://releases/v3.3.3/standards/FOUNDATIONS.md#commitments) · [Typed composition](stdo://releases/v3.3.3/standards/AXIOMATIC_CALCULUS.md#ac-016-typed-composition) · [Refinement](stdo://releases/v3.3.3/standards/ACTIVATION.md#refinement) · [Higher-order design](stdo://releases/v3.3.3/standards/DESIGN_MODULE.md#atomic-functions-and-higher-order-composition)
 
 ## What can a hierarchy add?
 
@@ -70,11 +70,11 @@ If the stock records could describe either one lot or two, both zero and 100 ton
 
 STDO's reference-frame rule also separates decomposition, communication, evaluation and authority. Its direct subject is evaluation frames. The world-model and transformation rules supply the basis for the business example.
 
-**Sources** · [Projection law](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#projection-law) · [Projection](stdo://releases/v3.3.2/standards/AXIOMATIC_CALCULUS.md#ac-011-projection) · [Overlay](stdo://releases/v3.3.2/standards/AXIOMATIC_CALCULUS.md#ac-012-overlay) · [Transformation](stdo://releases/v3.3.2/standards/AXIOMATIC_CALCULUS.md#ac-013-transformation) · [Authority conservation](stdo://releases/v3.3.2/standards/AXIOMATIC_CALCULUS.md#ac-005-authority-conservation) · [No assumed hierarchy](stdo://releases/v3.3.2/standards/REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy)
+**Sources** · [Projection law](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#projection-law) · [Projection](stdo://releases/v3.3.3/standards/AXIOMATIC_CALCULUS.md#ac-011-projection) · [Overlay](stdo://releases/v3.3.3/standards/AXIOMATIC_CALCULUS.md#ac-012-overlay) · [Transformation](stdo://releases/v3.3.3/standards/AXIOMATIC_CALCULUS.md#ac-013-transformation) · [Authority conservation](stdo://releases/v3.3.3/standards/AXIOMATIC_CALCULUS.md#ac-005-authority-conservation) · [No assumed hierarchy](stdo://releases/v3.3.3/standards/REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy)
 
 ## How does a specification become an executable system?
 
-The direct answer is STDO's [Build-tenant binding](stdo://releases/v3.3.2/standards/SPEC_METHOD.md#build-tenant-binding). A build tenant is a particular realisation of a Product. It makes two mappings explicit.
+The direct answer is STDO's [Build-tenant binding](stdo://releases/v3.3.3/standards/SPEC_METHOD.md#build-tenant-binding). A build tenant is a particular realisation of a Product. It makes two mappings explicit.
 
 **Requirements calculus → computational calculus → execution environment**
 
@@ -98,9 +98,9 @@ The bounded simulation is App Builder's proposed way to exercise a scenario. I f
 
 **Which evidence carries over?** STDO already gives a test. Retain a result for the same claim only when its scope, assertions, observations and relevant dependencies still apply or a demonstrated preservation relation covers the change. The original evidence stays attached to its original subject. In G7, the calculation can supply a test expectation for the same published facts. A scripted reviewer response cannot establish actual staffing, and an estimated runtime cannot establish measured performance. Reassess the parts affected by changes. Leave unknown impact visible.
 
-**Sources** · [World-model flow](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#flow) · [Application design boundary](stdo://releases/v3.3.2/standards/WORLD_MODEL.md#world-model-driven-development) · [Scenario evidence](stdo://releases/v3.3.2/standards/ASSURANCE.md#scenario-bundle) · [Effects](stdo://releases/v3.3.2/standards/ACTIVATION.md#effects) · [Conformance](stdo://releases/v3.3.2/standards/EVALUATION.md#conformance-of-realisations) · [Acceptance](stdo://releases/v3.3.2/standards/EVALUATION.md#acceptance) · [Checks J42–J45](stdo://releases/v3.3.2/standards/CONFORMANCE.md#discriminator-coverage)
+**Sources** · [World-model flow](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#flow) · [Application design boundary](stdo://releases/v3.3.3/standards/WORLD_MODEL.md#world-model-driven-development) · [Scenario evidence](stdo://releases/v3.3.3/standards/ASSURANCE.md#scenario-bundle) · [Effects](stdo://releases/v3.3.3/standards/ACTIVATION.md#effects) · [Conformance](stdo://releases/v3.3.3/standards/EVALUATION.md#conformance-of-realisations) · [Acceptance](stdo://releases/v3.3.3/standards/EVALUATION.md#acceptance) · [Checks J42–J45](stdo://releases/v3.3.3/standards/CONFORMANCE.md#discriminator-coverage)
 
-**Evidence reuse** · [Change impact and evidence reuse](stdo://releases/v3.3.2/standards/FOUNDATIONS.md#change-impact-and-evidence-reuse) · [Closed result and reuse](stdo://releases/v3.3.2/standards/ACTIVATION.md#closed-result-and-reuse)
+**Evidence reuse** · [Change impact and evidence reuse](stdo://releases/v3.3.3/standards/FOUNDATIONS.md#change-impact-and-evidence-reuse) · [Closed result and reuse](stdo://releases/v3.3.3/standards/ACTIVATION.md#closed-result-and-reuse)
 
 ## What remains for each owner
 

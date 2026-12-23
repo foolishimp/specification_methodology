@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import subprocess
 import sys
+from runpy import run_path
 
 HERE = Path(__file__).resolve().parents[1]
 DEFINITION = HERE / "stdo_app_builder.json"
@@ -21,9 +22,10 @@ def result(*args):
 
 
 def check(prefix):
+    verify = run_path(str(HERE / "scripts/bind.py"))["installation"]
+    _, basis = verify(prefix)
     doctor = result(prefix / "bin/stdo-sdlc", "doctor", HERE)
     manager = prefix / "bin/stdo"
-    basis = result(manager, "status", "--definition", DEFINITION, "--verify")
     if not (basis["valid"] and basis["installed"] and not basis["failures"]
             and doctor["manifest"] == basis["manifest_sha256"]):
         raise SystemExit("The selected basis did not verify.")

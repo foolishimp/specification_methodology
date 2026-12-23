@@ -1,8 +1,8 @@
 {
   "definition": "stdo_app_builder.json",
   "builder": {
-    "version": "3.3.3-dev.1",
-    "manifest_sha256": "e81f8df12429141536cb4093918b409efef3c9cb1f092cadfb735262eae68547"
+    "version": "3.3.3-dev.w52b.g771c83dda8",
+    "manifest_sha256": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5"
   },
   "agents": {
     "claude": [
@@ -33,6 +33,7 @@
       "Read the evaluation activation packet at {brief} first. Use ./.agents/skills/stdo-sdlc/SKILL.md within that packet only. Follow the assigned role, sources, writes, checks and return route. Builder owns ticket transitions. The user makes the decisions. Never start another Builder run or an agent. Use only the Method sections named by the packet. Return only the assigned judgment and findings. Leave repair to a separate work step."
     ]
   },
+  "requireMethodSections": true,
   "work": "sdlc-work",
   "evaluation": "sdlc-evaluation",
   "reports": {

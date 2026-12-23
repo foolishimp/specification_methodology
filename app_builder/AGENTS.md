@@ -14,7 +14,9 @@ Check [coverage and gaps](build_tenants/main/design/COVERAGE.md) before relying 
 For an authorised disposable experiment, use the [PoC sprint guide](contracts/POC.md).
 A sprint grants no change to Product meaning or authority.
 
-Use the Product's local Skills binding. Run Builder's branch-changing
+Follow [the checkout guide](README.md#working-in-a-checkout) for direct local
+Skills and the separate standalone Builder. Keep the protected Hello profile
+separate and leave the old bridge disabled. Run Builder's branch-changing
 commands only in a dedicated checkout of the parent repository. Keep tool
 findings under this Product until the owning project takes them up.
 
