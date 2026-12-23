@@ -1,5 +1,7 @@
 # Specification Methodology
 
+[3.3.5 candidate startup](../../stdo_skills/GETTING_STARTED.md#how-to-use-stdo) covers native Codex and Claude work, assigned coordination and optional Builder. Construction retains the published 3.3.3 Method.
+
 The [Product Definition](stdo_3.json) selects the exact installed Method
 used for this delivery. Follow [the construction guide](development/BUILDER.md)
 to verify and load it. The two-tenant C3 reconstruction and its evidence

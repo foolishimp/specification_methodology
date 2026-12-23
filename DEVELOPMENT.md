@@ -8,11 +8,11 @@ runtime and indexes. STDO Skills owns host integration. [STDO Builder](builder/R
 remains a separate Product outside this release. The repository root owns
 no Product Definition.
 
-The [3.3.4 release contract](releases/3.3.4/RELEASE.md) names the selected
+The [3.3.5 release contract](releases/3.3.5/RELEASE.md) names the selected
 native cut and its predecessor. The v3 [construction basis](specification_methodology/v3/development/BUILDER.md)
 uses the published 3.3.3 Method. Companion construction bases remain in each
 Product Definition. Two current Purpose Context indexes bind the exact
-3.3.4 native manifest `cbe6d4cbf4d451dde64eef5cb4ed7bd3e4546fffbc915b2fc5dda01a2ec2d256`.
+3.3.5 native manifest `7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4`.
 
 - `stdo-python-pure-refactor`, purpose `python-pure-refactor/2`.
 - `stdo-sdlc-workflow`, purpose `sdlc-workflow/1`.
@@ -49,7 +49,7 @@ outside this distribution. Reproduce historical work on its own release.
 
 Run `python3 -B scripts/check_development_source.py` for finite source routing and
 public dependency identity checks. Release construction and exact inventories
-are in [releases/3.3.4](releases/3.3.4/RELEASE.md). Qualification also
+are in [releases/3.3.5](releases/3.3.5/RELEASE.md). Qualification also
 requires the declared actual-use, independent assessment, installed-path and
 public-acquisition evidence. Counts and digests alone do not supply those claims.
 
