@@ -1,0 +1,593 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "sidecar-study",
+    "revision": "1",
+    "title": "Sidecar interchange",
+    "summary": "Can two ways of following evidence share one computation?",
+    "owner": "Multiverse · T-024",
+    "items": [
+      {
+        "id": "question",
+        "title": "What can the two surfaces share?",
+        "kind": "Pattern comparison",
+        "summary": "Start with the observed steps. Compare the two ways to follow a citation, then inspect the pattern matches.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Five subjects include the build chain, oil, two approaches to the same ledger record, and a credit decision. Each has five possible endings."
+          }
+        ]
+      },
+      {
+        "id": "compression",
+        "title": "One expression per outcome",
+        "kind": "Observation",
+        "summary": "25 trials with 245 transitions reduce to 5 forms. Each expansion recovers its original messages, states and commands.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Keep the exact record and incoming edge as arguments. Repeated identifiers share a slot. Keep the sequence, evidence index, authority and result in the expression. A changed acknowledgement must fail replay."
+          }
+        ]
+      },
+      {
+        "id": "show",
+        "title": "Show me",
+        "kind": "Observation",
+        "summary": "The host supplies the citation receipt after a separate request. The live canvas confirms that request.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Ordered commands in each of five trials · share → ack → ack → ack → withdraw → disconnect. No command runs during replay."
+          }
+        ]
+      },
+      {
+        "id": "follow",
+        "title": "Local Follow",
+        "kind": "Observation",
+        "summary": "The person follows directly on the canvas. The same receipt cannot authorise a second move.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Ordered commands in each of five trials · share → ack → ack → follow → withdraw → disconnect. No command runs during replay."
+          }
+        ]
+      },
+      {
+        "id": "withdraw",
+        "title": "Withdrawal",
+        "kind": "Observation",
+        "summary": "The person ends the share before citation. Later requests have no subject.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Ordered commands in each of five trials · share → ack → withdraw → disconnect. No command runs during replay."
+          }
+        ]
+      },
+      {
+        "id": "loss",
+        "title": "Lost contact",
+        "kind": "Observation",
+        "summary": "After the lease expires, the old session cannot resume. No automatic retry follows.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Ordered commands in each of five trials · share → ack. No command runs during replay."
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "title": "Wrong receipt",
+        "kind": "Observation",
+        "summary": "The service refuses the request. The canvas stays at the current visit.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Ordered commands in each of five trials · share → ack → ack → withdraw → disconnect. No command runs during replay."
+          }
+        ]
+      },
+      {
+        "id": "limit",
+        "title": "Which permission is still needed?",
+        "kind": "Pattern comparison",
+        "summary": "Choice, Sequence and Return describe a visit. They cannot establish permission to move. The project, share, receipt and live confirmation must still match.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Counterexample · substituting local Follow for Show me gives the same destination with a different command. With a stale receipt the host must stay put."
+          }
+        ]
+      },
+      {
+        "id": "update",
+        "title": "Same input, same next state",
+        "kind": "Pattern comparison",
+        "summary": "Use the selected item, current authority and message to compute the next state. Read the clock and transport outside the reducer.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Compared with Pure update in Shared computational patterns revision 1. This is a local match to the observed trials."
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "title": "Route the command",
+        "kind": "Pattern comparison",
+        "summary": "The runtime sends the command over HTTP or the host bridge. Navigation and Back issue no interchange command.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Compared with Route a command in Shared computational patterns revision 1. This is a local match to the observed trials."
+          }
+        ]
+      },
+      {
+        "id": "replay",
+        "title": "Recover the observation",
+        "kind": "Pattern comparison",
+        "summary": "Expanding a form and replaying its messages recovers all states and ordered commands with no network effects.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Compared with Replay messages in Shared computational patterns revision 1. This is a local match to the observed trials."
+          }
+        ]
+      },
+      {
+        "id": "each",
+        "title": "Traverse a closed recording",
+        "kind": "Pattern comparison",
+        "summary": "Ordered traversal applies to the finite recording. A live session can still be open or interrupted.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Compared with Ordered traversal in Shared computational patterns revision 1. This is a local match to the observed trials."
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "title": "Wait for the result",
+        "kind": "Pattern comparison",
+        "summary": "A refusal, a missing response and a confirmed visit have different continuations. A successful read gives no permission to move.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Bounded PoC comparison",
+            "source": "examples/sidecar-calculus/comparison.json",
+            "detail": "Compared with Decide after a read in Shared computational patterns revision 1. This is a local match to the observed trials."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "question",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "compression"
+        },
+        "kind": "relation",
+        "label": "compress the trials"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "show"
+        },
+        "kind": "relation",
+        "label": "preserves"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "follow"
+        },
+        "kind": "relation",
+        "label": "preserves"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "withdraw"
+        },
+        "kind": "relation",
+        "label": "preserves"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "loss"
+        },
+        "kind": "relation",
+        "label": "preserves"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "refused"
+        },
+        "kind": "relation",
+        "label": "preserves"
+      },
+      {
+        "from": "question",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "limit"
+        },
+        "kind": "relation",
+        "label": "challenge the match"
+      },
+      {
+        "from": "show",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "follow"
+        },
+        "kind": "relation",
+        "label": "compare the command with"
+      },
+      {
+        "from": "show",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "refused"
+        },
+        "kind": "relation",
+        "label": "refuse a different receipt"
+      },
+      {
+        "from": "follow",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "limit"
+        },
+        "kind": "relation",
+        "label": "check authority"
+      },
+      {
+        "from": "refused",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "limit"
+        },
+        "kind": "relation",
+        "label": "keeps the user in control"
+      },
+      {
+        "from": "update",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "matches"
+      },
+      {
+        "from": "commands",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "matches"
+      },
+      {
+        "from": "replay",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "replay"
+        },
+        "kind": "relation",
+        "label": "matches"
+      },
+      {
+        "from": "each",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "each"
+        },
+        "kind": "relation",
+        "label": "matches"
+      },
+      {
+        "from": "decide",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "matches"
+      },
+      {
+        "from": "question",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "match an existing pattern"
+      },
+      {
+        "from": "update",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "can emit"
+      },
+      {
+        "from": "commands",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "observe the result"
+      },
+      {
+        "from": "decide",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "limit"
+        },
+        "kind": "relation",
+        "label": "apply the local rule"
+      },
+      {
+        "from": "loss",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "wait for new consent"
+      },
+      {
+        "from": "withdraw",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "invalidates the subject"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "replay"
+        },
+        "kind": "relation",
+        "label": "check by replay"
+      },
+      {
+        "from": "replay",
+        "to": {
+          "model": "sidecar-study",
+          "revision": "1",
+          "item": "each"
+        },
+        "kind": "relation",
+        "label": "visit every message"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "calculus",
+    "revision": "1",
+    "title": "Shared computational patterns",
+    "summary": "Which patterns recur here, and what would prevent using one in place of another?",
+    "owner": "Multiverse · candidate patterns",
+    "items": [
+      {
+        "id": "update",
+        "title": "Pure update",
+        "kind": "Candidate pattern",
+        "summary": "Given the same state and message, choose the same next state and commands. External results must arrive as inputs.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Proposed pattern",
+            "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 14052d79e · Proposed entries",
+            "detail": "Typed Msg, Update and View describe the separation."
+          },
+          {
+            "title": "Concrete use",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition",
+            "detail": "Projects selects host commands here. A route step can instead return just a new replay state."
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "title": "Route a command",
+        "kind": "Candidate pattern",
+        "summary": "Send a declared request to its owning handler. Preserve the observed reply and uncertainty before choosing the next step.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Effect rule",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "detail": "A handler interprets the requested effect. It cannot add a decision of its own."
+          },
+          {
+            "title": "Concrete use",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret",
+            "detail": "The save case passes the project and previous version to storage and sends back the receipt."
+          }
+        ]
+      },
+      {
+        "id": "replay",
+        "title": "Replay messages",
+        "kind": "Candidate pattern",
+        "summary": "Feed recorded inputs through the update in order. Compare the resulting state and commands without reissuing writes.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Proof obligation",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Msg-replay proof",
+            "detail": "Include injected outcomes and unresolved cases where relevant. Identical destinations alone cannot reproduce a message sequence."
+          },
+          {
+            "title": "Concrete use",
+            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay",
+            "detail": "The test collects the ordered host commands after successive messages. Its scope is the supplied messages."
+          }
+        ]
+      },
+      {
+        "id": "each",
+        "title": "Ordered traversal",
+        "kind": "Candidate pattern",
+        "summary": "Visit each supplied term and keep results in order. Formatting text and running a reader have different effects.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Builder K5",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · each",
+            "detail": "The installed kit delegates a finite traversal to Effect.forEach. The section check uses it for the reader calls."
+          },
+          {
+            "title": "Contrast with formatting",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+            "detail": "Here sections.map produces a line per term. A pure formatting pass cannot supply the reader observations."
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "title": "Decide after a read",
+        "kind": "Candidate pattern",
+        "summary": "Use the actual result to choose the next computation. An unanswered question cannot stand in for a successful check.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Builder K6",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · decide",
+            "detail": "The installed implementation uses Effect.flatMap to continue from the supplied result. It sequences effects."
+          },
+          {
+            "title": "Concrete use",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · session",
+            "detail": "The result of unreadable selects a stop or continuation. This is a Builder control decision, separate from a user’s answer."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "update",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "can request"
+      },
+      {
+        "from": "replay",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "repeats"
+      },
+      {
+        "from": "replay",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "compares"
+      },
+      {
+        "from": "each",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "can provide observations for"
+      },
+      {
+        "from": "decide",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "compare with"
+      }
+    ]
+  }
+]

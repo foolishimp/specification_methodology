@@ -84,7 +84,13 @@ In **App Builder**, choose **Run & save** for the original scenario. Choose **Fo
 
 ## Explore alongside Max
 
-After building, open `dist/sidecar.html` in the main tenant and choose **Explore Multiverse and oil** → **Trace** for the interactive example. For [live pairing](build_tenants/main/code/executive/README.md#pair-with-a-conversation), use `node code/executive/mcp/server.mjs --sidecar` in a local stdio MCP host or use the packed command. The conversation stays in the host. The regular preview, embedded review and manual transfer still work on their own.
+Start the [MCP interchange service](build_tenants/main/code/executive/README.md#pair-with-a-conversation) from a local stdio host. Ask it to open Multiverse. **Projects** opens in an MCP Apps panel or through a private browser link. The same app includes World Builder, App Builder, project investigations and application reviews. The conversation stays with its host. Open `dist/sidecar.html` for the local version without a connection.
+
+**Try the project canvas.** Choose **The build chain**, then **Connect to Max** and **Share selection**. Ask “Explain this.” Follow **depends on** to **Move one step** and change the zoom. The answer should still identify **Can replay change a saved project?** via **Observe storage**. Say “Show me” or choose **Follow** and then **Back**. Check the zoom, focus and item. Repeat with **Oil and power**, from **Application structure** via **Ledger proposal** to **Available stock**. Use a fresh link between projects.
+
+**Inspect the computation.** Open **Sidecar calculus** from Projects. Start at **Local Follow** and press Back to compare **Show me**. Select **What can the two surfaces share?** under Kept. Follow the pattern comparison to the existing operations. The [study](examples/sidecar-calculus/README.md) explains the compression, counterexamples and limits.
+
+**Try an application review.**
 
 1. Ask Max to open Multiverse. Follow the private link and open [Multiverse and oil](examples/self-evolution/challenge-project.json). Choose **Trace**, then **One record, two origins** → **Follow the layers** → **Ledger proposal**.
 2. Choose **Share selection**. Ask “Explain this.” Go **Back** twice and reach **Ledger proposal** through **Go straight there**. Look for the original route on the evidence notice.

@@ -1,0 +1,114 @@
+{
+  "format": "multiverse.project/1",
+  "id": "multiverse.sidecar.study.1",
+  "name": "Sidecar calculus",
+  "members": [
+    {
+      "model": "sidecar-study",
+      "revision": "1",
+      "stamp": "6c08356f8e46a309"
+    },
+    {
+      "model": "calculus",
+      "revision": "1",
+      "stamp": "9d66997ce9374995"
+    }
+  ],
+  "kept": [
+    {
+      "model": "sidecar-study",
+      "revision": "1",
+      "item": "question"
+    },
+    {
+      "model": "sidecar-study",
+      "revision": "1",
+      "item": "limit"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "sidecar-study",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "sidecar-study",
+      "revision": "1",
+      "item": "follow"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": null,
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"sidecar-study\",\"1\",\"compression\"]-out-[\"question\",\"relation\",null,\"compress the trials\",\"[\\\"sidecar-study\\\",\\\"1\\\",\\\"compression\\\"]\"]",
+      "active": {
+        "model": "sidecar-study",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "sidecar-study",
+        "revision": "1",
+        "item": "question"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"sidecar-study\",\"1\",\"show\"]-out-[\"compression\",\"relation\",null,\"preserves\",\"[\\\"sidecar-study\\\",\\\"1\\\",\\\"show\\\"]\"]",
+      "active": {
+        "model": "sidecar-study",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "sidecar-study",
+        "revision": "1",
+        "item": "compression"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"sidecar-study\",\"1\",\"follow\"]-out-[\"show\",\"relation\",null,\"compare the command with\",\"[\\\"sidecar-study\\\",\\\"1\\\",\\\"follow\\\"]\"]",
+      "active": {
+        "model": "sidecar-study",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "sidecar-study",
+        "revision": "1",
+        "item": "show"
+      }
+    }
+  ]
+}

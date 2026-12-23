@@ -136,6 +136,12 @@ stateDiagram-v2
 
 Keep the current review mounted until confirmation. Closing discards the view and navigation log. The single reopen shortcut lasts only in this tab and can be forgotten. On reopen compare the file digest before trusting it. A different file needs a deliberate new selection. A file picker can remember its own directory independently. Reopening cannot authorise a share.
 
+### Projects beside the conversation
+
+Start with the Projects shelf. **Create project**, **Import JSON** and **Saved projects** handle model investigations. **World Builder** returns to the model library and App Builder. The separate application file controls open a verified review. Its project menu returns to the shelf. Choosing a sample is optional. The same application renders in a narrow embedded panel and in a browser.
+
+For a model investigation, choosing a starter or opening a project permits local navigation. **Connect to Max** verifies its member revisions and sends a fingerprint. A missing revision has to be restored first. **Share selection** sends one item with evidence. The selected route stays fixed through local navigation. The same strip, citation dialog and return behaviour serve Trace. Closing an investigation or changing its members ends pairing. Closing Trace or changing an application withdraws its share. Reconnection never restores a disclosure.
+
 ## Guided evidence
 
 This candidate applies STDO UX and DESIGN_MODULE to [a delayed answer](../../../contracts/ux/REVIEW.md#a-delayed-answer) under [REQ-UX-001 through 004](../../../specification/requirements/UX.md). The [sidecar contract](MCP.md#local-sidecar) owns transport. The optional Trace control has no authority in the embedded or manual viewer.

@@ -1,3 +1,4 @@
+import {workspaceStore} from '../workspace-store.ts'
 import {z} from 'zod'
 import {Model, content, findModel, key, pin, stamp} from './model.ts'
 import {Project, cleanProfileAdvice} from './state.ts'
@@ -15,7 +16,7 @@ const complete=(message:string):Receipt=>({status:'completed',message})
 const refuse=(message:string):Receipt=>({status:'not_effected',message})
 const uncertain=(message:string):Receipt=>({status:'completion_unknown',message})
 function browserStore():Store|undefined {
-  try{return window.localStorage}catch{return undefined}
+  try{return workspaceStore()}catch{return undefined}
 }
 
 function invalid(error:z.ZodError){

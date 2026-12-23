@@ -29,11 +29,11 @@ Return the selection, record and evidence when present, choices, queue and updat
 
 ## Local sidecar
 
-[T-024](../../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md) adds an opt-in `--sidecar` mode to the same stdio entry. Use the existing Node and MCP SDK for one process per conversation. A dedicated browser page reuses React, TypeScript, the verified project reader and Trace. This keeps a private draft out of the host and avoids adding a second chat. The other modes retain their own tool sets and disconnected pages.
+[T-024](../../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md) adds an opt-in `--sidecar` mode to the same stdio entry. Use the existing Node and MCP SDK for one process per conversation. The same React and TypeScript application supplies the browser workspace and embedded panel, including the verified application reader and Trace. This keeps a private draft out of the host and avoids adding a second chat. The other modes retain their own tool sets and disconnected pages.
 
 | Tool | Binding and effect |
 |---|---|
-| `multiverse_sidecar_open` | Issue a short-lived single-use loopback link. Refuse a second connected viewer. The person opens a saved project in the browser. |
+| `multiverse_sidecar_open` | Issue a short-lived single-use loopback link. Refuse a second connected viewer. The person chooses a project in the browser or embedded workspace. |
 | `multiverse_sidecar_selection` | Read only the active share. Treat item text as data. The returned identity binds one visit, including the original link. |
 | `multiverse_sidecar_cite` | Accept the current share ID and one evidence index from that record. Return the citation receipt. Answer the person in the conversation only on success. |
 | `multiverse_sidecar_show` | Only on a separate explicit request, use the current share and receipt to request one guided view. A local Follow consumes the same opportunity. |
@@ -63,13 +63,19 @@ sequenceDiagram
   V->>V: Back to B
 ```
 
-Listen only on IPv4 loopback on an ephemeral port. Require exact Host and browser Origin, bounded JSON, a single-use fragment and then a fresh session capability. No file endpoint, cross-origin access, remote resources, storage or arbitrary commands. The launch link is private. The operator can require the exact file SHA-256. The browser verifies the project and its histories before pairing. A monotonic sequence orders share changes. Reject older operations, invalid citations and expired or superseded capabilities. Poll only for correlated state. Expire inactive sessions, drop on disconnect and close with stdio. A lost response stops further use of that connection. Reopen and verify the saved file for a fresh session. Pending commands never cross sessions.
+Listen only on IPv4 loopback on an ephemeral port by default. An explicit port can retain the browser origin. Require exact Host and browser Origin, bounded JSON, a single-use fragment and then a fresh session capability. No file endpoint, cross-origin access, remote resources, service persistence or arbitrary commands. The launch link is private. The operator can require the exact file SHA-256. The browser verifies the project and its histories before pairing. A monotonic sequence orders share changes. Reject older operations, invalid citations and expired or superseded capabilities. Poll only for correlated state. Expire inactive sessions, drop on disconnect and close with stdio. A lost response stops further use of that connection. Reopen and verify the saved file for a fresh session. Pending commands never cross sessions.
 
 The opening link expires after two minutes and a quiet session after 30 seconds without a heartbeat. The lease alone cannot confirm a live share. For each tool read, citation or guided request, challenge the tab with a fresh ID and await its acknowledgement of that specific request and share. Allow only one in flight. A withdrawal or disconnect rejects the pending result. After four seconds without acknowledgement, drop the session and withhold the result. Even a positive acknowledgement establishes receipt in the tab only. The person may already have moved on.
 
 The standalone sidecar also runs without an invitation. Its example is the exact, fixed [challenge project](../../../examples/self-evolution/challenge-project.json) bundled at build time. The same local verifier reads both paths. No filesystem endpoint serves a project. A file reference, file name and directory stay in this tab or its browser picker. Use a dedicated picker identity and the last chosen handle where supported. Browser directory recall is scoped by origin and can lapse, including when a new process chooses a different port.
 
 An initial private link plus a deliberate project choice permits one pairing attempt. A project mismatch leaves the invitation usable for the correct file. A stale link or uncertain response requires a new invitation. Offer local inspection in every case. While disconnected, a new link in this tab offers explicit reconnection with a fresh check against the open bytes. Replacing the project disconnects the old session. Revisit after Back is a local display transition only. It cannot rearm the server receipt.
+
+### Workspace interchange
+
+One browser build supplies the normal preview, private browser page and an MCP Apps resource at `ui://multiverse/workspace.html`. The host negotiates UI support before advertising it. The browser posts to loopback. The sandbox calls an app-only exchange tool through its host bridge. Both carry the same closed pair and session messages to one in-memory exchange. The fallback URL and the app compete for one invitation. The first verified pairing consumes it. The embedded resource has no loopback network access. A tools-only client gets the four conversation operations. The app host must be trusted to relay the session messages.
+
+For Projects, hash the project identity and the verified member contents in stable order. Never hash browsing state into this binding. A review instead uses the file digest. A model selection has no invented proposal. Resolve the incoming edge against the actual published connections before including it. A direct visit has no edge. Both use the same exchange, refusal rules and guided visit. Project persistence stays in the local application. Pairing credentials and the share never enter a project.
 
 ## Optional display
 

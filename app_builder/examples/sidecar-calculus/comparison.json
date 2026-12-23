@@ -1,0 +1,566 @@
+{
+  "manifest": "5947965d6d02c55cd8b2491cdc266a3beaaa78d4b7d3d42bff1bd8e20dbf7fcb",
+  "limits": {
+    "messageBytes": 131072,
+    "invitationMs": 120000,
+    "leaseMs": 30000,
+    "confirmationMs": 4000
+  },
+  "patterns": "26c7bb814a23d67560c9ffd481e876f268a9ee4a419baa1430463537ab8e57dc",
+  "interaction": "abff24aa2943c562b2845333508d509ffead6eb18d9419561ac9aff846c4fd2f",
+  "observations": 245,
+  "runs": 25,
+  "originalBytes": 230348,
+  "compressedBytes": 37463,
+  "matches": [
+    {
+      "id": "update",
+      "title": "Pure update",
+      "matched": true
+    },
+    {
+      "id": "commands",
+      "title": "Route a command",
+      "matched": true
+    },
+    {
+      "id": "replay",
+      "title": "Replay messages",
+      "matched": true
+    },
+    {
+      "id": "each",
+      "title": "Ordered traversal",
+      "matched": true
+    },
+    {
+      "id": "decide",
+      "title": "Decide after a read",
+      "matched": true
+    }
+  ],
+  "forms": [
+    {
+      "outcome": "show",
+      "steps": [
+        [
+          "share",
+          "waiting",
+          "share"
+        ],
+        [
+          "shared",
+          "waiting",
+          null
+        ],
+        [
+          "confirm",
+          "waiting",
+          "ack"
+        ],
+        [
+          "observe",
+          "ready",
+          null
+        ],
+        [
+          "confirm",
+          "ready",
+          "ack"
+        ],
+        [
+          "observe",
+          "viewing",
+          null
+        ],
+        [
+          "confirm",
+          "viewing",
+          "ack"
+        ],
+        [
+          "back",
+          "returned",
+          null
+        ],
+        [
+          "withdraw",
+          "Withdrawing…",
+          "withdraw"
+        ],
+        [
+          "withdrawn",
+          "Share withdrawn",
+          null
+        ],
+        [
+          "disconnect",
+          "Disconnecting…",
+          "disconnect"
+        ],
+        [
+          "disconnected",
+          "Disconnected",
+          null
+        ],
+        [
+          "observe",
+          "Disconnected",
+          null
+        ]
+      ]
+    },
+    {
+      "outcome": "follow",
+      "steps": [
+        [
+          "share",
+          "waiting",
+          "share"
+        ],
+        [
+          "shared",
+          "waiting",
+          null
+        ],
+        [
+          "confirm",
+          "waiting",
+          "ack"
+        ],
+        [
+          "observe",
+          "ready",
+          null
+        ],
+        [
+          "confirm",
+          "ready",
+          "ack"
+        ],
+        [
+          "follow",
+          "ready",
+          "follow"
+        ],
+        [
+          "observe",
+          "viewing",
+          null
+        ],
+        [
+          "back",
+          "returned",
+          null
+        ],
+        [
+          "withdraw",
+          "Withdrawing…",
+          "withdraw"
+        ],
+        [
+          "withdrawn",
+          "Share withdrawn",
+          null
+        ],
+        [
+          "disconnect",
+          "Disconnecting…",
+          "disconnect"
+        ],
+        [
+          "disconnected",
+          "Disconnected",
+          null
+        ],
+        [
+          "observe",
+          "Disconnected",
+          null
+        ]
+      ]
+    },
+    {
+      "outcome": "withdraw",
+      "steps": [
+        [
+          "share",
+          "waiting",
+          "share"
+        ],
+        [
+          "shared",
+          "waiting",
+          null
+        ],
+        [
+          "confirm",
+          "waiting",
+          "ack"
+        ],
+        [
+          "withdraw",
+          "Withdrawing…",
+          "withdraw"
+        ],
+        [
+          "withdrawn",
+          "Share withdrawn",
+          null
+        ],
+        [
+          "disconnect",
+          "Disconnecting…",
+          "disconnect"
+        ],
+        [
+          "disconnected",
+          "Disconnected",
+          null
+        ],
+        [
+          "observe",
+          "Disconnected",
+          null
+        ]
+      ]
+    },
+    {
+      "outcome": "loss",
+      "steps": [
+        [
+          "share",
+          "waiting",
+          "share"
+        ],
+        [
+          "shared",
+          "waiting",
+          null
+        ],
+        [
+          "confirm",
+          "waiting",
+          "ack"
+        ],
+        [
+          "lost",
+          "Connection lost",
+          null
+        ],
+        [
+          "observe",
+          "Connection lost",
+          null
+        ]
+      ]
+    },
+    {
+      "outcome": "refused",
+      "steps": [
+        [
+          "share",
+          "waiting",
+          "share"
+        ],
+        [
+          "shared",
+          "waiting",
+          null
+        ],
+        [
+          "confirm",
+          "waiting",
+          "ack"
+        ],
+        [
+          "observe",
+          "ready",
+          null
+        ],
+        [
+          "confirm",
+          "ready",
+          "ack"
+        ],
+        [
+          "withdraw",
+          "Withdrawing…",
+          "withdraw"
+        ],
+        [
+          "withdrawn",
+          "Share withdrawn",
+          null
+        ],
+        [
+          "disconnect",
+          "Disconnecting…",
+          "disconnect"
+        ],
+        [
+          "disconnected",
+          "Disconnected",
+          null
+        ],
+        [
+          "observe",
+          "Disconnected",
+          null
+        ]
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "subject": "build-chain",
+      "form": 0,
+      "ref": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "answer"
+      },
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "build-chain",
+      "form": 1,
+      "ref": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "answer"
+      },
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "build-chain",
+      "form": 2,
+      "ref": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "answer"
+      },
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "build-chain",
+      "form": 3,
+      "ref": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "answer"
+      },
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "build-chain",
+      "form": 4,
+      "ref": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "answer"
+      },
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "oil-app",
+      "form": 0,
+      "ref": {
+        "model": "oil-process",
+        "revision": "1",
+        "item": "application"
+      },
+      "via": "[\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\",\"in\",\"[\\\"application\\\",\\\"relation\\\",null,\\\"prepare accounts\\\",\\\"[\\\\\\\"oil-accounts\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"batch\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "oil-app",
+      "form": 1,
+      "ref": {
+        "model": "oil-process",
+        "revision": "1",
+        "item": "application"
+      },
+      "via": "[\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\",\"in\",\"[\\\"application\\\",\\\"relation\\\",null,\\\"prepare accounts\\\",\\\"[\\\\\\\"oil-accounts\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"batch\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "oil-app",
+      "form": 2,
+      "ref": {
+        "model": "oil-process",
+        "revision": "1",
+        "item": "application"
+      },
+      "via": "[\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\",\"in\",\"[\\\"application\\\",\\\"relation\\\",null,\\\"prepare accounts\\\",\\\"[\\\\\\\"oil-accounts\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"batch\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "oil-app",
+      "form": 3,
+      "ref": {
+        "model": "oil-process",
+        "revision": "1",
+        "item": "application"
+      },
+      "via": "[\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\",\"in\",\"[\\\"application\\\",\\\"relation\\\",null,\\\"prepare accounts\\\",\\\"[\\\\\\\"oil-accounts\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"batch\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "oil-app",
+      "form": 4,
+      "ref": {
+        "model": "oil-process",
+        "revision": "1",
+        "item": "application"
+      },
+      "via": "[\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\",\"in\",\"[\\\"application\\\",\\\"relation\\\",null,\\\"prepare accounts\\\",\\\"[\\\\\\\"oil-accounts\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"batch\\\\\\\"]\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/layers/batch",
+      "form": 0,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"layers\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/layers/batch",
+      "form": 1,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"layers\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/layers/batch",
+      "form": 2,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"layers\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/layers/batch",
+      "form": 3,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"layers\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/layers/batch",
+      "form": 4,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"layers\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/jump/batch",
+      "form": 0,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"jump\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/jump/batch",
+      "form": 1,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"jump\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/jump/batch",
+      "form": 2,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"jump\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/jump/batch",
+      "form": 3,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"jump\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "self-evolution/meeting/jump/batch",
+      "form": 4,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "via": "[\"e9fdcd34299d8c299e8fe239ed4d08f7907a613e6eaa6f0186effa8d97a41081\",\"[\\\"return-paths\\\",\\\"1\\\",\\\"jump\\\"]\",\"out\",\"evidence\",null,\"inspect the shared record\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]"
+    },
+    {
+      "subject": "delivery-review/credit",
+      "form": 0,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "credit"
+      },
+      "via": "[\"36f058bb01a06b988b7b5ee18dc60b748649dad3397fe561431458443a8e543f\",\"[\\\"proposal/delivery-review\\\",\\\"B\\\",\\\"adjust\\\"]\",\"out\",\"evidence\",null,\"informed by\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"credit\\\"]\"]"
+    },
+    {
+      "subject": "delivery-review/credit",
+      "form": 1,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "credit"
+      },
+      "via": "[\"36f058bb01a06b988b7b5ee18dc60b748649dad3397fe561431458443a8e543f\",\"[\\\"proposal/delivery-review\\\",\\\"B\\\",\\\"adjust\\\"]\",\"out\",\"evidence\",null,\"informed by\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"credit\\\"]\"]"
+    },
+    {
+      "subject": "delivery-review/credit",
+      "form": 2,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "credit"
+      },
+      "via": "[\"36f058bb01a06b988b7b5ee18dc60b748649dad3397fe561431458443a8e543f\",\"[\\\"proposal/delivery-review\\\",\\\"B\\\",\\\"adjust\\\"]\",\"out\",\"evidence\",null,\"informed by\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"credit\\\"]\"]"
+    },
+    {
+      "subject": "delivery-review/credit",
+      "form": 3,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "credit"
+      },
+      "via": "[\"36f058bb01a06b988b7b5ee18dc60b748649dad3397fe561431458443a8e543f\",\"[\\\"proposal/delivery-review\\\",\\\"B\\\",\\\"adjust\\\"]\",\"out\",\"evidence\",null,\"informed by\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"credit\\\"]\"]"
+    },
+    {
+      "subject": "delivery-review/credit",
+      "form": 4,
+      "ref": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "credit"
+      },
+      "via": "[\"36f058bb01a06b988b7b5ee18dc60b748649dad3397fe561431458443a8e543f\",\"[\\\"proposal/delivery-review\\\",\\\"B\\\",\\\"adjust\\\"]\",\"out\",\"evidence\",null,\"informed by\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"credit\\\"]\"]"
+    }
+  ]
+}

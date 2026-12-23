@@ -4,7 +4,7 @@ import type {Workspace} from '../project.ts'
 export type Source={kind:'file',file:File}|{kind:'handle',handle:FileSystemFileHandle}|{kind:'example'}
 export type Verified={source:Source,workspace:Workspace,sha:string}
 type Recent=Pick<Verified,'source'|'sha'>
-export type Job={kind:'pick',startIn?:FileSystemFileHandle}
+export type Job={kind:'bind',key:string,sha:string}|{kind:'pick',startIn?:FileSystemFileHandle}
   |{kind:'read',source:Source,expected?:string}
   |{kind:'pair',key:string,project:Verified}
 export type Desk={current?:Verified,recent?:Recent,key?:string,job?:Job,candidate?:Verified,
@@ -12,7 +12,7 @@ export type Desk={current?:Verified,recent?:Recent,key?:string,job?:Job,candidat
 export type Result={type:'picked',source?:Source}|{type:'verified',project:Verified}
   |{type:'paired',token:string}|{type:'failure',reason:string,mismatch?:boolean}
 export type Intent={type:'browse'|'reopen'|'forget'|'manage'|'cancel'|'accept'|'close'|'connect'}
-  |{type:'open',source:Source}|{type:'invite',key:string}
+  |{type:'open',source:Source}|{type:'invite',key:string}|{type:'bind',sha:string}|{type:'reset',reason?:string}
 type Change={state:Desk,session?:{token?:string}}
 
 export function filename(s:Source){
@@ -27,11 +27,14 @@ function enter(s:Desk,current:Verified,token?:string):Change{
 
 export function launch(s:Desk,m:Intent|(Result & {job:Job})):Change{
   const same={state:s}
+  if(m.type==='reset')return {state:{basic:s.basic,recent:s.recent,error:m.reason,
+    key:m.reason||s.job?.kind==='bind'||s.job?.kind==='pair'?undefined:s.key},session:{}}
   if('job' in m ? m.job!==s.job : !!s.job)return same
   const {job,candidate,error,managing,...base}=s
   const clean={...base,managing}
   const run=(next:Job)=>({state:{...clean,job:next}})
   switch(m.type){
+    case 'bind':return s.key&&!s.current?run({kind:'bind',sha:m.sha,key:s.key}):same
     case 'invite':return {state:{...s,key:m.key,error:undefined}}
     case 'manage':return s.current?{state:{...base,managing:true}}:same
     case 'cancel':return {state:base}
@@ -62,8 +65,11 @@ export function launch(s:Desk,m:Intent|(Result & {job:Job})):Change{
       if(s.key)return run({kind:'pair',key:s.key,project:s.current??m.project})
       return enter(clean,m.project)
     }
-    case 'paired':return job?.kind==='pair'?enter(s,job.project,m.token):same
+    case 'paired':
+      if(job?.kind==='bind')return {state:{basic:s.basic,recent:s.recent},session:{token:m.token}}
+      return job?.kind==='pair'?enter(s,job.project,m.token):same
     case 'failure':
+      if(job?.kind==='bind')return {state:{...clean,key:m.mismatch?s.key:undefined,error:m.reason}}
       if(job?.kind==='pick')return {state:{...clean,basic:true,error:m.reason}}
       if(job?.kind==='pair')return {state:{...clean,key:m.mismatch?s.key:undefined,
         candidate:s.current?undefined:job.project,error:m.reason}}

@@ -1,7 +1,7 @@
 import {ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, FileText, RefreshCw,
   FolderOpen, Import, Layers3, Link2, Pin as PinIcon, Plus, SearchX, TriangleAlert} from 'lucide-react'
-import {findItem,findModel,key,linkKey,pin,ref,type Item,type Model,type Pin,type Ref} from './model.ts'
-import {connections,gaps,problem,recovery,search} from './state.ts'
+import {findItem,findModel,key,pin,ref,type Item,type Model,type Pin,type Ref} from './model.ts'
+import {connectionPlace,connections,gaps,problem,recovery,search} from './state.ts'
 import type {Active,Panel} from './host.ts'
 import {tone} from './Map.tsx'
 
@@ -121,7 +121,7 @@ function Neighbours({s,send,target,readOnly}:Inspection & {target:Ref}){
     <h3>Connections <span>{edges.length}</span></h3>
     {!edges.length&&<p>No connections recorded.</p>}
     <ul className="pv-links">{edges.map(({link,ref:to,direction,problem:issue})=>{
-      const origin='edge-'+key(to)+'-'+direction+'-'+linkKey(link)
+      const origin=connectionPlace(to,direction,link)
       const out=direction==='out'
       const [role,Icon]=roles[link.kind]
       const model=findModel(catalog,to)

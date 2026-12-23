@@ -3,16 +3,19 @@ import {z} from 'zod'
 import {Evidence,findItem,Item,Ref} from '../../projects/model.ts'
 import {incoming,type Trace} from '../trace/trace.ts'
 
+export const limits={messageBytes:128*1024,invitationMs:120_000,leaseMs:30_000,confirmationMs:4000} as const
 const text=z.string().min(1)
 export const digest=z.string().regex(/^[0-9a-f]{64}$/)
-export const Point=z.strictObject({
+const ReviewPoint=z.strictObject({
   app:text,revision:text,review:digest,ref:Ref,title:text,summary:text,basis:Item.shape.basis,
   evidence:z.array(Evidence).min(1),
   via:z.strictObject({key:text,origin:Ref.nullable(),title:text,label:text}).nullable()
 })
+export const Point=z.union([ReviewPoint,ReviewPoint.omit({app:true,revision:true,review:true})
+  .extend({workspace:z.literal('projects')})])
 export type Point=z.infer<typeof Point>
 
-export function point(t:Trace):Point|null{
+export function point(t:Trace):z.infer<typeof ReviewPoint>|null{
   const {review,project:{view:{selection:ref}}}=t
   const item=ref&&findItem(review.models,ref)
   if(!ref||!item?.evidence.length)return null
@@ -23,7 +26,7 @@ export function point(t:Trace):Point|null{
     title:item.title,summary:item.summary,basis:item.basis,evidence:item.evidence,via}
 }
 
-const id=z.string().uuid()
+export const id=z.string().uuid()
 const seq=z.number().int().positive()
 export const Command=z.discriminatedUnion('type',[
   z.strictObject({type:z.literal('share'),seq,id,point:Point}),
@@ -65,9 +68,8 @@ export function transition(s:State,m:Message):{state:State,command?:Command}{
     case 'withdraw':
       if(!a)return same
       return {state:{connected:true,seq,notice:'Withdrawing…'},command:{type:'withdraw',seq}}
-    case 'lost':case 'disconnect':
-      return {state:{connected:false,seq,notice:m.type==='lost'?'Connection lost':'Disconnecting…'},
-        command:m.type==='lost'?undefined:{type:'disconnect'}}
+    case 'lost':return {state:{connected:false,seq,notice:'Connection lost'}}
+    case 'disconnect':return {state:{connected:false,seq,notice:'Disconnecting…'},command:{type:'disconnect'}}
     case 'observe':
       if(!a||a.id!==m.id||!a.point.evidence[m.index]||a.phase==='returned'||a.phase==='viewing'||
         (a.index!==undefined&&(a.index!==m.index||!m.show)))return same

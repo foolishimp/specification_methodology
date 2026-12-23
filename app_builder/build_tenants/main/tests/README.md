@@ -14,6 +14,8 @@ To check an extracted kit, set `MV_TEST_SIDECAR` to its absolute `mcp.mjs` path.
 
 The [walkthrough](../../../contracts/ux/REVIEW.md#a-delayed-answer) still needs a modeller and Max. Check which item the person recognises before any prompt that discloses the route. Observe the words, tool calls, source citation, consent, actual return and what happens on interruption.
 
+Use `node --test tests/workspace-interchange.mjs tests/interchange-calculus.test.ts` for the [workspace and pattern comparison](../../../examples/sidecar-calculus/README.md). The host uses the SDK over stdio and a sandboxed AppBridge. To capture the shelf and evidence states, set `MV_INTERCHANGE_PROOF` to an existing private output directory. The sandbox test uses sample data and keeps the design local. Run the host checks against an extracted kit with the same `MV_TEST_SIDECAR` setting.
+
 ## Project review
 
 The [T-001 investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation) and Jim’s decision are pending. For a focused automated check after building, run `node --test tests/projects*.test.ts tests/projects.mjs` from the tenant root.

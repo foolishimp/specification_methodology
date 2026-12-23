@@ -72,6 +72,10 @@ Return a short decision and exact evidence to the destination. Recheck any
 selected work against current main through the ordinary governed change
 path. A whole variant and its qualification never transfer automatically.
 
+## Returning computational patterns
+
+When a PoC is evidence for the [computational calculus](../specification/requirements/COMPUTATIONAL_PATTERNS.md#from-a-proof-of-concept-to-a-pattern), bring back a compression and a comparison. Name the exact input, observable boundaries and outcomes, including refusals. Factor out arguments, expand each case and compare every state and ordered effect. Match against existing patterns on their laws. Keep application-specific conditions with their owner. Retain counterexamples and route any proposed addition through ordinary review. The [sidecar study](../examples/sidecar-calculus/README.md) is the first case.
+
 ## Example question
 
 Would a map or a list help someone find the same STDO evidence claim and

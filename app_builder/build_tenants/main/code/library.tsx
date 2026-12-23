@@ -1,3 +1,4 @@
+import {temporary} from './workspace-store.ts'
 import { ArrowLeft, ArrowRight, BookOpen, Boxes, Braces, CalendarDays, ChartNoAxesCombined, Check,
   CheckCircle2, ChevronRight, CircleHelp, Coins, Compass, Cpu, FileCheck2, FilePenLine, Files,
   FolderOpen, FolderPen, GitCompareArrows, GitFork, Layers3, LockKeyhole, Maximize2,
@@ -32,7 +33,7 @@ export function Header({s,send}:Props){
       <button aria-current={s.page==='models'?'page':undefined} onClick={()=>send({type:'manager'})}><Shapes/>World Builder</button>
       <button aria-current={s.page==='builder'?'page':undefined} onClick={()=>send({type:'builder'})}><PanelTop/>App Builder</button>
     </nav>
-    <div className="head-end"><span className="local"><i/>Local preview</span>
+    <div className="head-end"><span className="local"><i/>{temporary?'Session only':'Local preview'}</span>
     <button id="explore-open" className="explore-open" type="button" aria-label="Explore world model" title="Explore world model" onClick={()=>send({type:'explore'})}>
       <Compass aria-hidden="true"/><span>Explore</span>
     </button>

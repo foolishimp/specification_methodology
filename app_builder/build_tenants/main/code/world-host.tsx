@@ -1,3 +1,4 @@
+import {temporary,lifetime} from './workspace-store.ts'
 import {useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {ArrowRight,Boxes,ChevronRight,FilePlus2,FlaskConical,FolderOpen,GitCompareArrows,Save,X} from 'lucide-react'
 import {same} from './contracts.ts'
@@ -150,7 +151,7 @@ export function WorldHost({sourceId,onExit,onDirty,onRevision}:Props){
     <button id="world-open" title="Open local revision" aria-label="Open local revision" onClick={open}><FolderOpen/><span>Open</span></button>
     <button id="world-compare" title={choices.length?'Compare revisions':'Save a revision, then make changes'} aria-label="Compare revisions"
       disabled={!choices.length} onClick={()=>show({kind:'compare'})}><GitCompareArrows/><span>Compare</span></button>
-    <button id="world-save" className="btn" title="Save revision in this browser" aria-label="Save revision" disabled={unavailable||(!dirty&&!!saved)}
+    <button id="world-save" className="btn" title={'Save revision in '+lifetime} aria-label="Save revision" disabled={unavailable||(!dirty&&!!saved)}
       onClick={save}><Save/><span>Save</span></button>
     <button id="world-compose" className="btn primary" title={reason} aria-label="Use in App Builder"
       disabled={unavailable||dirty||!saved||!outputs.length} onClick={compose}><Boxes/><span>Use in App Builder</span></button>
@@ -158,20 +159,20 @@ export function WorldHost({sourceId,onExit,onDirty,onRevision}:Props){
   return <>
     <WorldView key={serial} world={world} onChange={w=>{setWorld(w);announce('')}} onSample={sample}
       onExit={()=>guard(()=>onExit())} actions={actions} status={<div className="world-host-status">
-        <small role="status">{status}</small>
+        <small role="status">{temporary&&'Session only · '}{status}</small>
         <button id="world-apps" aria-label="World drafts" onClick={()=>guard(()=>onExit(''))}>Drafts<ChevronRight/></button>
       </div>}/>
     {notice&&!dialog&&<div role="alert" className="world-host-alert">{notice}
       {!unavailable&&<button aria-label="Dismiss" onClick={()=>announce('')}><X/></button>}</div>}
     {dialog?.kind==='sample'&&<Dialog label="Choose an example" close={close}>
-      <p>Open a new editable copy. Saved work stays in this browser.</p>
+      <p>Open a new editable copy. Saved work stays in {lifetime}.</p>
       {examples.map(item=><button key={item.id} id={'world-sample-'+item.id} className="world-host-row"
         onClick={()=>replace(exampleWorld(item.id,uid()),undefined,true)}>
         <span><b>{item.label}</b>{sampleChoice(item.id)}</span><ChevronRight/>
       </button>)}
     </Dialog>}
     {dialog?.kind==='discard'&&<Dialog label="Discard unsaved changes?" close={close}>
-      <p>Changes to {world.name||'this world'} will be lost. Saved revisions stay in this browser.</p>
+      <p>Changes to {world.name||'this world'} will be lost. Saved revisions stay in {lifetime}.</p>
       <div className="dialog-actions"><button id="world-keep" className="btn" onClick={close}>Keep editing</button>
         <button id="world-discard" className="btn danger" onClick={dialog.proceed}>Discard changes</button></div>
     </Dialog>}

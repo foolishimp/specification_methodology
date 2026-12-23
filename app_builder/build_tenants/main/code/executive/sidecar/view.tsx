@@ -1,24 +1,26 @@
 import {createContext,useContext,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react'
-import {createRoot} from 'react-dom/client'
+import {Projects} from '../../projects/Projects.tsx'
+import type {Panel} from '../../projects/host.ts'
+import type {Boundary} from '../../projects/runtime.tsx'
+import {fingerprint,investigation} from './investigation.ts'
 import {ArrowLeft,ArrowRight,BookOpen,FileCheck2,FolderOpen,Link2,Orbit,Share2,Unplug} from 'lucide-react'
 import {currentPacket,selectReview} from '../history.ts'
 import {activeHistory,type Workspace} from '../project.ts'
 import {ReviewView} from '../ui/ReviewView.tsx'
 import {identity} from '../trace/Records.tsx'
 import type {TraceAccessory} from '../trace/TraceDialog.tsx'
-import {findItem} from '../../projects/model.ts'
 import type {Session} from './connection.ts'
 import {runtime} from './runtime.ts'
 import {ProjectChoice,ManageProject} from './ProjectChoice.tsx'
-import {point,type Point} from './protocol.ts'
+import {limits,point,type Point} from './protocol.ts'
 
 const channel=createContext<Session|null>(null)
 const useDesk=()=>useSyncExternalStore(runtime.subscribe,runtime.snapshot)
 
-function Connect(){
+function Connect({sha}:{sha?:string}){
   const desk=useDesk()
   if(!desk.key)return null
-  return <button className="sc-share" disabled={!!desk.job} onClick={()=>runtime.send({type:'connect'})}>
+  return <button className="sc-share" disabled={!!desk.job} onClick={()=>runtime.send(sha?{type:'bind',sha}:{type:'connect'})}>
     <Link2/>{desk.job?'Checking project…':'Connect to Max'}</button>
 }
 
@@ -44,7 +46,7 @@ function EvidenceVisit({selection:p,index,back}:{selection:Point,index:number,ba
     onCancel={e=>{e.preventDefault();e.stopPropagation();back()}}>
     <header><button onClick={back}><ArrowLeft/>Back</button><span><BookOpen/> Evidence from Max</span></header>
     <div className="sc-story">
-      <small>{p.app} · Revision {p.revision}</small>
+      <small>{'workspace' in p?'World Builder · '+p.ref.model:p.app} · Revision {'workspace' in p?p.ref.revision:p.revision}</small>
       {p.via&&<div className="sc-edge">
         <strong>{p.via.title}</strong><span>{p.via.label}<ArrowRight/></span>
       </div>}
@@ -66,17 +68,20 @@ function Disconnect(){
     onClick={session.disconnect}><Unplug/><span>Disconnect</span></button>:null
 }
 
-const ShareBar:TraceAccessory=({trace,locked})=>{
-  const {session,active:a,connected,notice}=useSession()
+const ShareBar:TraceAccessory=({trace,locked})=><Controls selected={point(trace)} locked={locked}/>
+
+function Controls({selected,locked,sha}:{selected:Point|null,locked:boolean,sha?:string}){
+
+  const {session,active:a,connected,notice,seq}=useSession()
   const desk=useDesk()
-  const ref=trace.project.view.selection
-  const item=ref&&findItem(trace.review.models,ref)
-  const available=!!item?.evidence.length
-  const label=a?.phase==='waiting'?a.confirmed?'Shared with Max':'Sharing…':
+  const tooLarge=selected&&new TextEncoder().encode(JSON.stringify({
+    type:'share',point:selected,id:'0'.repeat(36),seq:seq+1
+  })).length>limits.messageBytes
+  const available=!!selected&&!tooLarge
+  const label=!connected&&desk.key?'Ready to connect':a?.phase==='waiting'?a.confirmed?'Shared with Max':'Sharing…':
     a?.phase==='ready'?'Evidence ready':a?'Evidence viewed':notice
   function share(){
-    const selected=point(trace)
-    if(selected)session.send({type:'share',id:crypto.randomUUID(),point:selected})
+    if(selected&&available)session.send({type:'share',id:crypto.randomUUID(),point:selected})
   }
   const route=a?.point.via?.title
   return <section className="sc-strip" aria-label="Max connection">
@@ -84,10 +89,10 @@ const ShareBar:TraceAccessory=({trace,locked})=>{
       <strong><Link2/>{label}</strong>
       {a?<span>{a.point.title}{route&&<> · via <b>{route}</b></>}
         {a.index!==undefined&&<> · {a.point.evidence[a.index].source}</>}</span>:
-        <span>{!connected?desk.error??(desk.key?'Check this project to reconnect.':'Ask Max for a fresh link to connect.'):available?
-          'Share this item, its evidence, revision and incoming link with Max.':'Select a record with evidence to share.'}</span>}
+        <span>{!connected?desk.error??(desk.key?'Connect with this project fingerprint. Only shared records go to Max.':'Ask Max for a fresh link to connect.'):available?
+          'Share this item, its evidence, revision and incoming link with Max.':tooLarge?'This record exceeds the share limit. Select a smaller record.':'Select a record with evidence to share.'}</span>}
     </div>
-    {!connected&&desk.key&&<div className="sc-actions"><Connect/></div>}
+    {!connected&&desk.key&&<div className="sc-actions"><Connect sha={sha}/></div>}
     {connected&&<div className="sc-actions">
       {a?.index!==undefined&&<button className="sc-follow" disabled={locked}
         onClick={()=>session.send({type:a.phase==='returned'?'revisit':'follow'})}>
@@ -140,18 +145,50 @@ function Canvas({workspace:w}:{workspace:Workspace}){
   </>
 }
 
-function App(){
+function ProjectConnection({s}:Panel){
+  const {project,shelf:{catalog}}=s
   const desk=useDesk()
-  if(desk.current)return <channel.Provider value={runtime.session()}>
-    <Canvas key={desk.current.sha} workspace={desk.current.workspace}/>
+  const [sha,setSha]=useState<string|null>()
+  const membership=JSON.stringify([project.id,project.members])
+  useLayoutEffect(()=>{
+    let live=true
+    setSha(undefined)
+    void fingerprint(project,catalog).then(value=>{if(live)setSha(value)},()=>{if(live)setSha(null)})
+    return ()=>{live=false}
+  },[membership,catalog])
+  useLayoutEffect(()=>{
+    // A late application-file read may never displace a newly opened model.
+    if(runtime.snapshot().job||runtime.snapshot().candidate)runtime.send({type:'reset'})
+    return ()=>runtime.send({type:'reset'})
+  },[membership])
+  useLayoutEffect(()=>{
+    if(sha===null&&runtime.session().snapshot().connected)
+      runtime.send({type:'reset',reason:'Model unavailable. Restore it before reconnecting.'})
+  },[sha])
+  if(!project.members.length)return null
+  if(!sha)return <div className="sc-status" role="status">{sha===null?
+    'Restore the exact model revisions before connecting.':'Checking project…'}</div>
+  return <channel.Provider value={runtime.session()}>
+    <Controls selected={investigation(project,catalog)} locked={!!s.dialog||!!desk.job} sha={sha}/>
   </channel.Provider>
-  return <main className="sc-start"><section>
-    <div className="sc-brand"><Orbit/> Multiverse</div>
-    <h1>{desk.key?'Explore alongside Max':'Explore a project'}</h1>
-    {desk.key?<p>Choose a project to connect. Max checks its fingerprint and can read only the records you share in Trace.</p>:
-      <p>Open a saved project or explore the example. Choose Trace to follow the evidence. Ask Max for a fresh link to connect.</p>}
-    <ProjectChoice desk={desk}/>
-  </section></main>
 }
 
-createRoot(document.getElementById('root')!).render(<App/>)
+function Launcher(){
+  const desk=useDesk()
+  return <section className="sc-launch" aria-label="Application projects">
+    <div><h2><Link2/>{desk.key?'Pair with Max':'Application projects'}</h2>
+      <p>{desk.key?'Choose a model project and connect on its canvas, or open an application project here to pair. Only shared selections and their evidence reach Max.':
+        'Open an application project to review its revisions and trace the evidence. Ask Max for a private link to pair.'}</p>
+    </div>
+    <div className="sc-choices"><ProjectChoice desk={desk}/></div>
+  </section>
+}
+
+export function PairedProjects(boundary:Boundary){
+  const desk=useDesk()
+  useLayoutEffect(()=>()=>runtime.send({type:'reset'}),[])
+  if(desk.current)return <div className="sc-review"><channel.Provider value={runtime.session()}>
+    <Canvas key={desk.current.sha} workspace={desk.current.workspace}/>
+  </channel.Provider></div>
+  return <Projects {...boundary} launcher={<Launcher/>} connection={ProjectConnection}/>
+}

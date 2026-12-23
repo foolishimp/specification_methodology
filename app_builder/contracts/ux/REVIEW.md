@@ -68,6 +68,8 @@ Apply this check to every changed interaction in both workspaces. Name the perso
 
 | Sidecar task | Walkthrough | Evidence |
 |---|---|---|
+| Enter through MCP Apps and the browser | Begin at Projects, try World Builder and return. Open The build chain or Oil and power. Share A, move to B, follow once and return. | Compare the same record, route and ordered effects. An invitation works once across the two surfaces. A missing host leaves a usable local workspace. |
+| Change the subject | Replace the project during a question, then try the old answer. Reopen without permission. | No later selection or navigation is disclosed. A changed model set requires new consent. |
 | Find a project | Open from outside Downloads, cancel a second choice, then try a malformed file. Try the supplied project without a picker. | Last location when supported, previous review and connection intact on cancellation or refusal. A fallback remains available. |
 | Return to work | Close, reopen, change or move the file, locate it again, then forget the shortcut. | Show the scope of recall, recheck exact bytes, offer a deliberate new open and leave the file untouched. |
 | Pair | Start without a link, with a wrong project, with an expired link and with a fresh one. | Local inspection remains possible. No automatic share, reconnection or replay. |

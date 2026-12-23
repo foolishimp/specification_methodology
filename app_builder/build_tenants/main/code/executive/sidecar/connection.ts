@@ -1,24 +1,9 @@
-import {digest,initial,Observation,transition,type Command,type Message} from './protocol.ts'
-import type {Job,Result} from './launcher.ts'
+import {digest,id,initial,Observation,transition,type Command,type Message} from './protocol.ts'
+import type {Result} from './launcher.ts'
 
-class Refusal extends Error{
-  readonly status:number
-  constructor(status:number){
-    super('Session unavailable')
-    this.status=status
-  }
-}
+import {post,Refusal} from './interchange.ts'
 
-async function post(path:string,data:unknown,token?:string){
-  const response=await fetch(path,{method:'POST',credentials:'omit',redirect:'error',
-    headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
-    body:JSON.stringify(data),keepalive:(data as Command).type==='disconnect',
-    signal:AbortSignal.timeout(5000)})
-  if(!response.ok)throw new Refusal(response.status)
-  return response.json()
-}
-
-export async function pair(job:Extract<Job,{kind:'pair'}>):Promise<Result>{
+export async function pair(job:{key:string,project:{sha:string}}):Promise<Result>{
   try{
     const {token}=await post('/pair',{project:job.project.sha,key:job.key})
     return {type:'paired',token:digest.parse(token)}
@@ -82,7 +67,7 @@ export class Session{
       if(command.type==='share')this.send({type:'shared',id:command.id})
       if(command.type==='withdraw')this.send({type:'withdrawn'})
       if(result.observation)this.send(Observation.parse(result.observation))
-      if(result.request)this.send({type:'confirm',id:result.id,request:result.request})
+      if(result.request)this.send({type:'confirm',id:id.parse(result.id),request:id.parse(result.request)})
     }catch{
       if(seq===this.state.seq)this.send({type:command.type==='disconnect'?'unknown':'lost'})
     }finally{

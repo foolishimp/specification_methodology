@@ -4,7 +4,7 @@ import type {Job,Result,Source} from './launcher.ts'
 type Picker=(options:{id:string,startIn?:FileSystemFileHandle,
   types:{description:string,accept:Record<string,string[]>}[]})=>Promise<FileSystemFileHandle[]>
 const picker=(window as Window & {showOpenFilePicker?:Picker}).showOpenFilePicker
-export const supportsFolders=typeof picker==='function'
+export const supportsFolders=window.parent===window&&typeof picker==='function'
 
 async function bytes(s:Source){
   if(s.kind==='example'){
@@ -15,7 +15,7 @@ async function bytes(s:Source){
   return file.arrayBuffer()
 }
 
-export async function fileAction(job:Exclude<Job,{kind:'pair'}>):Promise<Result>{
+export async function fileAction(job:Exclude<Job,{kind:'pair'|'bind'}>):Promise<Result>{
   if(job.kind==='pick'){
     try{
       const [handle]=await picker!.call(window,{id:'multiverse-project',startIn:job.startIn,

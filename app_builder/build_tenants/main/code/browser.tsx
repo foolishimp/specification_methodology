@@ -1,3 +1,4 @@
+import {workspaceStore} from './workspace-store.ts'
 import { useLayoutEffect } from 'react'
 import { pageTitle } from './brand.ts'
 import { createRoot } from 'react-dom/client'
@@ -7,6 +8,8 @@ import { WorldHost } from './world-host.tsx'
 import { WorldApps } from './world-app.tsx'
 import { ReviewPage } from './executive/ui/ReviewPage.tsx'
 import { Projects } from './projects/Projects.tsx'
+import { PairedProjects } from './executive/sidecar/view.tsx'
+import { surface } from './executive/sidecar/interchange.ts'
 import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
@@ -28,6 +31,7 @@ function Workspace({s,send}:Props){
     worldRoute?.hash==='#apps'?'World drafts · App Builder':assembly?'App Builder':'World Builder')
   useLayoutEffect(()=>{document.title=title},[title])
   if(worldRoute?.hash==='#review')return <ReviewPage/>
+  if(worldRoute?.hash==='#projects'&&surface)return <PairedProjects onExit={leaveWorld} onDirty={changedWorld}/>
   if(worldRoute?.hash==='#projects')return <Projects onExit={leaveWorld} onDirty={changedWorld}/>
   if(worldRoute?.hash==='#apps')return <WorldApps/>
   if(worldRoute)return <WorldHost key={worldRoute.visit} sourceId={worldRoute.hash.split('/')[1]}
@@ -101,8 +105,8 @@ function interpret(cmd:Cmd){
     if(target instanceof HTMLInputElement)target.select()
     return
   }
-  let storage:Storage
-  try{storage=window.localStorage}catch{
+  let storage:ReturnType<typeof workspaceStore>
+  try{storage=workspaceStore()}catch{
     send(cmd.kind==='read'?{type:'loaded'}:{type:'result',id:cmd.request.id,outcome:'not_effected',reason:'Storage is not available.'})
     return
   }
@@ -148,10 +152,13 @@ window.addEventListener('keydown',e=>{
     else send({type:'focusSearch'})
   }
 })
+function replaceRoute(hash:string){
+  if(surface!=='app')history.replaceState(null,'',hash)
+}
 function showRevision(id?:string){
   if(!worldRoute)return
   worldRoute.hash=id?'#world/'+id:'#world'
-  history.replaceState(null,'',worldRoute.hash)
+  replaceRoute(worldRoute.hash)
 }
 function displayWorld(hash:string,fromApps=false){
   if(state.canvas?.playing)send({type:'canvasPause'})
@@ -166,7 +173,7 @@ function leaveWorld(app?:string){
   if(!worldRoute)return
   const hash=app!==undefined?'#apps':worldRoute.back
   const focus=app?'world-app-'+app:worldRoute.focus
-  history.replaceState(null,'',hash||'#')
+  replaceRoute(hash||'#')
   worldDirty=false
   worldRoute=undefined
   if(hash==='#apps')displayWorld(hash)
@@ -178,14 +185,13 @@ function leaveWorld(app?:string){
 }
 
 // Keep the active workspace intact. The draft library has no dependency on a demo scenario.
-function route(){
-  const hash=location.hash
+function route(hash=location.hash){
   const leavingWorld=!!worldRoute
   const fromApps=worldRoute?.hash==='#apps'
   if(worldRoute){
     if(hash===worldRoute.hash)return
     if((worldDirty||document.querySelector('dialog[open]'))&&!window.confirm('Leave World Builder and discard unsaved changes?')){
-      history.replaceState(null,'',worldRoute.hash)
+      replaceRoute(worldRoute.hash)
       return
     }
     worldDirty=false
@@ -196,7 +202,7 @@ function route(){
     return
   }
   if(leavingWorld&&!hash&&state.canvas){
-    history.replaceState(null,'','#canvas')
+    replaceRoute('#canvas')
     flushSync(()=>root.render(<Workspace s={state} send={send}/>))
     return
   }
@@ -210,7 +216,17 @@ function route(){
     if(state.storage==='reading')send({type:'start'})
   }
 }
-if(!location.hash&&document.getElementById('mv-review')?.textContent)history.replaceState(null,'','#review')
-route()
+if(!location.hash&&document.getElementById('mv-review')?.textContent)replaceRoute('#review')
+route(surface&&!location.hash?'#projects':location.hash)
 if(location.hash==='#stack')send({type:'stack'})
-window.addEventListener('hashchange',route)
+window.addEventListener('hashchange',()=>route())
+if(surface==='app'){
+  // A srcdoc fragment otherwise resolves against the host's base URL.
+  document.addEventListener('click',e=>{
+    const href=e.target instanceof Element&&e.target.closest('a')?.getAttribute('href')
+    if(!e.defaultPrevented&&href&&/^#(projects|world|apps|review|canvas|explore|stack|$)/.test(href)){
+      e.preventDefault()
+      route(href)
+    }
+  })
+}

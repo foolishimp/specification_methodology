@@ -78,6 +78,9 @@ function indexProject(project:Project,catalog:Catalog){
 }
 
 type Connection={link:Link,ref:Ref,direction:'in'|'out',problem:string|null}
+export function connectionPlace(to:Ref,direction:Connection['direction'],link:Link){
+  return 'edge-'+key(to)+'-'+direction+'-'+linkKey(link)
+}
 export function connections(project:Project,catalog:Catalog,selection:Ref):Connection[]{
   const index=indexProject(project,catalog)
   if(index.issue(selection))return []

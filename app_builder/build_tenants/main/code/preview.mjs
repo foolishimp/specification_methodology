@@ -25,7 +25,7 @@ const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-l
 const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css',
   'code/world.css','code/world-host.css','code/projects/projects.css','code/projects/starters/style.css',
   'code/projects/trail/style.css','code/projects/feedback/style.css','code/projects/play/style.css',
-  'code/projects/play/scenario-run.css','code/projects/compare/style.css','code/executive/ui/style.css','code/executive/map/style.css','code/executive/trace/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
+  'code/projects/play/scenario-run.css','code/projects/compare/style.css','code/executive/ui/style.css','code/executive/map/style.css','code/executive/trace/style.css','code/executive/sidecar/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
 const buildId=createHash('sha256').update(files.outputFiles[0].contents).update(css).update(font,'base64').digest('hex').slice(0,12)
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
@@ -42,6 +42,13 @@ let embed
 if(!sandbox){
   await mkdir('dist',{recursive:true})
   await writeFile('dist/index.html',html)
+  // One application bundle. The launch profile adds the public example and
+  // permits same-origin session messages only on the private loopback page.
+  const sample=await readFile('../../examples/self-evolution/challenge-project.json','base64')
+  const workspace=html.replace('<head>','<head><meta name="mv-surface" content="browser">')
+    .replace("form-action 'none'", "form-action 'none'; connect-src 'self';")
+    .replace('<div id="root"></div>','<div id="root"></div><script id="mv-challenge" type="application/octet-stream">'+sample+'</script>')
+  await writeFile('dist/sidecar.html',workspace)
   const {embeddedReview}=await import('./executive/embed/build.mjs')
   embed=await embeddedReview(font)
   console.log('Built offline application in dist/index.html')

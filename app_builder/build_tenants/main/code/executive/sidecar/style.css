@@ -1,18 +1,15 @@
-/* Only the paired page includes this stylesheet. Reserve the notice's height
+/* Scope the review styles to the paired surface. Reserve the notice's height
    before sharing so an answer never resizes the scene or the reader. */
-#root *{min-width:0;overflow-wrap:anywhere}
-.sc-start,.sc-project{background:#071b24;color:#ecfaf8}
-.sc-start{min-height:100dvh;display:grid;place-items:center;padding:26px;
-  background:radial-gradient(ellipse at 33% 24%,#184d51,transparent 55%),#071b24}
-.sc-start section,.sc-manage{width:min(100%,470px);color:#ecfaf8;overflow-wrap:anywhere;padding:clamp(22px,5vw,44px);background:#0b242d;
+.sc-review *{min-width:0;overflow-wrap:anywhere}
+.sc-project{background:#071b24;color:#ecfaf8}
+.sc-manage{width:min(100%,470px);color:#ecfaf8;overflow-wrap:anywhere;padding:clamp(22px,5vw,44px);background:#0b242d;
   border:1px solid #37616a;border-radius:22px;box-shadow:0 25px 70px #02191c55}
-.sc-brand,.sc-open,.sc-end,.sc-project,.sc-project>div,.sc-status,
+.sc-open,.sc-end,.sc-project,.sc-project>div,.sc-status,
 .sc-strip,.sc-actions,.sc-label strong,.sc-visit header,.sc-visit header span,.sc-visit h2,
 .sc-visit h3,.sc-edge,.sc-edge span{display:flex;align-items:center;gap:9px}
-.sc-brand{font-size:18px;color:#79ebd5;font-weight:650;margin-bottom:32px}
-.sc-brand svg,.sc-project>div svg{width:28px;height:28px;color:#79ebd5}
-.sc-start p,.sc-manage p{margin-top:16px;color:#bdd8dc;font-size:15px}
-.sc-start p[role=alert],.sc-manage p[role=alert]{color:#ffcd97}
+.sc-project>div svg{width:28px;height:28px;color:#79ebd5}
+.sc-manage p{margin-top:16px;color:#bdd8dc;font-size:15px}
+.sc-manage p[role=alert]{color:#ffcd97}
 .sc-open{cursor:pointer;background:#79ebd5;color:#07272a;border-radius:9px;
   justify-content:center;font-weight:620;padding:13px;margin-top:28px;position:relative}
 .sc-manage{max-width:94%;max-height:94dvh}
@@ -29,19 +26,19 @@
 .sc-alternative{border:1px solid #557c84;border-radius:9px;margin-top:12px;padding:12px;color:#ecfaf8}
 .sc-alternative:hover,.sc-end:hover{background:#173e47}
 .sc-open:hover{background:#a1f4e3}
-.sc-start .sc-help,.sc-manage .sc-help{font-size:13px;line-height:1.5;color:#a9c6cc}
+.sc-manage .sc-help{font-size:13px;line-height:1.5;color:#a9c6cc}
 .sc-picked{margin-top:18px;padding:14px;border-radius:10px;background:#123942}
 .sc-picked strong,.sc-picked span{display:block}
 .sc-picked span{margin-top:5px;font-size:13px;color:#b8dce1}
 .sc-picked .sc-open{margin-top:14px}
 .sc-project .sc-share{font-size:14px;padding:7px 10px;border-radius:8px;background:#84ead2;color:#052831}
-.sc-start button:focus-visible,.sc-manage button:focus-visible,.sc-project button:focus-visible{outline-color:#e5fffb}
+.sc-manage button:focus-visible,.sc-project button:focus-visible{outline-color:#e5fffb}
 .sc-project{padding:13px 4%;gap:12px;flex-wrap:wrap;color-scheme:dark}
 .sc-project>div{margin-right:auto;font-size:17px}
 .sc-project select{max-width:100%;border:1px solid #43626b;border-radius:8px;padding:8px;background:#102c35}
 .sc-status{padding:9px 4%;background:#def7f3;color:#12524f;font-size:13px}
 .sc-end{color:#c1d9dc;min-height:36px;padding:6px}
-.trace-dialog[open]{grid-template-rows:auto auto 66px minmax(0,1fr)}
+.sc-review .trace-dialog[open]{grid-template-rows:auto auto 66px minmax(0,1fr)}
 .sc-strip{padding:6px clamp(14px,2vw,30px);justify-content:space-between;gap:12px;
   background:#103337;border-bottom:1px solid #38605c;position:relative}
 .sc-label{font-size:13px;max-height:100%;overflow:auto;color:#d5eae9;line-height:1.45}
@@ -74,7 +71,7 @@
   .sc-project select:first-of-type{order:3;flex-basis:100%}
 }
 @media(max-width:650px){
-  .trace-dialog[open]{grid-template-rows:auto auto 113px minmax(0,1fr)}
+  .sc-review .trace-dialog[open]{grid-template-rows:auto auto 113px minmax(0,1fr)}
   .sc-strip{flex-direction:column;align-items:stretch;gap:3px;padding:6px 14px}
   .sc-label{font-size:12px;max-height:59px}
   .sc-label strong{display:inline-flex;gap:5px;margin:0 6px 0 0;font-size:12px}
@@ -85,4 +82,49 @@
   .sc-project select{flex:auto}
   .sc-visit header{padding:12px}
   .sc-visit header span{font-size:12px}
+}
+.pv .sc-launch{
+  margin-top:18px;padding:16px 20px;display:grid;grid-template-columns:1fr minmax(400px,1fr);
+  align-items:center;gap:24px;border:1px solid var(--edge);border-radius:14px;background:var(--surface)
+}
+.sc-launch h2{display:flex;gap:8px;align-items:center}
+.sc-launch h2 svg{color:var(--accent-dark)}
+.sc-launch p{font-size:13px;line-height:1.45}
+.sc-choices{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sc-choices> :is(.sc-open,.sc-alternative){
+  flex:1 1 auto;width:auto;min-height:38px;margin:0;padding:8px 12px;font-size:13px;
+  color:var(--surface);background:var(--accent);border:1px solid var(--accent);font-weight:600
+}
+.sc-choices>.sc-alternative{background:var(--surface);color:var(--accent-dark);border-color:var(--edge)}
+.sc-choices button:is(.sc-open,.sc-alternative):hover{background:var(--accent-dark);color:var(--surface)}
+.sc-choices> :is(p,.sc-last,.sc-picked){flex-basis:100%;margin:0}
+.sc-choices .sc-help{font-size:12px}
+.sc-choices .sc-last button{color:var(--accent-dark)}
+.sc-choices .sc-picked{color:white}
+.pv>.sc-strip{height:70px;flex:none;gap:12px}
+.pv>.sc-strip .sc-actions button,.pv .sc-visit header button{
+  display:inline-flex;align-items:center;gap:6px;font-weight:550;font-size:13px;
+  border:1px solid #50817d;border-radius:8px;min-height:35px;padding:6px 10px
+}
+.pv .sc-visit{--foam:#ecfaf8;--tide:#82f3d9;--sand:#ffcd97;color:var(--foam)}
+.pv .sc-visit header button,.pv .sc-story article p{color:white}
+.pv .sc-story p,.pv .sc-story small{color:#d2e4e7}
+@media(max-width:850px){
+  .pv .sc-launch{grid-template-columns:minmax(0,1fr);padding:15px;gap:12px}
+}
+@media(max-width:650px){
+  .pv>.sc-strip{height:118px;gap:5px;padding:8px 11px}
+  .pv>.sc-strip .sc-actions button{font-size:12px;padding:5px 7px}
+}
+
+.sc-lifetime{padding:6px 16px;color:var(--pv-ochre);background:var(--pv-warm);font-size:13px}
+.pv-shelf:has(.sc-launch) .pv-create{margin-top:18px}
+@media(max-width:750px){
+  .pv>.sc-strip{position:sticky;top:0;z-index:5}
+  .pv>.sc-strip~.pv-bar{top:70px}
+  .pv>.sc-strip~:is(.pv-work,.pv-kept) :is(button,input,[tabindex]){scroll-margin-top:190px}
+}
+@media(max-width:650px){
+  .pv>.sc-strip~.pv-bar{top:118px}
+  .pv>.sc-strip~:is(.pv-work,.pv-kept) :is(button,input,[tabindex]){scroll-margin-top:238px}
 }

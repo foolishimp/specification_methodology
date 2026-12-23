@@ -46,6 +46,12 @@ Multiverse proposes this specialisation of the shared calculus for [both workspa
 
 The governing clauses are UX, Product truth and admitted carriers, State transitions, Effect membrane, Msg-replay proof and Accessibility minimum.
 
+## From a proof of concept to a pattern
+
+Use the [sidecar](../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md) as the first case. Record successful and interrupted runs against an exact revision. Compress repeated operations into a typed expression with explicit arguments. Keep the bindings that reconstruct each case, including equalities between identities, ordering, authority, effects, terminal outcomes and resource bounds. A shorter account that loses an observable difference fails.
+
+Match each operation against the selected manifest first. Show which existing pattern, specialisation or composition accounts for it and which obligations remain with the application. Challenge the closest match with a counterexample. Replay each expansion against the original observations without repeating effects. Give any unexplained behaviour, its evidence and a distinguishing test to the pattern owner before proposing an extension. Frequency or a shared name alone proves no equivalence.
+
 ## Configuration across projects
 
 In this example, a trade project sets a price source and an energy project sets a sampling interval. Modules in both projects use the same Configuration revision. A project value takes precedence over a default. The shared operation validates the chosen value. A module that uses its own lookup order to favour the default breaks the rule.

@@ -23,7 +23,12 @@ test('the local server serves the offline Multiverse build without a ticket endp
   assert.equal(response.status,200)
   assert.equal(await response.text(),offline)
   assert.match(offline,/<title>World Builder · Multiverse<\/title>/)
-  assert.doesNotMatch(offline,/connect-src|<meta name="stdo-handoff"/)
+  // The Apps SDK includes the words "connect-src" in schema descriptions.
+  // Check the actual policy and the absence of the sandbox marker.
+  const policy=offline.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]
+  assert.match(policy,/default-src 'none'/)
+  assert.doesNotMatch(policy,/connect-src/)
+  assert.doesNotMatch(offline,/<meta name="stdo-handoff"/)
   const request=await fetch(origin+'/api/handoff',{method:'POST',headers:{Origin:origin},signal})
   assert.equal(request.status,404)
 })

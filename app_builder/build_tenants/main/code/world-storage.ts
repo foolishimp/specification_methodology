@@ -1,3 +1,4 @@
+import {workspaceStore,lifetime} from './workspace-store.ts'
 import {z} from 'zod'
 import {same} from './contracts.ts'
 import {World,WorldTrace,evaluateWorld,ports} from './world.ts'
@@ -122,17 +123,17 @@ export function append({entry,source}:Request,store:LocalStore):Receipt{
   try{store.setItem(key,raw)}catch{/* Observe before deciding whether this write landed. */}
   try{
     const result=store.getItem(key)
-    if(result===raw)return {status:'completed',message:'Saved in this browser.'}
+    if(result===raw)return {status:'completed',message:'Saved in '+lifetime+'.'}
     if(result===null)return refusal('Save failed. Check browser storage permissions and free space. Your edits are still here.')
   }catch{/* An uncertain write must not be retried automatically. */}
   return {status:'completion_unknown',message:'Could not verify the save. Check local records before retrying.'}
 }
 
 export function load():Library{
-  try{return inspect(window.localStorage)}catch{return unavailable()}
+  try{return inspect(workspaceStore())}catch{return unavailable()}
 }
 export function commit(request:Request):Receipt{
-  try{return append(request,window.localStorage)}catch{return refusal(inaccessible)}
+  try{return append(request,workspaceStore())}catch{return refusal(inaccessible)}
 }
 
 export function replay(app:Draft){

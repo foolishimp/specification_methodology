@@ -1,3 +1,4 @@
+import {lifetime} from './workspace-store.ts'
 import {useEffect,useLayoutEffect,useState} from 'react'
 import {ArrowUpRight,Boxes,ChevronRight,Globe2,Play,ShieldAlert} from 'lucide-react'
 import {same} from './contracts.ts'
@@ -99,7 +100,7 @@ export function WorldApps(){
         <h1 tabIndex={-1} id="world-apps-heading">World drafts</h1>
         <small>Local only · {countLabel(library.apps.length,'draft')}</small>
       </div>
-      <p>Each draft runs on its saved inputs and model revisions. Results stay in this browser.</p>
+      <p>Each draft runs on its saved inputs and model revisions. Results stay in {lifetime}.</p>
       {notice&&<p role="status">{notice}</p>}
       <LibraryIssues library={library}/>
       {!library.apps.length&&!library.error&&<article className="world-app">

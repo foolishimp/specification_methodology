@@ -114,6 +114,8 @@ The [T-012 record](../../../examples/embedding/SOURCES.md) supplies one observed
 
 [T-024](../../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md) exercises [REQ-UX-001 to 004](../../../specification/requirements/UX.md) through [paired Trace](REVIEW_MAP.md#guided-evidence). [Replay](../tests/sidecar.test.ts) checks the incoming link, queue, commands, refusal and supersession. [Browser and stdio checks](../tests/executive-sidecar.mjs) cover both examples, keyboard and pointer, withdrawal, lost contact and fresh pairing. The SDK client supplies scripted tool calls. Live host consent, conversational timing and accuracy, human recognition and independent evaluation remain open.
 
+The [workspace trial](../tests/workspace-interchange.mjs) exercises the negotiated panel and private browser with both project investigations. It checks the projection, link, focus, zoom, citation, duplicate request, withdrawal, host fallback, changed membership, private drafting and session-only saves. The [calculus comparison](../../../examples/sidecar-calculus/README.md) is a bounded match to existing patterns. It leaves generality, live client support and owner acceptance open.
+
 The [project lifecycle](REVIEW_MAP.md#finishing-the-task) extends the same checks to the standalone example, refused pairing, file replacement, return and local evidence revisits. A supplied picker checks the requested starting location. The directory shown by a native browser after restart remains unverified. The wider [interaction review](../../../contracts/ux/REVIEW.md#completing-an-interaction) applies when either workspace changes. Other interactions have no new coverage from this example.
 
 ### Independent observations

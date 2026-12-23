@@ -1,10 +1,11 @@
-import {useMemo} from 'react'
+import {useMemo,type ComponentType,type ReactNode} from 'react'
 import {ArrowLeft, ArrowRight, Check, ChevronRight, Download, FileJson, FolderOpen, History, Import,
   Layers3, List, Map as MapIcon, MessagesSquare, Pin as PinIcon, Plus, RefreshCw, Save, Search,
   TriangleAlert, X} from 'lucide-react'
 import {Brand} from '../library.tsx'
 import {ThemeToggle} from '../theme.tsx'
 import {available, dirty, importing, type Dispatch, type Host, type Panel} from './host.ts'
+import {temporary,lifetime} from '../workspace-store.ts'
 import {useProjects, type Boundary} from './runtime.tsx'
 import {findItem, findModel, key, pin, type Model} from './model.ts'
 import {problem, search, type Project, type View} from './state.ts'
@@ -85,10 +86,10 @@ function PreviewCard({model,chosen,send}:{model:Model,chosen?:boolean,send:Dispa
     </label>
 }
 
-function Shelf({s,send}:Props){
+function Shelf({s,send,launcher}:Props & {launcher?:ReactNode}){
   // Only the local preview serves both pages. A standalone file, packaged
   // review or handoff sandbox must not rely on a neighbouring application.
-  const assistant=location.origin.startsWith('http://127.0.0.1:')&&['/','/index.html'].includes(location.pathname)
+  const assistant=!launcher&&location.origin.startsWith('http://127.0.0.1:')&&['/','/index.html'].includes(location.pathname)
     &&!document.querySelector('meta[name="stdo-handoff"]')&&!document.getElementById('mv-review')?.textContent
   return <main className="pv-shelf">
     <div className="pv-welcome">
@@ -97,7 +98,6 @@ function Shelf({s,send}:Props){
           {assistant&&<> <a className="pv-assistant" href="./embed.html#project">Assistant workspace<ArrowRight/></a></>}</p></div>
       <ImportButton s={s} send={send}/>
     </div>
-    <Starters send={send} disabled={!!s.uncertain||importing(s)}/>
     <form className="pv-create" onSubmit={e=>{e.preventDefault();send({type:'create'})}}>
       <label htmlFor="project-name">Project name</label>
       <div><input id="project-name" maxLength={80} value={s.name} placeholder="Name your project" autoComplete="off"
@@ -106,7 +106,7 @@ function Shelf({s,send}:Props){
       <small>Start empty, then choose the model revisions to explore.</small>
     </form>
     {!!s.shelf.projects.length&&<section aria-labelledby="pv-saved">
-      <h2 id="pv-saved">Saved projects</h2>
+      <h2 id="pv-saved">{temporary?'Saved in this panel':'Saved projects'}</h2>
       <div className="pv-saved-list">{s.shelf.projects.map(project=>
         <button key={project.id} disabled={importing(s)} aria-label={'Open '+project.name+' · '+project.id} onClick={()=>send({type:'resume',project})}>
           <span className="pv-sign"><FolderOpen/></span>
@@ -117,6 +117,8 @@ function Shelf({s,send}:Props){
           <ArrowRight/>
         </button>)}</div>
     </section>}
+    {launcher}
+    <Starters send={send} disabled={!!s.uncertain||importing(s)}/>
     <section aria-labelledby="pv-worlds">
       <h2 id="pv-worlds">Available world models</h2>
       <p>Explore these read-only revisions in a project or import your own JSON.</p>
@@ -168,7 +170,7 @@ function Overlay({s,send}:Panel){
           <button className="btn" disabled={!s.project.members.length} onClick={()=>send({type:'export',models:true})}><Download/>Export models</button>
         </div>
         <h3>Local library</h3>
-        <p>Import a project or its exact model revisions. Imports are saved to this browser. Conflicting records stay unchanged.</p>
+        <p>Import a project or its exact model revisions. Imports stay in {lifetime}. Conflicting records stay unchanged.</p>
         <div className="actions"><ImportButton s={s} send={send}/>
           <button className="btn" onClick={()=>send({type:'refresh'})}><RefreshCw/>Refresh library</button></div>
       </>}
@@ -252,7 +254,8 @@ function Workspace({s,send}:Panel){
   </>
 }
 
-export function Projects(boundary:Boundary){
+type Accessory={launcher?:ReactNode,connection?:ComponentType<Panel>}
+export function Projects({launcher,connection:Connection,...boundary}:Boundary & Accessory){
   const {s,send}=useProjects(boundary)
   const active=s.project&&{...s,project:s.project}
   return <div className={'pv'+(active?.project.members.length?' pv-open':'')} onFocusCapture={e=>{
@@ -261,9 +264,11 @@ export function Projects(boundary:Boundary){
     if(place&&place!==s.place)send({type:'focused',place})
   }}>
     <Header s={s} send={send}/>
+    {temporary&&<div className="sc-lifetime">Session only · Use Files to export this project and its models before closing the panel.</div>}
     <input type="file" id="project-file" hidden accept="application/json,.json"
       onChange={e=>{const file=e.target.files?.[0];if(file)send({type:'file',file})}}/>
     {!s.dialog&&<Status s={s} send={send}/>}
-    {active?<><Workspace s={active} send={send}/><Overlay s={active} send={send}/></>:<Shelf s={s} send={send}/>}
+    {active&&Connection&&<Connection s={active} send={send}/>}
+    {active?<><Workspace s={active} send={send}/><Overlay s={active} send={send}/></>:<Shelf s={s} send={send} launcher={launcher}/>}
   </div>
 }

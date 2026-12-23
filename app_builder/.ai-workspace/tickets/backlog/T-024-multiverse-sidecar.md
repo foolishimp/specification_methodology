@@ -17,13 +17,32 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T22:56:26+11:00 |
 | created_at | 2026-12-22T22:56:26+11:00 |
-| updated_at | 2026-12-23T15:04:00+11:00 |
+| updated_at | 2026-12-23T15:50:00+11:00 |
 
 First integration milestone for the Multiverse 1.0 Minimum Lovable Product. The new requirement is to keep a live exchange tied to its original subject while the modeller explores elsewhere. [Phase 1](../../../specification/GOALS.md#phase-1-discovery), Intent and Product stay unchanged. Execution is `drafted`.
 
 ## Starting point for the next session
 
-Start with [the project opening walkthrough](#project-opening-and-return). The first link Jim received opened a gallery. Deliver an interactive entry that works even when the conversation is absent.
+### One app in the browser and beside the conversation
+
+**23 December · MV-024-W continuation on 8a2bbd9fd.** Jim landed in the example question before choosing a subject. He requested the working app in both places, MCP interchange and compression of the PoC against the existing calculus. Use the same direct Writer authority, with the project entry, interchange, [pattern comparison](../../../specification/requirements/COMPUTATIONAL_PATTERNS.md#from-a-proof-of-concept-to-a-pattern) and their executable evidence in scope. No additional model, Builder dispatch or host configuration. Method and frame unchanged. The private 3.3.5 Executive checked 47,175 tokens across 23 selected inputs. Whole-session cost and effort are unknown.
+
+**Walkthrough.** Open Projects. Choose a saved investigation, start a new one, visit World Builder or explicitly open an application project. Connect and share one evidenced item. Keep browsing until the citation arrives. Follow and return once. Disconnect, try the old request, then continue locally. Repeat with a browser and an Apps host. Compare both domains, failures and return positions before factoring common operations. Reject a match that erases the difference between inspection and permission to move.
+
+
+**Current entry.** Open [Projects beside the conversation](../../../README.md#explore-alongside-max). The [original file walkthrough](#project-opening-and-return) remains available. The embedded resource and private browser now share the workspace, four conversation tools and one invitation. A tools-only client uses the browser. No example is selected on launch.
+
+**Evidence.** Node 24.7.0 with the handoff bridge unset. The main suite passed 265 Node and service checks and 213 browser checks. A separate kit run passed 21 checks in Chromium and 21 in Playwright WebKit. It used a real stdio SDK client and a sandboxed AppBridge test host. The delayed citation left both model investigations at their second visit. Back recovered it. A saved project stayed paired through Save. Changing the model set revoked the share. The panel also saved a world revision and reran a draft with no interchange request. Host fallback left the browser invitation available.
+
+**Failures and rechecks.** The old service lacked a workspace resource and landed on a review. The narrow layout lost the notice on scroll. The additional example pushed project creation below the initial viewport. The sandbox refused local storage and blocked saving a world. The updated checks cover the neutral shelf, visible evidence, project creation and the session-only fallback. A WebKit launch needed a temporary browser installation. The first run matched the application projects region during file verification. The check now waits for the exact application selector. Both packaged runs passed after the correction.
+
+**PoC return.** The [calculus project](../../../examples/sidecar-calculus/README.md) compresses 245 transitions in 25 cases to five forms, then compares their expansions against the original states and commands. The [matcher](../../../build_tenants/main/code/executive/sidecar/calculus.ts) leaves authorisation and expiry with the application. Same destination with a different grant, a lost receipt and changed pattern meaning must remain distinguishable. The study is a proposed application of existing entries.
+
+**Local return.** In the ignored tenant output, `dist/multiverse-lab/t024-workspace/` contains the kit, example, evidence and local MCP configuration. Two packs agreed byte for byte. Manifest SHA-256 `1befde31dc990fcd8555899f110aa71faafee8293bc95df23471ef8efe77960d`. The sibling `multiverse-t024-workspace.zip` excludes machine-specific settings. No client was configured globally. The private 3.3.5 check admitted 78,491 tokens from 37 selected inputs only. No extra model. The SDLC query `93543e30c469cd351c0b4fc64abe61ec144b48ce6c1f07f8433f2a72c427e32a` again refused applicability. Use the installed owning standards directly. The eight frames include the UX profile. No semantic assessment.
+
+**Next observation.** Repeat both journeys with Max and an uncoached modeller. Record the actual host, consent, arrival, return and any interruption. Keep independent evaluation, owner acceptance and the separate [memory work](T-025-project-and-personal-memory.md) open.
+
+### Earlier application trial
 
 **23 December 2026 · local candidate ready for a Max trial.** Follow the [pairing guide](../../../build_tenants/main/code/executive/README.md#pair-with-a-conversation). Use the [two origins example](T-022-trace-a-review-without-effects.md#candidate-for-review) and the [conversation flow](T-012-conversation-to-next-multiverse.md#conversation-and-canvas). Record whether Jim can identify A while still on B and whether Back restores B after following the answer.
 
@@ -31,7 +50,7 @@ Keep the existing manual route available. [Copying a log](T-023-share-a-navigati
 
 ## Proposed operating model
 
-**target_truth.** Max hosts the conversation. The Executive acts as `human_proxy` through Multiverse tools. The standalone browser renders the project and its evidence alongside Max. The modeller can explore freely. Multiverse needs no chat pane.
+**target_truth.** Max hosts the conversation. The Executive acts as `human_proxy` through Multiverse tools. The browser or embedded workspace renders the project and its evidence alongside Max. The modeller can explore freely. Multiverse needs no chat pane.
 
 1. **Connect.** The modeller pairs one session with one open project. Show the connection and what Max can see. Keep the saved project independent of the chat.
 2. **Point.** The modeller chooses what to share from a selection. Bind the question to that project, application, revision, item and incoming link. Further browsing stays local. Keep drafts and the [navigation log](T-023-share-a-navigation-log.md) private.
