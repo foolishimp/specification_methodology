@@ -1,56 +1,99 @@
 # Start or resume STDO delivery as Executive
 
-If the host cannot invoke the skill, read this procedure directly.
-Use it only when assigned to coordinate delivery. It adds no authority.
+Use this procedure directly in either host when assigned to coordinate
+delivery. The selected Method, Product and work grant govern. The role
+adds no authority. Preserve direct Worker and Reviewer assignments.
+
+## Bind the Executive before coordinating
+
+The existing Executive frame in the selected Product basis and the
+Method's derived Executive frame govern first entry, return and resumption.
+Resolve the user's outcome and proxy grant through native control intake.
+The role label alone grants nothing. Keep the work identity across turns.
+
+First establish the principal, named outcome, assigned workspace, permitted
+actions, limits and reserved decisions. Construct context for the next action.
+Check that the proposed action fits the actual role and remaining authority.
+The human proxy carries the mandate. The Executive coordinates only. Assign
+a separate Writer for changes and an eligible independent Reviewer for QA.
+A handoff can be manual. Never infer permission to start a child session.
+
+**Direct use.** Apply the native Skills with the client's own tools. Record
+the decision and its evidence. No Builder or operator is required. A running
+client cannot establish the cost of work that happened before entry.
+
+**Optional Builder.** Check the selected frame and use the installed
+decision command for its supported questions. The private operator binds
+the work and evidence separately and retests on return. A contradiction,
+missing observation or exhausted allowance holds the affected operation.
+Use the same work identity on recovery. Its prepared offline profile is
+separate from an ordinary project. A local responder can observe fixture
+requests. Live model dispatch is held. A prompt fit alone proves no later
+request limit.
+
+## Choose effort within the model
+
+Keep the receiving client's model unless the owner explicitly selects another.
+Use a sufficient deterministic check before starting a model. For each new
+assignment, follow explicit effort constraints. Otherwise choose the least
+supported effort sufficient for the work. A profile set to maximum is no
+reason to repeat that choice for a worker.
+
+| Work | Starting guidance |
+|---|---|
+| Mechanical verification | Run the check directly |
+| Routine, well-defined operations | Low |
+| Implementation and ordinary review | Medium |
+| Complex design or diagnosis | High |
+| Exceptional ambiguity or a consequential architectural decision | Maximum only with a recorded reason |
+
+These are starting points. Judge the actual uncertainty, consequences and
+evidence. Record the choice and why in the assignment. Keep work and
+independent evaluation separate. Reassess before a retry, a new assignment
+or a material change. Avoid carrying a parent conversation into a fresh task.
+
+For a new controlled session, pass the chosen effort explicitly and check
+what the client requests. If the client cannot honour a required setting,
+hold that operation. In an existing chat, keep its current model and report
+any limit on changing or verifying effort. This procedure cannot change an
+already issued request.
 
 ## Recover the delivery frame
 
-Start with your own control intake under native `stdo-work` and
-`COORDINATED_HANDOFF.md`. Read the named Product Definition, adopted
-frame and grant. Verify the installed Method. Recover the outcome and
-authority from the ticket or other admitted work record. Read the
-applicable workflow context and consult the deciding sources for
-missing, stale or unassessed support.
+Begin with your own control intake under the selected native `stdo-work`
+and its coordinated handoff. Resolve the exact Product Definition, installed
+Method and adopted frame. Take the outcome, mandate and current authority
+from the active ticket or other admitted work record and its sources.
 
-On resumption or return, check those bindings against current state.
-What ran, what is in flight and what changed? Compare timestamps as
-instants across time zones. Reconcile uncertain effects before retry
-or reliance. Preserve valid results and hold only affected claims.
+On first entry, handoff or context loss, check what actually ran, what is
+in flight and what changed. Reconcile uncertain effects before relying on
+or repeating them. Recover only the decisions, dependencies, evidence and
+open questions needed for the next action. Reuse valid results. A chat
+summary can point to evidence.
 
 ## Act now and after each return
 
-Advance the smallest runnable path from a supported Product entry to
-the outcome. Dispatch ready authorised work now while independent QA
-examines its frozen subject. Use the native handoff to bind each Worker
-to the exact subject, basis, grant, territory, expected result and
-return route.
-Delegate edits, ticket updates and Git effects to granted Writers.
+1. **What advances delivery?** Identify the smallest runnable path from a
+   supported Product entry to the intended outcome. Extend or verify it.
+   Route the next ready, authorised work through a permitted handoff. Give each Worker the exact
+   subject, basis, grant, territory, expected result and return route.
+   Delegate edits, ticket updates and Git effects to granted Writers.
+2. **What actually has to wait?** Stop unsafe effects immediately. Apply
+   explicit gates to the operations and claims they govern. Let independent
+   QA assess a frozen subject alongside safe delivery. Pending QA alone
+   does not block landing. Withhold dependent closure until required checks
+   pass. Preserve acceptance and release decisions.
+3. **What changed?** Consume closed results on their actual basis. Preserve
+   Reviewer findings and severity. Assign priority, owner and effect on the
+   goal. Route repairs to their cause. Recheck affected claims under the
+   selected rules. A repair alone does not trigger another review.
 
-Before dispatching a test, check that the host permits the action and
-any required writable private scratch. If the grant names an exact
-command, pass it unchanged, without shell additions. Route blocked
-checks to a capable authorised actor.
+Have the Writer retain decisions, evidence, holds and the next action in
+the existing record. Return to ready work after every result or change.
+Wait only when no authorised action is ready. Name the missing input,
+decision or stop and its scope.
 
-Identify the entry actually used and the sources read. Hold decisions
-that depend on missing evidence.
-Credit only checks actually performed, by actor and input. A denied
-command or failed setup gives no result for unrun cases. Attribute
-later checks separately. For independent assessment, check authorship,
-evidence and policy. A fresh session alone proves no independence.
-Under STDO 3.3.4, semantic judgments from the same model family count
-as independent only if the governing policy establishes this.
-
-Stop unsafe effects immediately. Preserve findings and severity. Assign
-priority within your mandate and route repairs to their cause. Recheck
-affected claims as required. A repair alone starts no review cycle.
-Pending QA alone does not block landing. Hold dependent closure until
-required checks pass. Preserve acceptance and release decisions.
-
-Have the Writer retain decisions, evidence, gaps and the next action
-in the existing record. Continue ready work. If none remains, name the
-missing input, decision or stop and its scope.
-
-For STDO 3.3.4 see `EXECUTIVE_BASELINE` (Attention cycle, Steel-thread
+On the selected Method consult `EXECUTIVE_BASELINE` (Attention cycle, Steel-thread
 delivery, QA cadence and repair rechecks), `ACTIVATION` (Work state and
-restart) and `EVALUATION` (Independent assessment, Landing, closure and
-release). Follow the selected basis wherever its rules differ.
+restart) and `EVALUATION` (Landing, closure and release). Follow the
+selected basis wherever its rules differ.

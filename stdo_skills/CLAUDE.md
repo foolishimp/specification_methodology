@@ -1,12 +1,14 @@
 # STDO Skills source bootstrap
 
+For first use see the [host and role guide](GETTING_STARTED.md#how-to-use-stdo). Direct work needs no Builder. Only an explicit assignment activates an Executive.
+
 Select [stdo_skills.json](stdo_skills.json), verify its exact installed STDO basis,
 then read README, specification/GOALS.md, specification/INTENT.md,
 specification/PRODUCT.md, requirements and specification/DESIGN.md. This Product
 owns host workflow bindings and installation. Purpose Context owns indexing and
 context construction.
 
-Current delivery is an unversioned development package. Immutable release records
+The candidate is built separately from the unversioned development package. Immutable release records
 and previous work receipts retain their original identities and claims. They do
 not qualify these changed source bytes or authorize changes to installed bundles.
 

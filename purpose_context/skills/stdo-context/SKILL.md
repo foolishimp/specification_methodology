@@ -115,3 +115,10 @@ selected semantic source, construction basis and actual caller basis. Preserve
 historical entries and applicable evidence; a new release label transfers no
 assessment. SDLC requirement-led regeneration is in its
 [rebuilding guide](references/sdlc-workflow.md#source-led-rebuilding).
+
+## Direct and Builder entry
+
+Use the same selected Method and work identity on both routes. Start with
+the actor's mandate and role, then acquire only what the next decision needs.
+Preserve unknown effects on resumption. A context fit result does not certify
+the complete client request, any later request or permission to launch.

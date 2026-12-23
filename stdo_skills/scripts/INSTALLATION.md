@@ -1,8 +1,16 @@
 # Install the selected Skills package
 
+**Private candidate.** Use the offline kit and its inventory for this
+installation. The public release recipe requires the published cohort
+record. The installer binds Skills for one host at a time. It does not
+adopt a pin, update AGENTS.md or CLAUDE.md, install Builder, change host
+settings or upgrade an existing installation. Check the managed blocks
+separately using the matched manager's `bootstrap --check` after writing.
+Use a clean project for a trial and preserve any existing receipts.
+
 This installs current Codex or Claude bindings, Purpose Context access and the
 current first-use guides into a selected workspace. The native method and Purpose
-Context remain separately selected Products. Release mode binds the exact 3.3.4 native cut and separate Product pins.
+Context remain separately selected Products. Release mode binds the exact 3.3.5 native cut and separate Product pins.
 The explicit development mode remains unversioned. Neither mode upgrades an
 existing installation or adopts a method on the consumer's behalf.
 
@@ -23,9 +31,9 @@ Use Python 3.11+ and absolute paths. Before installation, obtain:
   package's `specification/composition/DEPENDENCIES.json`. Verification checks
   its pinned public manifest and every listed member; no visual runtime is needed.
 
-For STDO 3.3.4, obtain the two companion archives and
-`cohort-release-v3.3.4.json` from the same release. Verify the release
-record, `stdo-skills-v3.3.4.zip` and `stdo-purpose-context-v3.3.4.zip`
+For STDO 3.3.5, obtain the two companion archives and
+`cohort-release-v3.3.5.json` from the same release. Verify the release
+record, `stdo-skills-v3.3.5.zip` and `stdo-purpose-context-v3.3.5.zip`
 against their release digests before extracting both archives side by side.
 Check `stdo_skills/INVENTORY.json` and `purpose_context/PUBLIC_MANIFEST.json`.
 See [release and migration](../RELEASE.md) for the matching native manifest.
@@ -157,8 +165,8 @@ the package constructor only after the actual native tag/install exists:
 
 ```sh
 "$stdo_python" -B stdo_skills/scripts/package.py --out /absolute/fresh/skills-package \
-  --version 3.3.4 --method-root "$stdo_method_root" \
-  --method-manifest-sha256 cbe6d4cbf4d451dde64eef5cb4ed7bd3e4546fffbc915b2fc5dda01a2ec2d256 \
+  --version 3.3.5 --method-root "$stdo_method_root" \
+  --method-manifest-sha256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4 \
   --purpose-context "$stdo_context_root"
 ```
 

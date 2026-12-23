@@ -79,6 +79,12 @@ def validate_package(package):
         raise ValueError('Package includes retired host files')
     required = {'scripts/manage_skills.py', 'skills/stdo-context/SKILL.md',
                 'skills/stdo-executive/SKILL.md', 'skills/stdo-executive/references/EXECUTIVE.md',
+                'skills/stdo-executive/scripts/algorithms/govern.js',
+                'skills/stdo-executive/scripts/executive.json',
+                'skills/stdo-executive/scripts/govern.mjs',
+                'skills/stdo-executive/scripts/graph/envelope.js',
+                'skills/stdo-executive/scripts/kit/first_match.js',
+                'skills/stdo-executive/scripts/package.json',
                 'skills/stdo-context/BINDING.json', 'skills/stdo-context/scripts/provider.py',
                 'specification/composition/DEPENDENCIES.json'}
     if not required <= set(actual):
@@ -183,8 +189,9 @@ def prepared(args):
         body += '\nFor relevant task constraints, code builds, review context, continuation or context refresh, use [Purpose Context](../stdo-context/SKILL.md) and its reusable purpose indexes after native control intake. At SDLC work, QA, finding-triage, repair or acceptance/release decisions, select its declared workflow purpose and adopted default with the actual decision facts; retain the bound outcome, scope, subject and basis. Required source-first review derives expectations before candidate-derived index judgments. Source/method/purpose mismatch and unknown facts remain explicit. Ordinary unrelated work need not construct context.\n'
         body += '\nFor this exact Skills package installation and purpose selection, use [Getting Started](../../' + bundle + '/GETTING_STARTED.md). Frozen native setup instructions retain their original release scope; the current guide locates the independently selected Products.\n'
         body += '\nFor ticketed work or resumption, bind the current ticket or sufficient admitted carrier and actual source/evidence under the selected native TICKETS and ACTIVATION laws. Construct only the next decision context, preserve its declared acquisition bounds, and reconcile invalidated support or unknown effects before dependent work. Record facts/results through the permitted native return route; only the granted Writer updates work state. Private context, a summary or an index is no rival authority and resets no completed work.\n'
+        body += '\nUse the [host and role guide](../../' + bundle + '/GETTING_STARTED.md#how-to-use-stdo). Direct Skills use the native coding agent. Builder is optional and holds live model dispatch.\n'
         if name == 'stdo-work':
-            body += '\nWhen assigned as Executive, use the [shared delivery procedure](../stdo-executive/references/EXECUTIVE.md) on entry, return and resumption.\n'
+            body += '\nWhen assigned as Executive, use the [shared delivery procedure](../stdo-executive/references/EXECUTIVE.md) on entry, return and resumption. Bind the mandate and Executive frame before coordinating. Keep the receiving model unless configured. Choose sufficient effort for this assignment and record why.\n'
         files['skills/' + name + '/SKILL.md'] = (header + body).encode()
     return configuration, files, package_sha
 

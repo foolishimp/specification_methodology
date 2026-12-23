@@ -1,5 +1,9 @@
 # Purpose Context
 
+For the [3.3.5 candidate](RELEASE.md), use the matching Skills adapter in
+either Codex or Claude. Builder is optional. Work from the selected Product
+and current work record. A context result grants no role or execution right.
+
 Purpose Context constructs reusable indexes over selected governing source and
 supplies the constraints needed for an actual purpose. Agents author the meaning;
 one deterministic engine verifies bindings, selects rules and renders/checks the

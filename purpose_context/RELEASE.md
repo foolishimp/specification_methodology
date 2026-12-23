@@ -1,19 +1,23 @@
-# Purpose Context 3.3.4
+# Purpose Context 3.3.5
 
-Purpose Context supplies the reusable indexes and runtime for STDO 3.3.4.
+**Private candidate.** Use the offline candidate inventory and installer.
+Public download instructions apply only after qualification and publication.
+Confirm the Product pin and host entries before relying on installed Skills.
+
+Purpose Context supplies the reusable indexes and runtime for STDO 3.3.5.
 Its Product ID is `urn:stdo:product-definition:purpose-context`.
 
-Use `cohort-release-v3.3.4.json` to identify the Method and both companion
+Use `cohort-release-v3.3.5.json` to identify the Method and both companion
 archives. Verify the record and each archive against the digests from the
-same release before extracting. `stdo-purpose-context-v3.3.4.zip` has one
+same release before extracting. `stdo-purpose-context-v3.3.5.zip` has one
 root, `purpose_context/`. Check its `PUBLIC_MANIFEST.json` against the pin
 in the matching Skills package.
 
 Install the Method with its paired manager using the New Project instructions
 in the Method’s Getting Started guide. Check that the installed manifest
-matches `stdo-v3.3.4-manifest.json` and the Method pin in both catalog
+matches `stdo-v3.3.5-manifest.json` and the Method pin in both catalog
 entries. The SHA-256 digest is
-`cbe6d4cbf4d451dde64eef5cb4ed7bd3e4546fffbc915b2fc5dda01a2ec2d256`.
+`7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4`.
 The release record and qualification evidence are separate from this package.
 
 Both `python-pure-refactor/2` and `sdlc-workflow/1` have separate entries over
@@ -42,7 +46,7 @@ registration is changed by release publication.
 
 The source catalog and source public manifest retain the historical entries.
 The portable 3.3 distribution has its own public manifest and contains only the
-two 3.3.4 entries. `SOURCE_RELATION.json` records the selected source
+two 3.3.5 entries. `SOURCE_RELATION.json` records the selected source
 manifest, member equality, catalog filtering and excluded history. Skills
 release packaging binds that distribution manifest explicitly. Runtime, rule and
 purpose bytes remain equal to their selected source files.

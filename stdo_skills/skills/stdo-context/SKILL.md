@@ -33,3 +33,7 @@ For SDLC work, QA, triage, repair verification, acceptance/release or drift refr
 The native work/review workflow retains authority, intake and handoff ownership. When source-first independent review is required, derive expectations from eligible source before opening candidate-derived indexes or judgments. A supplied context does not transfer another actor's grants or replace the actual task. Check received bytes and preserve source re-entry and the Product's experimental/coverage standing.
 
 Return the selected Product/index/source/purpose identities, actual outputs and checks, unresolved facts and remaining claims. Installing this adapter neither adopts a method for another Product nor establishes automatic host pickup.
+
+For direct work and Builder use the same Product pin and work identity.
+Carry the smallest sufficient evidence into each return. A matched index
+does not establish authority, client limits or a successful launch.

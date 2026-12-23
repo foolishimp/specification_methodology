@@ -1,8 +1,36 @@
 ---
 name: stdo-executive
-description: Start or resume an assigned STDO Executive role, dispatch ready work and handle Worker and QA returns in Codex or Claude.
+description: Start or resume an assigned STDO Executive role, coordinate delivery across Workers, and handle independent QA returns while advancing the active ticket.
 ---
 
-Read and apply [Executive delivery](references/EXECUTIVE.md) on entry,
-on resumption and after each return. Start with your own control intake.
-Leave direct work and independent review in their assigned roles.
+Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
+Apply [Executive delivery](references/EXECUTIVE.md) to the assigned outcome
+now, after each return and when resuming. Use the same procedure in Codex
+and Claude. Leave direct work and independent review in their assigned roles.
+
+For a bounded change assigned directly to a Writer, use `stdo-work`.
+Do not activate an Executive by default. Coordinate through the native Skills
+or use the separate Builder checks when installed. An Executive cannot
+acquire edit, independent review, approval or launch rights by delegation.
+
+## Optional decision check
+
+Use Node 24 or later to run `node scripts/govern.mjs` from this skill directory
+with one JSON question on standard input. For example, the following checks
+a declared interval in active input tokens.
+
+```json
+{"obligation":"token-fit","envelope":{"tier":"routine","effort":"medium","maxInputTokens":131072},"lowerTokens":910,"upperTokens":1050}
+```
+
+A null upper bound means unknown. Exit 2 preserves a refusal, excess or
+unknown. Exit 0 answers only that question. The caller cannot confer a
+launch right. A delegated start requires Builder. The separate private Builder
+withholds real launches because no client proved control of later requests.
+An already running host is outside that guarantee.
+
+The question interface checks supplied data. It rejects caller-supplied
+admission. Only the scoped operator uses a separately retained grant and
+current observations. It checks the selected cost before issue and compares
+the observed effect after it. A contradiction suspends that work through
+recovery. A missing observation leaves consumption outstanding.

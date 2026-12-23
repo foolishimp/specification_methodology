@@ -1,5 +1,9 @@
 # Host bindings
 
+[Start in Codex or Claude](../GETTING_STARTED.md#how-to-use-stdo).
+Both clients can use the native coding route. Builder is an optional,
+separate installation with live model dispatch held.
+
 Codex and Claude share the current [Skills design](../specification/DESIGN.md),
 [adapter](../skills/stdo-context/SKILL.md) and installer. Each `current/` tree owns
 only host presentation. Core workflow meaning
