@@ -108,3 +108,5 @@ triage or decisions, and one next already-authorized action. State stale,
 missing, or unverified evidence. Keep adjacent observations from becoming
 automatic release blockers; when a finding blocks promotion is decided by
 EVALUATION, When a finding blocks promotion.
+
+For startup status, distinguish the verified Product pin from the read-only bootstrap check, Skill receipts and observed client behaviour. A current file alone cannot demonstrate host enforcement.

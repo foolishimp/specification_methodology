@@ -1,14 +1,25 @@
-# STDO 3.3.4
+# STDO 3.3.5
 
 Kind: release note
+
+**Private release candidate.** Use the included offline installer and
+inventory. The public distribution described below requires separate
+qualification and publication. Existing projects stay on their verified pin.
+
+Start with the intended outcome and an explicit role. For coordination,
+establish the mandate, Executive reference frame and context before acting.
+Delegation cannot enlarge a role. Retain the receiving model unless explicitly
+selected. Choose and record sufficient effort for each assignment within
+the model. The separate Builder preview holds live model dispatch. Direct
+Skills remain usable for work within the actor's own grant.
 
 Move a page by hand, then give `stdo retarget` its old and new paths.
 The manager checks links to the page and preserves the original targets
 of links inside it. An unrelated page that stayed put cannot block the
 repair just because its contents match. A conflicting destination still
-stops the whole plan before any write. Standards and frame rules are unchanged.
+stops the whole plan before any write. The project entry now points to the model and effort decision.
 
-The native tag is `specification_methodology/v3.3.4`, profile `stable-v1`.
+The native tag is `specification_methodology/v3.3.5`, profile `stable-v1`.
 Its predecessor and the Method used to build it are
 `specification_methodology/v3.3.3`, native commit
 `1153110f91b5c43f37572524e627c455d3467745`. The construction basis
@@ -103,13 +114,16 @@ See the rule in
 Installation leaves the Product's selected basis intact. For an
 authorized migration, preserve existing work and verify the current
 installed basis. Select the intended source repository and
-`stdo://channels/3.3.4` in the Product's definition. Run
+`stdo://channels/3.3.5` in the Product's definition. Run
 `stdo adopt --definition FILE --dry-run` and check both identities and the
 proposed change. Apply only a reviewed plan, using
 `stdo adopt --definition FILE --accept-plan-sha256 DIGEST` with the
 returned digest. Verify with `stdo status --definition FILE --verify`.
 A changed plan needs a new preview. Preserve the earlier basis and its
 matching installation for unaffected work.
+
+After a pin change, [refresh and check both project entries](../plugins/spec/references/GETTING_STARTED.md#check-project-startup).
+Reinstall the matching Skills and verify their receipts before a fresh session.
 
 Check references under the new basis. For migrations from 3.1.0 consult
 the [heading map](../plugins/spec/references/HEADING_MAP.md). Repair
@@ -125,12 +139,12 @@ The native package contains the standards, declarations,
 the offline runtime. Verify the native manifest, manager wheel, pinned
 constraints and runtime against the supplied inventory. Purpose Context
 and STDO Skills require separate archives bound to this exact cut. The
-seven asset names are `stdo-v3.3.4-manifest.json`,
-`stdo_toolchain-3.3.4-py3-none-any.whl`,
-`stdo-manager-constraints-v3.3.4-python313.txt`,
-`stdo-manager-runtime-v3.3.4-macos-arm64-cp313.zip`,
-`stdo-purpose-context-v3.3.4.zip`, `stdo-skills-v3.3.4.zip` and
-`cohort-release-v3.3.4.json`. Use the release
+seven asset names are `stdo-v3.3.5-manifest.json`,
+`stdo_toolchain-3.3.5-py3-none-any.whl`,
+`stdo-manager-constraints-v3.3.5-python313.txt`,
+`stdo-manager-runtime-v3.3.5-macos-arm64-cp313.zip`,
+`stdo-purpose-context-v3.3.5.zip`, `stdo-skills-v3.3.5.zip` and
+`cohort-release-v3.3.5.json`. Use the release
 record for the exact asset hashes and verification results. Follow
 [Getting Started, New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
 for a new installation from published assets. The selected runtime

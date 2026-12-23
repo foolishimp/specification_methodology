@@ -109,3 +109,5 @@ that decision and its owner as the next step.
 
 Stop when the basis cannot be reconstructed. Do not substitute mutable method
 source, conversation memory, a moving selector, or a nearby Product.
+
+For a project pin, distinguish the verified Method, the managed entries in AGENTS.md and CLAUDE.md, and each installed Skill receipt. Use the project startup check in the installed guide.

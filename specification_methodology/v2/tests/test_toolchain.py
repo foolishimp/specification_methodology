@@ -1573,6 +1573,35 @@ class ProductDefinitionTests(unittest.TestCase):
                 ["v1.0.0-rc.1"],
             )
 
+    def test_bootstrap_check_reads_the_planned_changes_without_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = ReleaseFixture(root)
+            store = Store(root / "store")
+            installed = store.install(str(fixture.repository), "v1.0.0-rc.1")
+            project = root / "project"
+            project.mkdir()
+            definition = project / "stdo_default.json"
+            definition.write_text(json.dumps(definition_document(
+                fixture.repository, installed.uri, installed.manifest_sha256,
+            )), encoding="utf-8")
+            args = _parser().parse_args([
+                "--store", str(root / "store"), "bootstrap", "--definition", str(definition), "--check",
+            ])
+            report, status = run(args)
+            self.assertEqual((status, report["current"]), (1, False))
+            self.assertEqual(list(project.iterdir()), [definition])
+            install_bootstrap(definition, store)
+            report, status = run(args)
+            self.assertEqual((status, report["current"]), (0, True))
+            target = project / "CLAUDE.md"
+            target.write_text(BOOTSTRAP_START + "old" + BOOTSTRAP_END, encoding="utf-8")
+            before = target.read_bytes()
+            report, status = run(args)
+            self.assertEqual((status, report["current"]), (1, False))
+            self.assertEqual(target.read_bytes(), before)
+            self.assertEqual([row["action"] for row in report["targets"]], ["unchanged", "updated"])
+
     def test_bootstrap_is_marker_bounded_and_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

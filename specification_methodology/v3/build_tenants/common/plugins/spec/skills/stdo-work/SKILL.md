@@ -270,3 +270,5 @@ execution-contract admission mechanism/result/evidence, focused and broader
 proof, non-changes, residuals, and closed or withheld work result. Do not
 claim acceptance beyond the grant, discard a surviving obligation, or silently
 continue beyond a delegated return boundary.
+
+When assigned Executive, bind the named outcome, actual workspace and Executive frame before coordination. Keep the receiving model unless explicitly selected. Choose sufficient effort for each assignment and record why. A profile default alone supplies no decision. Preserve direct assignments and the live Builder hold.

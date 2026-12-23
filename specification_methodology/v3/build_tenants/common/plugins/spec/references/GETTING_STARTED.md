@@ -24,6 +24,51 @@ anchor of its earlier release, which keeps no alias, to the heading that the
 gives the order of that work. [New Project](#new-project) is the fixed
 bootstrap for a Product explicitly selecting this release.
 
+## Candidate startup
+
+For the private candidate, use the offline kit's installation guide. The
+public download recipe applies only to a published release with a verified
+cohort record. Keep the selected project basis until an authorised adoption.
+After the pin is selected, [check project startup](#check-project-startup).
+
+Start in the role actually assigned. An Executive checks the principal,
+outcome, workspace, authority, frame and context before coordinating.
+A broader mandate does not add writing, independent review, approval or
+delegation rights. A direct Worker or Reviewer keeps that role. When a
+deterministic check suffices, run it. Otherwise the Executive keeps the
+receiving model unless configured and chooses the least sufficient effort
+within it, subject to explicit constraints. Record why. Reconsider the
+choice on retries and material changes. Live Builder model dispatch is held.
+
+## Check project startup
+
+A verified Product pin and a current host entry are separate results. With
+the selected Product Definition in place, run the following from its folder.
+Use its actual filename in place of `stdo_default.json`.
+
+```sh
+stdo status --definition stdo_default.json --verify
+stdo bootstrap --definition stdo_default.json --dry-run
+stdo bootstrap --definition stdo_default.json
+stdo bootstrap --definition stdo_default.json --check
+```
+
+The third command writes only the targets declared in
+`constitution.agent_bootstrap.targets`, relative to `product.source_project`.
+For both clients declare `./AGENTS.md` and `./CLAUDE.md`. Inspect the plan first.
+The manager copies the common marked block from the verified Method templates.
+It preserves text outside the block and refuses malformed markers. Run the
+read-only check after creation, adoption or recovery. A zero exit means every
+declared block matches. Inspect the returned targets as well. A single declared
+host cannot establish coverage of both. A changed or absent block needs repair.
+A missing basis needs verification or sync. An interrupted multi-file write
+may leave only one file current. Check again before relying on it.
+
+Keep local instructions and role assignments outside the block. Open a fresh
+client in the selected project and verify its intended Skill separately.
+Installing tools, setting the pin and checking files do not grant an Executive
+role or establish that a client has loaded the entry.
+
 ## Contents
 
 - [The Operating Loop](#the-operating-loop)
@@ -805,6 +850,7 @@ stdo sync --definition stdo_default.json
 stdo status --definition stdo_default.json --verify
 stdo bootstrap --definition stdo_default.json --dry-run
 stdo bootstrap --definition stdo_default.json
+stdo bootstrap --definition stdo_default.json --check
 stdo record-names --definition stdo_default.json --write
 stdo check-references --definition stdo_default.json
 ```

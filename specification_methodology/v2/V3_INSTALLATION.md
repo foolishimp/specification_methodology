@@ -1,5 +1,10 @@
 # Installing standalone V3 packages
 
+**Using the 3.3.5 candidate manager with a v3 Product.** Use the
+[project startup check](README.md#check-project-startup) with the exact
+definition and matched manager. Earlier release examples below retain their
+own versions.
+
 Use the released `stdo-toolchain 0.1.6` wheel for stable-v1 releases such as
 `v3.0.2`. Manager 0.1.5 supports standalone V3 RC packages but rejects stable
 cuts. Its source location does not limit the method version it can install.

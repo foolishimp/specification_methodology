@@ -1,5 +1,10 @@
 # Standards Templates
 
+**Starting a project with the candidate.** Select the Product Definition,
+verify its pinned Method and [check the project entries](../../plugins/spec/references/GETTING_STARTED.md#check-project-startup)
+for Codex and Claude. Keep work, coordination and independent review in
+their assigned roles. Builder is separate and live model dispatch is held.
+
 This directory holds starter templates for shared specification surfaces and
 agent bootstrap surfaces.
 

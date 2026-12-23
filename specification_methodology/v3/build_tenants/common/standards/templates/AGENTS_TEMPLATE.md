@@ -14,6 +14,14 @@ Before constitutional work:
 7. Fail closed when the Product Definition, frame basis, subject, authority, or activation is missing, ambiguous, stale, or outside the governed scope.
 8. After an edit to the Product's pages, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`; commit when the check reports no breach.
 
+For an assigned Executive, establish the mandate, actual workspace and
+reference frame before constructing context and checking admission. Coordinate
+only within that frame. Use the installed STDO Executive procedure when
+available. Prefer a sufficient deterministic check. Keep the receiving model
+unless explicitly selected. Choose and record sufficient effort for each
+assignment within the model, subject to explicit constraints. A profile default
+alone does not select effort. Preserve direct Worker and Reviewer assignments.
+
 Mutable methodology source, another installed version, a cache entry, and this
 bootstrap cannot replace the exact basis selected by the Product Definition.
 A prompt, summary, symbolic map, or prior result may route attention but cannot

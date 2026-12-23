@@ -147,7 +147,12 @@ def _parser() -> argparse.ArgumentParser:
         help="Install or refresh stable STDO markers in declared agent files",
     )
     bootstrap.add_argument("--definition", type=Path, required=True)
-    bootstrap.add_argument("--dry-run", action="store_true")
+    bootstrap_mode = bootstrap.add_mutually_exclusive_group()
+    bootstrap_mode.add_argument("--dry-run", action="store_true")
+    bootstrap_mode.add_argument(
+        "--check", action="store_true",
+        help="Read only. Exit 1 if any declared agent file needs its pinned block.",
+    )
 
     check = subparsers.add_parser(
         "check-references",
@@ -511,14 +516,18 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
         )
         return report, 0 if report["ready"] else 1
     if arguments.command == "bootstrap":
-        return (
-            install_bootstrap(
-                arguments.definition,
-                store,
-                dry_run=arguments.dry_run,
-            ),
-            0,
+        report = install_bootstrap(
+            arguments.definition, store, dry_run=arguments.dry_run or arguments.check,
         )
+        if arguments.check:
+            # Inspect the exact plan that apply would use. A pin alone says
+            # nothing about the content of the declared files.
+            targets = report["targets"]
+            report["current"] = bool(targets) and all(
+                target["action"] == "unchanged" for target in targets
+            )
+            return report, 0 if report["current"] else 1
+        return report, 0
     if arguments.command == "fleet":
         return _run_fleet(arguments, store)
     raise StdoError(f"Unsupported command: {arguments.command}")

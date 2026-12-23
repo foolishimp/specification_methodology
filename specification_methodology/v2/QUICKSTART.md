@@ -1,5 +1,10 @@
 # STDO Project Quickstart
 
+**Using the 3.3.5 candidate manager with a v3 Product.** Use the
+[project startup check](README.md#check-project-startup) with the exact
+definition and matched manager. Earlier release examples below retain their
+own versions.
+
 This guide adds STDO governance to an existing project without changing that
 project's folder structure. The result is one Product Definition Overlay that
 selects an exact immutable STDO release, locates the project's existing `WHAT`

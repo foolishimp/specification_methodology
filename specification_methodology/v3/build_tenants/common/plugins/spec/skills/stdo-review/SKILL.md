@@ -166,3 +166,5 @@ without exposing withheld evidence in the surrounding summary.
 Return to the coordination the applicable configuration selects: the
 Executive when the Project Reference-Frame Basis adopts that frame;
 otherwise the Product-owned decision authority. Stop.
+
+For startup claims, separate the pinned Method, current managed blocks, Skill installation and observed execution. Preserve the review role. A broader mandate grants no additional review or repair authority.

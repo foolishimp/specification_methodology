@@ -1,5 +1,10 @@
 # specification_methodology
 
+**Using the 3.3.5 candidate manager with a v3 Product.** Use the
+[project startup check](README.md#check-project-startup) with the exact
+definition and matched manager. Earlier release examples below retain their
+own versions.
+
 Authoring source repository for the shared specification methodology.
 
 New to STDO? Read [Using STDO](plugins/spec/references/GETTING_STARTED.md) for
@@ -214,3 +219,32 @@ Pre-constitutional work under development lives under `strategy/`. Those
 artifacts are explicitly not-yet-ratified and graduate to `specification/`
 only when re-authored as constitutional material. See `strategy/README.md`
 for the authority boundary and graduation path.
+
+## Check project startup
+
+A verified Product pin and a current host entry are separate results. With
+the selected Product Definition in place, run the following from its folder.
+Use its actual filename in place of `stdo_default.json`.
+
+```sh
+stdo status --definition stdo_default.json --verify
+stdo bootstrap --definition stdo_default.json --dry-run
+stdo bootstrap --definition stdo_default.json
+stdo bootstrap --definition stdo_default.json --check
+```
+
+The third command writes only the targets declared in
+`constitution.agent_bootstrap.targets`, relative to `product.source_project`.
+For both clients declare `./AGENTS.md` and `./CLAUDE.md`. Inspect the plan first.
+The manager copies the common marked block from the verified Method templates.
+It preserves text outside the block and refuses malformed markers. Run the
+read-only check after creation, adoption or recovery. A zero exit means every
+declared block matches. Inspect the returned targets as well. A single declared
+host cannot establish coverage of both. A changed or absent block needs repair.
+A missing basis needs verification or sync. An interrupted multi-file write
+may leave only one file current. Check again before relying on it.
+
+Keep local instructions and role assignments outside the block. Open a fresh
+client in the selected project and verify its intended Skill separately.
+Installing tools, setting the pin and checking files do not grant an Executive
+role or establish that a client has loaded the entry.

@@ -846,3 +846,11 @@ prefix, repository-root and standards-subtree identities, project-relative
 logical members, and refusal of absent or ambiguous layouts. A second dogfood
 boundary binds the source Product Definition to the exact installed public RC4
 builder basis.
+
+## Read back a pinned startup block
+
+`bootstrap --check` computes the existing bootstrap plan without applying it.
+An empty target list or any planned change prevents a success result. Invalid
+inputs retain the planner's refusal. This check covers the declared target
+files and the verified basis selected by the definition. It never infers host
+discovery, changes a selector or approves a role.
