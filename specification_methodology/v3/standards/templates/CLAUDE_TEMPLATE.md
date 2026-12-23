@@ -1,21 +1,11 @@
 <!-- STDO_BOOTSTRAP_START -->
 ## STDO Bootstrap
 
-This scope is routed by an STDO Product Definition Overlay.
-
-Before constitutional work:
-
-1. Resolve the applicable `stdo_<label>.json` for the requested Product scope.
-2. Use `constitution.stdo.basis`, not its mutable selector, as the operative basis.
-3. Resolve and verify that exact installed release through the STDO toolchain manager.
-4. Load the Product Definition's declared bootstrap entrypoint, then exact owning standards as needed; when your packet names the frame to adopt on an exact basis its assigning authority verified, adopt that frame instead of the entrypoint, unless the procedure that governs your work requires the entrypoint, as SPEC_METHOD, Procedures does when bootstrapping a project or repricing a requirement surface.
-5. Resolve the applicable accepted Project Reference-Frame Basis or its declared composition.
-6. Bind the exact outcome, basis and existing work grant. Use direct Writer entry when the accepted frame configuration permits it and one capable context suffices; use Executive or the declared project equivalent for material coordination. Activate only applicable dependency-ready evaluations, preserving unknown applicability and required independence. Executive does not mutate files or Git; a separate Writer activation binds those effects.
-7. Fail closed when the Product Definition, frame basis, subject, authority, or activation is missing, ambiguous, stale, or outside the governed scope.
-8. After an edit to the Product's pages, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`; commit when the check reports no breach.
-
-Mutable methodology source, another installed version, a cache entry, and this
-bootstrap cannot replace the exact basis selected by the Product Definition.
-A prompt, summary, symbolic map, or prior result may route attention but cannot
-replace current source authority or a closed frame result.
+1. Resolve the applicable `stdo_<label>.json` for this Product. Verify the exact installed `constitution.stdo.basis` through the STDO manager. A selector, mutable source, cached result or this entry cannot replace it.
+2. Load the declared bootstrap entrypoint and owning standards. If a packet names a frame on an exact basis verified by its assigning authority, adopt it instead of the entrypoint unless the governing procedure requires the entrypoint, including project bootstrap and requirement repricing under SPEC_METHOD.
+3. Resolve the accepted Project Reference-Frame Basis or composition. Bind the outcome, actual workspace and existing grant. Construct context and check admission. Stop if a required fact, role or authority is missing, ambiguous, stale or out of scope.
+4. Use native STDO Skills directly when the assigned role suffices. Builder is optional. Preserve direct Writer and Reviewer assignments. Activate only applicable, dependency-ready evaluations. Keep unknown applicability explicit and preserve required independence.
+5. For material coordination use the assigned Executive or project equivalent. Follow the Executive procedure on entry, return and resumption. Delegated authority does not expand the role. A separately granted Writer performs file and Git changes.
+6. Prefer a sufficient deterministic check. Keep the client's model unless explicitly configured. Choose and record sufficient effort within the model per assignment, subject to explicit constraints. Profile effort alone supplies no decision.
+7. After editing the Product's pages run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`. Commit only within the grant and with no breach.
 <!-- STDO_BOOTSTRAP_END -->

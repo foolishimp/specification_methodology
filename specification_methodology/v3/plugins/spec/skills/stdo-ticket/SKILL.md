@@ -146,3 +146,5 @@ point, scope, target truth, closure law, non-closure conditions, proof surface,
 derived execution-contract state and evidence, and next decision. Do not edit
 requirements, design, code, or tests unless the user separately authorizes
 execution.
+
+For a new assignment, retain the outcome, role, constraints and evidence. For coordination record the selected effort and reason separately from any explicit model requirement.

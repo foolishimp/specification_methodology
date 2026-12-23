@@ -13,3 +13,5 @@ Read and follow
 Claude invocation is `/spec:refresh`. This adapter adds no procedure or
 authority and remains manual-only because a full registry entry materially
 expands context.
+
+A manual refresh does not adopt a Method or update project entries. Use the project startup check in the installed guide after an authorised pin change.

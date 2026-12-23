@@ -1,5 +1,12 @@
 # Read and use STDO
 
+[**How to use STDO**](../../plugins/spec/references/GETTING_STARTED.md#how-to-use-stdo)
+
+**Starting a project with the candidate.** Select the Product Definition,
+verify its pinned Method and [check the project entries](../../plugins/spec/references/GETTING_STARTED.md#check-project-startup)
+for Codex and Claude. Keep work, coordination and independent review in
+their assigned roles. Builder is separate and live model dispatch is held.
+
 The [installed reading page](index.html) routes the native method of the
 exact installed cut, which the [release note](../../release/release-note.md) names. Start with [the method index](../README.md) or
 [Getting Started](../../plugins/spec/references/GETTING_STARTED.md).

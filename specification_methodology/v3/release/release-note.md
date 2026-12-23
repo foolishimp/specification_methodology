@@ -1,84 +1,93 @@
-# STDO 3.3.3
+# STDO 3.3.5
 
 Kind: release note
 
-The manager checks more evidence before rewriting a moved page's
-relative links. It can stop a move that would silently redirect a link,
-including after a second move, a prose edit or a partial restore.
+**Private release candidate.** Use the included offline installer and
+inventory. Public distribution requires separate
+qualification and publication. Existing projects stay on their verified pin.
 
-The native tag is `specification_methodology/v3.3.3`, profile `stable-v1`.
+[Start in Codex or Claude](../plugins/spec/references/GETTING_STARTED.md#how-to-use-stdo) with the intended outcome and an explicit role. For coordination,
+establish the mandate, Executive reference frame and context before acting.
+Delegation cannot enlarge a role. Retain the receiving model unless explicitly
+selected. Choose and record sufficient effort for each assignment within
+the model. The separate Builder preview holds live model dispatch. Direct
+Skills remain usable for work within the actor's own grant.
+
+Move a page by hand, then give `stdo retarget` its old and new paths.
+The manager checks links to the page and preserves the original targets
+of links inside it. An unrelated page that stayed put cannot block the
+repair just because its contents match. A conflicting destination still
+stops the whole plan before any write. The project entry now points to the model and effort decision.
+
+The native tag is `specification_methodology/v3.3.5`, profile `stable-v1`.
 Its predecessor and the Method used to build it are
-`specification_methodology/v3.3.2`, native commit
-`4214b0ff9d992ad54a66c28c53e71756e462e8f9`. The construction basis
+`specification_methodology/v3.3.3`, native commit
+`1153110f91b5c43f37572524e627c455d3467745`. The construction basis
 does not select a version for an existing Product. Verify the installed
 manifest against the exact release assets before adopting this cut.
 
 ## Preview a page move
 
-**Check every destination before writing, especially after a restore.**
-In 3.3.2 a restored names record and its matching receipt could let a
-second repair adjust a link twice. This manager checks the original and
-receiving pages, including committed and staged evidence where available.
-A page staged at the new location can still contain its original links.
-An ordinary unambiguous move needs the current names record with the
-original links. It needs no receipt. An optional
-`--from-record` must match the old page's entry and cannot establish
-freshness or settle a target conflict.
+**Already moved the page with a current names record?** Keep the record
+as it was before the move. Preview the move with `stdo retarget`.
+Use one writer, save your edits and substitute the definition filename
+and actual paths for FILE, OLD and NEW.
 
-If the link can refer to another file in Git, the manager can hold the
-whole plan. It compares the paths and objects Git records, including
-different spellings of accented names. When both endpoints are missing
-in a snapshot, it can also find the same link on a missing tracked
-Markdown page despite edits to other text. Review the earlier targets
-listed in `prior_targets` and inspect the actual files before deciding.
+1. If the record needs updating, run `stdo record-names --definition FILE --write`
+   while the page is still in place.
+2. Check callers with `stdo check-references --definition FILE --cited OLD`.
+   Move the page by hand.
+3. Preview with `stdo retarget --definition FILE OLD NEW`. Check every
+   change and kept link. If the plan is clear and inputs still match, run
+   `stdo retarget --definition FILE OLD NEW --write`.
+4. Inspect the files and run `stdo check-references --definition FILE`.
+   Even a link to the wrong document can pass the reference check. Open
+   each destination to verify it.
 
-For a plain move already committed, preview it in a full clone. An
-unchanged page moved alone in the latest commit can be recognised when
-the parent, matching names record and intended target remain available.
-A shallow clone, a changed link or a conflicting target can require a
-manual correction. These checks cover selected Git snapshots. They
-cannot recover every earlier version or infer the author's choice.
+A heading can move on its own. Omit NEW when each cited anchor has
+exactly one other page that now holds it.
 
-If a partial restore erases all evidence of an
-uncommitted choice and its target disappears, the files can look exactly
-like a first move. The manager follows the unique committed relationship.
-In preview and write, including JSON, it warns beside each rebased link
-that lost uncommitted intent cannot be recovered. Even a link to the
-wrong document can pass the reference check. Compare the paths with the
-originals and any saved edits. If unsure, stop and consult the author.
+For example, move `sub/fee.md` to `fee.md`. A caller beside the new page
+should now link to `fee.md`. On a clear move, `x.md` inside the page
+still names `sub/x.md` even when that file is missing. Restore it if
+needed. The new page can be untracked. An ordinary move needs no Git
+history or receipt. An optional `--from-record` must match the old
+entry and cannot settle a conflict.
 
-Use one writer. Back up local edits and keep pages and names record
-together. Before moving a page, run `stdo record-names --definition FILE
---write` and `stdo check-references --definition FILE --cited OLD`.
-After moving it, preview `stdo retarget --definition FILE OLD NEW`.
-Review changes and kept links, then repeat with `--write` only on a
-clear plan with unchanged inputs. Inspect the resulting files and run
-`stdo check-references --definition FILE`. Replace FILE, OLD and NEW with
-the definition filename and actual paths.
+Already committed the move? Preview in a full clone. The manager needs
+evidence of a plain transfer and no conflicting target. Further edits
+or a missing parent can require hand repair.
+
+**After a partial restore, compare the preview with saved edits.** A
+restore can erase every trace of a different choice. If the result
+looks like a plain move, the manager preserves the unique committed
+relationship. Preview and write, including JSON, warn beside each
+rebased link that lost uncommitted intent cannot be recovered.
 
 ## Resolve a held plan
 
-A conflict or uncertain companion move holds the entire plan, including
-otherwise clear edits. The hold exits 2 and writes nothing. A write fault
-can also exit 2. Inspect the recovery report and files before retrying.
-Exit 1 can leave edits with work outstanding.
+An ambiguity hold exits 2 and writes nothing. Compare the reported line
+with the original, working, staged and committed copies where available.
+If you staged `fee.md` before moving it again to `other/fee.md`, the
+link `x.md` could mean `sub/x.md`, `x.md` or `other/x.md`. Check every
+path shown, including `prior_targets`. For a section, inspect the page
+it left. For a folder, look for tracked files inside it. The manager
+checks selected changes and cannot reconstruct every earlier version.
 
-Compare both paths on the reported line and inspect the committed,
-staged and working copies. A matching heading alone cannot establish
-a joint move. Restore any missing target still intended. Correct outgoing
-and incoming links by hand, including any unintended link to the moved
-page itself. For every old path confirmed retired, add one `--drop PATH`
-to the same `stdo record-names --definition FILE --write` command.
-Review the record and check references again. The printed example
-covers one retirement.
+A matching heading alone cannot prove a joint move. Repair interlinked
+pages one at a time where possible. One repair can retire a name needed
+by the next. If a plan holds, confirm the intended targets, restore any
+missing files and correct incoming and outgoing links by hand. Add one
+`--drop PATH` per confirmed retirement to the same
+`stdo record-names --definition FILE --write` command. Inspect the record
+and run the check again.
 
-A folder command changes citations of the folder itself. A folder gets
-no receipt. Omit `--from-record` and handle its pages separately.
-Page order could break a sibling link in 3.3.2. For pages that cite one
-another, the first repair can retire a name needed by the second.
-Where possible, move and repair one page at a time. If both moved and
-the second repair holds, finish by hand. Check every destination even
-when a command succeeds.
+A folder command handles citations of the folder itself. Omit
+`--from-record` and handle its pages separately. Rooted links stay
+rooted during relative link repair. Correct reported ones by hand.
+
+Exit 1 can leave edits with work outstanding. A write fault can also
+exit 2. Inspect the recovery report and files before retrying.
 
 See the rule in
 [PRODUCT_DEFINITION, Citers, names record and moves](../standards/PRODUCT_DEFINITION.md#citers-names-record-and-moves).
@@ -105,13 +114,16 @@ See the rule in
 Installation leaves the Product's selected basis intact. For an
 authorized migration, preserve existing work and verify the current
 installed basis. Select the intended source repository and
-`stdo://channels/3.3.3` in the Product's definition. Run
+`stdo://channels/3.3.5` in the Product's definition. Run
 `stdo adopt --definition FILE --dry-run` and check both identities and the
 proposed change. Apply only a reviewed plan, using
 `stdo adopt --definition FILE --accept-plan-sha256 DIGEST` with the
 returned digest. Verify with `stdo status --definition FILE --verify`.
 A changed plan needs a new preview. Preserve the earlier basis and its
 matching installation for unaffected work.
+
+After a pin change, [refresh and check both project entries](../plugins/spec/references/GETTING_STARTED.md#check-project-startup).
+Reinstall the matching Skills and verify their receipts before a fresh session.
 
 Check references under the new basis. For migrations from 3.1.0 consult
 the [heading map](../plugins/spec/references/HEADING_MAP.md). Repair
@@ -127,12 +139,12 @@ The native package contains the standards, declarations,
 the offline runtime. Verify the native manifest, manager wheel, pinned
 constraints and runtime against the supplied inventory. Purpose Context
 and STDO Skills require separate archives bound to this exact cut. The
-seven asset names are `stdo-v3.3.3-manifest.json`,
-`stdo_toolchain-3.3.3-py3-none-any.whl`,
-`stdo-manager-constraints-v3.3.3-python313.txt`,
-`stdo-manager-runtime-v3.3.3-macos-arm64-cp313.zip`,
-`stdo-purpose-context-v3.3.3.zip`, `stdo-skills-v3.3.3.zip` and
-`cohort-release-v3.3.3.json`. Use the release
+seven asset names are `stdo-v3.3.5-manifest.json`,
+`stdo_toolchain-3.3.5-py3-none-any.whl`,
+`stdo-manager-constraints-v3.3.5-python313.txt`,
+`stdo-manager-runtime-v3.3.5-macos-arm64-cp313.zip`,
+`stdo-purpose-context-v3.3.5.zip`, `stdo-skills-v3.3.5.zip` and
+`cohort-release-v3.3.5.json`. Use the release
 record for the exact asset hashes and verification results. Follow
 [Getting Started, New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
 for a new installation from published assets. The selected runtime

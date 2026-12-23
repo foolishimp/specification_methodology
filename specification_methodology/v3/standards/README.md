@@ -1,5 +1,12 @@
 # README
 
+[**How to use STDO**](../plugins/spec/references/GETTING_STARTED.md#how-to-use-stdo)
+
+**Starting a project with the candidate.** Select the Product Definition,
+verify its pinned Method and [check the project entries](../plugins/spec/references/GETTING_STARTED.md#check-project-startup)
+for Codex and Claude. Keep work, coordination and independent review in
+their assigned roles. Builder is separate and live model dispatch is held.
+
 This specification methodology is for construction and evaluation by
 actors with finite context, attention, time and capability. Its core
 statement: interpret a scoped subject; select a purpose and governing
