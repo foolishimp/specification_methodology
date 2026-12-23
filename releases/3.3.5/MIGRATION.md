@@ -64,8 +64,10 @@ with a guessed pin.
   This checks only declared targets. It cannot detect a client ignoring them.
 - The helper preflights both selected hosts before writing. Writes across
   files and clients are separate. After an interruption, inspect files and
-  receipts before retrying. Existing Skills or edited installations need
-  explicit reconciliation. Use the original installer and trusted receipt
+  receipts before retrying. An unchanged installation is verified and
+  reused. A collision, drift or missing receipt requires reconciliation.
+  For startup drift, inspect and apply the bootstrap plan above.
+  Use the original installer and trusted receipt
   for removal. Never delete someone else's host directory to make space.
 - Keep the receipt digests outside the project. Use the guide in
   `products/stdo_skills/scripts/INSTALLATION.md` to verify or remove

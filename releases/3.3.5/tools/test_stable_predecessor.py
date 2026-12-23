@@ -58,7 +58,7 @@ class NativePredecessor(unittest.TestCase):
         expected=[prior['predecessor_cohort'], *prior['earlier_published_cuts']]
         self.assertEqual(identity(CONF).earlier,tuple(expected))
         for invalid in ('3.3.02','3.3','3.3.3','3.3.4','3.3.5','3.3.2','3.3.2-rc.1',
-                        '3.3.1','3.1.0-rc.3','3.0.0-rc.0','3.3.3-rc.1','3.3.4-rc.1',None,[]):
+                        '3.3.1','3.1.0-rc.3','3.0.0-rc.0','3.3.3-rc.1',HERE.parent.name+'-rc.1',None,[]):
             with self.subTest(invalid=invalid), self.assertRaises(rb.BasisRefusal):
                 identity({**CONF,'earlier_published_cuts':[invalid,*expected]})
 

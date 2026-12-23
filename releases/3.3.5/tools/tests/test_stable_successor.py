@@ -14,7 +14,7 @@ spec.loader.exec_module(rt)
 class StablePredecessor(unittest.TestCase):
     def setUp(self):
         self.selection = json.loads((TOOLS.parent / 'COHORT_INPUTS.json').read_bytes())
-        self.identity = rt.rb.release_identity(self.selection, '3.3.4')
+        self.identity = rt.rb.release_identity(self.selection, TOOLS.parent.name)
         self.remote = dict(line.split() for line in
                            (TOOLS / 'tests' / 'protected-3.3.3.txt').read_text().splitlines())
 
@@ -63,9 +63,9 @@ class StablePredecessor(unittest.TestCase):
         rt.line_conditions(self.remote, self.identity, prepare=True)
         self.assertEqual(self.identity.ref_count(), 4)
         for ns in self.identity.namespaces:
-            ref = f'refs/tags/{ns}/v3.3.4'
+            ref = f'refs/tags/{ns}/v{TOOLS.parent.name}'
             self.assertEqual(rt.destinations(self.identity, ns), {'cut': ref})
-            for collision in [ref, ref + '-rc.1', 'refs/tags/v3.3.4', f'refs/heads/rc/{ns}/3.3.4']:
+            for collision in [ref, ref + '-rc.1', f'refs/tags/v{TOOLS.parent.name}', f'refs/heads/rc/{ns}/{TOOLS.parent.name}']:
                 with self.subTest(collision), self.assertRaises(rt.Refused):
                     rt.line_conditions({**self.remote, collision: 'e' * 40}, self.identity, prepare=True)
 

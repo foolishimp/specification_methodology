@@ -52,10 +52,18 @@ later sync. See MIGRATION.md in the download before changing any pin.
 From your project, run the same plan with your real definition filename.
 Read the project directory, proposed bootstrap targets and planned Skills.
 If correct, run install with the same arguments. Open a fresh host there.
-For custom layouts and existing Skill installations, use the individual
-commands in the installed Skills installation guide. Preserve existing
-receipts and local edits. This helper refuses collisions. It does not
-provide an in-place upgrade, change host settings or guarantee discovery.
+A plan previews the startup blocks. An install reports any changes it
+applied and checks the result. Repeat either command on an unchanged
+project to verify the installed hosts without rewriting their files. The
+helper derives the expected receipt in a temporary folder using the same
+package and definition. A matching host can stay in place while you add
+the other one. Keep the original receipt digests for independent checks.
+
+For custom layouts use the individual commands in the installed Skills
+installation guide. Foreign files, changed installations and incomplete
+receipts stop setup. Preserve local edits and reconcile the affected host.
+This helper cannot upgrade in place, change host settings or guarantee
+discovery.
 
 A pin selects the Method. The marked blocks route startup. The Skills
 provide procedures. None grants authority. A broader human mandate leaves

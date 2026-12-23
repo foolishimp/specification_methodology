@@ -27,9 +27,9 @@ git -C "$project" commit -q --allow-empty -m "Start example"
 Setup writes the Builder instructions and Product Definition. The separate
 project step preserves those instructions and adds the pinned Method block
 and Skills. Check that setup reports an installed, verified Method before
-continuing. The CLI may print a generic suggestion to run. **Stop after
-inspection.** Live model sessions are held. A refusal does not finish a
-ticket. For an ordinary change use the native Skills under an appropriate
+continuing. **Stop after inspection.** The preview offers setup, ticket and
+show. Live model dispatch is disabled. A request to run stops before any
+Git commit or ticket transition. The ticket remains in the backlog. For an ordinary change use the native Skills under an appropriate
 work grant and record what actually ran.
 
 The launcher does not install the earlier operator test harness. Its
