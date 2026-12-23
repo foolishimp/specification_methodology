@@ -82,22 +82,25 @@ On the [G7 canvas](http://127.0.0.1:4184/#canvas), use **Algorithms** and **Comp
 
 In **App Builder**, choose **Run & save** for the original scenario. Choose **Fork scenario**, record a hypothesis and change the cutoff. Save B, then **Reopen A**. **Runs** keeps both for comparison. To explore models by layer instead, choose **3D stack**.
 
-## Explore alongside Max
+## Explore alongside a conversation
+<a id="explore-alongside-max"></a>
 
 Start the [MCP interchange service](build_tenants/main/code/executive/README.md#pair-with-a-conversation) from a local stdio host. Ask it to open Multiverse. **Projects** opens in an MCP Apps panel or through a private browser link. The same app includes World Builder, App Builder, project investigations and application reviews. The conversation stays with its host. Open `dist/sidecar.html` for the local version without a connection.
 
-**Try the project canvas.** Choose **The build chain**, then **Connect to Max** and **Share selection**. Ask “Explain this.” Follow **depends on** to **Move one step** and change the zoom. The answer should still identify **Can replay change a saved project?** via **Observe storage**. Say “Show me” or choose **Follow** and then **Back**. Check the zoom, focus and item. Repeat with **Oil and power**, from **Application structure** via **Ledger proposal** to **Available stock**. Use a fresh link between projects.
+**Try the project canvas.** Choose **The build chain**, then **Connect to conversation** and **Share selection**. Ask “Explain this.” Follow **depends on** to **Move one step** and change the zoom. The answer should still identify **Can replay change a saved project?** via **Observe storage**. Say “Show me” or choose **Follow** and then **Back**. Check the zoom, focus and item. Repeat with **Oil and power**, from **Application structure** via **Ledger proposal** to **Available stock**. Use a fresh link between projects.
 
 **Inspect the computation.** Open **Sidecar calculus** from Projects. Start at **Local Follow** and press Back to compare **Show me**. Select **What can the two surfaces share?** under Kept. Follow the pattern comparison to the existing operations. The [study](examples/sidecar-calculus/README.md) explains the compression, counterexamples and limits.
 
 **Try an application review.**
 
-1. Ask Max to open Multiverse. Follow the private link and open [Multiverse and oil](examples/self-evolution/challenge-project.json). Choose **Trace**, then **One record, two origins** → **Follow the layers** → **Ledger proposal**.
+1. Ask your assistant to open Multiverse. In the panel or private browser link, open [Multiverse and oil](examples/self-evolution/challenge-project.json). Choose **Trace**, then **One record, two origins** → **Follow the layers** → **Ledger proposal**.
 2. Choose **Share selection**. Ask “Explain this.” Go **Back** twice and reach **Ledger proposal** through **Go straight there**. Look for the original route on the evidence notice.
 3. Say “Show me” or choose **Follow**. Check the Finance team's distinction between a proposal and a posting. Press **Back** once.
 4. Close Trace. Switch applications to **Oil and power**. In **Review adjustments**, trace **Agree a credit**, share it, then go **Back** and inspect **Ledger proposal**. Follow the reply to see what a missed deadline can trigger. Return and **Disconnect**.
 
-Max sees the shared item, its evidence and the exact visit identifiers. Further browsing, drafts and navigation logs stay in the tab. Withdrawal ends the share. The host may retain material it already received. A scripted MCP client has exercised the local candidate. A live Max session and an uncoached modeller still need to try it.
+The assistant sees the shared item, its evidence and the exact visit identifiers. Further browsing, drafts and navigation logs stay in the tab. Withdrawal ends the share. The host may retain material it already received. A scripted MCP client has exercised the local candidate. A live session with an uncoached modeller remains open.
+
+**Keep your own place.** For application reviews, use **Trace → Save place → Remember here**. Reopen the same file and choose **Resume**. To return across restarts, use the [dedicated browser address](build_tenants/main/code/executive/README.md#resume-a-private-trace) in your own profile. A panel, file page or temporary address keeps a place only until that page closes or reloads. **Forget place** leaves the project intact. Reconnect and share again to discuss a record.
 
 ## Run the checks
 <a id="create-one-local-test-ticket"></a>

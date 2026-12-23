@@ -7,11 +7,11 @@ type Recent=Pick<Verified,'source'|'sha'>
 export type Job={kind:'bind',key:string,sha:string}|{kind:'pick',startIn?:FileSystemFileHandle}
   |{kind:'read',source:Source,expected?:string}
   |{kind:'pair',key:string,project:Verified}
-export type Desk={current?:Verified,recent?:Recent,key?:string,job?:Job,candidate?:Verified,
+export type Desk={current?:Verified,recent?:Recent,key?:string,job?:Job,candidate?:Verified,forgetting?:boolean,forgotten?:boolean,
   managing?:boolean,error?:string,basic?:boolean}
 export type Result={type:'picked',source?:Source}|{type:'verified',project:Verified}
   |{type:'paired',token:string}|{type:'failure',reason:string,mismatch?:boolean}
-export type Intent={type:'browse'|'reopen'|'forget'|'manage'|'cancel'|'accept'|'close'|'connect'}
+export type Intent={type:'browse'|'reopen'|'requestForget'|'forget'|'manage'|'cancel'|'accept'|'close'|'connect'}
   |{type:'open',source:Source}|{type:'invite',key:string}|{type:'bind',sha:string}|{type:'reset',reason?:string}
 type Change={state:Desk,session?:{token?:string}}
 
@@ -30,16 +30,18 @@ export function launch(s:Desk,m:Intent|(Result & {job:Job})):Change{
   if(m.type==='reset')return {state:{basic:s.basic,recent:s.recent,error:m.reason,
     key:m.reason||s.job?.kind==='bind'||s.job?.kind==='pair'?undefined:s.key},session:{}}
   if('job' in m ? m.job!==s.job : !!s.job)return same
-  const {job,candidate,error,managing,...base}=s
+  const {job,candidate,error,managing,forgetting,forgotten,...base}=s
   const clean={...base,managing}
   const run=(next:Job)=>({state:{...clean,job:next}})
   switch(m.type){
     case 'bind':return s.key&&!s.current?run({kind:'bind',sha:m.sha,key:s.key}):same
     case 'invite':return {state:{...s,key:m.key,error:undefined}}
     case 'manage':return s.current?{state:{...base,managing:true}}:same
-    case 'cancel':return {state:base}
+    case 'cancel':return {state:forgetting?{...s,forgetting:false}:base}
     case 'close':return managing?{state:{recent:s.recent,basic:s.basic},session:{}}:same
-    case 'forget':return s.current?same:{state:{...base,recent:undefined}}
+    case 'requestForget':return !s.current&&s.recent?{state:{...s,forgetting:true}}:same
+    case 'forget':return !s.current&&s.recent&&forgetting?
+      {state:{...base,recent:undefined,forgotten:true}}:same
     case 'browse':{
       if(s.current&&!managing)return same
       const last=s.recent?.source

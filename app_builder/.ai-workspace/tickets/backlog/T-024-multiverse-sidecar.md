@@ -7,7 +7,7 @@
 | type | feature |
 | ticket_category | ordinary |
 | status | backlog |
-| goal | Talk to Max while exploring a live Multiverse canvas beside it. |
+| goal | Talk to an assistant in the host of my choice while exploring a live Multiverse canvas beside it. |
 | change_intent | Share a selection with the Executive and see the evidence in the same canvas while retaining control of my view. |
 | change_class | `requirement_reprice` |
 | re_entry_point | [Interaction guarantees](../../../specification/requirements/UX.md) · REQ-UX-001 to REQ-UX-004 |
@@ -17,11 +17,31 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T22:56:26+11:00 |
 | created_at | 2026-12-22T22:56:26+11:00 |
-| updated_at | 2026-12-23T15:50:00+11:00 |
+| updated_at | 2026-12-23T16:38:00+11:00 |
 
 First integration milestone for the Multiverse 1.0 Minimum Lovable Product. The new requirement is to keep a live exchange tied to its original subject while the modeller explores elsewhere. [Phase 1](../../../specification/GOALS.md#phase-1-discovery), Intent and Product stay unchanged. Execution is `drafted`.
 
 ## Starting point for the next session
+
+### Host-independent interchange and recovery
+
+**23 December · MV-024-W with T-025 on `42bce0fbf9c7a99514aedfdf497289efb470570f`.** Jim directed this continuation toward the 1.0 MLP. Treat Max in earlier trials as one possible conversation partner. The [interchange](../../../build_tenants/main/design/MCP.md#workspace-interchange) must work through MCP capabilities alone. No desktop automation, host configuration, extra model or live Builder dispatch. Keep both tickets in backlog and retain the independent evaluation and owner decisions.
+
+**Entry.** The released Executive recovered the same direct work grant. The existing client then entered a separate Writer activation for the main tenant, its tests, usage and design, the two records, names and a scoped checkpoint. This is a local candidate and self-check. The owner instruction and T-024 and T-025 criteria bind the scope. Apply the existing REQ-BUILD-003 and REQ-UX-001 to 004 at [private Trace recovery](../../../build_tenants/main/design/MCP.md#private-trace-recovery). Preserve all examples, previous evidence, the project frame and unrelated migration edits. Keep the current client for design judgment and deterministic checks for verification. No independent review by this Writer.
+
+**Basis.** The checkout's migration overlays the checkpoint. Multiverse definition SHA-256 `be92e04ba9ec37a0b31d93a524440e6b0ec84f5a4e96791166a37f25746898a9` selects released Method 3.3.5, manifest `7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4`. Verified the installation, compact reader, both bootstrap blocks, both Skills receipts, local pin and eight UX frames. The installed Executive admitted 71,592 tokens from 29 selected pre-change inputs only. Actual effort and whole-chat consumption are unknown. SDLC query `60aacc82f57df65cc1b1fb887794c05558231e3968b2baf2403d7e3acdc1ae8d` refused applicability because the frame has no SDLC_DEFAULTS selection. Use the installed owners directly. No assessed coverage.
+
+**Migration check.** The original selector change on the checkpoint matches the retained preview input. Approved plan `693a3ea482e683a67e23af9a279b8e8a4e8df61f7734bbbe9ece112a71f962b1` matches the applied plan. Only selector, basis and digest changed in the definition. The installed Method tag resolves to `ea7a9f4e20af69cb8cceb132bf7f81600ec9ecf0`. All 21 Codex and 22 Claude receipt files match the migration records. The eight existing migration edits, including the checkout part of the README, remain outside this checkpoint.
+
+**Try this build.** From the main tenant, the ignored `dist/multiverse-lab/t024-t025-recovery/` contains the kit, the example, a local MCP configuration for port 4190 and the headless fixture observations. The [pairing guide](../../../build_tenants/main/code/executive/README.md#pair-with-a-conversation) covers both transports. Open Projects through MCP. Choose an investigation, then **Connect to conversation**, or open an application file and choose **Trace**. Use **Share selection** to ask a question. Use [Remember here](T-025-project-and-personal-memory.md#first-private-return-from-trace) to keep the visit privately. These choices are independent.
+
+**Candidate.** Build `cf69f3be72ab`. Two kit packs matched byte for byte. Manifest SHA-256 `a0c613e4ebdf2561aaf5086102e9d03ad6c500efa993f64f82b3099a54b3af28`. The sibling `multiverse-t024-t025-recovery.zip` has SHA-256 `3e24ad829448e59b8ab03669edde4ea53aa17fc6c058faecf9d8bb6891f923e8` and excludes local settings. Earlier outputs remain separate.
+
+**Self-check.** Node 24.7.0, bridge unset. The full main suite passed 268 Node and service checks and 217 headless Chromium checks, with no skips. Against the extracted archive, 25 [sidecar and restart checks](../../../build_tenants/main/tests/README.md#sidecar-checks) passed in each of Chromium and Playwright WebKit. Each engine used a real local stdio SDK client and a scripted MCP Apps host. The four saved and restored comparisons in each engine’s `evidence` folder agreed. On a 390 px browser link, saving, resuming, displaying the visit and confirming removal fit without page overflow. Reference check on 233 files returned zero breaches, 136 notes and 18 unchecked external destinations.
+
+**Executive disposition.** Retain the local candidate with the migration overlay separate. A single independent review of this checkpoint should cover the conversation projection, the storage and stale-tab boundary, the two recovered journeys and the fallback without a profile. These share the same selection, return and expiry rules. No Reviewer was launched. A live host's behaviour and usability remain separate from the fixture results.
+
+**Next observation.** Use a live MCP conversation and an uncoached modeller for both journeys. Check which origin the person recognises, what the assistant actually says after withdrawal and whether it waits for consent before guiding. Keep the named prior trial and independent assessment open. No acceptance, managed execution or release.
 
 ### One app in the browser and beside the conversation
 
@@ -50,11 +70,11 @@ Keep the existing manual route available. [Copying a log](T-023-share-a-navigati
 
 ## Proposed operating model
 
-**target_truth.** Max hosts the conversation. The Executive acts as `human_proxy` through Multiverse tools. The browser or embedded workspace renders the project and its evidence alongside Max. The modeller can explore freely. Multiverse needs no chat pane.
+**target_truth.** The modeller chooses the conversation host. The Executive acts as `human_proxy` through Multiverse tools. Use MCP interchange for both a private browser and the optional embedded workspace. The modeller can explore freely. Multiverse needs no chat pane or desktop automation.
 
-1. **Connect.** The modeller pairs one session with one open project. Show the connection and what Max can see. Keep the saved project independent of the chat.
+1. **Connect.** The modeller pairs one session with one open project. Show the connection and what the assistant can see. Keep the saved project independent of the chat.
 2. **Point.** The modeller chooses what to share from a selection. Bind the question to that project, application, revision, item and incoming link. Further browsing stays local. Keep drafts and the [navigation log](T-023-share-a-navigation-log.md) private.
-3. **Explain.** Max answers in conversation. Multiverse marks the cited evidence against the shared selection. If the modeller has moved on, offer a route back to the answer without moving the camera or keyboard focus.
+3. **Explain.** The assistant answers in conversation. Multiverse marks the cited evidence against the shared selection. If the modeller has moved on, offer a route back to the answer without moving the camera or keyboard focus.
 4. **Follow.** “Show me” or **Follow** authorises one guided move. [Back](T-018-explore-a-layered-canvas.md) restores the place, zoom, selection and focus immediately before that move.
 5. **Disconnect.** Withdrawing the share, changing the target revision or disconnecting stops pending replies from updating either view. Explain the interruption. Reopen the saved project, verify the revision and share again to continue. Reconnecting replays no command.
 
@@ -62,9 +82,10 @@ Inspection changes only the view. A requested edit produces a separate proposal.
 
 **superseded_truth.** The [MCP trace](../../../build_tenants/main/design/MCP.md#read-only-project-trace) and [standalone viewer](T-022-trace-a-review-without-effects.md) currently exchange a saved place manually. Keep that route and the [optional embedded review](../../../build_tenants/main/design/MCP.md#optional-display). Live pairing with Max remains unverified.
 
-## Can I keep exploring while Max answers?
+## Can I keep exploring while the assistant answers?
+<a id="can-i-keep-exploring-while-max-answers"></a>
 
-**evaluation_criteria.** Share A and ask Max “Explain this.” Move to B before the answer arrives. Max explains A and the canvas identifies A’s evidence while camera and focus stay on B. Say “Show me”, inspect A and press Back once. Recover B exactly. Repeat by keyboard with motion off.
+**evaluation_criteria.** Share A and ask “Explain this.” Move to B before the answer arrives. The assistant explains A and the canvas identifies A’s evidence while camera and focus stay on B. Say “Show me”, inspect A and press Back once. Recover B exactly. Repeat by keyboard with motion off.
 
 Use the [same project](../../../examples/self-evolution/challenge-project.json) and controls twice.
 
@@ -77,7 +98,7 @@ Use the [same project](../../../examples/self-evolution/challenge-project.json) 
 
 **non_closure_conditions.** A substituted origin, unexpected camera movement, stale reply, disclosure beyond the share, implicit edit or submission, or a required copy and paste leaves the test open.
 
-**closure_law.** Demonstrate both journeys with a paired Max session and an uncoached modeller. Return observed failures and recovery evidence for independent evaluation and Jim’s decision. A scripted demonstration alone leaves usability open.
+**closure_law.** Demonstrate both journeys with a live paired assistant and an uncoached modeller. Record the actual host and supported MCP capabilities. The previously requested Max observation remains open on its own terms. Return observed failures and recovery evidence for independent evaluation and Jim’s decision. A scripted demonstration alone leaves usability open.
 
 ## Local walkthrough and construction
 

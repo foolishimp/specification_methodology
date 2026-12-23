@@ -11,8 +11,8 @@ export async function pair(job:{key:string,project:{sha:string}}):Promise<Result
     const status=error instanceof Refusal?error.status:undefined
     if(status===412)return {type:'failure',mismatch:true,
       reason:'This link expects a different project. Choose the matching file or explore locally.'}
-    return {type:'failure',reason:status===409?'This link is no longer available. Ask Max for a fresh link.':
-      'Connection unconfirmed. Continue locally or ask Max for a fresh link.'}
+    return {type:'failure',reason:status===409?'This link is no longer available. Ask for a fresh link.':
+      'Connection unconfirmed. Continue locally or ask for a fresh link.'}
   }
 }
 

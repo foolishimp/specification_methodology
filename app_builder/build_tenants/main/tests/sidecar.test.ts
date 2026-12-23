@@ -20,8 +20,7 @@ const a=go(go(meeting,'layers'),'batch')
 const b=go(go(meeting,'jump'),'batch')
 const selected=()=>point(a)!
 
-// T-025 prerequisite only. These are independent place values in memory.
-// Profile storage, restart, explicit sharing and forgetting need separate checks.
+// Test the replay values independently of the private profile adapter.
 test('T-025 · two saved visits recover independent cameras and Back targets without editing the project',()=>{
   const before=JSON.stringify(project)
   const oil=open('delivery-review')
@@ -129,5 +128,8 @@ test('T-024 · project choice and return bind each result to one explicit action
   assert.match(changed.state.error,/changed/)
   assert.equal(changed.state.current,undefined)
   assert.equal(changed.session,undefined)
-  assert.equal(launch(changed.state,{type:'forget'}).state.recent,undefined)
+  assert.equal(launch(changed.state,{type:'forget'}).state.recent,closed.state.recent)
+  const previewForget=launch(changed.state,{type:'requestForget'}).state
+  assert.equal(launch(previewForget,{type:'cancel'}).state.recent,closed.state.recent)
+  assert.equal(launch(previewForget,{type:'forget'}).state.recent,undefined)
 })

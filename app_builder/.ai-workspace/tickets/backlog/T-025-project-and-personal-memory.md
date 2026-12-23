@@ -18,7 +18,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-23T15:13:22+11:00 |
 | created_at | 2026-12-23T15:13:22+11:00 |
-| updated_at | 2026-12-23T15:17:02+11:00 |
+| updated_at | 2026-12-23T16:38:00+11:00 |
 
 ## Whose place do I recover?
 
@@ -41,6 +41,24 @@
 **closure_law.** Return the working candidate and evidence for independent evaluation and Jim’s decision. The accepted first round and its six Phase 1 checks retain their scope.
 
 ## Work record
+
+### First private return from Trace
+
+**23 December · [MV-024-W continuation](T-024-multiverse-sidecar.md#host-independent-interchange-and-recovery).** Walk both routes to Ledger proposal, then Agree a credit and Ledger proposal in oil and power. Remember each inspection in a separate browser profile. End the client and service. Verify the same file again, Resume explicitly and go Back. Check the actual incoming link and camera, an empty conversation share and refusal of the old receipt. Try another file with the same name and use a second tab to challenge Forget. Keep the [remaining two-person checks](../../../contracts/ux/REVIEW.md#two-people-one-project) open.
+
+**Local candidate.** Follow [Resume a private Trace](../../../build_tenants/main/code/executive/README.md#resume-a-private-trace). One isolated browser profile on a dedicated loopback origin remembers one place per verified application project. The project ID selects it. Exact file bytes, review, step and replay validate it. Identical copies share the same slot. A different file with the same ID cannot silently take it. The default temporary address, file and panel retain places only for the life of the page. No account assumption, migration or durable grant.
+
+**Evidence.** Use the [T-024 kit and test results](T-024-multiverse-sidecar.md#host-independent-interchange-and-recovery). Compare `evidence/{chromium,webkit}/recovery/{ledger,oil}-{one,two}.json` beside that kit. Each file retains the project and place digests, visible positions, actual disclosure, old-request outcome, Back destination and ordered operations. The Chromium folder also shows the four narrow-screen states.
+
+**Observed.** The [restart journeys](../../../build_tenants/main/tests/sidecar-recovery.mjs) used two private profiles and a clean third profile with the unchanged challenge project. The first returned to Ledger proposal via Follow the layers at 120% with Sources. The second returned via Go straight there at 80% with Path. Back reached those two origins. In oil and power the two selections were Agree a credit and Ledger proposal. Both went Back to Review adjustments. Focus, scroll, pan, kept count and review ID matched before and after. Fresh logs contained only the opening events. Old requests failed. Only a fresh share disclosed a point. Opening an earlier revision preserved feedback in the review behind it.
+
+**Recovery.** A changed file was refused, a moved copy resumed and a different project with the same name started clean. Cancellation retained the place. A stale tab could not recreate it. Removing a shortcut retained the place. The [storage checks](../../../build_tenants/main/tests/sidecar-memory.test.ts) require readback on denied and uncertain writes. A deliberately damaged place remained available for confirmed removal and the next save worked. This leaves B-005-F1 with its original owner.
+
+**Rechecks.** The original page offered manual text only. The first denial test retried an unchanged value, so the readback still matched. Changing the camera before denial distinguished the outcomes. The same panel reports withdrawal while a new process starts empty. Narrow-screen captures exposed low contrast on the resumed record ID and a save control without a visible fill. The two checks reproduced both before the style repair and passed afterwards.
+
+**Next work.** Apply the [same ownership rules](../../../specification/requirements/DELIVERY.md#who-remembers-what) to model project saves and exports. Preview a named shared view, cancel and then transfer it to the second profile. Check one Back to the private place and no assistant disclosure. Legacy migration, separate bookmarks and preferences, actual folder retention, independent evaluation and Jim’s decision remain open.
+
+### Earlier specification work
 
 **23 December 2026 · specification and planning.** Direct Writer in the existing client on `476b6baef`. Jim's instruction covers the Product distinction, P0 workstream, requirements, design implications, walkthrough and scoped checkpoint. The [Phase 1 goal](../../../specification/GOALS.md#phase-1-discovery) and [intent](../../../specification/INTENT.md) already require recovery. This change clarifies who owns the remembered state. Managed execution remains `drafted`.
 

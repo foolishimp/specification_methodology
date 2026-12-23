@@ -128,3 +128,17 @@
   .pv>.sc-strip~.pv-bar{top:118px}
   .pv>.sc-strip~:is(.pv-work,.pv-kept) :is(button,input,[tabindex]){scroll-margin-top:238px}
 }
+.sc-place{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:10px 4%;
+  background:#103337;color:#d5eae9;font-size:13px;line-height:1.45}
+.sc-place>div{flex:1 1 280px}
+.sc-place span,.sc-place strong{display:block}
+.sc-place strong{color:#ecfaf8;font-weight:580}
+.sc-place button,.sc-personal h3{display:flex;align-items:center;gap:7px}
+.sc-place button{padding:7px 11px;min-height:36px;color:#91f2df;border:1px solid #557c84;border-radius:8px}
+.sc-place button:hover{background:#1e484a}
+.sc-place button:focus-visible{outline:2px solid #abfff0}
+.sc-place svg{width:15px;height:15px}
+.sc-personal{display:grid;gap:10px;justify-items:start;padding:15px;border:1px solid #38605c;
+  border-radius:12px;background:#103337}
+.sc-personal h3,.sc-personal span{color:var(--tide)}
+.sc-personal span:empty{display:none}

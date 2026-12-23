@@ -1,19 +1,20 @@
 // Local inspection only. The reducer owns every visit and replayable change.
 // Opening the dialog captures the launching control and leaves Review mounted.
-import {useLayoutEffect,useMemo,useRef,useState,type MouseEvent} from 'react'
+import {useLayoutEffect,useMemo,useRef,useState,type MouseEvent,type ReactNode} from 'react'
 import {ArrowLeft,ArrowUpRight,Bookmark,BookmarkCheck,BookOpen,ChevronRight,Clapperboard,
   Compass,Copy,GitCompareArrows,History,List,ListOrdered,Orbit,Route,Save,X} from 'lucide-react'
 import {key,type Ref} from '../../projects/model.ts'
 import type {Review} from '../review.ts'
-import {begin,choices,openPlace,savePlace,update,type Action,type Choice,type Trace} from './trace.ts'
+import {begin,choices,openPlace,savePlace,update,type Action,type Choice,type Trace,type Display,type Visit} from './trace.ts'
 import {Comparison,describe,Evidence,identity,LinkList,relation} from './Records.tsx'
 import {TraceScene} from './TraceScene.tsx'
 import {LogButton,type NavigationLog} from './NavigationLog.tsx'
 
 export type TraceAccessory=React.ComponentType<{trace:Trace,locked:boolean}>
-type Props={review:Review,step:string|null,source?:Ref,button:HTMLButtonElement,close:()=>void,log:NavigationLog,
-  accessory?:TraceAccessory}
-type Panel='sources'|'steps'|'queue'|'compare'|'replay'|'save'|'inspect'|'trail'
+export type PersonalSave=(visit:Visit|null)=>ReactNode
+type Props={review:Review,step:string|null,source?:Ref,button:HTMLButtonElement|React.RefObject<HTMLButtonElement>,close:()=>void,log:NavigationLog,
+  accessory?:TraceAccessory,personal?:PersonalSave,resume?:Visit}
+type Panel=Display['panel']|'save'|'inspect'
 type Flight={target:string,title:string,action:Action,from:string}
 const duration=610
 const reason=(e:unknown)=>e instanceof Error?e.message:'Cannot read this place.'
@@ -76,12 +77,15 @@ function Queue({t,locked,send}:{t:Trace,locked:boolean,send:(action:Action)=>voi
 
 export function TraceDialog(props:Props){
   const {button,review,step,close,log,accessory:Accessory}=props
+  const restored=props.resume?.display
   const opened=useRef(false)
   const {brief}=review
   const dialog=useRef<HTMLDialogElement>(null),reader=useRef<HTMLElement>(null)
-  const [t,set]=useState(()=>initial(props))
-  const [panel,setPanel]=useState<Panel>('sources')
-  const [reading,read]=useState(false)
+  const [t,set]=useState(()=>props.resume?.trace??initial(props))
+  const [panel,setPanel]=useState<Panel>(restored?.panel??'sources')
+  const [reading,read]=useState(restored?.reading??false)
+  const [display,capture]=useState<Display|null>(null)
+  const [lastTarget,rememberTarget]=useState(restored?.focus??'location')
   const [motion,cinematic]=useState(false)
   const [flight,fly]=useState<Flight|null>(null)
   const [arriving,arrive]=useState(false)
@@ -89,7 +93,7 @@ export function TraceDialog(props:Props){
   const [raw,text]=useState('')
   const [warning,warn]=useState('')
   const [notice,say]=useState('')
-  const [focus,aim]=useState({name:'location',scroll:0})
+  const [focus,aim]=useState({name:restored?.focus??'location',scroll:restored?.scroll??0})
   const {project:{view,trail,kept},queue}=t
   const selected=view.selection
   const here=describe(review,selected)
@@ -105,11 +109,17 @@ export function TraceDialog(props:Props){
   useLayoutEffect(()=>{
     const el=dialog.current!
     el.showModal()
+    const details=reader.current?.querySelector('details')
+    if(restored&&details)details.open=restored.expanded
     if(!opened.current){
       log.trace(t,'open',!!t.error,props.source)
       opened.current=true
     }
-    return ()=>{el.close();button.focus({preventScroll:true})}
+    return ()=>{
+      el.close()
+      const launcher='current' in button?button.current:button
+      launcher?.focus({preventScroll:true})
+    }
   },[button])
   useLayoutEffect(()=>{
     const el=dialog.current!
@@ -122,6 +132,10 @@ export function TraceDialog(props:Props){
   },[focus])
 
   function show(next:Panel,expand=true){
+    if(next==='save'&&props.personal){
+      capture(panel==='inspect'||panel==='save'?null:{panel,reading,focus:lastTarget,
+        expanded:!!reader.current?.querySelector('details')?.open,scroll:reader.current?.scrollTop??0})
+    }
     warn('');say('')
     setPanel(next);read(expand)
     if(reader.current)reader.current.scrollTop=0
@@ -223,6 +237,7 @@ export function TraceDialog(props:Props){
     {name:'Save place',id:'save',Icon:Save,count:0}
   ] as const
   return <dialog ref={dialog} aria-label="Trace evidence" className="trace-dialog"
+    onFocusCapture={e=>{if(props.personal&&e.target.dataset.focus)rememberTarget(e.target.dataset.focus)}}
     data-review={review.id} data-step={step??''} data-model={selected?.model??''}
     data-revision={selected?.revision??''} data-item={selected?.item??''}
     data-x={view.x} data-y={view.y} data-zoom={view.zoom}
@@ -275,11 +290,11 @@ export function TraceDialog(props:Props){
           <small>{selected?identity(selected):brief.id+' · Rev '+brief.revision}</small>
         </div>
         <div className="trace-tabs">
-          <button aria-pressed={panel==='sources'&&!!selected} disabled={!selected||!!flight}
+          <button data-focus="sources" aria-pressed={panel==='sources'&&!!selected} disabled={!selected||!!flight}
             onClick={()=>show('sources')}><BookOpen/>Sources</button>
-          <button aria-pressed={panel==='steps'||(!selected&&panel==='sources')} disabled={!!flight}
+          <button data-focus="steps" aria-pressed={panel==='steps'||(!selected&&panel==='sources')} disabled={!!flight}
             onClick={()=>show(selected?'steps':'sources')}><ListOrdered/>Steps</button>
-          <button aria-pressed={panel==='trail'} disabled={!!flight} onClick={()=>show('trail')}><Compass/>Path</button>
+          <button data-focus="trail" aria-pressed={panel==='trail'} disabled={!!flight} onClick={()=>show('trail')}><Compass/>Path</button>
           <button className="trace-toggle" disabled={!!flight}
             onClick={()=>{log.trace(t,reading?'show canvas':'hide canvas');read(!reading)}}>
             {reading?'Show canvas':'Hide canvas'}
@@ -326,7 +341,8 @@ export function TraceDialog(props:Props){
           </>}
           {panel==='trail'&&<>
             <h3>Visit path</h3>
-            <p>Close Trace to return to {origin?.title??'the proposal'}. Feedback stays with {origin?'step '+origin.id:'the proposal'}.</p>
+            <p>{props.resume?'Close Trace to return to the review you left. Its feedback stays in that review.':
+              <>Close Trace to return to {origin?.title??'the proposal'}. Feedback stays with {origin?'step '+origin.id:'the proposal'}.</>}</p>
             <ol className="trace-history">
               {[...trail,view].map(({selection},i)=><li key={i}>
                 <strong>{i+1} · {describe(review,selection).title}</strong>
@@ -351,15 +367,16 @@ export function TraceDialog(props:Props){
           {panel==='queue'&&<Queue t={t} send={send} locked={locked}/>}
           {panel==='replay'&&<Replay t={t} send={send}/>}
           {panel==='save'&&<>
-            <h3>Save or restore a place</h3>
-            <p>Copy this text before closing. To resume, paste it here in the same review from {origin?.title??'the proposal'}.</p>
+            {props.personal?.(display?{trace:t,display}:null)}
+            <h3>{props.personal?'Optional manual copy':'Save or restore a place'}</h3>
+            <p>{props.personal?'To keep a separate copy, select the text below.':'Copy this text before closing.'} Restore it here in the same review from {origin?.title??'the proposal'}.</p>
             <textarea aria-label="Saved place" spellCheck={false} rows={7} value={raw}
               onChange={e=>{text(e.target.value);warn('')}}/>
             <div className="trace-row">
               <button onClick={()=>reader.current?.querySelector('textarea')?.select()}><Copy/>Select text</button>
               <button className="trace-primary" onClick={restore} disabled={!raw}>Restore place</button>
             </div>
-            <p>Places include your route, queue, kept records and branch. Closing clears this visit. Nothing is sent.</p>
+            <p>Places include your route, queue, kept records and branch. Closing clears unsaved visits. Nothing is sent.</p>
           </>}
           </fieldset>
         </section>

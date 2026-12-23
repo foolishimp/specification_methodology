@@ -7,6 +7,7 @@ dialog.trace-dialog{
   color-scheme:dark;font-size:14px;line-height:1.45;overscroll-behavior:contain
 }
 .trace-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.trace-dialog small{color:var(--pv-text)}
 .trace-dialog :focus-visible,.trace-dialog [tabindex="-1"]:focus-visible{
   outline:2px solid #abfff0;outline-offset:3px;border-radius:5px
 }
@@ -44,10 +45,10 @@ dialog.trace-dialog{
 .trace-trail strong{color:var(--foam)}
 .trace-mode{margin-left:auto;background:#061920;border:1px solid #23414a;padding:3px;border-radius:10px;flex:none;gap:2px}
 .trace-mode button{min-height:30px;font-size:12.5px;padding:4px 12px}
-.trace-mode button[aria-pressed=true],.trace-row button.trace-primary{
+.trace-mode button[aria-pressed=true],:is(.trace-row,.sc-personal) button.trace-primary{
   background:var(--tide);color:#062225;border-color:var(--tide);font-weight:650
 }
-.trace-mode button[aria-pressed=true]:hover,.trace-row button.trace-primary:hover{color:#051f24;background:#adffec}
+.trace-mode button[aria-pressed=true]:hover,:is(.trace-row,.sc-personal) button.trace-primary:hover{color:#051f24;background:#adffec}
 .trace-work{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,31%,484px);min-height:0}
 
 /* SVG and controls stay aligned when panning, zooming or following a route. */

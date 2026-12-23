@@ -186,12 +186,12 @@ export function TraceScene({t,links,flight,arriving,locked,move,activate,inspect
       </div>}
     </div>
     <div className="trace-zoom">
-      <button aria-label="Zoom out" title="Zoom out (−)" disabled={locked||zoom<=.5}
+      <button data-focus="zoom-out" aria-label="Zoom out" title="Zoom out (−)" disabled={locked||zoom<=.5}
         onClick={e=>changeZoom(-.2,via(e))}><Minus/></button>
       <span>{Math.round(zoom*100)}%</span>
-      <button aria-label="Zoom in" title="Zoom in (+)" disabled={locked||zoom>=2}
+      <button data-focus="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled={locked||zoom>=2}
         onClick={e=>changeZoom(.2,via(e))}><Plus/></button>
-      <button aria-label="Fit" title="Fit the canvas (0)" disabled={locked} onClick={e=>fit(via(e))}><Maximize/></button>
+      <button data-focus="fit" aria-label="Fit" title="Fit the canvas (0)" disabled={locked} onClick={e=>fit(via(e))}><Maximize/></button>
     </div>
   </section>
 }

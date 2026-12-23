@@ -8,7 +8,7 @@ import {Play} from '../../projects/play/Play.tsx'
 import type {Embedding} from './handback.ts'
 import {compareReviews,proposalText,type Brief,type Packet,type Review} from '../review.ts'
 import {ReviewMap} from '../map/ReviewMap.tsx'
-import {TraceDialog,type TraceAccessory} from '../trace/TraceDialog.tsx'
+import {TraceDialog,type TraceAccessory,type PersonalSave} from '../trace/TraceDialog.tsx'
 import {LogButton,useNavigationLog,type NavigationLog} from '../trace/NavigationLog.tsx'
 import {ReviewNote} from './ReviewNote.tsx'
 import {FlowChanges} from './FlowChanges.tsx'
@@ -22,7 +22,7 @@ type Message={type:'section',section:Section}|{type:'step',step:number}
 type Send=(m:Message)=>void
 type Data=Pick<Review,'project'|'models'>
 type Props={packet:Packet,example?:boolean,scenario?:{data:Data,trial?:ReactNode},embedding?:Embedding,
-  sidecar?:{step:string|null,accessory:TraceAccessory,close:()=>void}}
+  sidecar?:{step:string|null,accessory:TraceAccessory,close:()=>void,personal:PersonalSave}}
 
 function update(s:State,m:Message):State{
   switch(m.type){
@@ -264,6 +264,6 @@ function Review({packet,example,scenario,embedding,sidecar}:Props){
       </div>
     </div>
     {launch&&<TraceDialog review={review} step={b.steps[scope]?.id??null} log={log} {...launch}
-      accessory={sidecar?.accessory} close={()=>{sidecar?.close();trace(null)}}/>}
+      accessory={sidecar?.accessory} personal={sidecar?.personal} close={()=>{sidecar?.close();trace(null)}}/>}
   </main>
 }

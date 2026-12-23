@@ -135,6 +135,9 @@ const envelope=z.union([
 export async function sidecarServer(html,expected,port=0){
   const broker=exchange(expected)
   const host='127.0.0.1'
+  // Only a dedicated loopback browser origin retains a place after restart.
+  // The MCP Apps resource below always receives the original temporary page.
+  const page=port?html.replace('<head>','<head><meta name="mv-profile" content="dedicated">'):html
   const http=createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Referrer-Policy','no-referrer')
@@ -142,7 +145,7 @@ export async function sidecarServer(html,expected,port=0){
     res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
     if(req.headers.host!==address)return res.writeHead(403).end()
     if(req.url==='/'&&req.method==='GET'){
-      return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
+      return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(page)
     }
     if(req.method!=='POST'||!['/pair','/session'].includes(req.url)||req.headers.origin!==origin||
       req.headers['content-type']!=='application/json')return res.writeHead(403).end()

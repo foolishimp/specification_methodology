@@ -21,10 +21,10 @@ Use one process per conversation. A host with the MCP Apps extension can render 
 
 In a checkout, build once and substitute the absolute path to `code/executive/mcp/server.mjs` for `mcp.mjs`. The default loopback port is temporary. With a dedicated trusted local port, pass `--port 4190` to reuse that browser origin between starts. Start only one process on that port. If pinning an application file, add `--expect-project SHA256`. The supplied challenge file has SHA-256 `79cc29a7b90e8ca49321c0cf95725cd864454ee900eeafc9dc77cd00c92882dc`. That pin excludes other investigations.
 
-1. Ask the host to open Multiverse. In **Projects**, name a new investigation or choose a saved one or an example. Use **Import JSON** for models and project references. Choose **Connect to Max** on its canvas to send a fingerprint of the project identity and verified model set. Alternatively, **Open project** and **Explore Multiverse and oil** open application reviews and pair their verified file when invited. A link expires after two minutes. Continue locally or request another link.
+1. Ask the host to open Multiverse. In **Projects**, name a new investigation or choose a saved one or an example. Use **Import JSON** for models and project references. Choose **Connect to conversation** on its canvas to send a fingerprint of the project identity and verified model set. Alternatively, **Open project** and **Explore Multiverse and oil** open application reviews and pair their verified file when invited. A link expires after two minutes. Continue locally or request another link.
 2. On the project canvas or in a review’s **Trace**, select an item with evidence and choose **Share selection**. The session receives the exact review and record identifiers, item text, cited evidence and incoming link. Ask “Explain this.” Keep exploring. Only a fresh share can change the subject.
 3. Check the originating route under **Evidence ready**. Say “Show me” or choose **Follow** to see the highlighted source. Press **Back** or Escape to recover the view you left. **Revisit** reopens the same evidence locally while the share remains active.
-4. **Withdraw**, close Trace or **Disconnect** to stop sharing. A host may retain earlier messages. A tab that stops responding may take up to 30 seconds to expire. Ask for another link to share again. Open it in the same disconnected tab on the same address and choose **Connect to Max** to verify the file and keep your view. In a new tab choose the project again. Either way, share explicitly.
+4. **Withdraw**, close Trace or **Disconnect** to stop sharing. A host may retain earlier messages. A tab that stops responding may take up to 30 seconds to expire. Ask for another link to share again. Open it in the same disconnected tab on the same address and choose **Connect to conversation** to verify the file and keep your view. In a new tab choose the project again. Either way, share explicitly.
 
 The service accepts only bounded session messages. The host relays panel traffic, so use a trusted host. It has no tool to read the project, log or drafts, send an edit, run a command or commission work. Never combine `--sidecar` with a file-reading mode. [Save place](#trace-evidence) remains available for a manual transfer.
 
@@ -32,9 +32,21 @@ The service accepts only bounded session messages. The host relays panel traffic
 
 Close Trace and choose **Project**. Choose another saved project, inspect its name, then **Switch project**. **Cancel** or Escape returns to the existing review. An unreadable file leaves the current review intact. Switching or closing releases the session and clears temporary feedback, view and log. The saved project stays intact.
 
-After **Close project**, **Reopen** verifies the last chosen file again. If the file changed, moved or lost access, use **Open project** to select it afresh. **Forget** clears the tab's shortcut. Closing or reloading the tab also clears it. A browser that supports folder recall can start in the previous project folder. Browser preferences, a new server address and the standard file picker can change that starting location. The shortcut stores no path, permission or conversation key in browser storage.
+After **Close project**, **Reopen** verifies the last chosen file again. If the file changed, moved or lost access, use **Open project** to select it afresh. **Forget → Forget shortcut** clears the tab's shortcut. Closing or reloading the tab also clears it. A browser that supports folder recall can start in the previous project folder. Browser preferences, a new server address and the standard file picker can change that starting location. The shortcut stores no path, permission or conversation key in browser storage.
 
 **Save** on the model canvas is separate. It keeps the investigation in this browser profile and origin. With storage blocked by an embedded sandbox, **Session only** means projects, world revisions and drafts remain available until that panel closes. Use **Files** to export a model investigation and its models. Browser saves do not automatically transfer between origins. Pairing never survives a restart.
+
+### Resume a private Trace
+
+Use a separate browser profile for each person. In your local MCP configuration, set the server arguments to `["/absolute/path/to/kit/mcp.mjs", "--sidecar", "--port", "4190"]` or choose another dedicated free port. Reserve the port for Multiverse. Open the private browser link in the same profile each time. Anyone using that profile and address can read its saved places. Clearing site data removes them.
+
+1. Open an application project. In **Trace**, choose a route and adjust the view. Choose **Save place → Remember here**. Check where the app says it was saved. **Replace my place** updates the one private visit for this project. The route, kept items, queue, camera and reader stay local.
+2. Close the browser and restart the MCP server on the same port. Open the same project again and choose **Resume**. Check the original link and use **Back**. Closing Trace returns to the underlying review. A new conversation needs a new invitation and share.
+3. To remove only this visit, close Trace and choose **Forget place**. Review the target before confirming. Your project file and its shortcut stay intact. If another tab changed the place, check the current result before making a new choice.
+
+Identical file copies use the same place. Moving a file works if its contents are unchanged. If its bytes changed, open the original or continue from the project start. **Check place** reads an uncertain result again. The app never adds the place to a project save or a conversation. The separate **Share selection** action sends the selected record and evidence.
+
+An embedded panel, a standalone file and the default temporary port keep a place for the life of that page. Closing or reloading clears it. The manual [Trace text](#trace-evidence) is another way to keep an inspection privately.
 
 ## Use an existing MCP host
 
@@ -71,7 +83,7 @@ In **Flow and sources**, open **Trace** from a step or one of its sources. Follo
 
 - **Queue** lets you preview related records from one starting point. Use **Add to queue** or Shift-click a destination. **Next in queue** visits one. **Cancel queue** drops the rest.
 - **Replay** lets you revisit a recorded action. **Try another route** makes a temporary branch. **Discard branch** returns to the original at the fork. **Resume** returns to its latest action.
-- Closing Trace discards the visit. For a handoff, use **Save place** and copy the text privately. Reopen the same review from the same step, paste the text in **Save place** and choose **Restore place**. Keep the project too. The place contains identifiers, titles and actions but cannot supply missing models.
+- Closing Trace discards unsaved navigation. In the sidecar you can [remember a private place](#resume-a-private-trace). For a handoff, use **Save place** and copy the text privately. Reopen the same review from the same step, paste the text in **Save place** and choose **Restore place**. Keep the project too. The place contains identifiers, titles and actions but cannot supply missing models.
 
 For MCP, start with `--project`. Call `multiverse_trace` with `app`, the full review digest in `expected` and the opening `step` ID. Omit the step to start at the application. Read the returned `choices`. To visit one, repeat those inputs with the returned `place` string and that choice’s exact key in a one-element `route` array. To preview siblings instead, put their keys in `queue`. On the next call supply the latest place and `action` set to `next`, `cancel` or `back`. Each call returns a new place. Use the same text in the viewer. No inspection changes the proposal or submits work.
 

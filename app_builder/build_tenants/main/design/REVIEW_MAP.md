@@ -134,13 +134,13 @@ stateDiagram-v2
   Preview --> Start: Close project
 ```
 
-Keep the current review mounted until confirmation. Closing discards the view and navigation log. The single reopen shortcut lasts only in this tab and can be forgotten. On reopen compare the file digest before trusting it. A different file needs a deliberate new selection. A file picker can remember its own directory independently. Reopening cannot authorise a share.
+Keep the current review mounted until confirmation. Closing discards the unsaved view and navigation log. [Remember here](MCP.md#private-trace-recovery) keeps a private place separately. The single reopen shortcut lasts only in this tab. Confirm the shortcut or place before removing either one. On reopen compare the file digest before trusting it. A different file needs a deliberate new selection. A file picker can remember its own directory independently. Reopening cannot authorise a share.
 
 ### Projects beside the conversation
 
 Start with the Projects shelf. **Create project**, **Import JSON** and **Saved projects** handle model investigations. **World Builder** returns to the model library and App Builder. The separate application file controls open a verified review. Its project menu returns to the shelf. Choosing a sample is optional. The same application renders in a narrow embedded panel and in a browser.
 
-For a model investigation, choosing a starter or opening a project permits local navigation. **Connect to Max** verifies its member revisions and sends a fingerprint. A missing revision has to be restored first. **Share selection** sends one item with evidence. The selected route stays fixed through local navigation. The same strip, citation dialog and return behaviour serve Trace. Closing an investigation or changing its members ends pairing. Closing Trace or changing an application withdraws its share. Reconnection never restores a disclosure.
+For a model investigation, choosing a starter or opening a project permits local navigation. **Connect to conversation** verifies its member revisions and sends a fingerprint. A missing revision has to be restored first. **Share selection** sends one item with evidence. The selected route stays fixed through local navigation. The same strip, citation dialog and return behaviour serve Trace. Closing an investigation or changing its members ends pairing. Closing Trace or changing an application withdraws its share. Reconnection never restores a disclosure.
 
 ## Guided evidence
 

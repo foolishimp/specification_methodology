@@ -38,6 +38,15 @@ export type Trace=Track & {
   original:Track|null,branch:boolean,error:string|null
 }
 
+// The reading position is separate from navigation and any conversation.
+export const Display=z.strictObject({
+  panel:z.enum(['sources','steps','trail','compare','queue','replay']),
+  reading:z.boolean(),expanded:z.boolean(),scroll:z.number().min(0).max(1e6),
+  focus:z.string().min(1).max(8192)
+})
+export type Display=z.infer<typeof Display>
+export type Visit={trace:Trace,display:Display}
+
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b)
 const title=(review:Review,r:Ref)=>findItem(review.models,r)?.title??r.item
 function stepRef(review:Review,step:string){

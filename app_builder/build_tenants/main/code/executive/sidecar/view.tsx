@@ -5,7 +5,9 @@ import type {Boundary} from '../../projects/runtime.tsx'
 import {fingerprint,investigation} from './investigation.ts'
 import {ArrowLeft,ArrowRight,BookOpen,FileCheck2,FolderOpen,Link2,Orbit,Share2,Unplug} from 'lucide-react'
 import {currentPacket,selectReview} from '../history.ts'
-import {activeHistory,type Workspace} from '../project.ts'
+import {activeHistory} from '../project.ts'
+import type {Verified} from './launcher.ts'
+import {usePrivatePlace} from './PrivatePlace.tsx'
 import {ReviewView} from '../ui/ReviewView.tsx'
 import {identity} from '../trace/Records.tsx'
 import type {TraceAccessory} from '../trace/TraceDialog.tsx'
@@ -21,7 +23,7 @@ function Connect({sha}:{sha?:string}){
   const desk=useDesk()
   if(!desk.key)return null
   return <button className="sc-share" disabled={!!desk.job} onClick={()=>runtime.send(sha?{type:'bind',sha}:{type:'connect'})}>
-    <Link2/>{desk.job?'Checking project…':'Connect to Max'}</button>
+    <Link2/>{desk.job?'Checking project…':'Connect to conversation'}</button>
 }
 
 function useSession(){
@@ -44,7 +46,7 @@ function EvidenceVisit({selection:p,index,back}:{selection:Point,index:number,ba
   },[])
   return <dialog className="sc-visit" ref={dialog} aria-label="Cited evidence"
     onCancel={e=>{e.preventDefault();e.stopPropagation();back()}}>
-    <header><button onClick={back}><ArrowLeft/>Back</button><span><BookOpen/> Evidence from Max</span></header>
+    <header><button onClick={back}><ArrowLeft/>Back</button><span><BookOpen/> Cited evidence</span></header>
     <div className="sc-story">
       <small>{'workspace' in p?'World Builder · '+p.ref.model:p.app} · Revision {'workspace' in p?p.ref.revision:p.revision}</small>
       {p.via&&<div className="sc-edge">
@@ -64,7 +66,7 @@ function EvidenceVisit({selection:p,index,back}:{selection:Point,index:number,ba
 
 function Disconnect(){
   const {session,connected}=useSession()
-  return connected?<button className="sc-end" aria-label="Disconnect" title="Disconnect Max"
+  return connected?<button className="sc-end" aria-label="Disconnect" title="Disconnect conversation"
     onClick={session.disconnect}><Unplug/><span>Disconnect</span></button>:null
 }
 
@@ -78,19 +80,19 @@ function Controls({selected,locked,sha}:{selected:Point|null,locked:boolean,sha?
     type:'share',point:selected,id:'0'.repeat(36),seq:seq+1
   })).length>limits.messageBytes
   const available=!!selected&&!tooLarge
-  const label=!connected&&desk.key?'Ready to connect':a?.phase==='waiting'?a.confirmed?'Shared with Max':'Sharing…':
+  const label=!connected&&desk.key?'Ready to connect':a?.phase==='waiting'?a.confirmed?'Selection shared':'Sharing…':
     a?.phase==='ready'?'Evidence ready':a?'Evidence viewed':notice
   function share(){
     if(selected&&available)session.send({type:'share',id:crypto.randomUUID(),point:selected})
   }
   const route=a?.point.via?.title
-  return <section className="sc-strip" aria-label="Max connection">
+  return <section className="sc-strip" aria-label="Conversation connection">
     <div className="sc-label" role="status" aria-atomic="true">
       <strong><Link2/>{label}</strong>
       {a?<span>{a.point.title}{route&&<> · via <b>{route}</b></>}
         {a.index!==undefined&&<> · {a.point.evidence[a.index].source}</>}</span>:
-        <span>{!connected?desk.error??(desk.key?'Connect with this project fingerprint. Only shared records go to Max.':'Ask Max for a fresh link to connect.'):available?
-          'Share this item, its evidence, revision and incoming link with Max.':tooLarge?'This record exceeds the share limit. Select a smaller record.':'Select a record with evidence to share.'}</span>}
+        <span>{!connected?desk.error??(desk.key?'Connect with this project fingerprint. Only shared records reach the conversation.':'Ask for a fresh link to connect.'):available?
+          'Share this item, its evidence, revision and incoming link with the assistant.':tooLarge?'This record exceeds the share limit. Select a smaller record.':'Select a record with evidence to share.'}</span>}
     </div>
     {!connected&&desk.key&&<div className="sc-actions"><Connect sha={sha}/></div>}
     {connected&&<div className="sc-actions">
@@ -106,9 +108,11 @@ function Controls({selected,locked,sha}:{selected:Point|null,locked:boolean,sha?
   </section>
 }
 
-function Canvas({workspace:w}:{workspace:Workspace}){
+function Canvas({project}:{project:Verified}){
+  const w=project.workspace
   const {session,connected,notice}=useSession()
   const desk=useDesk()
+  const {bar,personal}=usePrivatePlace(project,ShareBar,session.withdraw)
   const [history,select]=useState(()=>activeHistory(w)!)
   const packet=currentPacket(history)
   function change(next:typeof history){
@@ -136,12 +140,13 @@ function Canvas({workspace:w}:{workspace:Workspace}){
       {connected?<Disconnect/>:<Connect/>}
     </header>
     <div className="sc-status" role="status"><Link2/>
-      {connected?'Max connected · '+notice+' · Select Trace to share a record.':
-        notice+' · '+(desk.key?'Connect to share a selection.':'Select Trace to explore. Ask Max for a fresh link to connect.')}
+      {connected?'Conversation connected · '+notice+' · Select Trace to share a record.':
+        notice+' · '+(desk.key?'Connect to share a selection.':'Select Trace to explore. Ask for a fresh link to connect.')}
     </div>
     {desk.error&&!desk.managing&&<div className="sc-status" role="alert">{desk.error}</div>}
     {desk.managing&&<ManageProject desk={desk} connected={connected}/>}
-    <ReviewView packet={packet} sidecar={{step:history.step,accessory:ShareBar,close:session.withdraw}}/>
+    {bar}
+    <ReviewView packet={packet} sidecar={{step:history.step,accessory:ShareBar,close:session.withdraw,personal}}/>
   </>
 }
 
@@ -176,9 +181,9 @@ function ProjectConnection({s}:Panel){
 function Launcher(){
   const desk=useDesk()
   return <section className="sc-launch" aria-label="Application projects">
-    <div><h2><Link2/>{desk.key?'Pair with Max':'Application projects'}</h2>
-      <p>{desk.key?'Choose a model project and connect on its canvas, or open an application project here to pair. Only shared selections and their evidence reach Max.':
-        'Open an application project to review its revisions and trace the evidence. Ask Max for a private link to pair.'}</p>
+    <div><h2><Link2/>{desk.key?'Pair with a conversation':'Application projects'}</h2>
+      <p>{desk.key?'Choose a model project and connect on its canvas, or open an application project here to pair. Only shared selections and their evidence reach the assistant.':
+        'Open an application project to review its revisions and trace the evidence. Ask for a private link to pair.'}</p>
     </div>
     <div className="sc-choices"><ProjectChoice desk={desk}/></div>
   </section>
@@ -188,7 +193,7 @@ export function PairedProjects(boundary:Boundary){
   const desk=useDesk()
   useLayoutEffect(()=>()=>runtime.send({type:'reset'}),[])
   if(desk.current)return <div className="sc-review"><channel.Provider value={runtime.session()}>
-    <Canvas key={desk.current.sha} workspace={desk.current.workspace}/>
+    <Canvas key={desk.current.sha} project={desk.current}/>
   </channel.Provider></div>
   return <Projects {...boundary} launcher={<Launcher/>} connection={ProjectConnection}/>
 }

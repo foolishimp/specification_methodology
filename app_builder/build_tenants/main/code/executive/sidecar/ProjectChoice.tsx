@@ -27,10 +27,14 @@ export function ProjectChoice({desk:s}:{desk:Desk}){
       <button ref={next} className="sc-open" onClick={()=>send({type:'accept'})}>
         {s.current?'Switch project':'Explore locally'}<ArrowRight/></button>
     </div>}
+    {s.forgotten&&<p role="status">Shortcut forgotten.</p>}
     {!s.current&&s.recent&&<div className="sc-last">
+      {s.forgetting?<><span>Forget the shortcut to {filename(s.recent.source)}? Your file, private place and browser history stay intact.</span>
+        <button onClick={()=>send({type:'cancel'})}>Cancel</button>
+        <button className="sc-link" onClick={()=>send({type:'forget'})}>Forget shortcut</button></>:<>
       <button disabled={busy} onClick={()=>send({type:'reopen'})}>
         <History/><span>Reopen {filename(s.recent.source)}</span></button>
-      <button className="sc-link" disabled={busy} onClick={()=>send({type:'forget'})}>Forget</button>
+      <button className="sc-link" disabled={busy} onClick={()=>send({type:'requestForget'})}>Forget</button></>}
     </div>}
     <input ref={input} hidden type="file" accept=".json,application/json" aria-label="Project file"
       disabled={busy} onChange={e=>{
@@ -44,7 +48,7 @@ export function ProjectChoice({desk:s}:{desk:Desk}){
     {s.current?.source.kind!=='example'&&<button className="sc-alternative" disabled={busy}
       onClick={()=>send({type:'open',source:{kind:'example'}})}>
       <Orbit/>Explore Multiverse and oil</button>}
-    {busy&&!choosing&&<p role="status">{s.job?.kind==='pair'?'Connecting to Max…':'Checking project…'}</p>}
+    {busy&&!choosing&&<p role="status">{s.job?.kind==='pair'?'Connecting…':'Checking project…'}</p>}
     <p className="sc-help">The last file shortcut lasts only in this tab.
       {native?' Your browser can remember the folder for this address.':' Your browser chooses the starting folder.'}</p>
   </>
@@ -67,7 +71,7 @@ export function ManageProject({desk:s,connected}:{desk:Desk,connected:boolean}){
     <h2 id="sc-manage">Manage project</h2>
     <p><strong>{s.current!.workspace.name}</strong><br/>
       {s.current!.source.kind==='example'?'Built-in example':filename(s.current!.source)}</p>
-    <p>Switching or closing clears this view, unsaved feedback and the log{connected?' and disconnects Max':''}. The saved file stays unchanged.</p>
+    <p>Switching or closing clears this view, unsaved feedback and the log{connected?' and ends the connection':''}. The saved file stays unchanged.</p>
     <ProjectChoice desk={s}/>
     <footer>
       <button disabled={!!s.job} onClick={cancel}>Cancel</button>
