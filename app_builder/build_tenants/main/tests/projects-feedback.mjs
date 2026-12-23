@@ -76,7 +76,7 @@ test('Feedback travels with its original context from shelf to item and back unt
   await p.keyboard.press('Control+k')
   assert.ok(await field(d).evaluate(el=>el===document.activeElement))
   const body=await preview(d).inputValue()
-  for(const word of ['List','stdo-method','revision "1"','work-authority','Build '+build,'I found the item.'])assert.ok(body.includes(word),word)
+  for(const word of ['List','stdo-method','revision "2"','work-authority','Build '+build,'I found the item.'])assert.ok(body.includes(word),word)
   assert.doesNotMatch(body,/Private|Authority to start|Before work|I like the shelf/)
   assert.deepEqual(await p.evaluate(()=>[window.copies,window.writes]),[[],[]])
   await button(d,'Copy feedback').press('Enter')

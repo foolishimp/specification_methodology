@@ -17,8 +17,8 @@ function step(model: Model, from: string, label: string) {
 
 test('Each example link has a real origin and one exact destination', () => {
   assert.equal(examples.length, 2)
-  assert.equal(method.revision, '1')
-  assert.equal(builder.revision, '1')
+  assert.equal(method.revision, '2')
+  assert.equal(builder.revision, '2')
   for (const model of examples) {
     assert.deepEqual(Model.parse(JSON.parse(JSON.stringify(model))), model)
     const ids = new Set(model.items.map(i => i.id))
@@ -81,4 +81,14 @@ test('Reordering preserves the example while deleting the input link leaves an i
   assert.deepEqual(copy.items.find(i => i.id === 'take-up')?.requires, ['active-limit'])
   assert.equal(copy.links.some(link => link.to.item === 'limit'), false)
   assert.deepEqual(copy.items.find(i => i.id === 'probe'), builder.items.find(i => i.id === 'probe'))
+})
+
+test('The 3.3.5 startup instructions distinguish direct work, coordination and permission to write',()=>{
+  const roles=step(method,'work-authority','coordinates through')
+  assert.equal(roles.id,'coordination')
+  assert.deepEqual(roles.evidence.map(e=>e.source),['AGENTS','CLAUDE'].map(client=>
+    'stdo://releases/v3.3.5/standards/templates/'+client+'_TEMPLATE.md · STDO Bootstrap'))
+  assert.match(roles.summary,/separately authorised Writer/)
+  assert.equal(step(method,roles.id,'preserves independent').id,'assessment')
+  assert.ok(builder.items.some(item=>item.evidence.some(e=>e.source.includes('3.3.3-dev.w52b.g771c83dda8'))))
 })

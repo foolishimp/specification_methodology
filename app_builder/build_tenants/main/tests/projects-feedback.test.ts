@@ -25,7 +25,7 @@ test('Context distinguishes shelf, empty project, overview, search and the exact
   const line=opened.here
   assert.match(line,/Build 3493a721dfbc/)
   assert.match(line,/List · Item/)
-  for(const s of ['example-id','stdo-method','revision "1"','work-authority'])assert.ok(line.includes(s))
+  for(const s of ['example-id','stdo-method','revision "2"','work-authority'])assert.ok(line.includes(s))
   const search=context({...selected,project:{...selected.project,view:{...selected.project.view,query:'Private search'}}},null)
   assert.match(search,/Search results/)
   for(const s of [line,search])assert.doesNotMatch(s,/Private|admission|Before work|Authority to start|STDO Method|TICKETS/i)
@@ -36,7 +36,7 @@ test('A changed or missing source keeps the original IDs and omits replacements 
   for(const catalog of [[],[{...model,revision:'later'}],[{...model,title:'Conflict'}]]){
     const line=context({...selected,shelf:{...shelf,catalog}},'../Private')
     assert.match(line,/Unavailable/)
-    assert.match(line,/revision "1"/)
+    assert.match(line,/revision "2"/)
     assert.match(line,/work-authority/)
     assert.doesNotMatch(line,/later|Conflict|Private/)
   }

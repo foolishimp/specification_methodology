@@ -21,7 +21,9 @@ Open [Multiverse](http://127.0.0.1:4184/). **World Builder** opens the model lib
 
 ### Explore a project
 
-Open **World Builder → Projects** or go straight to [Projects](http://127.0.0.1:4184/#projects). Use the two examples to investigate why a requested task might wait.
+Open **World Builder → Projects** or go straight to [Projects](http://127.0.0.1:4184/#projects). Start **STDO investigation** to see who can authorise a task, **The build chain** to trace the effect rule to Play and Save, or **Sidecar calculus** to compare Follow with Show me. New copies open revision 2 on [STDO 3.3.5](examples/build-chain/SOURCES.md). Previously saved copies keep their pinned evidence. The standalone Builder example uses W52B.
+
+To investigate why a requested task might wait in a project of your own, use the two library models.
 
 1. Name your project and choose **Create project**. You can **Save** it empty. Select **STDO Method** and **STDO Builder** and choose **Add 2 models**.
 2. Open either model on the **Map** or in the **List**. Explore an item, choose **Keep** and follow a named connection. Try **Search project** to find a familiar item. Compare its source with the evidence you reach in the other model.

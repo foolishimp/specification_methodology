@@ -12,7 +12,7 @@ import {exportJSON,importJSON,load,save,type Store} from '../code/projects/stora
 const read=(name:string)=>JSON.parse(readFileSync(new URL('../../../examples/build-chain/'+name+'.json',import.meta.url),'utf8'))
 const models=Model.array().parse(read('models'))
 const project=Project.parse(read('project'))
-const target=(model:string,item:string):Ref=>({model,revision:'1',item})
+const target=(model:string,item:string):Ref=>({model,revision:'2',item})
 const answer=target('multiverse','answer')
 const route=[
   target('stdo-ux','effects'),target('builder','activation'),target('builder-computation','frames'),
@@ -39,7 +39,7 @@ test('Every item has a source and is reachable through exact, supported referenc
     }
   }
   for(const member of project.members){
-    assert.equal(member.revision,'1')
+    assert.equal(member.revision,'2')
     const model=findModel(models,member)
     assert.ok(model)
     for(const item of model.items){
@@ -111,7 +111,7 @@ test('The section check needs all three systems. Losing an upstream source leave
   assert.deepEqual(gaps(project,models,check),[])
   for(const {model} of [bindings.rule,bindings.response,bindings.terms]){
     const remaining=models.filter(m=>m.id!==model)
-    assert.ok(gaps(project,remaining,check).some(g=>g.includes(model+' · Rev 1 is unavailable')))
+    assert.ok(gaps(project,remaining,check).some(g=>g.includes(model+' · Rev 2 is unavailable')))
     assert.equal(search(project,remaining,result!.summary).length,0)
     assert.deepEqual(gaps(project,remaining,answer),[])
     assert.equal(search(project,remaining,findItem(models,answer)!.summary).length,1)
@@ -119,8 +119,8 @@ test('The section check needs all three systems. Losing an upstream source leave
 })
 
 test('Removing a pinned computation leaves the unaffected rule readable and refuses a newer namesake',()=>{
-  const without=models.map(m=>m.id==='multiverse-computation'?{...m,revision:'2'}:m)
-  assert.match(gaps(project,without,answer).join(' '),/multiverse-computation · Rev 1 is unavailable/)
+  const without=models.map(m=>m.id==='multiverse-computation'?{...m,revision:'3'}:m)
+  assert.match(gaps(project,without,answer).join(' '),/multiverse-computation · Rev 2 is unavailable/)
   assert.deepEqual(gaps(project,without,route[0]),[])
   const atPlay=step(begin(project),{type:'seek',index:5},without)
   const missing=choices(atPlay,without).find(c=>c.recorded)!

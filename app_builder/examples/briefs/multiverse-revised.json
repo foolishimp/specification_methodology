@@ -1,6 +1,6 @@
 {
   "id": "next-multiverse",
-  "revision": "2",
+  "revision": "2-on-3.3.5",
   "title": "Build the next Multiverse",
   "request": "human interaction -> (stable muliverse poc) -> ( building next multiverse ) the compiler analogy is apt",
   "interpretation": "Use the Multiverse you have today to describe a change to Multiverse itself. The Executive can turn that conversation into a proposal for STDO Builder.",
@@ -31,7 +31,7 @@
       "sources": [
         {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "owner"
         }
       ]
@@ -45,12 +45,12 @@
       "sources": [
         {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "obligation"
         },
         {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "effects"
         }
       ]
@@ -64,12 +64,12 @@
       "sources": [
         {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "work"
         },
         {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "permission"
         }
       ]
@@ -83,12 +83,12 @@
       "sources": [
         {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "judge"
         },
         {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "owner"
         }
       ]

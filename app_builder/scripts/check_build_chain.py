@@ -14,28 +14,45 @@ BUILDER = "3.3.3-dev.w52b.g771c83dda8"
 BUILDER_SHA = "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5"
 SECTIONS = {"State transitions", "Effect membrane", "Continuation and replay"}
 
-# Multiverse 14052d79e, independent of the observed working bindings.
+# Multiverse source at 73f969125. Recheck one complete set, never a mix
+# of the old Play pair and the new storage and interaction contracts.
 LOCAL = {
     ".stdo-builder/graph.json": "7294cead6ed8117b6ee6a8aaf493eaafd2d46cb8e1165497377c134559d419c2",
-    "specification/requirements/UX.md": "7d79d9500e8a873a006066cd5eeec0debd1e29c886678a184ca2c41986809931",
-    "specification/requirements/COMPUTATIONAL_PATTERNS.md": "6378e459cef6e92957538695ccb4bba90043bc4779adc528affc52d6cf90e57e",
+    "specification/requirements/UX.md": "18bcc274cfb92f07ea2db0c8586a2c6b3a46d13e2f6b94f1ae2ab67baabcdde6",
+    "specification/requirements/COMPUTATIONAL_PATTERNS.md": "5947965d6d02c55cd8b2491cdc266a3beaaa78d4b7d3d42bff1bd8e20dbf7fcb",
     ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md": "84a20e2f0b6fd0b535c4ed8f076a2931dc51415eb1fd108d086a6b52035342e6",
-    "contracts/ux/REVIEW.md": "ae4371a1ef63e9684976122c250e69c8afef97915d10848f3ab0cac01c60190f",
+    "contracts/ux/REVIEW.md": "1c69c2d860392e138f625608de827cc1e3f43f9933d9701fba0f5872c487c5aa",
     "build_tenants/main/code/projects/host.ts": "3d88d4b32f26dfec523d174294d827d72602d8a794aa1dfd4da7bbb82f5a2c8e",
-    "build_tenants/main/code/projects/Projects.tsx": "e134837efb000dc6257ff93c529a3da892f104c0ac1f1d35dd6a90abf00f3b61",
+    "build_tenants/main/code/projects/Projects.tsx": "b6199a667194362835c0fd05d0420df85936ff72332586a0b2fd335553e201cc",
     "build_tenants/main/code/projects/runtime.tsx": "5686ebe5d50d456fd2c3688a4ca2d28088086ae205ea52cf622ff2b7e8f61bbb",
-    "build_tenants/main/code/projects/play/route.ts": "88c1825bc382bfc4393da36d97e66d5c1fa60bec5a23103f22ad30b323bb876c",
-    "build_tenants/main/code/projects/play/Play.tsx": "538f730b8c0dedeccd4a90260c2bbabb5e3691765d11fb89df1c0fb57fa1832c",
-    "build_tenants/main/code/projects/storage.ts": "1850d2c78f1dd96afd3e10d99f047b482d9c3535b77d52550a6cb8277c7024b8",
+    "build_tenants/main/code/projects/play/route.ts": "5c5c1e00a57978ac523c407b0cdc08a1ad2a98592bd303f695e2ab91d468024e",
+    "build_tenants/main/code/projects/play/Play.tsx": "f29b33f1f9059f10227549b7b094d1ad28aac3a12276e5d0e38e223c27a3f7f2",
+    "build_tenants/main/code/projects/storage.ts": "af33be39e797c339c7e94c56a7ce9d0eddefb15455bd7ad13ee14023ce5149ca",
     "build_tenants/main/tests/projects-play-joint.mjs": "cccb5b9eac92dcd543292f9e1920c15f6310fd068bdc4fb7b9f22291db8189aa",
     "build_tenants/main/tests/projects-host.test.ts": "50923950b9655d8c4ae26fe5c045e3b5e10f482614611fdf2f7a71006006d1d3",
     "build_tenants/main/tests/projects.test.ts": "1482b396a5a7b7962b9bdefb27990b94b330e884a88721e2b6e710a2c6fec799",
+    ".stdo-builder/registry.json": "62352a765a6c3a6217afbc7e0bcfb106d3531599a0d573a9723791c81a89792b",
+    "build_tenants/main/code/workspace-store.ts": "8916fff54e544af189f25834107623d6e2c6e7aaf727db2182fc7d755443cb5f",
 }
 
-# T-008 added the source disclosure. Only the two reviewed pairs are valid.
-PLAY_RECHECK = {
-    "build_tenants/main/code/projects/play/route.ts": "5c5c1e00a57978ac523c407b0cdc08a1ad2a98592bd303f695e2ab91d468024e",
-    "build_tenants/main/code/projects/play/Play.tsx": "0fdd317e43551143a97017388840f6ab92abd30a8357dfed012c0c07ab180962",
+# Current publications and their historical copies have separate content
+# identities. Reopening an old project must not retarget its references.
+PUBLICATIONS = {
+    "examples/starters.json": "61ba6b5a064e321bbb8157b4e22ff9beaa98bd4855affc481e45ba86e54e1f0c",
+    "examples/stdo/models.json": "66cd20dd204e2d4dde7d29954f680ffaf3106ccbb37e01d28af0710999cfe938",
+    "examples/build-chain/models.json": "5d0cd551226dd64d89e729e955f60378cd9ca0ec0646ab4ae4708ab2bbc5b663",
+    "examples/build-chain/project.json": "fe3ded0b6f626bc92f70322b2a5414b4e5874b99a8e6b131161fd751efea3f5c",
+    "examples/sidecar-calculus/interaction-model.json": "21d6a026de9ca3d246936f969b2ec6591ae6468372dd0698834d2f54fda953c3",
+    "examples/sidecar-calculus/models.json": "c5738bc3fe16e79cf05d6391455f7d09228aa470d23f6d115eecfcfe229a767d",
+    "examples/sidecar-calculus/project.json": "bb1fc93867623cb4db95ee796dd8f254c39bfd1ba0459fa204dbc1cc591446b7",
+    "examples/sidecar-calculus/comparison.json": "d147cdfe55a929e019334f422b7f99a2a543913cd1d547f6f175d0b7e0ca58db",
+    "examples/build-chain/rev-1/models.json": "446cf4ccd98816b772e7a1bf09e8e568694db2583f6602c1fe26202d3b4bf4df",
+    "examples/build-chain/rev-1/project.json": "7074265434672dbe731174a7e7298d8ea11a1d02b5690b07cd230a26e16aaea8",
+    "examples/sidecar-calculus/rev-1/comparison.json": "d0d47042bb6947910d880ab78725f238f004736192d4cc60ae6ffeb12be50574",
+    "examples/sidecar-calculus/rev-1/models.json": "ab7ffff58e7f300759be7c331864da2345a92016269eb339aa23a4cb9e1d7758",
+    "examples/sidecar-calculus/rev-1/project.json": "456830b3f851a548c48034ec780b7bff14adc7fc978f7346d839a059c8fee9ea",
+    "examples/stdo/rev-1/models.json": "63c80b6881f851c3085fa39c19de761c48121e6717030c406ad8488511b72513",
+    "examples/stdo/rev-1/project.json": "6985e5a14e06751141303d19e209fc92c1b5000f8420445ddebf91273692b2b3",
 }
 
 
@@ -75,11 +92,7 @@ def settings():
 
 
 def project():
-    original = {name: LOCAL[name] for name in PLAY_RECHECK}
-    actual = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in PLAY_RECHECK}
-    check(actual in (original, PLAY_RECHECK), "changed or mixed Play.tsx and route.ts source pair")
-    snapshot = "14052d79e" if actual == original else "T-008 Play source recheck"
-    for name, digest in {**LOCAL, **actual}.items():
+    for name, digest in LOCAL.items():
         exact(ROOT, name, digest)
     graph = json.loads((ROOT / ".stdo-builder/graph.json").read_bytes())
     vectors = {v["name"]: v for v in graph["vectors"]}
@@ -88,29 +101,46 @@ def project():
             frame = vectors["write-" + asset]["frames"][role]
             ux = [m["section"] for m in frame["method"] if m["file"] == "standards/UX.md"]
             check(len(ux) == 13 and SECTIONS.issubset(ux), f"unexpected UX routes for {asset} {role}")
-    return f"{len(LOCAL)} Multiverse source files ({snapshot}) and 8 declared frames"
+    return f"{len(LOCAL)} Multiverse source files (73f969125) and 8 declared frames"
 
 
 def example():
-    root = ROOT / "examples/build-chain"
-    exact(root, "models.json", "446cf4ccd98816b772e7a1bf09e8e568694db2583f6602c1fe26202d3b4bf4df")
-    exact(root, "project.json", "7074265434672dbe731174a7e7298d8ea11a1d02b5690b07cd230a26e16aaea8")
-    return "reviewed build-chain models and project"
+    for name, digest in PUBLICATIONS.items():
+        exact(ROOT, name, digest)
+    # Keep a construction pin from a different checkout from qualifying
+    # these publications, even when the cited standard has identical bytes.
+    for name in ("stdo/models.json", "build-chain/models.json", "sidecar-calculus/models.json"):
+        models = json.loads((ROOT / "examples" / name).read_bytes())
+        citations = [e["source"] for model in models for item in model["items"]
+                     for e in item["evidence"] if e["source"].startswith("stdo://")]
+        check(citations and all(c.startswith(METHOD) for c in citations),
+              f"{name} requires its matching released Method binding")
+    return f"{len(PUBLICATIONS)} files for the current and retained world models"
 
 
 def method():
     root = configured("STDO_STORE") / "releases/v3.3.3"
     manifest = json.loads(exact(root, "manifest.json", METHOD_SHA))
-    for group, member in [(manifest["standards"], "UX.md"),
-                          (manifest["auxiliary"]["plugin"], "scripts/read_basis.py")]:
+    headings = {
+        "UX.md": SECTIONS | {"Product truth and admitted carriers", "Msg-replay proof",
+                             "Process model", "Accessibility minimum"},
+        "TICKETS.md": {"Execution contract admission", "Execution contracts", "Lanes",
+                       "Condition-based closure and reuse"},
+        "ACTIVATION.md": {"Admission", "Effects"},
+        "templates/AGENTS_TEMPLATE.md": {"STDO Bootstrap"},
+        "templates/CLAUDE_TEMPLATE.md": {"STDO Bootstrap"},
+    }
+    for member, required in headings.items():
+        group = manifest["standards"]
         record, = [m for m in group["members"] if m["path"] == member]
-        source = exact(root / group["installed_root"], member, record["sha256"])
-        if member == "UX.md":
-            lines = source.decode().splitlines()
-            for heading in SECTIONS | {"Product truth and admitted carriers"}:
-                check(lines.count("## " + heading) == 1, f"missing or ambiguous {heading}")
-            check(lines.count("### Msg-replay proof") == 1, "missing or ambiguous replay proof")
-    return "Method 3.3.3 manifest, UX source, five headings and installed reader"
+        lines = exact(root / group["installed_root"], member, record["sha256"]).decode().splitlines()
+        for heading in required:
+            check(sum(line in ("## " + heading, "### " + heading) for line in lines) == 1,
+                  f"missing or ambiguous {member} heading {heading}")
+    plugin = manifest["auxiliary"]["plugin"]
+    reader, = [m for m in plugin["members"] if m["path"] == "scripts/read_basis.py"]
+    exact(root / plugin["installed_root"], reader["path"], reader["sha256"])
+    return "Method 3.3.3 manifest, UX, TICKETS, ACTIVATION, both templates, 15 cited headings and installed reader"
 
 
 def builder():

@@ -5,49 +5,49 @@
   "members": [
     {
       "model": "stdo-ux",
-      "revision": "1",
-      "stamp": "9e1e9ba90ff06959"
+      "revision": "2",
+      "stamp": "416b70d007c107d0"
     },
     {
       "model": "stdo-computation",
-      "revision": "1",
-      "stamp": "5398654064d699eb"
+      "revision": "2",
+      "stamp": "20076ad5088bb253"
     },
     {
       "model": "builder",
-      "revision": "1",
-      "stamp": "7b92ef255687e3f5"
+      "revision": "2",
+      "stamp": "967d288200351038"
     },
     {
       "model": "builder-computation",
-      "revision": "1",
-      "stamp": "d83a30dc433bb490"
+      "revision": "2",
+      "stamp": "83a7d7ae50d64df6"
     },
     {
       "model": "calculus",
-      "revision": "1",
-      "stamp": "9d66997ce9374995"
+      "revision": "2",
+      "stamp": "8edb3e35ca84cecf"
     },
     {
       "model": "multiverse",
-      "revision": "1",
-      "stamp": "fb76dc76f7fdb751"
+      "revision": "2",
+      "stamp": "093b531c2ad15c4a"
     },
     {
       "model": "multiverse-computation",
-      "revision": "1",
-      "stamp": "0f8eba42ebb33291"
+      "revision": "2",
+      "stamp": "d25ec7ca653cb0e0"
     }
   ],
   "kept": [
     {
       "model": "stdo-ux",
-      "revision": "1",
+      "revision": "2",
       "item": "effects"
     },
     {
       "model": "multiverse",
-      "revision": "1",
+      "revision": "2",
       "item": "obligation"
     }
   ],
@@ -61,11 +61,11 @@
     "focus": "location",
     "active": {
       "model": "multiverse",
-      "revision": "1"
+      "revision": "2"
     },
     "selection": {
       "model": "multiverse",
-      "revision": "1",
+      "revision": "2",
       "item": "answer"
     }
   },
@@ -77,14 +77,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"builder\",\"1\",\"activation\"]-out-[\"effects\",\"relation\",null,\"applies through\",\"[\\\"builder\\\",\\\"1\\\",\\\"activation\\\"]\"]",
+      "focus": "edge-[\"builder\",\"2\",\"activation\"]-out-[\"effects\",\"relation\",null,\"applies through\",\"[\\\"builder\\\",\\\"2\\\",\\\"activation\\\"]\"]",
       "active": {
         "model": "stdo-ux",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "stdo-ux",
-        "revision": "1",
+        "revision": "2",
         "item": "effects"
       }
     },
@@ -95,14 +95,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"builder-computation\",\"1\",\"frames\"]-out-[\"activation\",\"relation\",null,\"selects\",\"[\\\"builder-computation\\\",\\\"1\\\",\\\"frames\\\"]\"]",
+      "focus": "edge-[\"builder-computation\",\"2\",\"frames\"]-out-[\"activation\",\"relation\",null,\"selects\",\"[\\\"builder-computation\\\",\\\"2\\\",\\\"frames\\\"]\"]",
       "active": {
         "model": "builder",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "builder",
-        "revision": "1",
+        "revision": "2",
         "item": "activation"
       }
     },
@@ -113,14 +113,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"multiverse\",\"1\",\"ux-route\"]-out-[\"frames\",\"input\",\"frame\",\"reads\",\"[\\\"multiverse\\\",\\\"1\\\",\\\"ux-route\\\"]\"]",
+      "focus": "edge-[\"multiverse\",\"2\",\"ux-route\"]-out-[\"frames\",\"input\",\"frame\",\"reads\",\"[\\\"multiverse\\\",\\\"2\\\",\\\"ux-route\\\"]\"]",
       "active": {
         "model": "builder-computation",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "builder-computation",
-        "revision": "1",
+        "revision": "2",
         "item": "frames"
       }
     },
@@ -131,14 +131,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"multiverse\",\"1\",\"obligation\"]-out-[\"ux-route\",\"relation\",null,\"guides\",\"[\\\"multiverse\\\",\\\"1\\\",\\\"obligation\\\"]\"]",
+      "focus": "edge-[\"multiverse\",\"2\",\"obligation\"]-out-[\"ux-route\",\"relation\",null,\"guides\",\"[\\\"multiverse\\\",\\\"2\\\",\\\"obligation\\\"]\"]",
       "active": {
         "model": "multiverse",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "ux-route"
       }
     },
@@ -149,14 +149,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"multiverse\",\"1\",\"play\"]-out-[\"obligation\",\"relation\",null,\"try Play\",\"[\\\"multiverse\\\",\\\"1\\\",\\\"play\\\"]\"]",
+      "focus": "edge-[\"multiverse\",\"2\",\"play\"]-out-[\"obligation\",\"relation\",null,\"try Play\",\"[\\\"multiverse\\\",\\\"2\\\",\\\"play\\\"]\"]",
       "active": {
         "model": "multiverse",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "obligation"
       }
     },
@@ -167,14 +167,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"multiverse-computation\",\"1\",\"step\"]-out-[\"play\",\"relation\",null,\"advances with\",\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"step\\\"]\"]",
+      "focus": "edge-[\"multiverse-computation\",\"2\",\"step\"]-out-[\"play\",\"relation\",null,\"advances with\",\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"step\\\"]\"]",
       "active": {
         "model": "multiverse",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "play"
       }
     },
@@ -185,14 +185,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"multiverse-computation\",\"1\",\"probe\"]-out-[\"step\",\"evidence\",null,\"tested by\",\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\"]",
+      "focus": "edge-[\"multiverse-computation\",\"2\",\"probe\"]-out-[\"step\",\"evidence\",null,\"tested by\",\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\"]",
       "active": {
         "model": "multiverse-computation",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "multiverse-computation",
-        "revision": "1",
+        "revision": "2",
         "item": "step"
       }
     },
@@ -203,14 +203,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"multiverse\",\"1\",\"answer\"]-in-[\"answer\",\"input\",\"storage-check\",\"uses the check\",\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\"]",
+      "focus": "edge-[\"multiverse\",\"2\",\"answer\"]-in-[\"answer\",\"input\",\"storage-check\",\"uses the check\",\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\"]",
       "active": {
         "model": "multiverse-computation",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "multiverse-computation",
-        "revision": "1",
+        "revision": "2",
         "item": "probe"
       }
     }

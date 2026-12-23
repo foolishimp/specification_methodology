@@ -7,7 +7,7 @@ import {addApplication,addModels,createWorkspace,selectApp,verifyWorkspace} from
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'))
 
 export async function exampleProject(){
-  const proposal=await makeReview(read('./brief.json'),read('../build-chain/models.json'))
+  const proposal=await makeReview(read('./brief.json'),read('../build-chain/rev-1/models.json'))
   const oil=await makeReview(read('../briefs/oil.json'),read('../oil-app/models.json'))
   let choices=await startHistory({review:oil,previous:null})
   for(const change of read('./alternatives.json')){

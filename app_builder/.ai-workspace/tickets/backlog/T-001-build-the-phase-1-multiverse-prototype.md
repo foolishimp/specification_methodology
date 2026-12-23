@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-23T15:14:00+11:00 |
+| updated_at | 2026-12-23T19:15:53+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. [STDO Builder](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) has no recorded admission, dispatch or owner answer for this ticket.
 
@@ -33,7 +33,9 @@ On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing c
 | [T-024 · multiverse.sidecar](T-024-multiverse-sidecar.md) | P0. Share A, move to B and receive a delayed answer about A. Follow it only on request, then return to B. Repeat with the oil and power example. Live Max evaluation remains open. |
 | [T-025 · Project and personal memory](T-025-project-and-personal-memory.md) | P0. Two people resume different visits in the same project. Share a view deliberately and forget one person's place without changing the other person's work. |
 
-**Still open.** Protect verified work when one saved record is unreadable (B-005-F1). Investigate the [intermittent zoom reset](#keyboard-zoom-recheck), recheck the [changed build-chain sources](T-008-trace-the-build-chain.md#binding-checkpoint) and retain the [intake](T-012-conversation-to-next-multiverse.md#bug-items) and [legacy import](T-016-keep-applications-in-one-project.md#bug-items) limits. The [Phase 1 closing criteria](#evidence-for-closing-phase-1), independent evaluation and owner decisions remain in force. This checkpoint changes no ticket lane.
+**Current example publications.** The [3.3.5 recheck](T-008-trace-the-build-chain.md#world-models-on-335) covers the changed build-chain sources at `73f969125`. New copies of STDO investigation, The build chain and Sidecar calculus open revision 2. Earlier saved copies retain their source revisions. Independent evaluation remains open.
+
+**Still open.** Protect verified work when one saved record is unreadable (B-005-F1). Investigate the [intermittent zoom reset](#keyboard-zoom-recheck) and retain the [intake](T-012-conversation-to-next-multiverse.md#bug-items) and [legacy import](T-016-keep-applications-in-one-project.md#bug-items) limits. The [Phase 1 closing criteria](#evidence-for-closing-phase-1), independent evaluation and owner decisions remain in force. This checkpoint changes no ticket lane.
 
 ## First round accepted
 

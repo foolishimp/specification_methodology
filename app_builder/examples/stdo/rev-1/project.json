@@ -1,0 +1,49 @@
+{
+  "format": "multiverse.project/1",
+  "id": "stdo",
+  "name": "STDO investigation",
+  "members": [
+    {
+      "model": "stdo-method",
+      "revision": "1",
+      "stamp": "0b2a0a62c3da1e1c"
+    },
+    {
+      "model": "stdo-builder",
+      "revision": "1",
+      "stamp": "27c9155979dff342"
+    }
+  ],
+  "kept": [],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "stdo-method",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "stdo-method",
+      "revision": "1",
+      "item": "work-authority"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": null,
+      "selection": null
+    }
+  ]
+}

@@ -90,7 +90,7 @@ export async function walk({subject,point},outcome){
 // Match against specific existing operations, not English names or a count
 // of repeated actions. A missing source or a failed law stops the projection.
 export function compare(runs,patterns){
-  const pinned=sha(JSON.stringify(patterns))==='26c7bb814a23d67560c9ffd481e876f268a9ee4a419baa1430463537ab8e57dc'
+  const pinned=sha(JSON.stringify(patterns))==='ed2bc6d36448cbd6515d4a0d9b48c15660a4633eb5fa46a1a13a00cf98ec8a28'
   const observations=runs.map(r=>match(r).rules)
   const all=predicate=>runs.length>0&&runs.every(predicate)
   const cases=new Set(runs.map(r=>r.outcome))
@@ -108,8 +108,9 @@ export function compare(runs,patterns){
 }
 
 export async function study(){
-  const patterns=data('build-chain/models').find(m=>m.id==='calculus'&&m.revision==='1')
-  const ux=data('self-evolution/interaction-model')
+  const patterns=data('build-chain/models').find(m=>m.id==='calculus'&&m.revision==='2')
+  const ux=data('sidecar-calculus/interaction-model')
+  assert.equal(sha(JSON.stringify(ux)),'a37dbe5972bb274bd3fcbe2d0af14b1d8ed0b8926cd9de201ac796b17700c912','Recheck the interaction model before regenerating')
   const manifest=sha(read('specification/requirements/COMPUTATIONAL_PATTERNS.md'))
   assert.equal(manifest,'5947965d6d02c55cd8b2491cdc266a3beaaa78d4b7d3d42bff1bd8e20dbf7fcb','Recheck the manifest before regenerating')
   const inputs=await subjects()
@@ -133,7 +134,7 @@ export async function study(){
     matches,forms,instances:family.cases.map(({subject,form,points})=>({subject,form,
       ref:points[0].ref,via:points[0].via?.key??null}))}
   const source='examples/sidecar-calculus/comparison.json'
-  const model={format:'multiverse.model/1',id:'sidecar-study',revision:'1',title:'Sidecar interchange',
+  const model={format:'multiverse.model/1',id:'sidecar-study',revision:'2',title:'Sidecar interchange',
     owner:'Multiverse · T-024',summary:'Can two ways of following evidence share one computation?',items:[],links:[]}
   const add=(id,title,summary,detail,basis='interpreted')=>model.items.push({id,title,summary,
     kind:basis==='observed'?'Observation':'Pattern comparison',basis,
@@ -187,7 +188,7 @@ export async function study(){
   link('compression','check by replay','replay')
   link('replay','visit every message','each')
   const models=Model.array().parse([model,patterns])
-  let project=createProject('multiverse.sidecar.study.1','Sidecar calculus')
+  let project=createProject('multiverse.sidecar.study.2','Sidecar calculus')
   for(const m of models)project=update(project,models,{type:'add',pin:pin(m)}).project
   for(const item of ['question','compression','show','follow']){
     const edge=model.links.find(l=>l.from===project.view.selection?.item&&l.to.item===item)

@@ -50,7 +50,7 @@ Use Node 22.18 or later with this local kit. No installation, network connection
 
 ## Make a proposal
 
-1. Discover sources with `node proxy.mjs catalog`, then `node proxy.mjs search --starter chain --query replay`. Read exact evidence with `node proxy.mjs inspect --starter chain --model multiverse --revision 1 --item answer`. For new data, replace the starter with `--models FILE`.
+1. Discover sources with `node proxy.mjs catalog`, then `node proxy.mjs search --starter chain --query replay`. Read exact evidence with `node proxy.mjs inspect --starter chain --model multiverse --revision 2 --item answer`. For new data, replace the starter with `--models FILE`.
 2. Write a small JSON brief in a private working directory using [the contract](README.md#write-a-brief). Keep the request verbatim. Name who does each part, the outcome, constraints and checks. Put uncertain assumptions and unresolved owner decisions in their own fields. Never invent an authorisation or a citation. For a first requirement, leave steps empty.
 3. Run `node proxy.mjs create --brief FILE --starter chain --out NEW_DIRECTORY`. Use the selected models or omit the source for a requirement alone. Give the person the returned local page link and describe what to inspect. Keep the full review ID.
 4. For a full brief revision with no pending note, keep the original request and ID, set a new revision and include the person's exact feedback. Change only the affected terms. Run `node proxy.mjs revise --from EARLIER --expect FULL_ID --brief FILE --out NEW_DIRECTORY`. Show `node proxy.mjs compare --from EARLIER --packet NEW_DIRECTORY`. Preserve both directories.

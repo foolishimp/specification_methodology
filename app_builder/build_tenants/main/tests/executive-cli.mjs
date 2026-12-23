@@ -212,14 +212,15 @@ test('A known history directory cannot lose a pending note or reuse another bran
 test('A regenerated continuation matches the earlier candidate and its exact cited publications',t=>{
   const cwd=folder(t)
   const brief=resolve('../../examples/continuation/brief.json')
-  const out=run(cwd,cli,'create','--starter','chain','--brief',brief,'--out','next')
+  const files=resolve('../../examples/build-chain/rev-1/models.json')
+  refuse(cwd,cli,'create','--starter','chain','--brief',brief,'--out','stale')
+  const out=run(cwd,cli,'create','--models',files,'--brief',brief,'--out','next')
   assert.equal(out.id,'5ed3f4e0d91cb871a8dcb824c1bf5f8fa5ac0431a868b7a0faf4326f2fc9c65f')
   const fromHistory=run(cwd,cli,'resume','--history',out.history,'--expect-history',out.historySha256)
   const original=json(brief)
   assert.equal(fromHistory.request,original.request)
   assert.deepEqual(fromHistory.steps,original.steps)
   assert.equal(fromHistory.steps.flatMap(s=>s.sources).length,7)
-  const files=resolve('../../examples/build-chain/models.json')
   assert.equal(run(cwd,cli,'verify','--history',out.history,'--models',files).id,out.id)
   const changed=json(files)
   changed.find(m=>m.id==='multiverse').owner+='?'

@@ -1,28 +1,28 @@
 {
   "format": "multiverse.project/1",
-  "id": "multiverse.sidecar.study.1",
+  "id": "multiverse.sidecar.study.2",
   "name": "Sidecar calculus",
   "members": [
     {
       "model": "sidecar-study",
-      "revision": "1",
-      "stamp": "6c08356f8e46a309"
+      "revision": "2",
+      "stamp": "09470ddacaf2c31d"
     },
     {
       "model": "calculus",
-      "revision": "1",
-      "stamp": "9d66997ce9374995"
+      "revision": "2",
+      "stamp": "8edb3e35ca84cecf"
     }
   ],
   "kept": [
     {
       "model": "sidecar-study",
-      "revision": "1",
+      "revision": "2",
       "item": "question"
     },
     {
       "model": "sidecar-study",
-      "revision": "1",
+      "revision": "2",
       "item": "limit"
     }
   ],
@@ -36,11 +36,11 @@
     "focus": "location",
     "active": {
       "model": "sidecar-study",
-      "revision": "1"
+      "revision": "2"
     },
     "selection": {
       "model": "sidecar-study",
-      "revision": "1",
+      "revision": "2",
       "item": "follow"
     }
   },
@@ -63,14 +63,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"sidecar-study\",\"1\",\"compression\"]-out-[\"question\",\"relation\",null,\"compress the trials\",\"[\\\"sidecar-study\\\",\\\"1\\\",\\\"compression\\\"]\"]",
+      "focus": "edge-[\"sidecar-study\",\"2\",\"compression\"]-out-[\"question\",\"relation\",null,\"compress the trials\",\"[\\\"sidecar-study\\\",\\\"2\\\",\\\"compression\\\"]\"]",
       "active": {
         "model": "sidecar-study",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "sidecar-study",
-        "revision": "1",
+        "revision": "2",
         "item": "question"
       }
     },
@@ -81,14 +81,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"sidecar-study\",\"1\",\"show\"]-out-[\"compression\",\"relation\",null,\"preserves\",\"[\\\"sidecar-study\\\",\\\"1\\\",\\\"show\\\"]\"]",
+      "focus": "edge-[\"sidecar-study\",\"2\",\"show\"]-out-[\"compression\",\"relation\",null,\"preserves\",\"[\\\"sidecar-study\\\",\\\"2\\\",\\\"show\\\"]\"]",
       "active": {
         "model": "sidecar-study",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "sidecar-study",
-        "revision": "1",
+        "revision": "2",
         "item": "compression"
       }
     },
@@ -99,14 +99,14 @@
       "y": 0,
       "zoom": 1,
       "scrollY": 0,
-      "focus": "edge-[\"sidecar-study\",\"1\",\"follow\"]-out-[\"show\",\"relation\",null,\"compare the command with\",\"[\\\"sidecar-study\\\",\\\"1\\\",\\\"follow\\\"]\"]",
+      "focus": "edge-[\"sidecar-study\",\"2\",\"follow\"]-out-[\"show\",\"relation\",null,\"compare the command with\",\"[\\\"sidecar-study\\\",\\\"2\\\",\\\"follow\\\"]\"]",
       "active": {
         "model": "sidecar-study",
-        "revision": "1"
+        "revision": "2"
       },
       "selection": {
         "model": "sidecar-study",
-        "revision": "1",
+        "revision": "2",
         "item": "show"
       }
     }

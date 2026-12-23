@@ -1,0 +1,218 @@
+{
+  "format": "multiverse.project/1",
+  "id": "build-chain",
+  "name": "The build chain",
+  "members": [
+    {
+      "model": "stdo-ux",
+      "revision": "1",
+      "stamp": "9e1e9ba90ff06959"
+    },
+    {
+      "model": "stdo-computation",
+      "revision": "1",
+      "stamp": "5398654064d699eb"
+    },
+    {
+      "model": "builder",
+      "revision": "1",
+      "stamp": "7b92ef255687e3f5"
+    },
+    {
+      "model": "builder-computation",
+      "revision": "1",
+      "stamp": "d83a30dc433bb490"
+    },
+    {
+      "model": "calculus",
+      "revision": "1",
+      "stamp": "9d66997ce9374995"
+    },
+    {
+      "model": "multiverse",
+      "revision": "1",
+      "stamp": "fb76dc76f7fdb751"
+    },
+    {
+      "model": "multiverse-computation",
+      "revision": "1",
+      "stamp": "0f8eba42ebb33291"
+    }
+  ],
+  "kept": [
+    {
+      "model": "stdo-ux",
+      "revision": "1",
+      "item": "effects"
+    },
+    {
+      "model": "multiverse",
+      "revision": "1",
+      "item": "obligation"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "multiverse",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "multiverse",
+      "revision": "1",
+      "item": "answer"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"builder\",\"1\",\"activation\"]-out-[\"effects\",\"relation\",null,\"applies through\",\"[\\\"builder\\\",\\\"1\\\",\\\"activation\\\"]\"]",
+      "active": {
+        "model": "stdo-ux",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "stdo-ux",
+        "revision": "1",
+        "item": "effects"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"builder-computation\",\"1\",\"frames\"]-out-[\"activation\",\"relation\",null,\"selects\",\"[\\\"builder-computation\\\",\\\"1\\\",\\\"frames\\\"]\"]",
+      "active": {
+        "model": "builder",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "builder",
+        "revision": "1",
+        "item": "activation"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse\",\"1\",\"ux-route\"]-out-[\"frames\",\"input\",\"frame\",\"reads\",\"[\\\"multiverse\\\",\\\"1\\\",\\\"ux-route\\\"]\"]",
+      "active": {
+        "model": "builder-computation",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "builder-computation",
+        "revision": "1",
+        "item": "frames"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse\",\"1\",\"obligation\"]-out-[\"ux-route\",\"relation\",null,\"guides\",\"[\\\"multiverse\\\",\\\"1\\\",\\\"obligation\\\"]\"]",
+      "active": {
+        "model": "multiverse",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "ux-route"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse\",\"1\",\"play\"]-out-[\"obligation\",\"relation\",null,\"try Play\",\"[\\\"multiverse\\\",\\\"1\\\",\\\"play\\\"]\"]",
+      "active": {
+        "model": "multiverse",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "obligation"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse-computation\",\"1\",\"step\"]-out-[\"play\",\"relation\",null,\"advances with\",\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"step\\\"]\"]",
+      "active": {
+        "model": "multiverse",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "multiverse",
+        "revision": "1",
+        "item": "play"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse-computation\",\"1\",\"probe\"]-out-[\"step\",\"evidence\",null,\"tested by\",\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\"]",
+      "active": {
+        "model": "multiverse-computation",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "multiverse-computation",
+        "revision": "1",
+        "item": "step"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse\",\"1\",\"answer\"]-in-[\"answer\",\"input\",\"storage-check\",\"uses the check\",\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\"]",
+      "active": {
+        "model": "multiverse-computation",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "multiverse-computation",
+        "revision": "1",
+        "item": "probe"
+      }
+    }
+  ]
+}

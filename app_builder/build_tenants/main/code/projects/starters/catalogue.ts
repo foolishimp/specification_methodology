@@ -1,5 +1,5 @@
 import files from './files.mjs'
-import {examples} from '../examples.ts'
+import {examples,retired} from '../examples.ts'
 import {Model, content, findModel, key, pin} from '../model.ts'
 import {Project, problem} from '../state.ts'
 import type {Shelf} from '../storage.ts'
@@ -31,18 +31,24 @@ function bind(design:Bundle|null,link:typeof files[number]['scenario']){
   return {data,sample:link.sample,token:link.token}
 }
 
-export const starters=files.map(({key,question,provenance,project,models=examples,scenario})=>{
+export const starters=files.map(({key,question,provenance,project,models=examples,retained,scenario})=>{
   const data=validate(project,models)
-  return {key,question,provenance,title:data?.project.name??'Unavailable example',data,scenario:bind(data,scenario)}
+  const earlier=retained.map(r=>validate(r.project,r.models))
+  return {key,question,provenance,title:data?.project.name??'Unavailable example',data,earlier,scenario:bind(data,scenario)}
 })
 export type Starter=typeof starters[number]
 
 const prefix=(starter:Starter)=>'starter.'+starter.key+'.'
 function sources(project:Project){
-  const data=starters.find(s=>project.id.startsWith(prefix(s)))?.data
-  if(!data||!data.project.members.every(source=>project.members.some(
-    member=>key(member)===key(source)&&member.stamp===source.stamp)))return []
-  return data.models
+  // Former library models could be added one at a time, even to a blank project.
+  const library=project.members.flatMap(member=>findModel(retired,member)??[])
+  const entry=starters.find(s=>project.id.startsWith(prefix(s)))
+  if(!entry)return library
+  // A copy might contain extra members. Only whole publications can supply
+  // the starter's private sources. Never complete a set with a newer revision.
+  const bundles=[entry.data,...entry.earlier].filter(data=>data?.project.members.every(source=>
+    project.members.some(member=>key(member)===key(source)&&member.stamp===source.stamp)))
+  return [...library,...bundles.flatMap(bundle=>bundle?.models??[])]
 }
 
 function collision(model:Model,shelf:Shelf){

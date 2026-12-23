@@ -2,9 +2,9 @@
   {
     "format": "multiverse.model/1",
     "id": "stdo-ux",
-    "revision": "1",
+    "revision": "2",
     "title": "STDO · Interaction rules",
-    "summary": "When may an interaction change something outside the view?",
+    "summary": "STDO 3.3.5 · When may an interaction change something outside the view?",
     "owner": "STDO Method",
     "items": [
       {
@@ -16,12 +16,12 @@
         "evidence": [
           {
             "title": "Who may perform a command",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
             "detail": "The reducer chooses the command. A handler carries it out at the declared boundary and returns the observed outcome as a typed message."
           },
           {
             "title": "Scope of this link",
-            "source": "app_builder/.stdo-builder/graph.json at 14052d79e · write-code · frames.work and frames.evaluation",
+            "source": "app_builder/.stdo-builder/graph.json at 73f969125 · write-code · frames.work and frames.evaluation",
             "detail": "Both code roles cite this section. The declaration alone leaves the actual session and its verdict unobserved."
           }
         ]
@@ -35,7 +35,7 @@
         "evidence": [
           {
             "title": "Transition contract",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · State transitions",
             "detail": "Each command identifies its effect, input, destination and possible replies. Required correlation keys connect the request and observations."
           }
         ]
@@ -49,7 +49,7 @@
         "evidence": [
           {
             "title": "Admission boundary",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Product truth and admitted carriers",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Product truth and admitted carriers",
             "detail": "Without a suitable product action the interaction stays blocked until its route or requirement changes."
           }
         ]
@@ -63,12 +63,12 @@
         "evidence": [
           {
             "title": "Three outcomes",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · State transitions",
             "detail": "Completion, no effect and uncertainty are distinct. A transport failure alone cannot settle which one applies."
           },
           {
             "title": "Recovery before repeating",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
             "detail": "Observe the owning state before a repeat whose safety depends on the result."
           }
         ]
@@ -82,7 +82,7 @@
         "evidence": [
           {
             "title": "Evidence required",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Continuation and replay",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Continuation and replay",
             "detail": "The Msg-replay proof includes injected inputs and effect replies. Even a reproduced state can still contain an unresolved outcome."
           }
         ]
@@ -93,7 +93,7 @@
         "from": "effects",
         "to": {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "activation"
         },
         "kind": "relation",
@@ -103,7 +103,7 @@
         "from": "effects",
         "to": {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "state"
         },
         "kind": "relation",
@@ -113,7 +113,7 @@
         "from": "effects",
         "to": {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "permission"
         },
         "kind": "relation",
@@ -123,7 +123,7 @@
         "from": "effects",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "section"
         },
         "kind": "relation",
@@ -133,7 +133,7 @@
         "from": "state",
         "to": {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "receipt"
         },
         "kind": "relation",
@@ -143,7 +143,7 @@
         "from": "proof",
         "to": {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "state"
         },
         "kind": "relation",
@@ -153,7 +153,7 @@
         "from": "proof",
         "to": {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "receipt"
         },
         "kind": "relation",
@@ -164,9 +164,9 @@
   {
     "format": "multiverse.model/1",
     "id": "stdo-computation",
-    "revision": "1",
+    "revision": "2",
     "title": "STDO · Section reader",
-    "summary": "How does an installed reader return just one verified section?",
+    "summary": "How does the STDO 3.3.5 reader return one verified section?",
     "owner": "STDO Method",
     "items": [
       {
@@ -178,8 +178,13 @@
         "evidence": [
           {
             "title": "Release identity",
-            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · verified",
+            "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · verified",
             "detail": "Compare the definition, product ID, release URI and manifest digest with manager status. Resolve and check the manifest itself."
+          },
+          {
+            "title": "Selected release",
+            "source": "app_builder/stdo_app_builder.json · constitution.stdo.basis",
+            "detail": "stdo://releases/v3.3.5/ · manifest SHA-256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4. Each reader reply must match this basis and the selected definition."
           }
         ]
       },
@@ -192,7 +197,7 @@
         "evidence": [
           {
             "title": "Member check",
-            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · run",
+            "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · run",
             "detail": "The reader checks the standard path, URI, release root and digest before selecting text. It checks for changes before returning."
           }
         ],
@@ -209,7 +214,7 @@
         "evidence": [
           {
             "title": "Parsing limit",
-            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · headings",
+            "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · headings",
             "detail": "The reader recognises a restricted Markdown form. It tracks fences and comments and refuses unsupported placements that could hide a boundary."
           }
         ],
@@ -226,7 +231,7 @@
         "evidence": [
           {
             "title": "Section boundary",
-            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · sections",
+            "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · sections",
             "detail": "Continuation and replay includes Msg-replay proof. The next peer section, View shape, is outside it. Missing or ambiguous headings are refused."
           }
         ],
@@ -243,7 +248,7 @@
         "evidence": [
           {
             "title": "Result fields",
-            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · run",
+            "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · run",
             "detail": "The result includes release and member identifiers and the requested sections. Each section carries its own digest. The reader makes no design decision."
           }
         ],
@@ -258,7 +263,7 @@
         "from": "member",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "verify"
         },
         "kind": "input",
@@ -269,7 +274,7 @@
         "from": "headings",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "member"
         },
         "kind": "input",
@@ -280,7 +285,7 @@
         "from": "section",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "headings"
         },
         "kind": "input",
@@ -291,7 +296,7 @@
         "from": "response",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "section"
         },
         "kind": "input",
@@ -302,7 +307,7 @@
         "from": "response",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "member"
         },
         "kind": "input",
@@ -314,9 +319,9 @@
   {
     "format": "multiverse.model/1",
     "id": "builder",
-    "revision": "1",
+    "revision": "2",
     "title": "Builder · Session briefs",
-    "summary": "How would a worker and an evaluator receive their different assignments?",
+    "summary": "How does standalone Builder W52B prepare separate work and evaluation briefs?",
     "owner": "STDO Builder",
     "items": [
       {
@@ -372,6 +377,11 @@
             "title": "Conditional rule",
             "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · The settings",
             "detail": "With requireMethodSections enabled, a role naming sections needs a verified release and reader. A role with no named sections needs no reader."
+          },
+          {
+            "title": "Independent Builder installation",
+            "source": "app_builder/.stdo-builder/settings.json · builder",
+            "detail": "3.3.3-dev.w52b.g771c83dda8 · manifest SHA-256 333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5. The selected Method and the installed application have separate version histories."
           }
         ]
       },
@@ -409,7 +419,7 @@
         "from": "activation",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "frames"
         },
         "kind": "relation",
@@ -419,7 +429,7 @@
         "from": "activation",
         "to": {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "work"
         },
         "kind": "relation",
@@ -429,7 +439,7 @@
         "from": "activation",
         "to": {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "judge"
         },
         "kind": "relation",
@@ -439,7 +449,7 @@
         "from": "activation",
         "to": {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "require"
         },
         "kind": "relation",
@@ -449,7 +459,7 @@
         "from": "require",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "check"
         },
         "kind": "relation",
@@ -459,7 +469,7 @@
         "from": "judge",
         "to": {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "owner"
         },
         "kind": "relation",
@@ -469,7 +479,7 @@
         "from": "owner",
         "to": {
           "model": "builder",
-          "revision": "1",
+          "revision": "2",
           "item": "unknown"
         },
         "kind": "relation",
@@ -480,9 +490,9 @@
   {
     "format": "multiverse.model/1",
     "id": "builder-computation",
-    "revision": "1",
+    "revision": "2",
     "title": "Builder · Brief assembly",
-    "summary": "Trace the installed functions that select a role, name its sections and check the replies.",
+    "summary": "Trace how W52B selects a role, names its STDO 3.3.5 sections and checks the replies.",
     "owner": "STDO Builder",
     "items": [
       {
@@ -579,7 +589,7 @@
         "from": "frames",
         "to": {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "ux-route"
         },
         "kind": "input",
@@ -590,7 +600,7 @@
         "from": "method",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "frames"
         },
         "kind": "input",
@@ -601,7 +611,7 @@
         "from": "render",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "method"
         },
         "kind": "input",
@@ -612,7 +622,7 @@
         "from": "check",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "method"
         },
         "kind": "input",
@@ -623,7 +633,7 @@
         "from": "check",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "response"
         },
         "kind": "input",
@@ -634,7 +644,7 @@
         "from": "check",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "stop"
         },
         "kind": "relation",
@@ -644,7 +654,7 @@
         "from": "check",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "each"
         },
         "kind": "relation",
@@ -654,7 +664,7 @@
         "from": "stop",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -665,7 +675,7 @@
   {
     "format": "multiverse.model/1",
     "id": "calculus",
-    "revision": "1",
+    "revision": "2",
     "title": "Shared computational patterns",
     "summary": "Which patterns recur here, and what would prevent using one in place of another?",
     "owner": "Multiverse · candidate patterns",
@@ -679,12 +689,12 @@
         "evidence": [
           {
             "title": "Proposed pattern",
-            "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 14052d79e · Proposed entries",
+            "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 73f969125 · Proposed entries",
             "detail": "Typed Msg, Update and View describe the separation."
           },
           {
             "title": "Concrete use",
-            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · transition",
             "detail": "Projects selects host commands here. A route step can instead return just a new replay state."
           }
         ]
@@ -698,12 +708,12 @@
         "evidence": [
           {
             "title": "Effect rule",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
             "detail": "A handler interprets the requested effect. It cannot add a decision of its own."
           },
           {
             "title": "Concrete use",
-            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · interpret",
             "detail": "The save case passes the project and previous version to storage and sends back the receipt."
           }
         ]
@@ -717,12 +727,12 @@
         "evidence": [
           {
             "title": "Proof obligation",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Msg-replay proof",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Msg-replay proof",
             "detail": "Include injected outcomes and unresolved cases where relevant. Identical destinations alone cannot reproduce a message sequence."
           },
           {
             "title": "Concrete use",
-            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay",
+            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 73f969125 · replay",
             "detail": "The test collects the ordered host commands after successive messages. Its scope is the supplied messages."
           }
         ]
@@ -771,7 +781,7 @@
         "from": "update",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -781,7 +791,7 @@
         "from": "replay",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",
@@ -791,7 +801,7 @@
         "from": "replay",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -801,7 +811,7 @@
         "from": "each",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -811,7 +821,7 @@
         "from": "decide",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",
@@ -822,7 +832,7 @@
   {
     "format": "multiverse.model/1",
     "id": "multiverse",
-    "revision": "1",
+    "revision": "2",
     "title": "Multiverse · Project choices",
     "summary": "What can a modeller explore safely, and which action asks to change a saved project?",
     "owner": "Multiverse",
@@ -836,12 +846,12 @@
         "evidence": [
           {
             "title": "Work and evaluation",
-            "source": "app_builder/.stdo-builder/graph.json at 14052d79e · write-code → frames",
+            "source": "app_builder/.stdo-builder/graph.json at 73f969125 · write-code → frames",
             "detail": "Both lists name Effect membrane, State transitions and Continuation and replay in standards/UX.md. These are reading instructions."
           },
           {
             "title": "Shared contract",
-            "source": "app_builder/.stdo-builder/graph.json at 14052d79e · nodes → depends",
+            "source": "app_builder/.stdo-builder/graph.json at 73f969125 · nodes → depends",
             "detail": "The design, tests and code nodes each name ux-contract."
           }
         ]
@@ -850,17 +860,17 @@
         "id": "projection",
         "title": "Which frames include the rule?",
         "kind": "Section check",
-        "summary": "All eight frames included the effect rule among 13 UX sections each. The reader returned the requested text in three spot checks.",
+        "summary": "Both roles for four steps name the effect rule. The 3.3.5 reader returned all 13 UX sections common to these eight frames.",
         "basis": "derived",
         "evidence": [
           {
             "title": "Four routes, two roles",
-            "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 22 December 2026",
-            "detail": "The Executive checked methodOf for work and evaluation on design, build, tests and code. Three reader calls covered Effect membrane, State transitions and Continuation and replay. No session was dispatched."
+            "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 23 December 2026",
+            "detail": "The W52B methodOf function projected work and evaluation for design, build, tests and code. Each projected UX heading resolved once on the selected Method. No session was dispatched."
           },
           {
             "title": "Remove one rule",
-            "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 22 December 2026",
+            "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 23 December 2026",
             "detail": "Removing Effect membrane from the frames left State transitions and Continuation and replay. Omitting the release path produced no sections."
           }
         ],
@@ -880,12 +890,12 @@
         "evidence": [
           {
             "title": "Views and records",
-            "source": "app_builder/specification/requirements/UX.md at 14052d79e · REQ-UX-001",
+            "source": "app_builder/specification/requirements/UX.md at 73f969125 · REQ-UX-001",
             "detail": "Keep local navigation, unsaved changes, pending actions and confirmed records distinct."
           },
           {
             "title": "Play scope",
-            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Requirement",
+            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 73f969125 · Requirement",
             "detail": "After a trial route the modeller should return to the same project, selection, Back trail and save state."
           }
         ]
@@ -899,8 +909,8 @@
         "evidence": [
           {
             "title": "Local playback",
-            "source": "app_builder/build_tenants/main/code/projects/play/Play.tsx at 14052d79e · update and usePlayer",
-            "detail": "The player handles its own open, visit and close messages. Closing clears the replay."
+            "source": "app_builder/build_tenants/main/code/projects/play/Play.tsx at 73f969125 · update and usePlayer",
+            "detail": "The player handles its own open, visit and close messages. Reading Sources pauses the player. Closing clears the replay."
           }
         ]
       },
@@ -913,13 +923,18 @@
         "evidence": [
           {
             "title": "Save control",
-            "source": "app_builder/build_tenants/main/code/projects/Projects.tsx at 14052d79e · Save button",
+            "source": "app_builder/build_tenants/main/code/projects/Projects.tsx at 73f969125 · Save button",
             "detail": "The button sends the host a save message."
           },
           {
             "title": "Shortcut guard",
-            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · keydown",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · keydown",
             "detail": "An open dialog blocks the project keyboard shortcuts."
+          },
+          {
+            "title": "Where the save lives",
+            "source": "app_builder/build_tenants/main/code/workspace-store.ts at 73f969125 · panelStore and workspaceStore",
+            "detail": "A browser uses its local store. An MCP Apps panel without browser storage keeps a private copy only until the panel closes. Saving grants no permission to share it."
           }
         ]
       },
@@ -932,8 +947,8 @@
         "evidence": [
           {
             "title": "Scope of the check",
-            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Integrated preview",
-            "detail": "The recorded check concerns local projects on build 1492a2c3fbca. Import can also write. Crash recovery is a separate question."
+            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 73f969125 · close, retrace and reopen",
+            "detail": "The Chromium test watches the imported project through a branch and a return. Import can also write. This test leaves crash recovery and panel lifetime open."
           }
         ],
         "requires": [
@@ -951,7 +966,7 @@
         "evidence": [
           {
             "title": "Limit of the trial",
-            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 14052d79e · close, retrace and reopen",
+            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 73f969125 · close, retrace and reopen",
             "detail": "The test deliberately leaves the project and reopens it. It does not terminate the browser mid-edit."
           }
         ]
@@ -962,7 +977,7 @@
         "from": "ux-route",
         "to": {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "obligation"
         },
         "kind": "relation",
@@ -972,7 +987,7 @@
         "from": "projection",
         "to": {
           "model": "stdo-ux",
-          "revision": "1",
+          "revision": "2",
           "item": "effects"
         },
         "kind": "input",
@@ -983,7 +998,7 @@
         "from": "projection",
         "to": {
           "model": "stdo-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "response"
         },
         "kind": "input",
@@ -994,7 +1009,7 @@
         "from": "projection",
         "to": {
           "model": "builder-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "method"
         },
         "kind": "input",
@@ -1005,7 +1020,7 @@
         "from": "projection",
         "to": {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "ux-route"
         },
         "kind": "input",
@@ -1016,7 +1031,7 @@
         "from": "obligation",
         "to": {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "play"
         },
         "kind": "relation",
@@ -1026,7 +1041,7 @@
         "from": "obligation",
         "to": {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "save"
         },
         "kind": "relation",
@@ -1036,7 +1051,7 @@
         "from": "play",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "step"
         },
         "kind": "relation",
@@ -1046,7 +1061,7 @@
         "from": "save",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "request"
         },
         "kind": "relation",
@@ -1056,7 +1071,7 @@
         "from": "answer",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "step"
         },
         "kind": "input",
@@ -1067,7 +1082,7 @@
         "from": "answer",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "probe"
         },
         "kind": "input",
@@ -1078,7 +1093,7 @@
         "from": "answer",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "confirm"
         },
         "kind": "input",
@@ -1089,7 +1104,7 @@
         "from": "answer",
         "to": {
           "model": "multiverse",
-          "revision": "1",
+          "revision": "2",
           "item": "limits"
         },
         "kind": "relation",
@@ -1100,7 +1115,7 @@
   {
     "format": "multiverse.model/1",
     "id": "multiverse-computation",
-    "revision": "1",
+    "revision": "2",
     "title": "Multiverse · Playback and storage",
     "summary": "Inspect a local playback update, the write request and what the browser reports.",
     "owner": "Multiverse",
@@ -1114,7 +1129,7 @@
         "evidence": [
           {
             "title": "Replay state",
-            "source": "app_builder/build_tenants/main/code/projects/play/route.ts at 14052d79e · begin, current and step",
+            "source": "app_builder/build_tenants/main/code/projects/play/route.ts at 73f969125 · begin, current and step",
             "detail": "A choice is checked at the current visit. The navigation update returns a project stored on the branch. No save command is produced."
           }
         ]
@@ -1128,12 +1143,12 @@
         "evidence": [
           {
             "title": "What the test watches",
-            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 14052d79e · Play a branch over an imported project",
+            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 73f969125 · Play a branch over an imported project",
             "detail": "After import it tracks setItem, removeItem and clear, tries the save shortcut inside Play and compares storage before and after."
           },
           {
-            "title": "Recorded run",
-            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Integrated preview",
+            "title": "Earlier observation",
+            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 73f969125 · Integrated preview",
             "detail": "The integrated Chromium checks passed on build 1492a2c3fbca. The Executive also observed no storage changes on four reopened projects."
           }
         ]
@@ -1147,7 +1162,7 @@
         "evidence": [
           {
             "title": "Pending request",
-            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition → save and receipt",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · transition → save and receipt",
             "detail": "An unresolved or pending write blocks another. A late reply for a different command cannot confirm this one."
           }
         ],
@@ -1165,7 +1180,7 @@
         "evidence": [
           {
             "title": "Proposed value",
-            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · projectForSave",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · projectForSave",
             "detail": "The function copies the working project and records the current focus in its view."
           }
         ]
@@ -1179,7 +1194,7 @@
         "evidence": [
           {
             "title": "Expected record",
-            "source": "app_builder/build_tenants/main/code/projects/storage.ts at 14052d79e · save",
+            "source": "app_builder/build_tenants/main/code/projects/storage.ts at 73f969125 · save",
             "detail": "A different stored record or an occupied new ID stops the save before writing."
           }
         ]
@@ -1193,18 +1208,23 @@
         "evidence": [
           {
             "title": "Command handler",
-            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret → save",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · interpret → save",
             "detail": "The handler passes the proposed and previous projects to storage and returns the receipt with the command."
           },
           {
             "title": "Readback",
-            "source": "app_builder/build_tenants/main/code/projects/storage.ts at 14052d79e · save and write",
+            "source": "app_builder/build_tenants/main/code/projects/storage.ts at 73f969125 · save and write",
             "detail": "A changed prior record blocks the write. If the readback still matches the prior value, the write is reported as absent."
           },
           {
             "title": "Lost response",
-            "source": "app_builder/build_tenants/main/tests/projects.test.ts at 14052d79e · Readback distinguishes refusal, lost response and uncertainty",
+            "source": "app_builder/build_tenants/main/tests/projects.test.ts at 73f969125 · Readback distinguishes refusal, lost response and uncertainty",
             "detail": "The test checks refusal, a lost reply after writing and a write whose result cannot be observed immediately."
+          },
+          {
+            "title": "Lifetime of a confirmed record",
+            "source": "app_builder/build_tenants/main/code/workspace-store.ts at 73f969125 · workspaceStore",
+            "detail": "Readback confirms a record in the selected store. A private panel record can disappear when the panel closes."
           }
         ]
       },
@@ -1217,7 +1237,7 @@
         "evidence": [
           {
             "title": "Injected replies",
-            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay and Unknown saves await authoritative observation",
+            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 73f969125 · replay and Unknown saves await authoritative observation",
             "detail": "The test supplies a lost save reply, a later observation and a stale receipt, checking the ordered commands and pending state."
           }
         ]
@@ -1228,7 +1248,7 @@
         "from": "step",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "probe"
         },
         "kind": "evidence",
@@ -1238,7 +1258,7 @@
         "from": "step",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",
@@ -1248,7 +1268,7 @@
         "from": "probe",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "messages"
         },
         "kind": "relation",
@@ -1258,7 +1278,7 @@
         "from": "request",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "confirm"
         },
         "kind": "relation",
@@ -1268,7 +1288,7 @@
         "from": "request",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "working"
         },
         "kind": "input",
@@ -1279,7 +1299,7 @@
         "from": "request",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "previous"
         },
         "kind": "input",
@@ -1290,7 +1310,7 @@
         "from": "request",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -1300,7 +1320,7 @@
         "from": "messages",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "replay"
         },
         "kind": "relation",
@@ -1310,7 +1330,7 @@
         "from": "messages",
         "to": {
           "model": "multiverse-computation",
-          "revision": "1",
+          "revision": "2",
           "item": "request"
         },
         "kind": "relation",

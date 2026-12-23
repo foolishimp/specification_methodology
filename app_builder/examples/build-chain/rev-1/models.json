@@ -1,0 +1,1321 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "stdo-ux",
+    "revision": "1",
+    "title": "STDO · Interaction rules",
+    "summary": "When may an interaction change something outside the view?",
+    "owner": "STDO Method",
+    "items": [
+      {
+        "id": "effects",
+        "title": "The effect boundary",
+        "kind": "Obligation",
+        "summary": "Who decides what happens when someone presses a control? Trace the rule from STDO into a Builder brief.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Who may perform a command",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "detail": "The reducer chooses the command. A handler carries it out at the declared boundary and returns the observed outcome as a typed message."
+          },
+          {
+            "title": "Scope of this link",
+            "source": "app_builder/.stdo-builder/graph.json at 14052d79e · write-code · frames.work and frames.evaluation",
+            "detail": "Both code roles cite this section. The declaration alone leaves the actual session and its verdict unobserved."
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "title": "Choose a command",
+        "kind": "Rule",
+        "summary": "A typed message and the current state determine the next state and commands. A step may need no external action.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Transition contract",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+            "detail": "Each command identifies its effect, input, destination and possible replies. Required correlation keys connect the request and observations."
+          }
+        ]
+      },
+      {
+        "id": "permission",
+        "title": "Permission to change",
+        "kind": "Authority",
+        "summary": "A change to product records needs a permitted action in the product. A button cannot supply that permission.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Admission boundary",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Product truth and admitted carriers",
+            "detail": "Without a suitable product action the interaction stays blocked until its route or requirement changes."
+          }
+        ]
+      },
+      {
+        "id": "receipt",
+        "title": "A lost reply",
+        "kind": "Failure case",
+        "summary": "After a lost reply, the change may still have happened. Keep the result unknown until there is enough evidence.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Three outcomes",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+            "detail": "Completion, no effect and uncertainty are distinct. A transport failure alone cannot settle which one applies."
+          },
+          {
+            "title": "Recovery before repeating",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "detail": "Observe the owning state before a repeat whose safety depends on the result."
+          }
+        ]
+      },
+      {
+        "id": "proof",
+        "title": "What replay proves",
+        "kind": "Evidence rule",
+        "summary": "Replay messages from a known starting state and compare final state and ordered commands. A list of places visited cannot do this alone.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Evidence required",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Continuation and replay",
+            "detail": "The Msg-replay proof includes injected inputs and effect replies. Even a reproduced state can still contain an unresolved outcome."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "effects",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "activation"
+        },
+        "kind": "relation",
+        "label": "applies through"
+      },
+      {
+        "from": "effects",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "state"
+        },
+        "kind": "relation",
+        "label": "interprets"
+      },
+      {
+        "from": "effects",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "permission"
+        },
+        "kind": "relation",
+        "label": "requires"
+      },
+      {
+        "from": "effects",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "section"
+        },
+        "kind": "relation",
+        "label": "read by"
+      },
+      {
+        "from": "state",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "receipt"
+        },
+        "kind": "relation",
+        "label": "receives"
+      },
+      {
+        "from": "proof",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "state"
+        },
+        "kind": "relation",
+        "label": "checks"
+      },
+      {
+        "from": "proof",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "receipt"
+        },
+        "kind": "relation",
+        "label": "retains uncertainty about"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "stdo-computation",
+    "revision": "1",
+    "title": "STDO · Section reader",
+    "summary": "How does an installed reader return just one verified section?",
+    "owner": "STDO Method",
+    "items": [
+      {
+        "id": "verify",
+        "title": "Verify the release",
+        "kind": "Check",
+        "summary": "Read the Product Definition and ask the manager to verify its installed basis. Refuse a different release or manifest.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Release identity",
+            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · verified",
+            "detail": "Compare the definition, product ID, release URI and manifest digest with manager status. Resolve and check the manifest itself."
+          }
+        ]
+      },
+      {
+        "id": "member",
+        "title": "Resolve one file",
+        "kind": "Lookup",
+        "summary": "Match the requested standard to exactly one manifest entry and its installed path. Check the file bytes.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Member check",
+            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · run",
+            "detail": "The reader checks the standard path, URI, release root and digest before selecting text. It checks for changes before returning."
+          }
+        ],
+        "requires": [
+          "release"
+        ]
+      },
+      {
+        "id": "headings",
+        "title": "Find real headings",
+        "kind": "Parser",
+        "summary": "Read supported headings in order. A heading shown inside a code example must stay inside that example.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Parsing limit",
+            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · headings",
+            "detail": "The reader recognises a restricted Markdown form. It tracks fences and comments and refuses unsupported placements that could hide a boundary."
+          }
+        ],
+        "requires": [
+          "text"
+        ]
+      },
+      {
+        "id": "section",
+        "title": "Read the section",
+        "kind": "Selection",
+        "summary": "Select a unique heading or supported alias. Keep its subsections until another heading at the same or a higher level.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Section boundary",
+            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · sections",
+            "detail": "Continuation and replay includes Msg-replay proof. The next peer section, View shape, is outside it. Missing or ambiguous headings are refused."
+          }
+        ],
+        "requires": [
+          "positions"
+        ]
+      },
+      {
+        "id": "response",
+        "title": "Return the evidence",
+        "kind": "Result",
+        "summary": "Return selected text with its requested heading and source identity. The caller still has to check the reply.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Result fields",
+            "source": "stdo://releases/v3.3.3/plugins/spec/scripts/read_basis.py · run",
+            "detail": "The result includes release and member identifiers and the requested sections. Each section carries its own digest. The reader makes no design decision."
+          }
+        ],
+        "requires": [
+          "section",
+          "member"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "member",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "verify"
+        },
+        "kind": "input",
+        "label": "verified release",
+        "input": "release"
+      },
+      {
+        "from": "headings",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "member"
+        },
+        "kind": "input",
+        "label": "member text",
+        "input": "text"
+      },
+      {
+        "from": "section",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "headings"
+        },
+        "kind": "input",
+        "label": "heading positions",
+        "input": "positions"
+      },
+      {
+        "from": "response",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "section"
+        },
+        "kind": "input",
+        "label": "requested section",
+        "input": "section"
+      },
+      {
+        "from": "response",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "member"
+        },
+        "kind": "input",
+        "label": "member identity",
+        "input": "member"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "builder",
+    "revision": "1",
+    "title": "Builder · Session briefs",
+    "summary": "How would a worker and an evaluator receive their different assignments?",
+    "owner": "STDO Builder",
+    "items": [
+      {
+        "id": "activation",
+        "title": "A session brief",
+        "kind": "Process",
+        "summary": "Builder prepares a brief for one role and step. Follow the selected frame to see which Method sections it names.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Packet contents",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+            "detail": "The brief identifies the subject, basis, instructions, limits and named sections. It gives the reader route without embedding the section bodies."
+          }
+        ]
+      },
+      {
+        "id": "work",
+        "title": "Work assignment",
+        "kind": "Role",
+        "summary": "The work brief names what to produce, permitted places to write and the inputs the work rests on.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Work path",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+            "detail": "For work, Builder uses the work frame and names produced assets and dependencies."
+          }
+        ]
+      },
+      {
+        "id": "judge",
+        "title": "Evaluation assignment",
+        "kind": "Role",
+        "summary": "A declared evaluation gets its own frame, subjects to judge, comparison inputs and places for findings and the verdict.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Evaluation path",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+            "detail": "Where an evaluation is requested and declared, its verdict and findings are separate from the worker’s output."
+          }
+        ]
+      },
+      {
+        "id": "require",
+        "title": "Required reading",
+        "kind": "Check",
+        "summary": "This configuration requires access to named Method sections. A failure can stop an attempt before a session starts.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Conditional rule",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · The settings",
+            "detail": "With requireMethodSections enabled, a role naming sections needs a verified release and reader. A role with no named sections needs no reader."
+          }
+        ]
+      },
+      {
+        "id": "owner",
+        "title": "An owner decision",
+        "kind": "Human decision",
+        "summary": "Where the graph asks a user to decide, the user reviews the named subject and inputs. An evaluation does not answer for them.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Who decides",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · Answer a question",
+            "detail": "A refusal carries a reason. Changed inputs visible to Git prevent reuse of the pending question."
+          }
+        ]
+      },
+      {
+        "id": "unknown",
+        "title": "Was it run?",
+        "kind": "Open question",
+        "summary": "These sources describe a possible session. They contain no observed dispatch, agent reading or owner answer for this investigation.",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Limit of the evidence",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+            "detail": "A packet can name a section without proving that a person or agent applied it. A run-specific record would be needed for that claim."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "activation",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "frames"
+        },
+        "kind": "relation",
+        "label": "selects"
+      },
+      {
+        "from": "activation",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "work"
+        },
+        "kind": "relation",
+        "label": "assigns"
+      },
+      {
+        "from": "activation",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "judge"
+        },
+        "kind": "relation",
+        "label": "frames"
+      },
+      {
+        "from": "activation",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "require"
+        },
+        "kind": "relation",
+        "label": "checks"
+      },
+      {
+        "from": "require",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "check"
+        },
+        "kind": "relation",
+        "label": "tested by"
+      },
+      {
+        "from": "judge",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "owner"
+        },
+        "kind": "relation",
+        "label": "may precede"
+      },
+      {
+        "from": "owner",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "unknown"
+        },
+        "kind": "relation",
+        "label": "unconfirmed here"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "builder-computation",
+    "revision": "1",
+    "title": "Builder · Brief assembly",
+    "summary": "Trace the installed functions that select a role, name its sections and check the replies.",
+    "owner": "STDO Builder",
+    "items": [
+      {
+        "id": "frames",
+        "title": "Select the frame",
+        "kind": "Algorithm",
+        "summary": "For this example, read the code step’s work or evaluation frame from the graph. Each role carries a separate list of sections.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Two paths",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+            "detail": "A declared evaluation takes frames.evaluation. Work takes frames.work. These are inputs to packet construction, independent of any eventual verdict."
+          }
+        ],
+        "requires": [
+          "frame"
+        ]
+      },
+      {
+        "id": "method",
+        "title": "Resolve the terms",
+        "kind": "Algorithm",
+        "summary": "Project the frame’s named sections when the release path is known. Construct reader arguments when the reader is available.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Shared selection",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · methodOf",
+            "detail": "Without a release path the projected section list is empty. Required reading checks the original declaration as well."
+          }
+        ],
+        "requires": [
+          "frame"
+        ]
+      },
+      {
+        "id": "render",
+        "title": "List the sections",
+        "kind": "Projection",
+        "summary": "Give each selected term a file and heading in the brief. Name the definition and release separately.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Brief text",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+            "detail": "methodOf supplies the terms and reader invocation. A method term line names a section without copying its text."
+          }
+        ],
+        "requires": [
+          "terms"
+        ]
+      },
+      {
+        "id": "check",
+        "title": "Check each reply",
+        "kind": "Validation",
+        "summary": "Before attempting a session, verify the binding when required. Check each reader reply against the requested section.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Before reading",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · unreadable",
+            "detail": "With mandatory reading and a declared term, refuse missing release details or a changed path, manager or store."
+          },
+          {
+            "title": "One result per request",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · unreadableSection",
+            "detail": "Check exit status, reply validity, release, manifest and member, then exactly one row with the requested heading and nonempty text."
+          }
+        ],
+        "requires": [
+          "call",
+          "reply"
+        ]
+      },
+      {
+        "id": "stop",
+        "title": "Stop before dispatch",
+        "kind": "Failure case",
+        "summary": "When a required section cannot be read, stop before counting the session or writing its brief.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Order of effects",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · session",
+            "detail": "After the attempt prerequisite check, the unreadable result precedes the counter increment and the write of the rendered brief."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "frames",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "ux-route"
+        },
+        "kind": "input",
+        "label": "reads",
+        "input": "frame"
+      },
+      {
+        "from": "method",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "frames"
+        },
+        "kind": "input",
+        "label": "selected frame",
+        "input": "frame"
+      },
+      {
+        "from": "render",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "method"
+        },
+        "kind": "input",
+        "label": "selected terms",
+        "input": "terms"
+      },
+      {
+        "from": "check",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "method"
+        },
+        "kind": "input",
+        "label": "reader arguments",
+        "input": "call"
+      },
+      {
+        "from": "check",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "response"
+        },
+        "kind": "input",
+        "label": "section reply",
+        "input": "reply"
+      },
+      {
+        "from": "check",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "stop"
+        },
+        "kind": "relation",
+        "label": "failure leads to"
+      },
+      {
+        "from": "check",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "each"
+        },
+        "kind": "relation",
+        "label": "iterates with"
+      },
+      {
+        "from": "stop",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "decides with"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "calculus",
+    "revision": "1",
+    "title": "Shared computational patterns",
+    "summary": "Which patterns recur here, and what would prevent using one in place of another?",
+    "owner": "Multiverse · candidate patterns",
+    "items": [
+      {
+        "id": "update",
+        "title": "Pure update",
+        "kind": "Candidate pattern",
+        "summary": "Given the same state and message, choose the same next state and commands. External results must arrive as inputs.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Proposed pattern",
+            "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 14052d79e · Proposed entries",
+            "detail": "Typed Msg, Update and View describe the separation."
+          },
+          {
+            "title": "Concrete use",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition",
+            "detail": "Projects selects host commands here. A route step can instead return just a new replay state."
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "title": "Route a command",
+        "kind": "Candidate pattern",
+        "summary": "Send a declared request to its owning handler. Preserve the observed reply and uncertainty before choosing the next step.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Effect rule",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "detail": "A handler interprets the requested effect. It cannot add a decision of its own."
+          },
+          {
+            "title": "Concrete use",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret",
+            "detail": "The save case passes the project and previous version to storage and sends back the receipt."
+          }
+        ]
+      },
+      {
+        "id": "replay",
+        "title": "Replay messages",
+        "kind": "Candidate pattern",
+        "summary": "Feed recorded inputs through the update in order. Compare the resulting state and commands without reissuing writes.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Proof obligation",
+            "source": "stdo://releases/v3.3.3/standards/UX.md · Msg-replay proof",
+            "detail": "Include injected outcomes and unresolved cases where relevant. Identical destinations alone cannot reproduce a message sequence."
+          },
+          {
+            "title": "Concrete use",
+            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay",
+            "detail": "The test collects the ordered host commands after successive messages. Its scope is the supplied messages."
+          }
+        ]
+      },
+      {
+        "id": "each",
+        "title": "Ordered traversal",
+        "kind": "Candidate pattern",
+        "summary": "Visit each supplied term and keep results in order. Formatting text and running a reader have different effects.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Builder K5",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · each",
+            "detail": "The installed kit delegates a finite traversal to Effect.forEach. The section check uses it for the reader calls."
+          },
+          {
+            "title": "Contrast with formatting",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+            "detail": "Here sections.map produces a line per term. A pure formatting pass cannot supply the reader observations."
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "title": "Decide after a read",
+        "kind": "Candidate pattern",
+        "summary": "Use the actual result to choose the next computation. An unanswered question cannot stand in for a successful check.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Builder K6",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · decide",
+            "detail": "The installed implementation uses Effect.flatMap to continue from the supplied result. It sequences effects."
+          },
+          {
+            "title": "Concrete use",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · session",
+            "detail": "The result of unreadable selects a stop or continuation. This is a Builder control decision, separate from a user’s answer."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "update",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "can request"
+      },
+      {
+        "from": "replay",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "repeats"
+      },
+      {
+        "from": "replay",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "compares"
+      },
+      {
+        "from": "each",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "decide"
+        },
+        "kind": "relation",
+        "label": "can provide observations for"
+      },
+      {
+        "from": "decide",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "compare with"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "multiverse",
+    "revision": "1",
+    "title": "Multiverse · Project choices",
+    "summary": "What can a modeller explore safely, and which action asks to change a saved project?",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "ux-route",
+        "title": "UX routes",
+        "kind": "Graph frame",
+        "summary": "Multiverse names the effect rule for both writing and evaluating code. Its design, tests and code also depend on the UX contract.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Work and evaluation",
+            "source": "app_builder/.stdo-builder/graph.json at 14052d79e · write-code → frames",
+            "detail": "Both lists name Effect membrane, State transitions and Continuation and replay in standards/UX.md. These are reading instructions."
+          },
+          {
+            "title": "Shared contract",
+            "source": "app_builder/.stdo-builder/graph.json at 14052d79e · nodes → depends",
+            "detail": "The design, tests and code nodes each name ux-contract."
+          }
+        ]
+      },
+      {
+        "id": "projection",
+        "title": "Which frames include the rule?",
+        "kind": "Section check",
+        "summary": "All eight frames included the effect rule among 13 UX sections each. The reader returned the requested text in three spot checks.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Four routes, two roles",
+            "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 22 December 2026",
+            "detail": "The Executive checked methodOf for work and evaluation on design, build, tests and code. Three reader calls covered Effect membrane, State transitions and Continuation and replay. No session was dispatched."
+          },
+          {
+            "title": "Remove one rule",
+            "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 22 December 2026",
+            "detail": "Removing Effect membrane from the frames left State transitions and Continuation and replay. Omitting the release path produced no sections."
+          }
+        ],
+        "requires": [
+          "rule",
+          "response",
+          "terms",
+          "frames"
+        ]
+      },
+      {
+        "id": "obligation",
+        "title": "Keep the project intact",
+        "kind": "Requirement",
+        "summary": "A modeller can explore another route without changing the saved record. Follow Play to inspect a visit, or choose Save to trace a write.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Views and records",
+            "source": "app_builder/specification/requirements/UX.md at 14052d79e · REQ-UX-001",
+            "detail": "Keep local navigation, unsaved changes, pending actions and confirmed records distinct."
+          },
+          {
+            "title": "Play scope",
+            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Requirement",
+            "detail": "After a trial route the modeller should return to the same project, selection, Back trail and save state."
+          }
+        ]
+      },
+      {
+        "id": "play",
+        "title": "Replay a trail",
+        "kind": "Modeller action",
+        "summary": "The modeller opens Play and picks a visit. Choosing a different connection starts a temporary branch. Closing Play drops it.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Local playback",
+            "source": "app_builder/build_tenants/main/code/projects/play/Play.tsx at 14052d79e · update and usePlayer",
+            "detail": "The player handles its own open, visit and close messages. Closing clears the replay."
+          }
+        ]
+      },
+      {
+        "id": "save",
+        "title": "Save a project",
+        "kind": "Modeller action",
+        "summary": "Outside Play, the modeller presses Save to keep the working view. Following this description in Play only visits the item.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Save control",
+            "source": "app_builder/build_tenants/main/code/projects/Projects.tsx at 14052d79e · Save button",
+            "detail": "The button sends the host a save message."
+          },
+          {
+            "title": "Shortcut guard",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · keydown",
+            "detail": "An open dialog blocks the project keyboard shortcuts."
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "title": "Can replay change a saved project?",
+        "kind": "Conclusion",
+        "summary": "No write occurred on the tested Play route. A branch changes only the replay. Save outside Play asks to write the working project.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Scope of the check",
+            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Integrated preview",
+            "detail": "The recorded check concerns local projects on build 1492a2c3fbca. Import can also write. Crash recovery is a separate question."
+          }
+        ],
+        "requires": [
+          "play-step",
+          "storage-check",
+          "save-check"
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "After a crash",
+        "kind": "Open question",
+        "summary": "Which unsaved visits, if any, could return after a browser crash? Reopening a confirmed save does not test that interruption.",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Limit of the trial",
+            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 14052d79e · close, retrace and reopen",
+            "detail": "The test deliberately leaves the project and reopens it. It does not terminate the browser mid-edit."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "ux-route",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "obligation"
+        },
+        "kind": "relation",
+        "label": "guides"
+      },
+      {
+        "from": "projection",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "effects"
+        },
+        "kind": "input",
+        "label": "looks for",
+        "input": "rule"
+      },
+      {
+        "from": "projection",
+        "to": {
+          "model": "stdo-computation",
+          "revision": "1",
+          "item": "response"
+        },
+        "kind": "input",
+        "label": "checks the reply from",
+        "input": "response"
+      },
+      {
+        "from": "projection",
+        "to": {
+          "model": "builder-computation",
+          "revision": "1",
+          "item": "method"
+        },
+        "kind": "input",
+        "label": "uses terms from",
+        "input": "terms"
+      },
+      {
+        "from": "projection",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "ux-route"
+        },
+        "kind": "input",
+        "label": "checks",
+        "input": "frames"
+      },
+      {
+        "from": "obligation",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "play"
+        },
+        "kind": "relation",
+        "label": "try Play"
+      },
+      {
+        "from": "obligation",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "save"
+        },
+        "kind": "relation",
+        "label": "choose Save"
+      },
+      {
+        "from": "play",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "step"
+        },
+        "kind": "relation",
+        "label": "advances with"
+      },
+      {
+        "from": "save",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "request"
+        },
+        "kind": "relation",
+        "label": "requests"
+      },
+      {
+        "from": "answer",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "step"
+        },
+        "kind": "input",
+        "label": "depends on",
+        "input": "play-step"
+      },
+      {
+        "from": "answer",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "probe"
+        },
+        "kind": "input",
+        "label": "uses the check",
+        "input": "storage-check"
+      },
+      {
+        "from": "answer",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "confirm"
+        },
+        "kind": "input",
+        "label": "compares with",
+        "input": "save-check"
+      },
+      {
+        "from": "answer",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "limits"
+        },
+        "kind": "relation",
+        "label": "leaves open"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "multiverse-computation",
+    "revision": "1",
+    "title": "Multiverse · Playback and storage",
+    "summary": "Inspect a local playback update, the write request and what the browser reports.",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "step",
+        "title": "Move one step",
+        "kind": "Playback update",
+        "summary": "Play reads the trail and current view. A choice keeps the prefix and opens its destination on a branch. The original project stays available.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Replay state",
+            "source": "app_builder/build_tenants/main/code/projects/play/route.ts at 14052d79e · begin, current and step",
+            "detail": "A choice is checked at the current visit. The navigation update returns a project stored on the branch. No save command is produced."
+          }
+        ]
+      },
+      {
+        "id": "probe",
+        "title": "Observe storage",
+        "kind": "Browser check",
+        "summary": "A browser test imports a project, takes a branch, closes Play and reopens the project. It checks for zero storage changes and the same saved record.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "What the test watches",
+            "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 14052d79e · Play a branch over an imported project",
+            "detail": "After import it tracks setItem, removeItem and clear, tries the save shortcut inside Play and compares storage before and after."
+          },
+          {
+            "title": "Recorded run",
+            "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Integrated preview",
+            "detail": "The integrated Chromium checks passed on build 1492a2c3fbca. The Executive also observed no storage changes on four reopened projects."
+          }
+        ]
+      },
+      {
+        "id": "request",
+        "title": "Request a write",
+        "kind": "Host update",
+        "summary": "The host pairs the working project with its previous confirmed copy. It gives the request an ID and waits for a matching reply.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Pending request",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition → save and receipt",
+            "detail": "An unresolved or pending write blocks another. A late reply for a different command cannot confirm this one."
+          }
+        ],
+        "requires": [
+          "working",
+          "previous"
+        ]
+      },
+      {
+        "id": "working",
+        "title": "Working view",
+        "kind": "Input",
+        "summary": "The proposed record includes the current project and its focus location. The player’s alternative is outside that record.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Proposed value",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · projectForSave",
+            "detail": "The function copies the working project and records the current focus in its view."
+          }
+        ]
+      },
+      {
+        "id": "previous",
+        "title": "Last confirmed copy",
+        "kind": "Input",
+        "summary": "An existing save supplies the prior record. A new project supplies no previous copy and needs a free ID.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Expected record",
+            "source": "app_builder/build_tenants/main/code/projects/storage.ts at 14052d79e · save",
+            "detail": "A different stored record or an occupied new ID stops the save before writing."
+          }
+        ]
+      },
+      {
+        "id": "confirm",
+        "title": "Confirm the save",
+        "kind": "Storage operation",
+        "summary": "The handler checks the prior record, writes and reads back the same key. A matching value confirms success. An inconclusive read leaves completion unknown.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Command handler",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret → save",
+            "detail": "The handler passes the proposed and previous projects to storage and returns the receipt with the command."
+          },
+          {
+            "title": "Readback",
+            "source": "app_builder/build_tenants/main/code/projects/storage.ts at 14052d79e · save and write",
+            "detail": "A changed prior record blocks the write. If the readback still matches the prior value, the write is reported as absent."
+          },
+          {
+            "title": "Lost response",
+            "source": "app_builder/build_tenants/main/tests/projects.test.ts at 14052d79e · Readback distinguishes refusal, lost response and uncertainty",
+            "detail": "The test checks refusal, a lost reply after writing and a write whose result cannot be observed immediately."
+          }
+        ]
+      },
+      {
+        "id": "messages",
+        "title": "Replay host messages",
+        "kind": "Reducer test",
+        "summary": "A different test gives the host the same messages and replies in order. It checks state and commands. A trail of visits alone cannot reproduce that test.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Injected replies",
+            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay and Unknown saves await authoritative observation",
+            "detail": "The test supplies a lost save reply, a later observation and a stale receipt, checking the ordered commands and pending state."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "step",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "probe"
+        },
+        "kind": "evidence",
+        "label": "tested by"
+      },
+      {
+        "from": "step",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "relation",
+        "label": "resembles"
+      },
+      {
+        "from": "probe",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "messages"
+        },
+        "kind": "relation",
+        "label": "compare with"
+      },
+      {
+        "from": "request",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "confirm"
+        },
+        "kind": "relation",
+        "label": "checks"
+      },
+      {
+        "from": "request",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "working"
+        },
+        "kind": "input",
+        "label": "proposes",
+        "input": "working"
+      },
+      {
+        "from": "request",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "previous"
+        },
+        "kind": "input",
+        "label": "expects",
+        "input": "previous"
+      },
+      {
+        "from": "request",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "commands"
+        },
+        "kind": "relation",
+        "label": "resembles"
+      },
+      {
+        "from": "messages",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "replay"
+        },
+        "kind": "relation",
+        "label": "illustrates"
+      },
+      {
+        "from": "messages",
+        "to": {
+          "model": "multiverse-computation",
+          "revision": "1",
+          "item": "request"
+        },
+        "kind": "relation",
+        "label": "examines"
+      }
+    ]
+  }
+]

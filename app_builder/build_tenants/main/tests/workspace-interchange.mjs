@@ -115,6 +115,10 @@ for(const embedded of [false,true])for(const [name,subject,other,origin] of case
     const {id,point,project}=(await call('selection')).structuredContent
     assert.equal(point.title,subject)
     assert.equal(point.via.title,origin)
+    if(name==='The build chain'){
+      assert.deepEqual(point.ref,{model:'multiverse',revision:'2',item:'answer'})
+      assert.equal(point.via.origin.revision,'2')
+    }
     assert.equal(point.workspace,'projects')
     assert.equal(project,wire[0].project)
     assert.deepEqual(Object.keys(wire[0]).sort(),['key','project'])
@@ -153,6 +157,31 @@ for(const embedded of [false,true])for(const [name,subject,other,origin] of case
   })
 }
 
+for(const embedded of [false,true]){
+  test('The STDO starter shares its precise 3.3.5 source by MCP · '+(embedded?'panel':'browser'),async t=>{
+    const {p,call}=await start(t,embedded)
+    await press(p,'Start STDO investigation')
+    await press(p,'Connect to conversation')
+    await ready(p,'Nothing shared')
+    assert.ok((await call('selection')).isError)
+    await press(p,'Share selection')
+    await ready(p,'Selection shared')
+    const {id,point}=(await call('selection')).structuredContent
+    assert.deepEqual(point.ref,{model:'stdo-method',revision:'2',item:'work-authority'})
+    assert.equal(point.evidence[0].source,'stdo://releases/v3.3.5/standards/TICKETS.md · Execution contract admission')
+    const receipt=(await call('cite',{id,index:0})).structuredContent
+    await ready(p,'Evidence ready')
+    assert.equal((await call('show',receipt)).structuredContent.requested,true)
+    const dialog=p.getByRole('dialog',{name:'Cited evidence'})
+    await dialog.getByText(point.evidence[0].source,{exact:true}).waitFor()
+    await press(dialog,'Back')
+    await ready(p,'Evidence viewed')
+    await press(p,'Withdraw')
+    await ready(p,'Share withdrawn')
+    assert.ok((await call('show',receipt)).isError)
+  })
+}
+
 test('The embedded workspace saves and resumes in the panel, preserves a share on Save and drops it on exit',async t=>{
   const {p,call}=await start(t,true)
   await press(p,'Start Sidecar calculus')
@@ -161,6 +190,7 @@ test('The embedded workspace saves and resumes in the panel, preserves a share o
   await press(p,'Share selection')
   await ready(p,'Selection shared')
   const before=(await call('selection')).structuredContent
+  assert.deepEqual(before.point.ref,{model:'sidecar-study',revision:'2',item:'follow'})
   await press(p,'Save')
   await p.locator('.pv-saved').waitFor()
   const after=(await call('selection')).structuredContent

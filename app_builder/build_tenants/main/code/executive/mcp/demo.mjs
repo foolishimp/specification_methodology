@@ -36,9 +36,12 @@ export async function examples(){
   const index=readJson(new URL('briefs/index.json',root))
   const {file,starter}=index.find(e=>!e.previous)
   if(!/^[a-z0-9-]+$/.test(file))throw Error('Expected a registered brief.')
-  async function proposal(path,key){
-    const review=await makeReview(readJson(new URL(path,root)),starters.find(s=>s.key===key).data.models)
+  async function proposal(path,models){
+    const review=await makeReview(readJson(new URL(path,root)),models)
     return result(await session({review,previous:null}))
   }
-  return Promise.all([result(original),proposal('briefs/'+file+'.json',starter),proposal('continuation/brief.json','chain')])
+  // The recorded continuation predates the current publication.
+  return Promise.all([result(original),
+    proposal('briefs/'+file+'.json',starters.find(s=>s.key===starter).data.models),
+    proposal('continuation/brief.json',readJson(new URL('build-chain/rev-1/models.json',root)))])
 }

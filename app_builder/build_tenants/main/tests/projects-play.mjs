@@ -74,7 +74,7 @@ for(const [width,theme] of [[1280,'light'],[320,'dark']]){
     assert.ok(await button(d,'Play').isVisible())
     await p.evaluate(()=>window.advance())
     await selected(d,1,'The effect boundary')
-    assert.match(await sources.innerText(),/stdo:\/\/releases\/v3.3.3\/standards\/UX.md/)
+    assert.match(await sources.innerText(),/stdo:\/\/releases\/v3\.3\.5\/standards\/UX\.md/)
     assert.equal(await sources.locator('a').count(),0)
     await fit(sources)
     await slider(d).press('End')

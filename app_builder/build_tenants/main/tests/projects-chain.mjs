@@ -356,7 +356,7 @@ for(const [width,theme] of [[1344,'light'],[390,'dark']]){
     const [saved]=await records(p)
     assert.match(saved.id,/^starter\.chain\./)
     assert.deepEqual(saved,{...source,id:saved.id})
-    assert.deepEqual(saved.view.selection,{model:'multiverse',revision:'1',item:'answer'})
+    assert.deepEqual(saved.view.selection,{model:'multiverse',revision:'2',item:'answer'})
     assert.deepEqual(await writes(p),['setItem'])
     await enter(p,'Back')
     await selected(inspector,'Observe storage')

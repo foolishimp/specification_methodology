@@ -116,7 +116,7 @@ test('Conflicting source shows the pinned identity without disclosing replacemen
   const panel=dialog(p)
   assert.doesNotMatch(await panel.innerText(),/Authority to start|STDO Method/)
   const blocked=panel.getByRole('button',{name:/work-authority/})
-  assert.match(await blocked.innerText(),/stdo-method · Rev 1/)
+  assert.match(await blocked.innerText(),/stdo-method · Rev 2/)
   await blocked.tap()
   assert.equal(await here(p),'location')
   assert.equal(await p.locator(':focus').innerText(),'Location unavailable')

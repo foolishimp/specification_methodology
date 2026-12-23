@@ -2,7 +2,7 @@
   {
     "format": "multiverse.model/1",
     "id": "sidecar-study",
-    "revision": "1",
+    "revision": "2",
     "title": "Sidecar interchange",
     "summary": "Can two ways of following evidence share one computation?",
     "owner": "Multiverse · T-024",
@@ -129,7 +129,7 @@
           {
             "title": "Bounded PoC comparison",
             "source": "examples/sidecar-calculus/comparison.json",
-            "detail": "Compared with Pure update in Shared computational patterns revision 1. This is a local match to the observed trials."
+            "detail": "Compared with Pure update in Shared computational patterns revision 2. This is a local match to the observed trials."
           }
         ]
       },
@@ -143,7 +143,7 @@
           {
             "title": "Bounded PoC comparison",
             "source": "examples/sidecar-calculus/comparison.json",
-            "detail": "Compared with Route a command in Shared computational patterns revision 1. This is a local match to the observed trials."
+            "detail": "Compared with Route a command in Shared computational patterns revision 2. This is a local match to the observed trials."
           }
         ]
       },
@@ -157,7 +157,7 @@
           {
             "title": "Bounded PoC comparison",
             "source": "examples/sidecar-calculus/comparison.json",
-            "detail": "Compared with Replay messages in Shared computational patterns revision 1. This is a local match to the observed trials."
+            "detail": "Compared with Replay messages in Shared computational patterns revision 2. This is a local match to the observed trials."
           }
         ]
       },
@@ -171,7 +171,7 @@
           {
             "title": "Bounded PoC comparison",
             "source": "examples/sidecar-calculus/comparison.json",
-            "detail": "Compared with Ordered traversal in Shared computational patterns revision 1. This is a local match to the observed trials."
+            "detail": "Compared with Ordered traversal in Shared computational patterns revision 2. This is a local match to the observed trials."
           }
         ]
       },
@@ -185,7 +185,7 @@
           {
             "title": "Bounded PoC comparison",
             "source": "examples/sidecar-calculus/comparison.json",
-            "detail": "Compared with Decide after a read in Shared computational patterns revision 1. This is a local match to the observed trials."
+            "detail": "Compared with Decide after a read in Shared computational patterns revision 2. This is a local match to the observed trials."
           }
         ]
       }
@@ -195,7 +195,7 @@
         "from": "question",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "compression"
         },
         "kind": "relation",
@@ -205,7 +205,7 @@
         "from": "compression",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "show"
         },
         "kind": "relation",
@@ -215,7 +215,7 @@
         "from": "compression",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "follow"
         },
         "kind": "relation",
@@ -225,7 +225,7 @@
         "from": "compression",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "withdraw"
         },
         "kind": "relation",
@@ -235,7 +235,7 @@
         "from": "compression",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "loss"
         },
         "kind": "relation",
@@ -245,7 +245,7 @@
         "from": "compression",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "refused"
         },
         "kind": "relation",
@@ -255,7 +255,7 @@
         "from": "question",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "limit"
         },
         "kind": "relation",
@@ -265,7 +265,7 @@
         "from": "show",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "follow"
         },
         "kind": "relation",
@@ -275,7 +275,7 @@
         "from": "show",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "refused"
         },
         "kind": "relation",
@@ -285,7 +285,7 @@
         "from": "follow",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "limit"
         },
         "kind": "relation",
@@ -295,7 +295,7 @@
         "from": "refused",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "limit"
         },
         "kind": "relation",
@@ -305,7 +305,7 @@
         "from": "update",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",
@@ -315,7 +315,7 @@
         "from": "commands",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -325,7 +325,7 @@
         "from": "replay",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "replay"
         },
         "kind": "relation",
@@ -335,7 +335,7 @@
         "from": "each",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "each"
         },
         "kind": "relation",
@@ -345,7 +345,7 @@
         "from": "decide",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -355,7 +355,7 @@
         "from": "question",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",
@@ -365,7 +365,7 @@
         "from": "update",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -375,7 +375,7 @@
         "from": "commands",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -385,7 +385,7 @@
         "from": "decide",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "limit"
         },
         "kind": "relation",
@@ -395,7 +395,7 @@
         "from": "loss",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -405,7 +405,7 @@
         "from": "withdraw",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -415,7 +415,7 @@
         "from": "compression",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "replay"
         },
         "kind": "relation",
@@ -425,7 +425,7 @@
         "from": "replay",
         "to": {
           "model": "sidecar-study",
-          "revision": "1",
+          "revision": "2",
           "item": "each"
         },
         "kind": "relation",
@@ -436,7 +436,7 @@
   {
     "format": "multiverse.model/1",
     "id": "calculus",
-    "revision": "1",
+    "revision": "2",
     "title": "Shared computational patterns",
     "summary": "Which patterns recur here, and what would prevent using one in place of another?",
     "owner": "Multiverse · candidate patterns",
@@ -450,12 +450,12 @@
         "evidence": [
           {
             "title": "Proposed pattern",
-            "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 14052d79e · Proposed entries",
+            "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 73f969125 · Proposed entries",
             "detail": "Typed Msg, Update and View describe the separation."
           },
           {
             "title": "Concrete use",
-            "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition",
+            "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · transition",
             "detail": "Projects selects host commands here. A route step can instead return just a new replay state."
           }
         ]
@@ -469,12 +469,12 @@
         "evidence": [
           {
             "title": "Effect rule",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
             "detail": "A handler interprets the requested effect. It cannot add a decision of its own."
           },
           {
             "title": "Concrete use",
-            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret",
+            "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · interpret",
             "detail": "The save case passes the project and previous version to storage and sends back the receipt."
           }
         ]
@@ -488,12 +488,12 @@
         "evidence": [
           {
             "title": "Proof obligation",
-            "source": "stdo://releases/v3.3.3/standards/UX.md · Msg-replay proof",
+            "source": "stdo://releases/v3.3.5/standards/UX.md · Msg-replay proof",
             "detail": "Include injected outcomes and unresolved cases where relevant. Identical destinations alone cannot reproduce a message sequence."
           },
           {
             "title": "Concrete use",
-            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay",
+            "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 73f969125 · replay",
             "detail": "The test collects the ordered host commands after successive messages. Its scope is the supplied messages."
           }
         ]
@@ -542,7 +542,7 @@
         "from": "update",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -552,7 +552,7 @@
         "from": "replay",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",
@@ -562,7 +562,7 @@
         "from": "replay",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "commands"
         },
         "kind": "relation",
@@ -572,7 +572,7 @@
         "from": "each",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "decide"
         },
         "kind": "relation",
@@ -582,7 +582,7 @@
         "from": "decide",
         "to": {
           "model": "calculus",
-          "revision": "1",
+          "revision": "2",
           "item": "update"
         },
         "kind": "relation",

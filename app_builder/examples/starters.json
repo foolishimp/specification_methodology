@@ -3,7 +3,10 @@
     "key": "chain",
     "question": "Can replay change a saved project?",
     "provenance": "Real case",
-    "folder": "build-chain"
+    "folder": "build-chain",
+    "retained": [
+      "rev-1"
+    ]
   },
   {
     "key": "oil-app",
@@ -22,13 +25,13 @@
       "members": [
         {
           "model": "stdo-method",
-          "revision": "1",
-          "stamp": "0b2a0a62c3da1e1c"
+          "revision": "2",
+          "stamp": "f597c9ab15b66bbe"
         },
         {
           "model": "stdo-builder",
-          "revision": "1",
-          "stamp": "27c9155979dff342"
+          "revision": "2",
+          "stamp": "17afacf88fc1ef18"
         }
       ],
       "kept": [],
@@ -42,11 +45,11 @@
         "focus": "location",
         "active": {
           "model": "stdo-method",
-          "revision": "1"
+          "revision": "2"
         },
         "selection": {
           "model": "stdo-method",
-          "revision": "1",
+          "revision": "2",
           "item": "work-authority"
         }
       },
@@ -83,6 +86,9 @@
   {
     "key": "sidecar-calculus",
     "question": "When can two ways of following evidence use one computation?",
-    "folder": "sidecar-calculus"
+    "folder": "sidecar-calculus",
+    "retained": [
+      "rev-1"
+    ]
   }
 ]

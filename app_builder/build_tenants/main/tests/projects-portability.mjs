@@ -8,7 +8,7 @@ import {createProject,update} from '../code/projects/state.ts'
 
 const file=new URL('../dist/index.html',import.meta.url).href
 const enter=(root,name)=>root.getByRole('button',{name,exact:typeof name==='string'}).press('Enter')
-const at=(model,item)=>({model,revision:'1',item})
+const at=(model,item,revision='1')=>({model,revision,item})
 function example(folder,claim,role,independent,fork,alternate){
   const read=name=>JSON.parse(readFileSync(new URL('../../../examples/'+folder+'/'+name+'.json',import.meta.url)))
   return {models:read('models'),project:read('project'),claim,role,independent,fork,alternate}
@@ -39,8 +39,8 @@ function exhibition(wing){
   return {models,project,claim,role,independent:alternate,fork,alternate}
 }
 const pairs=[
-  example('build-chain',at('multiverse','answer'),'storage-check',at('multiverse','projection'),
-    at('multiverse','obligation'),at('multiverse','save')),
+  example('build-chain',at('multiverse','answer','2'),'storage-check',at('multiverse','projection','2'),
+    at('multiverse','obligation','2'),at('multiverse','save','2')),
   example('oil-app',at('oil-results','contribution'),'valuation',at('oil-production','stock'),
     at('oil-deals','sale'),at('oil-valuation','exposure')),
   example('oil-power',at('oil-meter','energy'),'interval',at('oil-deal','timing'),

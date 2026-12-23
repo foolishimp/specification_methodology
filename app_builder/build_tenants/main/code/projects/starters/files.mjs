@@ -9,8 +9,10 @@ const root=new URL(directory.href+'/')
 const slug=z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 const entry=z.strictObject({
   key:slug,question:z.string().regex(/\S/),provenance:z.string().regex(/\S/).optional(),
-  folder:slug.optional(),project:z.object({}).passthrough().optional(),scenario:z.unknown().optional()
+  folder:slug.optional(),project:z.object({}).passthrough().optional(),scenario:z.unknown().optional(),
+  retained:slug.array().optional()
 }).refine(e=>!!e.folder!==!!e.project,'Provide either a folder or an opening project for the built-in library')
+  .refine(e=>!e.retained||e.folder&&new Set(e.retained).size===e.retained.length,'Expected distinct retained folders')
 
 function read(path){
   const file=new URL(path,root)
@@ -40,7 +42,7 @@ function link(design,config){
     return null
   }
 }
-export default entries.map(({folder,scenario,...entry})=>{
+export default entries.map(({folder,scenario,retained=[],...entry})=>{
   const source=folder?bundle(folder):{project:entry.project}
-  return {...entry,...source,scenario:link(source.project,scenario)}
+  return {...entry,...source,retained:retained.map(name=>bundle(folder+'/'+name)),scenario:link(source.project,scenario)}
 })

@@ -11,9 +11,9 @@ function fixture(folder:string){
   const read=(name:string)=>JSON.parse(readFileSync(new URL('../../../examples/'+folder+'/'+name+'.json',import.meta.url),'utf8'))
   return {models:Model.array().parse(read('models')),project:Project.parse(read('project'))}
 }
-const at=(model:string,item:string):Ref=>({model,revision:'1',item})
+const at=(model:string,item:string,revision='1'):Ref=>({model,revision,item})
 const cases=[
-  {...fixture('build-chain'),target:at('multiverse','answer'),role:'storage-check',independent:at('multiverse','projection')},
+  {...fixture('build-chain'),target:at('multiverse','answer','2'),role:'storage-check',independent:at('multiverse','projection','2')},
   {...fixture('oil-app'),target:at('oil-results','contribution'),role:'valuation',independent:at('oil-production','stock')},
   {...fixture('oil-power'),target:at('oil-meter','energy'),role:'interval',independent:at('oil-deal','timing')}
 ]

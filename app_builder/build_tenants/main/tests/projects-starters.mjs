@@ -170,3 +170,34 @@ for(const [width,theme] of [[1280,'light'],[320,'dark']]){
     assert.deepEqual(await records(p),[saved])
   })
 }
+
+test('Saved copies reopen and export the original publications alongside current starters',async t=>{
+  const page=await session(t)
+  const originals=[]
+  for(const [key,folder] of [['chain','build-chain'],['stdo','stdo'],['sidecar-calculus','sidecar-calculus']]){
+    const project=await file(folder+'/rev-1/project')
+    project.id='starter.'+key+'.retained'
+    originals.push({project,folder})
+  }
+  await page.evaluate(copies=>{
+    for(const {project} of copies)localStorage.setItem('multiverse.v1.project.'+project.id,JSON.stringify(project))
+  },originals)
+  await page.reload()
+  for(const {project,folder} of originals){
+    await enter(page,'Open '+project.name+' · '+project.id)
+    await enter(page,'Files')
+    assert.deepEqual(await download(page,'Export project'),project)
+    assert.deepEqual(await download(page,'Export models'),await file(folder+'/rev-1/models'))
+    await enter(page,'Close')
+    await enter(page,'Projects')
+    await enter(page,'Start '+project.name)
+    await enter(page,'Files')
+    const next=await download(page,'Export models')
+    assert.ok(next.length&&next.every(model=>model.revision==='2'))
+    await enter(page,'Close')
+    await enter(page,'Projects')
+    await enter(page,'Discard changes')
+  }
+  assert.deepEqual((await records(page)).sort((a,b)=>a.id.localeCompare(b.id)),
+    originals.map(o=>o.project).sort((a,b)=>a.id.localeCompare(b.id)))
+})

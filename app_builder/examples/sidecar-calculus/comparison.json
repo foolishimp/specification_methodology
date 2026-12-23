@@ -6,12 +6,12 @@
     "leaseMs": 30000,
     "confirmationMs": 4000
   },
-  "patterns": "26c7bb814a23d67560c9ffd481e876f268a9ee4a419baa1430463537ab8e57dc",
-  "interaction": "abff24aa2943c562b2845333508d509ffead6eb18d9419561ac9aff846c4fd2f",
+  "patterns": "ed2bc6d36448cbd6515d4a0d9b48c15660a4633eb5fa46a1a13a00cf98ec8a28",
+  "interaction": "a37dbe5972bb274bd3fcbe2d0af14b1d8ed0b8926cd9de201ac796b17700c912",
   "observations": 245,
   "runs": 25,
-  "originalBytes": 230348,
-  "compressedBytes": 37463,
+  "originalBytes": 231236,
+  "compressedBytes": 37583,
   "matches": [
     {
       "id": "update",
@@ -317,50 +317,50 @@
       "form": 0,
       "ref": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "answer"
       },
-      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"2\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
     },
     {
       "subject": "build-chain",
       "form": 1,
       "ref": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "answer"
       },
-      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"2\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
     },
     {
       "subject": "build-chain",
       "form": 2,
       "ref": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "answer"
       },
-      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"2\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
     },
     {
       "subject": "build-chain",
       "form": 3,
       "ref": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "answer"
       },
-      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"2\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
     },
     {
       "subject": "build-chain",
       "form": 4,
       "ref": {
         "model": "multiverse",
-        "revision": "1",
+        "revision": "2",
         "item": "answer"
       },
-      "via": "[\"[\\\"multiverse-computation\\\",\\\"1\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"1\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
+      "via": "[\"[\\\"multiverse-computation\\\",\\\"2\\\",\\\"probe\\\"]\",\"in\",\"[\\\"answer\\\",\\\"input\\\",\\\"storage-check\\\",\\\"uses the check\\\",\\\"[\\\\\\\"multiverse-computation\\\\\\\",\\\\\\\"2\\\\\\\",\\\\\\\"probe\\\\\\\"]\\\"]\"]"
     },
     {
       "subject": "oil-app",

@@ -32,7 +32,7 @@ test('One catalogue keeps the existing copy identities and declares the provenan
     assert.equal(saved.id,'starter.'+name+'.'+id)
     assert.equal(saved.name,title)
   }
-  assert.deepEqual(begin('stdo').project!.view.selection,{model:'stdo-method',revision:'1',item:'work-authority'})
+  assert.deepEqual(begin('stdo').project!.view.selection,{model:'stdo-method',revision:'2',item:'work-authority'})
 })
 
 for(const {key:starter,folder,project:embedded} of file('starters')){
@@ -156,4 +156,52 @@ test('A different catalogue can pair arbitrary projects or omit the record witho
       assert.match(result.error,/unavailable/)
     }
   }
+})
+
+for(const [key,folder] of [['chain','build-chain'],['stdo','stdo'],['sidecar-calculus','sidecar-calculus']]){
+  test(key+' opens 3.3.5, and an existing copy retains every original reference and source',()=>{
+    const next=begin(key)
+    const current=next.project!
+    assert.ok(current.members.every(m=>m.revision==='2'))
+    const sources=next.shelf.catalog.filter(m=>current.members.some(p=>p.model===m.id))
+    assert.match(JSON.stringify(sources),/stdo:\/\/releases\/v3\.3\.5\//)
+    assert.doesNotMatch(JSON.stringify(sources),/stdo:\/\/releases\/v3\.3\.3\//)
+    const original={...file(folder+'/rev-1/project'),id:current.id}
+    const models:Model[]=file(folder+'/rev-1/models')
+    const stored={...library,projects:[original]}
+    const old=transition(shelf(stored),{type:'resume',project:original})
+    assert.deepEqual(old.project,original)
+    assert.ok(!dirty(old))
+    for(const view of [...original.trail,original.view]){
+      if(view.selection)assert.ok(findItem(old.shelf.catalog,view.selection))
+    }
+    assert.deepEqual(transition(old,{type:'export',models:true}).commands,
+      [{kind:'download',name:'models.json',data:models}])
+    assert.ok(!old.commands.some(c=>c.kind==='save'))
+    assert.deepEqual(begin(key,stored,id.slice(0,-1)+'2').project?.members,current.members)
+    const altered=structuredClone(original)
+    altered.members[0].stamp='0000000000000000'
+    const problem=transition(shelf(),{type:'resume',project:altered})
+    assert.ok(!problem.shelf.catalog.some(m=>m.id===models[0].id&&m.revision==='1'))
+    if(key!=='stdo'){
+      const other=transition(shelf(),{type:'resume',project:{...original,id:'unrelated'}})
+      assert.deepEqual(other.shelf.catalog,examples)
+      assert.deepEqual(problem.shelf.catalog,examples)
+    }
+    const occupied={...models[0],owner:'Local publication'}
+    const conflict=transition(shelf({...library,catalog:[...examples,occupied]}),{type:'resume',project:original})
+    assert.ok(conflict.shelf.issues.some(issue=>issue.includes('conflict')))
+    assert.ok(conflict.shelf.catalog.includes(occupied))
+  })
+}
+
+test('A hand-built project with only one retired library revision needs no starter identity',()=>{
+  const [method]=file('stdo/rev-1/models')
+  const project=file('stdo/rev-1/project')
+  project.id='my-notes'
+  project.members=project.members.slice(0,1)
+  const old=transition(shelf(),{type:'resume',project})
+  assert.deepEqual(old.shelf.catalog,[...examples,method])
+  assert.deepEqual(transition(old,{type:'export',models:true}).commands,
+    [{kind:'download',name:'models.json',data:[method]}])
 })
