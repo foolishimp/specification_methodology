@@ -4,6 +4,7 @@ import raw from '../../../examples/self-evolution/challenge-project.json' with {
 import {verifyWorkspace} from '../code/executive/project.ts'
 import {begin,choices,openPlace,savePlace,update,type Trace} from '../code/executive/trace/trace.ts'
 import {Command,initial,point,transition,type Message} from '../code/executive/sidecar/protocol.ts'
+import {launch,type Desk,type Verified} from '../code/executive/sidecar/launcher.ts'
 
 const project=await verifyWorkspace(raw)
 function open(id:string){
@@ -58,6 +59,11 @@ test('T-024 · replay the actual commands, including stale, repeated and interru
   assert.deepEqual(result.commands,[
     {type:'share',seq:1,id,point:selected()},{type:'ack',id,request},{type:'follow',id}])
   assert.equal(result.state.active?.phase,'returned')
+  const reread=replay([...logs,{type:'revisit'}])
+  assert.equal(reread.state.active?.phase,'viewing')
+  assert.deepEqual(reread.commands,result.commands)
+  assert.deepEqual(replay([...logs,{type:'revisit'},{type:'back'},show]),result)
+  assert.deepEqual(replay([share,{type:'revisit'}]),replay([share]))
   assert.deepEqual(replay([share,{...answer,index:1000}]),replay([share]))
   for(const stop of ['withdraw','disconnect','lost'] as const){
     const before=replay([share,{type:stop}])
@@ -70,4 +76,37 @@ test('T-024 · replay the actual commands, including stale, repeated and interru
   const renewed:Message[]=[share,{type:'withdraw'},next]
   assert.deepEqual(replay([...renewed,show,confirm]),replay(renewed))
   assert.equal(replay([...renewed,show]).state.active?.phase,'waiting')
+})
+
+test('T-024 · project choice and return bind each result to one explicit action',()=>{
+  const source={kind:'file' as const,file:new File(['test'],'model.json')}
+  const checked:Verified={source,workspace:project,sha:'a'.repeat(64)}
+  const initial:Desk={key:'b'.repeat(64)}
+  const reading=launch(initial,{type:'open',source}).state
+  assert.deepEqual(reading.job,{kind:'read',source})
+  const result={type:'verified' as const,job:reading.job!,project:checked}
+  const pairing=launch(reading,result).state
+  assert.deepEqual(pairing.job,{kind:'pair',key:initial.key,project:checked})
+  assert.deepEqual(launch(pairing,result),{state:pairing})
+  const failed=launch(pairing,{type:'failure',job:pairing.job!,reason:'expired'}).state
+  assert.equal(failed.key,undefined)
+  assert.equal(failed.candidate,checked)
+  const opened=launch(failed,{type:'accept'})
+  assert.deepEqual(opened.session,{})
+  assert.equal(opened.state.current,checked)
+  const managing=launch(opened.state,{type:'manage'}).state
+  const next=launch(managing,{type:'open',source}).state
+  const preview=launch(next,{...result,job:next.job!,project:{...checked,sha:'c'.repeat(64)}})
+  assert.equal(preview.session,undefined)
+  assert.equal(preview.state.current,checked)
+  assert.deepEqual(launch(preview.state,{type:'cancel'}).state,opened.state)
+  const closed=launch(managing,{type:'close'})
+  assert.deepEqual(closed.session,{})
+  assert.equal(closed.state.current,undefined)
+  const reopen=launch(closed.state,{type:'reopen'}).state
+  const changed=launch(reopen,{...result,job:reopen.job!,project:{...checked,sha:'d'.repeat(64)}})
+  assert.match(changed.state.error,/changed/)
+  assert.equal(changed.state.current,undefined)
+  assert.equal(changed.session,undefined)
+  assert.equal(launch(changed.state,{type:'forget'}).state.recent,undefined)
 })

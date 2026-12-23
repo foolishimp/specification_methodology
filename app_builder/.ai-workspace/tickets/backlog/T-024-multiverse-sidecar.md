@@ -17,11 +17,13 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T22:56:26+11:00 |
 | created_at | 2026-12-22T22:56:26+11:00 |
-| updated_at | 2026-12-23T14:40:00+11:00 |
+| updated_at | 2026-12-23T15:04:00+11:00 |
 
 First integration milestone for the Multiverse 1.0 Minimum Lovable Product. The new requirement is to keep a live exchange tied to its original subject while the modeller explores elsewhere. [Phase 1](../../../specification/GOALS.md#phase-1-discovery), Intent and Product stay unchanged. Execution is `drafted`.
 
 ## Starting point for the next session
+
+Start with [the project opening walkthrough](#project-opening-and-return). The first link Jim received opened a gallery. Deliver an interactive entry that works even when the conversation is absent.
 
 **23 December 2026 · local candidate ready for a Max trial.** Follow the [pairing guide](../../../build_tenants/main/code/executive/README.md#pair-with-a-conversation). Use the [two origins example](T-022-trace-a-review-without-effects.md#candidate-for-review) and the [conversation flow](T-012-conversation-to-next-multiverse.md#conversation-and-canvas). Record whether Jim can identify A while still on B and whether Back restores B after following the answer.
 
@@ -59,6 +61,22 @@ Use the [same project](../../../examples/self-evolution/challenge-project.json) 
 **closure_law.** Demonstrate both journeys with a paired Max session and an uncoached modeller. Return observed failures and recovery evidence for independent evaluation and Jim’s decision. A scripted demonstration alone leaves usability open.
 
 ## Local walkthrough and construction
+
+### Project opening and return
+
+Jim observed that **Open project** started in Downloads and asked whether it would remember the last location. He clarified that CRUD was an example. Consider the total function of each entity or action in its context. Apply this to both surfaces through [interaction guarantees](../../../specification/requirements/UX.md) and exercise it first in T-024.
+
+**MV-024-W continuation on 550a75d4b.** Same direct Writer, territory and exclusions. The 3.3.5 Executive revision 3 check admitted the 41,304 tokens in 17 selected inputs alone. Host effort and total remain unknown. No model launch. Installed Method and frame unchanged. SDLC selection for query `360164f6a77e224b4e26bc174a1957e6b93237d45439982e39fe7dd696ce75d2` again refuses applicability. Use the owning UX and design provisions directly.
+
+Walk in from a conversation or the standalone file. Choose the supplied example without a file hunt, or open a project from a different folder. Cancel a replacement, try a bad file, then inspect the original. Close and reopen, try a changed file and forget it. Interrupt pairing and recover without sharing. After Back, inspect the same citation again locally, then withdraw. Require deliberate new consent for each new disclosure or guided move. Observe which folder the browser actually offers separately from the application's reopening behaviour.
+
+**Why this belongs here.** The installed Method already covers the principle. FOUNDATIONS P5 gives an explicit outcome and next move. DESIGN_MODULE, Entity and lifecycle completeness, and DQ-42 require an account of meaningful operations, inapplicability and gaps. UX, State transitions, requires observed and unresolved outcomes. Multiverse already [applies both profiles](../../../specification/REFERENCE_FRAME_BASIS.md). The local refinement to REQ-UX-001, 002 and 004 makes the person's actual route to completion, recovery or exit observable. The [design matrix](../../../build_tenants/main/design/REVIEW_MAP.md#finishing-the-task) and [walkthrough cases](../../../contracts/ux/REVIEW.md#completing-an-interaction) apply it here. The Method and project frame remain unchanged.
+
+**Return.** In the main tenant, open `dist/sidecar.html` → **Explore Multiverse and oil** → **Trace**. For live use start with the host invitation and choose the same example. The interactive kit in `dist/multiverse-lab/t024-interactive/` includes `kit/sidecar.html`, a machine-local `mcp.local.json` beside the kit and `multiverse-sidecar.zip`. Two builds matched. Kit manifest SHA-256 `e1ed544e04c4add5f807b66c118699c703db43384a3f4628f232ae39d4c4f9c3`. Archive SHA-256 `eeeeb8cc5ba272633855cff0baeb79471374765a50216cab380bb5d92468ba49`. The earlier gallery remains historical evidence.
+
+**Observed on Node 24.7.0.** The original standalone page failed the direct example check. The first Revisit test exposed Escape closing the outer Trace too. Stopping cancellation at the evidence dialog restored Back behaviour. The normal suite passed 259 Node and 204 Chromium tests without skips. All 12 [extracted sidecar checks](../../../build_tenants/main/tests/README.md#sidecar-checks) passed in each of Chromium and WebKit. The test controlled the native picker responses. Jim observed Downloads on initial entry. Actual folder retention after a successful choice and restart, uncoached use and live Max remain open. A local MCP SDK client can serve this conversation. No host installation or additional model was started.
+
+### Original candidate
 
 **23 December 2026 · MV-024-W.** Jim specified the two journeys above, walkthrough followed by implementation, and directed use of the 3.3.5 Executive for model usage. The direct local grant covers a candidate and self-checks against `7c3fbe2c757bd511d1976959e31803938c612b93`, main tenant tree `b40e024cd485ad7857318c15852d0ae8ffc60be4`. The evaluation criteria, exclusions and proof surface above govern. This activation leaves managed execution drafted.
 

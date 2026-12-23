@@ -4,6 +4,8 @@ Use the [conversation guide](SKILL.md) with an existing assistant or run the loc
 
 ## Pair with a conversation
 
+To explore immediately, open `sidecar.html` and choose **Explore Multiverse and oil**. In a checkout use `dist/sidecar.html` after building. Choose **Trace** to inspect the construction example. Close Trace, select the oil application and open Trace again. This file works offline. To share a selection, start from the conversation's private link.
+
 Use a local stdio MCP host on the same machine as the browser. Start one server for one conversation. The sidecar has four tools and one browser session. The modeller chooses the file in the browser. The operator can pin the expected SHA-256 with `--expect-project`. Leave out that pair of arguments to open another project.
 
 ```json
@@ -19,12 +21,18 @@ Use a local stdio MCP host on the same machine as the browser. Start one server 
 
 That pin selects the Multiverse and oil challenge project. In a development checkout, build once and substitute the absolute path to `code/executive/mcp/server.mjs` for `mcp.mjs`. Keep the host's own tool permissions. The [conversation guide](SKILL.md#explain-a-shared-selection) describes the four calls.
 
-1. Ask the host to open Multiverse. Follow its private single-use link within two minutes. Choose **Open project** and the saved project JSON. The tab verifies the file and pairs using its fingerprint. Keep this link private.
+1. Ask the host to open Multiverse. Follow its private single-use link and choose **Explore Multiverse and oil** or **Open project** within two minutes. The tab verifies the project and pairs using its fingerprint. Keep this link private. If the link expires, **Explore locally** still opens the verified project.
 2. In **Trace**, select an item with evidence and choose **Share selection**. The session receives the exact review and record identifiers, item text, cited evidence and incoming link. Ask “Explain this.” Keep exploring. Only a fresh share can change the subject.
-3. Check the originating route under **Evidence ready**. Say “Show me” or choose **Follow** to see the highlighted source. Press **Back** or Escape to recover the view you left.
-4. **Withdraw**, close Trace or **Disconnect** to stop sharing. A host may retain earlier messages. After an interruption, ask for another link, reopen the saved project and share again. An idle tab that stops responding may take up to 30 seconds to expire. A changed file needs a new verification. The viewer uses the copy you opened.
+3. Check the originating route under **Evidence ready**. Say “Show me” or choose **Follow** to see the highlighted source. Press **Back** or Escape to recover the view you left. **Revisit** reopens the same evidence locally while the share remains active.
+4. **Withdraw**, close Trace or **Disconnect** to stop sharing. A host may retain earlier messages. A tab that stops responding may take up to 30 seconds to expire. Ask for another link to share again. Open it in the same disconnected tab on the same address and choose **Connect to Max** to verify the file and keep your view. In a new tab choose the project again. Either way, share explicitly.
 
 This mode reaches only its own loopback service. It has no tool to read the project, log or drafts, send an edit, run a command or commission work. Never combine `--sidecar` with a file-reading mode. [Save place](#trace-evidence) remains available for a manual transfer.
+
+### Switch or reopen a project
+
+Close Trace and choose **Project**. Choose another saved project, inspect its name, then **Switch project**. **Cancel** or Escape returns to the existing review. An unreadable file leaves the current review intact. Switching or closing releases the session and clears temporary feedback, view and log. The saved project stays intact.
+
+After **Close project**, **Reopen** verifies the last chosen file again. If the file changed, moved or lost access, use **Open project** to select it afresh. **Forget** clears the tab's shortcut. Closing or reloading the tab also clears it. A browser that supports folder recall can start in the previous project folder. Browser preferences, a new server address and the standard file picker can change that starting location. Multiverse writes no file path, permission, private project or conversation key to browser storage.
 
 ## Use an existing MCP host
 

@@ -1,23 +1,34 @@
 import {digest,initial,Observation,transition,type Command,type Message} from './protocol.ts'
-import {verifyWorkspace} from '../project.ts'
+import type {Job,Result} from './launcher.ts'
+
+class Refusal extends Error{
+  readonly status:number
+  constructor(status:number){
+    super('Session unavailable')
+    this.status=status
+  }
+}
 
 async function post(path:string,data:unknown,token?:string){
   const response=await fetch(path,{method:'POST',credentials:'omit',redirect:'error',
     headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
     body:JSON.stringify(data),keepalive:(data as Command).type==='disconnect',
     signal:AbortSignal.timeout(5000)})
-  if(!response.ok)throw Error('Session unavailable')
+  if(!response.ok)throw new Refusal(response.status)
   return response.json()
 }
 
-export async function connect(file:File,key:string){
-  const bytes=await file.arrayBuffer()
-  const workspace=await verifyWorkspace(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))
-  if(!workspace.active)throw Error('Choose a project with an application.')
-  const sha=await crypto.subtle.digest('SHA-256',bytes)
-  const project=Array.from(new Uint8Array(sha),b=>b.toString(16).padStart(2,'0')).join('')
-  const {token}=await post('/pair',{project,key})
-  return {workspace,session:new Session(digest.parse(token))}
+export async function pair(job:Extract<Job,{kind:'pair'}>):Promise<Result>{
+  try{
+    const {token}=await post('/pair',{project:job.project.sha,key:job.key})
+    return {type:'paired',token:digest.parse(token)}
+  }catch(error){
+    const status=error instanceof Refusal?error.status:undefined
+    if(status===412)return {type:'failure',mismatch:true,
+      reason:'This link expects a different project. Choose the matching file or explore locally.'}
+    return {type:'failure',reason:status===409?'This link is no longer available. Ask Max for a fresh link.':
+      'Connection unconfirmed. Continue locally or ask Max for a fresh link.'}
+  }
 }
 
 // The browser owns the capability. Only this adapter can put a projection
@@ -28,8 +39,12 @@ export class Session{
   private listeners=new Set<()=>void>()
   private timer?:number
   private sending=false
-  constructor(token:string){
+  constructor(token=''){
     this.token=token
+    if(!token){
+      this.state={...initial,connected:false,notice:'Local review'}
+      return
+    }
     window.addEventListener('pagehide',this.disconnect)
     void this.poll()
   }

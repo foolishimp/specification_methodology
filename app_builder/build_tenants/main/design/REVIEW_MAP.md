@@ -59,6 +59,83 @@ stateDiagram-v2
 
 **Try to disprove it.** Start away from the target on each route. Compare exact steps, citations and empty domain commands for an upgrade and an oil adjustment. Reach the same ledger rule from two steps and check each return focus. Vary only Kept, replay with a bad link, then offer an otherwise valid place to a sibling review. Refuse the wrong subject. Closing must leave feedback addressed to the launching step. The [Lean rule](TRACE_POLICY.md) covers which operations the reducer admits under its assumptions. Host isolation, external authorisation, lost service replies and [wider UX evaluation](../../../contracts/ux/REVIEW.md#required-design-evidence) stay open.
 
+## Finishing the task
+
+The [interaction review](../../../contracts/ux/REVIEW.md#completing-an-interaction) applies to both workspaces. Begin with the intended outcome, rights and consequences. Trace every available choice forward to completion or a safe way out, including what happens after a return. In the read-only sidecar the person manages access to a file, a session and an evidence visit. They can leave each independently. Reviewing a project confers no authoring or deletion rights.
+
+The [project launcher](../code/executive/sidecar/launcher.ts) owns the local choice. Its state separates the current verified project, a proposed replacement, the last file reference and a private invitation. Its pure update accepts user intentions and correlated outcomes. The browser interprets picker, read, pair and session changes. An obsolete result cannot open a project. The view offers the same choices by keyboard and pointer. A fresh invitation in this tab is an input, never an instruction to disclose a record. See [transport](MCP.md#local-sidecar).
+
+Apply the installed DESIGN_MODULE, **Entity and lifecycle completeness** and DQ-42, to each identity in this interaction. The modeller chooses and releases each local reference. The browser owns file access, the local session admits a fingerprint and the modeller alone decides what to share or follow.
+
+| Subject and identity | Enter | Inspect | Change or recover | End |
+|---|---|---|---|---|
+| Saved project, exact file digest | Choose a file or the fixed example | Verify histories and show the saved application and revision | Recheck on return. Deliberately select changed bytes. Editing the source is outside the viewer's authority. | Close or replace the view. Source retirement belongs to its owner. |
+| Last file in this tab, reference and digest | Remember a verified file on entry | Show the file name after closing | Reopen, locate again, or replace by opening another verified file | Forget, reload or leave. Browser folder history belongs to the browser. |
+| Invitation and session, separate one-use key and session token | Host issues a key. User selects the project or confirms reconnection. | Indicate local, connected, refused or uncertain | A mismatch permits another choice. A lost session requires fresh verification. | Consume or expire the key. Disconnect or expire the session. |
+| Share, unique ID and exact incoming visit | Share selection | Confirm the original route and citation | Browse independently. To change the disclosure withdraw and share again. | Withdraw, close Trace, change review or disconnect. Already disclosed text can remain with the host. |
+| Evidence visit, share and cited index | Follow or approve a guided move | Read the original source over the current visit | Revisit locally after Back. A new guided move requires a new share. | Back or Escape restores the underlying visit. Withdrawal removes the marker. |
+
+```mermaid
+classDiagram
+  Desk "1" --> "0..1" Verified : current
+  Desk "1" --> "0..1" Verified : candidate
+  Desk "1" --> "0..1" Recent : last chosen file
+  Desk "1" --> "0..1" Job : current operation
+  Verified --> Workspace : verified histories
+  Verified --> Source : exact bytes
+  Recent --> Source : local reference
+  Session "1" --> "0..1" Active : current share
+  Active "1" --> "1" Point : original visit
+```
+
+```mermaid
+sequenceDiagram
+  actor Person
+  participant Desk
+  participant Browser
+  participant Session
+  Person->>Desk: Open or reopen
+  Desk->>Browser: Pick or read the reference
+  Browser-->>Desk: Cancel, failure or verified project with digest
+  alt Existing project and verified replacement
+    Desk-->>Person: Preview before switching
+    Person->>Desk: Cancel or confirm
+    opt Confirm
+      Desk->>Session: Disconnect if connected
+      Desk-->>Person: New local view
+    end
+  else Invitation and verified project
+    Desk->>Session: Key and digest only
+    Session-->>Desk: Accept, refuse or leave outcome unknown
+    Desk-->>Person: Connection status or local choice
+  else Local access
+    Desk-->>Person: Review or actionable reason
+  end
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Start
+  Start --> Check: Choose or reopen
+  Check --> Start: Cancel or cannot verify
+  Check --> Review: Open locally or pair successfully
+  Check --> Choice: Pairing refused or uncertain
+  Choice --> Review: Explore locally
+  Choice --> Check: Choose again
+  state Review {
+    [*] --> Inspect
+    Inspect --> Manage: Project
+    Manage --> Manage: Cancel picker or cannot verify
+    Manage --> Inspect: Cancel
+    Manage --> Preview: Verified replacement
+    Preview --> Inspect: Cancel or confirm local switch
+  }
+  Manage --> Start: Close project
+  Preview --> Start: Close project
+```
+
+Keep the current review mounted until confirmation. Closing discards the view and navigation log. The single reopen shortcut lasts only in this tab and can be forgotten. On reopen compare the file digest before trusting it. A different file needs a deliberate new selection. A file picker can remember its own directory independently. Reopening cannot authorise a share.
+
 ## Guided evidence
 
 This candidate applies STDO UX and DESIGN_MODULE to [a delayed answer](../../../contracts/ux/REVIEW.md#a-delayed-answer) under [REQ-UX-001 through 004](../../../specification/requirements/UX.md). The [sidecar contract](MCP.md#local-sidecar) owns transport. The optional Trace control has no authority in the embedded or manual viewer.
@@ -71,6 +148,7 @@ flowchart LR
   Broker -->|Receipt| Marker
   Marker -->|Follow once| Evidence
   Evidence -->|Back| Trace
+  Trace -->|Revisit retained citation locally| Evidence
 ```
 
 - **State and messages.** Keep the private Trace, exact selected projection and one pending, cited, viewing or returned share separate. Recover the incoming choice from actual trace events, including a queued visit, rewind and Back. Never infer a link from the target's name. A share carries a new identity, application and review pin, model revision, item, incoming link and that item's evidence. A later visit emits nothing about its destination.

@@ -10,6 +10,7 @@ const pair=z.strictObject({key:digest,project:digest})
 const uuid=z.string().uuid()
 const unavailable='No current share for this request. Ask the modeller to reconnect or share again.'
 const expired=()=>{throw Error(unavailable)}
+class WrongProject extends Error{}
 
 export function exchange(expected,now=Date.now){
   if(expected)digest.parse(expected)
@@ -60,7 +61,7 @@ export function exchange(expected,now=Date.now){
     pair(input){
       const {key,project}=pair.parse(input)
       if(current()||!invitation||now()>=invitation.expires||key!==invitation.key)expired()
-      if(expected&&expected!==project)throw Error('Wrong project')
+      if(expected&&expected!==project)throw new WrongProject('Wrong project')
       invitation=undefined
       peer={project,token:secret(),seq:0,expires:now()+30_000}
       return {token:peer.token}
@@ -142,7 +143,7 @@ export async function sidecarServer(html,expected){
       const data=await body(req)
       const result=req.url==='/pair'?broker.pair(data):broker.receive(req.headers.authorization,data)
       res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(result))
-    }catch{res.writeHead(409).end()}
+    }catch(error){res.writeHead(error instanceof WrongProject?412:409).end()}
   })
   await new Promise((ok,fail)=>http.once('error',fail).listen(0,host,ok))
   const address=host+':'+http.address().port,origin='http://'+address

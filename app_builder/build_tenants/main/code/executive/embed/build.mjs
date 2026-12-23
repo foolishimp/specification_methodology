@@ -14,9 +14,12 @@ async function bundle(entry,styles,font,example){
   const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
   const css=(await Promise.all(['style',...styles,sidecar?'executive/sidecar/style':'executive/embed/'+entry]
     .map(path=>readFile('code/'+path+'.css','utf8')))).join('\n')
-  const id=createHash('sha256').update(script).update(css).update(font,'base64').digest('hex').slice(0,12)
+  // Ship only the public example. Preserve its exact file bytes for pinned pairing.
+  const sample=sidecar?await readFile('../../examples/self-evolution/challenge-project.json','base64'):''
+  const id=createHash('sha256').update(script).update(css).update(font,'base64').update(sample).digest('hex').slice(0,12)
   const data=example?'<script id="mv-demo" type="application/octet-stream">'+
-    Buffer.from(JSON.stringify(example)).toString('base64')+'</script><script id="mv-project" type="application/octet-stream"></script>':''
+    Buffer.from(JSON.stringify(example)).toString('base64')+'</script><script id="mv-project" type="application/octet-stream"></script>':
+    sidecar?'<script id="mv-challenge" type="application/octet-stream">'+sample+'</script>':''
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="multiverse-build" content="${id}">

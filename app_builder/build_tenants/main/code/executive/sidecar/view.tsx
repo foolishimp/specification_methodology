@@ -7,17 +7,20 @@ import {ReviewView} from '../ui/ReviewView.tsx'
 import {identity} from '../trace/Records.tsx'
 import type {TraceAccessory} from '../trace/TraceDialog.tsx'
 import {findItem} from '../../projects/model.ts'
-import {connect,type Session} from './connection.ts'
-import {digest,point,type Point} from './protocol.ts'
+import type {Session} from './connection.ts'
+import {runtime} from './runtime.ts'
+import {ProjectChoice,ManageProject} from './ProjectChoice.tsx'
+import {point,type Point} from './protocol.ts'
 
 const channel=createContext<Session|null>(null)
-const key=location.hash.slice(1)
-history.replaceState(null,'',location.pathname)
-// A second private link in the same tab is a fragment-only navigation.
-// Re-enter through file verification, with no retained grant or command.
-window.addEventListener('hashchange',()=>{
-  if(digest.safeParse(location.hash.slice(1)).success)location.reload()
-})
+const useDesk=()=>useSyncExternalStore(runtime.subscribe,runtime.snapshot)
+
+function Connect(){
+  const desk=useDesk()
+  if(!desk.key)return null
+  return <button className="sc-share" disabled={!!desk.job} onClick={()=>runtime.send({type:'connect'})}>
+    <Link2/>{desk.job?'Checking project…':'Connect to Max'}</button>
+}
 
 function useSession(){
   const session=useContext(channel)!
@@ -38,7 +41,7 @@ function EvidenceVisit({selection:p,index,back}:{selection:Point,index:number,ba
     }
   },[])
   return <dialog className="sc-visit" ref={dialog} aria-label="Cited evidence"
-    onCancel={e=>{e.preventDefault();back()}}>
+    onCancel={e=>{e.preventDefault();e.stopPropagation();back()}}>
     <header><button onClick={back}><ArrowLeft/>Back</button><span><BookOpen/> Evidence from Max</span></header>
     <div className="sc-story">
       <small>{p.app} · Revision {p.revision}</small>
@@ -65,6 +68,7 @@ function Disconnect(){
 
 const ShareBar:TraceAccessory=({trace,locked})=>{
   const {session,active:a,connected,notice}=useSession()
+  const desk=useDesk()
   const ref=trace.project.view.selection
   const item=ref&&findItem(trace.review.models,ref)
   const available=!!item?.evidence.length
@@ -80,13 +84,14 @@ const ShareBar:TraceAccessory=({trace,locked})=>{
       <strong><Link2/>{label}</strong>
       {a?<span>{a.point.title}{route&&<> · via <b>{route}</b></>}
         {a.index!==undefined&&<> · {a.point.evidence[a.index].source}</>}</span>:
-        <span>{!connected?'Ask Max for a fresh link to reconnect.':available?
+        <span>{!connected?desk.error??(desk.key?'Check this project to reconnect.':'Ask Max for a fresh link to connect.'):available?
           'Share this item, its evidence, revision and incoming link with Max.':'Select a record with evidence to share.'}</span>}
     </div>
+    {!connected&&desk.key&&<div className="sc-actions"><Connect/></div>}
     {connected&&<div className="sc-actions">
       {a?.index!==undefined&&<button className="sc-follow" disabled={locked}
-        aria-disabled={a.phase==='returned'} onClick={()=>session.send({type:'follow'})}>
-        <ArrowRight/>Follow</button>}
+        onClick={()=>session.send({type:a.phase==='returned'?'revisit':'follow'})}>
+        <ArrowRight/>{a.phase==='returned'?'Revisit':'Follow'}</button>}
       {a?<button onClick={session.withdraw}>Withdraw</button>:
         <button disabled={locked||!available} className="sc-share" onClick={share}><Share2/>Share selection</button>}
       <Disconnect/>
@@ -98,6 +103,7 @@ const ShareBar:TraceAccessory=({trace,locked})=>{
 
 function Canvas({workspace:w}:{workspace:Workspace}){
   const {session,connected,notice}=useSession()
+  const desk=useDesk()
   const [history,select]=useState(()=>activeHistory(w)!)
   const packet=currentPacket(history)
   function change(next:typeof history){
@@ -107,6 +113,8 @@ function Canvas({workspace:w}:{workspace:Workspace}){
   return <>
     <header className="sc-project">
       <div><Orbit/><strong>{w.name}</strong></div>
+      <button className="sc-end" aria-label="Manage project" disabled={!!desk.job}
+        onClick={()=>runtime.send({type:'manage'})}><FolderOpen/>Project</button>
       <select aria-label="Application" value={packet.review.brief.id}
         onChange={e=>change(w.applications.find(h=>h.reviews[0].brief.id===e.target.value)!)}>
         {w.applications.map(h=>{
@@ -120,43 +128,29 @@ function Canvas({workspace:w}:{workspace:Workspace}){
       }}>
         {history.reviews.map(r=><option key={r.id} value={r.id}>Revision {r.brief.revision}</option>)}
       </select>
-      <Disconnect/>
+      {connected?<Disconnect/>:<Connect/>}
     </header>
     <div className="sc-status" role="status"><Link2/>
       {connected?'Max connected · '+notice+' · Select Trace to share a record.':
-        notice+' · Keep exploring locally. Ask Max for a fresh link to share again.'}
+        notice+' · '+(desk.key?'Connect to share a selection.':'Select Trace to explore. Ask Max for a fresh link to connect.')}
     </div>
+    {desk.error&&!desk.managing&&<div className="sc-status" role="alert">{desk.error}</div>}
+    {desk.managing&&<ManageProject desk={desk} connected={connected}/>}
     <ReviewView packet={packet} sidecar={{step:history.step,accessory:ShareBar,close:session.withdraw}}/>
   </>
 }
 
 function App(){
-  const [pair,show]=useState<Awaited<ReturnType<typeof connect>>>()
-  const [busy,loading]=useState(false)
-  const [error,fail]=useState('')
-  const valid=digest.safeParse(key).success
-  async function open(file:File){
-    loading(true)
-    fail('')
-    try{show(await connect(file,key))}
-    catch{fail('Could not pair. Check the saved project and revision, or ask Max for a new link.')}
-    finally{loading(false)}
-  }
-  if(pair)return <channel.Provider value={pair.session}><Canvas workspace={pair.workspace}/></channel.Provider>
+  const desk=useDesk()
+  if(desk.current)return <channel.Provider value={runtime.session()}>
+    <Canvas key={desk.current.sha} workspace={desk.current.workspace}/>
+  </channel.Provider>
   return <main className="sc-start"><section>
-    <div><Orbit/> Multiverse</div>
-    <h1>Explore alongside Max</h1>
-    <p>Open a saved project to pair this tab. Max can read only the records you choose to share in Trace.</p>
-    <p>The project stays here. Pairing checks its fingerprint. Your drafts, visits and log stay private.</p>
-    {valid?<label className="sc-open"><FolderOpen/>{busy?'Checking project…':'Open project'}
-      <input type="file" accept=".json,application/json" aria-label="Open project" disabled={busy}
-        onChange={e=>{
-          const file=e.target.files?.[0]
-          e.target.value=''
-          if(file)void open(file)
-        }}/>
-    </label>:<p role="alert">Ask Max for a new sidecar link. Each link works once.</p>}
-    {error&&<p role="alert">{error}</p>}
+    <div className="sc-brand"><Orbit/> Multiverse</div>
+    <h1>{desk.key?'Explore alongside Max':'Explore a project'}</h1>
+    {desk.key?<p>Choose a project to connect. Max checks its fingerprint and can read only the records you share in Trace.</p>:
+      <p>Open a saved project or explore the example. Choose Trace to follow the evidence. Ask Max for a fresh link to connect.</p>}
+    <ProjectChoice desk={desk}/>
   </section></main>
 }
 

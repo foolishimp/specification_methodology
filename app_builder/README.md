@@ -84,7 +84,7 @@ In **App Builder**, choose **Run & save** for the original scenario. Choose **Fo
 
 ## Explore alongside Max
 
-The [sidecar walkthrough](build_tenants/main/code/executive/README.md#pair-with-a-conversation) uses a local stdio MCP host and a standalone browser tab. The conversation stays in the host. After building, select `node code/executive/mcp/server.mjs --sidecar` from the main tenant or use the packed command. The regular preview, embedded review and manual transfer still work on their own.
+After building, open `dist/sidecar.html` in the main tenant and choose **Explore Multiverse and oil** → **Trace** for the interactive example. For [live pairing](build_tenants/main/code/executive/README.md#pair-with-a-conversation), use `node code/executive/mcp/server.mjs --sidecar` in a local stdio MCP host or use the packed command. The conversation stays in the host. The regular preview, embedded review and manual transfer still work on their own.
 
 1. Ask Max to open Multiverse. Follow the private link and open [Multiverse and oil](examples/self-evolution/challenge-project.json). Choose **Trace**, then **One record, two origins** → **Follow the layers** → **Ledger proposal**.
 2. Choose **Share selection**. Ask “Explain this.” Go **Back** twice and reach **Ledger proposal** through **Go straight there**. Look for the original route on the evidence notice.

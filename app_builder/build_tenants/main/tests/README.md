@@ -8,6 +8,8 @@ The separate `npm run test:handoff` exercises the [bridge](bridge.mjs) and [tick
 
 After `npm run build`, run `node --test tests/sidecar.test.ts tests/executive-sidecar.mjs`. The [replay](sidecar.test.ts) and [browser journeys](executive-sidecar.mjs) use the unchanged [challenge project](../../../examples/self-evolution/challenge-project.json). A local SDK client starts the stdio server. No provider, clipboard or remote service is needed.
 
+The standalone case opens `sidecar.html` directly, checks both applications and rejects any network access. The pairing cases exercise refusal, local recovery, same-tab verification, cancellation, switching, closing, reopening, forgetting, local Revisit and Escape. The picker test injects file handles to check the folder hint, cancellation, changed contents, lost access and the standard fallback. Check the actual directory offered by each browser separately with two successful choices outside Downloads, then repeat after restarting the service.
+
 To check an extracted kit, set `MV_TEST_SIDECAR` to its absolute `mcp.mjs` path. Set `MV_SIDECAR_WEBKIT=1` for Playwright WebKit. To retain the observed tool subject and before/after comparison plus four screenshots per keyboard journey, set `MV_SIDECAR_PROOF` to a new empty private directory. The test refuses to overwrite evidence.
 
 The [walkthrough](../../../contracts/ux/REVIEW.md#a-delayed-answer) still needs a modeller and Max. Check which item the person recognises before any prompt that discloses the route. Observe the words, tool calls, source citation, consent, actual return and what happens on interruption.

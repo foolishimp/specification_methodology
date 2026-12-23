@@ -42,7 +42,7 @@ async function host(t){
     return r.structuredContent
   }
 }
-async function session(t,width=1280){
+async function session(t,width=1280,start=true){
   const call=await host(t)
   const browser=await (process.env.MV_SIDECAR_WEBKIT?webkit.launch():
     chromium.launch({executablePath:process.env.CHROMIUM_PATH}))
@@ -50,7 +50,7 @@ async function session(t,width=1280){
   p.setDefaultTimeout(5000)
   const issues=[]
   p.on('pageerror',e=>issues.push(e.message))
-  p.on('request',r=>{if(new URL(r.url()).hostname!=='127.0.0.1')issues.push(r.url())})
+  p.on('request',r=>{if(!r.url().startsWith('file:')&&new URL(r.url()).hostname!=='127.0.0.1')issues.push(r.url())})
   await p.addInitScript(()=>{
     window.writes=[]
     document.addEventListener('click',event=>{
@@ -66,13 +66,13 @@ async function session(t,width=1280){
   const connect=async()=>{
     const {url}=await call('open')
     await p.goto(url)
-    await p.getByLabel('Open project').waitFor()
+    await button(p,'Open project').waitFor()
     assert.equal(new URL(p.url()).hash,'')
-    await p.getByLabel('Open project').setInputFiles(file)
+    await p.getByLabel('Project file').setInputFiles(file)
     await button(p,'Trace').waitFor()
     return url
   }
-  const url=await connect()
+  const url=start?await connect():(await call('open')).url
   const d=p.getByRole('dialog',{name:'Trace evidence'})
   const selection=async()=>{
     await press(d,'Share selection')
@@ -246,7 +246,7 @@ for(const oil of [false,true]){
     await call('show',receipt,true)
     await press(view,'Back')
     await view.waitFor({state:'hidden'})
-    if(oil)assert.ok(await button(note,'Follow').evaluate(e=>e===document.activeElement))
+    if(oil)assert.ok(await button(note,'Revisit').evaluate(e=>e===document.activeElement))
     else assert.ok(await focus.evaluate(node=>node===document.activeElement))
     const after=await read(d)
     assert.deepEqual(after,{...b,focus:oil?after.focus:b.focus})
@@ -256,6 +256,16 @@ for(const oil of [false,true]){
       action:oil?'Follow':'multiverse_sidecar_show',receipt
     },null,2)+'\n',{flag:'wx'})
     assert.ok(await d.evaluate(v=>v.scrollWidth<=v.clientWidth+1))
+    await press(note,'Revisit')
+    await view.waitFor()
+    await view.press('Escape')
+    await view.waitFor({state:'hidden'})
+    assert.ok(await button(note,'Revisit').evaluate(e=>e===document.activeElement))
+    assert.deepEqual(await read(d),{...after,focus:'BUTTON'})
+    await call('show',receipt,true)
+    await press(d,'Withdraw')
+    await d.getByText('Share withdrawn',{exact:true}).waitFor()
+    assert.equal(await button(note,'Revisit').count(),0)
     await press(d,'Back')
     assert.equal(await details(d).innerText(),oil?'Review adjustments':'Go straight there')
   })
@@ -287,6 +297,7 @@ test('T-024 · withdrawal, changed revision, stale consent, disconnect and fresh
   await press(d,'Disconnect')
   await d.getByText(/Disconnected/).first().waitFor()
   await call('cite',{id:third.id,index:0},true)
+  await p.goto('about:blank')
   await connect()
   await call('selection',{},true)
   await call('show',r,true)
@@ -294,4 +305,126 @@ test('T-024 · withdrawal, changed revision, stale consent, disconnect and fresh
   await d.waitFor()
   assert.equal(await details(d).innerText(),'Where should Back take me?')
   assert.equal(await p.getByRole('dialog',{name:'Cited evidence'}).count(),0)
+})
+
+const example='Explore Multiverse and oil'
+const other=resolve('../../examples/self-evolution/project.json')
+const choose=(p,path)=>p.getByLabel('Project file').setInputFiles(path)
+const manage=p=>press(p,'Manage project')
+const visibleStatus=(p,text)=>p.locator('.sc-status').filter({hasText:text}).waitFor()
+
+test('T-024 · the standalone file opens the real example without a link or a network',async t=>{
+  const {p}=await session(t,360,false)
+  const {pathToFileURL}=await import('node:url')
+  const requests=[]
+  p.on('request',r=>{if(!r.url().startsWith('file:'))requests.push(r.url())})
+  await p.goto(pathToFileURL(process.env.MV_TEST_SIDECAR?resolve(cmd,'../sidecar.html'):resolve('dist/sidecar.html')).href)
+  await press(p,example)
+  await visibleStatus(p,'Local')
+  await press(p,'Trace')
+  await visit(p,'One record, two origins')
+  assert.equal(await button(p,'Share selection').count(),0)
+  await press(p,'Close trace')
+  await p.getByLabel('Application').selectOption('delivery-review')
+  await press(p,'Trace')
+  await visit(p,'Agree a credit')
+  assert.equal(await details(p).innerText(),'Agree a credit')
+  assert.deepEqual(requests,[])
+})
+
+test('T-024 · reject wrong project, retry the pin, cancel replacement, then switch and forget',async t=>{
+  const {p,url,call}=await session(t,375,false)
+  const messages=[]
+  p.on('request',r=>{if(r.url().endsWith('/pair'))messages.push(r.postDataJSON())})
+  await p.goto(url)
+  await choose(p,other)
+  await p.getByRole('alert').filter({hasText:'different project'}).waitFor()
+  await press(p,example)
+  await visibleStatus(p,'Max connected')
+  await p.getByLabel('Revision').selectOption({label:'Revision 4'})
+  await manage(p)
+  await choose(p,file)
+  await p.getByRole('alert').filter({hasText:'already open'}).waitFor()
+  assert.equal(await button(p,'Switch project').count(),0)
+  await choose(p,{name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{"unfinished"')})
+  await p.getByRole('alert').filter({hasText:'project JSON'}).waitFor()
+  await choose(p,other)
+  await button(p,'Switch project').waitFor()
+  assert.ok(await button(p,'Switch project').evaluate(el=>el===document.activeElement))
+  await p.keyboard.press('Escape')
+  assert.ok(await button(p,'Manage project').evaluate(el=>el===document.activeElement))
+  assert.equal(await p.getByLabel('Revision').locator('option:checked').innerText(),'Revision 4')
+  await call('open',{},true)
+  await manage(p)
+  await choose(p,other)
+  await press(p,'Switch project')
+  await visibleStatus(p,'Local')
+  await manage(p)
+  await press(p,'Close project')
+  await press(p,'Reopen project.json')
+  await visibleStatus(p,'Local')
+  await manage(p)
+  await press(p,'Close project')
+  await press(p,'Forget')
+  assert.equal(await button(p,'Reopen project.json').count(),0)
+  assert.deepEqual(messages.map(m=>Object.keys(m).sort()),[['key','project'],['key','project']])
+  assert.equal(messages[1].project,sha)
+  assert.equal(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),true)
+})
+
+test('T-024 · superseded invitation can open locally and reconnect in place without a new share',async t=>{
+  const {p,d,url,call}=await session(t,1280,false)
+  const fresh=await call('open')
+  await p.goto(url)
+  await press(p,example)
+  await press(p,'Explore locally')
+  await visibleStatus(p,'Local')
+  await press(p,'Trace')
+  await visit(d,'One record, two origins')
+  const before=await read(d)
+  await p.goto(fresh.url)
+  await press(d,'Connect to Max')
+  await d.getByText('Nothing shared',{exact:true}).waitFor()
+  assert.equal(new URL(p.url()).hash,'')
+  assert.deepEqual((await read(d)).state,before.state)
+  await call('selection',{},true)
+})
+
+test('T-024 · use the last verified folder, handle cancel, changed bytes and lost access',async t=>{
+  const {p,url}=await session(t,900,false)
+  await p.addInitScript(([project,other])=>{
+    window.picks=[]
+    const handle={name:'chosen.json',getFile:async()=>{
+      if(window.pick==='moved')throw new DOMException('gone','NotFoundError')
+      return new File([window.pick==='changed'?other:project],'chosen.json')
+    }}
+    window.showOpenFilePicker=async opts=>{
+      window.picks.push([opts.id,opts.startIn===handle])
+      if(window.pick==='cancel')throw new DOMException('closed','AbortError')
+      if(window.pick==='blocked')throw new DOMException('denied','SecurityError')
+      return [handle]
+    }
+  },[readFileSync(file,'utf8'),readFileSync(other,'utf8')])
+  await p.goto(url)
+  await press(p,'Open project')
+  await visibleStatus(p,'Max connected')
+  await manage(p)
+  await p.evaluate(()=>window.pick='cancel')
+  await press(p,'Open project')
+  assert.deepEqual(await p.evaluate(()=>window.picks),[['multiverse-project',false],['multiverse-project',true]])
+  assert.equal(await p.getByRole('alert').count(),0)
+  await press(p,'Close project')
+  for(const [state,reason] of [['changed','changed'],['moved','locate']]){
+    await p.evaluate(value=>window.pick=value,state)
+    await press(p,'Reopen chosen.json')
+    await p.getByRole('alert').filter({hasText:reason}).waitFor()
+    assert.equal(await button(p,'Trace').count(),0)
+  }
+  await p.evaluate(()=>window.pick='blocked')
+  await press(p,'Open project')
+  await p.getByRole('alert').filter({hasText:'standard'}).waitFor()
+  const picking=p.waitForEvent('filechooser')
+  await press(p,'Open project')
+  await (await picking).setFiles(file)
+  await visibleStatus(p,'Local')
 })

@@ -5,6 +5,8 @@
 - **Status** Active
 - **Category** Constraint / Guarantee
 
+People can finish the task they started, abandon it safely or see what prevents them from continuing. From every reachable state, show a meaningful next action, a safe exit or a clear end with the result visible. Explain what is kept and what can still be reversed.
+
 On the [shared canvas](../PRODUCT.md#one-canvas-for-both-workspaces), support overview and direct search without an application. Show the current model, revision, selection and path. Let the modeller keep chosen items in context while following named relationships, operation inputs and evidence. Distinguish descriptive relationships from bindings that supply a computation. On return restore the originating path, selection, canvas position, zoom and keyboard focus.
 
 Opening a feature subsystem retains that context. Showing or hiding a requirements or computational requirements overlay leaves the underlying obligations, bindings and results unchanged. A rule edit requires a separate authorised action, a new revision and reassessment of affected results and build readiness.
@@ -19,7 +21,7 @@ When a shared operation is reached through more than one hierarchy, keep the cur
 
 In [conversation](../PRODUCT.md#authoring-by-conversation), pair one session with one verified project. Show what the assistant can see. Share only the chosen item, its cited evidence and the identifiers needed to distinguish the project, application, revision and incoming link. Keep later browsing, feedback drafts, saved places and logs private. Let the person keep exploring. A reply identifies the original visit even when the same item is open by another route. Receiving it leaves the camera, current selection and keyboard focus alone.
 
-Each explicit “Show me” or Follow may open the cited evidence once. One Back recovers the visit immediately before following, including the current path, camera, zoom, panel, scroll and focus. Inspection authorises no edit, execution or submission.
+Each explicit “Show me” or Follow may open the cited evidence once. One Back recovers the visit immediately before following, including the current path, camera, zoom, panel, scroll and focus. While the share remains active, let the person revisit the citation locally without renewing the assistant's permission. Inspection authorises no edit, execution or submission.
 
 ## REQ-UX-002 Recover interrupted actions
 
@@ -29,6 +31,8 @@ Each explicit “Show me” or Follow may open the cited evidence once. One Back
 For every consequential action show the subject and the action's identity. Distinguish confirmed completion, confirmed absence of effect and unknown completion. Correlate late results to the original request. On interruption or an ambiguous result, restore the pending item and consult the owner before retrying or starting dependent work. If ownership cannot be established, keep the action unresolved. Never substitute an optimistic local result for that observation.
 
 Withdrawal, target revision change or disconnection ends a pending share. Explain what stopped, reject late answers and moves, and require a fresh share after reconnecting to a verified project. Never replay a command on reconnect. A person can still inspect the project independently of the session.
+
+Help people return to the last project location within the available privacy and access limits. Explain what is remembered and how to forget it. Keep the current project usable until a replacement has been verified and chosen. Let people cancel, recover from a changed or unavailable file, or close the project without modifying its source. Opening the project locally must remain possible when pairing fails.
 
 ## REQ-UX-003 Operate without a pointer
 
@@ -47,6 +51,8 @@ Let people choose or remove the background and icons by keyboard. Keep names, ca
 - **Category** Verification
 
 For both surfaces, replay representative successful, refused, interrupted, resumed and superseded interactions from the declared initial state. Check the final view state and the complete ordered commands, including the absence of a command on refusal. Supply time, identities and responses as inputs. Demonstrate keyboard completion, focus recovery and source traceability for the [trade scenarios](TRADE.md). Independent evaluation of design and behaviour remains separate from these examples.
+
+For every new or changed interaction, [walk each reachable outcome](../../contracts/ux/REVIEW.md#completing-an-interaction) from the person's starting point. Show how they finish, leave or continue from there, what they retain or lose, and the actual effects.
 
 For the [sidecar journeys](../../.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md), compare the intended visit, actual disclosure, evidence, intervening navigation and exact return. Include identical destinations reached through different links. Separate host and uncoached modeller observations from scripted checks.
 

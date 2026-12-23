@@ -46,6 +46,19 @@ Repeat with the [candidate design](../../build_tenants/main/design/DESIGN.md#pro
 
 Hide an original revision while a newer one is available. Save and reopen, restore the original and check focus and the recovered path immediately and after another save and restart. For conflicting content at the same revision, verify that the import writes nothing and follow the clean browser profile instructions. Compare ordered commands and outcomes on save, conflict, interruption and recovery. Retain the unaided trial results separately from automated replay and Jim’s decision.
 
+## Completing an interaction
+
+Use the installed DESIGN_MODULE, **Entity and lifecycle completeness** and review question DQ-42, under the [existing frame](../../specification/REFERENCE_FRAME_BASIS.md). UX, **State transitions** and **Msg-replay proof** supply the outcome and replay checks. Trace the lawful lifecycle through the actual controls a person can reach. A complete operation in the model can still leave someone stranded in the interface.
+
+Apply this check to every changed interaction in both workspaces. Name the person, their goal and the permitted actions on this subject. Walk the ways in, then start again from each success, cancellation, refusal, interruption and return. Can the person tell what happened, what remains, and how to finish, leave or recover? Show why each omitted action is meaningless or unavailable here. For example, withdrawing a share ends future access. Deleting the source record would require a different owner and purpose.
+
+| Sidecar task | Walkthrough | Evidence |
+|---|---|---|
+| Find a project | Open from outside Downloads, cancel a second choice, then try a malformed file. Try the supplied project without a picker. | Last location when supported, previous review and connection intact on cancellation or refusal. A fallback remains available. |
+| Return to work | Close, reopen, change or move the file, locate it again, then forget the shortcut. | Show the scope of recall, recheck exact bytes, offer a deliberate new open and leave the file untouched. |
+| Pair | Start without a link, with a wrong project, with an expired link and with a fresh one. | Local inspection remains possible. No automatic share, reconnection or replay. |
+| Read the source again | Follow, Back, revisit, Back and withdraw. | Both returns recover the intervening visit. The second inspection sends no guided command. Withdrawal removes the citation. |
+
 ## A delayed answer
 
 Open the [same project](../../examples/self-evolution/challenge-project.json) in a standalone canvas alongside the conversation. Pair, inspect the disclosure and share the selected record. Ask “Explain this.” Follow the second route before the reply.

@@ -38,7 +38,7 @@ export const Observation=z.strictObject({type:z.literal('observe'),id,index:z.nu
 type Active={id:string,point:Point,phase:'waiting'|'ready'|'viewing'|'returned',confirmed?:boolean,index?:number}
 export type State={connected:boolean,seq:number,active?:Active,notice:string}
 export const initial:State={connected:true,seq:0,notice:'Nothing shared'}
-export type Message={type:'share',id:string,point:Point}|{type:'withdraw'|'disconnect'|'lost'|'follow'|'back'}
+export type Message={type:'share',id:string,point:Point}|{type:'withdraw'|'disconnect'|'lost'|'follow'|'back'|'revisit'}
   |{type:'shared',id:string}
   |{type:'confirm',id:string,request:string}
   |{type:'withdrawn'|'disconnected'|'unknown'}
@@ -74,6 +74,8 @@ export function transition(s:State,m:Message):{state:State,command?:Command}{
       return {state:{...s,active:{...a,index:m.index,phase:m.show?'viewing':'ready'}}}
     case 'follow':
       return a?.phase==='ready'?{state:s,command:{type:'follow',id:a.id}}:same
+    case 'revisit':
+      return a?.phase==='returned'?{state:{...s,active:{...a,phase:'viewing'}}}:same
     case 'back':
       return a?.phase==='viewing'?{state:{...s,active:{...a,phase:'returned'}}}:same
   }
