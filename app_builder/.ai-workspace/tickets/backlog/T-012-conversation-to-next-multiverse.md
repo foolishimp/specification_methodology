@@ -16,7 +16,7 @@
 | intake_source | Jim asked to use the conversation as the primary interaction, with “human interaction -> (stable muliverse poc) -> ( building next multiverse )”. |
 | triaged_at | 2026-12-22T15:26:16+11:00 |
 | created_at | 2026-12-22T15:26:16+11:00 |
-| updated_at | 2026-12-22T19:04:07+11:00 |
+| updated_at | 2026-12-23T12:16:19+11:00 |
 
 The Executive assigned the local proof on `e607e139e03b7cde8c4ee23d601a453ac47ffc55` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) and [Product Definition](../../../stdo_app_builder.json) on installed Method 3.3.3. Writers share a host. Managed execution remains `drafted`. Jim retains owner decisions. [Phase 1](T-001-build-the-phase-1-multiverse-prototype.md) and its open checks keep their own scope.
 
@@ -84,6 +84,12 @@ Jim approved [event sourcing for Multiverse](../../../build_tenants/main/design/
 The four open decisions concern [what a player can change](T-018-explore-a-layered-canvas.md), [which events and permissions support a branch](T-019-rebuild-and-branch-from-events.md), [what Lean can establish and what needs outside evidence](T-020-check-executable-world-rules.md), and [when the user must choose an action](T-021-compose-contextual-actions.md). Jim retains those decisions. The [review history](T-017-develop-a-requirement-into-a-flow.md#the-fifth-application) records proposals. Implementation, red-team challenge and acceptance remain open.
 
 Jim’s “ok accepted checkin and push” and “everything should go up that is multiverse dont lose history if reasonable” continue to cover scoped Multiverse commits and history-preserving publication to `origin/codex/multiverse-t-001` only. Leave the separate migration and unrelated work untouched. This authority grants no release or deployment.
+
+## Conversation and canvas
+
+**23 December 2026.** The local [embedded review](T-013-embed-the-builder-review.md), [Trace](T-022-trace-a-review-without-effects.md) and [navigation log](T-023-share-a-navigation-log.md) support inspection and deliberate sharing. [T-024](T-024-multiverse-sidecar.md) carries the next interaction trial. Max holds the conversation while Multiverse displays evidence alongside it. Check that a reply remains tied to the shared selection as the modeller explores elsewhere. Live pairing and an unaided trial are outstanding.
+
+The [T-008 binding checkpoint](T-008-trace-the-build-chain.md#binding-checkpoint) at `9deb75b61` matches the four workspace files pinned by the intake adapter. This establishes a reproducible local basis for B-006-F1. It supplies no new observation of the original Builder board. B-006-F2 stays open.
 
 ## Fable review 6
 

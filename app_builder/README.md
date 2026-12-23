@@ -98,12 +98,22 @@ The default suite builds the app and runs Node and disconnected browser checks. 
 
 ## Working in a checkout
 
-The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. Use the [private development installation](../README.md#use-the-private-development-installation) and leave `STDO_G7_SANDBOX` unset. The old bridge experiment requires its original private preview and test target.
+To pick up the current PoC, start with the [Multiverse handoff](.ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md#resume-multiverse) and the [sidecar walkthrough](.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md#starting-point-for-the-next-session).
 
-From `app_builder/`, run the following for a fresh checkout or to verify an existing binding. The direct Skills receipt belongs to this checkout. The separate standalone Builder reads the project’s graph, registry and role choices. These commands stop at inspection.
+The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. Leave `STDO_G7_SANDBOX` unset. The old bridge experiment requires its original private preview and test target.
+
+From `app_builder/`, use `. ../scripts/stdo-env.sh` if the parent checkout provides it. Otherwise set `STDO_333_ROOT` to the absolute path containing the verified W52P installation in `prefix/` and W52B in `standalone/` and run this block.
 
 ```sh
-. ../scripts/stdo-env.sh
+export STDO_PREFIX="${STDO_333_ROOT:?select the private installation}/prefix"
+export STDO_BUILDER_PREFIX="$STDO_333_ROOT/standalone"
+export STDO_STORE="$STDO_PREFIX/store" STDO_STATE="$STDO_PREFIX/state"
+export PATH="$STDO_BUILDER_PREFIX/bin:$STDO_PREFIX/bin:$PATH"
+```
+
+With either setup, use a named branch to bind a fresh checkout or verify an existing binding. The direct Skills receipt belongs to this checkout. The separate standalone Builder reads the project’s graph, registry and role choices. These commands stop at inspection.
+
+```sh
 python3 -B scripts/bind.py "$STDO_PREFIX"
 stdo status --definition stdo_app_builder.json --verify
 stdo-sdlc doctor .

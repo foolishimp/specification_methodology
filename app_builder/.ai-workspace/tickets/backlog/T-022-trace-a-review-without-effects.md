@@ -16,7 +16,7 @@
 | intake_source | Jim said “implement” after [the design challenge](T-012-conversation-to-next-multiverse.md#design-challenge-before-implementation), with “continue in parallel builds” and “attach the work to appropriate tickets”. |
 | triaged_at | 2026-12-22T18:45:07+11:00 |
 | created_at | 2026-12-22T18:45:07+11:00 |
-| updated_at | 2026-12-22T21:21:21+11:00 |
+| updated_at | 2026-12-23T12:16:19+11:00 |
 
 The Executive admitted this bounded local implementation on `2740590c7130a4dc5858d2e288c1c862058d3df6` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). The working Product Definition `bd8a0bfe…` selects verified STDO 3.3.3, manifest `14b5570a…`. The Writers share a host. Managed execution stays `drafted`. Jim retains acceptance.
 
@@ -58,3 +58,5 @@ The Executive checked 56 steps, 126 citations and their returns, 56 queues and 1
 The extracted kit reproduced the exact page. Both browsers followed the two paths, compared the oil sources and restored their queue. WebKit’s offline mode blocked the file URL initially. The repeat allowed only that local page. Automated axe checks found no WCAG 2.1 A or AA violations on the embedded Trace opening, Save and Replay panels sampled. Some contrast readings elsewhere, including World Builder and 3D views, were inconclusive. Manual accessibility, independent evaluation and Jim’s decision remain open.
 
 The [T-023 navigation log](T-023-share-a-navigation-log.md) lets the modeller describe where a visit became difficult after going back or closing Trace. The log and resumable place have separate lifetimes.
+
+**23 December 2026.** The Trace implementation is recorded at `416581589`. Preserve both incoming routes in the [T-024 delayed-answer trial](T-024-multiverse-sidecar.md). An answer about one visit must identify its origin even when the modeller is already looking at the same item through the other route.

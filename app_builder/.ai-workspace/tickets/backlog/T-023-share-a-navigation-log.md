@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T21:18:10+11:00 |
 | created_at | 2026-12-22T21:18:10+11:00 |
-| updated_at | 2026-12-22T21:28:14+11:00 |
+| updated_at | 2026-12-23T12:16:19+11:00 |
 
 The Executive admitted this direct local increment on `416581589a68e1acf5f3043985376f9d80a5eea1` under the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). The working Product Definition `bd8a0bfe…` selects verified Method 3.3.3, manifest `14b5570a…`. The Writers share a host. Managed work stays `drafted`. Jim retains acceptance.
 
@@ -30,6 +30,10 @@ The Executive admitted this direct local increment on `416581589a68e1acf5f304398
 - **proof_surface** · [Browser checks](../../../build_tenants/main/tests/executive-navigation-log.mjs) against the [five-application project](../../../examples/self-evolution/challenge-project.json) plus a fresh build and portable kit.
 - **non_closure_conditions** · A missing refusal, retargeted visit, leaked text, stale entry, silent write or false copy success keeps the affected check open.
 - **closure_law** · Return a repeatable candidate, observed limits and regression evidence. Human usability, independent evaluation and acceptance stay separate.
+
+## Handoff to the sidecar trial
+
+**23 December 2026.** The navigation log is recorded at `76787d8a9`. A clean checkout of `9deb75b61` passed the four [Chromium log checks](../../../build_tenants/main/tests/executive-navigation-log.mjs). The modeller can preview and copy a log from the current review. Max has no automatic access to it. In [T-024](T-024-multiverse-sidecar.md), distinguish sharing a selection from sharing a log. Ask a recipient to locate the missed turn from the voluntarily supplied text. The human result is still outstanding.
 
 ## Candidate for review
 

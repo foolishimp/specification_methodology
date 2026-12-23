@@ -16,7 +16,7 @@
 | intake_source | Jim asked to continue the parallel builds using STDO, Builder and Multiverse as the real case, including their existing code, models and dependencies. |
 | triaged_at | 2026-12-22T14:22:12+11:00 |
 | created_at | 2026-12-22T14:22:12+11:00 |
-| updated_at | 2026-12-22T17:42:15+11:00 |
+| updated_at | 2026-12-23T12:15:21+11:00 |
 
 **Local grant.** The Executive assigned this disconnected increment under Jim’s direction, the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) and [selected definition](../../../stdo_app_builder.json). MV-CHAIN-A/B owns the starter and overview, MV-CHAIN-C assembles and tests the project including Multiverse, and MV-CHAIN-D/F supplies the Method, Builder and shared patterns. The Writers share a host. The source is `14052d79e260997ebe75824b3711d8d84930cba2`, main tenant tree `0d99fc2bf9ec139b20f50478c72d74041930e474`. The managed contract remains `drafted`. No migration, live Builder work, independent evaluation, acceptance or release is authorised here.
 
@@ -79,8 +79,22 @@ At 14:37 AEDT the final `npm test` with `STDO_G7_SANDBOX` unset passed all 157 N
 
 Under the separate MV-CHAIN-P grant, the Writer checked the previous process, directory, command and page before replacing the local preview at 14:37:36 AEDT. The offline file, temporary listener and [Projects preview](http://127.0.0.1:4184/#projects) matched HTML SHA-256 `aca633238bb499cb0638d8af8ff47ab70e90b26237a84743b4d713a8827715fa`. The new listener ran as process 10216. Both listeners returned 404 for GET and same-origin POST to the handoff endpoint. Human trials, independent review and Jim’s acceptance remain open.
 
+## Binding checkpoint
+
+**23 December 2026 · B-006-F1.** A fresh Multiverse checkout of `9deb75b61db883656f3511457a95315cce5d8df7` on local `main` reproduced the files used by [the intake adapter](../../../build_tenants/main/code/executive/builder.mjs). The definition, settings, graph and registry matched all four pinned digests. The names record was current.
+
+| File | SHA-256 |
+|---|---|
+| `stdo_app_builder.json` | `bd8a0bfe115f0269e273fec262aec32761345eb3e59937258c22d9190e383bd6` |
+| `.stdo-builder/settings.json` | `7ef96c884529823efd834a926378d520f1d60efb89192ed26ece411384062fdd` |
+| `stdo_app_builder.names.json` | `46343814c79610851364c54d35c97492fbc77253591d6b8b498b7e398abc363b` |
+
+The [checkout checks](../../../README.md#working-in-a-checkout) verified Method 3.3.3, direct Skills, references and eight UX frames. Standalone W52B listed nine registry functions and read the backlog. A detached checkout could not resolve `refs/heads/HEAD`. The same commit on a named branch worked. In disposable copies, the [source checker](../../../scripts/check_build_chain.py) rejected the predecessor definition and settings from `76787d8a9` separately. Both checks passed again after restoring the checkpoint bytes. No Builder intake or dispatch took place.
+
+**Separate source gap.** The project check reproduced the 14 files and eight frames from `3d04fe4ec`. At `9deb75b61` the example, bindings, Method and Builder checks passed, but the project check correctly withheld verification. The changed inputs are `COMPUTATIONAL_PATTERNS.md` at `c37033ab4`, `contracts/ux/REVIEW.md` and `Projects.tsx` at `6e2c56bc2`, and `Play.tsx` at `76787d8a9`. Before using the build chain as proof for the current source, recheck these changes against the [source record](../../../examples/build-chain/SOURCES.md#check-the-source-snapshot) and the Play and Save evidence. Preserve the historical pins.
+
 ## Bug items
 
 | ID | Source | Severity | Priority and reason | Cause and owner | State | Disposition and proof to return |
 |---|---|---|---|---|---|---|
-| B-006-F1 | [Fable’s review](T-012-conversation-to-next-multiverse.md#fable-review-6) · B-006 §F1 | S3 | First, before a clean handoff. The tracked Method 3.3.2 and Builder dev.1 differ from the 3.3.3 and W52B inputs used locally. | Basis drift · separate migration owner with T-008 | open | Reconcile the [source record](../../../examples/build-chain/SOURCES.md#check-the-source-snapshot) and intake requirements with a durable checkpoint. Cite it and compare definition, settings and names from a clean checkout against the claimed basis. Confirm the intended match and refusal on the wrong basis. |
+| B-006-F1 | [Fable’s review](T-012-conversation-to-next-multiverse.md#fable-review-6) · B-006 §F1 | S3 | Before a clean handoff. The earlier tracked bindings differed from the inputs used locally. | Multiverse binding · T-008 | Verified locally, independent recheck open | [Binding checkpoint](#binding-checkpoint) at `9deb75b61` includes the definition, settings and names. The separate source gap remains open. |

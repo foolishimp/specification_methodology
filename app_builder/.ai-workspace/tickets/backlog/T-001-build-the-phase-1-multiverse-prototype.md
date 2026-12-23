@@ -16,11 +16,23 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-22T17:41:34+11:00 |
+| updated_at | 2026-12-23T12:16:19+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. [STDO Builder](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) has no recorded admission, dispatch or owner answer for this ticket.
 
 On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing criteria at `f542e7922e8008f23b2f4c25b521b027d6ff70c7`.
+
+## Resume Multiverse
+
+**23 December 2026.** Start with the [main tenant](../../../build_tenants/main/design/DESIGN.md) and the [checkout guide](../../../README.md#working-in-a-checkout). The [T-008 checkpoint](T-008-trace-the-build-chain.md#binding-checkpoint) at `9deb75b61db883656f3511457a95315cce5d8df7` records the Method 3.3.3 and standalone W52B bindings used for the local PoC. The working application code is unchanged from `76787d8a9`.
+
+| Where to resume | What to try |
+|---|---|
+| [Trace](T-022-trace-a-review-without-effects.md#candidate-for-review) and [Log](T-023-share-a-navigation-log.md#candidate-for-review) | Reach the same ledger proposal by two routes. Use Back and inspect the log. The modeller chooses which text to share. |
+| [Conversation and review](T-012-conversation-to-next-multiverse.md#conversation-and-canvas) | Keep Max as the conversation host. The standalone and embedded reviews can already show a saved project. |
+| [T-024 · multiverse.sidecar](T-024-multiverse-sidecar.md) | Next 1.0 usability trial. Share A, move to B and receive a delayed answer about A. Follow it only on request, then return to B. Repeat with the oil and power example. Live pairing remains a proposal. |
+
+**Still open.** Protect verified work when one saved record is unreadable (B-005-F1). Investigate the [intermittent zoom reset](#keyboard-zoom-recheck), recheck the [changed build-chain sources](T-008-trace-the-build-chain.md#binding-checkpoint) and retain the [intake](T-012-conversation-to-next-multiverse.md#bug-items) and [legacy import](T-016-keep-applications-in-one-project.md#bug-items) limits. The [Phase 1 closing criteria](#evidence-for-closing-phase-1), independent evaluation and owner decisions remain in force. This checkpoint changes no ticket lane.
 
 ## First round accepted
 
@@ -194,5 +206,11 @@ On 22 December 2026 Jim asked to “attach the work to appropriate tickets”. T
 | [B-005-F2](B-005-independent-qa-review-5.md#b-005-f2--severity-5--a-world-builder-browser-check-fails-in-some-runs-of-an-unchanged-commit) | 5 | Repeatability · Browser test owner | Before relying on the suite. False failures can hide regressions. | **Open.** `3d04fe4ec` sorts [storage entries](../../../build_tenants/main/tests/world-host.mjs) and checks for writes. Recheck key order and investigate intermittent [keyboard zoom](../../../build_tenants/main/tests/world-view.mjs) failures on repeated unchanged runs. |
 
 **B-005-F1 · Executive observation, 22 December 2026 at 17:34 Sydney time.** In a fresh offline Chromium profile on kit `050afcb49c80`, `index.html` SHA-256 `d9363da9acb7142240eb19a5fdd220676e38da512249351e6821940cf730dcf5`, the Executive saved Electrical energy and a draft, added one unreadable record and reloaded. The draft reran and both original records were unchanged. Save and Compose stayed disabled for energy and a fresh manufacturing example. The page offered no recovery. Independent recheck on this kit remains open.
+
+### Keyboard zoom recheck
+
+**B-005-F2 · 23 December 2026.** On a clean Multiverse checkout of `9deb75b61`, Node 24.7.0, with a populated local npm cache and `STDO_G7_SANDBOX` unset, `npm ci --offline --no-audit --no-fund` succeeded. From `build_tenants/main`, `npm test` passed 256 of 256 Node and server checks and 191 of 192 Chromium checks. In light mode, [the width assertion](../../../build_tenants/main/tests/world-view.mjs#L168) failed after four zooms and pressing **0**. It expects the card width to return to within one pixel of its starting width.
+
+On the same source, five runs of `node --test --test-name-pattern='Keyboard zoom and movement' tests/world-view.mjs` passed in both palettes. A repeat of `npm run test:browser` passed 192 of 192. No checks were skipped. Keep B-005-F2 open. Capture the starting width, width after reset, actual zoom and focus on the next failure before changing the test or interaction.
 
 Follow [T-018](T-018-explore-a-layered-canvas.md) for future navigation, [T-019](T-019-rebuild-and-branch-from-events.md) for safe Play and [T-016](T-016-keep-applications-in-one-project.md) for portable application histories. These links grant no implementation or handoff.
