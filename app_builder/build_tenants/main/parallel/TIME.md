@@ -1,0 +1,17 @@
+# Which result could the controller use?
+
+This is the shared experiment for T-026 and T-027. Apply REQ-FLOW-002 to the mapping, REQ-COMPOSE-005 to the observation and REQ-RUN-001/002 to playback and restart. The two cases share a contract. There is no inferred conversion from elapsed queue milliseconds to a business day.
+
+1. A model names the operation, schedule, source revisions, requirement, permitted clock mapping and calendar. The application selects a hard receipt rule or a wait rule. A weight is a separate preference.
+2. A fact names its causes, actor and source. For a risk result, valuation time describes exposure, occurrence describes computation, recording puts the result on file and visibility is the controller's first receipt. A missing receipt or unmatched mapping leaves eligibility unresolved. The business clock supplies a cutoff on one dated calendar. Each category can have several clocks. A different display axis never adds a causal edge.
+3. The close consumes only the declared input IDs. In the first case risk describes 17:00, is recorded at 17:08 and reaches the controller at 17:32. P&L is already available. Receipt by 17:00 excludes risk from the original close. Waiting for all permits a new decision at 17:32. Both use the same result identity. Equality at the deadline qualifies. Use [the lifecycle study](../studies/lifecycles/README.md) to inspect the same dependency in time and by producer.
+
+## Boundary of the example
+
+The clock adapter maps numeric minutes from its explicit UTC origin into instants. A dated calendar names the time zone and the local cutoff together with its UTC offset. Verify both before use. The synthetic New York and Sydney readings show one instant on different business dates. The separate study retains its UTC day. No holiday, settlement, regulator or arbitrary daylight-saving rule has been adopted. Distinct categories need their own mappings before joining.
+
+Run the old queue as a regression case. In the new cases, time and capacity changes can affect facts, policy can change the close, and camera changes can only affect a view. A role at a time sees only facts visible by then. Inspect an outcome by following its cause IDs to a rule and an input. Both projections consume one result. Pause and restart preserve the local cursor. Compare the saved plan and facts against the selected run before restoring it. Sharing and permission to move are session-only.
+
+Only receipts mapped to the observer's clock and already visible to that observer may be translated into calendar readings. A close packet that does not require P&L cannot authorise a P&L ledger entry, even if all its other inputs have arrived.
+
+The joint check compares required fields, preserves extension fields between capabilities and exercises changed inputs. It tests data, including simulated private visits. It cannot verify a real host's focus, unaided play or arbitrary new models. Independently evaluate the same challenge with a player before claiming understanding.

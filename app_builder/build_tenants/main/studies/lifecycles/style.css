@@ -224,3 +224,6 @@ dialog p:last-child{font-size:13px;color:var(--weak)}
 .order{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--weak);margin-top:8px}
 .emitted{gap:3px;flex-wrap:wrap;line-height:1.2}
 @media(max-width:1020px){.emitted{font-size:10.5px}.node{padding:8px}}
+.policy{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#525b73}
+.policy select{font:inherit;font-size:13px;color:#222b43;background:white;border:1px solid #c7cddd;border-radius:7px;padding:6px 8px}
+.playback{flex-wrap:wrap}

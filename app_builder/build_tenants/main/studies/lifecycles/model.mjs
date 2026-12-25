@@ -1,5 +1,6 @@
 // One closed synthetic record per trade. The G7 quantity and final eligible mark
 // are bound to the tenant's existing example. No real trade or external effect.
+import {decide} from '../../code/simulation/time.ts'
 import {baseline} from '../../code/contracts.ts'
 import {evaluate,quantity} from '../../code/trade.ts'
 const g7=evaluate(baseline)
@@ -7,7 +8,7 @@ if (g7.selected!=='FX-01' || g7.cents!==340 || quantity!==1250 || baseline.cutof
   throw Error('Recheck the G7 example before using this study')
 }
 export const cases=[
-  {id:'G7',name:'Henry Hub gas',qty:[1000,quantity],price:310,marks:[324,332,g7.cents],shifts:[0,0],risk:1052,pnl:1009},
+  {id:'G7',name:'Henry Hub gas',qty:[1000,quantity],price:310,marks:[324,332,g7.cents],shifts:[0,0],risk:1052,pnl:1009,riskTiming:{effective:1020,occurred:1021,recorded:1028}},
   {id:'N4',name:'Northern gas',qty:[800,960],price:329,marks:[331,335,323],shifts:[16,28],risk:1009,pnl:1038},
   {id:'W2',name:'Western gas',qty:[1650,1500],price:296,marks:[299,301,306],shifts:[25,-32],risk:1019,pnl:1016}
 ]
@@ -52,30 +53,59 @@ export function build(item){
       'Estimate the loss on a '+money(shock)+' fall per MMBtu. This is a separate order from P&L.',
       money(qty*shock),number(qty)+' MMBtu × '+money(shock)+' = '+money(qty*shock)+' stress loss.')
   }
-  const open=Math.max(close,item.risk,item.pnl)
+  if(item.riskTiming&&item.risk>=item.riskTiming.recorded)byId(entries,'r3').riskTiming=item.riskTiming
   add('bell',3,'close','EOD','Close requested',close,close,[],
-    'The scheduled cutoff creates a work order for the trade’s end-of-day P&L.','17:00 UTC','The controller checks for both closing results.')
-  const blocker=item.risk>item.pnl?'risk':'P&L'
-  add('gate',3,'close','PKT',open>close?'Close held':'Ready to close',close,open,['bell','p3','r3'],
-    'The close needs the final P&L and risk results for this revision.','Close packet',
-    open===close?'Both results were ready at the cutoff. The packet went straight to the ledger.':
-    'The close waited '+(open-close)+' min for '+blocker+'. The '+blocker+' result unlocked the packet at '+clock(open)+' UTC.')
-  add('post',3,'close','EPL','EOD P&L',open,open+56,['gate'],
+    'The scheduled cutoff creates a close request.','17:00 UTC','Check the required receipts.')
+  add('gate',3,'close','PKT','Close held',close,null,item.needs??['bell','p3','r3'],
+    'The controller checks the inputs declared by the close rule.','Close packet','')
+  add('post',3,'close','EPL','EOD P&L',null,null,['gate'],
     'Record the P&L in the close packet. This is a simulated ledger entry.',byId(entries,'p3').value,
-    'The ledger recorded the final P&L for '+item.id+'. The risk estimate is a condition for closing, not a P&L adjustment.')
-  return {entries,stops:[...new Set([...entries.flatMap(e=>[e.start,e.end]),latest])].sort((a,b)=>a-b)}
+    'The ledger recorded the final P&L for '+item.id+'.')
+  const run={entries,policy:item.policy??'wait'}
+  const scheduled=schedule(run,latest)
+  const stops=[...scheduled.flatMap(e=>[e.start,e.end]),latest].filter(t=>Number.isFinite(t)&&t<=latest)
+  return {...run,entries:scheduled,stops:[...new Set(stops)].sort((a,b)=>a-b)}
 }
 
-// Never hand either renderer a future result. IDs on unfinished work refer
-// to the requested object until the producer emits it.
+// Re-evaluate the declared edges, including on a changed branch. A missing
+// receipt is not a zero-minute result. The ledger requires an admitted packet.
+function schedule({entries,policy},cut){
+  const gate=byId(entries,'gate')
+  const inputs=entries.filter(e=>e.id!=='post'&&e.id!=='gate')
+  const facts=inputs.map(e=>{
+    const time=Number.isSafeInteger(e.end)?e.end:null
+    const timing=e.id==='r3'?e.riskTiming:null
+    return {id:e.id,clock:e.lane,...(timing??{effective:time,occurred:time,recorded:time}),
+      visible:{controller:time}}
+  })
+  const rule={role:'controller',needs:gate.needs,policy,cutoff:close,
+    mappings:{close:'receipt',pnl:'receipt',risk:'receipt',trade:'receipt',market:'receipt'}}
+  const outcome=decide(rule,facts,cut)
+  const open=outcome.state==='ready'?outcome.at:null
+  const label=outcome.state==='excluded'?'Cutoff missed':open===null?'Close held':'Ready to close'
+  const last=inputs.filter(e=>e.end===open&&gate.needs.includes(e.id)&&e.id!=='bell')
+  const reason=last.map(e=>e.lane==='risk'?'risk':e.lane==='pnl'?'P&L':e.label).join(' and ')
+  const result=open===close?(gate.needs.includes('p3')&&gate.needs.includes('r3')?
+    'Both results were ready at the cutoff.':'All required inputs were ready at the cutoff.'):
+    open===null?'':'The close waited '+(open-close)+' min for '+reason+'. The packet opened at '+clock(open)+' UTC.'
+  const post=byId(entries,'post')
+  const posting=open!==null&&outcome.causes.includes('p3')?open:null
+  return [...inputs.map((e,i)=>({...e,timing:facts[i]})),
+    {...gate,decision:outcome.state,missing:outcome.missing,label,end:open,
+      instant:open===close||outcome.state==='excluded',result},
+    {...post,instant:false,start:posting,end:posting===null?null:posting+56}]
+}
+
+// Only the controller's visible projection crosses into either renderer.
 export function atTime(run,cut){
-  const visible=run.entries.filter(e=>e.start<=cut)
-  const done=new Set(visible.filter(e=>e.end<=cut).map(e=>e.id))
-  return visible.map(({end,value,result,...e})=>{
+  const visible=schedule(run,cut).filter(e=>Number.isFinite(e.start)&&e.start<=cut)
+  const done=new Set(visible.filter(e=>Number.isFinite(e.end)&&e.end<=cut).map(e=>e.id))
+  return visible.map(({end,value,result,timing,riskTiming,...e})=>{
     const ready=done.has(e.id)
-    const missing=e.needs.filter(id=>!done.has(id))
+    const missing=e.id==='gate'?e.missing:e.needs.filter(id=>!done.has(id))
     const output={ref:e.ref,at:end,orderRef:e.orderRef}
-    return {...e,ready,missing,until:ready?end:cut,...(ready?{end,value,result,output}:{})}
+    return {...e,ready,missing,until:ready?end:e.instant?e.start:cut,
+      ...(ready?{end,value,result,output,...(timing?{timing}:{})}:{})}
   })
 }
 
@@ -83,7 +113,7 @@ export function circuit(rows,cycle){
   const nodes=rows.filter(r=>r.cycle===cycle || (cycle===3 && r.id==='t2'))
   const edges=nodes.flatMap(to=>to.needs.flatMap(id=>{
     const from=byId(nodes,id)
-    return from?[{from,to,delivered:!!from.output}]:[]
+    return from?[{from,to,delivered:!!from.output&&!to.missing.includes(id)}]:[]
   }))
   return {nodes,edges}
 }

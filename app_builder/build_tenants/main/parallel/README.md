@@ -1,6 +1,8 @@
 # Run Multiverse subsystem sessions in parallel
 
-**Start with simulation, interaction and visualisation.** These three let a player see a queue grow, follow a delayed batch and discover why it missed its deadline. With two sessions, take simulation and interaction first. With more capacity, start any remaining row independently against the same [recorded example](g7.json). Keep one coordinating conversation for returns.
+**Start with the [time and causality experiment](TIME.md).** Why is a result about exposure at 17:00 missing at the close? What does the controller see at 17:32? All six sessions use the [version 2 cases](g7-v2.json). Keep the original queue as a check on elapsed time. The player follows one object's journey and can pivot to the systems that produced it.
+
+Jim assigns each session. Models and simulation can work from the recorded inputs, as can analysis, interaction, visualisation and platform. Integrate the model, clock and receipt decision first. The guide prepares separate proposals. It grants no acceptance or dispatch.
 
 | Send one session per row | Owns | Existing streams | First result to show |
 |---|---|---|---|
@@ -15,7 +17,7 @@ The [assignment list](lanes.json) gives each capability one owner, source paths,
 
 ## Launch from the repository root
 
-The local work areas include the on-disk candidate, including files absent from Git. A checkout of the current commit alone misses the simulation. Check the board, then copy the printed prompt for each chosen session into a separate client at this repository root. Jim sends the assignment. Nothing starts automatically.
+The local work areas freeze the on-disk inputs. Use the committed baseline for a new checkout and prepare once before issuing prompts. Check the board, then copy the printed prompt for each chosen session into a separate client at this repository root. Jim sends the assignment. Nothing starts automatically.
 
 On this Mac, select the installed Command Line Tools Git in the current shell. The default system wrapper stops at an Xcode licence prompt. On other machines with a working Git and Python, omit the first line.
 
@@ -35,6 +37,12 @@ For a short assignment, copy this line and replace the session name as needed.
 
 > Take the Multiverse simulation Writer assignment in app_builder/build_tenants/main/parallel/README.md. Claim only simulation, work in its private copy, run the checks and return the result to the coordinator.
 
+### If the base changes
+
+Ticket notes are work records. Adding a result to them does not change the frozen inputs. The tool checks the selected governing pages, code, design, tests, examples and kit. When a checked input changes, a started session can still check and hand over its original work. Status, new starts and a join reject drift. Reconcile the change before using a return. A changed mandate always needs re-entry even when its file is outside the watch list.
+
+Once every claimed row has returned, the coordinating Writer can run `python3 "$tool" refresh` from the repository root. This preserves the complete previous board under `.previous-<baseline>/`, including its receipts and local evidence, and prepares new copies. The tool refuses active or invalid rows. A new board grants no automatic carry-forward. Check each return against the new inputs. Before removing local evidence, retain the reviewed paths and exact receipts in an authorised checkpoint or on another disk.
+
 ## Session instructions
 
 1. **Bind the assignment.** Use Jim’s message, this page and your entry in [lanes.json](lanes.json). Follow the root and [Multiverse instructions](../../../AGENTS.md) and installed STDO Work procedure for your actual assignment. Source `. scripts/stdo-env.sh` at the root. Verify `(cd app_builder && stdo status --definition stdo_app_builder.json --verify)` against the [Product Definition](../../../stdo_app_builder.json) and [project frame](../../../specification/REFERENCE_FRAME_BASIS.md). The exact release URI and manifest are in `constitution.stdo.basis`. A copy is part of this main tenant. It has no separate Product definition. Use the client’s model. Start with deterministic checks and use the recommended effort for the difficult design decision. Record any host limit.
@@ -53,7 +61,7 @@ Each directory under `parallel/work/` is a disposable **copy of the inputs** wit
 
 Keep existing files, sibling sessions, dependencies, the shared shell, style sheets, definitions, pins, ticket lanes and Git state untouched. No package install, shared build, desktop automation, live cloud or Builder calls. Use offline MCP interchange for pairing. The sidecar supports any host and a browser fallback. A test client supplies no evidence of an unaided trial.
 
-## One joint example
+## Joint examples
 
 **Can the player explain why batch 4 is late after capacity returns?** The existing [G7 comparison](../../../.ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md) covers one batch. This proposed example adds five arrivals of 1,000 confirmations at one-second intervals. A single pool takes the oldest waiting batch. Changes at an instant precede starts. Running work retains its worker count. The pool loses a worker at 1,000 ms and recovers at 3,000 ms. Late batches stay in the history. No approval or external effect follows.
 
@@ -61,18 +69,18 @@ For this example the extra deadline runs from arrival. The existing service limi
 
 ### Exchange only data
 
-Use the named JSON fields in [g7.json](g7.json). Each public adapter takes one object with `format` and **only** its input fields, and returns `format` with one output field. Use the example’s format string. Reject an unsupported format by throwing or rejecting the call. Leave inputs unchanged. A private implementation can use richer types. Keep adapters independent of another session’s code, host and rendering library.
+The queue in [g7.json](g7.json) remains a version 1 regression. Implement `multiverse.g7-flow/2`. Read [the dated inputs](g7-v2.json) and run `node parallel/check.mjs --examples` to print each full exchange. The variants change the worker recovery, rule, projection and Follow action, inspect the trade at cutoff and remove a required mapping. The test oracle in `parallel/cases.mjs` is off limits to implementations. Use the named fields below. Each public adapter takes one object with `format` and **only** its input fields, and returns `format` with one output field. Use the example’s format string. Reject an unsupported format by throwing or rejecting the call. Leave inputs unchanged. A private implementation can use richer types. Keep adapters independent of another session’s code, host and rendering library.
 
 | Session | Export | Input fields | Output field |
 |---|---|---|---|
 | models | `compile` | scenario | plan |
 | simulation | `simulate` | plan | trace |
-| analysis | `diagnose` | plan, trace | diagnosis |
+| analysis | `diagnose` | plan, trace, visit | diagnosis |
 | interaction | `navigate` | visit, command | nextVisit |
 | visualisation | `project` | trace, diagnosis, nextVisit | scene |
-| platform | `restore` | plan, trace, nextVisit | reopened |
+| platform | `restore` | plan, trace, nextVisit, saved, session | reopened |
 
-Use recorded inputs until a producer returns. Expected outputs belong in tests only. Show at least one variant from your assignment as well. The small adapter check covers the common example. UI behaviour, persistence, privacy and generalisation need their own evidence. For a contract change, send the owner a minimal failing input, expected result, affected consumers and compatibility plan. Keep the old example working while evaluating a new version side by side. No team needs another team’s private imports.
+Use recorded inputs until a producer returns. Expected outputs belong in tests only. Show at least one variant from your assignment as well. The check requires the declared fields and permits additional internal evidence on plans, traces and diagnoses. The scene and reopened state have closed disclosure boundaries. For platform, saved holds a copy of the plan, trace and visit. Reject a difference in any of them. An offer keeps the recipient in place. A local Follow visits the shared batch. Neither grants authority on restart. UI behaviour, persistence, privacy and generalisation need their own evidence. For a contract change, send the owner a minimal failing input, expected result, affected consumers and compatibility plan. Keep the old example working while evaluating a new version side by side. No team needs another team’s private imports.
 
 ### Checks and return
 
@@ -87,12 +95,19 @@ tool="$main/parallel/sessions.py"
   unset STDO_G7_SANDBOX
   cd "$main/parallel/work/$name/build_tenants/main"
   node parallel/check.mjs
+  node --test parallel/*.test.mjs
+  if [ "$name" = platform ]; then
+    node --test tests/replay-boundary.test.ts tests/sidecar.test.ts
+    node parallel/platform.mjs
+  fi
   "$main/node_modules/.bin/tsc" --noEmit
   node --test "tests/continuous-$name.test.ts"
   node parallel/check.mjs "$name"
 )
 python3 "$tool" check "$name"
 ```
+
+The platform check uses the session's own sources and installed dependencies in a disposable directory. It creates its own offline page, runs the private interchange checks over stdio, MCP Apps and the loopback browser fallback, then removes the temporary copy. The in-memory checks need no page or display. The separate conversation-side Show me path depends on host consent (B-008 F3). A successful local Follow does not establish consent for that path.
 
 In `RETURN.md` give the owner, actual start, first runnable result, return time, baseline, scope and effort. List changed paths, exact commands, outcomes, evidence paths, remaining gaps, affected peers and next decision. Label blocked work explicitly. Record any independent review interval separately or say pending. A design-only or blocked result can return without code. Once ready, run `python3 "$tool" handoff "$name"`. Report its digest and return path in the coordinating conversation. Freeze the copy. The tool records byte identities and detects later edits. It cannot judge completion or quality.
 

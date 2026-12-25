@@ -34,6 +34,9 @@ class Sessions(unittest.TestCase):
                 file = self.tenant / source
                 file.parent.mkdir(exist_ok=True, parents=True)
                 file.write_text("example")
+        self.ticket = self.product / ".ai-workspace/tickets/backlog/T-026-example.md"
+        self.ticket.parent.mkdir(parents=True, exist_ok=True)
+        self.ticket.write_text("decision log")
         self.run_tool("prepare")
 
     def invoke(self, *args):
@@ -89,6 +92,37 @@ class Sessions(unittest.TestCase):
         self.run_tool("join", "models", "simulation", failure="No reset")
         (self.work / "models/RETURN.md").write_text("changed")
         self.run_tool("join", "models", failure="changed after return")
+
+    def test_ticket_and_unrelated_page_do_not_invalidate_the_run(self):
+        self.run_tool("start", "analysis", "analyst")
+        self.ticket.write_text("decision log plus a return")
+        (self.product / "specification/unrelated.md").write_text("unrelated")
+        (self.work / "analysis/RETURN.md").write_text("scope unchanged")
+        self.run_tool("handoff", "analysis")
+        self.run_tool("status")
+
+    def test_changed_source_holds_join_but_allows_return_and_replacement(self):
+        self.run_tool("start", "simulation", "runner")
+        (self.tenant / "code/example").write_text("changed")
+        self.run_tool("refresh", failure="active")
+        self.run_tool("start", "analysis", "x", failure="Shared inputs changed")
+        (self.work / "simulation/RETURN.md").write_text("old inputs")
+        self.run_tool("handoff", "simulation")
+        self.run_tool("join", "simulation", failure="Shared inputs changed")
+        self.run_tool("refresh")
+        self.assertIn("prepared", self.run_tool("status"))
+        kept = list(self.work.parent.glob(".previous-*/simulation/RETURN.md"))
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0].read_text(), "old inputs")
+        self.assertEqual((self.work / "simulation" / sessions.TENANT / "code/example").read_text(), "changed")
+
+    def test_absent_shared_source_does_not_erase_a_private_return(self):
+        self.run_tool("start", "models", "planner")
+        (self.tenant / "code/simulation/time.ts").unlink()
+        (self.work / "models/RETURN.md").write_text("original clock")
+        self.run_tool("check", "models")
+        self.run_tool("handoff", "models")
+        self.run_tool("join", "models", failure="Missing reference")
 
     def test_each_capability_has_one_owner(self):
         plan = self.tool.with_name("lanes.json")

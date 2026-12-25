@@ -1,0 +1,36 @@
+{
+  "format": "multiverse.g7-flow/2",
+  "scenario": {
+    "application": "G7.A.1000",
+    "stack": "A.1",
+    "unit": "ms",
+    "arrivals": [0,1000,2000,3000,4000],
+    "workers": [[0,4],[1000,3],[3000,4]],
+    "deadline": 1000,
+    "weights": {"id":"G7.preference@1","owner":"Gas settlement","latency":80,"cost":20},
+    "calendar": {
+      "id":"controller.business-day@1", "day":"2026-03-06", "unit":"utc-minute",
+      "zone":"America/New_York", "deadline":"2026-03-06T17:00-05:00",
+      "readerZone":"Australia/Sydney"
+    },
+    "rule": {
+      "id":"receipt-by-close@1", "policy":"cutoff", "role":"controller",
+      "needs":["G7.PL3","G7.R3"], "mappings":{"pnl":"receipt","risk":"receipt"}
+    },
+    "observations": [
+      {"id":"G7.PL3","clock":"pnl","cause":["G7.trade@2","G7.mark@3"],"actor":"P&L engine","source":"pnl@1",
+        "effective":1309,"occurred":1309,"recorded":1310,"visible":{"controller":1311}},
+      {"id":"G7.R3","clock":"risk","cause":["G7.trade@2","G7.mark@3"],"actor":"Risk engine","source":"risk@1",
+        "effective":1320,"occurred":1321,"recorded":1328,"visible":{"controller":1352}}
+    ]
+  },
+  "visit":{"batch":4,"layer":"capacity","projection":"isometric","role":"controller","asOf":1352},
+  "command":{"type":"projection","value":"top-down"},
+  "session":{"origin":{"owner":"author","batch":4},"recipient":{"owner":"reviewer","batch":2,"camera":[17,29]},"action":"offer"},
+  "second": {
+    "workers":[[0,4],[1000,3],[2000,4]],
+    "rule":{"id":"wait-for-receipts@1","policy":"wait"},
+    "command":{"type":"projection","value":"isometric"},
+    "action":"follow"
+  }
+}

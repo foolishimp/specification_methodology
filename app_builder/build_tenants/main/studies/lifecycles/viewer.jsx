@@ -7,10 +7,10 @@ import {ArrowLeft, ArrowRight, CalendarDays, ChartNoAxesGantt, Check, ChevronDow
 import {cases,build,latest,close,fit,atTime,circuit,clock,dateValue,day,atDate,view,project,zoomAt,ticks,
   lanes,cycles,byId,service} from './model.mjs'
 
-const records=cases.map(build)
+const records=cases.map(item=>({wait:build(item),cutoff:build({...item,policy:'cutoff'})}))
 const icons={trade:ReceiptText,market:Radio,pnl:TrendingUp,risk:ShieldCheck,close:FileCheck2}
 const tone=r=>r.id==='gate'&&!r.instant?'wait':r.lane
-const phase=r=>r.ready?(r.instant?'Event':'Complete'):r.missing.length?'Waiting':'In progress'
+const phase=r=>r.decision==='excluded'?'Excluded':r.ready?(r.instant?'Event':'Complete'):r.missing.length?'Waiting':'In progress'
 const amount=r=>r.ready?r.value:phase(r)
 const duration=r=>r.until-r.start+' min'
 const timeOf=r=>clock(r.start)+(r.instant?'':' – '+(r.ready?clock(r.end):'now'))
@@ -78,7 +78,7 @@ function EventMark({row,range,width,active,choose,linked}){
   const point=row.instant
   const label=row.lane==='market'?row.value:row.label
   const color=tone(row)
-  const text=row.id==='post'?(space>77?'EOD P&L':'EOD'):row.id==='gate'?(row.instant?'Ready':(space<30?'':(row.until-row.start)+'m')):amount(row)
+  const text=row.id==='post'?(space>77?'EOD P&L':'EOD'):row.id==='gate'?(row.decision==='excluded'?'Missed':row.instant?'Ready':(space<30?'':(row.until-row.start)+'m')):amount(row)
   const compact=range.span>1500||width<500
   const fits=space>=Math.max(30,text.length*6.5+8)
   return <button className={'event '+color+(point?' dot':' block')+(active?' chosen':'')+(linked?' linked':'')+
@@ -173,7 +173,7 @@ function Systems({rows,cycle,active,choose,cut,playing}){
     const top=a.y+nh*.67
     // Keep the clock's object below both calculators until it reaches the controller.
     const bend=from.id==='bell'?pad+dx+nw+6:start
-    const port=to.id==='gate'?['p3','r3','bell']:to.needs
+    const port=to.id==='gate'?[...to.needs.filter(id=>id!=='bell'),'bell']:to.needs
     const bottom=b.y+nh/2+(port.indexOf(from.id)-(port.length-1)/2)*24
     const spread=(end-bend)*.51
     const path='M'+start+' '+top+' H'+bend+' C'+(bend+spread)+' '+top+' '+(end-spread)+' '+bottom+' '+(end-6)+' '+bottom
@@ -191,7 +191,7 @@ function Systems({rows,cycle,active,choose,cut,playing}){
   return <>
     <div className="toolbar system-head">
       <span className="flow-title"><GitFork size={17}/>Object flow<span>/</span>{cycles[cycle]}</span>
-      <div className="key"><i/>Delivered <i className="dash"/>Awaiting result</div>
+      <div className="key"><i/>Delivered <i className="dash"/>Awaiting or excluded</div>
     </div>
     <div className="overflow"><div className="graph" ref={map} aria-label="Systems and the objects they exchange">
       <svg width={w} height={h} aria-hidden="true">
@@ -205,7 +205,7 @@ function Systems({rows,cycle,active,choose,cut,playing}){
         })}
       </svg>
       {routes.filter(r=>r.direct).map(({from,to,delivered,x,y,arrival})=>{
-        const label=from.ref+' · '+service(from)+' → '+service(to)+(delivered?' at '+clock(arrival)+' UTC':' · still pending')
+        const label=from.ref+' · '+service(from)+' → '+service(to)+(delivered?' at '+clock(arrival)+' UTC':to.decision==='excluded'?' · excluded at cutoff':' · still pending')
         return <button key={from.id+to.id} className={'parcel '+(delivered?'':'in-flight')} style={{left:x,top:y}}
           title={label} aria-label={label} data-handoff={from.id+'-'+to.id}
           onClick={()=>choose(active===from?to:from,true)}>{from.ref}</button>
@@ -217,7 +217,9 @@ function Systems({rows,cycle,active,choose,cut,playing}){
           aria-label={service(r)+' · '+titleOf(r)}>
           <span className="producer"><Icon row={r}/>{service(r)}</span>
           <span className="emitted"><b>{r.output?.ref??r.orderRef}</b><span>{amount(r)}</span></span>
-          <small>{r.ready?<><Check size={12}/>Output at {clock(r.end)}</>:<><Clock3 size={12}/>Started at {clock(r.start)}</>}</small>
+          <small>{r.decision==='excluded'?<><Flag size={12}/>Cutoff missed at {clock(r.start)}</>:
+            r.ready?<><Check size={12}/>{r.id==='r3'?'Received':'Output'} at {clock(r.end)}</>:
+            <><Clock3 size={12}/>Started at {clock(r.start)}</>}</small>
         </button>
       })}
     </div></div>
@@ -229,7 +231,9 @@ function Inspector({row,rows,mode,choose,pivot,seek}){
   const before=row.needs.map(id=>byId(rows,id)).filter(Boolean)
   const after=rows.filter(r=>r.needs.includes(row.id))
   const waiting=row.missing.map(id=>byId(rows,id)?.label??'unavailable input').join(' and ')
-  const explanation=row.missing.length?'Waiting for '+waiting.toLowerCase()+'. The controller needs both final results before the ledger can start.':
+  const explanation=row.decision==='excluded'?
+    'Receipt by 17:00 was required. Missing at cutoff — '+waiting.toLowerCase()+'. A later receipt cannot reopen this close.':
+    row.missing.length?'Waiting for '+waiting.toLowerCase()+'. The controller needs every required receipt before the ledger can start.':
     row.ready?(row.instant?row.order+' '+row.result:row.result):row.order+' The result is still pending.'
   function links(group,items){
     return <div className="relationships"><div className="small-label">{group}</div>
@@ -248,8 +252,9 @@ function Inspector({row,rows,mode,choose,pivot,seek}){
         {!row.instant&&<><ArrowRight size={12}/>{row.ready?<button title="Inspect at finish" onClick={()=>seek(row.end,row.id)}>{clock(row.end)}</button>:'now'}</>}
         <span>UTC</span><span>·</span>{service(row)}</div>
       <p>{explanation}</p>
+      {row.id==='r3'&&row.timing&&<p>Exposure at {clock(row.timing.effective)} · Computed {clock(row.timing.occurred)} · Recorded {clock(row.timing.recorded)} · Received {clock(row.end)} UTC</p>}
       {mode==='systems'&&row.orderRef&&<div className="order">Order {row.orderRef} <ArrowRight size={12}/>
-        {row.output?'Output '+row.output.ref:'Awaiting '+row.ref}</div>}
+        {row.decision==='excluded'?'No packet issued':row.output?'Output '+row.output.ref:'Awaiting '+row.ref}</div>}
     </div>
     <div className="links">{links('Inputs',before)}{links('Used by',after)}</div>
     <div className="action">
@@ -279,6 +284,7 @@ function Help({dismiss}){
     <div className="event-title"><h2>Explore a trade</h2><IconButton label="Close help" icon={X} onClick={()=>dialog.current.close()}/></div>
     <p>Choose an event or a stretch of work. The timeline shows when it happened. Systems follows the same object through its producers and consumers. The event list gives the same record in text.</p>
     <p><b>As of</b> limits what is known. Click the ruler to change it. Select an input or a destination to follow a link. Back restores the previous visit.</p>
+    <p><b>Close rule</b> changes which receipts qualify. Wait for both lets a late result open the packet. Receipt by 17:00 excludes it from the original close. Select the risk result to see when the controller received it.</p>
     <ul><li>Drag the chart or use ← and → to pan.</li><li>Use + and − to zoom, or pinch on a trackpad. Home fits the day.</li>
       <li>Use [ and ] to step, or Space to play and pause outside a control.</li><li>Use Escape to go back.</li></ul>
     <p>Offline study · All times are UTC. G7 uses the example quantity and eligible fixing. The other trades, work orders, risk and P&L rules and timing are illustrative. No trades are made or posted.</p>
@@ -291,10 +297,10 @@ function pickAt(rows,t,id){
   return rows.reduce((a,b)=>(b.ready?b.end:b.start)>=(a.ready?a.end:a.start)?b:a)
 }
 function App(){
-  const [s,set]=useState({trade:0,cut:latest,id:'gate',cycle:3,mode:'timeline',range:fit})
+  const [s,set]=useState({trade:0,policy:'wait',cut:latest,id:'gate',cycle:3,mode:'timeline',range:fit})
   const [trail,history]=useState([]),[playing,play]=useState(false),[help,show]=useState(false)
   const restore=useRef(null)
-  const {mode,trade,cut,id,cycle,range}=s,run=records[trade],item=cases[trade]
+  const {mode,trade,cut,id,cycle,range}=s,run=records[trade][s.policy],item=cases[trade]
   const rows=atTime(run,cut),active=byId(rows,id)
   const move=update=>set(old=>({...old,range:typeof update==='function'?update(old.range):update}))
   const focus=()=>move(z=>view((active.start+active.until)/2,z.span))
@@ -333,14 +339,14 @@ function App(){
     visit({mode:target,...(target==='timeline'&&hidden?{range:view((active.start+active.until)/2,range.span)}:{})})
   }
   function changeTrade(e){
-    const trade=cases.findIndex(c=>c.id===e.target.value),t=Math.max(cut,records[trade].stops[0])
-    const row=pickAt(atTime(records[trade],t),t,id)
+    const trade=cases.findIndex(c=>c.id===e.target.value),t=Math.max(cut,records[trade][s.policy].stops[0])
+    const row=pickAt(atTime(records[trade][s.policy],t),t,id)
     visit({trade,cut:t,id:row.id,cycle:row.cycle})
   }
   function seek(t,preferred){
     play(false)
     set(old=>{
-      const r=records[old.trade],cut=Math.min(latest,Math.max(r.stops[0],t))
+      const r=records[old.trade][old.policy],cut=Math.min(latest,Math.max(r.stops[0],t))
       const row=pickAt(atTime(r,cut),cut,preferred)
       return {...old,cut,id:row.id,cycle:row.cycle}
     })
@@ -362,7 +368,7 @@ function App(){
     if(!playing)return
     const handle=setTimeout(()=>{
       set(old=>{
-        const run=records[old.trade],next=run.stops.find(t=>t>old.cut)
+        const run=records[old.trade][old.policy],next=run.stops.find(t=>t>old.cut)
         if(next==null)return old
         const cut=Math.min(next,old.cut+4),snapshot=atTime(run,cut)
         const row=pickAt(snapshot,cut,cut===next?null:old.id)
@@ -404,6 +410,16 @@ function App(){
           </div>
         </div>
         <div className="playback">
+          <label className="policy">Close rule
+            <select value={s.policy} onChange={e=>{
+              const policy=e.target.value
+              const row=pickAt(atTime(records[trade][policy],cut),cut,id==='post'?'gate':id)
+              visit({policy,id:row.id,cycle:row.cycle})
+            }}>
+              <option value="wait">Wait for both</option>
+              <option value="cutoff">Receipt by 17:00</option>
+            </select>
+          </label>
           {mode!=='timeline'&&<button className="jump" aria-label="Go to 17:00 close" onClick={()=>seek(close,'gate')}><Flag size={13}/>17:00 close</button>}
           <div className="time"><span>As of</span> {clock(cut)} <span>UTC</span></div>
           <div className="transport">

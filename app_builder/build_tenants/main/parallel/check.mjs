@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {application, bind, theory} from '../code/simulation/stacks/model.ts'
 
+import {checkStacks} from '../code/simulation/stacks/check.mjs'
+import {examples,steps,verify} from './cases.mjs'
+
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
 const fixture = read('g7.json')
 const lanes = read('lanes.json')
@@ -38,33 +41,38 @@ assert.deepEqual(scene, {batch:4,projection:nextVisit.projection,workers:trace[3
   wait:diagnosis.wait[3],lateBy:diagnosis.lateBy[3]})
 assert.deepEqual(reopened, {...nextVisit,playing:false,sharing:false})
 
-// Test one public adapter with recorded inputs, or chain the actual outputs in a joint copy.
-const steps = [
-  ['models', ['scenario'], 'plan'],
-  ['simulation', ['plan'], 'trace'],
-  ['analysis', ['plan','trace'], 'diagnosis'],
-  ['interaction', ['visit','command'], 'nextVisit'],
-  ['visualisation', ['trace','diagnosis','nextVisit'], 'scene'],
-  ['platform', ['plan','trace','nextVisit'], 'reopened']
-]
-assert.deepEqual(Object.keys(lanes).sort(), steps.map(([name]) => name).sort())
-const [target, ...extra] = process.argv.slice(2)
-assert.ok(!extra.length && (!target || target==='together' || Object.hasOwn(lanes,target)), 'Unknown session')
-console.log('G7 example checked against the existing theoretical stack. Batch 4 waits 204 ms and finishes 54 ms late.')
-const values = structuredClone(fixture)
-for (const [name, fields, output] of steps) {
-  if (target!==name && target!=='together') continue
-  const {operation} = lanes[name]
-  const adapter = await import('../code/simulation/continuous/'+name+'/index.ts')
-  const invoke = adapter[operation]
-  assert.equal(typeof invoke, 'function', operation)
-  const input = {format, ...Object.fromEntries(fields.map(key => [key,values[key]]))}
-  const before = structuredClone(input)
-  const actual = await invoke(input)
-  assert.deepEqual(input,before,operation+' changed its inputs')
-  assert.deepEqual(actual,{format,[output]:fixture[output]},operation)
-  await assert.rejects(async () => invoke({...structuredClone(before),format:'unknown'}), undefined,
-    operation+' accepted an unsupported format')
-  values[output] = actual[output]
-  console.log(name+' passed the example and refused an unknown format')
+// Version 1 stays frozen as a regression. New lane returns use version 2.
+assert.deepEqual(Object.keys(lanes).sort(),steps.map(([name])=>name).sort())
+const [target,...extra]=process.argv.slice(2)
+assert.ok(!extra.length&&(!target||['together','--examples'].includes(target)||Object.hasOwn(lanes,target)),
+  'Unknown session')
+checkStacks()
+const [hard,wait,early,unmapped]=examples()
+assert.equal(hard.scene.wait,204)
+assert.equal(hard.scene.lateBy,54)
+assert.equal(hard.diagnosis.close.state,'excluded')
+assert.equal(wait.diagnosis.close.state,'ready')
+assert.equal(wait.diagnosis.close.at,1352)
+assert.deepEqual(wait.trace.observations,hard.trace.observations)
+assert.equal(early.diagnosis.close.state,'waiting')
+assert.equal(early.scene.receipt,undefined)
+assert.equal(unmapped.diagnosis.close.state,'unresolved')
+assert.equal(unmapped.scene.receipt,undefined)
+if(target==='--examples'){
+  console.log(JSON.stringify(examples(),null,2))
+}else{
+  console.log('G7 · batch 4 waits 204 ms and finishes 54 ms late. The alternate queue meets its deadline.')
+  console.log('Risk at 17:00 · received 17:32 in New York, 09:32 next day in Sydney. Excluded at cutoff, admitted after waiting.')
+  const selected={}
+  for(const [name] of steps){
+    if(target!==name&&target!=='together')continue
+    const {operation}=lanes[name]
+    const adapter=await import('../code/simulation/continuous/'+name+'/index.ts')
+    assert.equal(typeof adapter[operation],'function',operation)
+    selected[name]=adapter[operation]
+  }
+  if(target){
+    await verify(selected)
+    console.log(Object.keys(selected).join(', ')+' passed four cases and rejected an unknown format')
+  }
 }

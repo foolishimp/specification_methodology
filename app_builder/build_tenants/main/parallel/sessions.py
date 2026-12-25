@@ -14,15 +14,19 @@ PRODUCT = HERE.parents[2]
 WORK = HERE / "work"
 LANES = json.loads((HERE / "lanes.json").read_text())
 COMMAND = "python3 app_builder/build_tenants/main/parallel/sessions.py"
-KIT = ["g7.json", "lanes.json", "check.mjs"]
+KIT = ["g7.json", "g7-v2.json", "lanes.json", "check.mjs", "cases.mjs", "TIME.md",
+       "time.test.mjs", "cases.test.mjs", "platform.test.mjs", "platform.mjs"]
 COPY = [TENANT / part for part in (
     "code", "tests", "design", "package.json", "package-lock.json", "tsconfig.json",
-    "FLOWS.md", *("parallel/" + x for x in KIT),
+    "FLOWS.md", "studies/lifecycles", *("parallel/" + x for x in KIT),
 )] + [Path("examples")]
 CONTROL = [
-    "stdo_app_builder.json", "AGENTS.md", "README.md", "specification", "contracts/ux",
+    "stdo_app_builder.json", "AGENTS.md", "README.md", "contracts/ux/REVIEW.md",
+    "specification/REFERENCE_FRAME_BASIS.md", "specification/INTENT.md",
+    "specification/GOALS.md", "specification/PRODUCT.md", "specification/WORKSTREAMS.md",
+    *("specification/requirements/" + name + ".md"
+      for name in ("APPLICATION", "COMPOSITION", "DELIVERY", "UX")),
     "build_tenants/main/parallel/README.md", "build_tenants/main/parallel/sessions.py",
-    *sorted(PRODUCT.glob(".ai-workspace/tickets/backlog/T-02[4-7]-*.md")),
 ]
 
 
@@ -53,13 +57,13 @@ def inventory(root, entries):
     return files
 
 
-def validate():
+def validate(source_root):
     numbers = []
     for name, lane in LANES.items():
         require(name.isalpha() and name.islower(), f"Invalid session name {name}")
         numbers.extend(int(label.split()[0]) for label in lane["capabilities"])
         for source in lane["sources"]:
-            require((HERE.parent / source).is_file(), f"Missing reference {source}")
+            require((source_root / source).is_file(), f"Missing reference {source}")
     require(sorted(numbers) == list(range(1, 25)), "Each capability needs exactly one owner")
     require({s for lane in LANES.values() for s in lane["streams"]} == set("ABCDEFGHI"),
             "Check the original workstream mapping")
@@ -93,8 +97,15 @@ def copy_files(source, destination, paths):
         shutil.copy2(source / relative, dest)
 
 
-def prepare():
-    require(not WORK.exists(), f"{WORK} exists. Use status. No reset performed.")
+def prepare(previous=None):
+    if previous is None:
+        require(not WORK.exists(), f"{WORK} exists. Use status. No reset performed.")
+    else:
+        for name in LANES:
+            state, _ = inspect(name, previous)
+            require(not state.startswith("started "), f"{name} still active. Return before refresh.")
+        backup = HERE / (".previous-" + digest(previous))
+        require(not backup.exists(), f"Archive already present at {backup}")
     base = inventory(PRODUCT, COPY)
     controls = inventory(PRODUCT, CONTROL)
     for name in LANES:
@@ -109,7 +120,17 @@ def prepare():
             require(inventory(root, ["."]) == base, f"{name} copy changed during preparation")
         require(inventory(PRODUCT, COPY) == base and inventory(PRODUCT, CONTROL) == controls,
                 "Source changed during preparation")
-        stage.rename(WORK)
+        if previous is None:
+            stage.rename(WORK)
+        else:
+            require(read(WORK / "base.json") == previous, "Board changed during preparation")
+            WORK.rename(backup)
+            try:
+                stage.rename(WORK)
+            except BaseException:
+                backup.rename(WORK)
+                raise
+            print("Previous board retained at", backup)
 
 
 def differences(old, new):
@@ -163,7 +184,7 @@ def prompt(name, base):
     lane = LANES[name]
     print(f"""I assign you the Multiverse {name} session as direct Writer for the local proposal only.
 Use STDO Work with the session instructions in app_builder/build_tenants/main/parallel/README.md
-and the {name} entry of lanes.json. Use the guide's shell setup at the repository root and verify the installed basis.
+and its parallel/TIME.md and {name} entry of lanes.json. Use the guide's shell setup at the repository root and verify the installed basis.
 Set reasoning effort to {lane['effort']}. Work only in {WORK / name}
 on baseline {digest(base)}. Claim with {COMMAND} start {name} {name}-01
 {lane['brief']}
@@ -173,9 +194,10 @@ Keep the shared checkout and peers untouched. No Git writes, desktop automation,
 Builder dispatch or acceptance. Use offline MCP interchange. Report any blocked dependency.""")
 
 
-def main():
+def run():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("refresh")
     actions.add_parser("join").add_argument("names", nargs="+", choices=LANES)
     for action in ("prepare", "status", "prompt", "start", "check", "handoff"):
         cmd = actions.add_parser(action)
@@ -184,15 +206,25 @@ def main():
         if action == "start":
             cmd.add_argument("owner")
     args = parser.parse_args()
-    validate()
+    # Validate the same source a return describes, even after a file has
+    # moved upstream. Joining and new claims still require current sources.
+    returning = args.action in ("check", "handoff")
+    validate(WORK / args.name / TENANT if returning else HERE.parent)
     if args.action == "prepare":
         prepare()
     require(not WORK.is_symlink(), "Unexpected link at work root")
     require((WORK / "base.json").is_file(), "No baseline. Run prepare once.")
     base = read(WORK / "base.json")
+    if args.action == "refresh":
+        prepare(base)
+        base = read(WORK / "base.json")
+    # A receipt describes the original copy even if the coordinator has since
+    # changed an input. Never join stale results onto a different source.
+    if returning:
+        return finish_session(args, base)
     drift = differences(base["files"], inventory(PRODUCT, COPY))
     drift += differences(base["controls"], inventory(PRODUCT, CONTROL))
-    if args.action in ("status", "prepare"):
+    if args.action in ("status", "prepare", "refresh"):
         print("Local baseline", digest(base), base["prepared"])
         failed = False
         for name in LANES:
@@ -202,12 +234,16 @@ def main():
             except (ValueError, OSError, KeyError) as error:
                 print(name, "CHECK", error)
                 failed = True
-        require(not drift, f"Shared inputs changed. Reconcile before reuse: {drift[:6]}")
+        require(not drift, f"Shared inputs changed. Return current work, then refresh and reconcile: {drift[:6]}")
         require(not failed, "Reconcile flagged sessions before relying on them")
         return
-    require(not drift, f"Shared inputs changed. Reconcile before reuse: {drift[:6]}")
+    require(not drift, f"Shared inputs changed. Return current work, then refresh and reconcile: {drift[:6]}")
     if args.action == "join":
         return join(args.names, base)
+    return finish_session(args, base)
+
+
+def finish_session(args, base):
     name = args.name
     state, changes = inspect(name, base)
     if args.action == "check":
@@ -228,6 +264,19 @@ def main():
         record = {"start": read(WORK / f"{name}.start.json"), "returned": stamp(), "changes": changes}
         write_once(WORK / f"{name}.return.json", record)
         print("Writer return recorded", digest(record), "Pending reconciliation and independent review.")
+
+
+def main():
+    # Serialize claims and refresh. No client can claim a board during rotation.
+    lock = HERE / ".coordinating"
+    try:
+        lock.mkdir()
+    except FileExistsError:
+        raise ValueError("Board busy. Retry after the current command finishes.") from None
+    try:
+        run()
+    finally:
+        lock.rmdir()
 
 
 if __name__ == "__main__":

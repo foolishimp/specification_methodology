@@ -73,3 +73,34 @@ test('open axis, anchored zoom and bounded rendering independent of the run',()=
   }
   assert.ok(project(1020,fit)>0 && project(1020,fit)<1)
 })
+
+test('B-007 F7 · removing or adding a prerequisite changes both views and ledger eligibility',()=>{
+  const original=build(cases[0])
+  byId(original.entries,'gate').needs=['bell','p3']
+  assert.equal(byId(atTime(original,1030),'gate').end,1020)
+  assert.equal(byId(atTime(original,1030),'post').start,1020)
+  byId(original.entries,'gate').needs.push('absent')
+  const held=atTime(original,1110)
+  assert.deepEqual(byId(held,'gate').missing,['absent'])
+  assert.equal(byId(held,'gate').ready,false)
+  assert.equal(byId(held,'post'),undefined)
+  const noPnl=atTime(build({...cases[0],needs:['bell','r3'],pnl:null}),1110)
+  assert.equal(byId(noPnl,'gate').ready,true)
+  assert.equal(byId(noPnl,'post'),undefined)
+  for(const risk of [null,undefined,Infinity]){
+    const stalled=build({...cases[0],risk})
+    assert.ok(stalled.stops.every(Number.isFinite))
+    const rows=atTime(stalled,1110)
+    assert.equal(byId(rows,'r3').ready,false)
+    assert.equal(byId(rows,'r3').output,undefined)
+    assert.equal(byId(rows,'gate').ready,false)
+    assert.equal(byId(rows,'post'),undefined)
+  }
+})
+test('a hard close never becomes eligible because of a late receipt',()=>{
+  const rows=atTime(build({...cases[0],policy:'cutoff'}),1110)
+  assert.equal(byId(rows,'r3').ready,true)
+  assert.equal(byId(rows,'gate').decision,'excluded')
+  assert.equal(byId(rows,'post'),undefined)
+  assert.equal(byId(atTime(build({...cases[0],policy:'cutoff',risk:1020}),1020),'gate').ready,true)
+})

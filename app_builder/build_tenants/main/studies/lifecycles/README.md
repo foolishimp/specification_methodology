@@ -11,6 +11,12 @@ Jim asked to explore an open time axis with several business lanes. His follow-u
 
 Open the local HTML and ask **what held up the close for G7?** Try the close time first, then inspect the object in Systems. Step through the handoff, follow an input and return. Repeat for another trade. A useful result would be a trader explaining the delay without reading system names first, then identifying the exact missing object. Scripted checks cannot answer the usability question.
 
+## Compare close rules
+
+Keep G7 selected. At **Latest**, choose **Receipt by 17:00**. Inspect the close in Systems. The same risk result now misses the cutoff. Select risk to see the valuation at 17:00, computation at 17:01, recording at 17:08 and receipt at 17:32 UTC. A later receipt does not revise the original decision. Choose **Wait for both** and the ledger can start at 17:32. At the cutoff neither view discloses the later value.
+
+The [receipt rule](../../code/simulation/time.ts) consumes the gate's declared dependencies. A required result with no receipt leaves the gate unresolved. The separate [shared example](../../parallel/TIME.md) tests calendar mappings with a New York cutoff on a different clock.
+
 ## Design under test
 
 The horizontal axis represents UTC business time. The five lanes are business concerns. A diamond is an event, a span is work and hatching represents time spent waiting. The same clock bounds the timeline, the event list and the systems view. Scrolling is independent of that clock. There are no invented events beyond the short record.
@@ -35,8 +41,8 @@ Open ../../dist/multiverse-lab/lifecycles/index.html directly. The export is sel
 
 ### Result for the modeller
 
-The trial has three synthetic cases. G7 waits for risk, N4 waits for P&L and W2 has both results by 17:00. For G7, the day-end order starts at 17:00, the risk engine produces G7·R3 at 17:32 and the ledger produces G7·EPL at 18:28. A handoff connects an existing output to a consumer. A dashed line names a still-needed result. Follow one and use Back to find the same calculation cycle.
+The trial has three synthetic cases. G7 waits for risk, N4 waits for P&L and W2 has both results by 17:00. For G7, the day-end order starts at 17:00, the controller receives G7·R3 at 17:32 and the ledger produces G7·EPL at 18:28. A handoff connects an existing output to a consumer. A dashed line names a still-needed result. Follow one and use Back to find the same calculation cycle.
 
-The independently changeable parts are the trade example, the as-of projection, the producer/consumer graph, the timeline geometry and their views. For another application we would need a binding from its own evidence to event, order, object revision, effective and observation times, producer and consumer identities. This study assumes instant observation, one UTC day, one subject at a time and fixed topology. It cannot reconstruct late reporting or book-wide aggregation. Commercial trading rules, inferred timings and live systems remain outside the exercise.
+The independently changeable parts are the trade example, the as-of projection, the producer/consumer graph, the timeline geometry and their views. For another application we would need a binding from its own evidence to event, order, object revision, effective and observation times, producer and consumer identities. The study covers one UTC day and one subject. Book-wide aggregation is outside the example. Commercial trading rules, inferred timings and live systems remain outside the exercise.
 
 The local Writer began around 10:25 Adelaide time, first ran the model checks at 10:29 and ran the first browser walkthrough at 10:34. A visual pass found a clock edge obscured by the risk engine. The repaired route bypasses both calculators. Headless Chromium and WebKit checked the pivot, work order and output, cutoff, rewind, selection, Back, date, zoom, case switch, playback and viewport widths. A Chromium axe scan of the three default modes reported no violations for the selected WCAG 2.0 and 2.1 A and AA tags. These checks leave independent evaluation and the trader walkthrough open. Local return to Jim around 10:39 on 25 December 2026. The next decision is whether this pair of views helps explain a real workflow.

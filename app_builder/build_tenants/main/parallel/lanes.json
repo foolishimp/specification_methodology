@@ -4,9 +4,9 @@
     "capabilities": ["09 Clock and scheduler", "10 Entities and flows", "11 Resources", "12 Behaviour and decisions", "13 Scenarios and environment"],
     "streams": ["H"],
     "operation": "simulate",
-    "brief": "Advance a bounded queue in logical time. Compare a healthy pool with a lost and restored worker. Make step and uninterrupted playback agree. Emit facts with stable identities. Leave the verdict to analysis.",
-    "probe": "At 3000 ms the third batch still holds three workers. The fourth waits 204 ms. No arrivals are lost. Change the recovery time and replay from the same prefix.",
-    "sources": ["design/PLAY.md", "code/simulation/schedule.ts", "code/simulation/stacks/capacity.ts", "tests/stacks.test.ts"],
+    "brief": "Advance a bounded queue in logical time. Compare a healthy pool with a lost and restored worker. Make step and uninterrupted playback agree. Emit facts with stable identities. Leave the verdict to analysis. Emit causes and distinct effective, occurrence, recording and role receipt times.",
+    "probe": "At 3000 ms the third batch still holds three workers. The fourth waits 204 ms. No arrivals are lost. Change the recovery time and replay from the same prefix. Replay G7.R3 at 17:00, recorded 17:08 and received 17:32. Never infer a dependency from equal timestamps.",
+    "sources": ["design/PLAY.md", "code/simulation/schedule.ts", "code/simulation/stacks/capacity.ts", "tests/stacks.test.ts", "parallel/TIME.md", "code/simulation/time.ts"],
     "effort": "high for ordering, conservation and replay"
   },
   "interaction": {
@@ -14,9 +14,9 @@
     "capabilities": ["14 Canvas and spatial layout", "15 Camera and semantic zoom", "16 Selection and commands"],
     "streams": ["B", "A"],
     "operation": "navigate",
-    "brief": "Own input, camera and focus. Zoom from application to run, composition with weights, and model rule. Preserve the selected batch across projections. Emit commands separately from changes of viewpoint.",
-    "probe": "Select batch 4, follow its calculation by keyboard, switch projection and go Back. Recover the same focus, camera and paused event without advancing the run.",
-    "sources": ["design/PLAY.md", "code/canvas.ts", "code/simulation/ui/Controls.tsx", "code/simulation/ui/StackTrace.tsx"],
+    "brief": "Own input, camera and focus. Zoom from application to run, composition with weights, and model rule. Preserve the selected batch across projections. Emit commands separately from changes of viewpoint. Pivot between the lifecycle timeline and systems without moving the observation cutoff.",
+    "probe": "Select batch 4, follow its calculation by keyboard, switch projection and go Back. Recover the same focus, camera and paused event without advancing the run. Keep the trade, selection and role across a rescaled time axis.",
+    "sources": ["design/PLAY.md", "code/canvas.ts", "code/simulation/ui/Controls.tsx", "code/simulation/ui/StackTrace.tsx", "parallel/TIME.md", "code/simulation/time.ts", "studies/lifecycles/model.mjs", "studies/lifecycles/viewer.jsx"],
     "effort": "high for spatial continuity and keyboard navigation"
   },
   "visualisation": {
@@ -24,9 +24,9 @@
     "capabilities": ["17 Rendering and animation", "18 Layers and overlays"],
     "streams": ["B"],
     "operation": "project",
-    "brief": "Present one scene in top-down and isometric views. Make input, queue, worker utilisation and late deliveries visible at a glance. Render the supplied camera and selection. Keep time and controls outside the renderer.",
-    "probe": "Show why batch 4 is late on a recovered pool. Retain its ID and text cue with motion disabled, colour removed and the layer toggled. Changing projection never reruns work.",
-    "sources": ["design/PLAY.md", "code/simulation/ui/StackBoard.tsx", "code/simulation/ui/TopDown.tsx", "code/simulation/ui/play.css"],
+    "brief": "Present one scene in top-down and isometric views. Make input, queue, worker utilisation and late deliveries visible at a glance. Render the supplied camera and selection. Keep time and controls outside the renderer. Project one lifecycle into business lanes and producers with a common selection.",
+    "probe": "Show why batch 4 is late on a recovered pool. Retain its ID and text cue with motion disabled, colour removed and the layer toggled. Changing projection never reruns work. Withhold risk before receipt. Show New York and Sydney business dates for the same instant.",
+    "sources": ["design/PLAY.md", "code/simulation/ui/StackBoard.tsx", "code/simulation/ui/TopDown.tsx", "code/simulation/ui/play.css", "parallel/TIME.md", "code/simulation/time.ts", "studies/lifecycles/model.mjs", "studies/lifecycles/viewer.jsx"],
     "effort": "high for readable layers and accessible equivalents"
   },
   "models": {
@@ -34,9 +34,9 @@
     "capabilities": ["01 World model registry", "02 World model editor", "03 Composition", "04 Evidence and induction", "05 Application composition", "06 Requirements and weights", "07 Computational calculus", "08 Realisation"],
     "streams": ["C", "D", "E", "F", "G"],
     "operation": "compile",
-    "brief": "Bind the G7 application, rule and theoretical stack to an explicit plan. Keep evidence, hard limits and preferences distinct. Reuse the existing capacity calculation. Return enough provenance to drill back to the rule.",
-    "probe": "Refuse a mismatched unit or revision. An unknown price stays unknown. Reverse the preferences without changing the workload. Never label a hypothetical stack as observed.",
-    "sources": ["design/PLAY.md", "code/world-core.ts", "code/simulation/stacks/model.ts", "code/simulation/stacks/weights.ts"],
+    "brief": "Bind the G7 application, rule and theoretical stack to an explicit plan. Keep evidence, hard limits and preferences distinct. Reuse the existing capacity calculation. Return enough provenance to drill back to the rule. Name each category clock, the receipt mapping and the dated business calendar.",
+    "probe": "Refuse a mismatched unit or revision. An unknown price stays unknown. Reverse the preferences without changing the workload. Never label a hypothetical stack as observed. Bind both the hard close and wait rule to the same valuation revision.",
+    "sources": ["design/PLAY.md", "code/world-core.ts", "code/simulation/stacks/model.ts", "code/simulation/stacks/weights.ts", "parallel/TIME.md", "code/simulation/time.ts"],
     "effort": "high for bindings and evidence boundaries"
   },
   "analysis": {
@@ -44,9 +44,9 @@
     "capabilities": ["19 Metrics and telemetry", "20 Diagnostics and causality", "21 Experiments and comparison"],
     "streams": ["H", "E", "G"],
     "operation": "diagnose",
-    "brief": "Read recorded facts. Attribute each missed deadline to service or waiting and trace back to the first divergence. Apply the supplied limits before preferences. Preserve the original trace.",
-    "probe": "Batch 4 has 850 ms of service and still finishes 54 ms late. Explain the earlier worker loss and subsequent wait. Changing a weight cannot make an ineligible run pass.",
-    "sources": ["design/PLAY.md", "code/simulation/diagnostics.ts", "code/simulation/stacks/weights.ts", "tests/stacks.test.ts"],
+    "brief": "Read recorded facts. Attribute each missed deadline to service or waiting and trace back to the first divergence. Apply the supplied limits before preferences. Preserve the original trace. Evaluate the declared close dependencies on the controller’s calendar.",
+    "probe": "Batch 4 has 850 ms of service and still finishes 54 ms late. Explain the earlier worker loss and subsequent wait. Changing a weight cannot make an ineligible run pass. With the same exposure, hard close excludes risk and waiting admits it at 17:32. A missing mapping stays unresolved.",
+    "sources": ["design/PLAY.md", "code/simulation/diagnostics.ts", "code/simulation/stacks/weights.ts", "tests/stacks.test.ts", "parallel/TIME.md", "code/simulation/time.ts"],
     "effort": "high for separating evidence, causes and preferences"
   },
   "platform": {
@@ -54,9 +54,9 @@
     "capabilities": ["22 Persistence and event history", "23 Assistant and host interchange", "24 Build and feedback"],
     "streams": ["A", "I"],
     "operation": "restore",
-    "brief": "Reopen the exact private run paused with its local visit. Keep an explicit shared origin separate from personal navigation. Use host-independent offline MCP interchange and keep build feedback read-only.",
-    "probe": "Refuse a changed history or incompatible plan. On reconnect restore no share or authority. Another person's camera stays private. Only explicit Follow moves the recipient.",
-    "sources": ["design/MCP.md", "code/simulation/replay.ts", "code/executive/sidecar/interchange.ts", "tests/private-interchange.mjs"],
+    "brief": "Reopen the exact private run paused with its local visit. Keep an explicit shared origin separate from personal navigation. Use host-independent offline MCP interchange and keep build feedback read-only. Check the private copy with the in-memory broker and disposable MCP build.",
+    "probe": "Refuse a changed history or incompatible plan. On reconnect restore no share or authority. Another person's camera stays private. In the private visit example only Follow moves the recipient. The visit example covers offers and local Follow. Treat the separate host Show me path as an open consent question.",
+    "sources": ["design/MCP.md", "code/simulation/replay.ts", "tests/private-interchange.mjs", "parallel/TIME.md", "code/simulation/time.ts", "code/executive/sidecar/server.mjs", "code/executive/sidecar/protocol.ts", "parallel/platform.test.mjs", "parallel/platform.mjs"],
     "effort": "high for recovery, history integrity and privacy"
   }
 }
