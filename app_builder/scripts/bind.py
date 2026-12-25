@@ -9,6 +9,7 @@ Compare both with the receipt before reconciling any remaining path.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -18,6 +19,13 @@ HERE = Path(__file__).resolve().parents[1]
 PIN = HERE / ".stdo-sdlc.local"
 RECEIPT = Path(".agents/stdo-skills.receipt.json")
 CONFIG = "stdo-skills/CONFIG.json"
+METHOD_SHA = "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4"
+SKILLS_SHA = "cc1fc85dc1a6428db9957af474a3dfce16da07aa162353662a6f833b3ee4939a"
+CONTEXT_SHA = "82d49686c5e23fff06de23c04fef695cd55c1ada292e41d7f4864c71378b7d24"
+BUILDER = {
+    "version": "3.3.3-dev.w52b.g771c83dda8",
+    "manifest_sha256": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
+}
 
 
 def run(*args):
@@ -97,29 +105,34 @@ def refresh(backup, manage, options):
 
 
 def installation(prefix):
-    """Check the direct Skills stack and separate Builder without starting a run."""
+    """Verify the selected release and, when configured, the standalone Builder."""
     definition = HERE / "stdo_app_builder.json"
     profile = json.loads((HERE / ".stdo-sdlc.json").read_text())
     if profile != {"profile": "direct", "host": "codex", "definition": definition.name}:
         raise SystemExit("Expected the direct Multiverse profile.")
-    stack = json.loads(run(prefix / "bin/stdo-sdlc", "doctor"))
-    manager = prefix / "bin/stdo"
-    method = json.loads(run(manager, "status", "--definition", definition, "--verify"))
-    if (stack["status"] != "verified" or not method["installed"] or not method["valid"]
-            or method["failures"] or method["manifest_sha256"] != stack["manifest"]
-            or stack["manifest"] != "14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383"
-            or stack["inventory_sha256"] != "291267f89160b36b85bb4da616bea3179e3b81c4a58839a48f262f41a431dbf1"
-            or stack["builder"] != "3.3.3-dev.w52b.g771c83dda8"):
-        raise SystemExit("Use the full W52P installation with the published Method.")
+    method = json.loads(run(prefix / "bin/stdo", "status", "--definition", definition, "--verify"))
+    if (not method["installed"] or not method["valid"] or method["failures"]
+            or method["manifest_sha256"] != METHOD_SHA
+            or method["basis"] != "stdo://releases/v3.3.5/"
+            or Path(method["path"]) != prefix / "store/releases/v3.3.5"
+            or sha(prefix / "products/stdo_skills/INVENTORY.json") != SKILLS_SHA
+            or sha(prefix / "products/purpose_context/PUBLIC_MANIFEST.json") != CONTEXT_SHA):
+        raise SystemExit("Expected the published STDO 3.3.5 installation and companions.")
+    if os.environ.get("STDO_BUILDER_PREFIX"):
+        inspect_builder(Path(os.environ["STDO_BUILDER_PREFIX"]).resolve(strict=True), prefix)
+    return method
+
+
+def inspect_builder(standalone, prefix):
+    """Check Multiverse's separately pinned Builder without starting a run."""
     settings = json.loads((HERE / ".stdo-builder/settings.json").read_text())
     release = settings["builder"]
-    standalone = prefix.parent / "standalone"
     builder = standalone / "bin/stdo-builder"
-    package = standalone / "lib/stdo-builder" / ("stdo-builder-" + stack["builder"])
+    package = standalone / "lib/stdo-builder" / ("stdo-builder-" + BUILDER["version"])
     manifest = package / "manifest.json"
     if (standalone.resolve() == prefix or settings.get("requireMethodSections") is not True
-            or settings["definition"] != definition.name
-            or release != json.loads((prefix / "sdlc.json").read_text())["builder_identity"]
+            or settings["definition"] != "stdo_app_builder.json"
+            or release != BUILDER
             or sha(manifest) != release["manifest_sha256"]
             or run(builder, "--version").strip() != "stdo-builder v" + release["version"]):
         raise SystemExit("Expected the separate recorded Builder with required Method readings.")
@@ -129,32 +142,46 @@ def installation(prefix):
             if member.is_symlink() or sha(member) != item["sha256"]:
                 raise SystemExit(f"Standalone Builder differs at {member}.")
     run(builder, "registry", HERE)
-    return stack, method
+
+
+def verify_checkout(prefix):
+    """Check the local receipt and derive the expected one from the release."""
+    receipt = HERE / RECEIPT
+    digest = PIN.read_text().strip()
+    snapshot(HERE, json.loads(receipt.read_text()), digest)
+    run(prefix / "bin/setup-project", "plan", HERE / "stdo_app_builder.json", "codex")
+    return {"status": "verified", "manifest": METHOD_SHA, "receipt_sha256": digest}
 
 
 def bind(prefix, backup=None):
-    stack, method = installation(prefix)
-    doctor = prefix / "bin/stdo-sdlc"
+    method = installation(prefix)
     manager = prefix / "bin/stdo"
     definition = HERE / "stdo_app_builder.json"
     if PIN.exists() or PIN.is_symlink():
         if backup is None or json.loads((HERE / ".agents" / CONFIG).read_text())[
                 "native_method"]["definition_sha256"] == sha(definition):
-            print(run(doctor, "doctor", HERE), end="")
+            print(json.dumps(verify_checkout(prefix)))
             return
     elif backup is not None:
         raise SystemExit("No previous receipt pin. Bind a fresh checkout without --refresh.")
-    python = prefix / "manager/bin/python"
+    elif (HERE / RECEIPT).is_file() and not (HERE / RECEIPT).is_symlink():
+        # setup-project may already have installed the exact release in this checkout.
+        run(prefix / "bin/setup-project", "plan", definition, "codex")
+        with PIN.open("x") as out:
+            out.write(sha(HERE / RECEIPT) + "\n")
+        print(json.dumps(verify_checkout(prefix)))
+        return
+    python = "python3.13"
     skills = prefix / "products/stdo_skills"
     manage = [python, "-I", "-B", skills / "scripts/manage_skills.py"]
     options = ["--package", skills, "--host", "codex",
                "--definition", definition, "--method-root", method["path"],
-               "--stdo", manager, "--python", python,
+               "--stdo", manager,
                "--purpose-context", prefix / "products/purpose_context"]
     if backup is not None:
         refresh(backup, manage, options)
     plan = json.loads(run(*manage, "plan", "--workspace", HERE, *options))
-    if plan["package_sha256"] != stack["skills_inventory_sha256"]:
+    if plan["package_sha256"] != SKILLS_SHA:
         raise SystemExit("Unexpected Skills package.")
     ignored(plan["roots"])
     installed = json.loads(run(*manage, "install", "--workspace", HERE, *options))
@@ -165,7 +192,7 @@ def bind(prefix, backup=None):
         "--receipt-sha256", digest)
     with PIN.open("x") as out:
         out.write(digest + "\n")
-    print(run(doctor, "doctor", HERE), end="")
+    print(json.dumps(verify_checkout(prefix)))
 
 
 if __name__ == "__main__":

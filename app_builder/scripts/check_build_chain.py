@@ -8,8 +8,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = "stdo://releases/v3.3.3/"
-METHOD_SHA = "14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383"
+METHOD = "stdo://releases/v3.3.5/"
+METHOD_SHA = "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4"
 BUILDER = "3.3.3-dev.w52b.g771c83dda8"
 BUILDER_SHA = "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5"
 SECTIONS = {"State transitions", "Effect membrane", "Continuation and replay"}
@@ -93,7 +93,7 @@ def definition():
     basis = json.loads(data)["constitution"]["stdo"]["basis"]
     check(basis == {"uri": METHOD, "manifest_sha256": METHOD_SHA},
           f"Method binding differs, expected {METHOD} with the observed manifest")
-    check(sha256(data).hexdigest() == "bd8a0bfe115f0269e273fec262aec32761345eb3e59937258c22d9190e383bd6",
+    check(sha256(data).hexdigest() == "be92e04ba9ec37a0b31d93a524440e6b0ec84f5a4e96791166a37f25746898a9",
           "Product Definition differs from the observed working copy")
     return "observed Method binding"
 
@@ -138,7 +138,7 @@ def example():
 
 
 def method():
-    root = configured("STDO_STORE") / "releases/v3.3.3"
+    root = configured("STDO_STORE") / "releases/v3.3.5"
     manifest = json.loads(exact(root, "manifest.json", METHOD_SHA))
     headings = {
         "UX.md": SECTIONS | {"Product truth and admitted carriers", "Msg-replay proof",
@@ -159,7 +159,7 @@ def method():
     plugin = manifest["auxiliary"]["plugin"]
     reader, = [m for m in plugin["members"] if m["path"] == "scripts/read_basis.py"]
     exact(root / plugin["installed_root"], reader["path"], reader["sha256"])
-    return "Method 3.3.3 manifest, UX, TICKETS, ACTIVATION, both templates, 15 cited headings and installed reader"
+    return "Method 3.3.5 manifest, UX, TICKETS, ACTIVATION, both templates, 15 cited headings and installed reader"
 
 
 def builder():

@@ -22,13 +22,10 @@ def result(*args):
 
 
 def check(prefix):
-    verify = run_path(str(HERE / "scripts/bind.py"))["installation"]
-    _, basis = verify(prefix)
-    doctor = result(prefix / "bin/stdo-sdlc", "doctor", HERE)
+    binding = run_path(str(HERE / "scripts/bind.py"))
+    basis = binding["installation"](prefix)
+    binding["verify_checkout"](prefix)
     manager = prefix / "bin/stdo"
-    if not (basis["valid"] and basis["installed"] and not basis["failures"]
-            and doctor["manifest"] == basis["manifest_sha256"]):
-        raise SystemExit("The selected basis did not verify.")
     graph = json.loads((HERE / ".stdo-builder/graph.json").read_text())
     nodes = {n["name"]: n for n in graph["nodes"]}
     cases = nodes["ux-contract"]
@@ -64,7 +61,7 @@ def check(prefix):
         for heading in sorted(headings):
             response = result(sys.executable, "-IB", reader, "read", "--stdo", manager,
                               "--definition", DEFINITION, "--member", member, "--heading", heading)
-            if (response["status"] != "checked" or response["manifest_sha256"] != doctor["manifest"]
+            if (response["status"] != "checked" or response["manifest_sha256"] != basis["manifest_sha256"]
                     or [s["heading"] for s in response["sections"] if s["text"]] != [heading]):
                 raise SystemExit(f"Unresolved Method route {member} / {heading}")
         print(f"{member} — {len(headings)} sections verified")

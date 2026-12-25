@@ -128,30 +128,36 @@ To pick up the current PoC, start with the [Multiverse handoff](.ai-workspace/ti
 
 The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. Leave `STDO_G7_SANDBOX` unset. The old bridge experiment requires its original private preview and test target.
 
-From `app_builder/`, use `. ../scripts/stdo-env.sh` if the parent checkout provides it. Otherwise set `STDO_333_ROOT` to the absolute path containing the verified W52P installation in `prefix/` and W52B in `standalone/` and run this block.
+From `app_builder/`, load the [checkout tools](../README.md#use-the-private-development-installation).
+STDO 3.3.5 supports direct work with either Codex or Claude. To check both
+installations, run the following commands.
 
 ```sh
-export STDO_PREFIX="${STDO_333_ROOT:?select the private installation}/prefix"
-export STDO_BUILDER_PREFIX="$STDO_333_ROOT/standalone"
-export STDO_STORE="$STDO_PREFIX/store" STDO_STATE="$STDO_PREFIX/state"
-export PATH="$STDO_BUILDER_PREFIX/bin:$STDO_PREFIX/bin:$PATH"
-```
-
-With either setup, use a named branch to bind a fresh checkout or verify an existing binding. The direct Skills receipt belongs to this checkout. The separate standalone Builder reads the project’s graph, registry and role choices. These commands stop at inspection.
-
-```sh
-python3 -B scripts/bind.py "$STDO_PREFIX"
+. ../scripts/stdo-env.sh
 stdo status --definition stdo_app_builder.json --verify
-stdo-sdlc doctor .
-stdo check-references --definition stdo_app_builder.json
-python3 -B scripts/check_frames.py "$STDO_PREFIX"
-stdo-builder registry .
-stdo-builder show .
+setup-project plan stdo_app_builder.json both
 ```
 
-If a changed definition makes an existing receipt stale, use `python3 -B scripts/bind.py "$STDO_PREFIX" --refresh /absolute/new/private-backup-dir`. Choose an absent directory outside Git with an existing parent.
+For a new checkout, review the plan, run `setup-project install stdo_app_builder.json both`
+and start a fresh client here. The checkout helper verifies and pins the direct
+Codex receipt locally. If `STDO_BUILDER_PREFIX` is set, the helper also checks
+the separately recorded standalone Builder and reads its registry.
 
-The refresh applies only within the same installation. Preserve any older binding and use a fresh checkout for a different installation. The protected Hello profile cannot run this custom graph.
+```sh
+python3.13 -B scripts/bind.py "$STDO_PREFIX"
+stdo check-references --definition stdo_app_builder.json
+python3.13 -B scripts/check_frames.py "$STDO_PREFIX"
+```
+
+For optional graph inspection with the pinned standalone Builder, use
+`stdo-builder registry .` and `stdo-builder show .`. Keep the protected Hello
+profile and the old bridge separate.
+
+If only the definition digest changed, `python3.13 -B scripts/bind.py "$STDO_PREFIX" --refresh /absolute/new/private-backup-dir`
+backs up and refreshes the Codex binding within the same installation.
+Choose a new directory outside Git under an existing parent. Verify both hosts
+again after a change. For a different installation, preserve the old receipts
+and use the [migration guide](https://github.com/foolishimp/specification_methodology/blob/stdo_skills/v3.3.5/releases/3.3.5/MIGRATION.md).
 
 Use a dedicated clean checkout of the parent repository for any separately authorised Builder run. Builder switches branches and records commits. Triage the independent QA reports before dispatch. The [pending owner decision](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) belongs to its original isolated checkout.
 
