@@ -1,3 +1,5 @@
+import {Lab} from '../../simulation/ui/Lab.tsx'
+import {Launcher as PlayLauncher} from '../../simulation/ui/Launcher.tsx'
 import {createContext,useContext,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react'
 import {Projects} from '../../projects/Projects.tsx'
 import type {Panel} from '../../projects/host.ts'
@@ -7,7 +9,9 @@ import {ArrowLeft,ArrowRight,BookOpen,FileCheck2,FolderOpen,Link2,Orbit,Share2,U
 import {currentPacket,selectReview} from '../history.ts'
 import {activeHistory} from '../project.ts'
 import type {Verified} from './launcher.ts'
+import {ProjectViews,ViewButton} from './ProjectViews.tsx'
 import {usePrivatePlace} from './PrivatePlace.tsx'
+import {LocalSimulation} from '../../simulation/ui/LocalSimulation.tsx'
 import {ReviewView} from '../ui/ReviewView.tsx'
 import {identity} from '../trace/Records.tsx'
 import type {TraceAccessory} from '../trace/TraceDialog.tsx'
@@ -70,7 +74,10 @@ function Disconnect(){
     onClick={session.disconnect}><Unplug/><span>Disconnect</span></button>:null
 }
 
-const ShareBar:TraceAccessory=({trace,locked})=><Controls selected={point(trace)} locked={locked}/>
+const ShareBar:TraceAccessory=({trace,locked})=><div className="sc-rail">
+  <ViewButton trace={trace} locked={locked}/>
+  <Controls selected={point(trace)} locked={locked}/>
+</div>
 
 function Controls({selected,locked,sha}:{selected:Point|null,locked:boolean,sha?:string}){
 
@@ -112,18 +119,19 @@ function Canvas({project}:{project:Verified}){
   const w=project.workspace
   const {session,connected,notice}=useSession()
   const desk=useDesk()
-  const {bar,personal}=usePrivatePlace(project,ShareBar,session.withdraw)
+  const {bar,personal,bookmarks,plain}=usePrivatePlace(project,ShareBar,session.withdraw)
   const [history,select]=useState(()=>activeHistory(w)!)
   const packet=currentPacket(history)
   function change(next:typeof history){
     session.withdraw()
     select(next)
   }
-  return <>
+  return <div data-trace-background={plain?'plain':'terrain'}>
     <header className="sc-project">
       <div><Orbit/><strong>{w.name}</strong></div>
       <button className="sc-end" aria-label="Manage project" disabled={!!desk.job}
         onClick={()=>runtime.send({type:'manage'})}><FolderOpen/>Project</button>
+      {bookmarks}
       <select aria-label="Application" value={packet.review.brief.id}
         onChange={e=>change(w.applications.find(h=>h.reviews[0].brief.id===e.target.value)!)}>
         {w.applications.map(h=>{
@@ -145,9 +153,11 @@ function Canvas({project}:{project:Verified}){
     </div>
     {desk.error&&!desk.managing&&<div className="sc-status" role="alert">{desk.error}</div>}
     {desk.managing&&<ManageProject desk={desk} connected={connected}/>}
-    {bar}
-    <ReviewView packet={packet} sidecar={{step:history.step,accessory:ShareBar,close:session.withdraw,personal}}/>
-  </>
+    <ProjectViews project={project}>
+      {bar}
+      <ReviewView simulation={<LocalSimulation review={packet.review}/>} packet={packet} sidecar={{step:history.step,accessory:ShareBar,close:session.withdraw,personal}}/>
+    </ProjectViews>
+  </div>
 }
 
 function ProjectConnection({s}:Panel){
@@ -185,7 +195,11 @@ function Launcher(){
       <p>{desk.key?'Choose a model project and connect on its canvas, or open an application project here to pair. Only shared selections and their evidence reach the assistant.':
         'Open an application project to review its revisions and trace the evidence. Ask for a private link to pair.'}</p>
     </div>
-    <div className="sc-choices"><ProjectChoice desk={desk}/></div>
+    <div className="sc-choices">
+      <ProjectChoice desk={desk}/>
+      <PlayLauncher label="Play examples" className="sc-alternative" disabled={!!desk.job}
+        render={close=><Lab close={close}/>}/>
+    </div>
   </section>
 }
 

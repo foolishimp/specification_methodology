@@ -7,7 +7,7 @@ import {key,type Ref} from '../../projects/model.ts'
 import type {Review} from '../review.ts'
 import {begin,choices,openPlace,savePlace,update,type Action,type Choice,type Trace,type Display,type Visit} from './trace.ts'
 import {Comparison,describe,Evidence,identity,LinkList,relation} from './Records.tsx'
-import {TraceScene} from './TraceScene.tsx'
+import {sceneLinks,TraceScene} from './TraceScene.tsx'
 import {LogButton,type NavigationLog} from './NavigationLog.tsx'
 
 export type TraceAccessory=React.ComponentType<{trace:Trace,locked:boolean}>
@@ -101,11 +101,7 @@ export function TraceDialog(props:Props){
   const pinned=selected&&kept.some(r=>key(r)===key(selected))
   const paused=t.cursor<t.events.length
   const locked=paused||!!flight
-  // Draw cited evidence first, then descriptive routes and their backlinks.
-  const links=useMemo(()=>{
-    const priority=(c:Choice)=>c.direction==='in'?2:c.kind==='relation'?1:0
-    return choices(t).sort((a,b)=>priority(a)-priority(b))
-  },[review,selected,t.project.members])
+  const links=useMemo(()=>sceneLinks(t),[review,selected,t.project.members])
   useLayoutEffect(()=>{
     const el=dialog.current!
     el.showModal()

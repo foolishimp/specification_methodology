@@ -2,6 +2,42 @@
 
 This is the Multiverse working implementation under the [main design](../design/DESIGN.md#design). From the tenant root, use Node 22.18 or later, `npm ci`, `npm run build` and `npm start`. Open [the local workspace](http://127.0.0.1:4184/). Leave `STDO_G7_SANDBOX` unset for disconnected use. [preview.mjs](preview.mjs) builds and serves the page. [browser.tsx](browser.tsx) starts the workspace. The separate [tests](../tests/README.md#tests) exercise the candidate.
 
+## Open the offline walkthrough
+
+[Multiverse Play](simulation/WALKTHROUGH.md) starts with the player and all three local scenarios. The [package command](../tests/README.md#package-the-player) creates a fresh directory. Open its `index.html` to play. **Projects** pauses the game and offers the workspace and any included Builder review in separate tabs. **Open run** reads an experiment in the current scenario.
+
+Each camera shows a marker for the last visible event. Narrow screens and zoomed views also show its route below the floor. A blocked event stays at its station. The same ordered evidence is available with reduced motion. Reopening or changing camera sends no new event.
+
+## Play the Builder decision
+
+For parallel development use the [standalone modules](simulation/modules/README.md) and [independent build checks](../tests/README.md#build-one-simulation-capability). The [replay code](simulation/replay.ts) imports the contract only. The [application adapter](simulation/history.ts) supplies installed runner defaults. The player and host use the same rules.
+
+Run `npm run build` and open `dist/play.html` directly. With `npm start`, use [Play](http://127.0.0.1:4184/play.html). Select **Isometric** or **Top down** on the canvas. [Open the floor plan directly](http://127.0.0.1:4184/play.html#top-down) while the server is running. The camera stays local and preserves the selected station, zoom, overlay and playback.
+
+Choose **Run**, **Withhold answer**, **Fork at decision**, **Accept in simulation**, then **Run**. Compare the two outcomes from tick 3. Rewind to inspect a cause. Select a station to see its rules or Shift-select several stations to inspect in order. **Save run** and **Open run** preserve the two tracks locally and resume paused.
+
+The [scenario](simulation/builder.ts) retains the one-slot assumption from the inducted Builder review. In that verified revision, **Play simulation** opens the same experiment in memory. Closing the panel clears that trial. **Play** continues to replay visits. The [headless example](simulation/example.mjs) and [checks](../tests/README.md#simulation-checks) work without a browser. See the [capability boundaries](../design/PLAY.md#boundaries).
+
+Select **Trace B** to pause and inspect the wait. Choose **Slot input** and try one slot, two or an unknown limit. Follow **Capacity rule**, **Owner decision** and **Method authority**. **Back one source** follows your inspection history. **Return to run** or Escape restores focus without advancing the clock. The [evidence](../design/PLAY.md#trace-b-to-the-source) distinguishes W52B function observations, assumptions, Builder requirements and the STDO 3.3.5 Method.
+
+Use **Change setup** for [a fresh trial](../design/PLAY.md#set-up-a-builder-experiment). Change the slot count or the maximum number of events. Compare the settings and the first difference you can observe. Save the experiment before **Return to starting setup** if you want to keep the copy. In the review or sidecar, trials stay local and end when you close the player.
+
+In the standalone player, open **Runner versions** to try another installed revision in a copy. The [copy check](simulation/upgrade.ts) replays each timeline before switching. Save the copy separately or return to the exact starting run. Change the unit to **Starts per hour** to see which consumers need a new plan.
+
+## Reconstruct Shipment 42
+
+Select **Oil delivery** in the player or open [Shipment 42](http://127.0.0.1:4184/play.html#oil) on the local server. Use `#oil-top-down` for its floor plan. Choose **Run** to pause at 18:00, compare **Operator** and **Reviewer**, then step through the later evidence. Try all three deal terms and the missing term. **Try earlier entry** forks at 17:57. A new simulated decision needs an available and authorised reviewer. Switch scenarios to pause and keep the other trial in memory. Open each saved file under its own scenario.
+
+Use **Test a prediction** to compare knowledge at transfer with knowledge at service entry. Switch roles before and after the cutoff. Separate when an assumption first went wrong from when that could be established. The [comparison](simulation/modules/VISIBILITY.md) reads the current role’s visible evidence. Reopening a run clears the prediction.
+
+The local workspace and [sidecar](executive/README.md) also offer this experiment for the verified delivery application in [the challenge project](../../../examples/self-evolution/challenge-project.json). The generic MCP review resource and its reference host omit the shipment example. The [evidence filter](simulation/delivery/run.ts) illustrates what each role knew in a fictional record. Saved files include the complete example.
+
+## Trace a G7 handover
+
+Select **G7 handover** or open [the review queue](http://127.0.0.1:4184/play.html#handover). Run the normal batch, make a simulated review decision, then step to deliver the response. Under **Change handover** change one input and fork. Compare three workers with four, keep the case lock until a reply, make the reviewer unavailable, or lose a reply. For an interrupted handover, **Check decision record** once. A restricted record or a different revision leaves the outcome unresolved. Use the [operating model](../design/PLAY.md#why-did-the-handover-stop) to interpret the waiting intervals.
+
+From the sidecar workspace shelf choose **Play examples**. This gives a private local copy of all three examples in either MCP host. Closing clears the examples. The standalone player adds local files and the runner comparison. These exercises use synthetic data and perform no live review or payment.
+
 ## Import a model
 
 In [Projects](../../../README.md#explore-a-project), choose **Import JSON**. Supply one [model](projects/model.ts), a nonempty array of distinct model revisions or a single [project](projects/state.ts) exported by Multiverse. Imports enter this browser’s library. Add a model to a project to explore it. A project file keeps references to its revisions. Transfer the model file separately. If the project ID already exists, open the saved project.

@@ -12,7 +12,11 @@
     "build_tenants/main/code/README.md": [
       "69289f301af61a3c code",
       "2ade23a74d932b38 implementation-trace",
-      "36bb1661518c12fd import-a-model"
+      "36bb1661518c12fd import-a-model",
+      "37cd6dc1dcd1cf67 open-the-offline-walkthrough",
+      "8236517bf7e91ce0 play-the-builder-decision",
+      "5aef69d458894bf3 reconstruct-shipment-42",
+      "eccd94c875e5021a trace-a-g7-handover"
     ],
     "build_tenants/main/code/executive/README.md": [
       "c578b5d82e74dfe6 pair-with-a-conversation",
@@ -33,8 +37,9 @@
       "d84782b2e0a58fc1 local-test-ticket",
       "3d95da03e3af5d19 measure-portability",
       "ccc17e6c893a443b multiverse-capability-map",
-      "72ce543587163d59 project-investigation",
-      "1e36258455a48786 requirements",
+      "8a4968a8f93117c0 project-investigation",
+      "574491fad5503d9d requirements",
+      "4cbf82b2b75421fb simulation-foundations",
       "8a87e3a4b10963fa stack-theme-and-scenario-comparison",
       "2b1cdf77dadc446e world-builder"
     ],
@@ -43,7 +48,7 @@
       "34537735293c860f conversation-and-successor-review",
       "666046498dd26ded design",
       "c1cd2ea1bfe2205a embedded-review",
-      "dc06ab571afae937 event-sourcing-in-multiverse",
+      "da694bd879b2384f event-sourcing-in-multiverse",
       "0e30fe5cd6ae79f7 explore-the-g7-example",
       "c1dcd0a0ec3a056c interaction-contract",
       "621d44e4fa157295 local-g7-ticket-handoff",
@@ -52,7 +57,7 @@
       "3234a4a32b2b8dd0 proof-plan-and-limits",
       "6b26bebaaa8cd120 proposed-shared-canvas-and-project-state",
       "f92a907f6afe32dc resume-a-proposal",
-      "ebda30e6f9909d12 world-builder"
+      "f51bc091475e7382 world-builder"
     ],
     "build_tenants/main/design/EXECUTIVE.md": [
       "85e8010a33fc9439 actions-and-effects",
@@ -77,6 +82,22 @@
       "b85aed944b2770a5 interaction",
       "4ea7f94639cd830a one-project-several-applications"
     ],
+    "build_tenants/main/design/PLAY.md": [
+      "627416cd214f29e4 compare-stacks-for-g7",
+      "d3411521c629c482 develop-replay-without-the-installed-runners",
+      "4f00ba301f33c3d3 independent-changes",
+      "4f00ba301f33c3d3 interaction-and-recovery",
+      "ca0cb79d04d3fcdc one-offline-entry",
+      "7dc7792de870924b play-a-constrained-queue",
+      "cda29850f8c045a7 private-entry-from-the-workspace",
+      "7d98effa63ae5a8a set-up-a-builder-experiment",
+      "669b01ea556819e3 shipment-42-and-the-cutoff",
+      "2c524f3fdb18f866 test-a-prediction-about-knowledge",
+      "a5be6d0a4088a4b1 trace-b-to-the-source",
+      "ff56caa61d35a4f7 try-another-runner-in-a-copy",
+      "11a2799872bb841a two-views-of-the-same-floor",
+      "285df28d6d82f3ca why-did-the-handover-stop"
+    ],
     "build_tenants/main/design/REVIEW_MAP.md": [
       "4b1cdb341473ed89 finishing-the-task",
       "f4346fe2d6235deb guided-evidence",
@@ -93,12 +114,23 @@
       "190e84e9b37fdf01 where-reliance-ends",
       "6903863fc14af1de which-trace-actions-can-run"
     ],
+    "build_tenants/main/tests/PLAY_REVIEW.md": [
+      "0ebd19a5b006d0aa engineering-check",
+      "b07f0a8b94796cc5 first-visit",
+      "194dc668060ca088 pairing-and-recovery",
+      "aab27ac2c7bc0083 return"
+    ],
     "build_tenants/main/tests/README.md": [
+      "1742d0d5b4ff8d50 build-one-simulation-capability",
+      "2c3821e8c51e9777 handover-checks",
+      "05bfcdc9472dc1d9 package-the-player",
       "54a8dc67509a5cde project-review",
       "0e9a130a0c26cbf6 scoring-key-for-the-observer",
       "c9630214f59718b3 sidecar-checks",
+      "0f50bcb990ef988a simulation-checks",
       "0efcf3f8687569dd test-trace",
-      "bc79163caf458514 tests"
+      "bc79163caf458514 tests",
+      "9f2bd13b312f0beb verify-named-application-views"
     ],
     "specification/GOALS.md": [
       "7f6665d3dcbb4a4a challenges-before-expansion",
@@ -123,6 +155,7 @@
       "65e4e28b20e19afd one-canvas-for-both-workspaces",
       "c2a3b75ffebeade2 play-from-reality",
       "a9e4ec3e2fbe9c35 reference-frame-authority",
+      "535accd0b1ab5839 simulate-an-application-on-alternative-stacks",
       "2fbe8d0a638db0fe skins-for-the-infinite-canvas",
       "cfcf6b341d212262 the-computational-calculus"
     ],
@@ -131,7 +164,8 @@
       "7dc608631819e170 project-configuration"
     ],
     "specification/requirements/APPLICATION.md": [
-      "9f21d2d70992a6c8 req-compute-002-compare-realisations",
+      "04fd21ba879bd48c req-compute-001-overlay-computational-requirements",
+      "c3f3d2196f606b46 req-compute-002-compare-realisations",
       "4a2778824d4ecbe6 req-compute-003-combine-human-and-machine-work",
       "01f8aebbfc8ab70b req-flow-001-define-an-application",
       "9d1875e2f7a93205 req-overlay-001-apply-an-owned-rule"
@@ -225,14 +259,20 @@
     "build_tenants/main/code/README.md": [
       "code",
       "implementation-trace",
-      "import-a-model"
+      "import-a-model",
+      "open-the-offline-walkthrough",
+      "play-the-builder-decision",
+      "reconstruct-shipment-42",
+      "trace-a-g7-handover"
     ],
     "build_tenants/main/code/executive/README.md": [
       "keep-a-project",
       "keep-a-revision",
+      "keep-more-than-one-private-route",
       "package-a-development-copy",
       "pair-with-a-conversation",
       "pass-on-a-model-view",
+      "pass-on-an-application-view",
       "resume-a-history",
       "resume-a-private-trace",
       "show-where-you-got-stuck",
@@ -251,6 +291,24 @@
       "start-or-resume",
       "try-an-input",
       "when-the-host-already-offers-multiverse-tools"
+    ],
+    "build_tenants/main/code/simulation/WALKTHROUGH.md": [
+      "can-review-finish",
+      "can-ticket-b-start",
+      "multiverse-play",
+      "private-workspace",
+      "was-delivery-on-time",
+      "which-stack-meets-the-deadline"
+    ],
+    "build_tenants/main/code/simulation/modules/README.md": [
+      "check-a-change",
+      "choose-a-capability",
+      "multiverse-simulation-capabilities",
+      "run-a-check"
+    ],
+    "build_tenants/main/code/simulation/modules/VISIBILITY.md": [
+      "compare-a-knowledge-prediction",
+      "contract"
     ],
     "build_tenants/main/design/COVERAGE.md": [
       "canvas-authoring",
@@ -273,6 +331,7 @@
       "requirements",
       "review-a-build-and-return-to-the-project",
       "run-compare-and-recover",
+      "simulation-foundations",
       "stack-theme-and-scenario-comparison",
       "what-the-g7-preview-demonstrates",
       "world-builder"
@@ -317,7 +376,9 @@
       "check-the-successor",
       "history-across-sessions",
       "local-sidecar",
+      "named-application-views",
       "optional-display",
+      "private-bookmarks-and-appearance",
       "private-trace-recovery",
       "read-only-project-trace",
       "tool-contract",
@@ -330,6 +391,28 @@
       "develop-a-flow",
       "interaction",
       "one-project-several-applications"
+    ],
+    "build_tenants/main/design/PLAY.md": [
+      "boundaries",
+      "compare-stacks-for-g7",
+      "develop-replay-without-the-installed-runners",
+      "follow-the-last-event",
+      "independent-changes",
+      "interaction-and-recovery",
+      "one-decision-two-outcomes",
+      "one-offline-entry",
+      "play-a-constrained-queue",
+      "private-entry-from-the-workspace",
+      "reading-a-narrow-board",
+      "set-up-a-builder-experiment",
+      "shipment-42-and-the-cutoff",
+      "source-and-stack-substitution",
+      "test-a-prediction-about-knowledge",
+      "trace-b-to-the-source",
+      "try-another-runner-in-a-copy",
+      "two-views-of-the-same-floor",
+      "what-is-actually-known",
+      "why-did-the-handover-stop"
     ],
     "build_tenants/main/design/REVIEW_MAP.md": [
       "boundary",
@@ -351,13 +434,30 @@
       "where-reliance-ends",
       "which-trace-actions-can-run"
     ],
+    "build_tenants/main/tests/PLAYER.md": [
+      "can-ticket-b-start"
+    ],
+    "build_tenants/main/tests/PLAY_REVIEW.md": [
+      "after-the-unaided-attempt",
+      "engineering-check",
+      "first-visit",
+      "multiverse-independent-walkthrough",
+      "pairing-and-recovery",
+      "return",
+      "verify-the-subject"
+    ],
     "build_tenants/main/tests/README.md": [
+      "build-one-simulation-capability",
+      "handover-checks",
+      "package-the-player",
       "project-review",
       "questions-for-the-modeller",
       "scoring-key-for-the-observer",
       "sidecar-checks",
+      "simulation-checks",
       "test-trace",
-      "tests"
+      "tests",
+      "verify-named-application-views"
     ],
     "specification/GOALS.md": [
       "challenges-before-expansion",
@@ -392,6 +492,7 @@
       "ownership-and-lifetime",
       "play-from-reality",
       "reference-frame-authority",
+      "simulate-an-application-on-alternative-stacks",
       "skins-for-the-infinite-canvas",
       "stdo-app-builder",
       "teleology-epistemology-and-ontology",

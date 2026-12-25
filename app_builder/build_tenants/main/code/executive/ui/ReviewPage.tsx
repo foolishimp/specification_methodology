@@ -7,6 +7,7 @@ import {ThemeToggle} from '../../theme.tsx'
 import {ScenarioRun} from '../../projects/play/ScenarioRun.tsx'
 import {starters} from '../../projects/starters/catalogue.ts'
 import {makeReview,verifyPacket,type Brief,type Packet} from '../review.ts'
+import {LocalSimulation} from '../../simulation/ui/LocalSimulation.tsx'
 import {ReviewView} from './ReviewView.tsx'
 
 declare const __REVIEW_EXAMPLES__: {starter:string,brief:Brief,previous?:Brief}[]
@@ -80,7 +81,7 @@ export function ReviewPage(){
     </header>
     {pending&&<p className="mv-reading" role="status">Checking review…</p>}
     {s.error&&<p className="mv-reading" role="alert"><TriangleAlert/> {s.error}</p>}
-    {s.packet?<ReviewView packet={s.packet} example={!!example} scenario={scenario?{data:scenario.data,trial:scenario.sample&&<ScenarioRun sample={scenario.sample}/>}:undefined}/>
+    {s.packet?<ReviewView simulation={<LocalSimulation review={s.packet.review}/>} packet={s.packet} example={!!example} scenario={scenario?{data:scenario.data,trial:scenario.sample&&<ScenarioRun sample={scenario.sample}/>}:undefined}/>
       :<main>{s.error&&<h1 className="mv-reading">Open a review file or choose an example</h1>}</main>}
   </>
 }

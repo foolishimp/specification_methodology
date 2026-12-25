@@ -142,6 +142,28 @@ test('Blank price, invalid days and discarded edits leave the original sample un
   }
 })
 
+test('World fit uses the visible board before the first resize notification',async t=>{
+  const p=await open(t,1440)
+  // Delay just the board observation to exercise the initial layout deterministically.
+  await p.addInitScript(()=>{
+    window.ResizeObserver=class extends ResizeObserver{
+      observe(el,...args){if(!el.matches('.wb-frame'))super.observe(el,...args)}
+    }
+  })
+  await p.reload()
+  await p.setViewportSize({width:1440,height:900})
+  await sample(p,'settlement')
+  await p.locator('#world-board').press('Tab')
+  const sizes=await p.locator('#world-node-quantity').evaluate(card=>{
+    const b=card.closest('#world-board')
+    const {width,height}=b.getBoundingClientRect()
+    const view=b.querySelector('.wb-lines').viewBox.baseVal
+    const zoom=card.getBoundingClientRect().width/card.offsetWidth
+    return {width,height,fitWidth:view.width*zoom,fitHeight:view.height*zoom}
+  })
+  assert.ok(Math.abs(sizes.width-sizes.fitWidth)<1&&Math.abs(sizes.height-sizes.fitHeight)<1,JSON.stringify(sizes))
+})
+
 for(const palette of ['light','dark']){
   test('Keyboard zoom and movement keep the focused card in view in '+palette,async t=>{
     const p=await open(t,1440,palette)

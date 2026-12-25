@@ -108,3 +108,23 @@ Start with one explicitly selected `--history` file. The operator can name its e
 - The earlier `--packet` route can inspect an incomplete pair. Missing ancestors prevent a full export. Other proposals created in the session have separate histories.
 
 A retained file is portable work. An open connection alone keeps drafts only until that process exits. Check a fresh process on a saved file, then try an incorrect predecessor, modified evidence and a branch that attempts to reuse a revision.
+
+### Named application views
+
+Keep the verified application project and its pairing digest unchanged. In Trace, **Project views** opens a separate local tool over the current inspection. It owns a list for this open project, grouped by exact application review. Closing the project or reloading ends the list. For a durable copy, download one selected view as a companion file. It is separate from the original application project, which may already contain an opening step. Changing or retiring a name affects only the open copy. File custody stays with the contributor. Never claim that a download succeeded or revoked a reader’s copy.
+
+1. Preview the exact name, project ID and digest, application, review, selected model revision and item, layer, pan, zoom and audience. Confirm or cancel before adding or replacing a view. A companion carries only these identifiers and camera settings. Omit the incoming route, history, personal place, evidence, review content and session. A name is public to file recipients.
+2. Read a bounded, strict versioned file into a temporary preview only. Check the open project bytes, application and review, then resolve the exact target and evidence against the reader’s verified catalogue. Repeat at Visit. Refuse any mismatch without changing the open list. A companion supplies neither records nor permission. Keep an imported view separate from the contributor’s list, even for identical names.
+3. On Visit, show the record from the reader’s review with the requested camera and no inferred incoming link. Keep the original Trace mounted behind it. One Back or Escape restores the reader’s panel, route, position and focus. Opening, previewing and returning have no private storage, assistant or Builder effects. The separate **Share selection** command keeps its original meaning.
+
+### Private bookmarks and appearance
+
+An embedded host can allow scripts without granting form submission or downloads. Keep local actions usable in that host. Enter in a name field or activating its button performs the same one local action. Preview must work even if the host cannot export a file. No extra host call, transport or permission is needed. Check a temporary bookmark, a named view, navigation and the absence of any selection in that sandbox.
+
+Keep three independent local keys under the same [profile boundary](#private-trace-recovery). On a dedicated browser origin use the isolated local profile and one lock per key. In temporary surfaces use the current document only. There is no account or server store. Do not write initial values on launch or close. Check the expected version under the lock and read back every change. If the result is unknown, check again before any new change. Refusing or losing one key leaves the others alone.
+
+- **Resume** keeps the existing single private return point and format.
+- **Bookmarks** belong to this person in one project. Each explicit name holds an existing private Trace record. Validate the project ID and digest before displaying names. On Open, recheck the stored list and replay the chosen record against the verified workspace. Allow distinct names for different routes to the same record. Reject duplicate names and preserve the original. Always confirm a removal. Do not let one unreadable visit block the opening of a different valid one.
+- **Appearance** belongs to this person across application projects. Offer a plain Trace background alongside the usual terrain. Reset removes only the appearance choice. The diagram, links, camera and timing remain unchanged. The display preference never changes the project skin or a shared view.
+
+Nothing from these keys travels in an application file, companion, pairing or conversation. Opening a bookmark starts a fresh local inspection over the current review. Closing it returns to that review without changing its application, draft or selection.

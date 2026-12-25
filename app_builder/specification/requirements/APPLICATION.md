@@ -27,6 +27,8 @@ The author can apply a named, revisioned set of computational requirements to a 
 
 Cover workload size and arrival rate, latency and deadlines, throughput, permitted concurrency and ordering, storage and peak working space, retention, availability, recovery, cost and permitted execution locations. Separate elapsed durations from effective dates, time of knowledge, cutoffs, time zones and business calendars. Changing the overlay alone must leave business meaning intact.
 
+For a [stack comparison](../PRODUCT.md#simulate-an-application-on-alternative-stacks), let the application author weight preferences for the flow or a particular step. Record the owner, revision, scope, weight and how each measure is put on a common scale, including which direction is better. Show the original values and units alongside each contribution. Check mandatory rules first. Rank only comparable, eligible alternatives. Explain any tie, failure or missing evidence. A missing measure cannot earn a favourable score.
+
 ## REQ-COMPUTE-002 Compare realisations
 
 - **Status** Active
@@ -41,6 +43,8 @@ The author can bind a business function to a [machinery blueprint](../PRODUCT.md
 Check the composition against every applicable layer and show which choices remain open. An author can explore an alternative in a draft. Refer any proposed exception to the owner of the shared rule. Show the reason and block [Build](DELIVERY.md#req-build-001-review-the-exact-build) for the affected revision if a choice falls outside the manifest, conflicts with a rule or lacks evidence required at submission.
 
 Let the author compare alternatives on the same process and workload. Show dependencies, scheduling assumptions, time along each path, peak concurrent space, cost, bottlenecks and the margin against each bound. Do not assume parallel steps are independent or that parallelism is free.
+
+Instantiate a hypothetical blueprint or a model of a specific existing stack at the application layer. Pin each configuration and its evidence. [Run the same bounded scenario](DELIVERY.md#req-run-001-exercise-a-process) on each. Trace a difference from the event through the affected step, requirement and binding to the contributing world model revision. Changing weights alone can reorder the comparison while preserving the recorded events. If the author selects a different binding or execution policy, recompute the affected work in a branch.
 
 Distinguish estimates, measurements and unverified assumptions. Surface an infeasible or undetermined binding with the specific constraint and responsible step. An author may explore it. A mandatory constraint without the evidence required at submission blocks Build. A runtime target requiring measurement in the built system must travel as an explicit outstanding acceptance check.
 

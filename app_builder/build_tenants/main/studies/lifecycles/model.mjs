@@ -1,0 +1,113 @@
+// One closed synthetic record per trade. The G7 quantity and final eligible mark
+// are bound to the tenant's existing example. No real trade or external effect.
+import {baseline} from '../../code/contracts.ts'
+import {evaluate,quantity} from '../../code/trade.ts'
+const g7=evaluate(baseline)
+if (g7.selected!=='FX-01' || g7.cents!==340 || quantity!==1250 || baseline.cutoff!=='16:00') {
+  throw Error('Recheck the G7 example before using this study')
+}
+export const cases=[
+  {id:'G7',name:'Henry Hub gas',qty:[1000,quantity],price:310,marks:[324,332,g7.cents],shifts:[0,0],risk:1052,pnl:1009},
+  {id:'N4',name:'Northern gas',qty:[800,960],price:329,marks:[331,335,323],shifts:[16,28],risk:1009,pnl:1038},
+  {id:'W2',name:'Western gas',qty:[1650,1500],price:296,marks:[299,301,306],shifts:[25,-32],risk:1019,pnl:1016}
+]
+export const latest=1110
+export const close=1020
+export const byId=(rows,id)=>rows.find(r=>r.id===id)
+export const money=cents=>(cents<0?'−':'')+'$'+(Math.abs(cents)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const net=cents=>(cents>0?'+':'')+money(cents)
+export const number=n=>n.toLocaleString('en-US')
+export const cycles=['','Booking','Amendment','Closing mark']
+export const lanes=[
+  ['trade','Trade','Capture & amend','Trade capture'],
+  ['market','Market data','Price updates','Market feed'],
+  ['pnl','P&L','Mark to market','P&L engine'],
+  ['risk','Risk','Stress test','Risk engine'],
+  ['close','End of day','P&L close','Close control']
+]
+export const laneOf=key=>lanes.find(([id])=>key===id)
+export const service=row=>row.id==='post'?'P&L ledger':row.id==='bell'?'Business clock':laneOf(row.lane)[3]
+export function build(item){
+  const entries=[]
+  const add=(id,cycle,lane,code,label,start,end,needs,order,value,result)=>{
+    const orderRef=['pnl','risk'].includes(lane)||id==='gate'||id==='post'?'WO-'+item.id+'-'+code:null
+    entries.push({id,cycle,lane,ref:item.id+'·'+code,orderRef,label,start,end,needs,order,value,result,instant:start===end})
+  }
+  for(let i=0;i<3;i++) {
+    const c=i+1, rev=Math.min(2,c), offset=item.shifts[i]??0
+    const t=[520,715,955][i]+offset, m=[498,688,955][i]+offset
+    const qty=item.qty[rev-1], mark=item.marks[i], pnl=(mark-item.price)*qty
+    const shock=[6,8,10][i]
+    if(i<2) add('t'+c,c,'trade','T'+c,i?'Amended':'Booked',t,t,[],
+      i?'The trader revised the volume. A fresh pair of calculations starts.':'The booking creates a P&L order and a risk order in parallel.',
+      number(qty)+' MMBtu','Long '+number(qty)+' MMBtu at '+money(item.price)+' per MMBtu. Revision '+c+'.')
+    add('m'+c,c,'market',i===2&&item.id==='G7'?'FX-01':'M'+c,['Opening mark','Midday mark','Closing mark'][i],m,m,[],
+      i===2?'The closing mark requests fresh P&L and risk results for the amended trade.':'The next trade revision uses this price.',
+      money(mark),money(mark)+' per MMBtu.'+(i===2&&item.id==='G7'?' FX-01 is the G7 fixing eligible at the 16:00 cutoff.':''))
+    const inputs=['t'+rev,'m'+c]
+    add('p'+c,c,'pnl','PL'+c,['Initial P&L','Revised P&L','Closing P&L'][i],t,[t+94,t+87,item.pnl][i],inputs,
+      'Value the current volume against the mark using the booked price.',net(pnl),
+      '('+money(mark)+' − '+money(item.price)+') × '+number(qty)+' MMBtu = '+net(pnl)+'.')
+    add('r'+c,c,'risk','R'+c,['Initial risk','Revised risk','Closing risk'][i],t,[t+121,t+112,item.risk][i],inputs,
+      'Estimate the loss on a '+money(shock)+' fall per MMBtu. This is a separate order from P&L.',
+      money(qty*shock),number(qty)+' MMBtu × '+money(shock)+' = '+money(qty*shock)+' stress loss.')
+  }
+  const open=Math.max(close,item.risk,item.pnl)
+  add('bell',3,'close','EOD','Close requested',close,close,[],
+    'The scheduled cutoff creates a work order for the trade’s end-of-day P&L.','17:00 UTC','The controller checks for both closing results.')
+  const blocker=item.risk>item.pnl?'risk':'P&L'
+  add('gate',3,'close','PKT',open>close?'Close held':'Ready to close',close,open,['bell','p3','r3'],
+    'The close needs the final P&L and risk results for this revision.','Close packet',
+    open===close?'Both results were ready at the cutoff. The packet went straight to the ledger.':
+    'The close waited '+(open-close)+' min for '+blocker+'. The '+blocker+' result unlocked the packet at '+clock(open)+' UTC.')
+  add('post',3,'close','EPL','EOD P&L',open,open+56,['gate'],
+    'Record the P&L in the close packet. This is a simulated ledger entry.',byId(entries,'p3').value,
+    'The ledger recorded the final P&L for '+item.id+'. The risk estimate is a condition for closing, not a P&L adjustment.')
+  return {entries,stops:[...new Set([...entries.flatMap(e=>[e.start,e.end]),latest])].sort((a,b)=>a-b)}
+}
+
+// Never hand either renderer a future result. IDs on unfinished work refer
+// to the requested object until the producer emits it.
+export function atTime(run,cut){
+  const visible=run.entries.filter(e=>e.start<=cut)
+  const done=new Set(visible.filter(e=>e.end<=cut).map(e=>e.id))
+  return visible.map(({end,value,result,...e})=>{
+    const ready=done.has(e.id)
+    const missing=e.needs.filter(id=>!done.has(id))
+    const output={ref:e.ref,at:end,orderRef:e.orderRef}
+    return {...e,ready,missing,until:ready?end:cut,...(ready?{end,value,result,output}:{})}
+  })
+}
+
+export function circuit(rows,cycle){
+  const nodes=rows.filter(r=>r.cycle===cycle || (cycle===3 && r.id==='t2'))
+  const edges=nodes.flatMap(to=>to.needs.flatMap(id=>{
+    const from=byId(nodes,id)
+    return from?[{from,to,delivered:!!from.output}]:[]
+  }))
+  return {nodes,edges}
+}
+
+const epoch=Date.UTC(2026,2,6)
+export const date=t=>new Date(epoch+Math.round(t)*60000)
+export const clock=t=>date(t).toISOString().slice(11,16)
+export const day=t=>date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+export const dateValue=t=>date(t).toISOString().slice(0,10)
+export const atDate=s=>(Date.parse(s+'T00:00:00Z')-epoch)/60000+780
+export const fit={centre:810,span:720}
+export const view=(centre,span)=>({centre:Math.max(-1063000000,Math.min(4100000000,centre)),span:Math.max(15,Math.min(525600,span))})
+export const project=(t,range)=>.5+(t-range.centre)/range.span
+export function zoomAt(range,factor,x=.5){
+  const {span}=view(range.centre,range.span*factor)
+  return view(range.centre+(x-.5)*(range.span-span),span)
+}
+export function ticks(range,width){
+  const step=[1,2,5,10,15,30,60,120,180,360,720,1440,2880,7200,14400,43200,86400,172800,525600]
+    .find(s=>s*width/range.span>=(range.span>2000?98:73))??525600
+  const ticks=[]
+  for(let t=Math.ceil((range.centre-range.span/2)/step)*step;t<=range.centre+range.span/2;t+=step){
+    const label=step>=1440?date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):clock(t)
+    ticks.push({t,label})
+  }
+  return ticks
+}

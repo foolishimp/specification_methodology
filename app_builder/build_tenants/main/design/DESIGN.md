@@ -170,6 +170,8 @@ classDiagram
 
 The [world host](../code/world-host.tsx) owns the sample chooser, working copy, opened revision, dirty state, dialog and message. Its view projects those plus the library into the editor and application panel. Editing, replacement, comparison, save and reuse are distinct user messages. Host callbacks currently initiate navigation and storage directly. The storage transition validates an append request before issuing a write. The complete UX command boundary across host, editor and draft panel remains to be demonstrated. The browser interpreter observes local storage and returns completion, refusal or uncertainty. Keyboard, unload and navigation handlers remain scoped to the active view.
 
+On opening a world, measure the available [board](../code/world-board.tsx) before the first keyboard action. Account for the toolbar appearing with the first card. Observe later resizes independently. With unchanged bounds, Fit must restore the initial scale after keyboard zoom. Never substitute an initial size for a stored camera.
+
 ```mermaid
 sequenceDiagram
   participant Builder as App Builder
@@ -241,6 +243,8 @@ classDiagram
 The recorded domain events for each branch are authoritative for that branch. Rebuild its state, snapshots and views from its history under the applicable rule revisions. Append a correction to fix a mistake. Independent worlds can retain their own order. Pointer movements and animation frames need no permanent record.
 
 In [Play](../../../specification/PRODUCT.md#play-from-reality), branch at a chosen event and vary a decision without changing the original. Keep simulated outcomes separate. In [UX replay](#interaction-contract), compare the commands produced from recorded messages without dispatching them. A request alone leaves its outcome unknown.
+
+**First local application.** [Play a constrained queue](PLAY.md) binds a small part of one verified proposal to a simulated queue. Its saved event history has an explicit branch point. It covers the bounded trial only. The broader event store and its independent review remain open.
 
 **Assurance goal.** Use [Lean](https://lean-lang.org/doc/reference/latest/) definitions as executable source for formal world-model rules. Check claims against those same definitions. Name the assumptions and [trusted components](https://lean-lang.org/doc/reference/latest/Axioms/). Check the compiled implementation, input evidence and external effect handlers separately.
 

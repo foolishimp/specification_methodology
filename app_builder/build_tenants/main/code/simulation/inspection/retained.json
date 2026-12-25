@@ -1,0 +1,274 @@
+{
+  "format": "builder-evidence/1",
+  "review": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a",
+  "items": {
+    "queue": {
+      "title": "Why B waits",
+      "kind": "Observed · W52B",
+      "summary": "With A held and a limit of one, B waits. With A gone, the same named B is selected from backlog. A hypothetical limit of two changes selection without proving parallel execution.",
+      "basis": "observed",
+      "ref": {
+        "model": "builder-observations",
+        "revision": "1",
+        "item": "capacity"
+      },
+      "evidence": [
+        {
+          "title": "Measured function",
+          "source": "3.3.3-dev.w52b.g771c83dda8/src/algorithms/take_up.js",
+          "detail": "ec63d3c37913689c16c25fc7e45ad7750814b6ac6e1938e1488f3d52905ecdb0"
+        },
+        {
+          "title": "full",
+          "source": "evidence/observations.json · full",
+          "detail": "Wait (limit). Active A, waiting B, limit 1. Held A, named B, ruling owed none. Main passes."
+        },
+        {
+          "title": "free",
+          "source": "evidence/observations.json · free",
+          "detail": "Selected B from backlog. Active none, waiting B, limit 1. Held none, named B, ruling owed none. Main passes."
+        },
+        {
+          "title": "hypothesis",
+          "source": "evidence/observations.json · hypothesis",
+          "detail": "Selected B from backlog. Active A, waiting B, limit 2. Held A, named B, ruling owed none. Main passes."
+        }
+      ]
+    },
+    "selection": {
+      "title": "take_up",
+      "kind": "Active · REQ-ALG-010",
+      "summary": "Consider an outstanding ruling, free active work, backlog capacity, then the simplest ticket if the workspace needs work. A named request still faces the conditions.",
+      "basis": "interpreted",
+      "ref": {
+        "model": "builder-decisions",
+        "revision": "1",
+        "item": "REQ-ALG-010"
+      },
+      "evidence": [
+        {
+          "title": "REQ-ALG-010",
+          "source": "builder/specification/requirements/ALGORITHMS.md#L723-L762 @ 8d64b113b",
+          "detail": "Consider an outstanding ruling, free active work, backlog capacity, then the simplest ticket if the workspace needs work. A named request still faces the conditions. Read the named section for its conditions and acceptance examples."
+        }
+      ]
+    },
+    "capacity": {
+      "title": "One place for active work",
+      "kind": "Scenario input",
+      "summary": "Set the active limit to one for the first-build example. A separate comparison assumes two. Neither value is a reading of a live board.",
+      "basis": "assumed",
+      "ref": {
+        "model": "builder-observations",
+        "revision": "1",
+        "item": "first-build"
+      },
+      "evidence": [
+        {
+          "title": "REQ-PARAM-001",
+          "source": "builder/specification/requirements/PARAMETERS.md#L10-L36 @ 8d64b113b",
+          "detail": "The first build allows one active ticket. The concurrent case depends on deferred REQ-FLOW-009."
+        },
+        {
+          "title": "Fixture input",
+          "source": "evidence/observations.json · full and free",
+          "detail": "Both test inputs specify limit 1. The hypothetical comparison alone specifies 2."
+        }
+      ]
+    },
+    "limit": {
+      "title": "One active ticket initially",
+      "kind": "Active · REQ-PARAM-001",
+      "summary": "The first build has one user and one active ticket. Each ticket has one run and one working session at a time.",
+      "basis": "interpreted",
+      "ref": {
+        "model": "builder-operations",
+        "revision": "1",
+        "item": "REQ-PARAM-001"
+      },
+      "evidence": [
+        {
+          "title": "REQ-PARAM-001",
+          "source": "builder/specification/requirements/PARAMETERS.md#L10-L36 @ 8d64b113b",
+          "detail": "The first build has one user and one active ticket. Each ticket has one run and one working session at a time. Read the named section for its conditions and acceptance examples."
+        }
+      ]
+    },
+    "parallel": {
+      "title": "Several active tickets",
+      "kind": "Deferred · REQ-FLOW-009",
+      "summary": "Separate ticket branches meet on main. Overlapping work can require renewed judgement before the second merge.",
+      "basis": "interpreted",
+      "ref": {
+        "model": "builder-flows",
+        "revision": "1",
+        "item": "REQ-FLOW-009"
+      },
+      "evidence": [
+        {
+          "title": "REQ-FLOW-009",
+          "source": "builder/specification/requirements/FLOWS.md#L1380-L1412 @ 8d64b113b",
+          "detail": "Separate ticket branches meet on main. Overlapping work can require renewed judgement before the second merge. Read the named section for its conditions and acceptance examples."
+        }
+      ]
+    },
+    "standing": {
+      "title": "Does the answer still count?",
+      "kind": "Observed · W52B",
+      "summary": "An unchanged requirements record stands. A change to the requirements, their declaration or the product invalidates it. An unrelated code change leaves this particular decision intact.",
+      "basis": "observed",
+      "ref": {
+        "model": "builder-observations",
+        "revision": "1",
+        "item": "standing"
+      },
+      "evidence": [
+        {
+          "title": "Measured function",
+          "source": "3.3.3-dev.w52b.g771c83dda8/src/algorithms/passes.js",
+          "detail": "6846eb352dc6391c5e4158d384b63a7199fe97c2e7d17068ead12874167accf5"
+        },
+        {
+          "title": "same",
+          "source": "evidence/observations.json · same",
+          "detail": "Unchanged content keeps this decision standing."
+        },
+        {
+          "title": "edited",
+          "source": "evidence/observations.json · edited",
+          "detail": "No decision stands after changing requirements."
+        },
+        {
+          "title": "dependency",
+          "source": "evidence/observations.json · dependency",
+          "detail": "No decision stands after changing product."
+        },
+        {
+          "title": "unrelated",
+          "source": "evidence/observations.json · unrelated",
+          "detail": "Changing code alone leaves this decision standing."
+        },
+        {
+          "title": "rule",
+          "source": "evidence/observations.json · rule",
+          "detail": "No decision stands after changing the declaration of requirements."
+        }
+      ]
+    },
+    "checks": {
+      "title": "Progress can coexist with failure",
+      "kind": "Observed · W52B",
+      "summary": "Three failures falling to two counts as progress. Two staying at two does not. A check that cannot run also counts as failing in this comparison.",
+      "basis": "observed",
+      "ref": {
+        "model": "builder-observations",
+        "revision": "1",
+        "item": "progress"
+      },
+      "evidence": [
+        {
+          "title": "Measured function",
+          "source": "3.3.3-dev.w52b.g771c83dda8/src/algorithms/progress.js",
+          "detail": "1e07b56db725746ae003804a0fd7e9f0ad5dc6bb9b73107b1f57543598413a27"
+        },
+        {
+          "title": "attempt",
+          "source": "evidence/observations.json · attempt",
+          "detail": "first attempt → no, no, no. Progress."
+        },
+        {
+          "title": "improving",
+          "source": "evidence/observations.json · improving",
+          "detail": "no, no, no → no, no, yes. Progress."
+        },
+        {
+          "title": "plateau",
+          "source": "evidence/observations.json · plateau",
+          "detail": "no, no → no, no. No progress."
+        },
+        {
+          "title": "unavailable",
+          "source": "evidence/observations.json · unavailable",
+          "detail": "no → cannot. No progress."
+        }
+      ]
+    },
+    "answer": {
+      "title": "Bind a human answer",
+      "kind": "Active · REQ-FLOW-006",
+      "summary": "Show the outstanding question and what the answer would cover. Use the answer only for that subject.",
+      "basis": "interpreted",
+      "ref": {
+        "model": "builder-flows",
+        "revision": "1",
+        "item": "REQ-FLOW-006"
+      },
+      "evidence": [
+        {
+          "title": "REQ-FLOW-006",
+          "source": "builder/specification/requirements/FLOWS.md#L1041-L1180 @ 8d64b113b",
+          "detail": "Show the outstanding question and what the answer would cover. Use the answer only for that subject. Read the named section for its conditions and acceptance examples."
+        }
+      ]
+    },
+    "assessment": {
+      "title": "Work assessment",
+      "kind": "Review",
+      "summary": "Compare the result with the obligations, evidence and decisions for that run.",
+      "basis": "observed",
+      "ref": {
+        "model": "stdo-method",
+        "revision": "2",
+        "item": "assessment"
+      },
+      "evidence": [
+        {
+          "title": "Closure conditions",
+          "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Condition-based closure and reuse",
+          "detail": "A review can expose missing proof. Closing the work requires evidence for every applicable obligation and each required ruling."
+        }
+      ]
+    },
+    "finish": {
+      "title": "Reconcile before merging",
+      "kind": "Active · REQ-FLOW-008",
+      "summary": "Bring current main into the ticket branch, handle conflicts and check the combined work before completing the ticket on main.",
+      "basis": "interpreted",
+      "ref": {
+        "model": "builder-flows",
+        "revision": "1",
+        "item": "REQ-FLOW-008"
+      },
+      "evidence": [
+        {
+          "title": "REQ-FLOW-008",
+          "source": "builder/specification/requirements/FLOWS.md#L1263-L1379 @ 8d64b113b",
+          "detail": "Bring current main into the ticket branch, handle conflicts and check the combined work before completing the ticket on main. Read the named section for its conditions and acceptance examples."
+        }
+      ]
+    },
+    "authority": {
+      "title": "Authority to start",
+      "kind": "Obligation",
+      "summary": "Before work begins, establish who authorised the run, what it covers and how that decision was made.",
+      "basis": "observed",
+      "ref": {
+        "model": "stdo-method",
+        "revision": "2",
+        "item": "work-authority"
+      },
+      "evidence": [
+        {
+          "title": "Admission rule",
+          "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Execution contract admission",
+          "detail": "A ticket identifies proposed work. Before a run starts, its record must identify the exact contract, the authority that admitted it and the evidence for that decision."
+        },
+        {
+          "title": "Method consulted",
+          "source": "stdo_app_builder.json · constitution.stdo.basis",
+          "detail": "Multiverse selected stdo://releases/v3.3.5/ with manifest SHA-256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4. The installed reader resolved the cited TICKETS and ACTIVATION sections on this basis."
+        }
+      ]
+    }
+  }
+}

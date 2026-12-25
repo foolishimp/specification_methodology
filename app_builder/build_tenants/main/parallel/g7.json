@@ -1,0 +1,39 @@
+{
+  "format": "multiverse.g7-flow/1",
+  "scenario": {
+    "application": "G7.A.1000",
+    "stack": "A.1",
+    "unit": "ms",
+    "arrivals": [0, 1000, 2000, 3000, 4000],
+    "workers": [[0, 4], [1000, 3], [3000, 4]],
+    "deadline": 1000
+  },
+  "plan": {
+    "application": "G7.A.1000",
+    "stack": "A.1",
+    "unit": "ms",
+    "arrivals": [0, 1000, 2000, 3000, 4000],
+    "workers": [[0, 4], [1000, 3], [3000, 4]],
+    "deadline": 1000,
+    "serviceByWorkers": {"3": 1102, "4": 850},
+    "batchSize": 1000
+  },
+  "trace": [
+    {"id": 1, "arrival": 0, "start": 0, "finish": 850, "workers": 4},
+    {"id": 2, "arrival": 1000, "start": 1000, "finish": 2102, "workers": 3},
+    {"id": 3, "arrival": 2000, "start": 2102, "finish": 3204, "workers": 3},
+    {"id": 4, "arrival": 3000, "start": 3204, "finish": 4054, "workers": 4},
+    {"id": 5, "arrival": 4000, "start": 4054, "finish": 4904, "workers": 4}
+  ],
+  "diagnosis": {
+    "wait": [0, 0, 102, 204, 54],
+    "lateBy": [0, 102, 204, 54, 0],
+    "serviceMisses": [2, 3],
+    "late": [2, 3, 4]
+  },
+  "visit": {"at": 4054, "batch": 4, "layer": "capacity", "projection": "isometric"},
+  "command": {"type": "projection", "value": "top-down"},
+  "nextVisit": {"at": 4054, "batch": 4, "layer": "capacity", "projection": "top-down"},
+  "scene": {"batch": 4, "projection": "top-down", "workers": 4, "wait": 204, "lateBy": 54},
+  "reopened": {"at": 4054, "batch": 4, "layer": "capacity", "projection": "top-down", "playing": false, "sharing": false}
+}

@@ -17,13 +17,15 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T22:56:26+11:00 |
 | created_at | 2026-12-22T22:56:26+11:00 |
-| updated_at | 2026-12-23T19:48:29+11:00 |
+| updated_at | 2026-12-24T06:08:09+11:00 |
 
 First integration milestone for the Multiverse 1.0 Minimum Lovable Product. The new requirement is to keep a live exchange tied to its original subject while the modeller explores elsewhere. [Phase 1](../../../specification/GOALS.md#phase-1-discovery), Intent and Product stay unchanged. Execution is `drafted`.
 
 ## Starting point for the next session
 
-**Current model handoff.** Start with the [model update](T-008-trace-the-build-chain.md#world-models-on-335) and the [named view transfer](T-025-project-and-personal-memory.md#named-views-in-model-projects). The new local kit is under `dist/multiverse-lab/t025-views/` in the main tenant. It retains both MCP routes and the application recovery checks below. In a model investigation, **Share view** adds an item to a file. Only **Share selection** sends a point to a conversation. Actual host behaviour, independent evaluation and acceptance remain open.
+**24 December · 06:07 AEDT · MV-024-W.** Use the [combined local handoff](T-026-play-a-system-on-the-canvas.md#local-handoff-for-the-player-and-sidecar) for the next observation. Kit `e8de297ee416` is under `dist/multiverse-lab/player/kit` in the main tenant. Its [MCP instructions](../../../build_tenants/main/code/executive/README.md#pair-with-a-conversation) cover the embedded panel and browser fallback. The 50 checks per engine used a scripted MCP host. A private play trial created no selection or prediction share. Preserve the proposal and the [two original journeys](#host-independent-interchange-and-recovery). Live host observation, independent QA and acceptance remain open. Keep desktop automation off.
+
+**Earlier model handoff.** Start with the [model update](T-008-trace-the-build-chain.md#world-models-on-335) and the [named view transfer](T-025-project-and-personal-memory.md#named-views-in-model-projects). That local kit is under `dist/multiverse-lab/t025-views/` in the main tenant. It retains both MCP routes and the application recovery checks below. In a model investigation, **Share view** adds an item to a file. Only **Share selection** sends a point to a conversation. Actual host behaviour, independent evaluation and acceptance remain open.
 
 ### Host-independent interchange and recovery
 

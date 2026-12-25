@@ -169,7 +169,9 @@ test('The map scrolls to the thirteenth model at full size and restores keyboard
     await p.waitForFunction(()=>{
       const panel=document.querySelector('#project-map')
       const card=panel.querySelector('button')
-      return Math.abs(card.getBoundingClientRect().width-card.offsetWidth)<1
+      // The old grid can still be at 100% while the resize observer is pending.
+      const grid=panel.querySelector('.pv-geometry')
+      return grid.offsetWidth<=panel.clientWidth&&Math.abs(card.getBoundingClientRect().width-card.offsetWidth)<1
     },null,{timeout:1800})
     await checkModels(p,models)
   }

@@ -3,7 +3,7 @@ import {BookmarkCheck,ChevronLeft,ChevronRight,Maximize,Minus,Plus,TriangleAlert
 import {key} from '../../projects/model.ts'
 import type {View} from '../../projects/state.ts'
 import {describe,identity,relation} from './Records.tsx'
-import type {Choice,Trace} from './trace.ts'
+import {choices,type Choice,type Trace} from './trace.ts'
 
 type Camera=Partial<Pick<View,'x'|'y'|'zoom'|'focus'>>
 type Via='keyboard'|'pointer'
@@ -15,6 +15,12 @@ type Props={
   activate:(c:Choice,focus:string,event:MouseEvent)=>void,
   inspect:(c:Choice)=>void,show:()=>void
 }
+// The same order applies to an inspection and a still view of it.
+export function sceneLinks(t:Trace){
+  const priority=(c:Choice)=>c.direction==='in'?2:c.kind==='relation'?1:0
+  return choices(t).sort((a,b)=>priority(a)-priority(b))
+}
+
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n))
 const coast='M-141-40Q-151-67-102-70C-66-72-68-47-42-49C-23-51 18-92 67-83Q91-79 104-54C108-47 96-28 119-16Q145-3 131 14C117 35 67 21 55 45Q37 83-1 76C-23 75-36 39-73 43Q-116 49-124 18C-128 1-117-4-141-40Z'
 

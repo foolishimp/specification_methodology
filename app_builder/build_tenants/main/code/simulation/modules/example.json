@@ -1,0 +1,111 @@
+{
+  "format": "queue-example/1",
+  "source": "bc854cdd9f3fd471f15cf436f0616d7e4c0d892e97df31ca567086776a01ab8d",
+  "plan": {
+    "format": "queue/1",
+    "review": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a",
+    "clock": "tick",
+    "bound": 24,
+    "capacity": {
+      "unit": "concurrent slots",
+      "value": 1
+    },
+    "active": "A",
+    "waiting": "B",
+    "authority": "Product owner",
+    "checker": "Evaluator and Builder",
+    "sources": {
+      "check": "builder-observations@1/progress",
+      "standing": "builder-observations@1/standing",
+      "decide": "builder-flows@1/REQ-FLOW-006",
+      "finish": "builder-flows@1/REQ-FLOW-008",
+      "select": "builder-observations@1/capacity"
+    }
+  },
+  "original": [
+    {
+      "tick": 1,
+      "cause": 0,
+      "kind": "checked",
+      "subject": "A",
+      "actor": "Evaluator and Builder",
+      "choice": "step",
+      "source": "builder-observations@1/progress"
+    },
+    {
+      "tick": 2,
+      "cause": 1,
+      "kind": "requested",
+      "subject": "A",
+      "actor": "Scheduler",
+      "choice": "step",
+      "source": "builder-flows@1/REQ-FLOW-006"
+    },
+    {
+      "tick": 3,
+      "cause": 2,
+      "kind": "withheld",
+      "subject": "A",
+      "actor": "Product owner",
+      "choice": "withhold",
+      "source": "builder-flows@1/REQ-FLOW-006"
+    }
+  ],
+  "at": 2,
+  "branch": [
+    {
+      "tick": 1,
+      "cause": 0,
+      "kind": "checked",
+      "subject": "A",
+      "actor": "Evaluator and Builder",
+      "choice": "step",
+      "source": "builder-observations@1/progress"
+    },
+    {
+      "tick": 2,
+      "cause": 1,
+      "kind": "requested",
+      "subject": "A",
+      "actor": "Scheduler",
+      "choice": "step",
+      "source": "builder-flows@1/REQ-FLOW-006"
+    },
+    {
+      "tick": 3,
+      "cause": 2,
+      "kind": "accepted",
+      "subject": "A",
+      "actor": "Product owner",
+      "choice": "accept",
+      "source": "builder-flows@1/REQ-FLOW-006"
+    },
+    {
+      "tick": 4,
+      "cause": 3,
+      "kind": "completed",
+      "subject": "A",
+      "actor": "Scheduler",
+      "choice": "step",
+      "source": "builder-flows@1/REQ-FLOW-008"
+    },
+    {
+      "tick": 5,
+      "cause": 4,
+      "kind": "released",
+      "subject": "A",
+      "actor": "Scheduler",
+      "choice": "step",
+      "source": "builder-observations@1/capacity"
+    },
+    {
+      "tick": 6,
+      "cause": 5,
+      "kind": "eligible",
+      "subject": "B",
+      "actor": "Scheduler",
+      "choice": "step",
+      "source": "builder-observations@1/capacity"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ The proposed [UX interaction calculus](requirements/COMPUTATIONAL_PATTERNS.md#ux
 Feature subsystems use the same revision, selection and return path. The author can inspect a requirement before choosing any operation and use other features as the application takes shape.
 
 - The **requirements overlay** shows [where an obligation came from](#how-requirements-evolve), who decides, how far it is fulfilled and what has been verified. Requirements without a corresponding step remain visible.
-- The **computational requirements overlay** shows how deadlines, memory, capacity and cost limits constrain the choice of [computation](#the-computational-calculus) and execution environment. It shows the people and programs that would perform the work, their dependencies and handovers.
+- The **computational requirements overlay** shows how deadlines, memory, capacity and cost limits constrain the choice of [computation](#the-computational-calculus) and execution environment. It shows the people and programs that would perform the work, their dependencies and handovers. The author can see how the application weights the remaining choices and [simulate alternative stacks](#simulate-an-application-on-alternative-stacks).
 - A **build proposal** brings the chosen revision, intended work, constraints, evidence and outstanding checks together for review. Only a separate [authorised Build request](requirements/DELIVERY.md#req-build-001-review-the-exact-build) can commission work.
 - An **[animated simulation](requirements/DELIVERY.md#req-run-001-exercise-a-process)** replays the events of a bounded run on the canvas. The reviewer can pause, step through events or follow the same events in text without motion.
 
@@ -216,6 +216,18 @@ Start with a question such as “Could the reviewer have known the shipment arri
 3. **Try a different choice.** Take over a role at a decision or redesign part of the flow in a branch. Preserve the past and the original evidence. Recompute affected events or leave them unresolved. A later outcome from the original case is a comparison point, never a predetermined result for the changed branch.
 
 After review, an author can propose a revision based on the experiment. Commissioning a real change still requires the [owner’s Build decision](requirements/DELIVERY.md#req-build-001-review-the-exact-build). After implementation, fresh observations can test the revised model and inform the next change.
+
+### Simulate an application on alternative stacks
+
+**Application → Simulation → Layered composition and application requirement weightings → World model**
+
+In App Builder, choose an application revision and a workload. Instantiate the same business flow on a theoretical stack with assumed capacities or on a model of a real stack, such as a cloud service running on EC2. Each [realisation](#layers-of-realisation) binds the work to particular procedures, software and resources. Run the scenario in Play. Compare what finished, what waited, which limits held and where the runs first differed. The real stack supplies evidence for the model. Play never provisions or operates it.
+
+Pause at a result and follow the responsible step through the layers of the composition. For example, follow a late trade batch from the business deadline to the computation, the workers sharing the load and the world model that estimates their time. Inspect the exact operation, revision, inputs, rule and supporting evidence. Business, organisational and computational views share the same work. In either the isometric or top-down view, return to the same branch, role, paused event and selection.
+
+The **application** owns the [weightings](requirements/APPLICATION.md#req-compute-001-overlay-computational-requirements). A trading application might value low latency most, while a reporting application might favour throughput and low cost. Both can use the same world model. The **world model** supplies the measures and rules. A preference can never excuse a missed deadline, prohibited location or missing approval.
+
+Changing only the weights explains a different preference over the same results. To test a different stack, [run a copy](requirements/DELIVERY.md#req-run-002-contain-and-reproduce-experiments) and preserve the original. The [PoC roadmap](../.ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md#feature-roadmap) connects this journey to the [comparison of blueprints](ROADMAP.md#roadmap).
 
 ## Ownership and lifetime
 

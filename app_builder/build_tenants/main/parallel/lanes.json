@@ -1,0 +1,62 @@
+{
+  "simulation": {
+    "name": "Simulation",
+    "capabilities": ["09 Clock and scheduler", "10 Entities and flows", "11 Resources", "12 Behaviour and decisions", "13 Scenarios and environment"],
+    "streams": ["H"],
+    "operation": "simulate",
+    "brief": "Advance a bounded queue in logical time. Compare a healthy pool with a lost and restored worker. Make step and uninterrupted playback agree. Emit facts with stable identities. Leave the verdict to analysis.",
+    "probe": "At 3000 ms the third batch still holds three workers. The fourth waits 204 ms. No arrivals are lost. Change the recovery time and replay from the same prefix.",
+    "sources": ["design/PLAY.md", "code/simulation/schedule.ts", "code/simulation/stacks/capacity.ts", "tests/stacks.test.ts"],
+    "effort": "high for ordering, conservation and replay"
+  },
+  "interaction": {
+    "name": "Interaction",
+    "capabilities": ["14 Canvas and spatial layout", "15 Camera and semantic zoom", "16 Selection and commands"],
+    "streams": ["B", "A"],
+    "operation": "navigate",
+    "brief": "Own input, camera and focus. Zoom from application to run, composition with weights, and model rule. Preserve the selected batch across projections. Emit commands separately from changes of viewpoint.",
+    "probe": "Select batch 4, follow its calculation by keyboard, switch projection and go Back. Recover the same focus, camera and paused event without advancing the run.",
+    "sources": ["design/PLAY.md", "code/canvas.ts", "code/simulation/ui/Controls.tsx", "code/simulation/ui/StackTrace.tsx"],
+    "effort": "high for spatial continuity and keyboard navigation"
+  },
+  "visualisation": {
+    "name": "Visualisation",
+    "capabilities": ["17 Rendering and animation", "18 Layers and overlays"],
+    "streams": ["B"],
+    "operation": "project",
+    "brief": "Present one scene in top-down and isometric views. Make input, queue, worker utilisation and late deliveries visible at a glance. Render the supplied camera and selection. Keep time and controls outside the renderer.",
+    "probe": "Show why batch 4 is late on a recovered pool. Retain its ID and text cue with motion disabled, colour removed and the layer toggled. Changing projection never reruns work.",
+    "sources": ["design/PLAY.md", "code/simulation/ui/StackBoard.tsx", "code/simulation/ui/TopDown.tsx", "code/simulation/ui/play.css"],
+    "effort": "high for readable layers and accessible equivalents"
+  },
+  "models": {
+    "name": "World models and applications",
+    "capabilities": ["01 World model registry", "02 World model editor", "03 Composition", "04 Evidence and induction", "05 Application composition", "06 Requirements and weights", "07 Computational calculus", "08 Realisation"],
+    "streams": ["C", "D", "E", "F", "G"],
+    "operation": "compile",
+    "brief": "Bind the G7 application, rule and theoretical stack to an explicit plan. Keep evidence, hard limits and preferences distinct. Reuse the existing capacity calculation. Return enough provenance to drill back to the rule.",
+    "probe": "Refuse a mismatched unit or revision. An unknown price stays unknown. Reverse the preferences without changing the workload. Never label a hypothetical stack as observed.",
+    "sources": ["design/PLAY.md", "code/world-core.ts", "code/simulation/stacks/model.ts", "code/simulation/stacks/weights.ts"],
+    "effort": "high for bindings and evidence boundaries"
+  },
+  "analysis": {
+    "name": "Analysis and comparison",
+    "capabilities": ["19 Metrics and telemetry", "20 Diagnostics and causality", "21 Experiments and comparison"],
+    "streams": ["H", "E", "G"],
+    "operation": "diagnose",
+    "brief": "Read recorded facts. Attribute each missed deadline to service or waiting and trace back to the first divergence. Apply the supplied limits before preferences. Preserve the original trace.",
+    "probe": "Batch 4 has 850 ms of service and still finishes 54 ms late. Explain the earlier worker loss and subsequent wait. Changing a weight cannot make an ineligible run pass.",
+    "sources": ["design/PLAY.md", "code/simulation/diagnostics.ts", "code/simulation/stacks/weights.ts", "tests/stacks.test.ts"],
+    "effort": "high for separating evidence, causes and preferences"
+  },
+  "platform": {
+    "name": "Persistence, interchange and feedback",
+    "capabilities": ["22 Persistence and event history", "23 Assistant and host interchange", "24 Build and feedback"],
+    "streams": ["A", "I"],
+    "operation": "restore",
+    "brief": "Reopen the exact private run paused with its local visit. Keep an explicit shared origin separate from personal navigation. Use host-independent offline MCP interchange and keep build feedback read-only.",
+    "probe": "Refuse a changed history or incompatible plan. On reconnect restore no share or authority. Another person's camera stays private. Only explicit Follow moves the recipient.",
+    "sources": ["design/MCP.md", "code/simulation/replay.ts", "code/executive/sidecar/interchange.ts", "tests/private-interchange.mjs"],
+    "effort": "high for recovery, history integrity and privacy"
+  }
+}

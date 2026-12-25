@@ -1,5 +1,7 @@
 # Parallel work on Multiverse
 
+**Starting a subsystem session?** Use the [six session assignments](../build_tenants/main/parallel/README.md) for the next gameplay experiment. They divide the 24 capabilities across the streams below. The four-session example covers the earlier project recovery exercise.
+
 **Proposed split.** The [roadmap](ROADMAP.md#roadmap) orders demonstrations. All nine streams can start design now against small examples. Split [Projects and canvas](ROADMAP.md#modules) between A and B. Keep the other seven modules intact in [one build tenant](../build_tenants/main/design/DESIGN.md#implementation-baseline).
 
 In **Projects**, choose **Import JSON** for [models.json](../examples/workstreams/models.json), then [project.json](../examples/workstreams/project.json). Open **Parallel work**.

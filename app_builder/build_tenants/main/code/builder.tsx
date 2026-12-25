@@ -1,5 +1,7 @@
 import { ArrowRight, Boxes, ClipboardList, GitFork, History, ListChecks, Play, RotateCcw, StepForward } from 'lucide-react'
-import { pinFor, unlinkedCheck, type Plan } from './contracts.ts'
+import { baseline, same, pinFor, unlinkedCheck, type Plan } from './contracts.ts'
+import {Launcher} from './simulation/ui/Launcher.tsx'
+import {Stacks} from './simulation/ui/Stacks.tsx'
 import { allKeys, get } from './catalogue.ts'
 import { Cutoff, Fields, Glyph, Source } from './library.tsx'
 import { type Props, runById } from './state.ts'
@@ -60,10 +62,13 @@ export function Builder({s,send}:Props) {
     <div className="heading-row">
       <div><h1 tabIndex={-1} id="heading">Gas settlement</h1><div className="meta">G7<i/>Buyer B<i/>{s.runId?'Run '+s.runId:'Working copy'}<i/>Simulation</div></div>
       <div className="actions">
+        <Launcher className="btn" label="Compare stacks" disabled={!same(p,baseline)}
+          render={close=><Stacks close={close}/>}/>
         <button className="btn" id="history" onClick={()=>send({type:'open',modal:'history',trigger:'history'})}><History/>Runs ({s.library.runs.length})</button>
         <button id="build" className="btn" disabled={!!s.fork} title={s.fork?"Forks are simulations only":undefined} onClick={()=>send({type:'open',modal:'build',trigger:'build'})}><ClipboardList/>Review build</button>
       </div>
     </div>
+    {!same(p,baseline)&&<p>Stack comparison uses the original G7 scenario. Reset the scenario to compare it.</p>}
     <Experiment s={s} send={send}/>
     <div className="columns builder">
       <div className="stack">

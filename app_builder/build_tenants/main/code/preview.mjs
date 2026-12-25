@@ -1,3 +1,8 @@
+import {checkEvidence} from './simulation/inspection/check.mjs'
+import {checkHandover} from './simulation/handover/check.mjs'
+import {checkStacks} from './simulation/stacks/check.mjs'
+import {checkDelivery} from './simulation/delivery/check.mjs'
+import {checkPins} from './simulation/check-pins.mjs'
 import {build} from 'esbuild'
 import starters from './projects/starters/files.mjs'
 import {pageTitle,productName} from './brand.ts'
@@ -20,12 +25,17 @@ const examples={name:'examples',setup(bundler){
   bundler.onLoad({filter:/[\\/]projects[\\/]starters[\\/]files\.mjs$/},
     ()=>({loader:'json',contents:JSON.stringify(starters)}))
 }}
+checkPins()
+checkDelivery()
+checkHandover()
+checkStacks()
+checkEvidence()
 const files=await build({plugins:[examples],entryPoints:['code/browser.tsx'],bundle:true,minify:true,write:false,jsx:'automatic',target:'es2022',legalComments:'inline',define:{__REVIEW_EXAMPLES__:JSON.stringify(briefs),'process.env.NODE_ENV':'"production"'}})
 const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2','base64')
 const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css',
   'code/world.css','code/world-host.css','code/projects/projects.css','code/projects/starters/style.css',
   'code/projects/trail/style.css','code/projects/feedback/style.css','code/projects/play/style.css',
-  'code/projects/play/scenario-run.css','code/projects/compare/style.css','code/executive/ui/style.css','code/executive/map/style.css','code/executive/trace/style.css','code/executive/sidecar/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
+  'code/projects/play/scenario-run.css','code/projects/compare/style.css','code/executive/ui/style.css','code/executive/map/style.css','code/executive/trace/style.css','code/executive/sidecar/style.css','code/simulation/ui/play.css'].map(path=>readFile(path,'utf8')))).join('\n')
 const buildId=createHash('sha256').update(files.outputFiles[0].contents).update(css).update(font,'base64').digest('hex').slice(0,12)
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
@@ -38,10 +48,13 @@ const html=`<!DOCTYPE html>
 </head><body><div id="root"></div><script id="mv-review" type="application/octet-stream"></script><script>${files.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`
 const serve=process.argv.includes('--serve')
 const sandbox=serve&&process.env.STDO_G7_SANDBOX
-let embed
+let embed,play
 if(!sandbox){
   await mkdir('dist',{recursive:true})
   await writeFile('dist/index.html',html)
+  const {playPage}=await import('./simulation/build.mjs')
+  play=await playPage(font)
+  await writeFile('dist/play.html',play)
   // One application bundle. The launch profile adds the public example and
   // permits same-origin session messages only on the private loopback page.
   const sample=await readFile('../../examples/self-evolution/challenge-project.json','base64')
@@ -51,7 +64,7 @@ if(!sandbox){
   await writeFile('dist/sidecar.html',workspace)
   const {embeddedReview}=await import('./executive/embed/build.mjs')
   embed=await embeddedReview(font)
-  console.log('Built offline application in dist/index.html')
+  console.log('Built offline application in dist/index.html and simulation in dist/play.html')
 }
 if(serve){
   const port=Number(process.env.PORT||4184)
@@ -70,6 +83,10 @@ if(serve){
     res.setHeader('X-Content-Type-Options','nosniff')
     if(req.method==='GET'&&(req.url==='/'||req.url==='/index.html')){
       return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(page)
+    }
+    if(play&&req.method==='GET'&&req.url==='/play.html'){
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'})
+      return res.end(play)
     }
     if(embed&&req.method==='GET'&&req.url==='/embed.html'){
       return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(embed)

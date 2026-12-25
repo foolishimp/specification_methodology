@@ -4,6 +4,105 @@ Install dependencies with `npm ci` at the tenant root and make Playwright Chromi
 
 The separate `npm run test:handoff` exercises the [bridge](bridge.mjs) and [ticket journey](handoff-browser.mjs) with a private installed `STDO_PREFIX` and disposable local targets. It can create a real test ticket. Use only within the [private target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target).
 
+## Simulation checks
+
+For the frozen local comparison, give the participant only the [challenge](PLAYER.md). Use the [independent walkthrough](PLAY_REVIEW.md) separately. Verify the exact subjects before relying on the expected outcomes.
+
+From this tenant with Node 24, run the [one-slot proof](../design/PLAY.md) and save its result in a fresh directory. The console example runs without a host. Open the saved file in `dist/play.html` using **Open run**.
+
+```sh
+unset STDO_G7_SANDBOX
+npm run build
+trial=$(mktemp -d)
+node code/simulation/example.mjs > "$trial/decision.json"
+node --test tests/simulation.test.ts tests/delivery-play.test.ts tests/runner-change.test.ts tests/queue-setup.test.ts tests/inspection.test.ts tests/simulation.mjs
+```
+
+If the original induction package is available, give its exact project to the [binding check](simulation.test.ts) and [MCP hosts](private-interchange.mjs). Compare the resulting run with the retained example.
+
+```sh
+export MV_INDUCTION="$PWD/dist/multiverse-lab/stdo-builder-induction/project.json"
+node code/simulation/example.mjs "$MV_INDUCTION" > "$trial/from-review.json"
+cmp "$trial/decision.json" "$trial/from-review.json"
+node code/simulation/inspection/example.mjs "$MV_INDUCTION" > "$trial/evidence.json"
+cmp "$trial/evidence.json" code/simulation/inspection/retained.json
+node --test --test-name-pattern T-026 tests/simulation.test.ts tests/inspection.test.ts tests/private-interchange.mjs
+```
+
+The build [checks the rule source identities](../code/simulation/check-pins.mjs). Preserve older implementations when adding a revision. An intentional rules change needs a new identity and replay checks. Changing only the display leaves rule identities alone.
+
+The [shipment tests](delivery-play.test.ts) check role visibility, cutoff, changed inputs, fresh decisions, invalid restarts and independent bundling. Both MCP workspace hosts test a private delivery trial without the induction. The [runner change checks](runner-change.test.ts) and [player journeys](simulation.mjs) cover both directions, replay through a rewound fork, semantic refusal, separate downloads and byte-for-byte return. These are bounded local cases. They do not supply a human walkthrough.
+
+[Builder setup checks](queue-setup.test.ts) verify 256 combinations of slot count, bound and exact runner. The player checks run a complete copy, restore a rewound source and refuse a changed setting. For the packaged samples, load `two-slots.json` and `three-events.json` in turn. Return to the starting setup after each. Compare that run with `decision.json`. The [package check](play-package.test.ts) verifies both named view examples against the public file digests observed during the two-profile test.
+
+With the verified induction, run `node --test --test-name-pattern scripts-only tests/simulation.mjs tests/private-interchange.mjs`. This checks the [packaged review](simulation.mjs) and a restricted workspace panel. Both keep the sandbox at scripts only. Exercise a two-slot setup copy, a personal bookmark and a named view without form submission. The normal workspace test also allows downloads for explicit transfers.
+
+In [World Builder](world-view.mjs), exercise keyboard zoom and Fit with unchanged content. A separate first-layout case delays the observer for the board. The rendered model must match its actual viewport even before that notification.
+
+The [board checks](play-panel.mjs) measure names, values, focus and the visible floor on restart. The [prediction journey](play-prediction.mjs) checks both cameras, the active track, a role switch and a rewind. Run the [private workspace cases](private-interchange.mjs) for the same prediction in a browser and scripts-only MCP App. Compare traffic before and after the player closes.
+
+### Build one simulation capability
+
+From the main tenant, run the [isolated source tests](play-modules.test.ts) and the [event checks](replay-boundary.test.ts) with the installed dependencies. Then copy the [local module export](../code/simulation/modules/README.md) to an empty location outside the checkout. Only the build needs the application dependencies.
+
+```sh
+node --test tests/play-modules.test.ts tests/replay-boundary.test.ts
+example=$(mktemp -d)
+node code/simulation/modules/build.mjs --only replay --out "$example/replay"
+node "$example/replay/check.mjs" --example
+node code/simulation/modules/build.mjs --out "$example/all"
+(cd "$example/all" && shasum -a 256 -c SHA256SUMS && node check.mjs)
+```
+
+The [build](../code/simulation/modules/build.mjs) accepts one of `compose`, `replay`, `queue-1`, `queue-2`, `view-1` or `view-2`. Omit `--only` for all six Builder modules. The tests copy just the required sources into temporary checkouts. Each standalone build must match its counterpart byte for byte. They also replace just the second display in a disposable copy, run all four pairings, restore the earlier display and repeat. Never replace a retained candidate.
+
+Select the independent [visibility comparison](../code/simulation/modules/VISIBILITY.md) with `--only visibility-1`. The [contract checks](visibility.test.ts) use permitted accounts and the real Shipment 42 projection. The isolated module needs no case file or simulation runner.
+
+```sh
+node --test tests/visibility.test.ts
+node code/simulation/modules/build.mjs --only visibility-1 --out "$example/visibility"
+(cd "$example/visibility" && shasum -a 256 -c SHA256SUMS)
+```
+
+### Handover checks
+
+Run [the scheduler](schedule.test.ts) independently, then run [G7](handover.test.ts). Open the output files in **G7 handover**. The lost-reply examples stop before you check the record.
+
+```sh
+node --test tests/schedule.test.ts tests/handover.test.ts
+handover=$(mktemp -d)
+for scenario in reduced cycle away lost restricted other
+do
+  node code/simulation/handover/example.mjs "$scenario" > "$handover/$scenario.json"
+done
+```
+
+Compare all 625 four-task, single-reply graphs to a separate reachability calculation. In the G7 case vary three or four workers, lock retention, availability, delivery of the reply, three record conditions and both decisions. This covers 96 combinations, including settings that have no effect after an earlier stop. Restore the file at every new branch event. The [workspace hosts](private-interchange.mjs) exercise the private examples, wrong-revision recovery, closing and reopening. No real decision is requested.
+
+### Package the player
+
+Build from the main tenant with Node 24. Start in a fresh directory. Include the verified project when it is available.
+
+```sh
+unset STDO_G7_SANDBOX
+npm run build
+play=$(mktemp -d)
+node code/simulation/package.mjs --out "$play/examples"
+(cd "$play/examples" && shasum -a 256 -c SHA256SUMS)
+```
+
+With `MV_INDUCTION` set as above, add the optional exact project and [test its public entry points](play-package.test.ts).
+
+```sh
+node code/simulation/package.mjs --out "$play/complete" --induction "$MV_INDUCTION"
+(cd "$play/complete" && shasum -a 256 -c SHA256SUMS)
+MV_TEST_SIDECAR="$play/complete/kit/mcp.mjs" node --test --test-name-pattern T-026 tests/private-interchange.mjs
+```
+
+Start with `index.html` and the [walkthrough](../code/simulation/WALKTHROUGH.md). The [packer](../code/simulation/package.mjs) checks the supplied project digest and retained evidence before creating the destination. Repeat into a different directory. Compare the files with `diff -qr`. Preserve the original directory if an operation stops partway through.
+
+The [offline destinations tests](simulation.mjs) exercise **Projects** with and without the optional induction. Assert one explicit local navigation per link, an isolated tab, no referrer, no transfer of the run, and return to the paused event and camera. The ordinary `dist/play.html` has no project links.
+
 ## Sidecar checks
 
 After `npm run build`, run `node --test tests/sidecar.test.ts tests/executive-sidecar.mjs`. The [replay](sidecar.test.ts) and [browser journeys](executive-sidecar.mjs) use the unchanged [challenge project](../../../examples/self-evolution/challenge-project.json). A local SDK client starts the stdio server. No provider, clipboard or remote service is needed.
@@ -14,11 +113,25 @@ To check an extracted kit, set `MV_TEST_SIDECAR` to its absolute `mcp.mjs` path.
 
 The [walkthrough](../../../contracts/ux/REVIEW.md#a-delayed-answer) still needs a modeller and a live MCP host. Check which item the person recognises before any prompt that discloses the route. Observe the words, tool calls, source citation, consent, actual return and what happens on interruption.
 
-Run `node --test tests/sidecar-memory.test.ts tests/sidecar-recovery.mjs` for the [private return](../design/MCP.md#private-trace-recovery). The [storage cases](sidecar-memory.test.ts) exercise stale writes, readback and missing support. The [restart cases](sidecar-recovery.mjs) use disposable browser profiles and new stdio MCP processes on one dedicated loopback port. Set `MV_RECOVERY_PROOF` to a new empty directory for the four before and after comparisons. The files contain sample data, project and place digests, visible state, disclosure and operation names. They omit capability values. The panel case in [workspace interchange](workspace-interchange.mjs) checks document-only recovery and withdrawal.
+Run `node --test tests/sidecar-memory.test.ts tests/sidecar-recovery.mjs` for the [private return](../design/MCP.md#private-trace-recovery). The [storage cases](sidecar-memory.test.ts) exercise stale writes, readback and missing support. The [restart cases](sidecar-recovery.mjs) use disposable browser profiles and new stdio MCP processes on one dedicated loopback port. Set `MV_RECOVERY_PROOF` to a new empty directory for the four private return comparisons and two named view transfers. The files contain sample data, project and place digests, visible state, disclosure and operation names. They omit capability values. The panel case in [workspace interchange](workspace-interchange.mjs) checks document-only recovery and withdrawal.
 
 Use `node --test tests/workspace-interchange.mjs tests/interchange-calculus.test.ts` for the [workspace and pattern comparison](../../../examples/sidecar-calculus/README.md). The host uses the SDK over stdio and a sandboxed AppBridge. To capture the shelf and evidence states, set `MV_INTERCHANGE_PROOF` to an existing private output directory. The sandbox test uses sample data and keeps the design local. Run the host checks against an extracted kit with the same `MV_TEST_SIDECAR` setting.
 
 After a build, run `node --test tests/project-views.test.ts tests/projects-starters.mjs tests/workspace-interchange.mjs` for [named model views](../design/DESIGN.md#personal-and-shared-views). These checks cover the three file formats, local save conflicts, a fresh recipient and two readers exchanging a project without sharing a selection over MCP.
+
+### Verify named application views
+
+Check the [Trace view contract](../design/MCP.md#named-application-views) in a fresh directory. After a build, run the checks with the local SDK host.
+
+```sh
+proof=$(mktemp -d)
+MV_RECOVERY_PROOF="$proof" MV_VIEW_PROOF="$proof" node --test --test-concurrency=1 \
+  --test-name-pattern 'T-025' tests/trace-views.test.ts tests/private-bookmarks.test.ts tests/sidecar-recovery.mjs tests/private-interchange.mjs
+```
+
+Compare the `companion` in each `*-view.json` with the recipient before and after Back. The two test records contain observations as well as the public view. Only the value of `companion` is the downloaded transfer. The separate panel and browser captures show the pending MCP citation and the received view. Verify that the original receipt still works after the visit. Repeat in a new directory with WebKit.
+
+For [private bookmarks](../code/executive/README.md#keep-more-than-one-private-route), compare the two returned origins with their respective cameras. Check a stale removal, a denied write, a damaged neighbour, forgetting Resume and resetting appearance in a second project. Use the temporary browser link and panel to check that neither a companion nor a conversation selection contains the private marker. Files ending in `-book-add.png`, `-book-names.png` and `-book-plain.png` show the save result, personal menu and plain background.
 
 ## Project review
 

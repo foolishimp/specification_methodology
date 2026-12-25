@@ -3,13 +3,13 @@ import {z} from 'zod'
 import {Display,openPlace,savePlace,type Visit} from '../trace/trace.ts'
 import type {Verified} from './launcher.ts'
 
-type Project=Pick<Verified,'workspace'|'sha'>
+export type Project=Pick<Verified,'workspace'|'sha'>
 const Record=z.strictObject({
   format:z.literal('multiverse.private-trace/1'),project:z.string(),sha:z.string(),
   review:z.string(),step:z.string().nullable(),display:Display,place:z.string()
 })
 
-function decode({workspace,sha}:Project,raw:string):Visit{
+export function decode({workspace,sha}:Project,raw:string):Visit{
   const data=Record.parse(JSON.parse(raw))
   if(data.project!==workspace.id||data.sha!==sha)throw Error('different file')
   const review=workspace.applications.flatMap(h=>h.reviews).find(r=>r.id===data.review)
@@ -17,16 +17,16 @@ function decode({workspace,sha}:Project,raw:string):Visit{
   return {trace:openPlace(review,data.step,data.place),display:data.display}
 }
 
-function encode(project:Project,{trace,display}:Visit){
+export function encode(project:Project,{trace,display}:Visit){
   const raw=JSON.stringify({format:'multiverse.private-trace/1',project:project.workspace.id,sha:project.sha,
     review:trace.id,step:trace.step,place:savePlace(trace),display})
   decode(project,raw)
   return raw
 }
 
-type Command={type:'check'}|{type:'resume'|'forget',expected:string}
+export type Command={type:'check'}|{type:'resume'|'forget',expected:string}
   |{type:'remember',expected:string|null,value:string}
-type Result={status:'ok'|'failed'|'changed',raw:string|null}|{status:'unknown'}
+export type Result={status:'ok'|'failed'|'changed',raw:string|null}|{status:'unknown'}
 export type Memory={
   raw?:string|null,saved?:Visit,problem?:string,cmd?:Command,
   confirming?:boolean,notice?:string,remembered?:boolean,open?:Visit

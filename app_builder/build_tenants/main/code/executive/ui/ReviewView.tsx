@@ -21,7 +21,7 @@ type Message={type:'section',section:Section}|{type:'step',step:number}
   |{type:'download',packet:Packet}|{type:'result',ok:boolean}
 type Send=(m:Message)=>void
 type Data=Pick<Review,'project'|'models'>
-type Props={packet:Packet,example?:boolean,scenario?:{data:Data,trial?:ReactNode},embedding?:Embedding,
+type Props={packet:Packet,simulation?:ReactNode,example?:boolean,scenario?:{data:Data,trial?:ReactNode},embedding?:Embedding,
   sidecar?:{step:string|null,accessory:TraceAccessory,close:()=>void,personal:PersonalSave}}
 
 function update(s:State,m:Message):State{
@@ -183,7 +183,7 @@ function Record({embedding,review}:{embedding:Embedding,review:Review}){
   </details>
 }
 
-function Review({packet,example,scenario,embedding,sidecar}:Props){
+function Review({packet,simulation,example,scenario,embedding,sidecar}:Props){
   const {review,previous}=packet,{brief:b}=review
   const selected=b.steps.findIndex(t=>t.id===(sidecar?.step??embedding?.step))
   const [s,dispatch]=useReducer(update,{section:previous&&embedding?.compare?'Changes':
@@ -238,6 +238,7 @@ function Review({packet,example,scenario,embedding,sidecar}:Props){
             aria-current={s.section===section?'page':undefined} onClick={()=>send({type:'section',section})}>{section}</button>)}
         </nav>
         <div className="mv-play">
+          {simulation}
           <button className="mv-trace" aria-haspopup="dialog" title="Trace the steps and their evidence"
             onClick={e=>trace({button:e.currentTarget})}><Orbit/>Trace</button>
           <ReviewMap review={review} step={scope} log={log}/>

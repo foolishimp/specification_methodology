@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+
+export async function predict(p,url){
+  const button=name=>p.getByRole('button',{name,exact:true})
+  const play=async(...steps)=>{for(const action of steps)await button(action).press('Enter')}
+  const save=async()=>{
+    const pending=p.waitForEvent('download')
+    await play('Save run')
+    return readFile(await (await pending).path())
+  }
+  const output=p.getByRole('group',{name:'Test a prediction'}).getByRole('status')
+  const text=()=>output.innerText()
+  const noLeak=async()=>{
+    assert.doesNotMatch(await p.locator('body').innerText(),/17:55|18:07|18:15/)
+    assert.doesNotMatch(await p.locator('.sy-map').getAttribute('aria-label'),/17:55|18:07|18:15/)
+  }
+  p.setDefaultTimeout(4000)
+  await p.goto(url+'#oil-top-down')
+  await play('Step','Step')
+  const paused=await save()
+  await play('At transfer')
+  assert.match(await text(),/No visible transfer/)
+  await noLeak()
+  await play('Isometric','Operator')
+  assert.match(await text(),/Matches.*17:55/s)
+  await play('At entry')
+  assert.match(await text(),/No visible service entry/)
+  assert.doesNotMatch(await text(),/18:07|18:15/)
+  await play('Reviewer','At transfer')
+  await noLeak()
+  assert.deepEqual(await save(),paused)
+  await play('Step')
+  assert.match(await text(),/First mismatch at 17:55.*18:07/s)
+  assert.doesNotMatch(await text(),/18:15/)
+  await play('Top down','Timing')
+  assert.match(await text(),/First mismatch at 17:55.*18:07/s)
+  await play('At entry')
+  assert.match(await text(),/Matches.*18:07/s)
+  await play('Previous step')
+  await noLeak()
+  await play('Try earlier entry','At transfer')
+  assert.match(await text(),/First mismatch at 17:55.*17:57/s)
+  assert.doesNotMatch(await p.locator('body').innerText(),/18:07|18:15/)
+  await play('Original')
+  assert.match(await text(),/No visible transfer/)
+  await play('Rewind')
+  assert.doesNotMatch(await text(),/17:57|18:07|18:15/)
+  await play('At transfer')
+  assert.equal(await button('At transfer').getAttribute('aria-pressed'),'false')
+  await play('At entry')
+  await p.locator('input[type=file]').setInputFiles({name:'case.json',mimeType:'application/json',buffer:paused})
+  await p.getByRole('heading',{name:'At the cutoff'}).waitFor()
+  assert.equal(await button('At entry').getAttribute('aria-pressed'),'false')
+  await noLeak()
+  assert.deepEqual(await save(),paused)
+}

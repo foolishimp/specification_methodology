@@ -3,6 +3,7 @@ import {App,PostMessageTransport} from '@modelcontextprotocol/ext-apps'
 import {createRoot} from 'react-dom/client'
 import {z} from 'zod'
 import {proposalText,verifyPacket,type Review} from '../review.ts'
+import {BuilderSimulation} from '../../simulation/ui/Simulation.tsx'
 import {ReviewView} from '../ui/ReviewView.tsx'
 import {cursorKey,cursorRequest,type Embedding} from '../ui/handback.ts'
 
@@ -61,7 +62,7 @@ async function show(data?:Record<string,unknown>,meta?:unknown){
         await app.updateModelContext({content:[{type:'text',text}],structuredContent:context},{timeout:8000})
       }
     }
-    root.render(<ReviewView packet={packet} embedding={embedding}/>)
+    root.render(<ReviewView simulation={<BuilderSimulation review={packet.review}/>} packet={packet} embedding={embedding}/>)
   }catch{
     if(request===generation)status('Review unavailable. Ask the host for a complete, matching review.',true)
   }

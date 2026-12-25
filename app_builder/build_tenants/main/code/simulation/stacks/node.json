@@ -1,0 +1,24 @@
+{
+  "contract": "g7.stack/1",
+  "workload": "G7.A.1000",
+  "units": "ms/MiB/credits",
+  "kind": "sample",
+  "revision": "Node.1",
+  "workers": 4,
+  "credits": null,
+  "peak": null,
+  "observed": "2026-12-24T00:09:17.110Z",
+  "source": "d76917182abda051f115736a83e2751a7054705dcfcbcba4c095222d7f65d0a9",
+  "runtime": "Node v24.7.0 · darwin arm64",
+  "location": "Local process",
+  "parallelism": 16,
+  "scheduling": "Four warm worker threads · contiguous batches",
+  "elapsed": 58.450500000000005,
+  "durations": [
+    57.54979199999998,
+    57.273458000000005,
+    57.50591700000001,
+    57.58520800000001
+  ],
+  "rssKiB": 212688
+}

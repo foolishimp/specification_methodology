@@ -44,6 +44,16 @@ In **Projects**, open a model investigation and select an item. Choose **Files �
 
 For a personal backup, **Export private copy** includes the current view, searches, kept items and trail in `multiverse.project/1`. It omits named views. Neither download sends a selection to the conversation. Application histories use the separate [application project](#keep-a-project) format.
 
+### Pass on an application view
+
+Open the same application project in the workspace on both sides. In **Trace**, a named view needs a selected record. For example, in **Oil and power**, follow **Agree a credit** and zoom in. Choose **Views**, enter a name and choose **Preview view**. Anyone with the file can read its name and identifiers. Verify the target, camera, file digest and review. Choose **Cancel** to discard the preview or **Confirm view** to keep it in the open project.
+
+**Download view** requests a separate `trace-view.json` file. Check the download before closing. This file contains one view. The original project stays unchanged. **Update view** replaces the named perspective with the current selection and camera after confirmation. **Retire view** removes the name from this open copy. Neither operation changes previous downloads. Closing the project or reloading clears this list.
+
+In the receiving profile, open that same file version, application and review. In Trace, take your own route to **Ledger proposal**. Choose **Views → Open view file** and select the received file. Check the preview, then **Visit**. Evidence comes from your own verified review. **Back** or Escape returns to Ledger proposal. Your next Trace Back follows your own route. If the identity or evidence check fails, reopen the matching original before trying again.
+
+Use **Save place** for your own return point. Only **Share selection** sends a record to the assistant. Visiting a view also works offline.
+
 ### Resume a private Trace
 
 Use a separate browser profile for each person. In your local MCP configuration, set the server arguments to `["/absolute/path/to/kit/mcp.mjs", "--sidecar", "--port", "4190"]` or choose another dedicated free port. Reserve the port for Multiverse. Open the private browser link in the same profile each time. Anyone using that profile and address can read its saved places. Clearing site data removes them.
@@ -55,6 +65,15 @@ Use a separate browser profile for each person. In your local MCP configuration,
 Identical file copies use the same place. Moving a file works if its contents are unchanged. If its bytes changed, open the original or continue from the project start. **Check place** reads an uncertain result again. The app never adds the place to a project save or a conversation. The separate **Share selection** action sends the selected record and evidence.
 
 An embedded panel, a standalone file and the default temporary port keep a place for the life of that page. Closing or reloading clears it. The manual [Trace text](#trace-evidence) is another way to keep an inspection privately.
+
+### Keep more than one private route
+
+Use **Trace → Save place**. Under **Private bookmark**, give the route a name and choose **Add bookmark**. Check the result before closing Trace. Choose **Bookmarks** in the application header to open a saved route. Give each route its own name even when both reach the same record. For example, remember Ledger proposal through Follow the layers at 120% and Go straight there at 80%. Open each bookmark and use Back to see the difference. Closing Trace returns to the review you left.
+
+- **Remove** asks before deleting one bookmark. **Forget place** affects only Resume. Both actions leave the other records and original file alone.
+- **Use plain background** hides terrain on the Trace canvas for this profile across application projects. **Reset appearance** restores it. The selected record, links and camera stay the same.
+- Private bookmarks and appearance use the [same profile boundary](#resume-a-private-trace) as Resume. On a temporary browser link, a local file or an embedded panel they last only in the open page. Keep separate profiles for different people. A changed file with the same project ID cannot display the old bookmark names. Reopen the original file to recover them.
+- After a storage error, use **Check storage** if offered. Confirm the current list before retrying a change. A damaged individual route can be removed separately. If the entire list is unreadable, **Remove damaged list** requires confirmation and affects only that project's bookmark list.
 
 ## Use an existing MCP host
 

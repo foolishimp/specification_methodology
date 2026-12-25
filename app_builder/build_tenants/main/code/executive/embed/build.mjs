@@ -29,7 +29,7 @@ async function bundle(entry,styles,font,example){
 
 export async function embeddedReview(font){
   const styles=['projects/projects','projects/play/style',
-    'projects/feedback/style','projects/compare/style','executive/ui/style','executive/map/style','executive/trace/style']
+    'projects/feedback/style','projects/compare/style','simulation/ui/play','executive/ui/style','executive/map/style','executive/trace/style']
   const resource=await bundle('app',styles,font)
   await writeFile('dist/review.html',resource)
   const html=await bundle('host',['executive/embed/projects'],font,{resource,results:await examples(),example:await verifyWorkspace(await exampleProject())})

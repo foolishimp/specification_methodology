@@ -89,14 +89,19 @@ export function Board(props:Props){
   const el=useRef<HTMLDivElement>(null)
   const drag=useRef<Gesture>()
   const [size,setSize]=useState<Size>({width:960,height:620})
+  const populated=w.nodes.length>0
   useLayoutEffect(()=>{
-    const observer=new ResizeObserver(([entry])=>{
-      const {width,height}=entry.contentRect
-      if(width>0&&height>0)setSize({width,height})
-    })
-    observer.observe(el.current!)
+    const frame=el.current!
+    function measure({width,height}:Size){
+      if(width>0&&height>0)setSize(old=>old.width===width&&old.height===height?old:{width,height})
+    }
+    // The toolbar changes available height when the first card appears.
+    // A keyboard command can arrive before the observer's first delivery.
+    measure(frame.getBoundingClientRect())
+    const observer=new ResizeObserver(([entry])=>measure(entry.contentRect))
+    observer.observe(frame)
     return ()=>observer.disconnect()
-  },[])
+  },[populated])
   const b=extent(w.nodes),sim=s.layer==='simulation'
   const camera=s.camera??{x:b.left+b.width/2,y:b.top+b.height/2,
     zoom:Math.min(1.32,size.width/b.width,size.height/b.height)}
