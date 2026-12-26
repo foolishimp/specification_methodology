@@ -1,6 +1,6 @@
 # Purpose Context
 
-For the [3.3.5 candidate](RELEASE.md), use the matching Skills adapter in
+For the [3.3.6 candidate](RELEASE.md), use the matching Skills adapter in
 either Codex or Claude. Builder is optional. Work from the selected Product
 and current work record. A context result grants no role or execution right.
 

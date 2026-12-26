@@ -10,7 +10,7 @@ Use a clean project for a trial and preserve any existing receipts.
 
 This installs current Codex or Claude bindings, Purpose Context access and the
 current first-use guides into a selected workspace. The native method and Purpose
-Context remain separately selected Products. Release mode binds the exact 3.3.5 native cut and separate Product pins.
+Context remain separately selected Products. Release mode binds the exact 3.3.6 native cut and separate Product pins.
 The explicit development mode remains unversioned. Neither mode upgrades an
 existing installation or adopts a method on the consumer's behalf.
 
@@ -31,9 +31,9 @@ Use Python 3.11+ and absolute paths. Before installation, obtain:
   package's `specification/composition/DEPENDENCIES.json`. Verification checks
   its pinned public manifest and every listed member; no visual runtime is needed.
 
-For STDO 3.3.5, obtain the two companion archives and
-`cohort-release-v3.3.5.json` from the same release. Verify the release
-record, `stdo-skills-v3.3.5.zip` and `stdo-purpose-context-v3.3.5.zip`
+For STDO 3.3.6, obtain the two companion archives and
+`cohort-release-v3.3.6.json` from the same release. Verify the release
+record, `stdo-skills-v3.3.6.zip` and `stdo-purpose-context-v3.3.6.zip`
 against their release digests before extracting both archives side by side.
 Check `stdo_skills/INVENTORY.json` and `purpose_context/PUBLIC_MANIFEST.json`.
 See [release and migration](../RELEASE.md) for the matching native manifest.
@@ -165,8 +165,8 @@ the package constructor only after the actual native tag/install exists:
 
 ```sh
 "$stdo_python" -B stdo_skills/scripts/package.py --out /absolute/fresh/skills-package \
-  --version 3.3.5 --method-root "$stdo_method_root" \
-  --method-manifest-sha256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4 \
+  --version 3.3.6 --method-root "$stdo_method_root" \
+  --method-manifest-sha256 3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31 \
   --purpose-context "$stdo_context_root"
 ```
 

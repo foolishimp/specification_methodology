@@ -1,4 +1,4 @@
-# STDO Skills 3.3.5 installation and migration
+# STDO Skills 3.3.6 installation and migration
 
 **Private candidate.** Use the offline kit and its inventory for this
 installation. The public release recipe requires the published cohort
@@ -8,17 +8,17 @@ settings or upgrade an existing installation. Check the managed blocks
 separately using the matched manager's `bootstrap --check` after writing.
 Use a clean project for a trial and preserve any existing receipts.
 
-STDO Skills supplies Codex and Claude bindings for STDO 3.3.5.
+STDO Skills supplies Codex and Claude bindings for STDO 3.3.6.
 Its Product ID is `urn:stdo:product-definition:stdo-skills`.
 The two hosts use Purpose Context as their only external component.
 
-Use `cohort-release-v3.3.5.json` to identify the Method and both companion
+Use `cohort-release-v3.3.6.json` to identify the Method and both companion
 archives. Verify the record and the assets against the digests from the
 same release before extracting. Install the Method with its paired manager.
-Check the installed manifest against `stdo-v3.3.5-manifest.json`,
-SHA-256 `7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4`.
+Check the installed manifest against `stdo-v3.3.6-manifest.json`,
+SHA-256 `3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31`.
 
-Extract `stdo-skills-v3.3.5.zip` and `stdo-purpose-context-v3.3.5.zip`
+Extract `stdo-skills-v3.3.6.zip` and `stdo-purpose-context-v3.3.6.zip`
 side by side. Check `stdo_skills/INVENTORY.json` and the independently
 pinned `purpose_context/PUBLIC_MANIFEST.json`. Follow the
 [installation guide](scripts/INSTALLATION.md) with those two directories
@@ -49,7 +49,7 @@ roots. Do not delete broad host directories or rewrite legacy receipts. Historic
 change global registrations or existing Product definitions.
 
 Purpose Context retains the historical catalog entries and binds its two
-current entries to the native 3.3.5 cut. Follow
+current entries to the native 3.3.6 cut. Follow
 [Getting Started](GETTING_STARTED.md) to select the actual purpose/query. Both
 entries are unassessed: a delivery reports `covered: false` until an applicable
 external assessment binds the exact index, corpus and query. A new query
@@ -60,7 +60,7 @@ Automatic host pickup and general effectiveness are claimed only where actually
 observed.
 
 The source Purpose Context manifest includes historical entries; the portable
-release manifest selects only the two 3.3.5 entries. The release package's
+release manifest selects only the two 3.3.6 entries. The release package's
 dependency declaration pins that actual portable tree. Its inventory records the
 transformation from the source dependency declaration, and Purpose Context's
 `SOURCE_RELATION.json` records its catalog projection. Use the final package pin
