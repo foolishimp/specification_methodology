@@ -53,6 +53,26 @@ Codex and `CLAUDE.md` for Claude at the declared source project root. A
 shared repository root may coordinate several products. Never overwrite it
 with a guessed pin.
 
+## Moving an installed project
+
+Before changing the definition, keep the original prefix and a checkpoint
+of the working tree and index. Back up the host receipts and their digests.
+Use the old Skills installer to verify and remove its own unchanged
+bindings on each host before migration. If that check fails, preserve the
+files and reconcile them. Repeat setup after a move. An old receipt can
+still refer to the old location.
+
+Keep instructions outside the two managed delimiters. A matched pair
+encloses generated text which setup may replace. Missing, repeated or
+reversed delimiters in a marked file stop setup. Preserve local changes
+outside the block before proceeding.
+
+To roll back, remove the new bindings with their own trusted installer
+and receipts. Restore the saved definition and startup files at the
+original location. Restore the original bindings there using the old
+prefix and verify both receipts, the Method, the active ticket and
+local edits against the checkpoint.
+
 ## What the installer cannot do
 
 - `adopt` changes the basis after a checked plan. It does not refresh agent

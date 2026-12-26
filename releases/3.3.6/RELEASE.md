@@ -41,6 +41,26 @@ The [payload checksums](PAYLOAD.sha256) identify these six files.
   decision. The two offline Git inputs come from the tagged repository.
   Builder remains a separate private preview.
 
+## Match the source to the selection
+
+The source commit in the comparison supplies the native tree. The
+companion source commit supplies the packaged Product trees. The carrier
+commit adds the release records, scripts and guides. Their distinct IDs
+identify different jobs. The companion tags both select that carrier.
+The public installer checks those tags, the release record, native tags,
+six payloads and the tracked release files. Verify the published release
+record independently before use. The generated local contents list
+only checks the assembled copy.
+
+A local rehearsal uses `--rehearsal CARRIER_COMMIT` before the two
+arguments below. Take the full commit ID from the separately supplied
+selection. That mode uses six payloads, the local native tag and the
+trusted source checkout. It supplies no public release evidence.
+
+The offline runtime is for CPython 3.13 on macOS arm64. Individual
+package compatibility notes do not broaden that selection. Node 24
+is used for an optional decision example. Setup needs no Node runtime.
+
 ## Install from a published download
 
 Use a complete Git checkout with tags at the published

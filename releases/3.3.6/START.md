@@ -1,9 +1,11 @@
 # Start with STDO 3.3.6
 
-This private candidate runs on macOS arm64 with Git and CPython 3.13.
+The offline kit requires macOS arm64, Git and CPython 3.13. General
+Python support in individual Product guides does not extend the
+platform coverage of the bundled wheels.
 Use the native coding agent for everyday work. No Builder installation or
 model API key is required to set up STDO. The optional local decision script
-uses Node 24. See the separate Builder notes for its offline limits.
+uses Node 24. Check `node --version` before running it. See the separate Builder notes for its offline limits.
 
 ## Install and try it on the disposable example
 
