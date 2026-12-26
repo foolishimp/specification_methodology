@@ -18,7 +18,7 @@
 | intake_source | Jim accepted the working model, identified four first-class subjects, clarified dependency direction and asked to bound the next round on 26 December. |
 | triaged_at | 2026-12-26T18:22:09+10:30 |
 | created_at | 2026-12-26T18:22:09+10:30 |
-| updated_at | 2026-12-26T18:28:12+10:30 |
+| updated_at | 2026-12-26T20:11:19+10:30 |
 
 ## Return one runnable contract
 
@@ -62,3 +62,50 @@ These are expected answers for synthetic rules. Pin the work inputs so both star
 **non_closure_conditions.** A UI-specific provider field, an inferred clock conversion, disconnected causes, a canned adapter passing as real work, a hidden dependency on the shared build, or a prompt naming v2 prevents handoff.
 
 **closure_law.** Reconcile the return and any material review findings on that candidate. Only the shared Writer updates `round.json` to `assignable` with the matching v3 kit, lists `parallel/g7-v3.json` in every lane's sources and verifies a new board digest. Jim assigns the sessions. This milestone establishes the kit alone. [T-035](T-035-prove-one-world-without-a-screen.md) owns the joint result.
+
+## Contract candidate returned for independent review
+
+**26 December 2026 ACDT.** Jim authorised the start after the Mesh fit review. The coordinating client recorded its change to the integration Writer role before editing. It retained the review and Multiverse context, used deterministic checks first and targeted high effort for the coupled clock, read and disclosure rules. The client did not expose a separate effort setting. Scope covered only the shared kit, this work record and scoped local Git. There was no fresh worker dispatch or independent assessment.
+
+- Entry and basis check at 19:47. The [design and failure plan](../../../build_tenants/main/parallel/CONTRACT.md) preceded the failing checks at 19:51. At 19:53 all six rows under both rules ran in the test model. The first combined checker ran at 19:55. The [Product Definition](../../../stdo_app_builder.json) verified against its installed basis. All eight frame routes resolved. The proposed Mesh supplied tests only.
+- Base `29a625270a5663c2a7fa2dcf550628b997cd558f`. Review the 18 kit files at `422666b72ab5cd838cca1c39a46c484a45a7dc70` (parallel tree `da5e82747c2a0ea7b05621012fd6bfd9505bebdc`). The [v3 input](../../../build_tenants/main/parallel/g7-v3.json) SHA-256 is `bd34998f42b958bd10acc2f9f80e095d539a3ab2626be5b7ca4fa910b296ee54`. The local ticket commit records this subject separately.
+- At entry the reference checks passed and `headless` failed with `Unknown session`. The new tests could not resolve the missing v3 module. The original two input files, prior exchange oracle and earlier tests remain byte-identical to the base. The new command runs the old assertions before v3.
+- Run the [case checks](../../../build_tenants/main/parallel/CONTRACT.md#reproduction-and-scope) from the main tenant with Node 24.7.0 and Python 3.13. The reference run reproduced the 204 ms wait and 54 ms miss, all four prior cases, twelve v3 trial and rule pairs, and fifteen additional reads. The printed `--examples` stream including its final newline had SHA-256 `88954be4c6429759fb59216fc92cbc3799c50fb06e55dc291d576e732637b715`.
+- The [contract tests](../../../build_tenants/main/parallel/v3.test.mjs) and [transfer tests](../../../build_tenants/main/parallel/v3-transfer.test.mjs) ran with the existing parallel and lifecycle tests. All 31 passed. The [session checks](../../../build_tenants/main/parallel/test_sessions.py) passed 12 of 12. The disposable offline build and all 351 application, server and Executive tests passed.
+
+### Rejection transcript
+
+The following observations are from the shared checker and controlled substitutions. The test exports never count as a capability return.
+
+| Deliberate fault | Observed refusal and reason |
+|---|---|
+| Constant adapter that rejects an obsolete version | `baseline/wait returned different` for plan, history, nextVisit and scene. Platform and analysis diverged at `controller 1320`. The first output cannot answer a changed rule or role. |
+| Copied plan, missing cause or impossible chronology | `simulation baseline/hard returned different history` on each change. A schedule supplies no recorded receipt. |
+| Earlier unrelated P used as the delivery cause | `incorrect cause for R.in`. The risk path must point back to the desk recording. |
+| Changed mark or display field in a publication | `input unavailable at start` for the substituted pin. The closed publication field comparison refused the camera. |
+| Changed offset or omitted receipt mapping | `Calendar offset does not match America/New_York` and `unmapped receipt`. No conversion was inferred. |
+| Crossed rule or withdrawn authority | `wrong question` and `inactive or stale grant` before the answer was accepted. |
+| Headless command in an unimplemented copy | `Missing real adapters: models, simulation, platform, analysis. No substitutes.` T-035 remains open. |
+
+### Disposable board report
+
+The Writer archived the base into a temporary checkout, overlaid the exact kit paths, copied installed dependencies and changed only the scratch round phase to `assignable`. All 420 copied inputs and 16 controls were compared with the shared Product, allowing that one explicit phase difference. Six prepared copies issued six matching prompts. None mentioned the obsolete format. The live board stayed in the contract phase.
+
+- Scratch baseline `b5b6dc7971b56070e82d701e0b5eacf607dc72fbffceb6978853256a3f2d4cc0`. The same Writer claimed the scratch platform row at 20:03:49. In that copy the [private checks](../../../build_tenants/main/parallel/README.md#checks-and-return) passed 31 kit and lifecycle tests, seven replay and sidecar tests, 17 offline interchange tests and TypeScript with no emit. The platform command built its own page. No shared build, live host, desktop control or Builder dispatch was used.
+- At 20:07:20 the helper recorded eight files for the local reproduction report and evidence with receipt `fe31201590afdae5732130c5f56bee1d846ae283ed216bbb16ec549713fa1596`. A scratch ticket edit preserved the receipt. Appending a line to the contract stopped the join with `Shared inputs changed`. Restoring the contract yielded `joint-db3f5825521a` with the identical design report and no private return. This exercised custody only. No T-032 implementation was supplied.
+
+### Browser regression and return
+
+The existing headless browser suite passed 253 of 265 in its concurrent run. Ten page loads and two panel controls timed out. Running `node --test --test-concurrency=1 tests/repair.mjs tests/workspace-interchange.mjs tests/world-host.mjs` passed 55 of 56, including all twelve original failures. One different page load timed out. That test passed alone with `node --test --test-name-pattern 'UX-R1-04 Older G7' tests/repair.mjs`. No timeout, application code or browser assertion was changed. Every case passed at least once. Concurrent reliability remains open.
+
+Writer return to Jim through the coordinator at 20:11 ACDT. The shared checks and copy rehearsal support independent review. They do not establish the six implementations. The original QA findings remain with their decision owner.
+
+### Independent QA handoff
+
+The manual assignment is ready for a separate reviewer. Review only the frozen candidate above against T-028, the [round brief](../../../build_tenants/main/parallel/ROUND.md#what-crosses-an-interface), B-007 F1–F5 and B-008 F4. Use a clean disposable checkout and its installed dependencies. Keep the shared candidate unchanged. Choose high effort for the interaction between ordered time, evidence and permission. Start with the deterministic checks.
+
+1. Derive the expected trade answers from the ticket first. Try to make a forecast or an unrelated earlier cause pass for delivery. Challenge the equal-minute seal, missing mapping, lost notice, stale grant, crossed policy and a hidden successful packet.
+2. Trace a standalone publication, two paths to a shared calculation and two executions. Check the four first-class uses with no example-name dispatch in a consumer. Try an independently supplied adapter and an adapter that returns the first valid result for every input.
+3. In the disposable copy alone set the phase to `assignable`. Follow the [copy protocol](../../../build_tenants/main/parallel/README.md#launch-from-the-repository-root). Verify the private platform checks, all six prompts, preserved ticket-only return and blocked material drift. Record the exact digest, minimal reproduction and affected claim for each finding.
+
+Return pass, revise or stop to Jim and the coordinator against the frozen hash. Independent review has no recorded start or receipt. T-028 remains open for reconciliation and the bounded repair pass. The shared phase remains `contracts`. Jim retains assignment and acceptance. The headless integration proof, linked player trial, live pairing and release each retain their own evidence requirements.
