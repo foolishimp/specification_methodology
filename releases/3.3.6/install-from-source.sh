@@ -54,7 +54,7 @@ PYTHON
 fi
 src=$(mktemp -d)
 trap 'rm -rf -- "$src"' EXIT
-git -C "$here" archive "$head:releases/3.3.6" offline PAYLOAD.sha256 BUILDER.md ENGAGEMENT.md LIMITS.md MIGRATION.md README.md START.md | tar -x -C "$src"
+git -C "$here/../.." archive "$head:releases/3.3.6" offline PAYLOAD.sha256 BUILDER.md ENGAGEMENT.md LIMITS.md MIGRATION.md README.md START.md | tar -x -C "$src"
 mv "$src/offline" "$src/kit"
 mv "$src"/*.md "$src/kit/"
 mkdir "$src/kit/assets"
