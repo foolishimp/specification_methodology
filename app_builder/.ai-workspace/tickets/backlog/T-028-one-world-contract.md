@@ -18,7 +18,9 @@
 | intake_source | Jim accepted the working model, identified four first-class subjects, clarified dependency direction and asked to bound the next round on 26 December. |
 | triaged_at | 2026-12-26T18:22:09+10:30 |
 | created_at | 2026-12-26T18:22:09+10:30 |
-| updated_at | 2026-12-26T20:11:19+10:30 |
+| updated_at | 2026-12-26T22:50:44+10:30 |
+
+**Current QA target** — `cea6bf4f346f3b3d6ef39fba9be351b28e0f2260`. An independent reviewer should first derive and record expectations from this ticket and the governing Product at `29a625270` before reading candidate files or either return. Use the [independent QA handoff](#independent-qa-handoff) against that new target. The [bounded repair return](#bounded-repair-return) follows the earlier evidence.
 
 ## Return one runnable contract
 
@@ -109,3 +111,23 @@ The manual assignment is ready for a separate reviewer. Review only the frozen c
 3. In the disposable copy alone set the phase to `assignable`. Follow the [copy protocol](../../../build_tenants/main/parallel/README.md#launch-from-the-repository-root). Verify the private platform checks, all six prompts, preserved ticket-only return and blocked material drift. Record the exact digest, minimal reproduction and affected claim for each finding.
 
 Return pass, revise or stop to Jim and the coordinator against the frozen hash. Independent review has no recorded start or receipt. T-028 remains open for reconciliation and the bounded repair pass. The shared phase remains `contracts`. Jim retains assignment and acceptance. The headless integration proof, linked player trial, live pairing and release each retain their own evidence requirements.
+
+## Bounded repair return
+
+**26 December 2026 ACDT.** Executive re-entry verified the unchanged kit and installed Method at 22:42. The first 16 v3 tests passed. Further mechanical probes at 22:44 exposed failures on the frozen subject. The same client ended coordination and took the existing direct local Writer assignment for the bounded repair. It retained the prior construction context. Work stayed in a disposable copy until the shared checks passed. Scope covered the kit, tests, this record and path-only local commits. High effort was targeted for coupled evidence and time checks. No independent QA interval is claimed.
+
+**New subject.** Review `cea6bf4f346f3b3d6ef39fba9be351b28e0f2260`, parallel tree `a263ccb814ee4361ae5d631e18a3e13b9eb80d60`. The original `422666b72` remains available for reproduction. The six capability adapters remain unimplemented. The production runner, g7-v3 inputs and live assignment phase are unchanged. The two deterministic example exports matched at SHA-256 `48f872fa1f613fb2b731b06a59bd29d2141def51de1446716078df4ff7d8ed4f`. Printed operations now have distinct, reproducible request IDs.
+
+| Failing case on the first candidate | Bounded correction and check |
+|---|---|
+| A two-answer navigation stub selected the camera or systems view solely from the rule. It passed all 13 checks at seed 815. | Vary camera, perspective and pin for the same permitted question under both rules. Exercise the restricted scene as well. The same isolated stub failed with `interaction camera returned different nextVisit`. A command-driven substitute passed at the same seed. |
+| A changed publication revision or a path to a nonexistent parent still compiled. | Resolve the selected revisions and each G7 reference path. Keep standalone inspection independent. |
+| A blocked history admitted a manufactured packet, changed audience, wrong event kind and late admission from the waiting trial. | Validate the packet, chronology, permitted fields and audience. Require an actual decision and consumption. Reject admission after the hard seal. |
+| A 17:32 fact under relabelled 17:00 headers passed. A repeated latest reply could regress a confirmation. | Check the request instance, actual fact times and permitted position before application. Preserve previous confirmation on refresh failure. A historical pin remains valid. |
+| Removing the cited P receipt still gave a definite blocked diagnosis. | Require evidence reachable through the permitted earlier facts. The incomplete answer now gives `unresolved`. |
+
+The [added tests](../../../build_tenants/main/parallel/v3.test.mjs) first exposed five failures at 22:45 and two more at 22:47. All 23 v3 checks passed at 22:48. The combined parallel and lifecycle run passed 38 of 38. Session management passed 12 of 12. Earlier application and browser results retain their original scope. No new browser reliability claim follows.
+
+**Private rehearsal.** Scratch board `2e5d42716b4b6d4c8559cbca4f3d2fdc2b791f06594315d5782b9deebc1a01b2` issued six v3 prompts. Its 420 inputs and 16 controls matched apart from the deliberate scratch phase switch. The private platform copy passed all 38 combined checks, seven replay and sidecar checks, 17 offline interchange checks and TypeScript with no emit. The four missing real adapters still stopped the headless command. The helper recorded receipt `f5b12108e08adf99cd70f5523f56df7ce1aec92ba9504d4bab66bd5d01e19305`. A ticket edit preserved it. Reader drift blocked joining and restoration produced `joint-1d6913eec25f` with the exact report.
+
+**Return at 22:50 ACDT.** The integration Writer returns the repaired subject to Jim and the Executive. Independent QA is pending. Review the new identity using the earlier handoff procedure, preserving any findings on the earlier subject separately. Return material findings for triage. Leave session choice, acceptance and any release decision with Jim.
