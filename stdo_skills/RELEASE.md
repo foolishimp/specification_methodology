@@ -1,7 +1,6 @@
 # STDO Skills 3.3.6 installation and migration
 
-**Private candidate.** Use the offline kit and its inventory for this
-installation. The public release recipe requires the published cohort
+For an offline trial use the kit and its inventory. The public release recipe requires the published cohort
 record. The installer binds Skills for one host at a time. It does not
 adopt a pin, update AGENTS.md or CLAUDE.md, install Builder, change host
 settings or upgrade an existing installation. Check the managed blocks

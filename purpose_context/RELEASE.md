@@ -1,6 +1,6 @@
 # Purpose Context 3.3.6
 
-**Private candidate.** Use the offline candidate inventory and installer.
+For an offline trial use the kit inventory and installer.
 Public download instructions apply only after qualification and publication.
 Confirm the Product pin and host entries before relying on installed Skills.
 
