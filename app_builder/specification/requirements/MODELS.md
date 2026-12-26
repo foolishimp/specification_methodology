@@ -41,6 +41,10 @@ Only a confirmed publication from the owning workflow can be selected as publish
 
 A new publication leaves existing selections pinned. Show which applications and runs depend on each change and why. The author can keep an available pin, compare alternatives or migrate a copy. Migration invalidates affected results and their build review. Preserve demonstrably unaffected results. If impact cannot be established, label it unknown and require rechecking before use. Withdrawal blocks new use without rewriting prior evidence.
 
+The [interface boundary](../PRODUCT.md#boundary) applies in both directions. A provider exposes its own typed relationships, part identities, operation boundaries, supported clocks and evidence. The consumer distinguishes description from an input binding and records how its choices connect those revisions. Allow an opaque part or an unknown mapping. Never invent a link from a display label.
+
+**Check.** Inspect a provider with the consuming application absent. Add a second perspective using its existing interface. Verify unchanged provider dependencies, inputs, revision, results, costs and effects. Follow one shared performance through two parents and count it once. Remove a mapping and report the affected gap. Change a consumer weight without editing the provider or replaying work.
+
 ## REQ-MODEL-005 Keep domain measures in peer models
 
 - **Status** Active

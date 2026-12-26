@@ -14,8 +14,11 @@ PRODUCT = HERE.parents[2]
 WORK = HERE / "work"
 LANES = json.loads((HERE / "lanes.json").read_text())
 COMMAND = "python3 app_builder/build_tenants/main/parallel/sessions.py"
-KIT = ["g7.json", "g7-v2.json", "lanes.json", "check.mjs", "cases.mjs", "TIME.md",
+KIT = ["ROUND.md", "round.json", "g7.json", "g7-v2.json", "lanes.json", "check.mjs", "cases.mjs", "TIME.md",
        "time.test.mjs", "cases.test.mjs", "platform.test.mjs", "platform.mjs"]
+CASE = HERE / "g7-v3.json"
+if CASE.is_file():
+    KIT.append(CASE.name)
 COPY = [TENANT / part for part in (
     "code", "tests", "design", "package.json", "package-lock.json", "tsconfig.json",
     "FLOWS.md", "studies/lifecycles", *("parallel/" + x for x in KIT),
@@ -25,7 +28,7 @@ CONTROL = [
     "specification/REFERENCE_FRAME_BASIS.md", "specification/INTENT.md",
     "specification/GOALS.md", "specification/PRODUCT.md", "specification/WORKSTREAMS.md",
     *("specification/requirements/" + name + ".md"
-      for name in ("APPLICATION", "COMPOSITION", "DELIVERY", "UX")),
+      for name in ("MODELS", "APPLICATION", "COMPOSITION", "DELIVERY", "UX")),
     "build_tenants/main/parallel/README.md", "build_tenants/main/parallel/sessions.py",
 ]
 
@@ -58,14 +61,15 @@ def inventory(root, entries):
 
 
 def validate(source_root):
+    lanes = read(source_root / "parallel/lanes.json")
     numbers = []
-    for name, lane in LANES.items():
+    for name, lane in lanes.items():
         require(name.isalpha() and name.islower(), f"Invalid session name {name}")
         numbers.extend(int(label.split()[0]) for label in lane["capabilities"])
         for source in lane["sources"]:
             require((source_root / source).is_file(), f"Missing reference {source}")
     require(sorted(numbers) == list(range(1, 25)), "Each capability needs exactly one owner")
-    require({s for lane in LANES.values() for s in lane["streams"]} == set("ABCDEFGHI"),
+    require({s for lane in lanes.values() for s in lane["streams"]} == set("ABCDEFGHI"),
             "Check the original workstream mapping")
 
 
@@ -180,9 +184,10 @@ def join(names, base):
         print(dest / TENANT)
 
 
-def prompt(name, base):
+def prompt(name, base, ticket):
     lane = LANES[name]
-    print(f"""I assign you the Multiverse {name} session as direct Writer for the local proposal only.
+    print(f"""I assign you the Multiverse {name} session ({ticket}) as direct Writer for the local proposal only.
+Read parallel/ROUND.md in the copy and {ticket} in the shared Multiverse backlog.
 Use STDO Work with the session instructions in app_builder/build_tenants/main/parallel/README.md
 and its parallel/TIME.md and {name} entry of lanes.json. Use the guide's shell setup at the repository root and verify the installed basis.
 Set reasoning effort to {lane['effort']}. Work only in {WORK / name}
@@ -192,6 +197,23 @@ Check this case. {lane['probe']}
 Return through RETURN.md and {COMMAND} handoff {name} to the coordinating session.
 Keep the shared checkout and peers untouched. No Git writes, desktop automation, live services,
 Builder dispatch or acceptance. Use offline MCP interchange. Report any blocked dependency.""")
+
+
+def assignments(action):
+    settings = read(HERE / "round.json")
+    tickets = settings["assignments"]
+    require(set(tickets) == set(LANES) and len(set(tickets.values())) == len(LANES),
+            "Assign exactly one ticket per session")
+    require(settings["phase"] in ("contracts", "assignable"), "Unknown round phase")
+    if settings["phase"] == "contracts":
+        reason = f"{settings['contract']} first. No parallel assignments. See parallel/ROUND.md."
+        require(action == "status", reason)
+        print(reason)
+        return None
+    require(CASE.name in KIT and read(CASE).get("format") == "multiverse.g7-flow/3"
+            and all(f"parallel/{CASE.name}" in lane["sources"] for lane in LANES.values()),
+            f"{settings['contract']} requires a v3 case and matching assignments for every session")
+    return tickets
 
 
 def run():
@@ -210,6 +232,11 @@ def run():
     # moved upstream. Joining and new claims still require current sources.
     returning = args.action in ("check", "handoff")
     validate(WORK / args.name / TENANT if returning else HERE.parent)
+    # A prior Writer must still be able to return against the original copy.
+    if not returning:
+        tickets = assignments(args.action)
+        if tickets is None and not WORK.exists():
+            return
     if args.action == "prepare":
         prepare()
     require(not WORK.is_symlink(), "Unexpected link at work root")
@@ -240,6 +267,10 @@ def run():
     require(not drift, f"Shared inputs changed. Return current work, then refresh and reconcile: {drift[:6]}")
     if args.action == "join":
         return join(args.names, base)
+    if args.action == "prompt":
+        state, _ = inspect(args.name, base)
+        require(state == "prepared", f"{args.name} already {state}")
+        return prompt(args.name, base, tickets[args.name])
     return finish_session(args, base)
 
 
@@ -248,9 +279,6 @@ def finish_session(args, base):
     state, changes = inspect(name, base)
     if args.action == "check":
         print(name, state, *changes, sep="\n")
-    if args.action == "prompt":
-        require(state == "prepared", f"{name} already {state}")
-        prompt(name, base)
     if args.action == "start":
         require(state == "prepared", f"{name} already {state}")
         require(args.owner.strip() and args.owner.isprintable(), "Specify a session name")

@@ -24,6 +24,12 @@ T-001 tracks a small, disconnected proof of concept. Use the [seven user flows](
 
 STDO supplies the first material to explore. Model the Method, its constitutional rules, the family of applications including STDO Builder, and the computational calculus as data with their own sources and revisions. Keep the interface and engine independent of these subjects. The [Builder study](../BUILDER_CALCULUS.md) supplies limited source observations. The independent STDO World Model stays [outside the project’s dependencies](PRODUCT.md#boundary).
 
+### Four first-class uses
+
+Exercise the same [model interfaces and views](PRODUCT.md#one-world-many-views) on four subjects. STDO supplies an obligation and its evidence. STDO Builder supplies a working application and its decision procedure. Multiverse supplies its own recovery and successor cases. Business examples include the G7 trade and Shipment 42. Each can expose a missing capability. The product must work without any one of these examples installed.
+
+The next [shared experiment](../build_tenants/main/parallel/ROUND.md) checks that the same questions work across these subjects. G7 supplies a controlled timing failure. The experiment can run alongside T-012. Its results cannot establish self-hosting, a successful player trial or readiness for release.
+
 ### Towards self-hosting
 
 4. **Model Multiverse.** Use the same tools to describe how the current version works, including its own processes, computations and gaps.
@@ -38,7 +44,7 @@ Requirements overlays, computational requirements overlays, build proposals and 
 
 ## First demonstration
 
-Keep G7 for a later, independent demonstration of both workspaces and a check that the same tools transfer across domains. Phase 1 discovery uses the STDO material above.
+Keep the full G7 walkthrough for a later, independent demonstration of both workspaces. The smaller timing experiment can use G7 sooner. Phase 1 discovery uses the STDO material above.
 
 In the G7 world, start at the overview or find **Delivery date** directly. Keep it in context, follow **confirms** to **Delivered gas** and follow its use as an input to **Amount**. Inspect the calculation, its inputs and their evidence. Return to **Delivery date** on the same revision with the original position and focus restored. Save and reopen the [project](PRODUCT.md#multiverse-projects) and check that the same context is available.
 

@@ -39,7 +39,7 @@
       "ccc17e6c893a443b multiverse-capability-map",
       "8a4968a8f93117c0 project-investigation",
       "574491fad5503d9d requirements",
-      "4cbf82b2b75421fb simulation-foundations",
+      "bac2182a281fd635 simulation-foundations",
       "8a87e3a4b10963fa stack-theme-and-scenario-comparison",
       "2b1cdf77dadc446e world-builder"
     ],
@@ -136,6 +136,7 @@
       "7f6665d3dcbb4a4a challenges-before-expansion",
       "1a0d98474c455399 epic--bootstrap-multiverse",
       "486203b491cd06bd first-demonstration",
+      "4c5deb8c0111bf47 four-first-class-uses",
       "b251acd19a99244f phase-1-discovery",
       "5c187fe9f7146b08 scope-limit",
       "4b36a39776a14a2a towards-self-hosting"
@@ -146,13 +147,14 @@
     ],
     "specification/PRODUCT.md": [
       "c087ee862e25d72c authoring-by-conversation",
-      "1a535ccd058ce1be boundary",
+      "4ad7c0b02e4877cf boundary",
       "72c0ff000f1a50e1 how-peer-models-compose",
       "99c6dd3c48b31f87 how-requirements-evolve",
       "f529012603e0212a layers-of-realisation",
       "ede89e350e26c548 multiverse",
       "2c08eb42ce40f054 multiverse-projects",
       "65e4e28b20e19afd one-canvas-for-both-workspaces",
+      "2b44de1491c1c5ea one-world-many-views",
       "c2a3b75ffebeade2 play-from-reality",
       "a9e4ec3e2fbe9c35 reference-frame-authority",
       "535accd0b1ab5839 simulate-an-application-on-alternative-stacks",
@@ -219,11 +221,13 @@
       "9ae816c95ddde3e8 req-build-002-observe-and-resume-builder-work",
       "7fb168ca79b84a27 req-build-003-preserve-project-history",
       "e3c1e5a0499a5d7f req-run-001-exercise-a-process",
+      "998f9fed981d0e7a req-run-002-contain-and-reproduce-experiments",
       "4a2778824d4ecbe6 req-run-003-explain-progress-and-interruption"
     ],
     "specification/requirements/MODELS.md": [
       "6942e8872d643e9a req-model-001-discover-and-inspect",
       "f9cd742cc1b9abec req-model-002-propose-and-compare-revisions",
+      "6449b544204d3e64 req-model-004-keep-consumer-choices-explicit",
       "9d48c8bbbf4b30f9 req-model-005-keep-domain-measures-in-peer-models"
     ],
     "specification/requirements/README.md": [
@@ -241,7 +245,7 @@
       "48fd06848d5c35cd when-was-the-oil-delivered"
     ],
     "specification/requirements/UX.md": [
-      "6da03c8d8cc6898a req-ux-001-keep-both-views-consistent",
+      "b80964a286c3c6e8 req-ux-001-keep-both-views-consistent",
       "582b518a28ddb314 req-ux-004-prove-interaction-behaviour"
     ]
   },
@@ -465,6 +469,7 @@
       "current-goals",
       "epic--bootstrap-multiverse",
       "first-demonstration",
+      "four-first-class-uses",
       "next-build-priority",
       "phase-1-discovery",
       "scope-limit",
@@ -489,6 +494,7 @@
       "multiverse",
       "multiverse-projects",
       "one-canvas-for-both-workspaces",
+      "one-world-many-views",
       "ownership-and-lifetime",
       "play-from-reality",
       "reference-frame-authority",

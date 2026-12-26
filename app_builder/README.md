@@ -124,16 +124,24 @@ The default suite builds the app and runs Node, disconnected browser and local l
 
 ## Working in a checkout
 
+For the next development round, start at [One world, many readers](build_tenants/main/parallel/ROUND.md). The [shared contract](.ai-workspace/tickets/backlog/T-028-one-world-contract.md) comes first. The previous parallel examples exercise version 2.
+
 To pick up the current PoC, start with the [Multiverse handoff](.ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md#resume-multiverse) and the [sidecar walkthrough](.ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md#starting-point-for-the-next-session).
 
 The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. Leave `STDO_G7_SANDBOX` unset. The old bridge experiment requires its original private preview and test target.
 
-From `app_builder/`, load the [checkout tools](../README.md#use-the-private-development-installation).
-STDO 3.3.5 supports direct work with either Codex or Claude. To check both
-installations, run the following commands.
+From `app_builder/`, load the repository's development tools when present.
+In a separate checkout without that helper, set `STDO_PREFIX` to the
+private STDO 3.3.5 installation. The same Product pin applies to Codex
+and Claude. Verify it before using either client.
 
 ```sh
-. ../scripts/stdo-env.sh
+if [ -f ../scripts/stdo-env.sh ]; then
+    . ../scripts/stdo-env.sh
+else
+    export STDO_STORE="${STDO_PREFIX:?Set the STDO installation prefix}/store"
+    export STDO_STATE="$STDO_PREFIX/state" PATH="$STDO_PREFIX/bin:$PATH"
+fi
 stdo status --definition stdo_app_builder.json --verify
 setup-project plan stdo_app_builder.json both
 ```

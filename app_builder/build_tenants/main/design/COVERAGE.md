@@ -5,6 +5,8 @@ Use the [main tenant checks](../tests/README.md) to reproduce the local cases. E
 
 ## Simulation foundations
 
+The [next round](../parallel/ROUND.md) starts from the version 2 example and separate replay studies. Its version 3 contract, common read, four-capability integration and linked panes still require evidence. Passing the existing examples does not establish those claims.
+
 The [replay boundary](PLAY.md#develop-replay-without-the-installed-runners) is exercised with a recorded example and the two installed queue runners. The [module checks](../tests/play-modules.test.ts) build the six Builder exports from partial source trees, compare their bytes and change one display in a copy. The four supported runner and view combinations agree on domain events. The [transition checks](../tests/replay-boundary.test.ts) reject an invalid clock, substituted choice, ambiguous runner or exhausted budget. Changing an oil rule in a temporary checkout leaves the G7 handover check operable. The local manifest covers these files and build outputs. It conveys no publishing rights or compatibility guarantee for another contract.
 
 The [one-slot scenario](PLAY.md) exercises one path through REQ-RUN-001 to 003. [Headless checks](../tests/simulation.test.ts) verify exact bindings, retained answers, a bounded stop, immutable prefixes, first difference, compatible runner and view changes, and refusal of inconsistent records. The [player](../tests/simulation.mjs) covers keyboard replay, inspection and reopening a file. With the induction supplied, [MCP interchange](../tests/private-interchange.mjs) checks that private play leaves the shared evidence unchanged.

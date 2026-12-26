@@ -30,6 +30,18 @@ Feature subsystems use the same revision, selection and return path. The author 
 
 Showing or hiding an overlay changes only the view. Changing a rule in the proposal requires a new revision. In the [G7 review](requirements/TRADE.md#handover-and-recovery), pause when the case waits for a reviewer. Follow the wait to the 16:30 deadline, check the reviewer’s availability from 16:40 and return to the same event. Hiding the deadline leaves the ten-minute gap intact.
 
+### One world, many views
+
+A modeller can inspect one subject in several panes of a dashboard. Split a view at the current selection. Follow the subject or time together, pin either to an earlier point, or explore independently. A modeller can detach a pane or offload a permitted calculation of its view while the simulation retains control of the run. Each pane keeps its own path, scale, camera and focus.
+
+| Question | What Multiverse does |
+|---|---|
+| How is this realised? | **Refinement** expands a declared composition or follows the mapping to its procedure and machinery. Collapse returns along the path taken. |
+| Who produced this and what depends on it? | **Projection** keeps the subject in context while following named relationships into another perspective, such as a systems view from a business timeline. |
+| What changed and when? | **Evolution** reads an interval or the state through a position in the history of a branch. A later observation preserves the evidence of an earlier decision. |
+
+STDO, STDO Builder, Multiverse itself and business applications are [first-class subjects](GOALS.md#four-first-class-uses). A modeller can inspect structure before a run exists. In a run, a controller's view can differ from the risk desk's view at the same instant. Each pane shows whose knowledge it represents and how far its answer is confirmed. Inspecting, refreshing or detaching a view cannot advance the run.
+
 ### Skins for the infinite canvas
 
 A skin gives a world a recognisable look across World Builder, App Builder and Play. An author can choose a background for the infinite canvas and a different widget icon for each category. The skin belongs to the project view and can be [saved or changed](requirements/UX.md#req-ux-001-keep-both-views-consistent) without changing the model.
@@ -95,6 +107,10 @@ Multiverse owns model and application authoring, revision history, experiments a
 STDO owns the general rules for world models, executable operations, composition, hierarchy and realisation. [The Method walkthrough](../STDO_ANSWERS.md) traces their application here. Multiverse owns how a person discovers the available contracts, makes choices, examines consequences and obtains evidence. When a required rule or binding is missing, the author can identify the gap and its owner.
 
 **World Builder, App Builder and the shared modelling framework are domain neutral.** Each domain’s types, units, rules, algorithms and display conventions live entirely in the owning model contracts. Adding or changing a measure requires no change to either interface or the shared framework. They embed no domain behaviour, even as an option or default. This includes pricing, currency, settlement calendars, risk rules, approval processes and resource policies. [The measure invariant](requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) applies from authoring through a pinned rerun.
+
+**Dependencies point towards the model interface.** A model publishes the identities, operations, relationships, constraints, clocks and evidence it owns. Domain conventions such as units and rounding belong there. The consuming composition owns its cross-model mappings. The application chooses bindings, stack and requirement weights. The system implements [observation and navigation](#one-world-many-views). A contributing model needs no knowledge of the applications that select it, their observers, screens, projection code or transport.
+
+Adding a perspective over existing facts must leave the supplying [model contracts](requirements/MODELS.md#req-model-004-keep-consumer-choices-explicit) unchanged. If evidence is missing, show the gap at its owner. A genuine new domain capability follows that model's revision process.
 
 **STDO Builder** is a separate, existing application. It executes authorised delivery work and records its results. Multiverse can hand work to it. A modeller can study the running program as a subject without acquiring permission to run it. The independent STDO World Model describes the Method. Multiverse neither imports that model nor equates it with the running application.
 

@@ -27,17 +27,27 @@ class Sessions(unittest.TestCase):
                 dest /= "example"
             dest.parent.mkdir(exist_ok=True, parents=True)
             dest.write_text("fixture")
-        for filename in ("sessions.py", "lanes.json"):
-            shutil.copyfile(sessions.HERE / filename, kit / filename)
-        for lane in sessions.LANES.values():
+        shutil.copyfile(sessions.HERE / "sessions.py", self.tool)
+        self.config = kit / "round.json"
+        self.settings = json.loads((sessions.HERE / "round.json").read_text())
+        self.configure("assignable")
+        lanes = json.loads((sessions.HERE / "lanes.json").read_text())
+        for lane in lanes.values():
+            if "parallel/g7-v3.json" not in lane["sources"]:
+                lane["sources"].append("parallel/g7-v3.json")
             for source in lane["sources"]:
                 file = self.tenant / source
                 file.parent.mkdir(exist_ok=True, parents=True)
                 file.write_text("example")
+        (kit / "lanes.json").write_text(json.dumps(lanes))
+        (kit / "g7-v3.json").write_text(json.dumps({"format": "multiverse.g7-flow/3"}))
         self.ticket = self.product / ".ai-workspace/tickets/backlog/T-026-example.md"
         self.ticket.parent.mkdir(parents=True, exist_ok=True)
         self.ticket.write_text("decision log")
         self.run_tool("prepare")
+
+    def configure(self, phase):
+        self.config.write_text(json.dumps({**self.settings, "phase": phase}))
 
     def invoke(self, *args):
         return subprocess.run([sys.executable, "-B", self.tool, *args], text=True, capture_output=True)
@@ -59,6 +69,60 @@ class Sessions(unittest.TestCase):
         self.run_tool("start", "simulation", "duplicate", failure="already started")
         self.run_tool("handoff", "simulation", failure="Supply RETURN.md")
         self.run_tool("check", "interaction")
+
+    def test_contract_phase_protects_a_fresh_checkout_and_a_previous_board(self):
+        self.run_tool("start", "models", "prior")
+        self.configure("contracts")
+        for args in [("prepare",), ("refresh",), ("prompt", "analysis"),
+                     ("start", "simulation", "new"), ("join", "models")]:
+            self.run_tool(*args, failure="T-028")
+        self.assertFalse((self.work / "simulation.start.json").exists())
+        self.run_tool("check", "models")
+        (self.work / "models/RETURN.md").write_text("retained prior work")
+        self.run_tool("handoff", "models")
+        self.assertTrue((self.work / "models.return.json").exists())
+        self.work.rename(self.work.with_name("archive"))
+        self.assertIn("T-028", self.run_tool("status"))
+        self.run_tool("prepare", failure="T-028")
+        self.assertFalse(self.work.exists())
+
+    def test_old_return_uses_the_copy_of_its_own_assignments(self):
+        self.run_tool("start", "analysis", "prior")
+        self.configure("contracts")
+        plan = self.tool.with_name("lanes.json")
+        lanes = json.loads(plan.read_text())
+        lanes["analysis"]["sources"].append("parallel/new-study.md")
+        plan.with_name("new-study.md").write_text("only in the next round")
+        plan.write_text(json.dumps(lanes))
+        (self.work / "analysis/RETURN.md").write_text("previous assignment")
+        self.run_tool("check", "analysis")
+        self.run_tool("handoff", "analysis")
+        self.run_tool("join", "analysis", failure="T-028")
+
+    def test_assignment_uses_the_shared_boundary_and_one_ticket_per_session(self):
+        prompt = self.run_tool("prompt", "analysis")
+        self.assertIn("T-031", prompt)
+        self.assertIn("ROUND.md", prompt)
+        boundary = self.tenant / "parallel/ROUND.md"
+        self.assertTrue((self.work / "analysis" / boundary.relative_to(self.product)).is_file())
+        boundary.write_text("changed mandate")
+        self.run_tool("prompt", "analysis", failure="Shared inputs changed")
+        self.settings["assignments"]["analysis"] = "T-029"
+        self.configure("assignable")
+        self.run_tool("status", failure="one ticket")
+
+    def test_a_phase_change_cannot_issue_the_previous_kit(self):
+        self.work.rename(self.work.with_name("archive"))
+        path = self.tool.with_name("lanes.json")
+        lanes = json.loads(path.read_text())
+        lanes["models"]["sources"].remove("parallel/g7-v3.json")
+        path.write_text(json.dumps(lanes))
+        self.run_tool("prepare", failure="T-028")
+        lanes["models"]["sources"].append("parallel/g7-v3.json")
+        path.write_text(json.dumps(lanes))
+        self.tool.with_name("g7-v3.json").write_text(json.dumps({"format": "multiverse.g7-flow/2"}))
+        self.run_tool("prepare", failure="T-028")
+        self.assertFalse(self.work.exists())
 
     def test_scope_and_source_drift(self):
         self.run_tool("start", "simulation", "x")

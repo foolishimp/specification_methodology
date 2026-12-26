@@ -27,6 +27,8 @@ In [conversation](../PRODUCT.md#authoring-by-conversation), pair one session wit
 
 Each explicit “Show me” or Follow may open the cited evidence once. One Back recovers the visit immediately before following, including the current path, camera, zoom, panel, scroll and focus. While the share remains active, let the person revisit the citation locally without renewing the assistant's permission. Inspection authorises no edit, execution or submission.
 
+In [linked panes](../PRODUCT.md#one-world-many-views), show which selection and time each pane follows or pins. Keep a historical pin distinct from a live view awaiting confirmation. Preserve the path when changing perspective and the selection when changing scale. A delayed answer for another visit, trial or permission must never change even one visible label, count or focus target. A saved layout restores no permission. Check the same journey by keyboard, without motion and in an ordered text view.
+
 ## REQ-UX-002 Recover interrupted actions
 
 - **Status** Active

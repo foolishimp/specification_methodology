@@ -1,6 +1,10 @@
 # Run Multiverse subsystem sessions in parallel
 
-**Start with the [time and causality experiment](TIME.md).** Why is a result about exposure at 17:00 missing at the close? What does the controller see at 17:32? All six sessions use the [version 2 cases](g7-v2.json). Keep the original queue as a check on elapsed time. The player follows one object's journey and can pivot to the systems that produced it.
+**Current entry point — [One world, many readers](ROUND.md).** Start with [T-028](../../../.ai-workspace/tickets/backlog/T-028-one-world-contract.md). Check `python3.13 -B parallel/sessions.py status` from the tenant. The [round settings](round.json) keep old prompts, claims and joins unavailable during contract preparation. An assignable board also requires a `multiverse.g7-flow/3` case at `parallel/g7-v3.json` in every lane's sources. These checks guard the handoff. T-028 still needs the behavioural evidence.
+
+## Version 2 reference
+
+The [time and causality experiment](TIME.md), [cases](g7-v2.json) and instructions below describe the previous kit. Use them for regression and for the rules on private copies, claims and returns. Its adapters, order of integration and prompts are superseded for the [next round](ROUND.md#order-of-work).
 
 Jim assigns each session. Models and simulation can work from the recorded inputs, as can analysis, interaction, visualisation and platform. Integrate the model, clock and receipt decision first. The guide prepares separate proposals. It grants no acceptance or dispatch.
 
@@ -17,13 +21,18 @@ The [assignment list](lanes.json) gives each capability one owner, source paths,
 
 ## Launch from the repository root
 
-The local work areas freeze the on-disk inputs. Use the committed baseline for a new checkout and prepare once before issuing prompts. Check the board, then copy the printed prompt for each chosen session into a separate client at this repository root. Jim sends the assignment. Nothing starts automatically.
+These commands describe an assignable board. Until T-028 supplies the version 3 kit, only inspect the status or run regression checks. An old printed prompt carries no assignment.
+
+The local work areas freeze the on-disk inputs. Use the committed baseline for a new checkout and prepare once before issuing prompts. If the root helper is absent, follow the [private installation instructions](../../../README.md#working-in-a-checkout) in this shell first. Check the board, then copy the printed prompt for each chosen session into a separate client at this repository root. Jim sends the assignment. Nothing starts automatically.
 
 On this Mac, select the installed Command Line Tools Git in the current shell. The default system wrapper stops at an Xcode licence prompt. On other machines with a working Git and Python, omit the first line.
 
 ```sh
 export PATH="/opt/homebrew/bin:/Library/Developer/CommandLineTools/usr/bin:$PATH"
-. scripts/stdo-env.sh
+if [ -f scripts/stdo-env.sh ]; then
+    . scripts/stdo-env.sh
+fi
+stdo status --definition app_builder/stdo_app_builder.json --verify
 tool=app_builder/build_tenants/main/parallel/sessions.py
 python3 "$tool" status
 python3 "$tool" prompt simulation

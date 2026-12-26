@@ -22,6 +22,10 @@ A toy run binds the revision, scenario, model and algorithm identities, clock, c
 
 At a chosen point let the player take over a role or change a rule, blueprint or part in a copy. Preserve earlier events and the original record under its access and retention rules. Carry forward only inputs known to be independent of the change. Recompute affected outcomes, seek new simulated decisions or leave them unknown. Verify that a changed handover cannot inherit a later recorded acceptance. The original must still replay unchanged.
 
+For [several readers](../PRODUCT.md#one-world-many-views), reconstruct answers from the same branch history. Identify the question, standpoint, applicable revisions, effective and knowledge times and exact position answered. Distinguish a participant's knowledge from the reader's current access. A permitted inspection of the record can explain a cause the participant could not know. Check permission when answering and reject a superseded request or grant before applying any result. Preserve the [data owner's decision about retention](DECISIONS.md#r07-what-can-still-be-proved-after-access-changes).
+
+Compare the same commands with zero, one and several readers, including a reader in a separate process. Domain events, decisions, simulated costs and resource usage must agree. The same permitted question at the same position yields the same answer. A reader cannot send a simulation command to fill a gap. Only the owner can confirm coverage through a position. A failed refresh leaves the last confirmed answer visibly dated or unavailable.
+
 ## REQ-RUN-003 Explain progress and interruption
 
 - **Status** Active
