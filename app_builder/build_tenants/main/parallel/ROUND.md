@@ -2,6 +2,8 @@
 
 **Start with [T-028](../../../.ai-workspace/tickets/backlog/T-028-one-world-contract.md).** Can two people inspecting the same run get different, correct answers, then follow the evidence to the same underlying mechanism? This round ends with a reproducible answer without a screen. A linked dashboard is the next demonstration.
 
+The [v3 candidate](CONTRACT.md) and its [input cases](g7-v3.json) are available for review. Use the [session guide](README.md) to run reference checks. The live assignment phase remains in [round.json](round.json).
+
 ## Checkpoint
 
 - `3360533d8` holds the executable baseline. Keep [G7 v1](g7.json), [v2](g7-v2.json), the [time study](TIME.md), [Shipment 42](../design/PLAY.md#shipment-42-and-the-cutoff) and the queue replays as controls. V2 supplies future receipts and has no sealed controller inbox. Its passing checks cannot demonstrate v3.

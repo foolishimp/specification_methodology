@@ -4,7 +4,10 @@ import {readFileSync} from 'node:fs'
 import {application, bind, theory} from '../code/simulation/stacks/model.ts'
 
 import {checkStacks} from '../code/simulation/stacks/check.mjs'
-import {examples,steps,verify} from './cases.mjs'
+import {examples,steps} from './cases.mjs'
+import {examples as exchanges,headless,operations,verify} from './v3/check.mjs'
+import {transfers} from './v3/transfer.mjs'
+import {runReal} from './v3/isolate.mjs'
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
 const fixture = read('g7.json')
@@ -41,10 +44,10 @@ assert.deepEqual(scene, {batch:4,projection:nextVisit.projection,workers:trace[3
   wait:diagnosis.wait[3],lateBy:diagnosis.lateBy[3]})
 assert.deepEqual(reopened, {...nextVisit,playing:false,sharing:false})
 
-// Version 1 stays frozen as a regression. New lane returns use version 2.
+// Version 1 stays frozen as a regression. The four version 2 exchanges also stay frozen.
 assert.deepEqual(Object.keys(lanes).sort(),steps.map(([name])=>name).sort())
 const [target,...extra]=process.argv.slice(2)
-assert.ok(!extra.length&&(!target||['together','--examples'].includes(target)||Object.hasOwn(lanes,target)),
+assert.ok(!extra.length&&(!target||['together','--examples','headless'].includes(target)||Object.hasOwn(lanes,target)),
   'Unknown session')
 checkStacks()
 const [hard,wait,early,unmapped]=examples()
@@ -59,20 +62,17 @@ assert.equal(early.scene.receipt,undefined)
 assert.equal(unmapped.diagnosis.close.state,'unresolved')
 assert.equal(unmapped.scene.receipt,undefined)
 if(target==='--examples'){
-  console.log(JSON.stringify(examples(),null,2))
+  const transfer=transfers().map(query=>{
+    const input={format:'multiverse.g7-flow/3',...query}
+    return {input,output:operations.platform(input)}
+  })
+  console.log(JSON.stringify({trials:exchanges(),transfer},null,2))
+}else if(target){
+  const names=target==='headless'?headless:target==='together'?Object.keys(operations):[target]
+  await runReal(names,lanes)
 }else{
-  console.log('G7 · batch 4 waits 204 ms and finishes 54 ms late. The alternate queue meets its deadline.')
-  console.log('Risk at 17:00 · received 17:32 in New York, 09:32 next day in Sydney. Excluded at cutoff, admitted after waiting.')
-  const selected={}
-  for(const [name] of steps){
-    if(target!==name&&target!=='together')continue
-    const {operation}=lanes[name]
-    const adapter=await import('../code/simulation/continuous/'+name+'/index.ts')
-    assert.equal(typeof adapter[operation],'function',operation)
-    selected[name]=adapter[operation]
-  }
-  if(target){
-    await verify(selected)
-    console.log(Object.keys(selected).join(', ')+' passed four cases and rejected an unknown format')
-  }
+  console.log('G7 v1 · batch 4 waits 204 ms and finishes 54 ms late.')
+  console.log('G7 v2 · four regression cases passed.')
+  const count=await verify(operations)
+  console.log('G7 v3 · '+count+' reference exchanges. No session implementation ran.')
 }

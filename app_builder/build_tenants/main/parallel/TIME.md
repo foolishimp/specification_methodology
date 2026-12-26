@@ -1,6 +1,16 @@
 # Which result could the controller use?
 
-This is the shared experiment for T-026 and T-027. Apply REQ-FLOW-002 to the mapping, REQ-COMPOSE-005 to the observation and REQ-RUN-001/002 to playback and restart. The two cases share a contract. There is no inferred conversion from elapsed queue milliseconds to a business day.
+## Version 3
+
+Use the [contract](CONTRACT.md) and [inputs](g7-v3.json) for this round. Minutes run from midnight UTC on 6 March 2026. Valuation, ledger, inbox and calendar each declare the same coordinate in this example. No conversion from queue milliseconds, Builder ticks or Shipment 42 local minutes exists. The offset on the New York cutoff must round-trip. A missing mapping stops the binding.
+
+Both valuation arguments are pinned by 16:20 New York. Starting at 16:28 or 17:00 is permitted. The effective coordinate of the simulated work is its start. P&L is an independent supplied receipt at 16:51. The scheduler derives every risk time. A withheld delivery stays absent through 17:40. A slow calculation spends 24 extra minutes computing and saves 24 in transit. Both it and the baseline arrive at 17:32, which is 09:32 on 7 March in Sydney. An observer needs the permitted mechanism to tell them apart.
+
+Within a minute process the work in cause order, record desk visibility, process receipts and admissions, then seal for the hard rule. Both results are mandatory. A sealed incomplete inbox blocks the original packet. The other rule waits for both results. Keep a received and admitted P&L distinct from its use in a packet. A historical read sees only its permitted prefix. Correcting a record later leaves the earlier decision intact.
+
+## Earlier time study
+
+This was the shared experiment for T-026 and T-027. Apply REQ-FLOW-002 to the mapping, REQ-COMPOSE-005 to the observation and REQ-RUN-001/002 to playback and restart. The two cases share a contract. There is no inferred conversion from elapsed queue milliseconds to a business day.
 
 1. A model names the operation, schedule, source revisions, requirement, permitted clock mapping and calendar. The application selects a hard receipt rule or a wait rule. A weight is a separate preference.
 2. A fact names its causes, actor and source. For a risk result, valuation time describes exposure, occurrence describes computation, recording puts the result on file and visibility is the controller's first receipt. A missing receipt or unmatched mapping leaves eligibility unresolved. The business clock supplies a cutoff on one dated calendar. Each category can have several clocks. A different display axis never adds a causal edge.
@@ -14,4 +24,4 @@ Run the old queue as a regression case. In the new cases, time and capacity chan
 
 Only receipts mapped to the observer's clock and already visible to that observer may be translated into calendar readings. A close packet that does not require P&L cannot authorise a P&L ledger entry, even if all its other inputs have arrived.
 
-The joint check compares required fields, preserves extension fields between capabilities and exercises changed inputs. It tests data, including simulated private visits. It cannot verify a real host's focus, unaided play or arbitrary new models. Independently evaluate the same challenge with a player before claiming understanding.
+The earlier joint check compares required fields, preserves extension fields between capabilities and exercises changed inputs. It tests data, including simulated private visits. It cannot verify a real host's focus, unaided play or arbitrary new models. Independently evaluate the same challenge with a player before claiming understanding.

@@ -15,7 +15,8 @@ WORK = HERE / "work"
 LANES = json.loads((HERE / "lanes.json").read_text())
 COMMAND = "python3 app_builder/build_tenants/main/parallel/sessions.py"
 KIT = ["ROUND.md", "round.json", "g7.json", "g7-v2.json", "lanes.json", "check.mjs", "cases.mjs", "TIME.md",
-       "time.test.mjs", "cases.test.mjs", "platform.test.mjs", "platform.mjs"]
+       "time.test.mjs", "cases.test.mjs", "platform.test.mjs", "platform.mjs",
+       "CONTRACT.md", "v3", "v3.test.mjs", "v3-transfer.test.mjs"]
 CASE = HERE / "g7-v3.json"
 if CASE.is_file():
     KIT.append(CASE.name)
@@ -188,6 +189,9 @@ def prompt(name, base, ticket):
     lane = LANES[name]
     print(f"""I assign you the Multiverse {name} session ({ticket}) as direct Writer for the local proposal only.
 Read parallel/ROUND.md in the copy and {ticket} in the shared Multiverse backlog.
+Use parallel/CONTRACT.md and parallel/g7-v3.json (multiverse.g7-flow/3).
+Export {lane['operation']} from code/simulation/continuous/{name}/index.ts.
+Check node parallel/check.mjs {name} from the private tenant. Keep the test oracle out of the adapter.
 Use STDO Work with the session instructions in app_builder/build_tenants/main/parallel/README.md
 and its parallel/TIME.md and {name} entry of lanes.json. Use the guide's shell setup at the repository root and verify the installed basis.
 Set reasoning effort to {lane['effort']}. Work only in {WORK / name}

@@ -111,6 +111,17 @@ class Sessions(unittest.TestCase):
         self.configure("assignable")
         self.run_tool("status", failure="one ticket")
 
+    def test_every_prompt_names_the_matching_operation_and_private_kit(self):
+        for name, lane in sessions.LANES.items():
+            prompt = self.run_tool("prompt", name)
+            for token in (self.settings["assignments"][name], "multiverse.g7-flow/3", "parallel/CONTRACT.md",
+                          "parallel/g7-v3.json", "Export " + lane["operation"], "parallel/check.mjs " + name):
+                self.assertIn(token, prompt)
+            self.assertNotRegex(prompt, r"g7-v2|g7-flow/2|[Vv]ersion 2")
+            root = self.work / name / sessions.TENANT
+            for source in lane["sources"]:
+                self.assertTrue((root / source).is_file(), source)
+
     def test_a_phase_change_cannot_issue_the_previous_kit(self):
         self.work.rename(self.work.with_name("archive"))
         path = self.tool.with_name("lanes.json")
