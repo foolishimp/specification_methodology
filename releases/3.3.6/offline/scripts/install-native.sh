@@ -1,0 +1,35 @@
+#!/bin/bash
+# Install the exact retained stable cut and pinned runtime into a fresh private directory.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+package=$(pwd -P)
+dest=${1:?choose a fresh absolute directory}
+shift
+test "$#" -eq 0 || { test "$#" -eq 2 && test "$1" = --manifest-sha256 && test "$2" = '3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31'; }
+test "${dest:0:1}" = /
+test ! -e "$dest" && test ! -L "$dest"
+unset STDO_PREFIX STDO_BUILDER_PREFIX PYTHONPATH PYTHONHOME GIT_DIR GIT_WORK_TREE GIT_ALTERNATE_OBJECT_DIRECTORIES
+export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin HOME="$dest/home" TMPDIR="$dest/tmp" TMP="$dest/tmp" TEMP="$dest/tmp" STDO_STORE="$dest/store" STDO_STATE="$dest/state"
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_ALLOW_PROTOCOL=file GIT_TERMINAL_PROMPT=0 GIT_OPTIONAL_LOCKS=0 PYTHONDONTWRITEBYTECODE=1 PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+archive=assets/stdo-manager-runtime-v3.3.6-macos-arm64-cp313.zip
+test "$(shasum -a 256 "$archive" | cut -d' ' -f1)" = f92f555d48e4f798475fa6a855eaed6b2132b7fc9cb100f28986702b7824cc93
+test "$(shasum -a 256 assets/stdo-v3.3.6-manifest.json | cut -d' ' -f1)" = '3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31'
+test "$(git -C cut.git rev-parse refs/tags/specification_methodology/v3.3.6)" = 'f7eca9b97f2b6a55dd9374862252b7a504089683'
+test -z "$(git -C cut.git remote)"
+mkdir "$dest" && mkdir "$dest/home" "$dest/tmp"
+python3.13 -IB -m zipfile -e "$archive" "$dest/runtime"
+cmp assets/stdo_toolchain-3.3.6-py3-none-any.whl "$dest/runtime/wheels/stdo_toolchain-3.3.6-py3-none-any.whl"
+cmp assets/stdo-manager-constraints-v3.3.6-python313.txt "$dest/runtime/constraints-python313.txt"
+python3.13 -IB -m venv "$dest/manager"
+"$dest/manager/bin/python" -IB -m pip install --no-index --no-cache-dir --find-links "$dest/runtime/wheels" --require-hashes --no-deps -r "$dest/runtime/requirements-macos-arm64-cp313.txt" > "$dest/install-pip.log"
+"$dest/manager/bin/python" -IB -m pip check > "$dest/pip-check.log"
+m="$dest/manager/bin/stdo"
+"$m" --version | tee "$dest/version.log"
+"$m" manifest v3.3.6 --repository "$package/cut.git" > "$dest/manifest.json"
+"$m" install v3.3.6 --repository "$package/cut.git" --manifest-sha256 '3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31' > "$dest/install.json"
+cmp assets/stdo-v3.3.6-manifest.json "$dest/store/releases/v3.3.6/manifest.json"
+"$m" verify v3.3.6 --manifest-sha256 '3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31' > "$dest/verify.json"
+"$m" resolve stdo://releases/v3.3.6/release/release-note.md > "$dest/note.json"
+"$m" resolve stdo://releases/v3.3.6/plugins/spec/references/GETTING_STARTED.md > "$dest/guide.json"
+printf 'Verified native manifest %s\n' '3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31'
