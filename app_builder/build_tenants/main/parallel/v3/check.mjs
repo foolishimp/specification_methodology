@@ -30,7 +30,7 @@ export function invoke(name,values){
 }
 
 function prepare(name,x){
-  if(name==='platform')Object.assign(x,ask(x.history,'record',x.inputs.through))
+  if(name==='platform')Object.assign(x,ask(x.history,'record',x.inputs.through,{},'fixture-'+x.history.trial))
   if(name==='analysis')x.answer=accept(x,x.reply).answer
   if(name==='interaction'){
     const {question}=x.answer
@@ -88,12 +88,18 @@ async function negative(name,adapter,x){
     models:[
       ['display field',i=>i.publications[0].camera='text'],
       ['wrong revision',i=>i.inputs.pins[1].id='mark@9'],
+      ['substituted publisher',i=>i.publications[0].id='risk@99'],
+      ['wrong parent path',i=>i.application.references[1].path=['close@1','check-P@1']],
       ['ambiguous role',i=>i.publications[0].links.push({...i.publications[0].links.find(e=>e.role)})],
       ['wrong unit',i=>i.application.unit='ms'],
       ['missing mapping',i=>delete i.application.mappings.R],
       ['wrong calendar',i=>i.application.calendar.deadline='2026-03-06T17:00-04:00']
     ],
-    simulation:[['missing mapping',i=>delete i.plan.mappings.R]],
+    simulation:[
+      ['missing mapping',i=>delete i.plan.mappings.R],
+      ['substituted operation',i=>i.plan.calls[0].definition='valuation@8'],
+      ['missing obligation',i=>delete i.plan.needs.R]
+    ],
     platform:[
       ['revocation',i=>i.grant.active=false],
       ['renewed authority',i=>i.grant.id='reissued'],
@@ -102,6 +108,15 @@ async function negative(name,adapter,x){
       ['unknown prefix',i=>i.question.position++],
       ['missing cause',i=>i.history.events.at(-1).causes=[]],
       ['unrelated cause',i=>i.history.events.at(-1).causes=['P.in']],
+      ['undeclared audience',i=>i.history.events.find(e=>e.id==='close').visible.push('observer')],
+      ['changed kind',i=>i.history.events.at(-1).kind='decision'],
+      ['missing policy',i=>delete i.history.rule],
+      ['false packet',i=>{
+        const h=i.history
+        const {role,...receipt}=h.events.at(-1)
+        h.events.push({...receipt,id:'packet',kind:'packet',order:h.events.length+1,
+          source:h.rule,causes:['P.in']})
+      }],
       ['future cause',i=>i.history.events[0].causes=['close']],
       ['impossible order',i=>i.history.events.at(-1).at=0]
     ],
@@ -115,6 +130,25 @@ async function negative(name,adapter,x){
   }
 }
 
+// Cross each operation with both policies on the very same permitted answer.
+// A reader may project the P&L receipt without getting the packet decision.
+async function viewChecks(adapters,answer,diagnosis,focus){
+  const {question}=answer
+  const visit={question,focus,camera:'isometric',perspective:'timeline',pinned:false}
+  for(const change of [{type:'camera',value:'text'},{type:'perspective',value:'responsibility'},{type:'pin'}]){
+    const command={question,...change}
+    const input={visit,command}
+    const expected=invoke('interaction',input)
+    const {nextVisit}=adapters.interaction ?
+      await checked('interaction',adapters.interaction,fields('interaction',input),expected,change.type) : expected
+    if(adapters.visualisation){
+      const scene={answer,diagnosis,nextVisit}
+      await checked('visualisation',adapters.visualisation,fields('visualisation',scene),
+        invoke('visualisation',scene),change.type+' '+question.role)
+    }
+  }
+}
+
 async function readers(x,adapters){
   const {history}=x
   const before=canonical(history)
@@ -123,14 +157,19 @@ async function readers(x,adapters){
     const expected=invoke('platform',query)
     for(const count of [0,1,3]){
       for(let i=0;i<count;i++){
-        const pending={...query,request:{...query.request,id:'reader-'+count+'-'+i}}
+        const pending={...query,request:{...query.request,id:query.request.id+'-'+count+'-'+i}}
         const correct={format,reply:{...expected.reply,request:pending.request}}
         const {reply}=adapters.platform ?
           await checked('platform',adapters.platform,fields('platform',pending),correct,role+' '+at) : correct
         const {answer}=accept(pending,reply)
         assert.equal(canonical(answer),canonical(expected.reply.answer),'permitted bytes differ')
-        if(adapters.analysis)await checked('analysis',adapters.analysis,fields('analysis',{answer}),
-          invoke('analysis',{answer}),role+' '+at)
+        const expectedDiagnosis=invoke('analysis',{answer})
+        const {diagnosis}=adapters.analysis ?
+          await checked('analysis',adapters.analysis,fields('analysis',{answer}),expectedDiagnosis,role+' '+at)
+          : expectedDiagnosis
+        if(count===1 && role==='observer' && adapters.visualisation){
+          await viewChecks(adapters,answer,diagnosis,'P.in')
+        }
       }
       assert.equal(canonical(history),before,'reader altered the owner')
     }
@@ -156,12 +195,17 @@ async function variants(adapters,x){
     corrected.commands.push({type:'correct',at:1357,source:'risk@4',target:'desk'})
     await checked('simulation',adapters.simulation,corrected,operations.simulation(corrected),'correction')
   }
+  if(adapters.analysis){
+    const partial=fields('analysis',x)
+    partial.answer.facts=partial.answer.facts.filter(e=>e.id!=='P.in')
+    await checked('analysis',adapters.analysis,partial,operations.analysis(partial),'missing decision evidence')
+  }
   if(adapters.platform){
     const through=1320
     const prefix={...x.history,through,events:x.history.events.filter(e=>e.at<=through)}
     const pending=ask(prefix,'record',through)
     await checked('platform',adapters.platform,fields('platform',pending),
-      invoke('platform',ask(x.history,'record',through)),'truncated prefix')
+      invoke('platform',{...pending,history:x.history}),'truncated prefix')
     const latest=ask(x.history,'controller',1352,{position:'latest'})
     await checked('platform',adapters.platform,fields('platform',latest),invoke('platform',latest),'latest')
   }
@@ -201,7 +245,8 @@ export async function verify(adapters,challenge){
         await checked(name,adapters[name],fields(name,x),correct,label):correct
       x[key]=result[key]
     }
-    if(adapters.platform||adapters.analysis)await readers(x,adapters)
+    if(adapters.interaction||adapters.visualisation)await viewChecks(adapters,x.answer,x.diagnosis,'close')
+    if(adapters.platform||adapters.analysis||adapters.visualisation)await readers(x,adapters)
   }
   for(const [name,adapter] of Object.entries(adapters)){
     await negative(name,adapter,tests[0])

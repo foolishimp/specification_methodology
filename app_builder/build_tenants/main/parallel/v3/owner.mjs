@@ -28,6 +28,7 @@ export function traverse(publications,from,path,target){
 
 // Closed publication vocabulary. A descriptive edge never satisfies an input role.
 function inspect(publications){
+  assert.ok(unique(publications.map(p=>p.id)),'ambiguous publication')
   assert.ok(unique(publications.flatMap(p=>p.definitions)),'definition identity')
   for(const p of publications){
     assert.deepEqual(Object.keys(p).sort(),['definitions','id','links','owner','unit'])
@@ -55,6 +56,17 @@ export function compile({publications,application,inputs}){
   if(application===null && inputs===null)return graph
   const {unit,bindings,references,calendar,clocks,mappings,rules,rule}=application
   const {pins,start,compute,record,deliver,through,run,branch,subject,restore}=inputs
+  // The G7 application fixes both publication revisions and the meaning of each
+  // parent path. Standalone inspection above remains independent of G7.
+  const selected=publications.map(p=>p.id).sort()
+  assert.deepEqual(selected,fixture.publications.map(p=>p.id).sort(),'publication revision')
+  for(const ref of references){
+    const parent=fixture.application.references.find(r=>r.id===ref.id)
+    assert.ok(parent,'unknown reference')
+    assert.deepEqual(ref.path,parent.path,'substituted reference path')
+    assert.ok(publications.some(p=>ref.path.includes(p.id) &&
+      ref.path.every(id=>p.id===id || p.definitions.includes(id))),'unresolved reference path')
+  }
   assert.ok(unit==='minute' && publications.every(p=>p.unit===unit),'incompatible unit')
   assert.deepEqual(clocks,fixture.application.clocks,'unmapped clock')
   assert.deepEqual(mappings,{P:'inbox',R:'inbox'},'unmapped receipt')
@@ -111,6 +123,10 @@ export function simulate({plan:p,commands}){
   assert.deepEqual(commands[0],fixture.commands[0])
   assert.ok(commands.length===1 || commands.length===2 && commands[1].type==='correct')
   assert.equal(p.calls.length,1,'G7 schedules a single valuation')
+  assert.equal(p.calls[0].definition,'valuation@3','wrong operation')
+  assert.deepEqual(p.pins,fixture.inputs.pins,'substituted trial inputs')
+  assert.deepEqual(p.bindings,fixture.application.bindings,'substituted input bindings')
+  assert.deepEqual(p.needs,{P:'pnl-slot@1',R:'risk-slot@1'},'required roles')
   const {trial,branch,subject,rule,calendar,clocks,through,cutoff,start,compute,record,deliver}=p
   assert.deepEqual(p.mappings,{P:'inbox',R:'inbox'})
   assert.deepEqual(p.calls[0].args,{trade:'trade@2',mark:'mark@3'})
@@ -172,7 +188,53 @@ export function simulate({plan:p,commands}){
 
 // A pointer to an arbitrary earlier event is insufficient. Check the mechanism
 // independently of the duration inputs. A seal attests exactly its inbox prefix.
-function mechanism(e,h,earlier){
+const eventKinds={
+  'P.in':'receipt','R.in':'receipt','admit-P':'admission','admit-R':'admission',
+  close:'decision',ready:'decision',correct:'correction'
+}
+const audience={start:[],calculated:[],recorded:[],desk:['desk'],correct:['desk'],
+  'P.in':['controller','observer']}
+const common=['id','kind','branch','subject','actor','source','clock','at','effective','causes','visible','order']
+const detail={
+  receipt:['role'],admission:['role'],seal:['scope'],consume:['roles'],
+  decision:['rule','state','inputs'],correction:['target']
+}
+function checkShape(e){
+  const work=['start','calculated','recorded','desk'].includes(e.id)
+  assert.equal(e.kind,eventKinds[e.id]??e.id,'wrong event kind')
+  assert.deepEqual(e.visible,audience[e.id]??['controller'],'wrong event audience')
+  const fields=work?['call']:detail[e.kind]??[]
+  assert.deepEqual(Object.keys(e).sort(),[...common,...fields].sort(),'undeclared event fields')
+  if(e.kind==='receipt')assert.equal(e.role,e.id[0])
+  if(e.kind==='admission')assert.equal(e.role,e.id.at(-1))
+  if(e.kind==='seal')assert.equal(e.scope,'controller')
+  if(e.kind==='decision')assert.deepEqual(Object.keys(e.inputs).sort(),['P','R'])
+  if(e.kind==='consume')assert.deepEqual(e.roles,['P','R'])
+  if(e.kind==='correction')assert.equal(e.target,'desk')
+}
+
+function mechanism(e,h,earlier,cutoff){
+  checkShape(e)
+  const hard=h.rule==='hard@1'
+  if(e.kind==='admission'){
+    assert.equal(e.at,earlier.get(e.role+'.in'),'admission must follow receipt at the same minute')
+    assert.ok(!hard || e.at<=cutoff && !earlier.has('seal'),'admission after close')
+  }
+  if(e.id==='close')assert.equal(e.at,cutoff,'wrong close time')
+  if(e.id==='ready'){
+    assert.ok(!hard && earlier.has('close') && e.at>cutoff,'cannot reopen this decision')
+    assert.equal(e.at,earlier.get('consume'),'missing consumption')
+  }
+  if(e.id==='consume'){
+    assert.equal(e.at,Math.max(cutoff,earlier.get('P.in'),earlier.get('R.in')),'wrong consumption time')
+    assert.ok(!hard || e.at===cutoff,'late consumption')
+  }
+  if(e.id==='packet'){
+    const decision=earlier.has('ready')?'ready':'close'
+    assert.deepEqual(e.causes,[decision,'consume'],'packet without a ready decision and consumption')
+    assert.equal(earlier.get('consume'),e.at,'packet without consumption')
+    assert.equal(earlier.get(decision),e.at,'packet without decision')
+  }
   const required={
     start:['trade@2','mark@3','run'],calculated:['start'],recorded:['calculated'],
     desk:['recorded'],'R.in':['desk'],'P.in':['P@3'],correct:['desk','amend'],
@@ -182,13 +244,12 @@ function mechanism(e,h,earlier){
   const received=[...earlier.keys()].filter(id=>id==='P.in'||id==='R.in')
   if(e.id==='seal'){
     assert.equal(h.rule,'hard@1')
-    assert.equal(e.at,cutoffMinute(h.calendar.day,h.calendar.zone,h.calendar.deadline),'wrong seal time')
+    assert.equal(e.at,cutoff,'wrong seal time')
     assert.deepEqual(e.causes,['run',h.calendar.id,...received],'wrong inbox prefix')
   }
   if(e.id==='R.in' && earlier.has('seal'))assert.ok(e.at>earlier.get('seal'),'receipt after equal-time seal')
   if(e.id==='close'||e.id==='ready'||e.id==='consume'){
     const ready=received.length===2
-    const hard=h.rule==='hard@1'
     const evidence=[h.rule,...received.flatMap(id=>[id,'admit-'+id[0]]),hard?'seal':'run']
     if(e.id==='consume'){
       assert.ok(ready,'missing operand')
@@ -209,10 +270,14 @@ function mechanism(e,h,earlier){
 // Structural checks also apply to prefixes and imported logs. Never replay work
 // to fill gaps. Per-trial semantic comparisons happen separately in the checker.
 export function validate(h){
-  if(h.rule){
+  const governed=['calendar','rule'].some(k=>Object.hasOwn(h,k)) || Object.hasOwn(h.clocks,'inbox')
+  if(governed){
+    assert.deepEqual(h.calendar,fixture.application.calendar,'calendar revision')
+    assert.deepEqual(h.roles,fixture.application.standpoints,'unrecognised audience')
     assert.deepEqual(h.clocks,fixture.application.clocks,'missing clock mapping')
     assert.ok(Object.values(fixture.application.rules).includes(h.rule),'unknown policy')
   }
+  const cutoff=governed?cutoffMinute(h.calendar.day,h.calendar.zone,h.calendar.deadline):null
   const earlier=new Map(h.inputs.map(i=>[i.id,i.at]))
   assert.equal(earlier.size,h.inputs.length,'ambiguous input')
   let previous=-1
@@ -220,10 +285,10 @@ export function validate(h){
     assert.ok(!earlier.has(e.id) && e.order===i+1 && e.branch===h.branch && e.subject===h.subject,'identity or order')
     assert.ok(integer(e.at) && e.at>=previous && e.at<=h.through && integer(e.effective) && e.effective<=e.at,'impossible time')
     assert.ok(h.clocks[e.clock] && e.actor && e.source,'clock or source')
-    if(h.rule){
+    if(governed){
       assert.deepEqual([e.clock,e.actor,e.source],channel(e.id,h.rule),'source revision')
       assert.equal(h.clocks[e.clock],'utc-minute','clock mapping')
-      mechanism(e,h,earlier)
+      mechanism(e,h,earlier,cutoff)
     }
     assert.ok(e.causes.length && unique(e.causes) && e.causes.every(c=>earlier.has(c)&&earlier.get(c)<=e.at),'unresolved cause')
     earlier.set(e.id,e.at)

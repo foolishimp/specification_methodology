@@ -218,3 +218,108 @@ test('a constant still fails when the adapter correctly refuses obsolete version
     await assert.rejects(verify({[name]:adapter}),new RegExp(name+'.*returned different'))
   }
 })
+
+test('an application path must resolve to the pinned provider and the correct parent',()=>{
+  for(const alter of [
+    x=>x.publications[0].id='risk@99',
+    x=>x.application.references[0].path=['missing@1'],
+    x=>x.application.references[1].path=['close@1','check-P@1'],
+    x=>x.application.references[0].id='',
+    x=>x.publications.push({...x.publications[0],definitions:[],links:[]})
+  ]){
+    const x=structuredClone(run())
+    alter(x)
+    assert.throws(()=>compile(x))
+  }
+})
+
+test('a packet, changed audience or changed event kind cannot enter a blocked history',()=>{
+  for(const alter of [
+    h=>{
+      const {role,...receipt}=h.events.at(-1)
+      h.events.push({...receipt,id:'packet',kind:'packet',order:h.events.length+1,source:h.rule,causes:['P.in']})
+    },
+    h=>fact(h,'P.in').inputs={risk:'hidden'},
+    h=>fact(h,'close').visible.push('observer'),
+    h=>delete h.rule,
+    h=>fact(h,'R.in').kind='decision',
+    h=>fact(h,'close').inputs.hidden=true,
+    h=>fact(h,'P.in').role='R',
+    h=>fact(h,'seal').scope='desk'
+  ]){
+    const h=structuredClone(run().history)
+    alter(h)
+    assert.throws(()=>read(ask(h,'observer',1352)))
+  }
+  const ready=structuredClone(run('early').history)
+  fact(ready,'packet').causes=['P.in']
+  assert.throws(()=>validate(ready))
+})
+
+test('a client checks the actual answer times and request instance without owner access',()=>{
+  const h=run().history
+  const pending=ask(h,'controller',1320)
+  const valid=read(pending)
+  const client={...pending}
+  delete client.history
+  assert.equal(accept(client,valid).freshness,'confirmed')
+  const future=read(ask(h,'controller',1352)).answer.facts.at(-1)
+  for(const extra of [future,{...future,at:1320},{...future,at:1320,known:1320,effective:1321}]){
+    const crossed=structuredClone(valid)
+    crossed.answer.facts.push(extra)
+    assert.throws(()=>accept(client,crossed))
+  }
+  const next=()=>ask(h,'controller',1320,{position:'latest'})
+  const first=next(),second=next()
+  assert.notEqual(first.request.id,second.request.id)
+  assert.throws(()=>accept(second,read(first)))
+  const old=read(first)
+  first.question.branch='other'
+  assert.equal(old.answer.question.branch,h.branch)
+})
+
+test('a partial answer cannot establish an outcome with missing evidence',()=>{
+  for(const x of [run(),run('early'),run('baseline','wait')]){
+    const partial=structuredClone(x.answer)
+    partial.facts=partial.facts.filter(e=>e.id!=='P.in')
+    assert.equal(diagnose(partial).state,'unresolved')
+    assert.ok(!diagnose(partial).evidence.includes('P.in'))
+  }
+})
+
+test('the policy cannot stand in for a visit command or a permitted scene',async()=>{
+  const canned=({format,visit,command})=>{
+    if(format!==fixture.format || visit.question.trial!==command.question.trial)throw Error('invalid')
+    const state=visit.question.trial.endsWith('/hard@1')?{camera:'top-down'}:{perspective:'systems'}
+    return {format,nextVisit:{...visit,...state}}
+  }
+  await assert.rejects(verify({interaction:canned}),/interaction .*different nextVisit/)
+  await assert.rejects(verify({visualisation:input=>{
+    const out=operations.visualisation(input)
+    if(input.answer.question.role==='observer')out.scene.label='packet ready'
+    return out
+  }}),/visualisation .*different scene/)
+})
+
+test('an older confirmation cannot move latest backwards, but an explicit historical pin works',()=>{
+  const history=run('baseline','wait').history
+  const pending=ask(history,'controller',1320,{position:'latest'})
+  const confirmed=accept(pending,read(pending))
+  const prefix={...history,through:1320,events:history.events.filter(e=>e.at<=1320)}
+  const regressed=read({...pending,history:prefix})
+  assert.throws(()=>accept(pending,regressed))
+  const {question,request,grant}=pending
+  assert.throws(()=>accept({question,request,grant},regressed,refresh(confirmed,'failed')))
+  const pin=ask(history,'controller',1320)
+  assert.equal(accept(pin,read(pin),confirmed).answer.confirmed.through,1320)
+})
+
+test('a valid late admission from a waiting trial cannot reopen a hard decision',()=>{
+  const h=structuredClone(run().history)
+  const admission=structuredClone(fact(run('baseline','wait').history,'admit-R'))
+  admission.order=h.events.length+1
+  admission.source=h.rule
+  admission.causes=['R.in',h.rule]
+  h.events.push(admission)
+  assert.throws(()=>validate(h))
+})

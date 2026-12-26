@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {randomUUID} from 'node:crypto'
 import {validate} from './owner.mjs'
 
 // Answer identity excludes transport request IDs. Sort keys, never reorder arrays.
@@ -10,10 +11,10 @@ function scope({subject,trial,branch,role}){
   return {subject,trial,branch,role}
 }
 
-export function ask(history,role,at,options={}){
+export function ask(history,role,at,options={},requestId=randomUUID()){
   const question={...scope({...history,role}),known:at,effective:at,position:at,...options}
   const grant={id:'grant-1',caller:'local',active:true,...scope(question)}
-  return {history,question,request:{id:'read-1',caller:grant.caller,grant:grant.id},grant}
+  return {history,question,request:{id:requestId,caller:grant.caller,grant:grant.id},grant}
 }
 
 function authorise({question,request,grant}){
@@ -44,7 +45,7 @@ export function read(input){
   const {known,effective,position,role}=q
   if(h.publications){
     assert.ok(position===null && known===null && effective===null,'static question requires no clock')
-    return {request,answer:{question:q,confirmed:null,publications:h.publications}}
+    return structuredClone({request,answer:{question:q,confirmed:null,publications:h.publications}})
   }
   validate(h)
   const through=position==='latest'?h.through:position
@@ -66,22 +67,44 @@ export function read(input){
     const used=new Set(facts.flatMap(e=>e.causes))
     answer.inputs=h.inputs.filter(i=>used.has(i.id))
   }
-  return {request,answer}
+  return structuredClone({request,answer})
 }
 
 // Compare the entire pending request and recheck current authority before exposing
 // any field to local state. No speculative label or count on failure.
-export function accept(pending,reply){
+export function accept(pending,reply,last){
   authorise(pending)
   assert.deepEqual(reply.request,pending.request,'crossed response')
   assert.deepEqual(reply.answer.question,pending.question,'wrong question')
-  const {position,known}=pending.question
+  const {position,known,effective,role,branch,subject}=pending.question
   if(position!==null){
     const through=reply.answer.confirmed.through
     assert.ok(position==='latest'?Number.isSafeInteger(through)&&through>=known:through===position,
       'wrong confirmed position')
+    if(position==='latest'){
+      // The local owner has the source prefix. A remote reader has only its
+      // own last confirmation, and never needs a global event counter.
+      if(pending.history)assert.equal(through,pending.history.through,'superseded owner position')
+      const previous=last?.answer
+      if(previous?.confirmed && canonical(scope(previous.question))===canonical(scope(pending.question))){
+        assert.ok(through>=previous.confirmed.through,'latest moved backwards')
+      }
+    }
+    for(const fact of reply.answer.facts){
+      assert.ok(Number.isSafeInteger(fact.at) && fact.at>=0 && fact.at<=known &&
+        Number.isSafeInteger(fact.effective) && fact.effective>=0 && fact.effective<=effective,
+        'fact outside requested time')
+      if(role==='record'){
+        assert.ok(fact.subject===subject && fact.branch===branch,'fact outside requested branch')
+      }else{
+        assert.ok(Number.isSafeInteger(fact.known) && fact.known>=fact.at && fact.known<=known,
+          'fact outside role knowledge')
+      }
+    }
+  }else{
+    assert.ok(reply.answer.confirmed===null && !('facts' in reply.answer),'unexpected static history')
   }
-  return {answer:reply.answer,freshness:'confirmed'}
+  return {answer:structuredClone(reply.answer),freshness:'confirmed'}
 }
 
 export function refresh(last,fault){
@@ -97,8 +120,14 @@ export function diagnose(answer){
   const chain=ids.map(find)
   const supported=chain.every((e,i)=>e && (!i || e.causes.includes(ids[i-1])))
   const durations=supported?[chain[1].at-chain[0].at,chain[2].at-chain[1].at,chain[4].at-chain[3].at]:null
+  // Follow only the permitted earlier evidence. A dangling citation does
+  // not establish the outcome, even if a decision row survived the import.
+  const supportedIds=new Set(answer.inputs?.map(i=>i.id)??[])
+  for(const fact of facts){
+    if(fact.causes.every(id=>supportedIds.has(id)))supportedIds.add(fact.id)
+  }
   const sealed=decision?.causes.includes('seal') && find('seal')
-  const certain=decision && (decision.state!=='blocked'||sealed) && confirmed.complete
+  const certain=decision && supportedIds.has(decision.id) && (decision.state!=='blocked'||sealed) && confirmed.complete
   return {question,confirmed,state:certain?decision.state:'unresolved',
-    evidence:decision?.causes??[],durations,mechanism:supported?ids:[]}
+    evidence:decision?.causes.filter(id=>supportedIds.has(id))??[],durations,mechanism:supported?ids:[]}
 }

@@ -52,5 +52,5 @@ export function transfers(){
     inspection('build-chain','builder@2/require'),
     inspection('project-recovery','transfer@1/choose'),
     ...queue(),...shipment()
-  ])
+  ].map((q,i)=>({...q,request:{...q.request,id:'transfer-'+i}})))
 }
