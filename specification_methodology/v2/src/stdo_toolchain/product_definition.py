@@ -864,6 +864,19 @@ def install_bootstrap(
             ends = existing.count(end_marker)
             start_index = existing.find(start_marker)
             end_index = existing.find(end_marker)
+            # Without a surviving delimiter the old block otherwise looks
+            # like local prose. Apply the same preflight to custom targets.
+            if (starts == ends == 0) or (starts == ends == 1 and start_index < end_index):
+                outside = existing if not starts else (
+                    existing[:start_index] + b"\n" + existing[end_index + len(end_marker):]
+                )
+                for line in outside.splitlines():
+                    stripped = line.strip()
+                    if stripped == b"## STDO Bootstrap" or stripped.startswith(b"<!-- STDO_BOOTSTRAP_"):
+                        raise StdoError(
+                            f"Possible orphaned bootstrap markers or instructions in {target}. "
+                            "Inspect local text and reconcile the block before retrying."
+                        )
             if starts != 1 or ends != 1 or end_index < start_index:
                 if starts == 0 and ends == 0:
                     if not existing:

@@ -1634,6 +1634,32 @@ class ProductDefinitionTests(unittest.TestCase):
             self.assertEqual(agents.count("<!-- STDO_BOOTSTRAP_START -->"), 1)
             self.assertTrue((project / "CLAUDE.md").is_file())
 
+    def test_damaged_pair_stops_before_sibling_and_preserves_local_prose(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = ReleaseFixture(root)
+            store = Store(root / "store")
+            installed = store.install(str(fixture.repository), "v1.0.0-rc.1")
+            project = root / "project"
+            definition = write_definition(project, fixture.repository, installed)
+            first, second = project / "AGENTS.md", project / "CLAUDE.md"
+            for fragment in (
+                b"<!-- STDO_BOOTSTRAP_STAR -->\nold\n<!-- STDO_BOOTSTRAP_EN -->",
+                b"  ## STDO Bootstrap  \nold",
+                b"## STDO Bootstrap\nold\n" + FALLBACK_SECTION,
+            ):
+                with self.subTest(fragment=fragment[:32]):
+                    second.write_bytes(fragment)
+                    with self.assertRaisesRegex(StdoError, "orphaned bootstrap"):
+                        install_bootstrap(definition, store)
+                    self.assertFalse(first.exists())
+                    self.assertEqual(second.read_bytes(), fragment)
+            local = b"Local text about ## STDO Bootstrap and STDO_BOOTSTRAP_START.\n"
+            second.write_bytes(local)
+            install_bootstrap(definition, store)
+            self.assertTrue(second.read_bytes().startswith(local))
+            self.assertEqual(install_bootstrap(definition, store)["targets"][1]["action"], "unchanged")
+
     def test_bootstrap_refuses_malformed_existing_markers(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
