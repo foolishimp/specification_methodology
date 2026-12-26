@@ -39,6 +39,22 @@ expected = {'codex': project/'AGENTS.md', 'claude': project/'CLAUDE.md'}
 if (len(targets) != len(set(targets)) or not set(targets) <= set(expected.values())
         or any(expected[c] not in targets for c in clients)):
     sys.exit('Check the declared host targets. Use the individual commands for custom targets.')
+
+# The manager checks exact marker pairs. Two lost delimiters can leave an
+# old block that otherwise looks like local instructions on first install.
+for target in targets:
+    if not target.is_file():
+        continue
+    data = target.read_bytes()
+    outside, start, rest = data.partition(b'<!-- STDO_BOOTSTRAP_START -->')
+    if start:
+        outside += b'\n' + rest.partition(b'<!-- STDO_BOOTSTRAP_END -->')[2]
+    for line in outside.splitlines():
+        line = line.strip()
+        if line == b'## STDO Bootstrap' or line.startswith(b'<!-- STDO_BOOTSTRAP_'):
+            sys.exit(f'Possible orphaned bootstrap markers or instructions in {target}. '
+                     'Inspect local text and reconcile the block before retrying.')
+
 def manage(verb, client, *extra, workspace=project):
     return run(sys.executable, '-IB', installer, verb, '--host', client,
                '--workspace', workspace, *extra)

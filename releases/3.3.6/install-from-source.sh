@@ -68,3 +68,4 @@ cd "$src/kit"
 find . -type f ! -name CONTENTS.sha256 -print | LC_ALL=C sort |
     while IFS= read -r file; do shasum -a 256 "$file"; done >CONTENTS.sha256
 bash install.sh "$2"
+printf '%s %s\n' "$mode" "$head" >"$2/INSTALLATION_MODE.txt"
