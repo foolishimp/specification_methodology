@@ -20,7 +20,7 @@ head=$(git -C "$here" rev-parse HEAD)
 git -C "$here" diff --quiet HEAD -- . || { echo "Tracked release files differ from $head" >&2; exit 2; }
 method=refs/tags/specification_methodology/v3.3.6
 old=refs/tags/specification_methodology/v3.3.5
-test "$(git -C "$here" rev-parse "$method")" = f7eca9b97f2b6a55dd9374862252b7a504089683
+test "$(git -C "$here" rev-parse "$method")" = e18014c7a7b35e4b7e6768fd748466fa861f2632
 test "$(git -C "$here" rev-parse "$old")" = 31bd3669e7ea7a6a1d12c17358d090839fff3eb1
 if [ "$mode" = rehearsal ]; then
     test "$head" = "$expected" || { echo "Different source commit for rehearsal" >&2; exit 2; }

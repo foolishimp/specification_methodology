@@ -17,7 +17,7 @@ Install the Method with its paired manager using the New Project instructions
 in the Method’s Getting Started guide. Check that the installed manifest
 matches `stdo-v3.3.6-manifest.json` and the Method pin in both catalog
 entries. The SHA-256 digest is
-`3a4ea164a6d50a8195ec21a54be2b899e2e8940bdd8afe2b9c57bd58cb5e8f31`.
+`ce2c910665480212b525123db5c7e75fa1f6a5cd706589f64e5e95853d23c69b`.
 The release record and qualification evidence are separate from this package.
 
 Both `python-pure-refactor/2` and `sdlc-workflow/1` have separate entries over

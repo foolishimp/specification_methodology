@@ -53,8 +53,8 @@ coverage is separate from code correctness, repair verification and acceptance.
 Read [Intent](specification/INTENT.md), [Product](specification/PRODUCT.md),
 [requirements](specification/requirements/README.md) and [design](specification/DESIGN.md)
 for ownership and commitments. The [Product Definition](stdo_skills.json) selects
-STDO 3.0.4 as the construction basis, independently of the target consumer and
-indexed source.
+STDO 3.3.5 for construction. The [proposed frame revision](specification/REFERENCE_FRAME_BASIS.md)
+awaits the owner’s decision. Verify the consumer and indexed source separately.
 
 Current source builds an **exact development or release-matched package**. The
 selected successor is 3.3.6; its inventory and dependency pins are separate

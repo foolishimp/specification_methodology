@@ -8,6 +8,9 @@ Product. Hold any step that needs adoption of this revision.
 
 The 12–14 November alignment, coverage and SDLC work retains identity
 `urn:stdo-skills:frame-basis:sdlc-defaults:1` on its original basis.
+Read revision 1 at `stdo_skills/specification/REFERENCE_FRAME_BASIS.md`
+in the published `stdo_skills/v3.3.5` source, commit
+`d2c2faeeec4efe30957e4cb06b740c7ba0706c7a`.
 Its receipts do not apply to this revision. Select the indexed corpus
 separately from the construction basis.
 

@@ -53,9 +53,9 @@ Codex and `CLAUDE.md` for Claude at the declared source project root. A
 shared repository root may coordinate several products. Never overwrite it
 with a guessed pin.
 
-The manager treats text without either exact delimiter as local. A
+The manager preserves unrelated local text. A
 single, repeated or reversed delimiter stops the plan. On each declared
-target `setup-project` also stops if a line outside a complete pair
+target both `stdo bootstrap` and `setup-project` stop if a line outside a complete pair
 starts with `<!-- STDO_BOOTSTRAP_` or is the heading `## STDO Bootstrap`
 after trimming whitespace. This includes an old block with both markers
 lost and a local example using the same heading. Inspect the file before
