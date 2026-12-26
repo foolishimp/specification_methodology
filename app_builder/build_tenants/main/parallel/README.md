@@ -77,7 +77,7 @@ Can a controller explain why a packet was blocked when the desk says the work wa
 
 ### Exchange only data
 
-Implement the export in [public calls](CONTRACT.md#public-calls). Print the twelve complete exchanges with `node parallel/check.mjs --examples`. The [queue](g7.json) and [previous proposal](g7-v2.json) remain frozen regressions. Keep `parallel/` and other sessions out of your module graph. The check loads each implementation in a fresh process containing only its own directory, Node built-ins and the existing `code/simulation/time.ts`. It supplies JSON at each public boundary. Private tests may use the installed dependencies.
+Implement the export in [public calls](CONTRACT.md#public-calls). Print the twelve base trials, four additional trials, participant reads, commands, corrections and transfer examples with `node parallel/check.mjs --examples`. The [queue](g7.json) and [previous proposal](g7-v2.json) remain frozen regressions. Keep `parallel/` and other sessions out of your module graph. The check loads each implementation in a fresh process containing only its own directory, Node built-ins and the existing `code/simulation/time.ts`. It supplies JSON at each public boundary. Private tests may use the installed dependencies.
 
 Report a desired change to the shared contract with the smallest failing input, the affected consumers and a compatibility plan. Keep the public answer within its declared disclosure limits. Save other evidence in the return.
 

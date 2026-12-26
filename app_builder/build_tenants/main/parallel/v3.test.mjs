@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {localMinute} from '../code/simulation/time.ts'
-import {examples, invoke, verify, operations} from './v3/check.mjs'
+import {examples, invoke, verify, operations, printedExamples} from './v3/check.mjs'
 import {fixture, compile, simulate, validate, traverse} from './v3/owner.mjs'
 import {ask, read, accept, refresh, diagnose, canonical} from './v3/reader.mjs'
 
@@ -11,7 +11,7 @@ const answer = (history,role,at) => read(ask(history,role,at)).answer
 
 test('v3 inputs carry no predicted receipt, and typed bindings resolve two pins before either start',()=>{
   const {plan,publications,inputs,application}=run()
-  assert.doesNotMatch(JSON.stringify(plan),/"(receipt|events|observations|decisionAt|history)"/)
+  assert.doesNotMatch(JSON.stringify(plan),/"(receipt|events|observations|decisionAt|history)"\s*:/)
   assert.equal(plan.calls.length,1)
   assert.deepEqual(plan.calls[0].args,{trade:'trade@2',mark:'mark@3'})
   assert.equal(plan.references.length,2)
@@ -322,4 +322,114 @@ test('a valid late admission from a waiting trial cannot reopen a hard decision'
   admission.causes=['R.in',h.rule]
   h.events.push(admission)
   assert.throws(()=>validate(h))
+})
+
+test('hard decisions cannot be keyed to scheduled start or the published successful trial',async()=>{
+  for(const seed of [4242,815,999983]){
+    const challenge={...fixture.trials[0],run:'variant-'+seed,trial:'variant'}
+    for(const guess of [plan=>plan.start<plan.cutoff,plan=>plan.trial.startsWith('run-56/')]){
+      await assert.rejects(verify({simulation:input=>{
+        const result=operations.simulation(input)
+        if(input.plan.rule===fixture.application.rules.hard){
+          const decision=fact(result.history,'close')
+          decision.state=guess(input.plan)?'ready':'blocked'
+        }
+        return result
+      }},challenge),/simulation .*different history/)
+    }
+  }
+})
+
+test('a new rule, owner, operation pin and audience work without looking up G7 names',()=>{
+  const x=structuredClone(run())
+  const [work,decision]=x.publications
+  const id='third@8'
+  decision.definitions.push(id)
+  decision.links.push({from:'D@1',type:'rule',to:id})
+  decision.policies[id]={mode:'seal',required:['P']}
+  x.application.rules.extra=id
+  x.application.rule='extra'
+  x.application.actors['desk@1']='Alternate desk'
+  x.application.channels.desk.visible=['observer']
+  const renamed=JSON.parse(JSON.stringify(x).replaceAll('valuation@3','price@19'))
+  const plan=compile(renamed)
+  const h=simulate({plan,commands:x.commands})
+  assert.equal(plan.calls[0].definition,'price@19')
+  assert.equal(fact(h,'close').state,'ready')
+  assert.equal(fact(h,'close').inputs.R.required,false)
+  assert.equal(fact(h,'desk').actor,'Alternate desk')
+  assert.ok(answer(h,'observer',1328).facts.some(e=>e.id==='desk'))
+  assert.ok(!answer(h,'desk',1328).facts.some(e=>e.id==='desk'))
+  assert.throws(()=>simulate({plan:{...plan,rule:'not-published@9'},commands:x.commands}))
+})
+
+test('responsibility follows permitted ownership without changing time, camera or cost',()=>{
+  const x=run()
+  const before=canonical(x)
+  const scene=(perspective,camera='text')=>invoke('visualisation',{...x,nextVisit:{...x.nextVisit,perspective,camera}}).scene
+  const time=scene('timeline').lanes
+  const byOwner=scene('responsibility').lanes
+  assert.notDeepEqual(byOwner,time)
+  assert.deepEqual(byOwner,[...time].sort((a,b)=>a.actor.localeCompare(b.actor)))
+  assert.deepEqual(scene('responsibility','isometric').lanes,byOwner)
+  assert.ok(x.answer.relations.some(r=>r.type==='owner'&&r.to==='desk@1'))
+  assert.equal(canonical(x),before)
+})
+
+test('receipt evidence is ordered by arrival and waiting never decides before the cutoff',()=>{
+  const x=run('baseline','wait')
+  const plan=compile({...x,inputs:{...x.inputs,start:1280,deliver:22}})
+  const h=simulate({plan,commands:x.commands})
+  assert.equal(fact(h,'R.in').at,1310)
+  assert.equal(fact(h,'close').at,1320)
+  assert.deepEqual(fact(h,'consume').causes.slice(1,5),['R.in','admit-R','P.in','admit-P'])
+  assert.deepEqual(diagnose(run('withheld').answer).mechanism,['start','calculated','recorded','desk'])
+  assert.equal(diagnose(run('withheld').answer).durations,null)
+})
+
+test('the permitted record connects the producer and its parts, never an invisible event',()=>{
+  const x=run()
+  const byType=type=>x.answer.relations.filter(e=>e.type===type)
+  assert.deepEqual(byType('producer'),[{event:'start',type:'producer',from:'R@3',to:'valuation@3'}])
+  assert.deepEqual(byType('part'),[{event:'start',type:'part',from:'valuation@3',to:'calculation@1'}])
+  for(const role of ['observer','controller','desk']){
+    const seen=answer(x.history,role,1352)
+    assert.ok(seen.relations.every(r=>r.type==='owner' && seen.facts.some(e=>e.id===r.event)))
+    assert.ok(!('path' in seen))
+  }
+  const missing=structuredClone(x.answer)
+  missing.relations=missing.relations.filter(r=>r.event!=='start')
+  assert.throws(()=>invoke('visualisation',{...x,answer:missing,nextVisit:{...x.nextVisit,perspective:'responsibility'}}))
+})
+
+test('incompatible clocks and an absent or downgraded protocol never authorise a trial',()=>{
+  const x=run()
+  const application=structuredClone(x.application)
+  application.clocks.ledger='local-minute'
+  assert.throws(()=>compile({...x,application}),/conversion/)
+  for(const protocol of [undefined,{type:'observed/1'},{type:'other'}]){
+    assert.throws(()=>validate({...x.history,protocol}))
+  }
+})
+
+test('the decision mode and obligations come from the publication even with a misleading name',()=>{
+  const x=structuredClone(run())
+  x.publications[1].policies['hard@1'].mode='wait'
+  const history=simulate({plan:compile(x),commands:x.commands})
+  assert.equal(fact(history,'close').state,'waiting')
+  assert.equal(fact(history,'ready').at,1352)
+  x.publications[1].policies['hard@1'].required=['unresolved']
+  assert.throws(()=>compile(x),/obligation/)
+})
+
+test('the public examples include both corrections, each audience and each local control',()=>{
+  const {trials,supplemental,corrections,participants,commands,transfer}=printedExamples()
+  assert.deepEqual([trials.length,supplemental.length,transfer.length],[12,4,15])
+  assert.deepEqual([...new Set(participants.map(x=>x.input.question.role))],['controller','desk','observer'])
+  assert.deepEqual(commands.map(x=>x.input.command.value??x.input.command.type),['text','responsibility','pin'])
+  corrections.forEach(({output:{history:h}},i)=>{
+    assert.equal(fact(h,'correct').at,1357)
+    assert.deepEqual(h.events.slice(0,-1),trials[i].history.events)
+    assert.equal(!!fact(h,'packet'),i===1)
+  })
 })

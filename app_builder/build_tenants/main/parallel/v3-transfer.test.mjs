@@ -148,3 +148,21 @@ test('the harness checks valid substitutions, input immutability and version ref
     assert.throws(()=>operations[name]({format:'unsupported'}),/format/)
   }
 })
+
+test('a second calendar and clock name do not select a trade by accident',()=>{
+  const q=structuredClone(transfers()[8])
+  const expected=read(q).answer.facts
+  q.history.calendar={id:'terminal-day@2',unit:'local-minute'}
+  q.history.clocks.inbox='local-minute'
+  q.history.rule='transfer@7'
+  assert.deepEqual(read(q).answer.facts,expected)
+})
+
+test('static inspection identifies a missing target without implying its realisation',()=>{
+  const q=structuredClone(transfers()[0])
+  const subject='stdo-method@2/absent'
+  const missing=ask({...q.history,subject},'record',null)
+  const {answer}=read(missing)
+  assert.deepEqual(answer.gap,{subject,owner:'STDO'})
+  assert.deepEqual(answer.publications,[])
+})

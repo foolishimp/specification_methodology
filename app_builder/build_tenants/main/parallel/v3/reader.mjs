@@ -45,7 +45,11 @@ export function read(input){
   const {known,effective,position,role}=q
   if(h.publications){
     assert.ok(position===null && known===null && effective===null,'static question requires no clock')
-    return structuredClone({request,answer:{question:q,confirmed:null,publications:h.publications}})
+    const {subject}=q
+    const model=h.publications.find(p=>subject.startsWith(p.id+'@'+p.revision+'/'))
+    const found=model?.items.some(i=>subject===model.id+'@'+model.revision+'/'+i.id)
+    const result=found?{publications:h.publications}:{publications:[],gap:{subject,owner:model?.owner??'project'}}
+    return structuredClone({request,answer:{question:q,confirmed:null,...result}})
   }
   validate(h)
   const through=position==='latest'?h.through:position
@@ -63,6 +67,17 @@ export function read(input){
   const confirmed={through,complete:h.complete}
   const answer={question:q,confirmed,facts}
   if(h.calendar)answer.calendar=h.calendar
+  if(h.protocol.type==='inbox/1'){
+    // Join after filtering. No hidden channel, relationship or count crosses the boundary.
+    answer.relations=facts.map(({id})=>{
+      const {node,owner,actor}=h.protocol.channels[id]
+      return {event:id,from:node,type:'owner',to:owner,actor}
+    })
+    if(role==='record' && visible.has('start')){
+      answer.relations.push(...h.protocol.links.map(link=>({event:'start',...link})))
+      answer.path=['start','calculated','recorded','desk',h.protocol.derived+'.in']
+    }
+  }
   if(role==='record'){
     const used=new Set(facts.flatMap(e=>e.causes))
     answer.inputs=h.inputs.filter(i=>used.has(i.id))
@@ -116,18 +131,21 @@ export function diagnose(answer){
   const {facts,question,confirmed}=answer
   const find=id=>facts.find(e=>e.id===id)
   const decision=facts.filter(e=>e.kind==='decision').at(-1)
-  const ids=['start','calculated','recorded','desk','R.in']
-  const chain=ids.map(find)
-  const supported=chain.every((e,i)=>e && (!i || e.causes.includes(ids[i-1])))
-  const durations=supported?[chain[1].at-chain[0].at,chain[2].at-chain[1].at,chain[4].at-chain[3].at]:null
   // Follow only the permitted earlier evidence. A dangling citation does
   // not establish the outcome, even if a decision row survived the import.
   const supportedIds=new Set(answer.inputs?.map(i=>i.id)??[])
   for(const fact of facts){
     if(fact.causes.every(id=>supportedIds.has(id)))supportedIds.add(fact.id)
   }
+  const chain=[]
+  for(const id of answer.path??[]){
+    const fact=find(id)
+    if(!fact || !supportedIds.has(id) || (chain.length && !fact.causes.includes(chain.at(-1).id)))break
+    chain.push(fact)
+  }
+  const durations=chain.length===5?[chain[1].at-chain[0].at,chain[2].at-chain[1].at,chain[4].at-chain[3].at]:null
   const sealed=decision?.causes.includes('seal') && find('seal')
   const certain=decision && supportedIds.has(decision.id) && (decision.state!=='blocked'||sealed) && confirmed.complete
   return {question,confirmed,state:certain?decision.state:'unresolved',
-    evidence:decision?.causes.filter(id=>supportedIds.has(id))??[],durations,mechanism:supported?ids:[]}
+    evidence:decision?.causes.filter(id=>supportedIds.has(id))??[],durations,mechanism:chain.map(e=>e.id)}
 }

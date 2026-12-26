@@ -31,5 +31,10 @@ export function project({answer,diagnosis,nextVisit}){
     local:localMinute(calendar.day,at,calendar.zone),
     reader:localMinute(calendar.day,at,calendar.readerZone)
   }))
+  if(perspective==='responsibility'){
+    const owners=new Map(answer.relations.filter(r=>r.type==='owner').map(r=>[r.event,r]))
+    for(const lane of lanes)assert.ok(owners.get(lane.id)?.to,'missing owner')
+    lanes.sort((a,b)=>owners.get(a.id).actor.localeCompare(owners.get(b.id).actor))
+  }
   return {question,confirmed,camera,perspective,focus,pinned,state:diagnosis.state,lanes}
 }

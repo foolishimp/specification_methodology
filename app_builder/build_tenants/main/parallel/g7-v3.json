@@ -1,20 +1,25 @@
 {
-  "format": "multiverse.g7-flow/3",
-  "publications": [
+  "format":"multiverse.g7-flow/3",
+  "publications":[
     {
-      "id":"risk@3","owner":"Desk","unit":"minute",
-      "definitions":["valuation@3","calculation@1","R@3","desk@1","trade@2","mark@3"],
+      "id":"risk@3",
+      "owner":"Desk",
+      "unit":"minute",
+      "definitions":["valuation@3","calculation@1","R@3","desk@1","trade@2","mark@3","entry@1","ledger@1"],
       "links":[
         {"from":"valuation@3","type":"part","to":"calculation@1"},
         {"from":"R@3","type":"producer","to":"valuation@3"},
         {"from":"valuation@3","type":"owner","to":"desk@1"},
         {"from":"valuation@3","type":"input","role":"trade","to":"trade@2"},
-        {"from":"valuation@3","type":"input","role":"mark","to":"mark@3"}
+        {"from":"valuation@3","type":"input","role":"mark","to":"mark@3"},
+        {"type":"owner","from":"entry@1","to":"ledger@1"}
       ]
     },
     {
-      "id":"close@1","owner":"Controller","unit":"minute",
-      "definitions":["D@1","check-P@1","check-R@1","pnl-slot@1","risk-slot@1","hard@1","wait@1","packet@1"],
+      "id":"close@1",
+      "owner":"Controller",
+      "unit":"minute",
+      "definitions":["D@1","check-P@1","check-R@1","pnl-slot@1","risk-slot@1","hard@1","wait@1","packet@1","controller@1"],
       "links":[
         {"from":"D@1","type":"part","to":"check-P@1"},
         {"from":"D@1","type":"part","to":"check-R@1"},
@@ -23,15 +28,26 @@
         {"from":"D@1","type":"input","role":"R","to":"risk-slot@1"},
         {"from":"risk-slot@1","type":"consumer","to":"D@1"},
         {"from":"D@1","type":"rule","to":"hard@1"},
-        {"from":"D@1","type":"rule","to":"wait@1"}
-      ]
+        {"from":"D@1","type":"rule","to":"wait@1"},
+        {"type":"owner","from":"D@1","to":"controller@1"},
+        {"from":"check-P@1","type":"input","role":"P","to":"pnl-slot@1"},
+        {"from":"check-R@1","type":"input","role":"R","to":"risk-slot@1"}
+      ],
+      "policies":{
+        "hard@1":{"mode":"seal","required":["P","R"]},
+        "wait@1":{"mode":"wait","required":["P","R"]}
+      }
     }
   ],
   "application":{
-    "id":"G7@1","stack":"theory@1","unit":"minute",
+    "id":"G7@1",
+    "stack":"theory@1",
+    "unit":"minute",
     "weights":{"id":"preferences@1","latency":80,"cost":20},
     "bindings":{"pnl-slot@1":"P@3","risk-slot@1":"R@3"},
-    "calls":[{"id":"valuation-1","definition":"valuation@3"}],
+    "calls":[
+      {"id":"valuation-1","definition":"valuation@3"}
+    ],
     "references":[
       {"id":"desk-risk","path":["desk@1","risk@3"],"call":"valuation-1"},
       {"id":"control-risk","path":["close@1","check-R@1"],"call":"valuation-1"}
@@ -40,10 +56,30 @@
     "clocks":{"valuation":"utc-minute","ledger":"utc-minute","inbox":"utc-minute","calendar":"utc-minute"},
     "mappings":{"P":"inbox","R":"inbox"},
     "standpoints":["record","controller","desk","observer"],
-    "rules":{"hard":"hard@1","wait":"wait@1"}
+    "rules":{"hard":"hard@1","wait":"wait@1"},
+    "flow":{"providers":["risk@3","close@1"],"decision":"D@1","supplied":"P","derived":"R","inbox":"controller","argumentOrder":["trade","mark"],"subject":"G7.trade@2"},
+    "actors":{"desk@1":"Desk","ledger@1":"Ledger","controller@1":"Controller"},
+    "channels":{
+      "start":{"kind":"start","node":"valuation@3","clock":"valuation","source":"provider","visible":[]},
+      "calculated":{"kind":"calculated","node":"valuation@3","clock":"valuation","source":"provider","visible":[]},
+      "recorded":{"kind":"recorded","node":"entry@1","clock":"ledger","source":"provider","visible":[]},
+      "desk":{"kind":"desk","node":"valuation@3","clock":"ledger","source":"provider","visible":["desk"]},
+      "P.in":{"kind":"receipt","node":"D@1","clock":"inbox","source":"supplied","visible":["controller","observer"]},
+      "R.in":{"kind":"receipt","node":"D@1","clock":"inbox","source":"provider","visible":["controller"]},
+      "seal":{"kind":"seal","node":"D@1","clock":"calendar","source":"calendar","visible":["controller"]},
+      "correct":{"kind":"correction","node":"valuation@3","clock":"ledger","source":"risk@4","visible":["desk"]},
+      "admit-P":{"kind":"admission","node":"D@1","clock":"inbox","source":"rule","visible":["controller"]},
+      "admit-R":{"kind":"admission","node":"D@1","clock":"inbox","source":"rule","visible":["controller"]},
+      "close":{"kind":"decision","node":"D@1","clock":"inbox","source":"rule","visible":["controller"]},
+      "ready":{"kind":"decision","node":"D@1","clock":"inbox","source":"rule","visible":["controller"]},
+      "consume":{"kind":"consume","node":"D@1","clock":"inbox","source":"rule","visible":["controller"]},
+      "packet":{"kind":"packet","node":"D@1","clock":"inbox","source":"rule","visible":["controller"]}
+    }
   },
   "inputs":{
-    "branch":"main","subject":"G7.trade@2","through":1360,
+    "branch":"main",
+    "subject":"G7.trade@2",
+    "through":1360,
     "queue":{"clock":"queue@1","unit":"ms","source":"pool@1"},
     "pins":[
       {"id":"trade@2","at":1275,"actor":"Trader","source":"blotter@2"},
@@ -59,5 +95,7 @@
     {"trial":"withheld","run":"run-55","start":1320,"compute":1,"record":7,"deliver":null,"restore":3000},
     {"trial":"early","run":"run-56","start":1288,"compute":1,"record":7,"deliver":24,"restore":3000}
   ],
-  "commands":[{"type":"run","actor":"Scheduler","source":"schedule@1"}]
+  "commands":[
+    {"type":"run","actor":"Scheduler","source":"schedule@1"}
+  ]
 }

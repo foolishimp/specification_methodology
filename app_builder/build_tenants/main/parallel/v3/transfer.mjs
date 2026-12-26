@@ -22,7 +22,7 @@ function queue(){
     const replay=restore(structuredClone(run),plan)
     const events=replay.events.map(e=>({...identity,id:'tick-'+e.tick,order:e.tick,kind:e.kind,actor:e.actor,
       source:e.source,clock:'queue',at:e.tick,effective:e.tick,causes:['tick-'+e.cause],visible:[]}))
-    return ask({...identity,trial:plan.review,through:3,clocks:{queue:'tick'},roles:['record'],
+    return ask({...identity,protocol:{type:'observed/1'},trial:plan.review,through:3,clocks:{queue:'tick'},roles:['record'],
       inputs:[{id:'tick-0',at:0,source:plan.review}],complete:true,events},'record',3)
   })
 }
@@ -40,7 +40,7 @@ function shipment(){
       clock:'terminal',at,effective:at,causes:[['manifest',finish.item,entry.item][i]],visible:roles,
       known:{Operator:at,Reviewer:Math.max(at,minute(entry.time))}}
   })
-  const history={...identity,trial:'Shipment-42',roles,events,through:stops.at(-1),complete:true,
+  const history={...identity,protocol:{type:'observed/1'},trial:'Shipment-42',roles,events,through:stops.at(-1),complete:true,
     inputs:[{id:'manifest',at:0,source:finish.evidence}],clocks:{terminal:'local-minute'}}
   return stops.flatMap(at=>roles.map(role=>ask(history,role,at)))
 }

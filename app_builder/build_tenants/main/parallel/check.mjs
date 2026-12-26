@@ -5,8 +5,7 @@ import {application, bind, theory} from '../code/simulation/stacks/model.ts'
 
 import {checkStacks} from '../code/simulation/stacks/check.mjs'
 import {examples,steps} from './cases.mjs'
-import {examples as exchanges,headless,operations,verify} from './v3/check.mjs'
-import {transfers} from './v3/transfer.mjs'
+import {printedExamples,headless,operations,verify} from './v3/check.mjs'
 import {runReal} from './v3/isolate.mjs'
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
@@ -62,11 +61,7 @@ assert.equal(early.scene.receipt,undefined)
 assert.equal(unmapped.diagnosis.close.state,'unresolved')
 assert.equal(unmapped.scene.receipt,undefined)
 if(target==='--examples'){
-  const transfer=transfers().map(query=>{
-    const input={format:'multiverse.g7-flow/3',...query}
-    return {input,output:operations.platform(input)}
-  })
-  console.log(JSON.stringify({trials:exchanges(),transfer},null,2))
+  console.log(JSON.stringify(printedExamples(),null,2))
 }else if(target){
   const names=target==='headless'?headless:target==='together'?Object.keys(operations):[target]
   await runReal(names,lanes)

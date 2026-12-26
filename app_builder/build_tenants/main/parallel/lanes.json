@@ -5,7 +5,7 @@
     "streams": ["H"],
     "operation": "simulate",
     "brief": "Own the ordered branch history, typed causes, mapped clocks, receipts, seal and decision evidence. Distinguish a correction from a different rule.",
-    "probe": "Remove the future after 17:00 and recover the same blocked close. Withhold risk through 17:40. Move the valuation start to 16:28 and admit the 17:00 receipt before the seal.",
+    "probe": "Remove the future after 17:00 and recover the same blocked close. Withhold risk through 17:40. Admit a 17:00 receipt before the seal. A 16:59 start delivering at 17:31 must still fail. Read obligations and channels from the plan.",
     "sources": ["parallel/g7-v3.json", "parallel/CONTRACT.md", "parallel/v3/check.mjs", "design/PLAY.md", "code/simulation/schedule.ts", "code/simulation/stacks/capacity.ts", "tests/stacks.test.ts", "parallel/TIME.md", "code/simulation/time.ts"],
     "effort": "high for ordering, conservation and replay"
   },
@@ -25,7 +25,7 @@
     "streams": ["B"],
     "operation": "project",
     "brief": "Consume a permitted answer. Present the same subject through a timeline, its producers and a responsibility perspective. Preserve causal order, dates and input use in all camera modes.",
-    "probe": "Compare text, top-down and isometric. Show unused P&L. A restricted reader sees identical labels and counts whether the hidden packet was formed or blocked.",
+    "probe": "Compare text, top-down and isometric. Group responsibility by permitted owner links. Show unused P&L. A restricted reader sees identical labels and counts whether the hidden packet was formed or blocked.",
     "sources": ["parallel/g7-v3.json", "parallel/CONTRACT.md", "parallel/v3/check.mjs", "design/PLAY.md", "code/simulation/ui/StackBoard.tsx", "code/simulation/ui/TopDown.tsx", "code/simulation/ui/play.css", "parallel/TIME.md", "code/simulation/time.ts", "studies/lifecycles/model.mjs", "studies/lifecycles/viewer.jsx"],
     "effort": "high for readable layers and accessible equivalents"
   },
@@ -35,7 +35,7 @@
     "streams": ["C", "D", "E", "F", "G"],
     "operation": "compile",
     "brief": "Publish independent definitions and typed links. Bind calls, references, clock mappings, stack and weights in the application. Support standalone inspection and the four transfer cases.",
-    "probe": "A shared valuation costs once and two executions cost twice. Refuse a camera, a substituted mark or an ambiguous binding. Reverse preferences without changing work.",
+    "probe": "A shared valuation costs once and two executions cost twice. Refuse a camera, a substituted mark or an ambiguous binding. Reverse preferences without changing work. Resolve the alternate policy and operation without a code change.",
     "sources": ["parallel/g7-v3.json", "parallel/CONTRACT.md", "parallel/v3/check.mjs", "design/PLAY.md", "code/world-core.ts", "code/simulation/stacks/model.ts", "code/simulation/stacks/weights.ts", "parallel/TIME.md", "code/simulation/time.ts"],
     "effort": "high for bindings and evidence boundaries"
   },

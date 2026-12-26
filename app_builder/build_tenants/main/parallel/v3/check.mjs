@@ -40,9 +40,9 @@ function prepare(name,x){
   }
 }
 
-function example(t,rule){
-  const x={format,publications:fixture.publications,application:{...fixture.application,rule},
-    inputs:{...fixture.inputs,...t},commands:fixture.commands}
+function example(t,rule,source=fixture){
+  const x={format,publications:source.publications,application:{...source.application,rule},
+    inputs:{...source.inputs,...t},commands:source.commands}
   for(const name in steps){
     prepare(name,x)
     Object.assign(x,invoke(name,x))
@@ -53,6 +53,63 @@ function example(t,rule){
 let cases
 export function examples(){
   return cases??=freeze(fixture.trials.flatMap(t=>['hard','wait'].map(rule=>example(t,rule))))
+}
+
+// Hold the rule fixed while crossing the cutoff in both directions under new
+// run identities. A seeded run also supplies a new policy and actor as data.
+export function supplements(tag='sample'){
+  const base=fixture.trials[0]
+  const sample=(trial,start,deliver)=>({...base,trial,start,deliver,run:tag+'-'+trial})
+  const changed=structuredClone(fixture)
+  const {application,publications}=changed
+  const decision=publications.find(p=>p.definitions.includes(application.flow.decision))
+  const id='partial-'+tag+'@2'
+  decision.definitions.push(id)
+  decision.links.push({type:'rule',from:application.flow.decision,to:id})
+  decision.policies[id]={mode:'seal',required:[application.flow.supplied]}
+  application.rules.partial=id
+  application.actors['desk@1']='Owner '+tag
+  application.channels.desk.visible=['observer']
+  const revised=JSON.parse(JSON.stringify(changed).replaceAll('valuation@3','work-'+tag+'@9'))
+  return [
+    example(sample('start-before-late',1319,24),'hard'),
+    example(sample('within',1280,24),'hard'),
+    example(sample('reverse',1280,22),'wait'),
+    example(sample('alternate',1320,24),'partial',revised)
+  ]
+}
+
+function correction(x){
+  const input=fields('simulation',x)
+  input.commands.push({type:'correct',at:1357,source:x.plan.protocol.channels.correct.source,target:'desk'})
+  return input
+}
+
+const visits=[{type:'camera',value:'text'},{type:'perspective',value:'responsibility'},{type:'pin'}]
+
+export function printedExamples(){
+  const trials=examples()
+  const [x,wait]=trials
+  const corrections=[x,wait].map(row=>{
+    const input=correction(row)
+    return {input,output:operations.simulation(input)}
+  })
+  const participants=['controller','desk','observer'].flatMap(role=>[1328,1352].map(at=>{
+    const query=ask(x.history,role,at,{},'example-'+role+'-'+at)
+    const input=fields('platform',query)
+    const output=operations.platform(input)
+    return {input,output,...invoke('analysis',output.reply)}
+  }))
+  const commands=visits.map(change=>{
+    const input=fields('interaction',{visit:x.visit,command:{question:x.question,...change}})
+    const output=operations.interaction(input)
+    return {input,output,...invoke('visualisation',{...x,...output})}
+  })
+  const transfer=transfers().map(query=>{
+    const input=fields('platform',query)
+    return {input,output:operations.platform(input)}
+  })
+  return {trials,supplemental:supplements(),corrections,participants,commands,transfer}
 }
 
 async function checked(name,adapter,input,expected,label){
@@ -93,6 +150,7 @@ async function negative(name,adapter,x){
       ['ambiguous role',i=>i.publications[0].links.push({...i.publications[0].links.find(e=>e.role)})],
       ['wrong unit',i=>i.application.unit='ms'],
       ['missing mapping',i=>delete i.application.mappings.R],
+      ['incompatible clock',i=>i.application.clocks.ledger='local-minute'],
       ['wrong calendar',i=>i.application.calendar.deadline='2026-03-06T17:00-04:00']
     ],
     simulation:[
@@ -135,7 +193,7 @@ async function negative(name,adapter,x){
 async function viewChecks(adapters,answer,diagnosis,focus){
   const {question}=answer
   const visit={question,focus,camera:'isometric',perspective:'timeline',pinned:false}
-  for(const change of [{type:'camera',value:'text'},{type:'perspective',value:'responsibility'},{type:'pin'}]){
+  for(const change of visits){
     const command={question,...change}
     const input={visit,command}
     const expected=invoke('interaction',input)
@@ -191,9 +249,10 @@ async function variants(adapters,x){
     }
   }
   if(adapters.simulation){
-    const corrected=fields('simulation',x)
-    corrected.commands.push({type:'correct',at:1357,source:'risk@4',target:'desk'})
-    await checked('simulation',adapters.simulation,corrected,operations.simulation(corrected),'correction')
+    for(const row of [x,examples()[1]]){
+      const corrected=correction(row)
+      await checked('simulation',adapters.simulation,corrected,operations.simulation(corrected),'correction')
+    }
   }
   if(adapters.analysis){
     const partial=fields('analysis',x)
@@ -230,7 +289,7 @@ async function transferChecks(adapters){
 // The oracle stays on the comparison side. Only a single-lane exercise substitutes
 // absent neighbours. In a joint exercise adapters receive one another's real JSON.
 export async function verify(adapters,challenge){
-  const tests=[...examples()]
+  const tests=[...examples(),...supplements(challenge?.run)]
   if(challenge)tests.push(example(challenge,'wait'))
   for(const expected of tests){
     const x={format,publications:expected.publications,application:expected.application,

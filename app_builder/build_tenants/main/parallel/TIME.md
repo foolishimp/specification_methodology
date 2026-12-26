@@ -6,7 +6,9 @@ Use the [contract](CONTRACT.md) and [inputs](g7-v3.json) for this round. Minutes
 
 Both valuation arguments are pinned by 16:20 New York. Starting at 16:28 or 17:00 is permitted. The effective coordinate of the simulated work is its start. P&L is an independent supplied receipt at 16:51. The scheduler derives every risk time. A withheld delivery stays absent through 17:40. A slow calculation spends 24 extra minutes computing and saves 24 in transit. Both it and the baseline arrive at 17:32, which is 09:32 on 7 March in Sydney. An observer needs the permitted mechanism to tell them apart.
 
-Within a minute process the work in cause order, record desk visibility, process receipts and admissions, then seal for the hard rule. Both results are mandatory. A sealed incomplete inbox blocks the original packet. The other rule waits for both results. Keep a received and admitted P&L distinct from its use in a packet. A historical read sees only its permitted prefix. Correcting a record later leaves the earlier decision intact.
+Within a minute process the work in cause order, record desk visibility, process receipts and admissions, then seal for the hard rule. Both results are mandatory for the original two rules. Order evidence by receipt time with the supplied input first on a tie. The wait rule first decides at the cutoff, even if both results are already in. A sealed incomplete inbox blocks the original packet. The other rule waits for both results. Keep a received and admitted P&L distinct from its use in a packet. A historical read sees only its permitted prefix. Correcting a record later leaves the earlier decision intact.
+
+Additional hard trials distinguish a 16:59 start delivering at 17:31 from a 16:20 start delivering at 16:52. Only the latter meets the cutoff. A waiting trial delivers risk at 16:50 before P&L at 16:51 and consumes both at 17:00. A separate policy requires P alone. A ledger in local minutes without an authorised mapping to UTC minutes is rejected. T-030 owns any further conversions.
 
 ## Earlier time study
 
