@@ -48,7 +48,7 @@ Source-first review derives obligations independently before judging candidate
 indexes or implementations. A matching hash, compiled context or passing tool
 check does not establish source completeness, semantic correctness or authority.
 
-The default adopted frame basis provides the ordinary SDLC cycle: bounded work,
+The shared SDLC default covers bounded work,
 QA, causal triage, re-entry at the owning layer, verification and a decision to
 continue or close. Relevant work, review and refresh routes acquire the declared
 SDLC-purpose context. They preserve the current outcome, subject, basis, scope
@@ -57,8 +57,7 @@ An exact repair is verified by the evidence its claim requires. Unchanged valid
 support is reused, and additional independent assessment is conditional on the
 selected basis. Required acceptance and release gates remain effective.
 
-The source-backed default is shared method guidance selected by this Product's
-frame basis. Consumers bind Product-specific policy choices without having to
+The source-backed default supplies shared Method guidance. Consumers bind Product-specific policy choices without having to
 recreate shared triage or stopping rules in a local constitution. Skills must
 carry these defaults through the actual consumer path and demonstrate bounded
 behaviour on the declared scenarios, not merely contain the right words.
@@ -74,8 +73,9 @@ Jim owns Product scope, acceptance and release. The 2026-11-12 instruction
 separated Purpose Context from Skills and visual documentation. On 2026-12-21
 Jim retired the visual tools from current source and the next release.
 Root coordinates this change. Each Writer works in its granted source territory.
-The [current frame basis](REFERENCE_FRAME_BASIS.md) preserves direct Writer work
-where sufficient and independent review where required. Prior receipts retain
+The [proposed revision](REFERENCE_FRAME_BASIS.md) preserves direct Writer work
+where sufficient and independent review where required. Jim retains the decision
+on adoption of revision 2 for construction on 3.3.5. Prior receipts retain
 their historical basis and limits; they supply no blanket approval of this source.
 The owner's 2026-11-14 instruction additionally admits the shared SDLC default,
 Purpose Context coverage and rebuild requirements, and this Product's consuming

@@ -1,11 +1,15 @@
 # Project reference-frame basis
 
-Identity: `urn:stdo-skills:frame-basis:sdlc-defaults:1`.
-Construction basis: exact STDO 3.3.5 selected by [Product Definition](../stdo_skills.json).
-Scope: the owner's 2026-11-12 Product alignment and 2026-11-13 governing-context
-coverage completion and latest-method index correction, plus the approved
-2026-11-14 SDLC default and workflow-context delivery. The indexed corpus is selected separately from this
-Product's construction basis.
+Proposed identity `urn:stdo-skills:frame-basis:sdlc-defaults:2`
+uses the verified STDO 3.3.5 construction basis selected by the
+[Product Definition](../stdo_skills.json). Jim has not decided whether
+to adopt this revision. Use established authority for work in this
+Product. Hold any step that needs adoption of this revision.
+
+The 12–14 November alignment, coverage and SDLC work retains identity
+`urn:stdo-skills:frame-basis:sdlc-defaults:1` on its original basis.
+Its receipts do not apply to this revision. Select the indexed corpus
+separately from the construction basis.
 
 | Frame | Attention and responsibility | Return and boundary |
 |---|---|---|
@@ -27,9 +31,11 @@ release remain separate from construction and bounded local checks.
 
 ## Selected SDLC default
 
-The owner-admitted work (`SDLC_DEFAULTS_2026-11-14/ACTIVATION.md`)
-selects the shared SDLC default projection
-for this Product. For active work verify SDLC_DEFAULTS, Selected default flow, on the installed Method.
+The original selection (`SDLC_DEFAULTS_2026-11-14/ACTIVATION.md`)
+recorded a development projection with SHA-256
+`a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
+This revision proposes the installed SDLC_DEFAULTS, Selected default
+flow. Verify `standards/SDLC_DEFAULTS.md` on the selected Method.
 The current installed `standards/SDLC_DEFAULTS.md` has SHA-256
 `1d5ab275e27b63c4fc471e3c0e0e75534ac9319a76bd45aca4e21eef9987530d`.
 Its existing-law owners are resolved against the verified installed 3.3.5
@@ -40,7 +46,7 @@ The default applies bounded work, QA, causal triage, owner re-entry and verifica
 to the exact claim. Use the sufficient direct Writer path above and coordinate
 material boundaries. Reviewer severity informs the decision owner; findings do
 not themselves enlarge the grant, assign priority or create another review gate.
-The adopted Executive configuration retains its selected repair/recheck rules,
+An adopted Executive configuration retains its selected repair/recheck rules,
 separate landing/closure/release conditions, resource limits and valid-evidence
 reuse. Product-specific thresholds and explicit gates remain declared choices.
 
@@ -50,7 +56,7 @@ installed constitution. Unknown applicability and missing required evidence
 withhold their dependent claims while preserving unrelated authorized progress.
 
 The owner's four-layer continuation (`TICKET_CONTEXT_CONSTITUTION_2026-11-14/ACTIVATION.md`)
-records the historical selection. Re-enter the installed guidance for this build. TICKETS applies constitutional context
+records the historical selection. Verify the applicable guidance for this build. TICKETS applies constitutional context
 and continuation law through the sufficient carrier; ACTIVATION remains its
 generic owner. The source clarification conserves the installed construction
 basis's existing duties. The default, consuming Skills and index carry those
