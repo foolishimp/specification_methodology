@@ -23,8 +23,8 @@ routes are retired; earlier implementations survive only in exact history.
 
 ## Selected methodology
 
-[stdo_skills.json](../stdo_skills.json) selects `stdo://releases/v3.0.4/`, manifest
-`102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b`.
+[stdo_skills.json](../stdo_skills.json) selects `stdo://releases/v3.3.5/`, manifest
+`7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4`.
 Resolve and verify that installed cut. The target project's independently selected
 method and work grant remain separate from this construction basis. A dependency
 or host installation does not adopt a method on a target project's behalf.
@@ -79,7 +79,7 @@ where sufficient and independent review where required. Prior receipts retain
 their historical basis and limits; they supply no blanket approval of this source.
 The owner's 2026-11-14 instruction additionally admits the shared SDLC default,
 Purpose Context coverage and rebuild requirements, and this Product's consuming
-bindings under the [bounded work contract](../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md).
+bindings under the bounded work contract (`SDLC_DEFAULTS_2026-11-14/ACTIVATION.md`).
 
 ## Acceptance and release boundary
 

@@ -3,6 +3,12 @@ name: stdo-executive
 description: Start or resume an assigned STDO Executive role, coordinate delivery across Workers, and handle independent QA returns while advancing the active ticket.
 ---
 
+Recover the assignment first. A direct Writer continues under `stdo-work`.
+An independent Reviewer stays in review. An assigned Executive coordinates
+through a separate Writer, including for ticket and Git changes. Preserve
+the assigned role on a short continuation such as “go”. Live Builder
+dispatch remains held.
+
 Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
 Apply [Executive delivery](references/EXECUTIVE.md) to the assigned outcome
 now, after each return and when resuming. Use the same procedure in Codex

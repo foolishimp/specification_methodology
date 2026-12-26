@@ -11,16 +11,16 @@
 
 T-016 carries the current Skills retirement. The earlier work record is
 the repository
-[Purpose Context alignment](../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/skills-writer/PLAN.md).
+Purpose Context alignment (`PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/skills-writer/PLAN.md`).
 Acceptance, automatic host discovery, full lifecycle qualification, global
 installation migration and public release remain separate decisions/evidence.
 
-The 2026-11-13 [coverage work](../../.ai-workspace/work/PURPOSE_CONTEXT_COVERAGE_2026-11-13/DELIVERY.md)
+The 2026-11-13 coverage work (`PURPOSE_CONTEXT_COVERAGE_2026-11-13/DELIVERY.md`)
 adds an independently judged governing-context subject and fresh local integration.
 It preserves prior P1 results, rejected candidates, actual gaps and the distinction
 between context coverage and task/code success.
 
-The [latest-method correction](../../.ai-workspace/work/LATEST_METHOD_INDEX_2026-11-13/DELIVERY.md)
+The latest-method correction (`LATEST_METHOD_INDEX_2026-11-13/DELIVERY.md`)
 selects `stdo-3.0.5-rc.1-python-pure-refactor-v2` over exact 3.0.5-rc.1 sources.
 It preserves the construction basis and earlier consumers while separately
 checking the latest query and both disposable host paths.

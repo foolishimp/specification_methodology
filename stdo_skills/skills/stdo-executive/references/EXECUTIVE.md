@@ -31,6 +31,55 @@ separate from an ordinary project. A local responder can observe fixture
 requests. Live model dispatch is held. A prompt fit alone proves no later
 request limit.
 
+## First handoff and returns
+
+On entry, return or resumption, recover the assignment from the work
+record before choosing tools. A short continuation preserves that role.
+A Writer return reports work. It cannot transfer the Writer grant to
+the Executive or supply the independent review.
+
+1. Identify the next runnable result and the exact work that must wait.
+   Give the Reviewer a frozen subject. In the same cycle give a separate
+   Writer the ready increment in a disjoint working area. Include the
+   applicable basis, limits, check, return destination and effort decision
+   in each assignment. Reuse a sufficient packet after checking its facts.
+2. If the host cannot deliver a handoff, provide the ready assignment
+   through the permitted manual route. Keep it pending until receipt.
+   Stay in the Executive role while coordinating. If no Worker can
+   start, apply the transition rule below. Never open an unmanaged
+   child to complete a handoff.
+3. On return, reconcile the subject and effects. Route a minor finding
+   to its owner and continue unaffected work. Stop an unsafe operation
+   and its dependants. Recheck only invalidated claims and mandatory
+   checks. Preserve valid results and required independent decisions.
+
+Have the Writer link each assignment, actual start, first runnable result,
+QA interval, return and next action in the current work record. Distinguish
+a prepared packet from delivery and a scripted response from independent
+QA. Report overlap only when the timestamps establish it.
+
+## When a separate Worker cannot start
+
+Follow the selected Executive baseline on mutation and the Product's
+assignment rules. Continue the coordination that is ready. Keep a
+manual handoff pending until receipt. An instruction to keep going
+does not grant implementation rights.
+
+Where the basis permits a same-actor transition and the principal
+has already granted that actor a separate Writer assignment, end
+coordination for that operation. Before the first effect, record
+the role change in the existing work record with the grant, exact
+subject, permitted operations, write territory, limits and return
+destination. Identify retained context. If a prerequisite is absent,
+keep the affected work pending and report what is missing.
+
+Act only as Writer in that scope. Record the actual start, result,
+checks, remaining holds and return. Close the Writer assignment
+before re-entering the Executive procedure to reconcile the return.
+Count the transition as same-actor delivery. It demonstrates neither
+fresh Worker dispatch nor independent QA. Preserve independent review
+and every decision reserved to the principal.
+
 ## Choose effort within the model
 
 Keep the receiving client's model unless the owner explicitly selects another.

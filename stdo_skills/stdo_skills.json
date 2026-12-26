@@ -1,5 +1,5 @@
 {
-  "$schema": "stdo://releases/v3.0.4/standards/schemas/product-definition.schema.json",
+  "$schema": "urn:stdo:schema:product-definition:3",
   "kind": "stdo.product-definition",
   "product": {
     "definition_id": "urn:stdo:product-definition:stdo-skills",
@@ -15,10 +15,10 @@
       "source": {
         "repository": "https://github.com/foolishimp/specification_methodology.git"
       },
-      "selector": "stdo://channels/3.0.4",
+      "selector": "stdo://channels/3.3.5",
       "basis": {
-        "uri": "stdo://releases/v3.0.4/",
-        "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b"
+        "uri": "stdo://releases/v3.3.5/",
+        "manifest_sha256": "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4"
       }
     },
     "additional_authorities": [
@@ -44,7 +44,7 @@
       }
     ],
     "agent_bootstrap": {
-      "entrypoint": "#/constitution/entrypoints/0",
+      "entrypoint": "standards/frames/bootstrap.md",
       "targets": [
         "./AGENTS.md",
         "./CLAUDE.md"
@@ -126,7 +126,6 @@
       "target_definition_id": "urn:stdo:product-definition:purpose-context",
       "relation": "./specification/composition/PRODUCTS.md#purpose-context",
       "contracts": [
-        "../purpose_context/PUBLIC_MANIFEST.json",
         "./specification/composition/DEPENDENCIES.json"
       ]
     }

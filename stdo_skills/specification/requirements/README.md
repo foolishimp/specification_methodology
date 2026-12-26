@@ -23,7 +23,11 @@
 | SK-20 | Demonstrate continuation without inherited conversation, contrary stale-account correction, affected-evidence reuse, uncertain-effect restraint and capacity-bounded acquisition. Preserve lawful no-new-ticket work and role-specific result updates; do not infer behavior from installed words alone. |
 | SK-21 | Give Codex and Claude the same Executive procedure, accessible directly and through `stdo-executive`. On assignment, resumption and each return, recover the selected Method, Product, outcome and authority. Dispatch ready work along the runnable path while independent QA proceeds. Hold unsafe effects and dependent decisions. Preserve native grants, direct work and review independence. |
 
-The old registry-based SK-13 and formal support composition were withdrawn by the
+## Withdrawn requirements
+
+### SK-13 Registry and formal support
+
+The registry and formal support composition were withdrawn by the
 owner's scope change. Their bytes/evidence remain historical, not satisfied by
 renaming them. [Purpose index consumption](PURPOSE-INDEX-CONSUMPTION.md) defines
 the current cross-Product use; [scenarios](SCENARIOS.md) define finite evidence.

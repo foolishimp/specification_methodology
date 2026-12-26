@@ -1,11 +1,11 @@
 # Project reference-frame basis
 
 Identity: `urn:stdo-skills:frame-basis:sdlc-defaults:1`.
-Construction basis: exact STDO 3.0.4 selected by [Product Definition](../stdo_skills.json).
+Construction basis: exact STDO 3.3.5 selected by [Product Definition](../stdo_skills.json).
 Scope: the owner's 2026-11-12 Product alignment and 2026-11-13 governing-context
 coverage completion and latest-method index correction, plus the approved
 2026-11-14 SDLC default and workflow-context delivery. The indexed corpus is selected separately from this
-Product's unchanged construction basis.
+Product's construction basis.
 
 | Frame | Attention and responsibility | Return and boundary |
 |---|---|---|
@@ -27,13 +27,13 @@ release remain separate from construction and bounded local checks.
 
 ## Selected SDLC default
 
-The [owner-admitted work](../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md)
-selects the shared [SDLC default projection](../../purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards/SDLC_DEFAULTS.md#selected-default-flow)
-for this Product. This construction reference resolves in the source checkout.
-The selected projection has SHA-256
-`a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
-Its existing-law owners are resolved against the verified installed 3.0.4
-constitution. The projection is guidance, not a second constitution. A material
+The owner-admitted work (`SDLC_DEFAULTS_2026-11-14/ACTIVATION.md`)
+selects the shared SDLC default projection
+for this Product. For active work verify SDLC_DEFAULTS, Selected default flow, on the installed Method.
+The current installed `standards/SDLC_DEFAULTS.md` has SHA-256
+`1d5ab275e27b63c4fc471e3c0e0e75534ac9319a76bd45aca4e21eef9987530d`.
+Its existing-law owners are resolved against the verified installed 3.3.5
+constitution. The projection supplies guidance. A material
 change needs refreshed identity and adoption applicability before reliance.
 
 The default applies bounded work, QA, causal triage, owner re-entry and verification
@@ -49,8 +49,8 @@ and original-source routes. A development-source binding does not replace this
 installed constitution. Unknown applicability and missing required evidence
 withhold their dependent claims while preserving unrelated authorized progress.
 
-The owner's [four-layer continuation](../../.ai-workspace/work/TICKET_CONTEXT_CONSTITUTION_2026-11-14/ACTIVATION.md)
-selects this exact corrected projection. TICKETS applies constitutional context
+The owner's four-layer continuation (`TICKET_CONTEXT_CONSTITUTION_2026-11-14/ACTIVATION.md`)
+records the historical selection. Re-enter the installed guidance for this build. TICKETS applies constitutional context
 and continuation law through the sufficient carrier; ACTIVATION remains its
 generic owner. The source clarification conserves the installed construction
 basis's existing duties. The default, consuming Skills and index carry those
