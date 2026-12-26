@@ -18,9 +18,11 @@
 | intake_source | Jim accepted the working model, identified four first-class subjects, clarified dependency direction and asked to bound the next round on 26 December. |
 | triaged_at | 2026-12-26T18:22:09+10:30 |
 | created_at | 2026-12-26T18:22:09+10:30 |
-| updated_at | 2026-12-26T22:50:44+10:30 |
+| updated_at | 2026-12-27T00:51:07+10:30 |
 
-**Current QA target** — `cea6bf4f346f3b3d6ef39fba9be351b28e0f2260`. An independent reviewer should first derive and record expectations from this ticket and the governing Product at `29a625270` before reading candidate files or either return. Use the [independent QA handoff](#independent-qa-handoff) against that new target. The [bounded repair return](#bounded-repair-return) follows the earlier evidence.
+**Ready for Jim to assign.** Independent QA passed the shared kit at `14b9e204c`. The [reconciled board](#reconciled-board) has six unclaimed copies. The [assessment record](../../comments/codex/20261227T004943_HANDOFF_t028-independent-recheck.md) separates the earlier revise verdict from the bounded recheck. The joint demonstration and acceptance remain open.
+
+**Earlier handoff.** The [bounded repair return](#bounded-repair-return) identifies the previous candidate at cea6bf4f3. Both earlier returns and the [review procedure](#independent-qa-handoff) remain below for reproduction.
 
 ## Return one runnable contract
 
@@ -104,13 +106,13 @@ Writer return to Jim through the coordinator at 20:11 ACDT. The shared checks an
 
 ### Independent QA handoff
 
-The manual assignment is ready for a separate reviewer. Review only the frozen candidate above against T-028, the [round brief](../../../build_tenants/main/parallel/ROUND.md#what-crosses-an-interface), B-007 F1–F5 and B-008 F4. Use a clean disposable checkout and its installed dependencies. Keep the shared candidate unchanged. Choose high effort for the interaction between ordered time, evidence and permission. Start with the deterministic checks.
+The original assignment follows for reproduction. The [reconciled board](#reconciled-board) records the later result. Review only the frozen candidate above against T-028, the [round brief](../../../build_tenants/main/parallel/ROUND.md#what-crosses-an-interface), B-007 F1–F5 and B-008 F4. Use a clean disposable checkout and its installed dependencies. Keep the shared candidate unchanged. Choose high effort for the interaction between ordered time, evidence and permission. Start with the deterministic checks.
 
 1. Derive the expected trade answers from the ticket first. Try to make a forecast or an unrelated earlier cause pass for delivery. Challenge the equal-minute seal, missing mapping, lost notice, stale grant, crossed policy and a hidden successful packet.
 2. Trace a standalone publication, two paths to a shared calculation and two executions. Check the four first-class uses with no example-name dispatch in a consumer. Try an independently supplied adapter and an adapter that returns the first valid result for every input.
 3. In the disposable copy alone set the phase to `assignable`. Follow the [copy protocol](../../../build_tenants/main/parallel/README.md#launch-from-the-repository-root). Verify the private platform checks, all six prompts, preserved ticket-only return and blocked material drift. Record the exact digest, minimal reproduction and affected claim for each finding.
 
-Return pass, revise or stop to Jim and the coordinator against the frozen hash. Independent review has no recorded start or receipt. T-028 remains open for reconciliation and the bounded repair pass. The shared phase remains `contracts`. Jim retains assignment and acceptance. The headless integration proof, linked player trial, live pairing and release each retain their own evidence requirements.
+Return pass, revise or stop to Jim and the coordinator against the frozen hash. At that handoff the phase was `contracts` and independent review was pending. Jim retains assignment and acceptance. The headless integration proof, linked player trial, live pairing and release each retain their own evidence requirements.
 
 ## Bounded repair return
 
@@ -131,3 +133,31 @@ The [added tests](../../../build_tenants/main/parallel/v3.test.mjs) first expose
 **Private rehearsal.** Scratch board `2e5d42716b4b6d4c8559cbca4f3d2fdc2b791f06594315d5782b9deebc1a01b2` issued six v3 prompts. Its 420 inputs and 16 controls matched apart from the deliberate scratch phase switch. The private platform copy passed all 38 combined checks, seven replay and sidecar checks, 17 offline interchange checks and TypeScript with no emit. The four missing real adapters still stopped the headless command. The helper recorded receipt `f5b12108e08adf99cd70f5523f56df7ce1aec92ba9504d4bab66bd5d01e19305`. A ticket edit preserved it. Reader drift blocked joining and restoration produced `joint-1d6913eec25f` with the exact report.
 
 **Return at 22:50 ACDT.** The integration Writer returns the repaired subject to Jim and the Executive. Independent QA is pending. Review the new identity using the earlier handoff procedure, preserving any findings on the earlier subject separately. Return material findings for triage. Leave session choice, acceptance and any release decision with Jim.
+
+## Reconciled board
+
+**27 December 2026 ACDT.** The shared kit is ready to assign. The [phase change](../../../build_tenants/main/parallel/round.json) in `30dc6c8211986ac13b6f2cbe0042eccc9cb4f947` changes only `contracts` to `assignable`. The exact reviewed commit is `14b9e204cdaaef7a6ab170bd681b9e6b4422b005`, parallel tree `61163d3502485004deb368037541332683cc864e`. The installed Product Definition verified with STDO 3.3.5, manifest SHA-256 `7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4`. The proposed Mesh remains a source of challenges only.
+
+The coordinating client took the shared Writer role for changes to the kit and scoped Git commits. Jim authorised a separate high effort Claude Code recheck. After the Writer froze the repair, the operator supplied the governing material first through a restricted handoff. The assessor recorded expectations before seeing the kit or prior findings. It returned **pass for T-028 handoff only**. The Executive reconciled that result and returned the phase change and record to the shared Writer. See the [exact expectations, assessment and limits](../../comments/codex/20261227T004943_HANDOFF_t028-independent-recheck.md).
+
+### Earlier findings and repairs
+
+Claude's independent review of `422666b72` and `cea6bf4f3` returned **revise**. It recorded a prior contribution to the design discussions. The original post remains in the author's custody at `.ai-workspace/comments/claude/20261226T231647_REVIEW_t028-contract-candidate-independent-qa.md` with SHA-256 `65e2029802f80ac56be77394f1d576f935de3304081faf23cbb1cfb724980d02`. The ticket at `9adc3f6cf` has SHA-256 `63282a3ed68d019cfe808df4ed89571fe5b02c287cee2ac945730049637460b8`. This receipt does not edit the peer's post.
+
+The Writer reproduced the failures in an archive, wrote the [recheck design](../../../build_tenants/main/parallel/CONTRACT.md#independent-qa-recheck-design) and observed six failing checks before repairing the kit. The following probes ran at seeds 4242, 815 and 999983. The two original simulated decision variants needed only the new protocol echoed into their histories. The view adapters ran unchanged.
+
+| Prior finding | Observation on the reviewed repair |
+|---|---|
+| 1. A scheduled start or the run name could pass for admission. Both variants passed all 13 previous pairs. | The start guess failed at `start-before-late/hard` with delivery at 17:31. The run-name guess failed at `within/hard` with delivery at 16:52. A separate scratch simulator reading the declared policy passed 17 of 17 at every seed. |
+| 2. Returning the timeline for every perspective passed while grouping by responsibility failed. | The grouped view passed every seed and the unchanged timeline failed the responsibility check. [T-034](T-034-show-one-subject-in-several-views.md#scope-of-the-v3-relations) also tests what happens when an actor label cannot establish ownership. |
+| 3b. Execution depended on rule names and fixed actors, revisions and visibility. | The [publication and binding](../../../build_tenants/main/parallel/CONTRACT.md#how-to-compile-the-example) now provide those declarations. A new policy requires only P. A different operation, owner and audience travel through the same adapter. Shipment 42 keeps its own calendar. |
+| 3a. The three existing catalogues lack equivalent typed relationships. | This remains an explicit Product decision. The trade experiment establishes a two-input mechanism with a fixed event vocabulary. Existing catalogues retain pinned inspection. No migration, general temporal calculus or general domain portability is claimed. |
+
+The public export now includes both corrections, a risk-first receipt, participant reads and the three additional controls. A withheld delivery preserves the four supported work facts. A waiting decision cannot precede the cutoff. An incompatible local ledger clock fails without a mapping. The earlier runnable cases remain regressions. The [example stream](../../../build_tenants/main/parallel/CONTRACT.md#reproduction-and-scope) reproduced byte-for-byte with SHA-256 `e89eeb57c9eb4bb306ef2ff9ff5e8a53a7773b4e92de0d36ae691e974664a043`.
+
+### Verification and handoff
+
+- The Writer passed 48 parallel and lifecycle checks, 12 session checks and the disposable build with 351 application, server and Executive tests. Claude reran the 48 checks, the adapter probes and the example stream. It used the Writer's board and platform evidence. The earlier browser concurrency issue remains open.
+- Scratch board `eba7bc98da0453ce4ba8b4cc9b6fbea525fffb7df0f4eea49ea119181a97241c` printed six v3 prompts. Its private platform passed seven replay and sidecar checks, 17 offline MCP interchange checks and TypeScript. Receipt `ccab7c7847a583344f2018341329914651663c564c92b7de1f108329f3caa0b7` survived a ticket edit. A reader edit blocked joining. Restoring it produced `joint-8c89c1935b7c` with the exact report. No adapter return was claimed.
+- Live board `9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204` matches all 420 rehearsal inputs and 16 controls. Each session includes the v3 input. All six generated prompts name v3 and their assigned ticket. At preparation each copy was unclaimed with no changes. The local file `build_tenants/main/parallel/work/SESSION-PROMPTS.md` collects the prompts at this digest. Use the [guide](../../../build_tenants/main/parallel/README.md#launch-from-the-repository-root) to check current status and regenerate them on a fresh checkout.
+- Jim assigns the sessions. Models, simulation, platform and analysis supply [T-035](T-035-prove-one-world-without-a-screen.md). The headless command still refuses all four missing implementations. Interaction and visualisation can develop against fixed exchanges. Linked play, live pairing, owner acceptance and release remain separate. No Builder dispatch, desktop automation or live session claim occurred.

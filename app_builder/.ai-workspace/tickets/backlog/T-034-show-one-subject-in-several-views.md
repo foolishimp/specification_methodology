@@ -18,9 +18,15 @@
 | intake_source | Jim’s 26 December request for a checkpoint and the next [one-world round](../../../build_tenants/main/parallel/ROUND.md). |
 | triaged_at | 2026-12-26T18:22:09+10:30 |
 | created_at | 2026-12-26T18:22:09+10:30 |
-| updated_at | 2026-12-26T18:28:12+10:30 |
+| updated_at | 2026-12-27T00:49:43+10:30 |
 
 **target_truth.** A single permitted answer supplies all renderings. A person can recover the selected subject, its dependencies and the limits of the evidence in each.
+
+## Scope of the v3 relations
+
+The [trade case](../../../build_tenants/main/parallel/CONTRACT.md#how-to-compile-the-example) supplies typed ownership, producer and part relationships. The current STDO, Builder and Multiverse catalogues support explicit pinned inspection only. Keep an unavailable relationship unknown. Reading a label as a typed edge or changing those catalogues is outside this assignment.
+
+The example actor names coincide with the owners. Matching its row order alone cannot prove the adapter follows a relationship. In a private test hold event labels and the history fixed. Change only the permitted owner relation, then remove one. Check that responsibility follows that relation or acknowledges the gap. Preserve time order within each group, costs, the original answer and the independent timeline. An observer cannot learn about a hidden event through its owner.
 
 ## What to demonstrate
 
