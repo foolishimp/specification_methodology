@@ -18,7 +18,7 @@
 | intake_source | Jim’s 26 December request for a checkpoint and the next [one-world round](../../../build_tenants/main/parallel/ROUND.md). |
 | triaged_at | 2026-12-26T18:22:09+10:30 |
 | created_at | 2026-12-26T18:22:09+10:30 |
-| updated_at | 2026-12-26T18:28:12+10:30 |
+| updated_at | 2026-12-27T05:43:12+10:30 |
 
 **target_truth.** A controller and a risk desk can disagree legitimately about one trial. An authorised investigator can explain why two apparently identical receipts arose differently. The original history remains byte-for-byte reproducible for the same inputs and commands.
 
@@ -37,3 +37,11 @@
 **non_closure_conditions.** A comparison only after reconnect, a hard-coded example path, a hidden permission leak, a projected answer as the only history or a joined result with mismatched sources leaves the affected claim open.
 
 **closure_law.** Report pass, revise or stop for the headless claim. Route defects to their capability owners with the smallest failing input. Reassess affected results. A supported outcome makes [T-036](T-036-compare-linked-views-in-play.md) eligible for consideration. Dashboard usability, T-012, B-007, B-008 and release retain their own decisions.
+
+## Headless checkpoint · 27 December 2026
+
+**05:43 ACDT.** The separately assigned checkpoint Writer preserved the [part-one record](../../../build_tenants/main/studies/one-world-review/README.md) and [custody attestation](../../../build_tenants/main/studies/one-world-review/attestation.json) for Jim and the Executive. The original independent result remains REVISE on 207 files. The independent recheck is PASS with qualifications on 218 files, composite SHA-256 `4635d9b6517770c1fc66b4d61f478fc981706cfde492491990a9d1a299cbd0a2`. Both original QA records and their expectations remain verbatim.
+
+The claim covers bounded G7 explanation and 16 permitted read transfers. Count seven substantive injected failures, excluding the denial stub. Provenance is checked at the read-side consumer. Diagnosis outside G7 remains unresolved. One analysis substitute has 33 comparisons through the same consumer. This Writer verified all 218 hashes and reproduced 96 passing tests, plus the two operator matrices with zero errors. Original sources and tests remain unchanged.
+
+T-035 stays in backlog. The coordinator records T-036 as eligible for bounded consideration. The separate activation owns Play evidence, T-036 and the morning handoff. This receipt supplies no implementation, independent assessment or Product acceptance. Any intervention in the assessed candidate or tests invalidates reuse.

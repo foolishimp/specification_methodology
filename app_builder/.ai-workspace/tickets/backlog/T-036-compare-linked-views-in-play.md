@@ -18,7 +18,7 @@
 | intake_source | Jim’s 26 December request for a checkpoint and the next [one-world round](../../../build_tenants/main/parallel/ROUND.md). |
 | triaged_at | 2026-12-26T18:22:09+10:30 |
 | created_at | 2026-12-26T18:22:09+10:30 |
-| updated_at | 2026-12-26T18:28:12+10:30 |
+| updated_at | 2026-12-27T05:48:45+10:30 |
 
 **target_truth.** A single Split view control makes two visits to one run. A player can pivot from the trade journey to its producer and back, explore the detail independently, and compare the original close with a later observation.
 
@@ -36,3 +36,9 @@
 **non_closure_conditions.** A scripted walkthrough alone, cross-pane focus movement, unsupported freshness, leaked evidence or a changed original keeps the relevant trial open.
 
 **closure_law.** Return the unaided result and exact evidence to Jim for the experience decision. Do not infer acceptance of the host, the self-hosting trial or the release.
+
+## Play checkpoint · 27 December 2026
+
+**05:48 ACDT.** The separately assigned checkpoint Writer records the [morning trial handoff](../../comments/codex/20261227T054845_HANDOFF_one-world-morning.md) and [portable evidence](../../../build_tenants/main/studies/one-world-review/play/README.md). Build `play-6f94fb0420d5fde3` binds 87 files under manifest SHA-256 `829ae030cb67b2b14a96241100030a0d61f7722276b83577f5845e184604efa9`. Source hashes and the existing local HTML match the supplied operator record. The operator reports 60 passing tests, four rejected broken variants, 10 rendering/static checks, 12 automated offline Chromium checks and seven additional journey assertions. These overlapping sets are kept separate.
+
+The credential-free browser assessment is automated and belongs to the operator. The independent QA result concerns T-035. No independent user assessment or uncoached player has evaluated this T-036 build. Jim’s blind trial and experience decision remain next. B-007 F6 and the broader B-008 owner decisions remain open. Status and lane remain backlog. This Writer performed no build, browser run, Git effect or acceptance decision and freezes the result on return to the original coordinator.

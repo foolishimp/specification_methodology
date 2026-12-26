@@ -1,0 +1,737 @@
+[
+  {
+    "name": "stdo",
+    "views": [
+      {
+        "subject": "stdo-method@2/work-authority",
+        "owner": "STDO",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Admission rule",
+            "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Execution contract admission",
+            "detail": "A ticket identifies proposed work. Before a run starts, its record must identify the exact contract, the authority that admitted it and the evidence for that decision."
+          },
+          {
+            "title": "Method consulted",
+            "source": "stdo_app_builder.json · constitution.stdo.basis",
+            "detail": "Multiverse selected stdo://releases/v3.3.5/ with manifest SHA-256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4. The installed reader resolved the cited TICKETS and ACTIVATION sections on this basis."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "applies to",
+            "target": {
+              "subject": "stdo-method@2/intake",
+              "owner": "STDO",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "coordinates through",
+            "target": {
+              "subject": "stdo-method@2/coordination",
+              "owner": "STDO",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": []
+      },
+      {
+        "subject": "stdo-method@2/intake",
+        "owner": "STDO",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "From ticket to run",
+            "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Execution contracts",
+            "detail": "A ticket can span several sessions. Each run takes its scope and checks from the applicable record."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "asks for",
+            "target": {
+              "subject": "stdo-method@2/owner",
+              "owner": "STDO",
+              "available": true,
+              "basis": "interpreted"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "reads",
+            "target": {
+              "subject": "stdo-method@2/lane",
+              "owner": "STDO",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "applies to",
+            "source": "stdo-method@2/work-authority"
+          }
+        ]
+      },
+      {
+        "subject": "stdo-method@2/owner",
+        "owner": "STDO",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "The request",
+            "source": "T-001 · Progress and hands-on checks",
+            "detail": "In the example, the person asks for T-001 by name. This narrows the choice of ticket."
+          },
+          {
+            "title": "Two routes to admission",
+            "source": "stdo://releases/v3.3.5/standards/ACTIVATION.md · Admission",
+            "detail": "A run needs deterministic admission or an explicit human override of the exact contract. Neither a request nor an active ticket can stand in for that decision."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "informs",
+            "target": {
+              "subject": "stdo-builder@2/selection",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "assessed in",
+            "target": {
+              "subject": "stdo-method@2/assessment",
+              "owner": "STDO",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "asks for",
+            "source": "stdo-method@2/intake"
+          }
+        ]
+      },
+      {
+        "subject": "stdo-builder@2/selection",
+        "owner": "STDO Builder",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Selection policy",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · take_up",
+            "detail": "Builder applies its priority rules and the configured limit. Selection alone grants no authority to start a run."
+          },
+          {
+            "title": "Which source?",
+            "source": "app_builder/.stdo-builder/settings.json · builder",
+            "detail": "The standalone installation is 3.3.3-dev.w52b.g771c83dda8 with manifest SHA-256 333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5. Its selection policy belongs to Builder."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "uses",
+            "target": {
+              "subject": "stdo-builder@2/take-up",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "informs",
+            "source": "stdo-method@2/owner"
+          }
+        ]
+      },
+      {
+        "subject": "stdo-builder@2/take-up",
+        "owner": "STDO Builder",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Selection function",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · take_up",
+            "detail": "For a backlog ticket, take_up checks that the active count is below the limit. Naming a ticket still leaves this check in force."
+          },
+          {
+            "title": "Board terms",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · board",
+            "detail": "Builder calls its last lane done. The Method calls its last lane completed. This example concerns active and backlog tickets only."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "input",
+            "label": "needs",
+            "target": {
+              "subject": "stdo-builder@2/limit",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "unknown"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "compares terms with",
+            "target": {
+              "subject": "stdo-method@2/lane",
+              "owner": "STDO",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "checks rules with",
+            "target": {
+              "subject": "stdo-builder@2/priority",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "compares names with",
+            "target": {
+              "subject": "stdo-builder@2/by-name",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "evidence",
+            "label": "tested by",
+            "target": {
+              "subject": "stdo-builder@2/probe",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "uses",
+            "source": "stdo-builder@2/selection"
+          }
+        ]
+      },
+      {
+        "subject": "stdo-builder@2/probe",
+        "owner": "STDO Builder",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Read-only comparison",
+            "source": "stdo-builder-3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · take_up",
+            "detail": "On the graph and registry at 73f969125 both trials used induct-ticket, held A-example and set mainDone to false. The board and limits are hypothetical."
+          },
+          {
+            "title": "Trial A",
+            "source": "app_builder/scripts/probe_build_chain.mjs · limit 1",
+            "detail": "With a limit of one, Builder returned none/limit. The active ticket occupied the only place."
+          },
+          {
+            "title": "Trial B",
+            "source": "app_builder/scripts/probe_build_chain.mjs · limit 2",
+            "detail": "With a limit of two, Builder selected T-001. The read-only check started no work."
+          }
+        ],
+        "outgoing": [],
+        "incoming": [
+          {
+            "kind": "evidence",
+            "label": "tested by",
+            "source": "stdo-builder@2/take-up"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "build-chain",
+    "views": [
+      {
+        "subject": "builder@2/activation",
+        "owner": "STDO Builder",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Packet contents",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+            "detail": "The brief identifies the subject, basis, instructions, limits and named sections. It gives the reader route without embedding the section bodies."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "selects",
+            "target": {
+              "subject": "builder-computation@2/frames",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "assigns",
+            "target": {
+              "subject": "builder@2/work",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "frames",
+            "target": {
+              "subject": "builder@2/judge",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "checks",
+            "target": {
+              "subject": "builder@2/require",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "applies through",
+            "source": "stdo-ux@2/effects"
+          }
+        ]
+      },
+      {
+        "subject": "builder@2/require",
+        "owner": "STDO Builder",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Conditional rule",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · The settings",
+            "detail": "With requireMethodSections enabled, a role naming sections needs a verified release and reader. A role with no named sections needs no reader."
+          },
+          {
+            "title": "Independent Builder installation",
+            "source": "app_builder/.stdo-builder/settings.json · builder",
+            "detail": "3.3.3-dev.w52b.g771c83dda8 · manifest SHA-256 333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5. The selected Method and the installed application have separate version histories."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "tested by",
+            "target": {
+              "subject": "builder-computation@2/check",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "checks",
+            "source": "builder@2/activation"
+          }
+        ]
+      },
+      {
+        "subject": "builder-computation@2/check",
+        "owner": "STDO Builder",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Before reading",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · unreadable",
+            "detail": "With mandatory reading and a declared term, refuse missing release details or a changed path, manager or store."
+          },
+          {
+            "title": "One result per request",
+            "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · unreadableSection",
+            "detail": "Check exit status, reply validity, release, manifest and member, then exactly one row with the requested heading and nonempty text."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "input",
+            "label": "reader arguments",
+            "target": {
+              "subject": "builder-computation@2/method",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "input",
+            "label": "section reply",
+            "target": {
+              "subject": "stdo-computation@2/response",
+              "owner": "STDO Method",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "failure leads to",
+            "target": {
+              "subject": "builder-computation@2/stop",
+              "owner": "STDO Builder",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "iterates with",
+            "target": {
+              "subject": "calculus@2/each",
+              "owner": "Multiverse · candidate patterns",
+              "available": true,
+              "basis": "interpreted"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "tested by",
+            "source": "builder@2/require"
+          }
+        ]
+      },
+      {
+        "subject": "stdo-computation@2/response",
+        "owner": "STDO Method",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Result fields",
+            "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · run",
+            "detail": "The result includes release and member identifiers and the requested sections. Each section carries its own digest. The reader makes no design decision."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "input",
+            "label": "requested section",
+            "target": {
+              "subject": "stdo-computation@2/section",
+              "owner": "STDO Method",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "input",
+            "label": "member identity",
+            "target": {
+              "subject": "stdo-computation@2/member",
+              "owner": "STDO Method",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "input",
+            "label": "section reply",
+            "source": "builder-computation@2/check"
+          },
+          {
+            "kind": "input",
+            "label": "checks the reply from",
+            "source": "multiverse@2/projection"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "project-recovery",
+    "views": [
+      {
+        "subject": "transfer@1/choose",
+        "owner": "Multiverse",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "The choice under Files",
+            "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/Projects.tsx · lines 156–163",
+            "detail": "The dialog offers both exports. Taking just one is the premise of this example."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "preserves",
+            "target": {
+              "subject": "transfer@1/place",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "relation",
+            "label": "then",
+            "target": {
+              "subject": "recovery@1/open",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "one choice",
+            "source": "transfer@1/move"
+          }
+        ]
+      },
+      {
+        "subject": "recovery@1/open",
+        "owner": "Multiverse",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Where focus goes",
+            "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/host.ts · resume",
+            "detail": "The saved focus stays in the project while the inspector explains the gap."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "can reveal",
+            "target": {
+              "subject": "recovery@1/gap",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "derived"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "then",
+            "source": "transfer@1/choose"
+          }
+        ]
+      },
+      {
+        "subject": "recovery@1/gap",
+        "owner": "Multiverse",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Why the trail survives",
+            "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.test.ts · lines 221–245",
+            "detail": "The test reopens the saved project and uses Back while one revision is missing. Supplying the original clears the gap."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "relation",
+            "label": "next step",
+            "target": {
+              "subject": "recovery@1/restore",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "input",
+            "label": "uses",
+            "target": {
+              "subject": "recovery@1/match",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "input",
+            "label": "assumes",
+            "target": {
+              "subject": "recovery@1/fresh",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "assumed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "relation",
+            "label": "can reveal",
+            "source": "recovery@1/open"
+          }
+        ]
+      },
+      {
+        "subject": "recovery@1/match",
+        "owner": "Multiverse",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Check for a changed copy",
+            "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/model.ts · content, stamp and findModel",
+            "detail": "The checksum accounts for the model’s content. Reordering its items or links leaves the checksum unchanged."
+          }
+        ],
+        "outgoing": [
+          {
+            "kind": "input",
+            "label": "reads",
+            "target": {
+              "subject": "transfer@1/place",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "observed"
+            }
+          },
+          {
+            "kind": "evidence",
+            "label": "tested by",
+            "target": {
+              "subject": "recovery@1/test",
+              "owner": "Multiverse",
+              "available": true,
+              "basis": "observed"
+            }
+          }
+        ],
+        "incoming": [
+          {
+            "kind": "input",
+            "label": "uses",
+            "source": "recovery@1/gap"
+          }
+        ]
+      },
+      {
+        "subject": "recovery@1/test",
+        "owner": "Multiverse",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "What the test checks",
+            "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 185–241",
+            "detail": "The second browser still shows the request. After importing the original register, following “needs proof” reaches Box b again."
+          }
+        ],
+        "outgoing": [],
+        "incoming": [
+          {
+            "kind": "evidence",
+            "label": "tested by",
+            "source": "recovery@1/match"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "unrealised-shortcut",
+    "view": {
+      "subject": "transfer@1/shortcut",
+      "owner": "Multiverse",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "A reason to test the proposal",
+          "source": "app_builder/scripts/t001-transfer/README.md · Keyboard observations on ca07ef92",
+          "detail": "A script reopened “Recorded checks” in List. Five forward Tab presses took it from Evidence to Back. Two runs each at 390 and 1344 px agreed. The shortest route and human effort remain unknown."
+        }
+      ],
+      "outgoing": [],
+      "incoming": [
+        {
+          "kind": "relation",
+          "label": "proposal",
+          "source": "transfer@1/place"
+        }
+      ]
+    },
+    "gap": {
+      "answer": {
+        "question": {
+          "subject": "recovery@1/match",
+          "trial": null,
+          "branch": null,
+          "role": "record",
+          "position": null,
+          "known": null,
+          "effective": null
+        },
+        "confirmed": null,
+        "publications": [],
+        "gap": {
+          "subject": "recovery@1/match",
+          "owner": "project"
+        }
+      },
+      "diagnosis": {
+        "question": {
+          "subject": "recovery@1/match",
+          "trial": null,
+          "branch": null,
+          "role": "record",
+          "position": null,
+          "known": null,
+          "effective": null
+        },
+        "confirmed": null,
+        "state": "unresolved",
+        "evidence": [],
+        "durations": null,
+        "mechanism": []
+      }
+    }
+  }
+]

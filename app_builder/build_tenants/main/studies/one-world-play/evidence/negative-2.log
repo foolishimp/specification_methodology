@@ -1,0 +1,30 @@
+✔ separate process reads match local answers and late replies cannot move a detached visit (240.29875ms)
+✔ process grant replacement rejects delayed disclosure and allows a fresh local read (241.812583ms)
+✖ isolated projection thread receives only an authorised answer and rejects late generation (183.202958ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 756.092083
+
+✖ failing tests:
+
+test at studies/one-world-play/process.test.mjs:27:1
+✖ isolated projection thread receives only an authorised answer and rejects late generation (183.202958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/process.test.mjs:34:69)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

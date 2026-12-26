@@ -1,0 +1,40 @@
+{
+  "models": [
+    "compile"
+  ],
+  "simulation": [
+    "appendCorrection",
+    "createRun",
+    "forkRun",
+    "knownAt",
+    "replay",
+    "restorePrefix",
+    "simulate",
+    "stepRun",
+    "validateHistory",
+    "visibleAt"
+  ],
+  "platform": [
+    "FORMAT",
+    "authorize",
+    "canonical",
+    "clone",
+    "keys",
+    "read",
+    "requireThat",
+    "same"
+  ],
+  "analysis": [
+    "compareAnswers",
+    "diagnose",
+    "inspectEvidence"
+  ],
+  "platform/reader.ts": [
+    "createReader",
+    "validateReply"
+  ],
+  "platform/host.mjs": [
+    "createLocalHost",
+    "createProcessHost"
+  ]
+}

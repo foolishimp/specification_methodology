@@ -1,0 +1,6 @@
+{
+  "command": "node_modules/.bin/tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --allowImportingTsExtensions --skipLibCheck --lib ES2023,DOM code/simulation/continuous/interaction/index.ts code/simulation/continuous/visualisation/index.ts",
+  "exit": 0,
+  "seconds": 0.299428333,
+  "output": ""
+}

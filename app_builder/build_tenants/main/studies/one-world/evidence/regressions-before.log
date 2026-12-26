@@ -1,0 +1,39 @@
+✖ T035-R1: real reads accept every restored prefix, including before future pins (22.643375ms)
+✖ T035-R2: optional received operand does not enter required evidence pairs (30.994291ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.450208
+
+✖ failing tests:
+
+test at studies/one-world/regressions.test.mjs:5:1
+✖ T035-R1: real reads accept every restored prefix, including before future pins (22.643375ms)
+  Error: Invalid read binding
+      at requireThat (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:7:68)
+      at validateInbox (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:68:3)
+      at validateHistory (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:59:35)
+      at Module.read (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:151:3)
+      at TestContext.<anonymous> (file://<main-tenant>/studies/one-world/regressions.test.mjs:9:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at studies/one-world/regressions.test.mjs:13:1
+✖ T035-R2: optional received operand does not enter required evidence pairs (30.994291ms)
+  Error: Invalid read binding
+      at requireThat (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:7:68)
+      at validateInbox (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:127:5)
+      at validateHistory (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:59:35)
+      at Module.read (file://<unmodified-join>/code/simulation/continuous/platform/index.ts:151:3)
+      at TestContext.<anonymous> (file://<main-tenant>/studies/one-world/regressions.test.mjs:18:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)

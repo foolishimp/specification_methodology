@@ -1,0 +1,946 @@
+{
+  "variations": [
+    {
+      "compute": 0,
+      "deliver": 0,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-0-0-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          0,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 0,
+      "deliver": 0,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-0-0-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          0,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 0,
+      "deliver": 3,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-0-3-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          0,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 0,
+      "deliver": 3,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-0-3-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          0,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 0,
+      "deliver": null,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-0-null-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "blocked",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 0,
+      "deliver": null,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-0-null-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "waiting",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 1,
+      "deliver": 0,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-1-0-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          1,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 1,
+      "deliver": 0,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-1-0-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          1,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 1,
+      "deliver": 3,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-1-3-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          1,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 1,
+      "deliver": 3,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-1-3-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          1,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 1,
+      "deliver": null,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-1-null-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "blocked",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 1,
+      "deliver": null,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-1-null-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "waiting",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 13,
+      "deliver": 0,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-13-0-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          13,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 13,
+      "deliver": 0,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-13-0-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          13,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 13,
+      "deliver": 3,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-13-3-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          13,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 13,
+      "deliver": 3,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-13-3-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          13,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 13,
+      "deliver": null,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-13-null-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "blocked",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 13,
+      "deliver": null,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-13-null-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "waiting",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 25,
+      "deliver": 0,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-25-0-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "durations": [
+          25,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 25,
+      "deliver": 0,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-25-0-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          25,
+          7,
+          0
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 25,
+      "deliver": 3,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-25-3-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "blocked",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "durations": [
+          25,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 25,
+      "deliver": 3,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-25-3-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "ready",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "durations": [
+          25,
+          7,
+          3
+        ],
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk",
+          "R.in"
+        ]
+      }
+    },
+    {
+      "compute": 25,
+      "deliver": null,
+      "rule": "hard",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-25-null-hard/hard@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "blocked",
+        "evidence": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    },
+    {
+      "compute": 25,
+      "deliver": null,
+      "rule": "wait",
+      "diagnosis": {
+        "question": {
+          "subject": "G7.trade@2",
+          "trial": "new-25-null-wait/wait@1",
+          "branch": "main",
+          "role": "record",
+          "position": 1360,
+          "known": 1360,
+          "effective": 1360
+        },
+        "confirmed": {
+          "through": 1360,
+          "complete": true
+        },
+        "state": "waiting",
+        "evidence": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "durations": null,
+        "mechanism": [
+          "start",
+          "calculated",
+          "recorded",
+          "desk"
+        ]
+      }
+    }
+  ],
+  "unsafeDeclaredInteger": "refused before a usable history"
+}

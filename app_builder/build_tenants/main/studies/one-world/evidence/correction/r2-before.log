@@ -1,0 +1,38 @@
+✖ T035-R2: optional admitted receipts remain in exact ordered decision evidence (36.857542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.950542
+
+✖ failing tests:
+
+test at studies/one-world/regressions.test.mjs:13:1
+✖ T035-R2: optional admitted receipts remain in exact ordered decision evidence (36.857542ms)
+  AssertionError [ERR_ASSERTION]: start=1280, arrival=1312
+  + actual - expected
+  
+    [
+      'only-P@9',
+      'P.in',
+      'admit-P',
+  -   'R.in',
+  -   'admit-R',
+      'seal'
+    ]
+  
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:23:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'only-P@9', 'P.in', 'admit-P', 'seal' ],
+    expected: [ 'only-P@9', 'P.in', 'admit-P', 'R.in', 'admit-R', 'seal' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,38 @@
+{
+  "node": "v24.7.0",
+  "manifestSha256": "3c29de1fee37703e99cd78ae5c105b6bef5ddcb10a2cf2aebfdd1e9902c490e5",
+  "runs": [
+    {
+      "name": "private",
+      "command": [
+        "node",
+        "--test",
+        "tests/continuous-models.test.ts",
+        "tests/continuous-simulation.test.ts",
+        "tests/continuous-platform.test.ts",
+        "tests/continuous-analysis.test.ts"
+      ],
+      "start": "2026-12-26T18:31:56.725Z",
+      "seconds": 4.781171833999999,
+      "exit": 0,
+      "signal": null,
+      "logSha256": "92c38c6b80799ab844406183616a3594d59e3ea33c0c709ae7edc50f58e4f8e2"
+    },
+    {
+      "name": "proof",
+      "command": [
+        "node",
+        "--test",
+        "studies/one-world/regressions.test.mjs",
+        "studies/one-world/proof.test.mjs",
+        "studies/one-world/process.test.mjs"
+      ],
+      "start": "2026-12-26T18:32:01.511Z",
+      "seconds": 120.01465266700001,
+      "exit": 1,
+      "signal": null,
+      "error": "spawnSync <node> ETIMEDOUT",
+      "logSha256": "1b0a0e8956fea020689ccca0c249c1a6147681ddb7ca038bc1f38d1c79e19ac8"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "path": "code/simulation/continuous/simulation/index.ts",
+    "returnedSha256": "5a634180c7ecff820deea4269dbce19d99b661d8f7730b21e3de019b64a0345a",
+    "candidateSha256": "8ec21b58125b490233aeba5753baafab816991956d36a2c2ca68b2baab8e1d34",
+    "edits": [
+      {
+        "before": " add(pr.derived+'.in',p.deliver===null?undefined:get('desk')&&get('desk')!.at+p.deliver,11)\n",
+        "after": " add(pr.derived+'.in',p.deliver===null?undefined:get('desk')&&get('desk')!.at+p.deliver,11)\n // Admissions are a distinct phase after all same-minute receipts. Stable\n // task order preserves the recorded receipt order, including supplied-first ties.\n for(const receipt of h.events.filter(e=>e.kind==='receipt')){\n  if(pr.policy.mode==='wait'||receipt.at<=p.cutoff)add('admit-'+receipt.role,receipt.at,15)\n }\n"
+      },
+      {
+        "before": "  if(pr.policy.mode==='wait'||at<=p.cutoff)append(h,'admit-'+role,at,at,[id,p.rule],{role})\n",
+        "after": " }else if(id==='admit-'+pr.supplied||id==='admit-'+pr.derived){\n  const role=id.slice('admit-'.length)\n  append(h,id,at,at,[role+'.in',p.rule],{role})\n"
+      }
+    ]
+  },
+  {
+    "path": "code/simulation/continuous/platform/index.ts",
+    "returnedSha256": "ebc678aa1dc88a632f739384e0629c3143a99135679e674f28ce321569f2f9eb",
+    "candidateSha256": "f48dad2b77c6e13677a12ed06d0eeea8e13cbb3c6ffba864ea5f2745ce2312d7",
+    "edits": [
+      {
+        "before": "    requireThat(list(e.causes)&&unique(e.causes)&&e.causes.every((id:string)=>seen.has(id)&&seen.get(id)!.at<=e.at))\n",
+        "after": "    requireThat(list(e.causes)&&unique(e.causes)&&e.causes.every((id:string)=>seen.has(id)&&seen.get(id)!.at<=e.at))\n    for(const id of e.causes){\n      const parent=seen.get(id)!\n      requireThat(!parent.clock||parent.clock===e.clock||h.clocks[parent.clock]==='utc-minute'&&h.clocks[e.clock]==='utc-minute')\n    }\n"
+      },
+      {
+        "before": "  requireThat(list(p.pins)&&p.pins.every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))\n",
+        "after": "  requireThat(list(p.pins)&&p.pins.filter((pin:Data)=>pin.at<=h.through).every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))\n"
+      },
+      {
+        "before": "  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>inputs.has(p.args[r])))\n",
+        "after": "  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>p.pins.some((pin:Data)=>pin.id===p.args[r])))\n"
+      },
+      {
+        "before": "      const pairs=[...receipts.values()].filter(x=>required.includes(x.role)&&admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])\n",
+        "after": "      const pairs=[...receipts.values()].filter(x=>admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])\n"
+      }
+    ]
+  }
+]

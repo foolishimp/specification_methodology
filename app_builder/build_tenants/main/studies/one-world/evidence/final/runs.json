@@ -1,0 +1,37 @@
+{
+  "node": "v24.7.0",
+  "manifestSha256": "cef51ea6485410bddb30be0390eb75d911b6719f3a190f059c04ed8ce1582709",
+  "runs": [
+    {
+      "name": "private",
+      "command": [
+        "node",
+        "--test",
+        "tests/continuous-models.test.ts",
+        "tests/continuous-simulation.test.ts",
+        "tests/continuous-platform.test.ts",
+        "tests/continuous-analysis.test.ts"
+      ],
+      "start": "2026-12-26T18:35:13.308Z",
+      "seconds": 2.120476125,
+      "exit": 0,
+      "signal": null,
+      "logSha256": "2ef14aa2e1a991a6dc70830efb1eb0739ab09708515de2cb2089383025e9a329"
+    },
+    {
+      "name": "proof",
+      "command": [
+        "node",
+        "--test",
+        "studies/one-world/regressions.test.mjs",
+        "studies/one-world/proof.test.mjs",
+        "studies/one-world/process.test.mjs"
+      ],
+      "start": "2026-12-26T18:35:15.432Z",
+      "seconds": 14.842484875,
+      "exit": 0,
+      "signal": null,
+      "logSha256": "32d809b7ceaa7adb30c79d5c1351a28cd9918130b2818cc63e353d54fa4b0216"
+    }
+  ]
+}

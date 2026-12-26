@@ -1,0 +1,23 @@
+{
+  "recorded": "2026-12-26T18:45:25.945106+00:00",
+  "role": "T-036 bounded integration Writer",
+  "authority": "Exact coordinator assignment under Jim\u2019s overnight instruction; no additional admission requested",
+  "product": "urn:stdo:product-definition:stdo-app-builder",
+  "basis": "stdo://releases/v3.3.5/",
+  "manifest": "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4",
+  "rootCheckpoint": "b87ba2489f1564ec991900dd1ecba6979cf6306d",
+  "boardDigest": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+  "rawBoardSha256": "7008e8cf1bc89b3dc05f25dd0962ba8e5592bae145641b9a795d75675eddcccb",
+  "join": "joint-afae9486cee5",
+  "firstIntegrationAction": "sessions.py join models simulation platform analysis interaction visualisation",
+  "comparator": {
+    "command": "MV_G7_SEED=4242 node parallel/check.mjs together",
+    "exit": 0,
+    "output": "models, simulation, platform, analysis, interaction, visualisation passed 17 v3 trial/rule pairs and rejection checks."
+  },
+  "headlessBasis": "Supplied frozen first return: 72 private + 17 integration; standard cases supported. Optional-input claim excluded pending revised readiness. T-032 parent-host 17 passes supplied by coordinator, not rerun here.",
+  "effort": "High; host setting not independently observable",
+  "host": "Local CLI with filesystem sandbox; no independent security isolation claim. Reads constrained by named routes. No dispatch, Git, ticket, external, live or desktop effects.",
+  "result": "studies/one-world-play; generated output dist/multiverse-lab/one-world only",
+  "review": "Writer self-verification only; independent review and unaided trial pending"
+}

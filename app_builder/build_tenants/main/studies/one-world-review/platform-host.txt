@@ -1,0 +1,26 @@
+Built offline application in dist/index.html and simulation in dist/play.html
+✔ T-026 · oil play is private in browser (31804.40125ms)
+✔ T-026 · oil play is private in MCP App (32166.630667ms)
+✔ T-026 · private examples from the workspace shelf · browser (31168.887625ms)
+✔ T-026 · private examples from the workspace shelf · MCP App (24682.729666ms)
+✔ T-026 · immediate re-entry is private · browser (1419.493041ms)
+✔ T-026 · immediate re-entry is private · scripts-only panel (14354.973875ms)
+✔ T-025 · scripts-only panel · bookmark (2137.191375ms)
+✔ T-025 · scripts-only panel · named view (2045.975584ms)
+✔ T-025 · Trace file stays separate from a live share · browser (16497.960417ms)
+✔ T-025 · Trace file stays separate from a live share · MCP App (13245.725041ms)
+✔ T-025 · temporary bookmark stays local · browser (2380.25125ms)
+✔ T-025 · temporary bookmark stays local · MCP App (3630.240334ms)
+✔ T-026 · a local prediction stays private in the browser (956.870458ms)
+✔ T-026 · a local prediction stays private in a scripts-only MCP App (2231.585542ms)
+✔ T-027 · compare stacks privately in browser (1110.187458ms)
+✔ T-027 · compare stacks privately in MCP App (2132.963792ms)
+✔ T-027 · supplied infrastructure stays inside a scripts-only MCP panel (3023.034834ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185894.314125

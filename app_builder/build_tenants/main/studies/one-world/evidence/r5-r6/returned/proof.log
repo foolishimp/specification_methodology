@@ -1,0 +1,124 @@
+✖ T035-R1: real reads accept every restored prefix, including before future pins (22.389667ms)
+✖ T035-R2: optional admitted receipts remain in exact ordered decision evidence (9.948083ms)
+✖ T035-R3: observed cross-clock causes need an explicit common coordinate (0.728083ms)
+✖ T035-R4: tied receipts precede admissions across policies, cutoff and restored runs (9.067125ms)
+✖ T035-R5: record path starts only with a visible start; derived receipt is declared (16.475167ms)
+✖ T035-R6: effective query bounds are independent of knowledge; future facts stay forbidden (7.767167ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.505791
+
+✖ failing tests:
+
+test at studies/one-world/regressions.test.mjs:5:1
+✖ T035-R1: real reads accept every restored prefix, including before future pins (22.389667ms)
+  Error: Invalid read binding
+      at requireThat (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:7:68)
+      at validateInbox (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:68:3)
+      at validateHistory (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:59:35)
+      at Module.read (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:151:3)
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:9:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at studies/one-world/regressions.test.mjs:13:1
+✖ T035-R2: optional admitted receipts remain in exact ordered decision evidence (9.948083ms)
+  Error: Invalid read binding
+      at requireThat (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:7:68)
+      at validateInbox (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:127:5)
+      at validateHistory (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:59:35)
+      at Module.read (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:151:3)
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:27:21)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+
+test at studies/one-world/regressions.test.mjs:39:1
+✖ T035-R3: observed cross-clock causes need an explicit common coordinate (0.728083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:44:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /binding/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at studies/one-world/regressions.test.mjs:50:1
+✖ T035-R4: tied receipts precede admissions across policies, cutoff and restored runs (9.067125ms)
+  AssertionError [ERR_ASSERTION]: hard/1311
+  + actual - expected
+  
+    [
+      'P.in',
+  +   'admit-P',
+      'R.in',
+  -   'admit-P',
+      'admit-R'
+    ]
+  
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'P.in', 'admit-P', 'R.in', 'admit-R' ],
+    expected: [ 'P.in', 'R.in', 'admit-P', 'admit-R' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at studies/one-world/regressions.test.mjs:90:1
+✖ T035-R5: record path starts only with a visible start; derived receipt is declared (16.475167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:97:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at studies/one-world/regressions.test.mjs:118:1
+✖ T035-R6: effective query bounds are independent of knowledge; future facts stay forbidden (7.767167ms)
+  Error: Invalid analysis binding: confirmation
+      at fail (file://<stage>/build_tenants/main/code/simulation/continuous/analysis/index.ts:36:44)
+      at answerFrom (file://<stage>/build_tenants/main/code/simulation/continuous/analysis/index.ts:56:80)
+      at Module.diagnose (file://<stage>/build_tenants/main/code/simulation/continuous/analysis/index.ts:184:11)
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:124:42)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

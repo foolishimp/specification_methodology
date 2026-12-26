@@ -1,0 +1,58 @@
+✖ T035-R1: real reads accept every restored prefix, including before future pins (116.121542ms)
+✖ T035-R2: optional received operand does not enter required evidence pairs (35.236375ms)
+✖ T035-R3: observed cross-clock causes need an explicit common coordinate (1.343708ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.784458
+
+✖ failing tests:
+
+test at studies/one-world/regressions.test.mjs:5:1
+✖ T035-R1: real reads accept every restored prefix, including before future pins (116.121542ms)
+  Error: Invalid read binding
+      at requireThat (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:7:68)
+      at validateInbox (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:68:3)
+      at validateHistory (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:59:35)
+      at Module.read (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:151:3)
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:9:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at studies/one-world/regressions.test.mjs:13:1
+✖ T035-R2: optional received operand does not enter required evidence pairs (35.236375ms)
+  Error: Invalid read binding
+      at requireThat (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:7:68)
+      at validateInbox (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:127:5)
+      at validateHistory (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:59:35)
+      at Module.read (file://<stage>/build_tenants/main/code/simulation/continuous/platform/index.ts:151:3)
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:18:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+
+test at studies/one-world/regressions.test.mjs:23:1
+✖ T035-R3: observed cross-clock causes need an explicit common coordinate (1.343708ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/regressions.test.mjs:28:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /binding/,
+    operator: 'throws',
+    diff: 'simple'
+  }

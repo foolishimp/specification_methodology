@@ -1,0 +1,136 @@
+{
+  "baseline": {
+    "format": "multiverse.g7-flow/3",
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "branch": "main",
+        "trial": "run-51/hard@1",
+        "role": "record",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    }
+  },
+  "append": {
+    "result": "diagnosis",
+    "patches": [
+      {
+        "stage": "analysis",
+        "path": [
+          "answer",
+          "facts",
+          "-"
+        ],
+        "value": {
+          "id": "reader-invented",
+          "kind": "receipt",
+          "at": 1330,
+          "effective": 1320,
+          "actor": "Controller",
+          "source": "risk@3",
+          "clock": "inbox",
+          "causes": [
+            "desk"
+          ],
+          "order": 99,
+          "role": "R"
+        }
+      }
+    ]
+  },
+  "appended": {
+    "format": "multiverse.g7-flow/3",
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "branch": "main",
+        "trial": "run-51/hard@1",
+        "role": "record",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    }
+  },
+  "movedOnly": {
+    "format": "multiverse.g7-flow/3",
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "branch": "main",
+        "trial": "run-51/hard@1",
+        "role": "record",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": null,
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk"
+      ]
+    }
+  },
+  "futureControl": "Error: Invalid analysis binding: fact beyond answer"
+}

@@ -1,0 +1,24 @@
+{
+  "format": "multiverse.one-world-supplement-freeze/1",
+  "frozenAt": "2026-12-26T19:05:17.259201+00:00",
+  "role": "T-035 sole integration Writer supplemental return",
+  "recommendation": "bounded supplemental proof pass; independent reassessment pending",
+  "reviewedSubject": "0d65fbea14bf5c6a993d32e0d164fa8c5e49e5c4c85bb2580d77595dbd290ab0",
+  "subjectFileCount": 207,
+  "constructionSecondsFromBinding": 436.202121,
+  "scope": "studies/one-world-verification only",
+  "reproducer": "node studies/one-world-verification/check.mjs",
+  "files": {
+    "DESIGN.md": "1d7393755bf2bd0c02cafa806c48500742a185132bc04dc421bd2f83f8f7d52f",
+    "README.md": "ec3793d9f55740bcd4e406a4ca7ed1e23af586884cd304c9797ef5d9beff5e26",
+    "RETURN.md": "88f1f955d883a586088444bb3ead609d566b168c6a3a86a957cde9ef77ffcf9d",
+    "check.mjs": "3298f6160b2c048d84bbb29f55f6905c13152108eb407ba9857b2599f38d1a92",
+    "consumer.mjs": "a51347ef0ad89f4ca6abde27728fb281acd4857bccefbcac0433753e3ee12fd3",
+    "evidence/before.txt": "c43b2ea25cfffd31b4e23c6f5b2dbe6f7b29f2d14bb1842626a9138702b9aa25",
+    "evidence/construction.json": "e6020adfd0b9be0daabcf6e08a50de8f9a149cf31381c59d012ad5d6891f1b48",
+    "evidence/final.txt": "2051ebdb88a73273240808507bcf8d294f81e24b7d7735f377e7f7f4b27aed0b",
+    "subject.json": "0d65fbea14bf5c6a993d32e0d164fa8c5e49e5c4c85bb2580d77595dbd290ab0",
+    "supplement.test.mjs": "936d2ba6c7d3007026c62c7b865009d40145a3f4638b483d7fdd11ea4d211e86"
+  },
+  "fileCountExcludingFreeze": 10
+}

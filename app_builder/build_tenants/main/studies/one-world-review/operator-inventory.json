@@ -1,0 +1,275 @@
+{
+  "board": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+  "checkpoint": "b87ba2489f1564ec991900dd1ecba6979cf6306d",
+  "lanes": {
+    "models": {
+      "client": {
+        "model": "gpt-6-astra",
+        "provider": "openai",
+        "approval": "on-request",
+        "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+        "reasoning effort": "high",
+        "session id": "01a2b37a-9b4a-7220-89f6-63031da8d76d",
+        "prompt_sha256": "ef7b8f1576e73af2a0f4a3403606f575aa816d36ede0c0ab0b3e7129fbfda5a3"
+      },
+      "start": "2026-12-26T17:51:51+00:00",
+      "returned": "2026-12-26T17:57:46+00:00",
+      "digest": "c9b637189d36c265a4dcda1f13b7088ed63b71f614f7cef0b215af02fb7e2694",
+      "files": 21,
+      "proposed": {
+        "build_tenants/main/code/simulation/continuous/models/index.ts": "296dcfb0a75794ab1d25016f15efab48e6d09d4bc80a860600544df0400f36d9",
+        "build_tenants/main/code/simulation/continuous/models/types.ts": "39d7a5b6fa7cf6b52c023f25e971c9bddea8a3e4ba46835e112dc54e82de6db4",
+        "build_tenants/main/design/continuous/models/DESIGN.md": "620a3899a3273715292d9badd76a82ab01d6793394f117854a206c13154112a3",
+        "build_tenants/main/tests/continuous-models.test.ts": "9c3d8fb57844100ea900a082da113931517c0f52fc8050c32e80ce1251c5a3a9"
+      },
+      "ticket": "T-029",
+      "assignment": "Earlier T-029 delivery",
+      "firstRunnableReported": "2026-12-26T17:55:48.667333Z",
+      "timeSource": "Writer RETURN.md",
+      "operatorRerun": {
+        "at": "2026-12-26T18:50:31+00:00",
+        "sha256": "4c894c96601e87ab38dd3bbb768d5716ec67719c55caaa37c32eb1f2e5b3b1a0",
+        "passed": 26,
+        "seed": 674991,
+        "pairs": 17,
+        "typeCheck": "passed"
+      }
+    },
+    "simulation": {
+      "client": {
+        "model": "gpt-6-astra",
+        "provider": "openai",
+        "approval": "never",
+        "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+        "reasoning effort": "high",
+        "session id": "01a2b38a-5644-7932-b64f-413c63816bed",
+        "prompt_sha256": "3865cd0960c0a098d4efb4cd86178ae3a6c1a4c0f2a27e4702fec490883bdb2d"
+      },
+      "start": "2026-12-26T18:08:58+00:00",
+      "returned": "2026-12-26T18:21:25+00:00",
+      "digest": "4cbd375d45325226a096dc9adc0b272572a1a2ce9ca5e7ee36ad2e8d85f9d684",
+      "files": 31,
+      "proposed": {
+        "build_tenants/main/code/simulation/continuous/simulation/evidence.ts": "e711f455d99bbba8d8d68bf7e761f2cb6321bea1a2afe5c0654b4f6f60279699",
+        "build_tenants/main/code/simulation/continuous/simulation/index.ts": "5a634180c7ecff820deea4269dbce19d99b661d8f7730b21e3de019b64a0345a",
+        "build_tenants/main/code/simulation/continuous/simulation/types.ts": "f39754f3032145d185bc6dfaad20f4abbf6d34a2f118b9b3af8e9270577026a8",
+        "build_tenants/main/design/continuous/simulation/DESIGN.md": "ae5c13af313e1b74eeea4367db1b2ffc7a01ad619dc322ed06e997f2c713ae8a",
+        "build_tenants/main/tests/continuous-simulation.test.ts": "72dceebad9ae6e54ff7d0d6052c472d957b952792c99a5fa6b96178a12a34bd1"
+      },
+      "ticket": "T-030",
+      "assignment": "2026-12-27T04:38:36+1030",
+      "firstRunnableReported": "2026-12-26T18:14:20.963697Z",
+      "timeSource": "Writer RETURN.md",
+      "operatorRerun": {
+        "at": "2026-12-26T18:22:15+00:00",
+        "sha256": "6c163f80c13fd647c85ab39cf2e7777cfa294d21614de50ce113f5ef922d92e6",
+        "passed": 18,
+        "seed": 674991,
+        "pairs": 17,
+        "typeCheck": "passed"
+      }
+    },
+    "platform": {
+      "client": {
+        "model": "gpt-6-astra",
+        "provider": "openai",
+        "approval": "never",
+        "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+        "reasoning effort": "high",
+        "session id": "01a2b38a-590a-7843-a2a7-b6b43dd5afab",
+        "prompt_sha256": "1b50c7eee11f60f99dc832efb6952bab8cae4c8d4508bb3b0dc631b6161e931c"
+      },
+      "start": "2026-12-26T18:09:14+00:00",
+      "returned": "2026-12-26T18:22:47+00:00",
+      "digest": "3a2d6b238484a957a07801b333fff7e9d07caf340355a02e1ea228058f375251",
+      "files": 46,
+      "proposed": {
+        "build_tenants/main/code/simulation/continuous/platform/host.mjs": "625f899e0a9682ac93923e9f84974a55fecec141006adc393a1910adfae45180",
+        "build_tenants/main/code/simulation/continuous/platform/index.ts": "ebc678aa1dc88a632f739384e0629c3143a99135679e674f28ce321569f2f9eb",
+        "build_tenants/main/code/simulation/continuous/platform/reader.ts": "b8f0400cb90ed7610de76841d87e27ccc2a04ac6b1ace614782773316bde40da",
+        "build_tenants/main/code/simulation/continuous/platform/worker.mjs": "ca6e2b9568438efabfeb8ae29acbb0e953fa5195e1b5429dd294228730b218fe",
+        "build_tenants/main/design/continuous/platform/DESIGN.md": "f05d3d5a495840acec8ae75742ebb9649869e32fd811fb843a6274adfb4005db",
+        "build_tenants/main/tests/continuous-platform.test.ts": "3ef9220fb84fc995dca8d39e20b8b499d2b28337bb04964b9bd40b622c5baa00"
+      },
+      "ticket": "T-032",
+      "assignment": "2026-12-27T04:38:37+1030",
+      "firstRunnableReported": "2026-12-26T18:11:50Z",
+      "timeSource": "Writer RETURN.md",
+      "operatorRerun": {
+        "at": "2026-12-26T18:23:13+00:00",
+        "sha256": "94339dce4be376d3ff7deddb7efa8806e5e42abaf9dd7255e063b6b87e8ab602",
+        "passed": 13,
+        "seed": 674991,
+        "pairs": 17,
+        "typeCheck": "passed"
+      }
+    },
+    "analysis": {
+      "client": {
+        "model": "gpt-6-astra",
+        "provider": "openai",
+        "approval": "never",
+        "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+        "reasoning effort": "high",
+        "session id": "01a2b38a-5a77-7fd1-91b1-5806ce5491a6",
+        "prompt_sha256": "626e63182bd870a4560908e7ac9e6a222ccd441943ffca1054a069622c017166"
+      },
+      "start": "2026-12-26T18:09:05+00:00",
+      "returned": "2026-12-26T18:18:01+00:00",
+      "digest": "0caa948f0cba1628a2074419ddb60c35f3e6abe617e23240f3572dd0b0d3d724",
+      "files": 64,
+      "proposed": {
+        "build_tenants/main/code/simulation/continuous/analysis/index.ts": "5cf1e80971a2eab8ec7e5e364b90fd730db551e4e5f3607049310240efb34e43",
+        "build_tenants/main/design/continuous/analysis/DESIGN.md": "dae3300f05d909f7f96f61b0e146db57810298c1235dbcbe8f9619f460e2dc6f",
+        "build_tenants/main/tests/continuous-analysis.test.ts": "010f858fbb140691c59af5a98957aa75dceb68535e6535cb6e88904e5e460143"
+      },
+      "ticket": "T-031",
+      "assignment": "2026-12-27T04:38:38+1030",
+      "firstRunnableReported": "2026-12-26T18:13:18.420942Z",
+      "timeSource": "Writer RETURN.md",
+      "operatorRerun": {
+        "at": "2026-12-26T18:18:55+00:00",
+        "sha256": "02489fabedbfca2e38040bde1279e63346bd816f1153db86aa286d571a1f810a",
+        "passed": 15,
+        "seed": 674991,
+        "pairs": 17,
+        "typeCheck": "passed"
+      }
+    },
+    "interaction": {
+      "client": {
+        "model": "gpt-6-astra",
+        "provider": "openai",
+        "approval": "never",
+        "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+        "reasoning effort": "high",
+        "session id": "01a2b38a-5d1a-70f1-b11c-743f3ede91e5",
+        "prompt_sha256": "05617c14678f87992e3ba7ba6cef00a5d6191fc4d3ed4d4cab0b53e7ab65e1d8"
+      },
+      "start": "2026-12-26T18:08:53+00:00",
+      "returned": "2026-12-26T18:20:45+00:00",
+      "digest": "2bfffc31932ff02d9323e543acb650265e748cedb27b23a67ab7139a979eec68",
+      "files": 63,
+      "proposed": {
+        "build_tenants/main/code/simulation/continuous/interaction/index.ts": "15fb7f302d794459dbaf7c368b9b7b5575b7953ca297738c512cf64c63075f36",
+        "build_tenants/main/code/simulation/continuous/interaction/value.ts": "3466f1cbb0213ce4cbb8b302c2a6f1ddf693891a4adb600149f767012d1cf03c",
+        "build_tenants/main/code/simulation/continuous/interaction/visits.ts": "d3ffe3cc079492dea70e6ee9f14bdfb42ece24d4c76537a239a17afeb7379967",
+        "build_tenants/main/design/continuous/interaction/DESIGN.md": "4a1bdad1882b4211be969d1b34c1975bf47b2aded05d5adbc44e08f633016795",
+        "build_tenants/main/tests/continuous-interaction.test.ts": "81a70ce1247ef8e630208d76138b39fac0524c7c40c13b47356d81b26e129ff4"
+      },
+      "ticket": "T-033",
+      "assignment": "2026-12-27T04:38:38+1030",
+      "firstRunnableReported": "2026-12-26T18:14:10.656479Z",
+      "timeSource": "Writer RETURN.md (start of suite)",
+      "operatorRerun": {
+        "at": "2026-12-26T18:21:13+00:00",
+        "sha256": "512c5d27c98b81f3770e45870fb24e4cfbae25b4478dd8b613eb3d7df07b3b05",
+        "passed": 19,
+        "seed": 674991,
+        "pairs": 17,
+        "typeCheck": "passed"
+      }
+    },
+    "visualisation": {
+      "client": {
+        "model": "gpt-6-astra",
+        "provider": "openai",
+        "approval": "never",
+        "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+        "reasoning effort": "high",
+        "session id": "01a2b38a-5f7a-70a1-8814-a68e7f9554fc",
+        "prompt_sha256": "9066c7e78eb910cbef3269e6c4035077cc945ee8288fcd3dd6b0db4e327db660"
+      },
+      "start": "2026-12-26T18:09:11+00:00",
+      "returned": "2026-12-26T18:19:38+00:00",
+      "digest": "16a6d81a6a8f0734e0c47fee9d72825fb2ee45f09c52f37710e63ca7c1c0238e",
+      "files": 41,
+      "proposed": {
+        "build_tenants/main/code/simulation/continuous/visualisation/index.ts": "eaa21f1493ec8e2bbf2c706bd7a3f658d9f623b3e5ab20befed496c940465c19",
+        "build_tenants/main/code/simulation/continuous/visualisation/model.ts": "c55f46d72332855af4852cc76965859984598dc0b550722f0d017e8ae56e3f5e",
+        "build_tenants/main/code/simulation/continuous/visualisation/presentation.ts": "c1d43ad2ab7b074ef8bc0c7260cda66a378c85eeda07d3c101053d037086e4ec",
+        "build_tenants/main/code/simulation/continuous/visualisation/systems.ts": "a4fce45fed485da260c452d430ec0cdcec612e8f624acc16aca3f5eff0d39166",
+        "build_tenants/main/design/continuous/visualisation/DESIGN.md": "8ce4fed815ac6280a0ce03bdc407e6efcd5ecb1b7b6239799dad3a4a03d8fcba",
+        "build_tenants/main/tests/continuous-visualisation.test.ts": "633a1b5443898bdf382ce078ad0661599867e5e13f0ad7ebd1c290927d0cd43a"
+      },
+      "ticket": "T-034",
+      "assignment": "2026-12-27T04:38:39+1030",
+      "firstRunnableReported": "2026-12-26T18:13:37.268489Z",
+      "timeSource": "Writer RETURN.md",
+      "operatorRerun": {
+        "at": "2026-12-26T18:20:26+00:00",
+        "sha256": "bc7603b7c42f68bd4a8f4de8a81b7e392f701c05249bc138fcca540bab15b395",
+        "passed": 15,
+        "seed": 674991,
+        "pairs": 17,
+        "typeCheck": "passed"
+      }
+    }
+  },
+  "headless": {
+    "client": {
+      "model": "gpt-6-astra",
+      "provider": "openai",
+      "approval": "never",
+      "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+      "reasoning effort": "high",
+      "session id": "01a2b397-d478-7900-b09b-135404634087",
+      "prompt_sha256": "fea780205812cd40897569f656449abb3aa04ea5d1c01c76bdcb925176c94969"
+    },
+    "activations": [
+      {
+        "phase": "headless",
+        "issued": "2026-12-27T04:53:21+1030",
+        "assignmentSha256": "fea780205812cd40897569f656449abb3aa04ea5d1c01c76bdcb925176c94969",
+        "ended": "2026-12-27T05:11:39+1030",
+        "exit": 0,
+        "returnSha256": "df2d28eb1bb11d5c7d12e802bb8f3e71d25bd80034ade3d678cb282a40c68468"
+      },
+      {
+        "phase": "align",
+        "issued": "2026-12-27T05:12:24+1030",
+        "assignmentSha256": "b787c06abdcc17f8cec9b0853d17ff56bb139d84cb879bbe01cf815427d5c319",
+        "ended": "2026-12-27T05:16:10+1030",
+        "exit": 0,
+        "returnSha256": "7cc6e15d408af40f2ea78988e57465f99b53f60b8056b62f8741525d006c682b"
+      },
+      {
+        "phase": "tie",
+        "issued": "2026-12-27T05:17:29+1030",
+        "assignmentSha256": "8eaf8bdf5183911b079755eef558b16527770328bb9c019486c8830e876e3282",
+        "ended": "2026-12-27T05:20:58+1030",
+        "exit": 0,
+        "returnSha256": "edb345531c4e5ef449e1bb2ff82156fa16769b8d2f1b0e8100b2bd21de5cfbad"
+      },
+      {
+        "phase": "windows",
+        "issued": "2026-12-27T05:20:59+1030",
+        "assignmentSha256": "3ed21cc768429a744c6a89bcb5e400c706ef6c7fc4b46a2c4d870a6959f0b5a9",
+        "ended": "2026-12-27T05:24:36+1030",
+        "exit": 0,
+        "returnSha256": "84d010f77587b657a12975c58fb2029b1f344b132afa179a15627a2821bfd92d"
+      },
+      {
+        "phase": "revise",
+        "issued": "2026-12-27T05:27:25+1030",
+        "assignmentSha256": "0a4b7f1b2dd81faeaad8d56cccdbae89f238859222818fb321e1eb72b27af3f7",
+        "ended": "2026-12-27T05:35:40+1030",
+        "exit": 0,
+        "returnSha256": "d72d59457620a4faff7f97374da21eb9137448b235ecbf79cf7d9793af687296"
+      }
+    ]
+  },
+  "platformRerun": {
+    "command": "node parallel/platform.mjs",
+    "where": "original platform proposal, host rerun after sandbox EPERM",
+    "ended": "2026-12-26T18:25:56+00:00",
+    "sha256": "d3199d4c0e2262f267e1204c8d182639c325682e442fff4dc1c01cd5e5740e62",
+    "passed": 17,
+    "scope": "Offline packaged browser and MCP regressions. No desktop, actual host or user assessment."
+  },
+  "method": {
+    "productDefinition": "urn:stdo:product-definition:stdo-app-builder",
+    "release": "stdo://releases/v3.3.5/",
+    "manifestSha256": "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4"
+  }
+}

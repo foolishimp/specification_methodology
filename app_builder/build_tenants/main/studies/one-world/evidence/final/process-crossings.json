@@ -1,0 +1,2220 @@
+[
+  {
+    "crossing": "time",
+    "snapshots": [
+      {
+        "phase": "before",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-pending",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unknown",
+          "paused": false
+        }
+      },
+      {
+        "phase": "new-request-pending",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "unknown",
+          "paused": false
+        }
+      },
+      {
+        "phase": "new-answer",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-settled",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      }
+    ],
+    "deliveredRequestIds": [
+      "read-9",
+      "read-7"
+    ],
+    "lateResult": "refused by current pending request",
+    "restart": {
+      "answer": null,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "freshness": "unavailable",
+      "paused": true
+    }
+  },
+  {
+    "crossing": "trial",
+    "snapshots": [
+      {
+        "phase": "before",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-pending",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unknown",
+          "paused": false
+        }
+      },
+      {
+        "phase": "grant-cleared-before-reply",
+        "actualView": {
+          "answer": null,
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unavailable",
+          "paused": true
+        }
+      },
+      {
+        "phase": "new-request-pending",
+        "actualView": {
+          "answer": null,
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1-other",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "unavailable",
+          "paused": false
+        }
+      },
+      {
+        "phase": "new-answer",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1-other",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1-other",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-settled",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1-other",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1-other",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      }
+    ],
+    "deliveredRequestIds": [
+      "read-12"
+    ],
+    "lateResult": "Read host refused request",
+    "restart": {
+      "answer": null,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1-other",
+        "branch": "main",
+        "role": "controller",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "freshness": "unavailable",
+      "paused": true
+    }
+  },
+  {
+    "crossing": "branch",
+    "snapshots": [
+      {
+        "phase": "before",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-pending",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unknown",
+          "paused": false
+        }
+      },
+      {
+        "phase": "grant-cleared-before-reply",
+        "actualView": {
+          "answer": null,
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unavailable",
+          "paused": true
+        }
+      },
+      {
+        "phase": "new-request-pending",
+        "actualView": {
+          "answer": null,
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "other",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "unavailable",
+          "paused": false
+        }
+      },
+      {
+        "phase": "new-answer",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "other",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "other",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-settled",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "other",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "other",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      }
+    ],
+    "deliveredRequestIds": [
+      "read-15"
+    ],
+    "lateResult": "Read host refused request",
+    "restart": {
+      "answer": null,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "other",
+        "role": "controller",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "freshness": "unavailable",
+      "paused": true
+    }
+  },
+  {
+    "crossing": "grant",
+    "snapshots": [
+      {
+        "phase": "before",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-pending",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unknown",
+          "paused": false
+        }
+      },
+      {
+        "phase": "grant-cleared-before-reply",
+        "actualView": {
+          "answer": null,
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1352,
+            "known": 1352,
+            "effective": 1352
+          },
+          "freshness": "unavailable",
+          "paused": true
+        }
+      },
+      {
+        "phase": "new-request-pending",
+        "actualView": {
+          "answer": null,
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "unavailable",
+          "paused": false
+        }
+      },
+      {
+        "phase": "new-answer",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      },
+      {
+        "phase": "old-request-settled",
+        "actualView": {
+          "answer": {
+            "question": {
+              "subject": "G7.trade@2",
+              "trial": "run-51/wait@1",
+              "branch": "main",
+              "role": "controller",
+              "position": 1320,
+              "known": 1320,
+              "effective": 1320
+            },
+            "confirmed": {
+              "through": 1320,
+              "complete": true
+            },
+            "facts": [
+              {
+                "id": "P.in",
+                "kind": "receipt",
+                "at": 1311,
+                "effective": 1311,
+                "source": "pnl@3",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [],
+                "role": "P"
+              },
+              {
+                "id": "admit-P",
+                "kind": "admission",
+                "at": 1311,
+                "effective": 1311,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1311,
+                "causes": [
+                  "P.in"
+                ],
+                "role": "P"
+              },
+              {
+                "id": "close",
+                "kind": "decision",
+                "at": 1320,
+                "effective": 1320,
+                "source": "wait@1",
+                "actor": "Controller",
+                "clock": "inbox",
+                "known": 1320,
+                "causes": [
+                  "P.in",
+                  "admit-P"
+                ],
+                "state": "waiting",
+                "inputs": {
+                  "P": {
+                    "required": true,
+                    "available": true,
+                    "admitted": true,
+                    "consumed": false
+                  },
+                  "R": {
+                    "required": true,
+                    "available": false,
+                    "admitted": false,
+                    "consumed": false
+                  }
+                },
+                "rule": "wait@1"
+              }
+            ],
+            "calendar": {
+              "id": "NY@1",
+              "day": "2026-03-06",
+              "zone": "America/New_York",
+              "deadline": "2026-03-06T17:00-05:00",
+              "readerZone": "Australia/Sydney"
+            },
+            "relations": [
+              {
+                "event": "P.in",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "admit-P",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              },
+              {
+                "event": "close",
+                "from": "D@1",
+                "type": "owner",
+                "to": "controller@1",
+                "actor": "Controller"
+              }
+            ]
+          },
+          "question": {
+            "subject": "G7.trade@2",
+            "trial": "run-51/wait@1",
+            "branch": "main",
+            "role": "controller",
+            "position": 1320,
+            "known": 1320,
+            "effective": 1320
+          },
+          "freshness": "pinned",
+          "paused": false
+        }
+      }
+    ],
+    "deliveredRequestIds": [
+      "read-18"
+    ],
+    "lateResult": "Read host refused request",
+    "restart": {
+      "answer": null,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "freshness": "unavailable",
+      "paused": true
+    }
+  }
+]

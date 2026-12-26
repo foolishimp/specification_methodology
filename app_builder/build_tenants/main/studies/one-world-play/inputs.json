@@ -1,0 +1,117 @@
+{
+  "format": "multiverse.one-world-play-inputs/1",
+  "candidate": [
+    {
+      "path": "code/simulation/continuous/interaction/visits.ts",
+      "sha256": "9288ebf911da9a782809e051d51c532f89a5c4b68c65008ddcfd29766aa0fff1",
+      "returnedSha256": "d3ffe3cc079492dea70e6ee9f14bdfb42ece24d4c76537a239a17afeb7379967"
+    },
+    {
+      "path": "code/simulation/continuous/interaction/value.ts",
+      "sha256": "3466f1cbb0213ce4cbb8b302c2a6f1ddf693891a4adb600149f767012d1cf03c"
+    },
+    {
+      "path": "code/simulation/continuous/interaction/index.ts",
+      "sha256": "15fb7f302d794459dbaf7c368b9b7b5575b7953ca297738c512cf64c63075f36"
+    },
+    {
+      "path": "design/continuous/interaction/DESIGN.md",
+      "sha256": "4a1bdad1882b4211be969d1b34c1975bf47b2aded05d5adbc44e08f633016795"
+    },
+    {
+      "path": "tests/continuous-interaction.test.ts",
+      "sha256": "81a70ce1247ef8e630208d76138b39fac0524c7c40c13b47356d81b26e129ff4"
+    },
+    {
+      "path": "code/simulation/continuous/visualisation/presentation.ts",
+      "sha256": "c1d43ad2ab7b074ef8bc0c7260cda66a378c85eeda07d3c101053d037086e4ec"
+    },
+    {
+      "path": "code/simulation/continuous/visualisation/model.ts",
+      "sha256": "c55f46d72332855af4852cc76965859984598dc0b550722f0d017e8ae56e3f5e"
+    },
+    {
+      "path": "code/simulation/continuous/visualisation/index.ts",
+      "sha256": "eaa21f1493ec8e2bbf2c706bd7a3f658d9f623b3e5ab20befed496c940465c19"
+    },
+    {
+      "path": "code/simulation/continuous/visualisation/systems.ts",
+      "sha256": "a4fce45fed485da260c452d430ec0cdcec612e8f624acc16aca3f5eff0d39166"
+    },
+    {
+      "path": "design/continuous/visualisation/DESIGN.md",
+      "sha256": "8ce4fed815ac6280a0ce03bdc407e6efcd5ecb1b7b6239799dad3a4a03d8fcba"
+    },
+    {
+      "path": "tests/continuous-visualisation.test.ts",
+      "sha256": "633a1b5443898bdf382ce078ad0661599867e5e13f0ad7ebd1c290927d0cd43a"
+    }
+  ],
+  "receipts": {
+    "models": {
+      "digest": "c9b637189d36c265a4dcda1f13b7088ed63b71f614f7cef0b215af02fb7e2694",
+      "returned": "2026-12-26T17:57:46+00:00",
+      "start": {
+        "basis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+        "owner": "models-01",
+        "session": "models",
+        "started": "2026-12-26T17:51:51+00:00"
+      }
+    },
+    "simulation": {
+      "digest": "4cbd375d45325226a096dc9adc0b272572a1a2ce9ca5e7ee36ad2e8d85f9d684",
+      "returned": "2026-12-26T18:21:25+00:00",
+      "start": {
+        "basis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+        "owner": "simulation-01",
+        "session": "simulation",
+        "started": "2026-12-26T18:08:58+00:00"
+      }
+    },
+    "platform": {
+      "digest": "3a2d6b238484a957a07801b333fff7e9d07caf340355a02e1ea228058f375251",
+      "returned": "2026-12-26T18:22:47+00:00",
+      "start": {
+        "basis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+        "owner": "platform-01",
+        "session": "platform",
+        "started": "2026-12-26T18:09:14+00:00"
+      }
+    },
+    "analysis": {
+      "digest": "0caa948f0cba1628a2074419ddb60c35f3e6abe617e23240f3572dd0b0d3d724",
+      "returned": "2026-12-26T18:18:01+00:00",
+      "start": {
+        "basis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+        "owner": "analysis-01",
+        "session": "analysis",
+        "started": "2026-12-26T18:09:05+00:00"
+      }
+    },
+    "interaction": {
+      "digest": "2bfffc31932ff02d9323e543acb650265e748cedb27b23a67ab7139a979eec68",
+      "returned": "2026-12-26T18:20:45+00:00",
+      "start": {
+        "basis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+        "owner": "interaction-01",
+        "session": "interaction",
+        "started": "2026-12-26T18:08:53+00:00"
+      }
+    },
+    "visualisation": {
+      "digest": "16a6d81a6a8f0734e0c47fee9d72825fb2ee45f09c52f37710e63ca7c1c0238e",
+      "returned": "2026-12-26T18:19:38+00:00",
+      "start": {
+        "basis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+        "owner": "visualisation-01",
+        "session": "visualisation",
+        "started": "2026-12-26T18:09:11+00:00"
+      }
+    }
+  },
+  "oneWorld": {
+    "FREEZE.json": "2ba869ebbf46a3e66aa3e85aa2d2d5a98e7c732066e9bc79f98feb690958d8fe",
+    "inputs.json": "317ab79c8057d50843d85362c82cc43fc389ac8d8efc9103fa7295c057c22010",
+    "stage.mjs": "d4ca6a1a7fa04828ce899d4dd02e4eadf43590cc12ec16cba10f7ae1b06a984c"
+  }
+}

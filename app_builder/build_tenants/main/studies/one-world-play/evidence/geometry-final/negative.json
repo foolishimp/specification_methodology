@@ -1,0 +1,30 @@
+[
+  {
+    "started": "2026-12-26T19:15:27.323Z",
+    "seconds": 0.7450796249999999,
+    "command": "node --test studies/one-world-play/play.test.mjs",
+    "code": 1,
+    "mutation": "split-focus-scope"
+  },
+  {
+    "started": "2026-12-26T19:15:28.085Z",
+    "seconds": 0.755687833,
+    "command": "node --test studies/one-world-play/play.test.mjs",
+    "code": 1,
+    "mutation": "pin-bypass"
+  },
+  {
+    "started": "2026-12-26T19:15:28.858Z",
+    "seconds": 0.9538857499999999,
+    "command": "node --test studies/one-world-play/process.test.mjs",
+    "code": 1,
+    "mutation": "crossed-projection"
+  },
+  {
+    "started": "2026-12-26T19:15:29.830Z",
+    "seconds": 0.18774350000000004,
+    "command": "node --test studies/one-world-play/static.test.mjs",
+    "code": 1,
+    "mutation": "returned-static-refusal"
+  }
+]

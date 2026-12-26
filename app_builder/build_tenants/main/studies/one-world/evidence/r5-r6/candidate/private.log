@@ -1,0 +1,92 @@
+✔ same arrival supports different mechanisms only for record inspection (16.99425ms)
+✔ requirement, availability, admission and use remain distinct (0.212958ms)
+✔ delivery alone misses seal; earlier start meets it; recovery does not affect path (0.902917ms)
+✔ partial delivery evidence retains decision but stops mechanism, despite forecast (0.793583ms)
+✔ a missing middle link cannot be bridged by later records (0.159291ms)
+✔ withheld mechanism, missing evidence, unmapped clock and conflict differ (0.420584ms)
+✔ incomplete boundary or missing seal cannot prove exclusion (0.21825ms)
+✔ decision missing an accessible cause cannot be declared ready (0.1465ms)
+✔ decision citations stop at the first unsupported cause (0.138333ms)
+✔ declaration order and arbitrary IDs do not change conclusions; no mutation (0.740792ms)
+✔ invalid bindings and incompatible pair reject (0.896625ms)
+✔ comparison preserves input revisions and cannot certify partial receipt equality (0.767583ms)
+✔ a participant receives the same diagnosis despite invisible timings and forecasts (0.275791ms)
+✔ missing event order and obligation declaration remain evidence gaps (0.245708ms)
+✔ partial mechanism preserves a supported early divergence without full duration attribution (0.317625ms)
+✔ standalone publication retains links, no consumer or forecast (1.994042ms)
+✔ pins, typed links and paths resolve without mutating input (17.68125ms)
+✔ two references cost once; distinct calls cost twice (1.543ms)
+✔ weights and an additional valid perspective leave provider and work intact (0.86025ms)
+✔ new policy, operation and actor come from declarations (0.511ms)
+✔ refuses camera without mutation (0.314833ms)
+✔ refuses consumer dependency without mutation (0.177125ms)
+✔ refuses stale mark without mutation (0.223583ms)
+✔ refuses substituted publication without mutation (0.210833ms)
+✔ refuses ambiguous operand without mutation (1.666458ms)
+✔ refuses wrong parent path without mutation (0.297ms)
+✔ refuses incompatible unit without mutation (1.409083ms)
+✔ refuses missing clock mapping without mutation (0.68475ms)
+✔ refuses incompatible clock without mutation (0.2115ms)
+✔ refuses incorrect timezone offset without mutation (0.29175ms)
+✔ refuses unknown rule without mutation (0.166542ms)
+✔ refuses undeclared policy without mutation (0.170792ms)
+✔ refuses duplicate performance without mutation (0.164ms)
+✔ refuses unknown call without mutation (0.164625ms)
+✔ refuses duplicate pin without mutation (0.162334ms)
+✔ refuses unavailable operand at start without mutation (0.175917ms)
+✔ refuses negative duration without mutation (0.13925ms)
+✔ refuses ambiguous owner without mutation (0.162667ms)
+✔ refuses unmapped audience without mutation (0.337709ms)
+✔ refuses obsolete format without mutation (0.143083ms)
+✔ four subject catalogues use identical inspection and preserve unresolved references (0.133709ms)
+✔ knowledge time, privacy and no input mutation (2.8445ms)
+✔ refuse bad authority and broken causal prefixes (0.533459ms)
+✔ reader fails closed before applying any field; quiet lease expiry and recovery (3.038959ms)
+✔ reader rejects crossed time/trial/branch/grant and malformed payloads atomically (0.526417ms)
+{"host":"local","phase":"notice-lost","view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"confirmed":{"through":20,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"unknown","paused":false}}
+{"host":"local","phase":"refresh-failed","view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"confirmed":{"through":20,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"unknown","paused":false}}
+{"host":"local","phase":"grant-replaced","delivered":[],"view":{"answer":null,"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"unavailable","paused":true}}
+{"host":"local","phase":"recovered","delivered":2,"applied":1,"view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"confirmed":{"through":20,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"confirmed","paused":false}}
+✔ actual local reads under delay, failure, loss and authority changes (155.630625ms)
+{"host":"process","phase":"notice-lost","view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"confirmed":{"through":20,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"unknown","paused":false}}
+{"host":"process","phase":"refresh-failed","view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"confirmed":{"through":20,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"unknown","paused":false}}
+{"host":"process","phase":"grant-replaced","delivered":[],"view":{"answer":null,"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"unavailable","paused":true}}
+{"host":"process","phase":"recovered","delivered":2,"applied":1,"view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"confirmed":{"through":20,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"main","role":"reader","position":"latest","known":12,"effective":12},"freshness":"confirmed","paused":false}}
+✔ actual process reads under delay, failure, loss and authority changes (242.1925ms)
+✔ static catalogues, missing exact revision, future effective coordinate and partial history (1.623375ms)
+✔ latest cannot regress after failure or pinning, and owner data is cloned (0.760792ms)
+{"host":"local","phase":"crossed-trial","view":{"answer":{"question":{"subject":"sample@1/item","trial":"different","branch":"main","role":"reader","position":12,"known":12,"effective":12},"confirmed":{"through":12,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"different","branch":"main","role":"reader","position":12,"known":12,"effective":12},"freshness":"pinned","paused":false}}
+{"host":"local","phase":"crossed-branch","view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"different","role":"reader","position":12,"known":12,"effective":12},"confirmed":{"through":12,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"different","role":"reader","position":12,"known":12,"effective":12},"freshness":"pinned","paused":false}}
+✔ local crosses trial and branch while a reply is delayed (124.697917ms)
+{"host":"process","phase":"crossed-trial","view":{"answer":{"question":{"subject":"sample@1/item","trial":"different","branch":"main","role":"reader","position":12,"known":12,"effective":12},"confirmed":{"through":12,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"different","branch":"main","role":"reader","position":12,"known":12,"effective":12},"freshness":"pinned","paused":false}}
+{"host":"process","phase":"crossed-branch","view":{"answer":{"question":{"subject":"sample@1/item","trial":"one","branch":"different","role":"reader","position":12,"known":12,"effective":12},"confirmed":{"through":12,"complete":true},"facts":[{"id":"receipt","kind":"receipt","at":7,"effective":5,"source":"source@1","actor":"Reader","clock":"local","known":12,"causes":[]}]},"question":{"subject":"sample@1/item","trial":"one","branch":"different","role":"reader","position":12,"known":12,"effective":12},"freshness":"pinned","paused":false}}
+✔ process crosses trial and branch while a reply is delayed (295.124541ms)
+✔ observed imports reject undeclared protocol downgrade fields (0.308917ms)
+✔ reader refuses nested payload fields that are not public data types (0.477291ms)
+✔ record questions may filter a cause by effective time without fabricating its fact (0.178125ms)
+✔ hard close derives from actual receipts, stays blocked after late delivery (22.469292ms)
+✔ waiting distinguishes withheld delivery, compute delay, and unrelated queue restoration (35.487041ms)
+✔ same-minute work then receipts, admissions, seal; earlier start is not receipt (18.622667ms)
+✔ policy obligations and channels are data; optional P is not consumed (9.681917ms)
+✔ full and single-minute steps agree across JSON restart with no caches (29.632333ms)
+✔ actual prefix restoration has no future events and reproduces blocked decision (9.104125ms)
+✔ missing seal holds absence; broken cause refuses; imported decision cannot invent seal (14.72575ms)
+✔ desk knows recording at 17:08; controller does not; repeated readers leave owner unchanged (8.534791ms)
+✔ correction appends only, preserves earlier effective time and existing packet (24.546334ms)
+✔ fork before delivery preserves prefix and recomputes dependent future (20.74775ms)
+✔ reject invalid format, clocks, bindings, commands and temporal causes (24.619625ms)
+✔ observed history retains all five oil stops and never executes a simulation (0.485334ms)
+✔ partial recorded decision without seal is an assertion with unresolved support (6.818458ms)
+✔ restart refuses altered past schedule, input and declaration despite valid causal references (7.173958ms)
+✔ imports reject reversed same-minute receipts and events without a call (11.113833ms)
+✔ fork recomputes delivery at a new minute and refuses hidden changes to plan (21.026ms)
+✔ observed clocks never acquire a guessed cross-clock conversion (0.180458ms)
+✔ fresh process replay and restart consume only supplied JSON after dropping all caches (258.814458ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 939.482959

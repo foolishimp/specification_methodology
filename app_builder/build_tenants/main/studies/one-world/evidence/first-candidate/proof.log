@@ -1,0 +1,116 @@
+✔ real child process: lost final notice, failed refresh, duplicate recovery and confirmed withheld wait (472.367ms)
+✔ real child processes reject crossed times, trials, branches and changed grants before disclosure (902.375917ms)
+✔ zero, one and multiple real process readers preserve every case history (3790.892334ms)
+✔ all 16 decisions: actual commands, arithmetic, resource assumptions and recorded evidence (66.071541ms)
+✔ every minute and causal prefix: restart from JSON; no future evidence or reader work (26989.557958ms)
+✔ 17:08 knowledge; identical 17:32 receipts have different supported causes; 16:28 start meets equality (21.626ms)
+✖ declaration reordering, shared references, distinct calls and consumer perspectives preserve their proper meanings (14.253166ms)
+✔ missing mapping, seal and cause remain distinct; incomplete diagnosis cannot infer a forecast (14.305041ms)
+✔ corrections and a delivery fork preserve the past; fresh process recovery drops caches (299.3135ms)
+✔ all four subjects use the same consumer and independent diagnostic substitute (45.35775ms)
+✔ hidden successful packet and blocked case have identical observer bytes (29.061541ms)
+✔ four broken-operation controls are rejected at the unchanged consumer checks (18.113833ms)
+✔ T035-R1: real reads accept every restored prefix, including before future pins (111.448833ms)
+✔ T035-R2: optional received operand does not enter required evidence pairs (9.516083ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27859.072416
+
+✖ failing tests:
+
+test at studies/one-world/proof.test.mjs:86:1
+✖ declaration reordering, shared references, distinct calls and consumer perspectives preserve their proper meanings (14.253166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      branch: 'main',
+      calendar: {
+        day: '2026-03-06',
+        deadline: '2026-03-06T17:00-05:00',
+  ...
+          {
+  +         from: 'R@3',
+  +         to: 'valuation@3',
+  +         type: 'producer'
+  +       },
+  +       {
+            from: 'valuation@3',
+            to: 'calculation@1',
+            type: 'part'
+          },
+  -       {
+  -         from: 'R@3',
+  -         to: 'valuation@3',
+  -         type: 'producer'
+  -       }
+        ],
+        needs: {
+          P: 'pnl-slot@1',
+          R: 'risk-slot@1'
+        },
+  
+      at TestContext.<anonymous> (file://<stage>/build_tenants/main/studies/one-world/proof.test.mjs:90:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      trial: 'run-51/hard@1',
+      branch: 'main',
+      subject: 'G7.trade@2',
+      rule: 'hard@1',
+      calendar: { id: 'NY@1', day: '2026-03-06', zone: 'America/New_York', deadline: '2026-03-06T17:00-05:00', readerZone: 'Australia/Sydney' },
+      clocks: { valuation: 'utc-minute', ledger: 'utc-minute', inbox: 'utc-minute', calendar: 'utc-minute' },
+      through: 1360,
+      inputs: [ [Object], [Object], [Object], [Object], [Object], [Object] ],
+      events: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ],
+      protocol: { type: 'inbox/1', operation: 'valuation@3', links: [Array], args: [Object], argumentOrder: [Array], supplied: 'P', derived: 'R', needs: [Object], bindings: [Object], scope: 'controller', policy: [Object], channels: [Object], roles: [Array], clocks: [Object], calendar: [Object], pins: [Array] },
+      complete: true,
+      roles: [ 'record', 'controller', 'desk', 'observer' ],
+      costMinutes: 1,
+      commands: [ [Object] ],
+      queue: { clock: 'queue@1', unit: 'ms', source: 'pool@1', restore: 3000 }
+    },
+    expected: {
+      trial: 'run-51/hard@1',
+      branch: 'main',
+      subject: 'G7.trade@2',
+      rule: 'hard@1',
+      calendar: { id: 'NY@1', day: '2026-03-06', zone: 'America/New_York', deadline: '2026-03-06T17:00-05:00', readerZone: 'Australia/Sydney' },
+      clocks: { valuation: 'utc-minute', ledger: 'utc-minute', inbox: 'utc-minute', calendar: 'utc-minute' },
+      through: 1360,
+      inputs: [ [Object], [Object], [Object], [Object], [Object], [Object] ],
+      events: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ],
+      protocol: { type: 'inbox/1', operation: 'valuation@3', links: [Array], args: [Object], argumentOrder: [Array], supplied: 'P', derived: 'R', needs: [Object], bindings: [Object], scope: 'controller', policy: [Object], channels: [Object], roles: [Array], clocks: [Object], calendar: [Object], pins: [Array] },
+      complete: true,
+      roles: [ 'record', 'controller', 'desk', 'observer' ],
+      costMinutes: 1,
+      commands: [ [Object] ],
+      queue: { clock: 'queue@1', unit: 'ms', source: 'pool@1', restore: 3000 }
+    },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

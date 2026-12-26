@@ -1,0 +1,96 @@
+{
+  "question": {
+    "subject": "G7.trade@2",
+    "trial": "run-51/hard@1",
+    "branch": "main",
+    "role": "record",
+    "position": 1360,
+    "known": 1360,
+    "effective": 1360
+  },
+  "timeline": [
+    "P.in",
+    "admit-P",
+    "start",
+    "seal",
+    "close",
+    "calculated",
+    "recorded",
+    "desk",
+    "R.in"
+  ],
+  "responsibility": {
+    "Controller": [
+      {
+        "event": "P.in",
+        "from": "D@1",
+        "type": "owner",
+        "to": "controller@1",
+        "actor": "Controller"
+      },
+      {
+        "event": "admit-P",
+        "from": "D@1",
+        "type": "owner",
+        "to": "controller@1",
+        "actor": "Controller"
+      },
+      {
+        "event": "seal",
+        "from": "D@1",
+        "type": "owner",
+        "to": "controller@1",
+        "actor": "Controller"
+      },
+      {
+        "event": "close",
+        "from": "D@1",
+        "type": "owner",
+        "to": "controller@1",
+        "actor": "Controller"
+      },
+      {
+        "event": "R.in",
+        "from": "D@1",
+        "type": "owner",
+        "to": "controller@1",
+        "actor": "Controller"
+      }
+    ],
+    "Desk": [
+      {
+        "event": "start",
+        "from": "valuation@3",
+        "type": "owner",
+        "to": "desk@1",
+        "actor": "Desk"
+      },
+      {
+        "event": "calculated",
+        "from": "valuation@3",
+        "type": "owner",
+        "to": "desk@1",
+        "actor": "Desk"
+      },
+      {
+        "event": "desk",
+        "from": "valuation@3",
+        "type": "owner",
+        "to": "desk@1",
+        "actor": "Desk"
+      }
+    ],
+    "Ledger": [
+      {
+        "event": "recorded",
+        "from": "entry@1",
+        "type": "owner",
+        "to": "ledger@1",
+        "actor": "Ledger"
+      }
+    ]
+  },
+  "sharedCallCost": 1,
+  "twoCallCost": 2,
+  "twoCallExecution": "Explicit refusal: runner supports one bound call"
+}

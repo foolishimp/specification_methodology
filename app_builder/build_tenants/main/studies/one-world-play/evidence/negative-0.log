@@ -1,0 +1,53 @@
+✔ opening shows only the controller at the close (67.415333ms)
+✔ split and pin keep independent time, focus and camera (65.738625ms)
+✔ all standard trials and policies traverse actual permitted positions (191.770625ms)
+✔ record evidence distinguishes earlier start from faster delivery (15.091ms)
+✔ hidden worlds have identical observer projections including text and geometry (2.136458ms)
+✔ camera and responsibility change presentation while preserving permitted evidence (7.043041ms)
+✔ producer refinement and Back recover initiating focus, selection and camera (7.192958ms)
+✔ saved layout reopens paused, empty of grants and evidence; fresh open is explicit (2.772917ms)
+✔ delayed answers after projection, trial, permission and ABA changes apply no field (3.039459ms)
+✔ crossed reply and repeated reply are rejected before any visible mutation (0.738916ms)
+✔ failed refresh retains confirmation and marks freshness unknown (2.135083ms)
+✔ lost notice cannot preserve a latest freshness claim after the lease (0.73225ms)
+✔ detached projection cannot apply an old generation or crossed question (1.674625ms)
+✔ subject and time pins are selective and Back stays local (3.409416ms)
+✔ Builder exercise and return preserve the other visit and original trial (2.495417ms)
+✔ prediction precedes wider read; no cost or unsupported intervention is invented (4.787042ms)
+✔ continuous cursor positions include empty and pre-start prefixes without future disclosure (236.395625ms)
+✖ a split gives its copied focus a new pane-local target before any Back (1.139209ms)
+✔ isolated projection freshness is part of the binding, even without another owner event (1.969791ms)
+✔ reopened projection session rejects identical old pane bytes after a fresh grant (1.147834ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 795.580459
+
+✖ failing tests:
+
+test at studies/one-world-play/play.test.mjs:104:1
+✖ a split gives its copied focus a new pane-local target before any Back (1.139209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'a-heading'
+  - 'b-heading'
+  
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/play.test.mjs:105:63)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'a-heading',
+    expected: 'b-heading',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

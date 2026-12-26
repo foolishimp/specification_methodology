@@ -1,0 +1,4995 @@
+[
+  {
+    "name": "row-0/hard",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-51/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 4
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "blocked",
+        "order": 5
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 9
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-0/wait",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-51/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "waiting",
+        "order": 4
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 5
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "R.in",
+          "wait@1"
+        ],
+        "role": "R",
+        "order": 9
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 10
+      },
+      {
+        "id": "ready",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "ready",
+          "consume"
+        ],
+        "order": 12
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "wait@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "run",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-1/hard",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-52/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 25,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 4
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "blocked",
+        "order": 5
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1345,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 9
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-52/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        25,
+        7,
+        0
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-1/wait",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-52/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 25,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "waiting",
+        "order": 4
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1345,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 5
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "R.in",
+          "wait@1"
+        ],
+        "role": "R",
+        "order": 9
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 10
+      },
+      {
+        "id": "ready",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "ready",
+          "consume"
+        ],
+        "order": 12
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-52/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "wait@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "run",
+        "consume"
+      ],
+      "durations": [
+        25,
+        7,
+        0
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-2/hard",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-53/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 4
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "blocked",
+        "order": 5
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 9
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-53/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        1,
+        7,
+        0
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-2/wait",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-53/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "waiting",
+        "order": 4
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 5
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1328,
+        "effective": 1328,
+        "causes": [
+          "R.in",
+          "wait@1"
+        ],
+        "role": "R",
+        "order": 9
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1328,
+        "effective": 1328,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 10
+      },
+      {
+        "id": "ready",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1328,
+        "effective": 1328,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1328,
+        "effective": 1328,
+        "causes": [
+          "ready",
+          "consume"
+        ],
+        "order": 12
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-53/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "wait@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "run",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        0
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-3/hard",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-54/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 2000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 4
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "blocked",
+        "order": 5
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 9
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-54/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-3/wait",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-54/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 2000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "waiting",
+        "order": 4
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 5
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "R.in",
+          "wait@1"
+        ],
+        "role": "R",
+        "order": 9
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 10
+      },
+      {
+        "id": "ready",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1352,
+        "causes": [
+          "ready",
+          "consume"
+        ],
+        "order": 12
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-54/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "wait@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "run",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-4/hard",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-55/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 4
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "blocked",
+        "order": 5
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-55/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": null,
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-4/wait",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-55/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "waiting",
+        "order": 4
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 5
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 6
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-55/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "waiting",
+      "evidence": [
+        "wait@1",
+        "P.in",
+        "admit-P",
+        "run"
+      ],
+      "durations": null,
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-5/hard",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-56/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1288,
+        "effective": 1288,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 1
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1289,
+        "effective": 1288,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 2
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1296,
+        "effective": 1288,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1296,
+        "effective": 1288,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 4
+      },
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 5
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 6
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1288,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 7
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "R.in",
+          "hard@1"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in",
+          "R.in"
+        ],
+        "scope": "controller",
+        "order": 9
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 10
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "close",
+          "consume"
+        ],
+        "order": 12
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-56/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "seal",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "row-5/wait",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "run-56/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1288,
+        "effective": 1288,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 1
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1289,
+        "effective": 1288,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 2
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1296,
+        "effective": 1288,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1296,
+        "effective": 1288,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 4
+      },
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 5
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 6
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1288,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 7
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "R.in",
+          "wait@1"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 9
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "run",
+          "consume"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 10
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "close",
+          "consume"
+        ],
+        "order": 11
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-56/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "wait@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "run",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "start-before-late",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "sample-start-before-late/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1319,
+        "effective": 1319,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1319,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 4
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 5
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          },
+          "R": {
+            "required": true,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "blocked",
+        "order": 6
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1327,
+        "effective": 1319,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 7
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1327,
+        "effective": 1319,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1351,
+        "effective": 1319,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 9
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-start-before-late/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "blocked",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "seal"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "within",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "sample-within/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "hard@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1280,
+        "effective": 1280,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 1
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1281,
+        "effective": 1280,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 2
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1288,
+        "effective": 1280,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1288,
+        "effective": 1280,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 4
+      },
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 5
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "hard@1"
+        ],
+        "role": "P",
+        "order": 6
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1312,
+        "effective": 1280,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 7
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1312,
+        "effective": 1312,
+        "causes": [
+          "R.in",
+          "hard@1"
+        ],
+        "role": "R",
+        "order": 8
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in",
+          "R.in"
+        ],
+        "scope": "controller",
+        "order": 9
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 10
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "hard@1",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "rule": "hard@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "hard@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "close",
+          "consume"
+        ],
+        "order": 12
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-within/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "hard@1",
+        "P.in",
+        "admit-P",
+        "R.in",
+        "admit-R",
+        "seal",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "reverse",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "sample-reverse/wait@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "wait@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1280,
+        "effective": 1280,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 1
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1281,
+        "effective": 1280,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 2
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1288,
+        "effective": 1280,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1288,
+        "effective": 1280,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 4
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1310,
+        "effective": 1280,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 5
+      },
+      {
+        "id": "admit-R",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1310,
+        "effective": 1310,
+        "causes": [
+          "R.in",
+          "wait@1"
+        ],
+        "role": "R",
+        "order": 6
+      },
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 7
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "wait@1"
+        ],
+        "role": "P",
+        "order": 8
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run"
+        ],
+        "roles": [
+          "P",
+          "R"
+        ],
+        "order": 9
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "wait@1",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "run",
+          "consume"
+        ],
+        "rule": "wait@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          }
+        },
+        "state": "ready",
+        "order": 10
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "wait@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "close",
+          "consume"
+        ],
+        "order": 11
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-reverse/wait@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "wait@1",
+        "R.in",
+        "admit-R",
+        "P.in",
+        "admit-P",
+        "run",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        22
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  },
+  {
+    "name": "alternate",
+    "question": {
+      "subject": "G7.trade@2",
+      "trial": "sample-alternate/P-only@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1360,
+      "known": 1360,
+      "effective": 1360
+    },
+    "confirmed": {
+      "through": 1360,
+      "complete": true
+    },
+    "clocks": {
+      "valuation": "utc-minute",
+      "ledger": "utc-minute",
+      "inbox": "utc-minute",
+      "calendar": "utc-minute"
+    },
+    "queue": {
+      "clock": "queue@1",
+      "unit": "ms",
+      "source": "pool@1",
+      "restore": 3000
+    },
+    "costMinutes": 1,
+    "commands": [
+      {
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "trade@2",
+        "at": 1275,
+        "actor": "Trader",
+        "source": "blotter@2"
+      },
+      {
+        "id": "mark@3",
+        "at": 1280,
+        "actor": "Desk",
+        "source": "prices@3"
+      },
+      {
+        "id": "P@3",
+        "at": 1311,
+        "actor": "P&L",
+        "source": "pnl@3"
+      },
+      {
+        "id": "run",
+        "at": 0,
+        "type": "run",
+        "actor": "Scheduler",
+        "source": "schedule@1"
+      },
+      {
+        "id": "P-only@1",
+        "at": 0
+      },
+      {
+        "id": "NY@1",
+        "at": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "P.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "pnl@3",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P@3"
+        ],
+        "role": "P",
+        "order": 1
+      },
+      {
+        "id": "admit-P",
+        "kind": "admission",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "P-only@1",
+        "clock": "inbox",
+        "at": 1311,
+        "effective": 1311,
+        "causes": [
+          "P.in",
+          "P-only@1"
+        ],
+        "role": "P",
+        "order": 2
+      },
+      {
+        "id": "start",
+        "kind": "start",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "trade@2",
+          "mark@3",
+          "run"
+        ],
+        "call": "valuation-1",
+        "order": 3
+      },
+      {
+        "id": "seal",
+        "kind": "seal",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "NY@1",
+        "clock": "calendar",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "run",
+          "NY@1",
+          "P.in"
+        ],
+        "scope": "controller",
+        "order": 4
+      },
+      {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "P-only@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "P-only@1",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 5
+      },
+      {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "P-only@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "P-only@1",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "rule": "P-only@1",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 6
+      },
+      {
+        "id": "packet",
+        "kind": "packet",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "P-only@1",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "close",
+          "consume"
+        ],
+        "order": 7
+      },
+      {
+        "id": "calculated",
+        "kind": "calculated",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "valuation",
+        "at": 1321,
+        "effective": 1320,
+        "causes": [
+          "start"
+        ],
+        "call": "valuation-1",
+        "order": 8
+      },
+      {
+        "id": "recorded",
+        "kind": "recorded",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Ledger",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "calculated"
+        ],
+        "call": "valuation-1",
+        "order": 9
+      },
+      {
+        "id": "desk",
+        "kind": "desk",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Desk",
+        "source": "risk@3",
+        "clock": "ledger",
+        "at": 1328,
+        "effective": 1320,
+        "causes": [
+          "recorded"
+        ],
+        "call": "valuation-1",
+        "order": 10
+      },
+      {
+        "id": "R.in",
+        "kind": "receipt",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "risk@3",
+        "clock": "inbox",
+        "at": 1352,
+        "effective": 1320,
+        "causes": [
+          "desk"
+        ],
+        "role": "R",
+        "order": 11
+      }
+    ],
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-alternate/P-only@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "ready",
+      "evidence": [
+        "P-only@1",
+        "P.in",
+        "admit-P",
+        "seal",
+        "consume"
+      ],
+      "durations": [
+        1,
+        7,
+        24
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ]
+    },
+    "readerCounts": [
+      0,
+      1,
+      3
+    ],
+    "historyUnchanged": true
+  }
+]

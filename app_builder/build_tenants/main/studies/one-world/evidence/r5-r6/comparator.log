@@ -1,0 +1,987 @@
+{
+  "knowledgeWindows": [
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1280,
+        "known": 1280,
+        "effective": 1328
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1311,
+        "known": 1311,
+        "effective": 1311
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1319,
+        "known": 1319,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "path": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ],
+      "facts": [
+        "P.in",
+        "admit-P",
+        "start",
+        "seal",
+        "close"
+      ],
+      "mechanism": [
+        "start"
+      ],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1328,
+        "known": 1328,
+        "effective": 1320
+      },
+      "path": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk",
+        "R.in"
+      ],
+      "facts": [
+        "P.in",
+        "admit-P",
+        "start",
+        "seal",
+        "close",
+        "calculated",
+        "recorded",
+        "desk"
+      ],
+      "mechanism": [
+        "start",
+        "calculated",
+        "recorded",
+        "desk"
+      ],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1311,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1319
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1280,
+        "known": 1280,
+        "effective": 1328
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1311,
+        "known": 1311,
+        "effective": 1311
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1319,
+        "known": 1319,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P",
+        "seal",
+        "close"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1328,
+        "known": 1328,
+        "effective": 1320
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P",
+        "seal",
+        "close"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1360,
+        "known": 1311,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1319
+      },
+      "path": null,
+      "facts": [
+        "P.in",
+        "admit-P"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1280,
+        "known": 1280,
+        "effective": 1328
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1311,
+        "known": 1311,
+        "effective": 1311
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1319,
+        "known": 1319,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1328,
+        "known": 1328,
+        "effective": 1320
+      },
+      "path": null,
+      "facts": [
+        "desk"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1360,
+        "known": 1311,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "desk",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1319
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1280,
+        "known": 1280,
+        "effective": 1328
+      },
+      "path": null,
+      "facts": [],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1311,
+        "known": 1311,
+        "effective": 1311
+      },
+      "path": null,
+      "facts": [
+        "P.in"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1319,
+        "known": 1319,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [
+        "P.in"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1320,
+        "known": 1320,
+        "effective": 1320
+      },
+      "path": null,
+      "facts": [
+        "P.in"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1328,
+        "known": 1328,
+        "effective": 1320
+      },
+      "path": null,
+      "facts": [
+        "P.in"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1311,
+        "effective": 1360
+      },
+      "path": null,
+      "facts": [
+        "P.in"
+      ],
+      "mechanism": [],
+      "exact": true
+    },
+    {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1319
+      },
+      "path": null,
+      "facts": [
+        "P.in"
+      ],
+      "mechanism": [],
+      "exact": true
+    }
+  ]
+}
+{
+  "extraOptionalReceiptCases": [
+    {
+      "start": 1280,
+      "deliver": 24,
+      "arrival": 1312,
+      "consume": {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 10
+      },
+      "close": {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "rule": "partial-sample@2",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      "oracleAndCandidateEqual": true,
+      "actualTieOrder": [
+        "P.in",
+        "admit-P"
+      ],
+      "oracleTieOrder": [
+        "P.in",
+        "admit-P"
+      ]
+    },
+    {
+      "start": 1288,
+      "deliver": 24,
+      "arrival": 1320,
+      "consume": {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 10
+      },
+      "close": {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "rule": "partial-sample@2",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      "oracleAndCandidateEqual": true,
+      "actualTieOrder": [
+        "P.in",
+        "admit-P"
+      ],
+      "oracleTieOrder": [
+        "P.in",
+        "admit-P"
+      ]
+    },
+    {
+      "start": 1289,
+      "deliver": 24,
+      "arrival": 1321,
+      "consume": {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 8
+      },
+      "close": {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "rule": "partial-sample@2",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 9
+      },
+      "oracleAndCandidateEqual": true,
+      "actualTieOrder": [
+        "P.in",
+        "admit-P"
+      ],
+      "oracleTieOrder": [
+        "P.in",
+        "admit-P"
+      ]
+    },
+    {
+      "start": 1320,
+      "deliver": 24,
+      "arrival": 1352,
+      "consume": {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 5
+      },
+      "close": {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "rule": "partial-sample@2",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": false,
+            "admitted": false,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 6
+      },
+      "oracleAndCandidateEqual": true,
+      "actualTieOrder": [
+        "P.in",
+        "admit-P"
+      ],
+      "oracleTieOrder": [
+        "P.in",
+        "admit-P"
+      ]
+    },
+    {
+      "start": 1280,
+      "deliver": 22,
+      "arrival": 1310,
+      "consume": {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 10
+      },
+      "close": {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "R.in",
+          "admit-R",
+          "P.in",
+          "admit-P",
+          "seal",
+          "consume"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "rule": "partial-sample@2",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      "oracleAndCandidateEqual": true,
+      "actualTieOrder": [
+        "P.in",
+        "admit-P"
+      ],
+      "oracleTieOrder": [
+        "P.in",
+        "admit-P"
+      ]
+    },
+    {
+      "start": 1280,
+      "deliver": 23,
+      "arrival": 1311,
+      "consume": {
+        "id": "consume",
+        "kind": "consume",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "roles": [
+          "P"
+        ],
+        "order": 10
+      },
+      "close": {
+        "id": "close",
+        "kind": "decision",
+        "branch": "main",
+        "subject": "G7.trade@2",
+        "actor": "Controller",
+        "source": "partial-sample@2",
+        "clock": "inbox",
+        "at": 1320,
+        "effective": 1320,
+        "causes": [
+          "partial-sample@2",
+          "P.in",
+          "admit-P",
+          "R.in",
+          "admit-R",
+          "seal",
+          "consume"
+        ],
+        "visible": [
+          "controller"
+        ],
+        "rule": "partial-sample@2",
+        "inputs": {
+          "P": {
+            "required": true,
+            "available": true,
+            "admitted": true,
+            "consumed": true
+          },
+          "R": {
+            "required": false,
+            "available": true,
+            "admitted": true,
+            "consumed": false
+          }
+        },
+        "state": "ready",
+        "order": 11
+      },
+      "oracleAndCandidateEqual": true,
+      "actualTieOrder": [
+        "P.in",
+        "R.in",
+        "admit-P",
+        "admit-R"
+      ],
+      "oracleTieOrder": [
+        "P.in",
+        "R.in",
+        "admit-P",
+        "admit-R"
+      ]
+    }
+  ]
+}
+{"seed":4242,"trialRulePairs":17,"result":"pass: all six extra raw histories match exactly","subject":"repaired staged candidate","role":"comparator only"}

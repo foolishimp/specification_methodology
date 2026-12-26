@@ -1,0 +1,32 @@
+node:internal/modules/esm/resolve:274
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<main-tenant>/studies/one-world-verification/consumer.mjs' imported from <main-tenant>/studies/one-world-verification/supplement.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:749:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:726:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:312:38)
+    at #link (node:internal/modules/esm/module_job:208:49) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file://<main-tenant>/studies/one-world-verification/consumer.mjs'
+}
+
+Node.js v24.7.0
+✖ studies/one-world-verification/supplement.test.mjs (32.992208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36.634459
+
+✖ failing tests:
+
+test at studies/one-world-verification/supplement.test.mjs:1:1
+✖ studies/one-world-verification/supplement.test.mjs (32.992208ms)
+  'test failed'

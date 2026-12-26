@@ -1,0 +1,837 @@
+{
+  "zero": "Original serialized command/event history compared before and after each group",
+  "results": [
+    {
+      "name": "row-0/hard",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-0/hard",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-0/wait",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-0/wait",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-1/hard",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-52/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 25,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-1/hard",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-52/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 25,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-1/wait",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-52/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 25,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-1/wait",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-52/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 25,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-2/hard",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-53/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-2/hard",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-53/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-2/wait",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-53/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-2/wait",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-53/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-3/hard",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-54/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 2000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-3/hard",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-54/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 2000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-3/wait",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-54/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 2000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-3/wait",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-54/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 2000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-4/hard",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-55/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 8,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-4/hard",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-55/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 8,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-4/wait",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-55/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 7,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-4/wait",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-55/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 7,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-5/hard",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-56/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-5/hard",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-56/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-5/wait",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-56/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 11,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "row-5/wait",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-56/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 11,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "start-before-late",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-start-before-late/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "start-before-late",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-start-before-late/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 9,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "within",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-within/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "within",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-within/hard@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 12,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "reverse",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-reverse/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 11,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "reverse",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-reverse/wait@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 11,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "alternate",
+      "readers": 1,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-alternate/P-only@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 11,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    },
+    {
+      "name": "alternate",
+      "readers": 3,
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "sample-alternate/P-only@1",
+        "branch": "main",
+        "role": "controller",
+        "position": 1352,
+        "known": 1352,
+        "effective": 1352
+      },
+      "confirmed": {
+        "through": 1352,
+        "complete": true
+      },
+      "events": 11,
+      "costMinutes": 1,
+      "queue": {
+        "clock": "queue@1",
+        "unit": "ms",
+        "source": "pool@1",
+        "restore": 3000
+      },
+      "unchanged": true
+    }
+  ]
+}

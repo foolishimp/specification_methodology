@@ -1,0 +1,2985 @@
+[
+  {
+    "name": "stdo",
+    "answer": {
+      "question": {
+        "subject": "stdo-method@2/work-authority",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "publications": [
+        {
+          "format": "multiverse.model/1",
+          "id": "stdo-method",
+          "revision": "2",
+          "title": "STDO Method",
+          "owner": "STDO",
+          "summary": "STDO 3.3.5 · Who can start work, and what evidence would show it is complete?",
+          "items": [
+            {
+              "id": "work-authority",
+              "title": "Authority to start",
+              "kind": "Obligation",
+              "basis": "observed",
+              "summary": "Before work begins, establish who authorised the run, what it covers and how that decision was made.",
+              "evidence": [
+                {
+                  "title": "Admission rule",
+                  "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Execution contract admission",
+                  "detail": "A ticket identifies proposed work. Before a run starts, its record must identify the exact contract, the authority that admitted it and the evidence for that decision."
+                },
+                {
+                  "title": "Method consulted",
+                  "source": "stdo_app_builder.json · constitution.stdo.basis",
+                  "detail": "Multiverse selected stdo://releases/v3.3.5/ with manifest SHA-256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4. The installed reader resolved the cited TICKETS and ACTIVATION sections on this basis."
+                }
+              ]
+            },
+            {
+              "id": "intake",
+              "title": "Work intake",
+              "kind": "Process",
+              "basis": "observed",
+              "summary": "Select the work record, define the intended outcome and identify the checks and decisions it needs.",
+              "evidence": [
+                {
+                  "title": "From ticket to run",
+                  "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Execution contracts",
+                  "detail": "A ticket can span several sessions. Each run takes its scope and checks from the applicable record."
+                }
+              ]
+            },
+            {
+              "id": "owner",
+              "title": "Owner decision",
+              "kind": "Human decision",
+              "basis": "interpreted",
+              "summary": "A person names the task to consider. Permission to start it is a separate decision.",
+              "evidence": [
+                {
+                  "title": "The request",
+                  "source": "T-001 · Progress and hands-on checks",
+                  "detail": "In the example, the person asks for T-001 by name. This narrows the choice of ticket."
+                },
+                {
+                  "title": "Two routes to admission",
+                  "source": "stdo://releases/v3.3.5/standards/ACTIVATION.md · Admission",
+                  "detail": "A run needs deterministic admission or an explicit human override of the exact contract. Neither a request nor an active ticket can stand in for that decision."
+                }
+              ]
+            },
+            {
+              "id": "coordination",
+              "title": "Who coordinates delivery?",
+              "kind": "Role assignment",
+              "basis": "observed",
+              "summary": "A direct assignment can stay with its Writer or Reviewer. For work that needs coordination, the Executive organises delivery. A separately authorised Writer makes file and Git changes.",
+              "evidence": [
+                {
+                  "title": "Role boundaries",
+                  "source": "stdo://releases/v3.3.5/standards/templates/AGENTS_TEMPLATE.md · STDO Bootstrap",
+                  "detail": "Builder is optional for native work. The Executive checks the assignment on entry, after each return and when resuming. The original grant still limits what anyone can do."
+                },
+                {
+                  "title": "Choosing the next check",
+                  "source": "stdo://releases/v3.3.5/standards/templates/CLAUDE_TEMPLATE.md · STDO Bootstrap",
+                  "detail": "Use a deterministic check when it suffices. For model work choose and record sufficient effort for the assignment. Preserve independent evaluation where required."
+                }
+              ]
+            },
+            {
+              "id": "lane",
+              "title": "Ticket lane",
+              "kind": "Record",
+              "basis": "observed",
+              "summary": "The lane tells a reader where a ticket sits in the work queue.",
+              "evidence": [
+                {
+                  "title": "Work status",
+                  "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Lanes",
+                  "detail": "Backlog holds planned work. Active identifies the current set. Completed keeps closed work as history. Moving a ticket cannot admit the run."
+                }
+              ]
+            },
+            {
+              "id": "assessment",
+              "title": "Work assessment",
+              "kind": "Review",
+              "basis": "observed",
+              "summary": "Compare the result with the obligations, evidence and decisions for that run.",
+              "evidence": [
+                {
+                  "title": "Closure conditions",
+                  "source": "stdo://releases/v3.3.5/standards/TICKETS.md · Condition-based closure and reuse",
+                  "detail": "A review can expose missing proof. Closing the work requires evidence for every applicable obligation and each required ruling."
+                }
+              ]
+            },
+            {
+              "id": "completion",
+              "title": "Missing reply",
+              "kind": "Evidence gap",
+              "basis": "unknown",
+              "summary": "Suppose a request lost its reply. Did the requested change take effect?",
+              "evidence": [
+                {
+                  "title": "What to check",
+                  "source": "stdo://releases/v3.3.5/standards/ACTIVATION.md · Effects",
+                  "detail": "The outcome remains completion_unknown until the owning record establishes what happened and whether the effect ended."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "work-authority",
+              "label": "applies to",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "from": "intake",
+              "label": "asks for",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "from": "intake",
+              "label": "reads",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "lane"
+              }
+            },
+            {
+              "from": "owner",
+              "label": "informs",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "from": "owner",
+              "label": "assessed in",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "assessment"
+              }
+            },
+            {
+              "from": "assessment",
+              "label": "checks for",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "completion"
+              }
+            },
+            {
+              "from": "work-authority",
+              "label": "coordinates through",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "coordination"
+              }
+            },
+            {
+              "from": "coordination",
+              "label": "preserves independent",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "assessment"
+              }
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "stdo-builder",
+          "revision": "2",
+          "title": "STDO Builder",
+          "owner": "STDO Builder",
+          "summary": "How does standalone Builder W52B choose a task? Compare two possible limits with one active ticket.",
+          "items": [
+            {
+              "id": "selection",
+              "title": "Work selection",
+              "kind": "Application policy",
+              "basis": "observed",
+              "summary": "Builder checks the request, ticket status and available capacity to choose work for consideration.",
+              "evidence": [
+                {
+                  "title": "Selection policy",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · take_up",
+                  "detail": "Builder applies its priority rules and the configured limit. Selection alone grants no authority to start a run."
+                },
+                {
+                  "title": "Which source?",
+                  "source": "app_builder/.stdo-builder/settings.json · builder",
+                  "detail": "The standalone installation is 3.3.3-dev.w52b.g771c83dda8 with manifest SHA-256 333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5. Its selection policy belongs to Builder."
+                }
+              ]
+            },
+            {
+              "id": "take-up",
+              "title": "Choose a task",
+              "kind": "Operation",
+              "basis": "observed",
+              "summary": "Check whether a named task is eligible. Choose the group by priority, then compare eligible names within it.",
+              "requires": [
+                "active-limit"
+              ],
+              "evidence": [
+                {
+                  "title": "Selection function",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · take_up",
+                  "detail": "For a backlog ticket, take_up checks that the active count is below the limit. Naming a ticket still leaves this check in force."
+                },
+                {
+                  "title": "Board terms",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · board",
+                  "detail": "Builder calls its last lane done. The Method calls its last lane completed. This example concerns active and backlog tickets only."
+                }
+              ]
+            },
+            {
+              "id": "limit",
+              "title": "Active limit",
+              "kind": "Input",
+              "basis": "unknown",
+              "summary": "How many tickets may be active at once? The hypothetical example leaves the limit unspecified.",
+              "evidence": [
+                {
+                  "title": "Missing premise",
+                  "source": "app_builder/scripts/probe_build_chain.mjs · limit",
+                  "detail": "The trial compares two possible limits. Neither establishes a live setting. The choice stays unresolved until the applicable limit is known."
+                }
+              ]
+            },
+            {
+              "id": "priority",
+              "title": "First match",
+              "kind": "Algorithm",
+              "basis": "observed",
+              "summary": "Which group of tickets takes priority? Test rules in order and stop at the first match.",
+              "evidence": [
+                {
+                  "title": "C8 · firstMatch",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/first_match.js · firstMatch",
+                  "detail": "If every rule misses, use the fallback. Sorting all tickets together could put backlog work ahead of active work."
+                }
+              ]
+            },
+            {
+              "id": "by-name",
+              "title": "First by name",
+              "kind": "Algorithm",
+              "basis": "observed",
+              "summary": "Which ticket comes first within the chosen group? Compare the names of eligible candidates.",
+              "evidence": [
+                {
+                  "title": "H2 · firstByName",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/order_by_name.js · firstByName",
+                  "detail": "The first candidate wins a tie. An empty group yields no candidate."
+                }
+              ]
+            },
+            {
+              "id": "probe",
+              "title": "Recorded checks",
+              "kind": "Evidence",
+              "basis": "observed",
+              "summary": "A person names T-001 in the backlog. One other active ticket is held, no ruling is owed and ordinary ticket entry is available.",
+              "evidence": [
+                {
+                  "title": "Read-only comparison",
+                  "source": "stdo-builder-3.3.3-dev.w52b.g771c83dda8 · src/algorithms/take_up.js · take_up",
+                  "detail": "On the graph and registry at 73f969125 both trials used induct-ticket, held A-example and set mainDone to false. The board and limits are hypothetical."
+                },
+                {
+                  "title": "Trial A",
+                  "source": "app_builder/scripts/probe_build_chain.mjs · limit 1",
+                  "detail": "With a limit of one, Builder returned none/limit. The active ticket occupied the only place."
+                },
+                {
+                  "title": "Trial B",
+                  "source": "app_builder/scripts/probe_build_chain.mjs · limit 2",
+                  "detail": "With a limit of two, Builder selected T-001. The read-only check started no work."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "selection",
+              "label": "uses",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            },
+            {
+              "from": "take-up",
+              "label": "needs",
+              "kind": "input",
+              "input": "active-limit",
+              "to": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "limit"
+              }
+            },
+            {
+              "from": "take-up",
+              "label": "compares terms with",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "lane"
+              }
+            },
+            {
+              "from": "take-up",
+              "label": "checks rules with",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "priority"
+              }
+            },
+            {
+              "from": "take-up",
+              "label": "compares names with",
+              "kind": "relation",
+              "to": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "by-name"
+              }
+            },
+            {
+              "from": "take-up",
+              "label": "tested by",
+              "kind": "evidence",
+              "to": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "probe"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "stdo-method@2/work-authority",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "build-chain",
+    "answer": {
+      "question": {
+        "subject": "builder@2/require",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "publications": [
+        {
+          "format": "multiverse.model/1",
+          "id": "stdo-ux",
+          "revision": "2",
+          "title": "STDO · Interaction rules",
+          "summary": "STDO 3.3.5 · When may an interaction change something outside the view?",
+          "owner": "STDO Method",
+          "items": [
+            {
+              "id": "effects",
+              "title": "The effect boundary",
+              "kind": "Obligation",
+              "summary": "Who decides what happens when someone presses a control? Trace the rule from STDO into a Builder brief.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Who may perform a command",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
+                  "detail": "The reducer chooses the command. A handler carries it out at the declared boundary and returns the observed outcome as a typed message."
+                },
+                {
+                  "title": "Scope of this link",
+                  "source": "app_builder/.stdo-builder/graph.json at 73f969125 · write-code · frames.work and frames.evaluation",
+                  "detail": "Both code roles cite this section. The declaration alone leaves the actual session and its verdict unobserved."
+                }
+              ]
+            },
+            {
+              "id": "state",
+              "title": "Choose a command",
+              "kind": "Rule",
+              "summary": "A typed message and the current state determine the next state and commands. A step may need no external action.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Transition contract",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · State transitions",
+                  "detail": "Each command identifies its effect, input, destination and possible replies. Required correlation keys connect the request and observations."
+                }
+              ]
+            },
+            {
+              "id": "permission",
+              "title": "Permission to change",
+              "kind": "Authority",
+              "summary": "A change to product records needs a permitted action in the product. A button cannot supply that permission.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Admission boundary",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · Product truth and admitted carriers",
+                  "detail": "Without a suitable product action the interaction stays blocked until its route or requirement changes."
+                }
+              ]
+            },
+            {
+              "id": "receipt",
+              "title": "A lost reply",
+              "kind": "Failure case",
+              "summary": "After a lost reply, the change may still have happened. Keep the result unknown until there is enough evidence.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Three outcomes",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · State transitions",
+                  "detail": "Completion, no effect and uncertainty are distinct. A transport failure alone cannot settle which one applies."
+                },
+                {
+                  "title": "Recovery before repeating",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
+                  "detail": "Observe the owning state before a repeat whose safety depends on the result."
+                }
+              ]
+            },
+            {
+              "id": "proof",
+              "title": "What replay proves",
+              "kind": "Evidence rule",
+              "summary": "Replay messages from a known starting state and compare final state and ordered commands. A list of places visited cannot do this alone.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Evidence required",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · Continuation and replay",
+                  "detail": "The Msg-replay proof includes injected inputs and effect replies. Even a reproduced state can still contain an unresolved outcome."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "effects",
+              "to": {
+                "model": "builder",
+                "revision": "2",
+                "item": "activation"
+              },
+              "kind": "relation",
+              "label": "applies through"
+            },
+            {
+              "from": "effects",
+              "to": {
+                "model": "stdo-ux",
+                "revision": "2",
+                "item": "state"
+              },
+              "kind": "relation",
+              "label": "interprets"
+            },
+            {
+              "from": "effects",
+              "to": {
+                "model": "stdo-ux",
+                "revision": "2",
+                "item": "permission"
+              },
+              "kind": "relation",
+              "label": "requires"
+            },
+            {
+              "from": "effects",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "section"
+              },
+              "kind": "relation",
+              "label": "read by"
+            },
+            {
+              "from": "state",
+              "to": {
+                "model": "stdo-ux",
+                "revision": "2",
+                "item": "receipt"
+              },
+              "kind": "relation",
+              "label": "receives"
+            },
+            {
+              "from": "proof",
+              "to": {
+                "model": "stdo-ux",
+                "revision": "2",
+                "item": "state"
+              },
+              "kind": "relation",
+              "label": "checks"
+            },
+            {
+              "from": "proof",
+              "to": {
+                "model": "stdo-ux",
+                "revision": "2",
+                "item": "receipt"
+              },
+              "kind": "relation",
+              "label": "retains uncertainty about"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "stdo-computation",
+          "revision": "2",
+          "title": "STDO · Section reader",
+          "summary": "How does the STDO 3.3.5 reader return one verified section?",
+          "owner": "STDO Method",
+          "items": [
+            {
+              "id": "verify",
+              "title": "Verify the release",
+              "kind": "Check",
+              "summary": "Read the Product Definition and ask the manager to verify its installed basis. Refuse a different release or manifest.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Release identity",
+                  "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · verified",
+                  "detail": "Compare the definition, product ID, release URI and manifest digest with manager status. Resolve and check the manifest itself."
+                },
+                {
+                  "title": "Selected release",
+                  "source": "app_builder/stdo_app_builder.json · constitution.stdo.basis",
+                  "detail": "stdo://releases/v3.3.5/ · manifest SHA-256 7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4. Each reader reply must match this basis and the selected definition."
+                }
+              ]
+            },
+            {
+              "id": "member",
+              "title": "Resolve one file",
+              "kind": "Lookup",
+              "summary": "Match the requested standard to exactly one manifest entry and its installed path. Check the file bytes.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Member check",
+                  "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · run",
+                  "detail": "The reader checks the standard path, URI, release root and digest before selecting text. It checks for changes before returning."
+                }
+              ],
+              "requires": [
+                "release"
+              ]
+            },
+            {
+              "id": "headings",
+              "title": "Find real headings",
+              "kind": "Parser",
+              "summary": "Read supported headings in order. A heading shown inside a code example must stay inside that example.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Parsing limit",
+                  "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · headings",
+                  "detail": "The reader recognises a restricted Markdown form. It tracks fences and comments and refuses unsupported placements that could hide a boundary."
+                }
+              ],
+              "requires": [
+                "text"
+              ]
+            },
+            {
+              "id": "section",
+              "title": "Read the section",
+              "kind": "Selection",
+              "summary": "Select a unique heading or supported alias. Keep its subsections until another heading at the same or a higher level.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Section boundary",
+                  "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · sections",
+                  "detail": "Continuation and replay includes Msg-replay proof. The next peer section, View shape, is outside it. Missing or ambiguous headings are refused."
+                }
+              ],
+              "requires": [
+                "positions"
+              ]
+            },
+            {
+              "id": "response",
+              "title": "Return the evidence",
+              "kind": "Result",
+              "summary": "Return selected text with its requested heading and source identity. The caller still has to check the reply.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Result fields",
+                  "source": "stdo://releases/v3.3.5/plugins/spec/scripts/read_basis.py · run",
+                  "detail": "The result includes release and member identifiers and the requested sections. Each section carries its own digest. The reader makes no design decision."
+                }
+              ],
+              "requires": [
+                "section",
+                "member"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "member",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "verify"
+              },
+              "kind": "input",
+              "label": "verified release",
+              "input": "release"
+            },
+            {
+              "from": "headings",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "member"
+              },
+              "kind": "input",
+              "label": "member text",
+              "input": "text"
+            },
+            {
+              "from": "section",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "headings"
+              },
+              "kind": "input",
+              "label": "heading positions",
+              "input": "positions"
+            },
+            {
+              "from": "response",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "section"
+              },
+              "kind": "input",
+              "label": "requested section",
+              "input": "section"
+            },
+            {
+              "from": "response",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "member"
+              },
+              "kind": "input",
+              "label": "member identity",
+              "input": "member"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "builder",
+          "revision": "2",
+          "title": "Builder · Session briefs",
+          "summary": "How does standalone Builder W52B prepare separate work and evaluation briefs?",
+          "owner": "STDO Builder",
+          "items": [
+            {
+              "id": "activation",
+              "title": "A session brief",
+              "kind": "Process",
+              "summary": "Builder prepares a brief for one role and step. Follow the selected frame to see which Method sections it names.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Packet contents",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                  "detail": "The brief identifies the subject, basis, instructions, limits and named sections. It gives the reader route without embedding the section bodies."
+                }
+              ]
+            },
+            {
+              "id": "work",
+              "title": "Work assignment",
+              "kind": "Role",
+              "summary": "The work brief names what to produce, permitted places to write and the inputs the work rests on.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Work path",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+                  "detail": "For work, Builder uses the work frame and names produced assets and dependencies."
+                }
+              ]
+            },
+            {
+              "id": "judge",
+              "title": "Evaluation assignment",
+              "kind": "Role",
+              "summary": "A declared evaluation gets its own frame, subjects to judge, comparison inputs and places for findings and the verdict.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Evaluation path",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+                  "detail": "Where an evaluation is requested and declared, its verdict and findings are separate from the worker’s output."
+                }
+              ]
+            },
+            {
+              "id": "require",
+              "title": "Required reading",
+              "kind": "Check",
+              "summary": "This configuration requires access to named Method sections. A failure can stop an attempt before a session starts.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Conditional rule",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · The settings",
+                  "detail": "With requireMethodSections enabled, a role naming sections needs a verified release and reader. A role with no named sections needs no reader."
+                },
+                {
+                  "title": "Independent Builder installation",
+                  "source": "app_builder/.stdo-builder/settings.json · builder",
+                  "detail": "3.3.3-dev.w52b.g771c83dda8 · manifest SHA-256 333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5. The selected Method and the installed application have separate version histories."
+                }
+              ]
+            },
+            {
+              "id": "owner",
+              "title": "An owner decision",
+              "kind": "Human decision",
+              "summary": "Where the graph asks a user to decide, the user reviews the named subject and inputs. An evaluation does not answer for them.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Who decides",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · Answer a question",
+                  "detail": "A refusal carries a reason. Changed inputs visible to Git prevent reuse of the pending question."
+                }
+              ]
+            },
+            {
+              "id": "unknown",
+              "title": "Was it run?",
+              "kind": "Open question",
+              "summary": "These sources describe a possible session. They contain no observed dispatch, agent reading or owner answer for this investigation.",
+              "basis": "unknown",
+              "evidence": [
+                {
+                  "title": "Limit of the evidence",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                  "detail": "A packet can name a section without proving that a person or agent applied it. A run-specific record would be needed for that claim."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "activation",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "frames"
+              },
+              "kind": "relation",
+              "label": "selects"
+            },
+            {
+              "from": "activation",
+              "to": {
+                "model": "builder",
+                "revision": "2",
+                "item": "work"
+              },
+              "kind": "relation",
+              "label": "assigns"
+            },
+            {
+              "from": "activation",
+              "to": {
+                "model": "builder",
+                "revision": "2",
+                "item": "judge"
+              },
+              "kind": "relation",
+              "label": "frames"
+            },
+            {
+              "from": "activation",
+              "to": {
+                "model": "builder",
+                "revision": "2",
+                "item": "require"
+              },
+              "kind": "relation",
+              "label": "checks"
+            },
+            {
+              "from": "require",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "check"
+              },
+              "kind": "relation",
+              "label": "tested by"
+            },
+            {
+              "from": "judge",
+              "to": {
+                "model": "builder",
+                "revision": "2",
+                "item": "owner"
+              },
+              "kind": "relation",
+              "label": "may precede"
+            },
+            {
+              "from": "owner",
+              "to": {
+                "model": "builder",
+                "revision": "2",
+                "item": "unknown"
+              },
+              "kind": "relation",
+              "label": "unconfirmed here"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "builder-computation",
+          "revision": "2",
+          "title": "Builder · Brief assembly",
+          "summary": "Trace how W52B selects a role, names its STDO 3.3.5 sections and checks the replies.",
+          "owner": "STDO Builder",
+          "items": [
+            {
+              "id": "frames",
+              "title": "Select the frame",
+              "kind": "Algorithm",
+              "summary": "For this example, read the code step’s work or evaluation frame from the graph. Each role carries a separate list of sections.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Two paths",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+                  "detail": "A declared evaluation takes frames.evaluation. Work takes frames.work. These are inputs to packet construction, independent of any eventual verdict."
+                }
+              ],
+              "requires": [
+                "frame"
+              ]
+            },
+            {
+              "id": "method",
+              "title": "Resolve the terms",
+              "kind": "Algorithm",
+              "summary": "Project the frame’s named sections when the release path is known. Construct reader arguments when the reader is available.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Shared selection",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · methodOf",
+                  "detail": "Without a release path the projected section list is empty. Required reading checks the original declaration as well."
+                }
+              ],
+              "requires": [
+                "frame"
+              ]
+            },
+            {
+              "id": "render",
+              "title": "List the sections",
+              "kind": "Projection",
+              "summary": "Give each selected term a file and heading in the brief. Name the definition and release separately.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Brief text",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                  "detail": "methodOf supplies the terms and reader invocation. A method term line names a section without copying its text."
+                }
+              ],
+              "requires": [
+                "terms"
+              ]
+            },
+            {
+              "id": "check",
+              "title": "Check each reply",
+              "kind": "Validation",
+              "summary": "Before attempting a session, verify the binding when required. Check each reader reply against the requested section.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Before reading",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · unreadable",
+                  "detail": "With mandatory reading and a declared term, refuse missing release details or a changed path, manager or store."
+                },
+                {
+                  "title": "One result per request",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · unreadableSection",
+                  "detail": "Check exit status, reply validity, release, manifest and member, then exactly one row with the requested heading and nonempty text."
+                }
+              ],
+              "requires": [
+                "call",
+                "reply"
+              ]
+            },
+            {
+              "id": "stop",
+              "title": "Stop before dispatch",
+              "kind": "Failure case",
+              "summary": "When a required section cannot be read, stop before counting the session or writing its brief.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Order of effects",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · session",
+                  "detail": "After the attempt prerequisite check, the unreadable result precedes the counter increment and the write of the rendered brief."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "frames",
+              "to": {
+                "model": "multiverse",
+                "revision": "2",
+                "item": "ux-route"
+              },
+              "kind": "input",
+              "label": "reads",
+              "input": "frame"
+            },
+            {
+              "from": "method",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "frames"
+              },
+              "kind": "input",
+              "label": "selected frame",
+              "input": "frame"
+            },
+            {
+              "from": "render",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "method"
+              },
+              "kind": "input",
+              "label": "selected terms",
+              "input": "terms"
+            },
+            {
+              "from": "check",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "method"
+              },
+              "kind": "input",
+              "label": "reader arguments",
+              "input": "call"
+            },
+            {
+              "from": "check",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "response"
+              },
+              "kind": "input",
+              "label": "section reply",
+              "input": "reply"
+            },
+            {
+              "from": "check",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "stop"
+              },
+              "kind": "relation",
+              "label": "failure leads to"
+            },
+            {
+              "from": "check",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "each"
+              },
+              "kind": "relation",
+              "label": "iterates with"
+            },
+            {
+              "from": "stop",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "decide"
+              },
+              "kind": "relation",
+              "label": "decides with"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "calculus",
+          "revision": "2",
+          "title": "Shared computational patterns",
+          "summary": "Which patterns recur here, and what would prevent using one in place of another?",
+          "owner": "Multiverse · candidate patterns",
+          "items": [
+            {
+              "id": "update",
+              "title": "Pure update",
+              "kind": "Candidate pattern",
+              "summary": "Given the same state and message, choose the same next state and commands. External results must arrive as inputs.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proposed pattern",
+                  "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 73f969125 · Proposed entries",
+                  "detail": "Typed Msg, Update and View describe the separation."
+                },
+                {
+                  "title": "Concrete use",
+                  "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · transition",
+                  "detail": "Projects selects host commands here. A route step can instead return just a new replay state."
+                }
+              ]
+            },
+            {
+              "id": "commands",
+              "title": "Route a command",
+              "kind": "Candidate pattern",
+              "summary": "Send a declared request to its owning handler. Preserve the observed reply and uncertainty before choosing the next step.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Effect rule",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · Effect membrane",
+                  "detail": "A handler interprets the requested effect. It cannot add a decision of its own."
+                },
+                {
+                  "title": "Concrete use",
+                  "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · interpret",
+                  "detail": "The save case passes the project and previous version to storage and sends back the receipt."
+                }
+              ]
+            },
+            {
+              "id": "replay",
+              "title": "Replay messages",
+              "kind": "Candidate pattern",
+              "summary": "Feed recorded inputs through the update in order. Compare the resulting state and commands without reissuing writes.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proof obligation",
+                  "source": "stdo://releases/v3.3.5/standards/UX.md · Msg-replay proof",
+                  "detail": "Include injected outcomes and unresolved cases where relevant. Identical destinations alone cannot reproduce a message sequence."
+                },
+                {
+                  "title": "Concrete use",
+                  "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 73f969125 · replay",
+                  "detail": "The test collects the ordered host commands after successive messages. Its scope is the supplied messages."
+                }
+              ]
+            },
+            {
+              "id": "each",
+              "title": "Ordered traversal",
+              "kind": "Candidate pattern",
+              "summary": "Visit each supplied term and keep results in order. Formatting text and running a reader have different effects.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Builder K5",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · each",
+                  "detail": "The installed kit delegates a finite traversal to Effect.forEach. The section check uses it for the reader calls."
+                },
+                {
+                  "title": "Contrast with formatting",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                  "detail": "Here sections.map produces a line per term. A pure formatting pass cannot supply the reader observations."
+                }
+              ]
+            },
+            {
+              "id": "decide",
+              "title": "Decide after a read",
+              "kind": "Candidate pattern",
+              "summary": "Use the actual result to choose the next computation. An unanswered question cannot stand in for a successful check.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Builder K6",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · decide",
+                  "detail": "The installed implementation uses Effect.flatMap to continue from the supplied result. It sequences effects."
+                },
+                {
+                  "title": "Concrete use",
+                  "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · session",
+                  "detail": "The result of unreadable selects a stop or continuation. This is a Builder control decision, separate from a user’s answer."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "update",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "commands"
+              },
+              "kind": "relation",
+              "label": "can request"
+            },
+            {
+              "from": "replay",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "update"
+              },
+              "kind": "relation",
+              "label": "repeats"
+            },
+            {
+              "from": "replay",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "commands"
+              },
+              "kind": "relation",
+              "label": "compares"
+            },
+            {
+              "from": "each",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "decide"
+              },
+              "kind": "relation",
+              "label": "can provide observations for"
+            },
+            {
+              "from": "decide",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "update"
+              },
+              "kind": "relation",
+              "label": "compare with"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "multiverse",
+          "revision": "2",
+          "title": "Multiverse · Project choices",
+          "summary": "What can a modeller explore safely, and which action asks to change a saved project?",
+          "owner": "Multiverse",
+          "items": [
+            {
+              "id": "ux-route",
+              "title": "UX routes",
+              "kind": "Graph frame",
+              "summary": "Multiverse names the effect rule for both writing and evaluating code. Its design, tests and code also depend on the UX contract.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Work and evaluation",
+                  "source": "app_builder/.stdo-builder/graph.json at 73f969125 · write-code → frames",
+                  "detail": "Both lists name Effect membrane, State transitions and Continuation and replay in standards/UX.md. These are reading instructions."
+                },
+                {
+                  "title": "Shared contract",
+                  "source": "app_builder/.stdo-builder/graph.json at 73f969125 · nodes → depends",
+                  "detail": "The design, tests and code nodes each name ux-contract."
+                }
+              ]
+            },
+            {
+              "id": "projection",
+              "title": "Which frames include the rule?",
+              "kind": "Section check",
+              "summary": "Both roles for four steps name the effect rule. The 3.3.5 reader returned all 13 UX sections common to these eight frames.",
+              "basis": "derived",
+              "evidence": [
+                {
+                  "title": "Four routes, two roles",
+                  "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 23 December 2026",
+                  "detail": "The W52B methodOf function projected work and evaluation for design, build, tests and code. Each projected UX heading resolved once on the selected Method. No session was dispatched."
+                },
+                {
+                  "title": "Remove one rule",
+                  "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 23 December 2026",
+                  "detail": "Removing Effect membrane from the frames left State transitions and Continuation and replay. Omitting the release path produced no sections."
+                }
+              ],
+              "requires": [
+                "rule",
+                "response",
+                "terms",
+                "frames"
+              ]
+            },
+            {
+              "id": "obligation",
+              "title": "Keep the project intact",
+              "kind": "Requirement",
+              "summary": "A modeller can explore another route without changing the saved record. Follow Play to inspect a visit, or choose Save to trace a write.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Views and records",
+                  "source": "app_builder/specification/requirements/UX.md at 73f969125 · REQ-UX-001",
+                  "detail": "Keep local navigation, unsaved changes, pending actions and confirmed records distinct."
+                },
+                {
+                  "title": "Play scope",
+                  "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 73f969125 · Requirement",
+                  "detail": "After a trial route the modeller should return to the same project, selection, Back trail and save state."
+                }
+              ]
+            },
+            {
+              "id": "play",
+              "title": "Replay a trail",
+              "kind": "Modeller action",
+              "summary": "The modeller opens Play and picks a visit. Choosing a different connection starts a temporary branch. Closing Play drops it.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Local playback",
+                  "source": "app_builder/build_tenants/main/code/projects/play/Play.tsx at 73f969125 · update and usePlayer",
+                  "detail": "The player handles its own open, visit and close messages. Reading Sources pauses the player. Closing clears the replay."
+                }
+              ]
+            },
+            {
+              "id": "save",
+              "title": "Save a project",
+              "kind": "Modeller action",
+              "summary": "Outside Play, the modeller presses Save to keep the working view. Following this description in Play only visits the item.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Save control",
+                  "source": "app_builder/build_tenants/main/code/projects/Projects.tsx at 73f969125 · Save button",
+                  "detail": "The button sends the host a save message."
+                },
+                {
+                  "title": "Shortcut guard",
+                  "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · keydown",
+                  "detail": "An open dialog blocks the project keyboard shortcuts."
+                },
+                {
+                  "title": "Where the save lives",
+                  "source": "app_builder/build_tenants/main/code/workspace-store.ts at 73f969125 · panelStore and workspaceStore",
+                  "detail": "A browser uses its local store. An MCP Apps panel without browser storage keeps a private copy only until the panel closes. Saving grants no permission to share it."
+                }
+              ]
+            },
+            {
+              "id": "answer",
+              "title": "Can replay change a saved project?",
+              "kind": "Conclusion",
+              "summary": "No write occurred on the tested Play route. A branch changes only the replay. Save outside Play asks to write the working project.",
+              "basis": "derived",
+              "evidence": [
+                {
+                  "title": "Scope of the check",
+                  "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 73f969125 · close, retrace and reopen",
+                  "detail": "The Chromium test watches the imported project through a branch and a return. Import can also write. This test leaves crash recovery and panel lifetime open."
+                }
+              ],
+              "requires": [
+                "play-step",
+                "storage-check",
+                "save-check"
+              ]
+            },
+            {
+              "id": "limits",
+              "title": "After a crash",
+              "kind": "Open question",
+              "summary": "Which unsaved visits, if any, could return after a browser crash? Reopening a confirmed save does not test that interruption.",
+              "basis": "unknown",
+              "evidence": [
+                {
+                  "title": "Limit of the trial",
+                  "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 73f969125 · close, retrace and reopen",
+                  "detail": "The test deliberately leaves the project and reopens it. It does not terminate the browser mid-edit."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "ux-route",
+              "to": {
+                "model": "multiverse",
+                "revision": "2",
+                "item": "obligation"
+              },
+              "kind": "relation",
+              "label": "guides"
+            },
+            {
+              "from": "projection",
+              "to": {
+                "model": "stdo-ux",
+                "revision": "2",
+                "item": "effects"
+              },
+              "kind": "input",
+              "label": "looks for",
+              "input": "rule"
+            },
+            {
+              "from": "projection",
+              "to": {
+                "model": "stdo-computation",
+                "revision": "2",
+                "item": "response"
+              },
+              "kind": "input",
+              "label": "checks the reply from",
+              "input": "response"
+            },
+            {
+              "from": "projection",
+              "to": {
+                "model": "builder-computation",
+                "revision": "2",
+                "item": "method"
+              },
+              "kind": "input",
+              "label": "uses terms from",
+              "input": "terms"
+            },
+            {
+              "from": "projection",
+              "to": {
+                "model": "multiverse",
+                "revision": "2",
+                "item": "ux-route"
+              },
+              "kind": "input",
+              "label": "checks",
+              "input": "frames"
+            },
+            {
+              "from": "obligation",
+              "to": {
+                "model": "multiverse",
+                "revision": "2",
+                "item": "play"
+              },
+              "kind": "relation",
+              "label": "try Play"
+            },
+            {
+              "from": "obligation",
+              "to": {
+                "model": "multiverse",
+                "revision": "2",
+                "item": "save"
+              },
+              "kind": "relation",
+              "label": "choose Save"
+            },
+            {
+              "from": "play",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "step"
+              },
+              "kind": "relation",
+              "label": "advances with"
+            },
+            {
+              "from": "save",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "request"
+              },
+              "kind": "relation",
+              "label": "requests"
+            },
+            {
+              "from": "answer",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "step"
+              },
+              "kind": "input",
+              "label": "depends on",
+              "input": "play-step"
+            },
+            {
+              "from": "answer",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "probe"
+              },
+              "kind": "input",
+              "label": "uses the check",
+              "input": "storage-check"
+            },
+            {
+              "from": "answer",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "confirm"
+              },
+              "kind": "input",
+              "label": "compares with",
+              "input": "save-check"
+            },
+            {
+              "from": "answer",
+              "to": {
+                "model": "multiverse",
+                "revision": "2",
+                "item": "limits"
+              },
+              "kind": "relation",
+              "label": "leaves open"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "multiverse-computation",
+          "revision": "2",
+          "title": "Multiverse · Playback and storage",
+          "summary": "Inspect a local playback update, the write request and what the browser reports.",
+          "owner": "Multiverse",
+          "items": [
+            {
+              "id": "step",
+              "title": "Move one step",
+              "kind": "Playback update",
+              "summary": "Play reads the trail and current view. A choice keeps the prefix and opens its destination on a branch. The original project stays available.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Replay state",
+                  "source": "app_builder/build_tenants/main/code/projects/play/route.ts at 73f969125 · begin, current and step",
+                  "detail": "A choice is checked at the current visit. The navigation update returns a project stored on the branch. No save command is produced."
+                }
+              ]
+            },
+            {
+              "id": "probe",
+              "title": "Observe storage",
+              "kind": "Browser check",
+              "summary": "A browser test imports a project, takes a branch, closes Play and reopens the project. It checks for zero storage changes and the same saved record.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "What the test watches",
+                  "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 73f969125 · Play a branch over an imported project",
+                  "detail": "After import it tracks setItem, removeItem and clear, tries the save shortcut inside Play and compares storage before and after."
+                },
+                {
+                  "title": "Earlier observation",
+                  "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 73f969125 · Integrated preview",
+                  "detail": "The integrated Chromium checks passed on build 1492a2c3fbca. The Executive also observed no storage changes on four reopened projects."
+                }
+              ]
+            },
+            {
+              "id": "request",
+              "title": "Request a write",
+              "kind": "Host update",
+              "summary": "The host pairs the working project with its previous confirmed copy. It gives the request an ID and waits for a matching reply.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Pending request",
+                  "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · transition → save and receipt",
+                  "detail": "An unresolved or pending write blocks another. A late reply for a different command cannot confirm this one."
+                }
+              ],
+              "requires": [
+                "working",
+                "previous"
+              ]
+            },
+            {
+              "id": "working",
+              "title": "Working view",
+              "kind": "Input",
+              "summary": "The proposed record includes the current project and its focus location. The player’s alternative is outside that record.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Proposed value",
+                  "source": "app_builder/build_tenants/main/code/projects/host.ts at 73f969125 · projectForSave",
+                  "detail": "The function copies the working project and records the current focus in its view."
+                }
+              ]
+            },
+            {
+              "id": "previous",
+              "title": "Last confirmed copy",
+              "kind": "Input",
+              "summary": "An existing save supplies the prior record. A new project supplies no previous copy and needs a free ID.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Expected record",
+                  "source": "app_builder/build_tenants/main/code/projects/storage.ts at 73f969125 · save",
+                  "detail": "A different stored record or an occupied new ID stops the save before writing."
+                }
+              ]
+            },
+            {
+              "id": "confirm",
+              "title": "Confirm the save",
+              "kind": "Storage operation",
+              "summary": "The handler checks the prior record, writes and reads back the same key. A matching value confirms success. An inconclusive read leaves completion unknown.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Command handler",
+                  "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 73f969125 · interpret → save",
+                  "detail": "The handler passes the proposed and previous projects to storage and returns the receipt with the command."
+                },
+                {
+                  "title": "Readback",
+                  "source": "app_builder/build_tenants/main/code/projects/storage.ts at 73f969125 · save and write",
+                  "detail": "A changed prior record blocks the write. If the readback still matches the prior value, the write is reported as absent."
+                },
+                {
+                  "title": "Lost response",
+                  "source": "app_builder/build_tenants/main/tests/projects.test.ts at 73f969125 · Readback distinguishes refusal, lost response and uncertainty",
+                  "detail": "The test checks refusal, a lost reply after writing and a write whose result cannot be observed immediately."
+                },
+                {
+                  "title": "Lifetime of a confirmed record",
+                  "source": "app_builder/build_tenants/main/code/workspace-store.ts at 73f969125 · workspaceStore",
+                  "detail": "Readback confirms a record in the selected store. A private panel record can disappear when the panel closes."
+                }
+              ]
+            },
+            {
+              "id": "messages",
+              "title": "Replay host messages",
+              "kind": "Reducer test",
+              "summary": "A different test gives the host the same messages and replies in order. It checks state and commands. A trail of visits alone cannot reproduce that test.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Injected replies",
+                  "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 73f969125 · replay and Unknown saves await authoritative observation",
+                  "detail": "The test supplies a lost save reply, a later observation and a stale receipt, checking the ordered commands and pending state."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "step",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "probe"
+              },
+              "kind": "evidence",
+              "label": "tested by"
+            },
+            {
+              "from": "step",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "update"
+              },
+              "kind": "relation",
+              "label": "resembles"
+            },
+            {
+              "from": "probe",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "messages"
+              },
+              "kind": "relation",
+              "label": "compare with"
+            },
+            {
+              "from": "request",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "confirm"
+              },
+              "kind": "relation",
+              "label": "checks"
+            },
+            {
+              "from": "request",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "working"
+              },
+              "kind": "input",
+              "label": "proposes",
+              "input": "working"
+            },
+            {
+              "from": "request",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "previous"
+              },
+              "kind": "input",
+              "label": "expects",
+              "input": "previous"
+            },
+            {
+              "from": "request",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "commands"
+              },
+              "kind": "relation",
+              "label": "resembles"
+            },
+            {
+              "from": "messages",
+              "to": {
+                "model": "calculus",
+                "revision": "2",
+                "item": "replay"
+              },
+              "kind": "relation",
+              "label": "illustrates"
+            },
+            {
+              "from": "messages",
+              "to": {
+                "model": "multiverse-computation",
+                "revision": "2",
+                "item": "request"
+              },
+              "kind": "relation",
+              "label": "examines"
+            }
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "builder@2/require",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "project-recovery",
+    "answer": {
+      "question": {
+        "subject": "transfer@1/choose",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "publications": [
+        {
+          "format": "multiverse.model/1",
+          "id": "transfer",
+          "revision": "1",
+          "title": "Moving a project",
+          "owner": "Multiverse",
+          "summary": "What should I take to another browser to pick up where I left off?",
+          "items": [
+            {
+              "id": "resume",
+              "title": "Find my evidence",
+              "kind": "Requirement",
+              "basis": "interpreted",
+              "summary": "Reopen the same item and retrace the route. If a model is unavailable, identify the missing revision.",
+              "evidence": [
+                {
+                  "title": "Keep the route back",
+                  "source": "ca07ef92 · app_builder/specification/requirements/UX.md · REQ-UX-001",
+                  "detail": "Restore the view and trail on reopening. Explain an unavailable location and offer the project overview."
+                }
+              ]
+            },
+            {
+              "id": "move",
+              "title": "Switching browsers",
+              "kind": "Process",
+              "basis": "observed",
+              "summary": "Save at the evidence. Open Files to export. In the other browser, open Projects and choose Import JSON for each file.",
+              "evidence": [
+                {
+                  "title": "Two downloads",
+                  "source": "ca07ef92 · app_builder/README.md · Explore a project",
+                  "detail": "Save keeps work in this browser profile and origin. Export project and Export models create separate files."
+                }
+              ]
+            },
+            {
+              "id": "choose",
+              "title": "Project file only",
+              "kind": "Modeller’s decision",
+              "basis": "assumed",
+              "summary": "Suppose the modeller takes project.json and leaves models.json behind. What can the second browser show?",
+              "evidence": [
+                {
+                  "title": "The choice under Files",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/Projects.tsx · lines 156–163",
+                  "detail": "The dialog offers both exports. Taking just one is the premise of this example."
+                }
+              ]
+            },
+            {
+              "id": "place",
+              "title": "The saved place",
+              "kind": "Project record",
+              "basis": "observed",
+              "summary": "The project keeps the selected item, view, trail and kept items. Each model reference carries an ID, revision and checksum.",
+              "evidence": [
+                {
+                  "title": "What travels in project.json",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · Member, View and Project",
+                  "detail": "The project records where to look. The item’s evidence text belongs to the model."
+                }
+              ]
+            },
+            {
+              "id": "shortcut",
+              "title": "A shortcut for Back",
+              "kind": "Unrealised requirement",
+              "basis": "interpreted",
+              "summary": "Would one keyboard shortcut help? The proposal would let a modeller go back one step from Evidence, restoring the previous view and focus without starting work.",
+              "evidence": [
+                {
+                  "title": "A reason to test the proposal",
+                  "source": "app_builder/scripts/t001-transfer/README.md · Keyboard observations on ca07ef92",
+                  "detail": "A script reopened “Recorded checks” in List. Five forward Tab presses took it from Evidence to Back. Two runs each at 390 and 1344 px agreed. The shortest route and human effort remain unknown."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "resume",
+              "kind": "relation",
+              "label": "when",
+              "to": {
+                "model": "transfer",
+                "revision": "1",
+                "item": "move"
+              }
+            },
+            {
+              "from": "move",
+              "kind": "relation",
+              "label": "one choice",
+              "to": {
+                "model": "transfer",
+                "revision": "1",
+                "item": "choose"
+              }
+            },
+            {
+              "from": "choose",
+              "kind": "relation",
+              "label": "preserves",
+              "to": {
+                "model": "transfer",
+                "revision": "1",
+                "item": "place"
+              }
+            },
+            {
+              "from": "choose",
+              "kind": "relation",
+              "label": "then",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "open"
+              }
+            },
+            {
+              "from": "place",
+              "kind": "relation",
+              "label": "proposal",
+              "to": {
+                "model": "transfer",
+                "revision": "1",
+                "item": "shortcut"
+              }
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "recovery",
+          "revision": "1",
+          "title": "Source checks",
+          "owner": "Multiverse",
+          "summary": "How does Multiverse find the right source, and what happens if it is missing?",
+          "items": [
+            {
+              "id": "open",
+              "title": "Open the project",
+              "kind": "Application step",
+              "basis": "observed",
+              "summary": "Projects reads the saved destination. If the item is unavailable, it keeps the trail and moves focus to the explanation.",
+              "evidence": [
+                {
+                  "title": "Where focus goes",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/host.ts · resume",
+                  "detail": "The saved focus stays in the project while the inspector explains the gap."
+                }
+              ]
+            },
+            {
+              "id": "gap",
+              "title": "Missing evidence",
+              "kind": "Conclusion",
+              "basis": "derived",
+              "summary": "In this example, the project file kept the place and trail. The new browser lacks the imported model that holds the evidence. Importing its exact revision from models.json restores the evidence.",
+              "requires": [
+                "library",
+                "rule"
+              ],
+              "evidence": [
+                {
+                  "title": "Why the trail survives",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.test.ts · lines 221–245",
+                  "detail": "The test reopens the saved project and uses Back while one revision is missing. Supplying the original clears the gap."
+                }
+              ]
+            },
+            {
+              "id": "fresh",
+              "title": "A fresh browser",
+              "kind": "Starting condition",
+              "basis": "assumed",
+              "summary": "The new browser has never imported the model behind the saved item. No other copy occupies that ID and revision.",
+              "evidence": [
+                {
+                  "title": "When an import can help",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · classify",
+                  "detail": "A different copy at the same ID and revision is a conflict. That case needs a separate, clean browser profile."
+                }
+              ]
+            },
+            {
+              "id": "match",
+              "title": "Match the revision",
+              "kind": "Computation",
+              "basis": "observed",
+              "summary": "Find the model by ID and revision. Compare its checksum with the saved one, then find the item by ID. A newer revision cannot substitute.",
+              "requires": [
+                "target"
+              ],
+              "evidence": [
+                {
+                  "title": "Check for a changed copy",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/model.ts · content, stamp and findModel",
+                  "detail": "The checksum accounts for the model’s content. Reordering its items or links leaves the checksum unchanged."
+                }
+              ]
+            },
+            {
+              "id": "test",
+              "title": "Letter in Box b",
+              "kind": "Browser test",
+              "basis": "observed",
+              "summary": "A request points to one of two letters with the same title. With only a newer revision available, Box b stays hidden. The original brings it back.",
+              "evidence": [
+                {
+                  "title": "What the test checks",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 185–241",
+                  "detail": "The second browser still shows the request. After importing the original register, following “needs proof” reaches Box b again."
+                }
+              ]
+            },
+            {
+              "id": "restore",
+              "title": "Bring the model",
+              "kind": "Recovery action",
+              "basis": "observed",
+              "summary": "In the original browser, open the project and choose Files → Export models. In the new browser, choose Import JSON and select models.json.",
+              "evidence": [
+                {
+                  "title": "Return to the same evidence",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 393–430",
+                  "detail": "When the original source returns, the test checks that keyboard focus returns to Evidence and the saved location stays intact."
+                }
+              ]
+            },
+            {
+              "id": "author",
+              "title": "Who sent the file?",
+              "kind": "Open question",
+              "basis": "unknown",
+              "summary": "The file names an owner. A matching checksum cannot establish who supplied the file or wrote the evidence.",
+              "evidence": [
+                {
+                  "title": "Limit of the check",
+                  "source": "ca07ef92 · app_builder/build_tenants/main/design/DESIGN.md · Projects in World Builder, Changed sources",
+                  "detail": "The local check detects changes. Authorship needs evidence from the source owner."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "open",
+              "kind": "relation",
+              "label": "can reveal",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "gap"
+              }
+            },
+            {
+              "from": "gap",
+              "kind": "relation",
+              "label": "next step",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "restore"
+              }
+            },
+            {
+              "from": "gap",
+              "kind": "input",
+              "input": "rule",
+              "label": "uses",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "match"
+              }
+            },
+            {
+              "from": "gap",
+              "kind": "input",
+              "input": "library",
+              "label": "assumes",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "fresh"
+              }
+            },
+            {
+              "from": "match",
+              "kind": "input",
+              "input": "target",
+              "label": "reads",
+              "to": {
+                "model": "transfer",
+                "revision": "1",
+                "item": "place"
+              }
+            },
+            {
+              "from": "match",
+              "kind": "evidence",
+              "label": "tested by",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "test"
+              }
+            },
+            {
+              "from": "restore",
+              "kind": "relation",
+              "label": "leaves open",
+              "to": {
+                "model": "recovery",
+                "revision": "1",
+                "item": "author"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "transfer@1/choose",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "builder-queue-0",
+    "answer": {
+      "question": {
+        "subject": "stdo-builder@2/take-up",
+        "trial": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a",
+        "branch": "original",
+        "role": "record",
+        "position": 3,
+        "known": 3,
+        "effective": 3
+      },
+      "confirmed": {
+        "through": 3,
+        "complete": true
+      },
+      "facts": [
+        {
+          "subject": "stdo-builder@2/take-up",
+          "branch": "original",
+          "id": "tick-1",
+          "order": 1,
+          "kind": "checked",
+          "actor": "Evaluator and Builder",
+          "source": "builder-observations@1/progress",
+          "clock": "queue",
+          "at": 1,
+          "effective": 1,
+          "causes": [
+            "tick-0"
+          ],
+          "visible": []
+        },
+        {
+          "subject": "stdo-builder@2/take-up",
+          "branch": "original",
+          "id": "tick-2",
+          "order": 2,
+          "kind": "requested",
+          "actor": "Scheduler",
+          "source": "builder-flows@1/REQ-FLOW-006",
+          "clock": "queue",
+          "at": 2,
+          "effective": 2,
+          "causes": [
+            "tick-1"
+          ],
+          "visible": []
+        },
+        {
+          "subject": "stdo-builder@2/take-up",
+          "branch": "original",
+          "id": "tick-3",
+          "order": 3,
+          "kind": "withheld",
+          "actor": "Product owner",
+          "source": "builder-flows@1/REQ-FLOW-006",
+          "clock": "queue",
+          "at": 3,
+          "effective": 3,
+          "causes": [
+            "tick-2"
+          ],
+          "visible": []
+        }
+      ],
+      "inputs": [
+        {
+          "id": "tick-0",
+          "at": 0,
+          "source": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a"
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "stdo-builder@2/take-up",
+        "trial": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a",
+        "branch": "original",
+        "role": "record",
+        "position": 3,
+        "known": 3,
+        "effective": 3
+      },
+      "confirmed": {
+        "through": 3,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "builder-queue-1",
+    "answer": {
+      "question": {
+        "subject": "stdo-builder@2/take-up",
+        "trial": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a",
+        "branch": "alternative",
+        "role": "record",
+        "position": 3,
+        "known": 3,
+        "effective": 3
+      },
+      "confirmed": {
+        "through": 3,
+        "complete": true
+      },
+      "facts": [
+        {
+          "subject": "stdo-builder@2/take-up",
+          "branch": "alternative",
+          "id": "tick-1",
+          "order": 1,
+          "kind": "checked",
+          "actor": "Evaluator and Builder",
+          "source": "builder-observations@1/progress",
+          "clock": "queue",
+          "at": 1,
+          "effective": 1,
+          "causes": [
+            "tick-0"
+          ],
+          "visible": []
+        },
+        {
+          "subject": "stdo-builder@2/take-up",
+          "branch": "alternative",
+          "id": "tick-2",
+          "order": 2,
+          "kind": "requested",
+          "actor": "Scheduler",
+          "source": "builder-flows@1/REQ-FLOW-006",
+          "clock": "queue",
+          "at": 2,
+          "effective": 2,
+          "causes": [
+            "tick-1"
+          ],
+          "visible": []
+        },
+        {
+          "subject": "stdo-builder@2/take-up",
+          "branch": "alternative",
+          "id": "tick-3",
+          "order": 3,
+          "kind": "accepted",
+          "actor": "Product owner",
+          "source": "builder-flows@1/REQ-FLOW-006",
+          "clock": "queue",
+          "at": 3,
+          "effective": 3,
+          "causes": [
+            "tick-2"
+          ],
+          "visible": []
+        }
+      ],
+      "inputs": [
+        {
+          "id": "tick-0",
+          "at": 0,
+          "source": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a"
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "stdo-builder@2/take-up",
+        "trial": "c8f40b2e77c48dff171dfeb48f9ccbd3d169f963f7638643706e4a2f05ed650a",
+        "branch": "alternative",
+        "role": "record",
+        "position": 3,
+        "known": 3,
+        "effective": 3
+      },
+      "confirmed": {
+        "through": 3,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-17:55-Reviewer",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1075,
+        "known": 1075,
+        "effective": 1075
+      },
+      "confirmed": {
+        "through": 1075,
+        "complete": true
+      },
+      "facts": []
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1075,
+        "known": 1075,
+        "effective": 1075
+      },
+      "confirmed": {
+        "through": 1075,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-17:55-Operator",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1075,
+        "known": 1075,
+        "effective": 1075
+      },
+      "confirmed": {
+        "through": 1075,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1075,
+          "causes": []
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1075,
+        "known": 1075,
+        "effective": 1075
+      },
+      "confirmed": {
+        "through": 1075,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-17:57-Reviewer",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1077,
+        "known": 1077,
+        "effective": 1077
+      },
+      "confirmed": {
+        "through": 1077,
+        "complete": true
+      },
+      "facts": []
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1077,
+        "known": 1077,
+        "effective": 1077
+      },
+      "confirmed": {
+        "through": 1077,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-17:57-Operator",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1077,
+        "known": 1077,
+        "effective": 1077
+      },
+      "confirmed": {
+        "through": 1077,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1075,
+          "causes": []
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1077,
+        "known": 1077,
+        "effective": 1077
+      },
+      "confirmed": {
+        "through": 1077,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-18:00-Reviewer",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1080,
+        "known": 1080,
+        "effective": 1080
+      },
+      "confirmed": {
+        "through": 1080,
+        "complete": true
+      },
+      "facts": []
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1080,
+        "known": 1080,
+        "effective": 1080
+      },
+      "confirmed": {
+        "through": 1080,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-18:00-Operator",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1080,
+        "known": 1080,
+        "effective": 1080
+      },
+      "confirmed": {
+        "through": 1080,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1075,
+          "causes": []
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1080,
+        "known": 1080,
+        "effective": 1080
+      },
+      "confirmed": {
+        "through": 1080,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-18:07-Reviewer",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1087,
+        "known": 1087,
+        "effective": 1087
+      },
+      "confirmed": {
+        "through": 1087,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1087,
+          "causes": []
+        },
+        {
+          "id": "entry",
+          "kind": "recording",
+          "at": 1087,
+          "effective": 1087,
+          "source": "oil-log@1/entry",
+          "actor": "Ledger",
+          "clock": "terminal",
+          "known": 1087,
+          "causes": [
+            "finish"
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1087,
+        "known": 1087,
+        "effective": 1087
+      },
+      "confirmed": {
+        "through": 1087,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-18:07-Operator",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1087,
+        "known": 1087,
+        "effective": 1087
+      },
+      "confirmed": {
+        "through": 1087,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1075,
+          "causes": []
+        },
+        {
+          "id": "entry",
+          "kind": "recording",
+          "at": 1087,
+          "effective": 1087,
+          "source": "oil-log@1/entry",
+          "actor": "Ledger",
+          "clock": "terminal",
+          "known": 1087,
+          "causes": [
+            "finish"
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1087,
+        "known": 1087,
+        "effective": 1087
+      },
+      "confirmed": {
+        "through": 1087,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-18:15-Reviewer",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1095,
+        "known": 1095,
+        "effective": 1095
+      },
+      "confirmed": {
+        "through": 1095,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1087,
+          "causes": []
+        },
+        {
+          "id": "entry",
+          "kind": "recording",
+          "at": 1087,
+          "effective": 1087,
+          "source": "oil-log@1/entry",
+          "actor": "Ledger",
+          "clock": "terminal",
+          "known": 1087,
+          "causes": [
+            "finish"
+          ]
+        },
+        {
+          "id": "accepted",
+          "kind": "acceptance",
+          "at": 1095,
+          "effective": 1095,
+          "source": "oil-log@1/accepted",
+          "actor": "Reviewer",
+          "clock": "terminal",
+          "known": 1095,
+          "causes": [
+            "entry"
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Reviewer",
+        "position": 1095,
+        "known": 1095,
+        "effective": 1095
+      },
+      "confirmed": {
+        "through": 1095,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "oil-18:15-Operator",
+    "answer": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1095,
+        "known": 1095,
+        "effective": 1095
+      },
+      "confirmed": {
+        "through": 1095,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "finish",
+          "kind": "transfer",
+          "at": 1075,
+          "effective": 1075,
+          "source": "oil-terminal@1/finish",
+          "actor": "Operator",
+          "clock": "terminal",
+          "known": 1075,
+          "causes": []
+        },
+        {
+          "id": "entry",
+          "kind": "recording",
+          "at": 1087,
+          "effective": 1087,
+          "source": "oil-log@1/entry",
+          "actor": "Ledger",
+          "clock": "terminal",
+          "known": 1087,
+          "causes": [
+            "finish"
+          ]
+        },
+        {
+          "id": "accepted",
+          "kind": "acceptance",
+          "at": 1095,
+          "effective": 1095,
+          "source": "oil-log@1/accepted",
+          "actor": "Reviewer",
+          "clock": "terminal",
+          "known": 1095,
+          "causes": [
+            "entry"
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "oil-terminal@1/finish",
+        "trial": "Shipment-42",
+        "branch": "original",
+        "role": "Operator",
+        "position": 1095,
+        "known": 1095,
+        "effective": 1095
+      },
+      "confirmed": {
+        "through": 1095,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "stdo-gap",
+    "answer": {
+      "question": {
+        "subject": "stdo-method@2/missing-realisation",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "publications": [],
+      "gap": {
+        "subject": "stdo-method@2/missing-realisation",
+        "owner": "STDO"
+      }
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "stdo-method@2/missing-realisation",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "build-chain-gap",
+    "answer": {
+      "question": {
+        "subject": "builder@2/missing-realisation",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "publications": [],
+      "gap": {
+        "subject": "builder@2/missing-realisation",
+        "owner": "STDO Builder"
+      }
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "builder@2/missing-realisation",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  {
+    "name": "project-recovery-gap",
+    "answer": {
+      "question": {
+        "subject": "transfer@1/missing-realisation",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "publications": [],
+      "gap": {
+        "subject": "transfer@1/missing-realisation",
+        "owner": "Multiverse"
+      }
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "transfer@1/missing-realisation",
+        "trial": null,
+        "branch": null,
+        "role": "record",
+        "position": null,
+        "known": null,
+        "effective": null
+      },
+      "confirmed": null,
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  }
+]

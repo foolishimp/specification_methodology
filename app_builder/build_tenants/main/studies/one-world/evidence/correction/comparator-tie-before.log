@@ -1,0 +1,897 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Original simulation must match the oracle at 1280/23
++ actual - expected
+... Skipped lines
+
+  {
+    format: 'multiverse.g7-flow/3',
+    history: {
+      branch: 'main',
+      calendar: {
+...
+          causes: [
++           'P.in',
++           'partial-sample@2'
+-           'desk'
+          ],
+          clock: 'inbox',
++         effective: 1311,
++         id: 'admit-P',
++         kind: 'admission',
+-         effective: 1280,
+-         id: 'R.in',
+-         kind: 'receipt',
+          order: 6,
++         role: 'P',
++         source: 'partial-sample@2',
+-         role: 'R',
+-         source: 'risk@3',
+          subject: 'G7.trade@2',
+          visible: [
+            'controller'
+          ]
+        },
+...
+          causes: [
++           'desk'
+-           'P.in',
+-           'partial-sample@2'
+          ],
+          clock: 'inbox',
++         effective: 1280,
++         id: 'R.in',
++         kind: 'receipt',
+-         effective: 1311,
+-         id: 'admit-P',
+-         kind: 'admission',
+          order: 7,
++         role: 'R',
++         source: 'risk@3',
+-         role: 'P',
+-         source: 'partial-sample@2',
+          subject: 'G7.trade@2',
+          visible: [
+            'controller'
+          ]
+        },
+
+    at file://<main-tenant>/studies/one-world/compare-kit.mjs:25:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async isolated (file://<main-tenant>/parallel/v3/isolate.mjs:52:12)
+    at async file://<main-tenant>/studies/one-world/compare-kit.mjs:13:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    format: 'multiverse.g7-flow/3',
+    history: {
+      trial: 'sample-alternate/partial-sample@2',
+      branch: 'main',
+      subject: 'G7.trade@2',
+      rule: 'partial-sample@2',
+      calendar: {
+        id: 'NY@1',
+        day: '2026-03-06',
+        zone: 'America/New_York',
+        deadline: '2026-03-06T17:00-05:00',
+        readerZone: 'Australia/Sydney'
+      },
+      clocks: {
+        valuation: 'utc-minute',
+        ledger: 'utc-minute',
+        inbox: 'utc-minute',
+        calendar: 'utc-minute'
+      },
+      through: 1360,
+      inputs: [
+        {
+          id: 'trade@2',
+          at: 1275,
+          actor: 'Trader',
+          source: 'blotter@2'
+        },
+        { id: 'mark@3', at: 1280, actor: 'Desk', source: 'prices@3' },
+        { id: 'P@3', at: 1311, actor: 'P&L', source: 'pnl@3' },
+        {
+          id: 'run',
+          at: 0,
+          type: 'run',
+          actor: 'Scheduler',
+          source: 'schedule@1'
+        },
+        { id: 'partial-sample@2', at: 0 },
+        { id: 'NY@1', at: 0 }
+      ],
+      events: [
+        {
+          id: 'start',
+          kind: 'start',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Owner sample',
+          source: 'risk@3',
+          clock: 'valuation',
+          at: 1280,
+          effective: 1280,
+          causes: [ 'trade@2', 'mark@3', 'run' ],
+          visible: [],
+          call: 'valuation-1',
+          order: 1
+        },
+        {
+          id: 'calculated',
+          kind: 'calculated',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Owner sample',
+          source: 'risk@3',
+          clock: 'valuation',
+          at: 1281,
+          effective: 1280,
+          causes: [ 'start' ],
+          visible: [],
+          call: 'valuation-1',
+          order: 2
+        },
+        {
+          id: 'recorded',
+          kind: 'recorded',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Ledger',
+          source: 'risk@3',
+          clock: 'ledger',
+          at: 1288,
+          effective: 1280,
+          causes: [ 'calculated' ],
+          visible: [],
+          call: 'valuation-1',
+          order: 3
+        },
+        {
+          id: 'desk',
+          kind: 'desk',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Owner sample',
+          source: 'risk@3',
+          clock: 'ledger',
+          at: 1288,
+          effective: 1280,
+          causes: [ 'recorded' ],
+          visible: [ 'observer' ],
+          call: 'valuation-1',
+          order: 4
+        },
+        {
+          id: 'P.in',
+          kind: 'receipt',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'pnl@3',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1311,
+          causes: [ 'P@3' ],
+          visible: [ 'controller', 'observer' ],
+          role: 'P',
+          order: 5
+        },
+        {
+          id: 'admit-P',
+          kind: 'admission',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1311,
+          causes: [ 'P.in', 'partial-sample@2' ],
+          visible: [ 'controller' ],
+          role: 'P',
+          order: 6
+        },
+        {
+          id: 'R.in',
+          kind: 'receipt',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'risk@3',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1280,
+          causes: [ 'desk' ],
+          visible: [ 'controller' ],
+          role: 'R',
+          order: 7
+        },
+        {
+          id: 'admit-R',
+          kind: 'admission',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1311,
+          causes: [ 'R.in', 'partial-sample@2' ],
+          visible: [ 'controller' ],
+          role: 'R',
+          order: 8
+        },
+        {
+          id: 'seal',
+          kind: 'seal',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'NY@1',
+          clock: 'calendar',
+          at: 1320,
+          effective: 1320,
+          causes: [ 'run', 'NY@1', 'P.in', 'R.in' ],
+          visible: [ 'controller' ],
+          scope: 'controller',
+          order: 9
+        },
+        {
+          id: 'consume',
+          kind: 'consume',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1320,
+          effective: 1320,
+          causes: [
+            'partial-sample@2',
+            'P.in',
+            'admit-P',
+            'R.in',
+            'admit-R',
+            'seal'
+          ],
+          visible: [ 'controller' ],
+          roles: [ 'P' ],
+          order: 10
+        },
+        {
+          id: 'close',
+          kind: 'decision',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1320,
+          effective: 1320,
+          causes: [
+            'partial-sample@2',
+            'P.in',
+            'admit-P',
+            'R.in',
+            'admit-R',
+            'seal',
+            'consume'
+          ],
+          visible: [ 'controller' ],
+          rule: 'partial-sample@2',
+          inputs: { P: [Object], R: [Object] },
+          state: 'ready',
+          order: 11
+        },
+        {
+          id: 'packet',
+          kind: 'packet',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1320,
+          effective: 1320,
+          causes: [ 'close', 'consume' ],
+          visible: [ 'controller' ],
+          order: 12
+        }
+      ],
+      protocol: {
+        type: 'inbox/1',
+        operation: 'work-sample@9',
+        links: [
+          { from: 'work-sample@9', type: 'part', to: 'calculation@1' },
+          { from: 'R@3', type: 'producer', to: 'work-sample@9' }
+        ],
+        args: { trade: 'trade@2', mark: 'mark@3' },
+        argumentOrder: [ 'trade', 'mark' ],
+        supplied: 'P',
+        derived: 'R',
+        needs: { P: 'pnl-slot@1', R: 'risk-slot@1' },
+        bindings: { 'pnl-slot@1': 'P@3', 'risk-slot@1': 'R@3' },
+        scope: 'controller',
+        policy: { id: 'partial-sample@2', mode: 'seal', required: [ 'P' ] },
+        channels: {
+          start: {
+            kind: 'start',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'valuation',
+            source: 'risk@3',
+            visible: []
+          },
+          calculated: {
+            kind: 'calculated',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'valuation',
+            source: 'risk@3',
+            visible: []
+          },
+          recorded: {
+            kind: 'recorded',
+            node: 'entry@1',
+            owner: 'ledger@1',
+            actor: 'Ledger',
+            clock: 'ledger',
+            source: 'risk@3',
+            visible: []
+          },
+          desk: {
+            kind: 'desk',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'ledger',
+            source: 'risk@3',
+            visible: [Array]
+          },
+          'P.in': {
+            kind: 'receipt',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'pnl@3',
+            visible: [Array]
+          },
+          'R.in': {
+            kind: 'receipt',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'risk@3',
+            visible: [Array]
+          },
+          seal: {
+            kind: 'seal',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'calendar',
+            source: 'NY@1',
+            visible: [Array]
+          },
+          correct: {
+            kind: 'correction',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'ledger',
+            source: 'risk@4',
+            visible: [Array]
+          },
+          'admit-P': {
+            kind: 'admission',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          'admit-R': {
+            kind: 'admission',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          close: {
+            kind: 'decision',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          ready: {
+            kind: 'decision',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          consume: {
+            kind: 'consume',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          packet: {
+            kind: 'packet',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          }
+        },
+        roles: [ 'record', 'controller', 'desk', 'observer' ],
+        clocks: {
+          valuation: 'utc-minute',
+          ledger: 'utc-minute',
+          inbox: 'utc-minute',
+          calendar: 'utc-minute'
+        },
+        calendar: {
+          id: 'NY@1',
+          day: '2026-03-06',
+          zone: 'America/New_York',
+          deadline: '2026-03-06T17:00-05:00',
+          readerZone: 'Australia/Sydney'
+        },
+        pins: [
+          {
+            id: 'trade@2',
+            at: 1275,
+            actor: 'Trader',
+            source: 'blotter@2'
+          },
+          { id: 'mark@3', at: 1280, actor: 'Desk', source: 'prices@3' },
+          { id: 'P@3', at: 1311, actor: 'P&L', source: 'pnl@3' }
+        ]
+      },
+      complete: true,
+      roles: [ 'record', 'controller', 'desk', 'observer' ],
+      costMinutes: 1,
+      commands: [ { type: 'run', actor: 'Scheduler', source: 'schedule@1' } ],
+      queue: { clock: 'queue@1', unit: 'ms', source: 'pool@1', restore: 3000 }
+    }
+  },
+  expected: {
+    format: 'multiverse.g7-flow/3',
+    history: {
+      trial: 'sample-alternate/partial-sample@2',
+      branch: 'main',
+      subject: 'G7.trade@2',
+      rule: 'partial-sample@2',
+      calendar: {
+        id: 'NY@1',
+        day: '2026-03-06',
+        zone: 'America/New_York',
+        deadline: '2026-03-06T17:00-05:00',
+        readerZone: 'Australia/Sydney'
+      },
+      clocks: {
+        valuation: 'utc-minute',
+        ledger: 'utc-minute',
+        inbox: 'utc-minute',
+        calendar: 'utc-minute'
+      },
+      through: 1360,
+      inputs: [
+        {
+          id: 'trade@2',
+          at: 1275,
+          actor: 'Trader',
+          source: 'blotter@2'
+        },
+        { id: 'mark@3', at: 1280, actor: 'Desk', source: 'prices@3' },
+        { id: 'P@3', at: 1311, actor: 'P&L', source: 'pnl@3' },
+        {
+          id: 'run',
+          at: 0,
+          type: 'run',
+          actor: 'Scheduler',
+          source: 'schedule@1'
+        },
+        { id: 'partial-sample@2', at: 0 },
+        { id: 'NY@1', at: 0 }
+      ],
+      events: [
+        {
+          id: 'start',
+          kind: 'start',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Owner sample',
+          source: 'risk@3',
+          clock: 'valuation',
+          at: 1280,
+          effective: 1280,
+          causes: [ 'trade@2', 'mark@3', 'run' ],
+          visible: [],
+          call: 'valuation-1',
+          order: 1
+        },
+        {
+          id: 'calculated',
+          kind: 'calculated',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Owner sample',
+          source: 'risk@3',
+          clock: 'valuation',
+          at: 1281,
+          effective: 1280,
+          causes: [ 'start' ],
+          visible: [],
+          call: 'valuation-1',
+          order: 2
+        },
+        {
+          id: 'recorded',
+          kind: 'recorded',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Ledger',
+          source: 'risk@3',
+          clock: 'ledger',
+          at: 1288,
+          effective: 1280,
+          causes: [ 'calculated' ],
+          visible: [],
+          call: 'valuation-1',
+          order: 3
+        },
+        {
+          id: 'desk',
+          kind: 'desk',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Owner sample',
+          source: 'risk@3',
+          clock: 'ledger',
+          at: 1288,
+          effective: 1280,
+          causes: [ 'recorded' ],
+          visible: [ 'observer' ],
+          call: 'valuation-1',
+          order: 4
+        },
+        {
+          id: 'P.in',
+          kind: 'receipt',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'pnl@3',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1311,
+          causes: [ 'P@3' ],
+          visible: [ 'controller', 'observer' ],
+          role: 'P',
+          order: 5
+        },
+        {
+          id: 'R.in',
+          kind: 'receipt',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'risk@3',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1280,
+          causes: [ 'desk' ],
+          visible: [ 'controller' ],
+          role: 'R',
+          order: 6
+        },
+        {
+          id: 'admit-P',
+          kind: 'admission',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1311,
+          causes: [ 'P.in', 'partial-sample@2' ],
+          visible: [ 'controller' ],
+          role: 'P',
+          order: 7
+        },
+        {
+          id: 'admit-R',
+          kind: 'admission',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1311,
+          effective: 1311,
+          causes: [ 'R.in', 'partial-sample@2' ],
+          visible: [ 'controller' ],
+          role: 'R',
+          order: 8
+        },
+        {
+          id: 'seal',
+          kind: 'seal',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'NY@1',
+          clock: 'calendar',
+          at: 1320,
+          effective: 1320,
+          causes: [ 'run', 'NY@1', 'P.in', 'R.in' ],
+          visible: [ 'controller' ],
+          scope: 'controller',
+          order: 9
+        },
+        {
+          id: 'consume',
+          kind: 'consume',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1320,
+          effective: 1320,
+          causes: [
+            'partial-sample@2',
+            'P.in',
+            'admit-P',
+            'R.in',
+            'admit-R',
+            'seal'
+          ],
+          visible: [ 'controller' ],
+          roles: [ 'P' ],
+          order: 10
+        },
+        {
+          id: 'close',
+          kind: 'decision',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1320,
+          effective: 1320,
+          causes: [
+            'partial-sample@2',
+            'P.in',
+            'admit-P',
+            'R.in',
+            'admit-R',
+            'seal',
+            'consume'
+          ],
+          visible: [ 'controller' ],
+          rule: 'partial-sample@2',
+          inputs: { P: [Object], R: [Object] },
+          state: 'ready',
+          order: 11
+        },
+        {
+          id: 'packet',
+          kind: 'packet',
+          branch: 'main',
+          subject: 'G7.trade@2',
+          actor: 'Controller',
+          source: 'partial-sample@2',
+          clock: 'inbox',
+          at: 1320,
+          effective: 1320,
+          causes: [ 'close', 'consume' ],
+          visible: [ 'controller' ],
+          order: 12
+        }
+      ],
+      protocol: {
+        type: 'inbox/1',
+        operation: 'work-sample@9',
+        links: [
+          { from: 'work-sample@9', type: 'part', to: 'calculation@1' },
+          { from: 'R@3', type: 'producer', to: 'work-sample@9' }
+        ],
+        args: { trade: 'trade@2', mark: 'mark@3' },
+        argumentOrder: [ 'trade', 'mark' ],
+        supplied: 'P',
+        derived: 'R',
+        needs: { P: 'pnl-slot@1', R: 'risk-slot@1' },
+        bindings: { 'pnl-slot@1': 'P@3', 'risk-slot@1': 'R@3' },
+        scope: 'controller',
+        policy: { id: 'partial-sample@2', mode: 'seal', required: [ 'P' ] },
+        channels: {
+          start: {
+            kind: 'start',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'valuation',
+            source: 'risk@3',
+            visible: []
+          },
+          calculated: {
+            kind: 'calculated',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'valuation',
+            source: 'risk@3',
+            visible: []
+          },
+          recorded: {
+            kind: 'recorded',
+            node: 'entry@1',
+            owner: 'ledger@1',
+            actor: 'Ledger',
+            clock: 'ledger',
+            source: 'risk@3',
+            visible: []
+          },
+          desk: {
+            kind: 'desk',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'ledger',
+            source: 'risk@3',
+            visible: [Array]
+          },
+          'P.in': {
+            kind: 'receipt',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'pnl@3',
+            visible: [Array]
+          },
+          'R.in': {
+            kind: 'receipt',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'risk@3',
+            visible: [Array]
+          },
+          seal: {
+            kind: 'seal',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'calendar',
+            source: 'NY@1',
+            visible: [Array]
+          },
+          correct: {
+            kind: 'correction',
+            node: 'work-sample@9',
+            owner: 'desk@1',
+            actor: 'Owner sample',
+            clock: 'ledger',
+            source: 'risk@4',
+            visible: [Array]
+          },
+          'admit-P': {
+            kind: 'admission',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          'admit-R': {
+            kind: 'admission',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          close: {
+            kind: 'decision',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          ready: {
+            kind: 'decision',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          consume: {
+            kind: 'consume',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          },
+          packet: {
+            kind: 'packet',
+            node: 'D@1',
+            owner: 'controller@1',
+            actor: 'Controller',
+            clock: 'inbox',
+            source: 'partial-sample@2',
+            visible: [Array]
+          }
+        },
+        roles: [ 'record', 'controller', 'desk', 'observer' ],
+        clocks: {
+          valuation: 'utc-minute',
+          ledger: 'utc-minute',
+          inbox: 'utc-minute',
+          calendar: 'utc-minute'
+        },
+        calendar: {
+          id: 'NY@1',
+          day: '2026-03-06',
+          zone: 'America/New_York',
+          deadline: '2026-03-06T17:00-05:00',
+          readerZone: 'Australia/Sydney'
+        },
+        pins: [
+          {
+            id: 'trade@2',
+            at: 1275,
+            actor: 'Trader',
+            source: 'blotter@2'
+          },
+          { id: 'mark@3', at: 1280, actor: 'Desk', source: 'prices@3' },
+          { id: 'P@3', at: 1311, actor: 'P&L', source: 'pnl@3' }
+        ]
+      },
+      complete: true,
+      roles: [ 'record', 'controller', 'desk', 'observer' ],
+      costMinutes: 1,
+      commands: [ { type: 'run', actor: 'Scheduler', source: 'schedule@1' } ],
+      queue: { clock: 'queue@1', unit: 'ms', source: 'pool@1', restore: 3000 }
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.7.0

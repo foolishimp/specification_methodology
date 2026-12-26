@@ -1,0 +1,32 @@
+node:internal/modules/esm/resolve:274
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<tenant>/studies/one-world-play/model.mjs' imported from <tenant>/studies/one-world-play/play.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:749:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:726:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:312:38)
+    at #link (node:internal/modules/esm/module_job:208:49) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: '<tenant>/studies/one-world-play/model.mjs'
+}
+
+Node.js v24.7.0
+✖ app_builder/build_tenants/main/studies/one-world-play/play.test.mjs (43.556ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.139458
+
+✖ failing tests:
+
+test at app_builder/build_tenants/main/studies/one-world-play/play.test.mjs:1:1
+✖ app_builder/build_tenants/main/studies/one-world-play/play.test.mjs (43.556ms)
+  'test failed'

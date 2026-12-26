@@ -1,0 +1,34 @@
+{
+  "basis": "stdo://releases/v3.3.5/",
+  "cut": "v3.3.5",
+  "definition": "app_builder/stdo_app_builder.json",
+  "definition_id": "urn:stdo:product-definition:stdo-app-builder",
+  "failures": [],
+  "installed": true,
+  "manifest_sha256": "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4",
+  "path": "<installed STDO release>/v3.3.5",
+  "release": {
+    "commit": "ea7a9f4e20af69cb8cceb132bf7f81600ec9ecf0",
+    "cut": "v3.3.5",
+    "profile": "stable-v1",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "6a30e91044b5322a7e5d1c5ecfd15e6acd14a32e",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.5",
+    "standards_tree": "6ee6b2b24214ee2686c6400e2904c9e06de746f3",
+    "tag_object": "31bd3669e7ea7a6a1d12c17358d090839fff3eb1",
+    "tree": "decf64252834bfa0650db39878dcf4d4b86c7d43"
+  },
+  "schema": "<installed STDO release>/v3.3.5/standards/schemas/product-definition.schema.json",
+  "selector": "stdo://channels/3.3.5",
+  "standards": {
+    "installed_root": "standards",
+    "member_count": 74,
+    "member_set_sha256": "2c3490e03898e60f3e9baa20dbd7b507bbba425559253a9588e04c37dab89e5d",
+    "source_root": "specification/standards"
+  },
+  "valid": true,
+  "observedAt": "2026-12-26T19:05:51.604512+00:00",
+  "command": "stdo status --definition app_builder/stdo_app_builder.json --verify",
+  "exit": 0
+}

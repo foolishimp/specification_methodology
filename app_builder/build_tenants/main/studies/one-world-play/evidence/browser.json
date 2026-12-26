@@ -1,0 +1,10 @@
+{
+  "status": "launch-blocked",
+  "observedAtLocal": "2026-12-27 05:22:58 Australia/Adelaide",
+  "probe": "node --input-type=module (import chromium from playwright; chromium.launch({headless:true}); close)",
+  "outcome": "Chromium headless shell exited SIGTRAP. FATAL bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer: Permission denied (1100); cleanup kill EPERM.",
+  "browserAssertionsRun": 0,
+  "screenshots": 0,
+  "rerunFromMain": "node studies/one-world-play/browser.mjs",
+  "scope": "Offline headless file fixture only. No browser/desktop fallback, host permission request or live service was used."
+}

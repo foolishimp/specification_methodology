@@ -1,0 +1,27 @@
+{
+  "command": [
+    "node_modules/.bin/tsc",
+    "--noEmit",
+    "--strict",
+    "--skipLibCheck",
+    "--module",
+    "esnext",
+    "--moduleResolution",
+    "bundler",
+    "--target",
+    "es2022",
+    "--allowImportingTsExtensions",
+    "code/simulation/continuous/models/index.ts",
+    "code/simulation/continuous/models/types.ts",
+    "code/simulation/continuous/simulation/evidence.ts",
+    "code/simulation/continuous/simulation/index.ts",
+    "code/simulation/continuous/simulation/types.ts",
+    "code/simulation/continuous/platform/index.ts",
+    "code/simulation/continuous/platform/reader.ts",
+    "code/simulation/continuous/analysis/index.ts"
+  ],
+  "start": "2026-12-26T18:52:56.452Z",
+  "seconds": 0.619083083,
+  "exit": 0,
+  "output": ""
+}

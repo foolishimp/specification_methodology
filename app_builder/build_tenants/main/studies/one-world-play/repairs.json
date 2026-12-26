@@ -1,0 +1,20 @@
+[
+  {
+    "path": "code/simulation/continuous/interaction/visits.ts",
+    "reason": "Accept the actual null static confirmation without adding a time or run",
+    "edits": [
+      {
+        "before": "confirmed:{through:number|null;complete:boolean};facts?",
+        "after": "confirmed:{through:number|null;complete:boolean}|null;facts?"
+      },
+      {
+        "before": "  record(input.confirmed)\n",
+        "after": "  if(q.position===null && input.confirmed===null){\n    if(q.trial!==null || q.branch!==null || q.effective!==null || q.known!==null || input.facts!==undefined)throw Error('Invalid static answer')\n    return\n  }\n  record(input.confirmed)\n"
+      },
+      {
+        "before": "const through=reply.answer.confirmed.through",
+        "after": "const through=reply.answer.confirmed?.through??null"
+      }
+    ]
+  }
+]

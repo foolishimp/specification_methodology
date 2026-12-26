@@ -1,0 +1,29 @@
+{
+  "started": "2026-12-26T18:48:13.398936+00:00",
+  "prepared": "2026-12-26T18:50:52.336173+00:00",
+  "elapsedSeconds": 158.937237,
+  "role": "same integration Writer, bounded R4 correction",
+  "changedReturnedSources": [
+    {
+      "path": "code/simulation/continuous/simulation/index.ts",
+      "lane": "simulation",
+      "returnedSha256": "5a634180c7ecff820deea4269dbce19d99b661d8f7730b21e3de019b64a0345a",
+      "sha256": "8ec21b58125b490233aeba5753baafab816991956d36a2c2ca68b2baab8e1d34"
+    },
+    {
+      "path": "code/simulation/continuous/platform/index.ts",
+      "lane": "platform",
+      "returnedSha256": "ebc678aa1dc88a632f739384e0629c3143a99135679e674f28ce321569f2f9eb",
+      "sha256": "f48dad2b77c6e13677a12ed06d0eeea8e13cbb3c6ffba864ea5f2745ce2312d7"
+    }
+  ],
+  "simulationEvidenceSha256": "e711f455d99bbba8d8d68bf7e761f2cb6321bea1a2afe5c0654b4f6f60279699",
+  "inputManifestSha256": "63dc1981a2ab77cc3c5dd2a8792f6fed8f7567df9bab45d3341e77e465dff081",
+  "governingSources": {
+    "parallel/TIME.md": "88644371e55cd7b5b3271fe1902a6df36a120d2ba692dc6ad7136e045da75b29",
+    "parallel/CONTRACT.md": "49ca16105c726d24e66c0c7887ba6696119a31da62e074cc2806311ddb3740e6",
+    "parallel/v3/owner.mjs": "8cd8915ab2f4c96d650d80266e910d9bbd880a8f2be75b6ec95be39a8665061d"
+  },
+  "scope": "studies/one-world only; no new join, Git, Product/kit/private-receipt/play changes, review or dispatch",
+  "limits": "Bounded synthetic v3 cases, not arbitrary scheduling or Product acceptance"
+}

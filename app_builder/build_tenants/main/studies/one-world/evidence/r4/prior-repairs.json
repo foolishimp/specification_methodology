@@ -1,0 +1,25 @@
+[
+  {
+    "path": "code/simulation/continuous/platform/index.ts",
+    "returnedSha256": "ebc678aa1dc88a632f739384e0629c3143a99135679e674f28ce321569f2f9eb",
+    "candidateSha256": "f48dad2b77c6e13677a12ed06d0eeea8e13cbb3c6ffba864ea5f2745ce2312d7",
+    "edits": [
+      {
+        "before": "    requireThat(list(e.causes)&&unique(e.causes)&&e.causes.every((id:string)=>seen.has(id)&&seen.get(id)!.at<=e.at))\n",
+        "after": "    requireThat(list(e.causes)&&unique(e.causes)&&e.causes.every((id:string)=>seen.has(id)&&seen.get(id)!.at<=e.at))\n    for(const id of e.causes){\n      const parent=seen.get(id)!\n      requireThat(!parent.clock||parent.clock===e.clock||h.clocks[parent.clock]==='utc-minute'&&h.clocks[e.clock]==='utc-minute')\n    }\n"
+      },
+      {
+        "before": "  requireThat(list(p.pins)&&p.pins.every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))\n",
+        "after": "  requireThat(list(p.pins)&&p.pins.filter((pin:Data)=>pin.at<=h.through).every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))\n"
+      },
+      {
+        "before": "  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>inputs.has(p.args[r])))\n",
+        "after": "  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>p.pins.some((pin:Data)=>pin.id===p.args[r])))\n"
+      },
+      {
+        "before": "      const pairs=[...receipts.values()].filter(x=>required.includes(x.role)&&admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])\n",
+        "after": "      const pairs=[...receipts.values()].filter(x=>admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])\n"
+      }
+    ]
+  }
+]

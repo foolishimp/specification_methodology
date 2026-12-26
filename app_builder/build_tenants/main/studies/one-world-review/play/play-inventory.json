@@ -1,0 +1,182 @@
+{
+  "base": "b87ba2489f1564ec991900dd1ecba6979cf6306d",
+  "lanesBasis": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+  "clientAndAssignments": {
+    "client": {
+      "model": "gpt-6-astra",
+      "provider": "openai",
+      "approval": "never",
+      "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+      "reasoning effort": "high",
+      "session id": "01a2b3aa-2d32-7fd3-a3a5-228355ec610a",
+      "prompt_sha256": "9e377709d2fe5b2799188f65a77a4a92d45bdd5161f4bc0490c86170184d4710"
+    },
+    "activations": [
+      {
+        "phase": "play",
+        "issued": "2026-12-27T05:13:23+1030",
+        "assignmentSha256": "9e377709d2fe5b2799188f65a77a4a92d45bdd5161f4bc0490c86170184d4710",
+        "ended": "2026-12-27T05:37:38+1030",
+        "exit": 0,
+        "returnSha256": "da20e7e3ccbeb09ce445b4ffe9675075b8bb328df953de0ee465996d96967c89"
+      },
+      {
+        "phase": "polish",
+        "issued": "2026-12-27T05:37:57+1030",
+        "assignmentSha256": "f8a85af08047e1330d1164cac3a98cac850ca59dd6406a5d13885ebfc967ddac",
+        "ended": "2026-12-27T05:42:40+1030",
+        "exit": 0,
+        "returnSha256": "7f783c3b5a09a0a030a655eb4e898e2af84f33a13e3881a9c33ce339c88004ce"
+      },
+      {
+        "phase": "finish",
+        "issued": "2026-12-27T05:43:21+1030",
+        "assignmentSha256": "a975c93a2707ae4e2f985ebb04ba889e033622cc09c4eaff020327d712001b22",
+        "ended": "2026-12-27T05:46:31+1030",
+        "exit": 0,
+        "returnSha256": "9cd62871df0ae4431ab73535bb8e1e07457abbcaaac626945ed8a79330ef3c36"
+      }
+    ]
+  },
+  "files": 87,
+  "subjectSha256": "829ae030cb67b2b14a96241100030a0d61f7722276b83577f5845e184604efa9",
+  "freezeSha256": "f53cdbaf9696c38f169579990f904ea1890373aa042b1d0dba5e9b9274133c98",
+  "htmlSha256": "1171607a0ada15a61bdb549175a77ff298bd549a729c5d88151bc7ff1d4b2292",
+  "bytes": 355244,
+  "checksFinished": "2026-12-27T05:46:41+1030",
+  "technicalOnly": true,
+  "offline": {
+    "started": "2026-12-26T19:16:48.189Z",
+    "htmlSha256": "1171607a0ada15a61bdb549175a77ff298bd549a729c5d88151bc7ff1d4b2292",
+    "engine": "145.0.7632.6",
+    "network": "offline",
+    "checks": [
+      "Prediction precedes outcome, clocks and navigation",
+      "Independent record at 17:32 preserves the controller view and its evidence at 17:00",
+      "Separate timing explanations and the earlier trial preserve the original",
+      "Journey to producer and isometric refinement",
+      "Export identifies the case, task, prediction, build and private note without cached answers or grants",
+      "Reload with a saved arrangement stays blind, then requires fresh access without importing private notes",
+      "No document overflow at widths 393, 1024 and 1280 with mixed cameras"
+    ],
+    "errors": [],
+    "passed": true,
+    "finished": "2026-12-26T19:16:50.169Z"
+  },
+  "browser": {
+    "started": "2026-12-26T19:16:45.694Z",
+    "finished": "2026-12-26T19:16:47.603Z",
+    "status": "passed",
+    "checks": [
+      "file opening has visible permitted journey without a modal or private cause",
+      "split and time pin preserve A while B moves",
+      "subject pin preserves original trial",
+      "keyboard producer refinement and Back restore focus",
+      "laptop dual panes have distinct bounds",
+      "text equivalent is available without motion",
+      "offline blob worker supplies the detached projection",
+      "failed refresh keeps last confirmation visibly uncertain",
+      "saved arrangement restores paused without evidence until explicit fresh open",
+      "second exercise follows and returns on unchanged Builder catalogue",
+      "1024px and 390px layouts keep page bounds and stack panes",
+      "visible focus, reduced motion and axe WCAG AA checks"
+    ],
+    "shots": [],
+    "errors": [],
+    "network": []
+  },
+  "executions": [
+    {
+      "name": "checks",
+      "outputSha256": "12cd4797efde499f449239471834fa4d6ccf4d52862beecda1955016f5df7799",
+      "exit": 0,
+      "summary": [
+        "node --test tests/continuous-interaction.test.ts tests/continuous-visualisation.test.ts studies/one-world-play/play.test.mjs studies/one-world-play/static.test.mjs studies/one-world-play/process.test.mjs studies/one-world-play/system-layout.test.mjs exit 0 0.980s",
+        "ℹ tests 60",
+        "ℹ suites 0",
+        "ℹ pass 60",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 949.062333"
+      ]
+    },
+    {
+      "name": "negative",
+      "outputSha256": "9c6bf8717791c9432c1aad4c7ca2537813c3e77c848c94efcb748846e060e2c7",
+      "exit": 0,
+      "summary": [
+        "node --test studies/one-world-play/play.test.mjs exit 1 0.782s",
+        "ℹ tests 20",
+        "ℹ suites 0",
+        "ℹ pass 19",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 751.012333",
+        "node --test studies/one-world-play/play.test.mjs exit 1 0.795s",
+        "ℹ tests 20",
+        "ℹ suites 0",
+        "ℹ pass 18",
+        "ℹ fail 2",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 764.074708",
+        "node --test studies/one-world-play/process.test.mjs exit 1 0.985s",
+        "ℹ tests 4",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 2",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 953.761916",
+        "node --test studies/one-world-play/static.test.mjs exit 1 0.205s",
+        "ℹ tests 1",
+        "ℹ suites 0",
+        "ℹ pass 0",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 174.826792"
+      ]
+    },
+    {
+      "name": "render",
+      "outputSha256": "b1828e3bdca76d694c43a7bb4416dd6ee92beed78a5483790234d7dd1fcdcf0d",
+      "exit": 0,
+      "summary": [
+        "10 render/static checks passed"
+      ]
+    },
+    {
+      "name": "build",
+      "outputSha256": "bb5ffafc393c3dbdec5c51e23eca3615e6450263c8d23b950e27655abe07093a",
+      "exit": 0,
+      "summary": [
+        "dist/multiverse-lab/one-world/index.html 355244 bytes"
+      ]
+    },
+    {
+      "name": "portable",
+      "outputSha256": "4fa691292528c32f6a17124ec0df0a5532ed3b2af4a8935e94553b49916850d9",
+      "exit": 0,
+      "summary": [
+        "Portable build byte-identical; replay tests pass"
+      ]
+    },
+    {
+      "name": "browser",
+      "outputSha256": "ce75763f07fa0f6dcfe9df41f28a5ded04ad334cdd50b2b5afb2b72bd810ec5e",
+      "exit": 0,
+      "summary": [
+        "dist/multiverse-lab/one-world/index.html 355244 bytes",
+        "12 browser checks passed"
+      ]
+    }
+  ]
+}

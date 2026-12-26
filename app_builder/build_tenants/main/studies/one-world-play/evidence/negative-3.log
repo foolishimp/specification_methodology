@@ -1,0 +1,24 @@
+✖ actual static Builder answer is accepted without invented confirmation (79.213083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.709458
+
+✖ failing tests:
+
+test at studies/one-world-play/static.test.mjs:4:1
+✖ actual static Builder answer is accepted without invented confirmation (79.213083ms)
+  Error: Answer did not match this visit
+      at refresh (file:///private<staged-tenant>/studies/one-world-play/model.mjs:52:67)
+      at refreshAll (file:///private<staged-tenant>/studies/one-world-play/model.mjs:55:75)
+      at replaceExercise (file:///private<staged-tenant>/studies/one-world-play/model.mjs:86:100)
+      at Object.builder (file:///private<staged-tenant>/studies/one-world-play/model.mjs:88:23)
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/static.test.mjs:5:26)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)

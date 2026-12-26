@@ -1,0 +1,80 @@
+--- returned/code/simulation/continuous/simulation/index.ts
++++ candidate/code/simulation/continuous/simulation/index.ts
+@@ -73,6 +73,11 @@
+  add('desk',get('recorded')?.at,3)
+  add(pr.supplied+'.in',p.pins.find(pin=>pin.id===pr.bindings[pr.needs[pr.supplied]])!.at,10)
+  add(pr.derived+'.in',p.deliver===null?undefined:get('desk')&&get('desk')!.at+p.deliver,11)
++ // Admissions are a distinct phase after all same-minute receipts. Stable
++ // task order preserves the recorded receipt order, including supplied-first ties.
++ for(const receipt of h.events.filter(e=>e.kind==='receipt')){
++  if(pr.policy.mode==='wait'||receipt.at<=p.cutoff)add('admit-'+receipt.role,receipt.at,15)
++ }
+  if(pr.policy.mode==='seal')add('seal',p.cutoff,20)
+  add('close',p.cutoff,21)
+  if(get('close')?.state==='waiting'&&!get('ready')){
+@@ -94,7 +99,9 @@
+  }else if(id===pr.supplied+'.in'||id===pr.derived+'.in'){
+   const supplied=id===pr.supplied+'.in',role=supplied?pr.supplied:pr.derived
+   append(h,id,at,supplied?at:get('desk').effective,supplied?[pr.bindings[pr.needs[role]]]:['desk'],{role})
+-  if(pr.policy.mode==='wait'||at<=p.cutoff)append(h,'admit-'+role,at,at,[id,p.rule],{role})
++ }else if(id==='admit-'+pr.supplied||id==='admit-'+pr.derived){
++  const role=id.slice('admit-'.length)
++  append(h,id,at,at,[role+'.in',p.rule],{role})
+  }else if(id==='seal'){
+   append(h,id,at,at,['run',p.calendar.id,...inboxState(pr,h.events,at).receipts.map(e=>e.id)],{scope:pr.scope})
+  }else if(id==='close'||id==='ready'){
+--- returned/code/simulation/continuous/platform/index.ts
++++ candidate/code/simulation/continuous/platform/index.ts
+@@ -47,6 +47,10 @@
+     requireThat(minute(e.at)&&minute(e.effective)&&e.at>=at&&e.at<=h.through)
+     requireThat(['kind','actor','source','clock'].every(k=>text(e[k]))&&text(h.clocks?.[e.clock]))
+     requireThat(list(e.causes)&&unique(e.causes)&&e.causes.every((id:string)=>seen.has(id)&&seen.get(id)!.at<=e.at))
++    for(const id of e.causes){
++      const parent=seen.get(id)!
++      requireThat(!parent.clock||parent.clock===e.clock||h.clocks[parent.clock]==='utc-minute'&&h.clocks[e.clock]==='utc-minute')
++    }
+     requireThat(list(e.visible)&&unique(e.visible)&&e.visible.every((r:string)=>h.roles.includes(r)))
+     for(const k of ['call','role','scope','rule','state','target'])if(e[k]!==undefined)requireThat(text(e[k]))
+     if(e.roles!==undefined)requireThat(list(e.roles)&&unique(e.roles)&&e.roles.every(text))
+@@ -65,10 +69,10 @@
+   requireThat(p.supplied!==p.derived&&same(p.roles,h.roles)&&same(p.calendar,h.calendar)&&same(p.clocks,h.clocks))
+   requireThat(Object.values(h.clocks).every(x=>x==='utc-minute'))
+   const cutoff=cutoffMinute(h.calendar.day,h.calendar.zone,h.calendar.deadline)
+-  requireThat(list(p.pins)&&p.pins.every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))
++  requireThat(list(p.pins)&&p.pins.filter((pin:Data)=>pin.at<=h.through).every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))
+   const inputs=new Map<string,Data>(h.inputs.map((x:Data)=>[x.id,x]))
+   requireThat(inputs.has(h.rule)&&inputs.has(h.calendar.id)&&inputs.get('run')?.type==='run')
+-  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>inputs.has(p.args[r])))
++  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>p.pins.some((pin:Data)=>pin.id===p.args[r])))
+   const events=new Map<string,Data>()
+   const receipts=new Map<string,Data>(), admissions=new Map<string,Data>()
+   let sealed=false, consumed=false
+@@ -104,7 +108,7 @@
+       requireThat(e.at>=cutoff&&(policy.mode!=='seal'||sealed&&e.at===cutoff))
+       const required:string[]=policy.required
+       const all=required.every(r=>admissions.has(r))
+-      const pairs=[...receipts.values()].filter(x=>required.includes(x.role)&&admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])
++      const pairs=[...receipts.values()].filter(x=>admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])
+       causes=[h.rule,...pairs,policy.mode==='seal'?'seal':'run']
+       if(e.kind==='consume'){
+         requireThat(!consumed&&all&&same(e.roles,required));consumed=true
+@@ -174,7 +178,7 @@
+       return {event:e.id,from:c.node,type:'owner',to:c.owner,actor:c.actor}
+     })
+     if(record&&ids.has('start')) answer.relations.push(...h.protocol.links.map((l:Data)=>({event:'start',...clone(l)})))
+-    if(record)answer.path=['start','calculated','recorded','desk','R.in']
++    if(record&&ids.has('start'))answer.path=['start','calculated','recorded','desk',h.protocol.derived+'.in']
+   }
+   if(record){
+     const cited=new Set(selected.flatMap(e=>e.causes))
+--- returned/code/simulation/continuous/analysis/index.ts
++++ candidate/code/simulation/continuous/analysis/index.ts
+@@ -53,7 +53,7 @@
+       ||!integer(q.known)||!integer(q.effective)||!(integer(q.position)||q.position==='latest'))fail('run coordinates')
+     const c=value.confirmed
+     if(!object(c)||!integer(c.through)||typeof c.complete!=='boolean'||q.known>c.through
+-      ||q.effective>c.through||(q.position!=='latest'&&q.position!==c.through))fail('confirmation')
++      ||(q.position!=='latest'&&q.position!==c.through))fail('confirmation')
+     if(!Array.isArray(value.facts))fail('facts required')
+     for(const f of value.facts) {
+       if(!object(f)||!['id','kind','actor','source'].every(k=>typeof f[k]==='string'&&f[k])

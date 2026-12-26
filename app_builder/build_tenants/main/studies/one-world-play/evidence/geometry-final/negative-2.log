@@ -1,0 +1,48 @@
+✔ separate process reads match local answers and late replies cannot move a detached visit (228.815709ms)
+✔ process grant replacement rejects delayed disclosure and allows a fresh local read (235.81925ms)
+✖ isolated projection thread receives only an authorised answer and rejects late generation (175.396667ms)
+✖ paused dual layout rejects a real late worker result before and after fresh regrant (198.83275ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 923.750958
+
+✖ failing tests:
+
+test at studies/one-world-play/process.test.mjs:27:1
+✖ isolated projection thread receives only an authorised answer and rejects late generation (175.396667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/process.test.mjs:34:69)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at studies/one-world-play/process.test.mjs:37:1
+✖ paused dual layout rejects a real late worker result before and after fresh regrant (198.83275ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/process.test.mjs:44:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

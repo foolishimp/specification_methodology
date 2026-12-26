@@ -1,0 +1,27 @@
+[
+  {
+    "name": "unmodified-headless",
+    "command": [
+      "node",
+      "parallel/check.mjs",
+      "headless"
+    ],
+    "start": "2026-12-26T18:24:41.028869+00:00",
+    "seconds": 2.260287046432495,
+    "exit": 0
+  },
+  {
+    "name": "unmodified-private",
+    "command": [
+      "node",
+      "--test",
+      "tests/continuous-models.test.ts",
+      "tests/continuous-simulation.test.ts",
+      "tests/continuous-platform.test.ts",
+      "tests/continuous-analysis.test.ts"
+    ],
+    "start": "2026-12-26T18:24:43.289189+00:00",
+    "seconds": 1.0714688301086426,
+    "exit": 0
+  }
+]

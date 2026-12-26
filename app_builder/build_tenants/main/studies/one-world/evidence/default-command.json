@@ -1,0 +1,22 @@
+{
+  "command": [
+    "node",
+    "studies/one-world/check.mjs"
+  ],
+  "cwd": "app_builder/build_tenants/main",
+  "exit": 0,
+  "private": {
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "runnerDurationMs": 1016.418417
+  },
+  "proof": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "runnerDurationMs": 6474.287708
+  },
+  "observedBeforeFreeze": "2026-12-26T18:41:31.406842+00:00",
+  "timingLimit": "Durations reported by Node test runners, not separately measured command wall time"
+}

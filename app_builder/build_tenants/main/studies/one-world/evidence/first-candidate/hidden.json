@@ -1,0 +1,206 @@
+{
+  "success": {
+    "answer": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "P.in",
+          "kind": "receipt",
+          "at": 1311,
+          "effective": 1311,
+          "source": "pnl@3",
+          "actor": "Controller",
+          "clock": "inbox",
+          "known": 1311,
+          "causes": [],
+          "role": "P"
+        }
+      ],
+      "calendar": {
+        "id": "NY@1",
+        "day": "2026-03-06",
+        "zone": "America/New_York",
+        "deadline": "2026-03-06T17:00-05:00",
+        "readerZone": "Australia/Sydney"
+      },
+      "relations": [
+        {
+          "event": "P.in",
+          "from": "D@1",
+          "type": "owner",
+          "to": "controller@1",
+          "actor": "Controller"
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  "withheld": {
+    "answer": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "P.in",
+          "kind": "receipt",
+          "at": 1311,
+          "effective": 1311,
+          "source": "pnl@3",
+          "actor": "Controller",
+          "clock": "inbox",
+          "known": 1311,
+          "causes": [],
+          "role": "P"
+        }
+      ],
+      "calendar": {
+        "id": "NY@1",
+        "day": "2026-03-06",
+        "zone": "America/New_York",
+        "deadline": "2026-03-06T17:00-05:00",
+        "readerZone": "Australia/Sydney"
+      },
+      "relations": [
+        {
+          "event": "P.in",
+          "from": "D@1",
+          "type": "owner",
+          "to": "controller@1",
+          "actor": "Controller"
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/wait@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  "blocked": {
+    "answer": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "facts": [
+        {
+          "id": "P.in",
+          "kind": "receipt",
+          "at": 1311,
+          "effective": 1311,
+          "source": "pnl@3",
+          "actor": "Controller",
+          "clock": "inbox",
+          "known": 1311,
+          "causes": [],
+          "role": "P"
+        }
+      ],
+      "calendar": {
+        "id": "NY@1",
+        "day": "2026-03-06",
+        "zone": "America/New_York",
+        "deadline": "2026-03-06T17:00-05:00",
+        "readerZone": "Australia/Sydney"
+      },
+      "relations": [
+        {
+          "event": "P.in",
+          "from": "D@1",
+          "type": "owner",
+          "to": "controller@1",
+          "actor": "Controller"
+        }
+      ]
+    },
+    "diagnosis": {
+      "question": {
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1",
+        "branch": "main",
+        "role": "observer",
+        "position": 1360,
+        "known": 1360,
+        "effective": 1360
+      },
+      "confirmed": {
+        "through": 1360,
+        "complete": true
+      },
+      "state": "unresolved",
+      "evidence": [],
+      "durations": null,
+      "mechanism": []
+    }
+  },
+  "ownerStates": [
+    "ready",
+    "waiting",
+    "blocked"
+  ],
+  "noHiddenCounts": true
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "studies/one-world/compare-kit.mjs"
+  ],
+  "result": "pass",
+  "seed": 4242,
+  "existingTrialRulePairs": 17,
+  "exactExtraRawHistories": 6,
+  "exactKnowledgeWindows": 28,
+  "source": "comparator.log contains actual compared answers and assertion-complete summary"
+}

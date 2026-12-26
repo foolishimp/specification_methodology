@@ -1,0 +1,71 @@
+✔ opening shows only the controller at the close (59.28725ms)
+✖ split and pin keep independent time, focus and camera (60.324042ms)
+✔ all standard trials and policies traverse actual permitted positions (177.439292ms)
+✔ record evidence distinguishes earlier start from faster delivery (13.3885ms)
+✔ hidden worlds have identical observer projections including text and geometry (1.859333ms)
+✔ camera and responsibility change presentation while preserving permitted evidence (6.584291ms)
+✔ producer refinement and Back recover initiating focus, selection and camera (6.341292ms)
+✔ saved layout reopens paused, empty of grants and evidence; fresh open is explicit (2.30075ms)
+✔ delayed answers after projection, trial, permission and ABA changes apply no field (2.238125ms)
+✔ crossed reply and repeated reply are rejected before any visible mutation (0.589667ms)
+✔ failed refresh retains confirmation and marks freshness unknown (1.80325ms)
+✔ lost notice cannot preserve a latest freshness claim after the lease (0.617084ms)
+✔ detached projection cannot apply an old generation or crossed question (1.502375ms)
+✖ subject and time pins are selective and Back stays local (2.380583ms)
+✔ Builder exercise and return preserve the other visit and original trial (1.825834ms)
+✔ prediction precedes wider read; no cost or unsupported intervention is invented (4.088209ms)
+✔ continuous cursor positions include empty and pre-start prefixes without future disclosure (219.563ms)
+✔ a split gives its copied focus a new pane-local target before any Back (1.213208ms)
+✔ isolated projection freshness is part of the binding, even without another owner event (1.8945ms)
+✔ reopened projection session rejects identical old pane bytes after a fresh grant (1.128916ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 18
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.2715
+
+✖ failing tests:
+
+test at studies/one-world-play/play.test.mjs:8:1
+✖ split and pin keep independent time, focus and camera (60.324042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1352 !== 1320
+  
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/play.test.mjs:10:26)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1352,
+    expected: 1320,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at studies/one-world-play/play.test.mjs:82:1
+✖ subject and time pins are selective and Back stays local (2.380583ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'run-56/hard@1'
+      at TestContext.<anonymous> (file:///private<staged-tenant>/studies/one-world-play/play.test.mjs:83:152)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'run-56/hard@1',
+    expected: 'run-56/hard@1',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

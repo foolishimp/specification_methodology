@@ -1,0 +1,35 @@
+--- returned/code/simulation/continuous/platform/index.ts
++++ candidate/code/simulation/continuous/platform/index.ts
+@@ -47,6 +47,10 @@
+     requireThat(minute(e.at)&&minute(e.effective)&&e.at>=at&&e.at<=h.through)
+     requireThat(['kind','actor','source','clock'].every(k=>text(e[k]))&&text(h.clocks?.[e.clock]))
+     requireThat(list(e.causes)&&unique(e.causes)&&e.causes.every((id:string)=>seen.has(id)&&seen.get(id)!.at<=e.at))
++    for(const id of e.causes){
++      const parent=seen.get(id)!
++      requireThat(!parent.clock||parent.clock===e.clock||h.clocks[parent.clock]==='utc-minute'&&h.clocks[e.clock]==='utc-minute')
++    }
+     requireThat(list(e.visible)&&unique(e.visible)&&e.visible.every((r:string)=>h.roles.includes(r)))
+     for(const k of ['call','role','scope','rule','state','target'])if(e[k]!==undefined)requireThat(text(e[k]))
+     if(e.roles!==undefined)requireThat(list(e.roles)&&unique(e.roles)&&e.roles.every(text))
+@@ -65,10 +69,10 @@
+   requireThat(p.supplied!==p.derived&&same(p.roles,h.roles)&&same(p.calendar,h.calendar)&&same(p.clocks,h.clocks))
+   requireThat(Object.values(h.clocks).every(x=>x==='utc-minute'))
+   const cutoff=cutoffMinute(h.calendar.day,h.calendar.zone,h.calendar.deadline)
+-  requireThat(list(p.pins)&&p.pins.every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))
++  requireThat(list(p.pins)&&p.pins.filter((pin:Data)=>pin.at<=h.through).every((pin:Data)=>h.inputs.some((x:Data)=>same(x,pin))))
+   const inputs=new Map<string,Data>(h.inputs.map((x:Data)=>[x.id,x]))
+   requireThat(inputs.has(h.rule)&&inputs.has(h.calendar.id)&&inputs.get('run')?.type==='run')
+-  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>inputs.has(p.args[r])))
++  requireThat(list(p.argumentOrder)&&unique(p.argumentOrder)&&p.argumentOrder.every((r:string)=>p.pins.some((pin:Data)=>pin.id===p.args[r])))
+   const events=new Map<string,Data>()
+   const receipts=new Map<string,Data>(), admissions=new Map<string,Data>()
+   let sealed=false, consumed=false
+@@ -104,7 +108,7 @@
+       requireThat(e.at>=cutoff&&(policy.mode!=='seal'||sealed&&e.at===cutoff))
+       const required:string[]=policy.required
+       const all=required.every(r=>admissions.has(r))
+-      const pairs=[...receipts.values()].filter(x=>required.includes(x.role)&&admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])
++      const pairs=[...receipts.values()].filter(x=>admissions.has(x.role)).flatMap(x=>[x.id,admissions.get(x.role)!.id])
+       causes=[h.rule,...pairs,policy.mode==='seal'?'seal':'run']
+       if(e.kind==='consume'){
+         requireThat(!consumed&&all&&same(e.roles,required));consumed=true

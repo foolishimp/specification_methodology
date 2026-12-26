@@ -1,0 +1,89 @@
+{
+  "format": "multiverse.one-world-supplement-construction/1",
+  "role": "sole integration Writer",
+  "authority": "Coordinator scoped corrective assignment; supplemental sibling only",
+  "product": "urn:stdo:product-definition:stdo-app-builder",
+  "basis": "stdo://releases/v3.3.5/",
+  "methodManifest": "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4",
+  "basisVerified": true,
+  "rootBaseline": "b87ba2489f1564ec991900dd1ecba6979cf6306d",
+  "rootBaselineLimit": "Provided control identity; no Git operation performed",
+  "reviewResultSha256": "0713d59b54a0bec39a808d8fff2b8cc3114f73c8e24a2f9bc9d50ad3395c57fb",
+  "reviewExpectationsSha256": "665b89185759a3b451f5ea16e8a5b06d8cace2130d6da9de33b271d6422d474b",
+  "subjectBoundAt": "2026-12-26T18:58:01.057080+00:00",
+  "designWrittenAt": "2026-12-26T18:59:02.088726+00:00",
+  "redEvidenceWrittenAt": "2026-12-26T18:59:14.969700+00:00",
+  "timingBasis": "Actual filesystem creation timestamps; work before subject binding is not timed",
+  "beforeRawSha256": "bceb4cab5af045ad02fc17de5079a84117cef5d3d41f439f7d848dd326d28b83",
+  "beforeRedaction": "Only main tenant absolute prefix replaced with <main-tenant>",
+  "beforeResult": "1 test file failed to load absent consumer; not a behavioral failure of frozen adapters",
+  "initialPass": {
+    "reviewedSubject": "0d65fbea14bf5c6a993d32e0d164fa8c5e49e5c4c85bb2580d77595dbd290ab0",
+    "runs": [
+      {
+        "name": "unchanged-headless",
+        "command": [
+          "node",
+          "studies/one-world/check.mjs"
+        ],
+        "start": "2026-12-26T19:00:18.907Z",
+        "seconds": 4.5710995830000005,
+        "exit": 0,
+        "logSha256": "0caf6faa76ec39a3e9a53ed71db7e43458d6c83856eeed89ba4880477541fcf1"
+      },
+      {
+        "name": "supplement",
+        "command": [
+          "node",
+          "--test",
+          "studies/one-world-verification/supplement.test.mjs"
+        ],
+        "start": "2026-12-26T19:00:23.489Z",
+        "seconds": 0.708562833,
+        "exit": 0,
+        "logSha256": "67f47a2253c4dc36f07a32fb3d46c194fdeda9998fcf13ef6888b8eaf6d0e70a"
+      }
+    ],
+    "subjectUnchanged": true
+  },
+  "retainedFinal": {
+    "reviewedSubject": "0d65fbea14bf5c6a993d32e0d164fa8c5e49e5c4c85bb2580d77595dbd290ab0",
+    "runs": [
+      {
+        "name": "unchanged-headless",
+        "command": [
+          "node",
+          "studies/one-world/check.mjs"
+        ],
+        "start": "2026-12-26T19:02:51.941Z",
+        "seconds": 4.6101870840000005,
+        "exit": 0,
+        "logSha256": "fc57dfd8730f9bb7cd234d5c9e139d8fb93169822ffd9bb7f059cab53c7f8748"
+      },
+      {
+        "name": "supplement",
+        "command": [
+          "node",
+          "--test",
+          "studies/one-world-verification/supplement.test.mjs"
+        ],
+        "start": "2026-12-26T19:02:56.563Z",
+        "seconds": 0.7301025419999996,
+        "exit": 0,
+        "logSha256": "5b295f68f2383e2561d07f9172889ce86af238e0820586927bc93b90eeecc081"
+      }
+    ],
+    "subjectUnchanged": true
+  },
+  "node": "v24.7.0",
+  "counts": {
+    "privateTests": 72,
+    "originalIntegrationTests": 20,
+    "supplementalTests": 4,
+    "singleAdapterControls": 8,
+    "independentSubstituteComparisons": 33,
+    "transferReads": 16,
+    "explanationCases": 4
+  },
+  "retainedLogLimit": "final.txt records the completed consumer/tests. Freeze-verification code was added to check.mjs afterward and is exercised by the final frozen rerun. First-pass verbose output discarded; its run metadata retained."
+}

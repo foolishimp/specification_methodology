@@ -1,0 +1,261 @@
+{
+  "record": "T-035-part-one-headless-checkpoint-writer-20261227",
+  "recordedAt": "2026-12-27T05:43:12+10:30",
+  "role": "Separately assigned direct documentation and evidence Writer",
+  "consumer": [
+    "Jim",
+    "Executive"
+  ],
+  "admission": {
+    "mechanism": "Existing delegated PART ONE assignment from the coordinator acting for Jim",
+    "decision": "Proceed within the named documentation and evidence territory",
+    "instruction": "Only write build_tenants/main/studies/one-world-review/ under app_builder and append one dated receipt in existing backlog T-035.",
+    "carrier": ".ai-workspace/tickets/backlog/T-035-prove-one-world-without-a-screen.md",
+    "changeIntent": "Preserve exact review evidence and record the qualified headless checkpoint",
+    "changeClass": "Documentation and evidence preservation",
+    "reEntry": "T-035 proof_surface and closure_law",
+    "targetTruth": "Durable evidence with exact subjects, independent authorship and qualified continuation",
+    "supersededTruth": "None",
+    "closure": "Copies and hashes agree, links resolve, mandated names/reference checks reported, receipt remains in backlog, changes freeze on handoff",
+    "nonClosure": [
+      "Evidence mismatch",
+      "Unresolved attribution",
+      "Unreported reference issue",
+      "Out-of-scope effect"
+    ],
+    "effort": "High for evidence custody and reconciliation",
+    "effortVerification": "Host effort configuration not independently observed"
+  },
+  "ownerQuotation": "im going to bed, work through each one, i will review in the morning do not block",
+  "attribution": "The T-029 assignment wording came from the coordinator operating the helper. Its original receipt is unchanged.",
+  "basis": {
+    "definition": "stdo_app_builder.json",
+    "definitionId": "urn:stdo:product-definition:stdo-app-builder",
+    "method": "stdo://releases/v3.3.5/",
+    "manifestSha256": "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4",
+    "status": {
+      "installed": true,
+      "valid": true,
+      "failures": []
+    },
+    "baseline": "b87ba2489f1564ec991900dd1ecba6979cf6306d",
+    "baselineCheck": "git rev-parse HEAD matched",
+    "board": "9bcbc0579c1a6df4e4d5a002d3801530eeedce70e9cab8cbb9fb7a1af9a18204",
+    "boardCheck": "Agrees across supplied operator inventory, original inputs and four recorded receipt bases. No private board read or helper operation."
+  },
+  "workflow": {
+    "skill": "Installed STDO Work 3.3.5 and its coordinated handoff control intake",
+    "sourceOwners": [
+      "ACTIVATION admission and closed result reuse",
+      "TICKETS execution and verification authority, recorded judgments and condition-based closure",
+      "EVALUATION acceptance and landing, closure and release"
+    ],
+    "context": {
+      "publicManifestSha256": "82d49686c5e23fff06de23c04fef695cd55c1ada292e41d7f4864c71378b7d24",
+      "index": "stdo-sdlc-workflow",
+      "purpose": "sdlc-workflow/1",
+      "indexSha256": "697f173f345c70b5c570b9e1b9f3792b7b8dbf7842a4967106c630ba3c940b9c",
+      "querySha256": "9f263cd90572eb3bfdde4d8b1342849272a462f4153fad546925522bc0747bd6",
+      "bindExit": 0,
+      "selectExit": 3,
+      "status": "incomplete",
+      "covered": false,
+      "reason": "Explicit Product adoption of the optional SDLC default was not established. Owning source applies. No assessed context or new adoption claimed."
+    }
+  },
+  "access": {
+    "mechanism": "Named-path local reads under the supplied handoff",
+    "limit": "Tools expose wider capabilities. This record claims no OS-enforced information boundary.",
+    "privateInputs": "Only the explicitly listed public evidence projection and operator records",
+    "excluded": "Private CLI logs, private returns, active Play study and other sessions"
+  },
+  "subjects": {
+    "original": {
+      "files": 207,
+      "manifest": "../one-world-verification/subject.json",
+      "sha256": "0d65fbea14bf5c6a993d32e0d164fa8c5e49e5c4c85bb2580d77595dbd290ab0"
+    },
+    "combined": {
+      "files": 218,
+      "manifest": "combined-manifest.json",
+      "sha256": "4635d9b6517770c1fc66b4d61f478fc981706cfde492491990a9d1a299cbd0a2"
+    },
+    "writerVerification": "All hashes and exact file membership checked before and after local checks"
+  },
+  "qa": {
+    "copies": "qa-public.json and review-public.json are byte-identical to their supplied public originals",
+    "decodedResultAndExpectationsHashes": "All four match",
+    "auditProbeCounts": {
+      "original": 11,
+      "recheck": 1
+    },
+    "disposition": "Coordinator records REVISE on the initial subject, then PASS on the combined subject with N1, N2, F3 and F4 qualifications preserved in README. No new Writer assessment."
+  },
+  "inventoryProjection": {
+    "file": "operator-inventory.json",
+    "operation": "Retain every top-level inventory value except the active play key. JSON formatting reproduced locally.",
+    "lanes": 6,
+    "headlessActivations": 5,
+    "privateReturnsRead": false
+  },
+  "verification": {
+    "runtime": "Node v24.7.0",
+    "supplemental": {
+      "command": "node studies/one-world-verification/check.mjs",
+      "start": "2026-12-26T19:12:12.624Z",
+      "exit": 0,
+      "privatePass": 72,
+      "integrationPass": 20,
+      "supplementPass": 4,
+      "totalPass": 96,
+      "fail": 0,
+      "subjectUnchanged": true,
+      "supplementUnchanged": true
+    },
+    "operator": {
+      "command": "node studies/one-world-review/operator-check.mjs",
+      "exit": 0,
+      "gridCases": 108,
+      "gridComparisons": 1296,
+      "windowCases": 108,
+      "windowComparisons": 3240,
+      "errors": 0,
+      "source": "Portable reproduction of the supplied operator grid and window matrices using public staging and cleanup",
+      "scope": "Exact public-kit comparison. No new counterfeit controls or independent semantic review.",
+      "originalScriptSha256": {
+        "grid.mjs": "e2b915c3a9fa8412a902333a27cbac574ce3b02b144a97eed4be40f4b09fb4ee",
+        "window.mjs": "811a1be5a4bc5764624342a3976cea18de9b1213d1cb1ca1823c06f6713141b9"
+      }
+    },
+    "custody": {
+      "subjectFileHashes": 218,
+      "exactMembership": true,
+      "rawByteCopies": 11,
+      "embeddedQaHashes": 4,
+      "fourReceiptCrossChecks": 4,
+      "inventoryProjectionEqual": true,
+      "relativeLinksChecked": 21,
+      "brokenLinks": 0,
+      "privateEvidencePathLeaks": 0
+    },
+    "names": {
+      "command": "stdo record-names --definition stdo_app_builder.json --write",
+      "exit": 0,
+      "output": "stdo_app_builder.names.json is current",
+      "requiredNameIndexOutput": null
+    },
+    "references": {
+      "command": "stdo check-references --definition stdo_app_builder.json",
+      "exit": 0,
+      "filesChecked": 342,
+      "breaches": 0,
+      "notes": 222,
+      "filesWithNotes": 71,
+      "destinationsNotChecked": 22,
+      "limit": "The manager checks the definition-located surfaces. This study and the new ticket receipt also received separate relative-link checks. Advisory notes occur outside this writing territory and were left unchanged."
+    }
+  },
+  "preservation": {
+    "assessedStudyEdits": 0,
+    "builds": 0,
+    "browserRuns": 0,
+    "desktopActions": 0,
+    "networkActions": 0,
+    "gitMutations": 0,
+    "ticketLaneMoves": 0,
+    "t036Edits": 0,
+    "morningHandoffWrites": 0,
+    "productSemanticsChanged": false,
+    "originalInductionAndDefaultAppChanged": false
+  },
+  "ticketReceipt": {
+    "path": ".ai-workspace/tickets/backlog/T-035-prove-one-world-without-a-screen.md",
+    "beforeSha256": "04138f72d1312491386c76523fca4ba95714beee0f5d62da6e13d44dc54b2066",
+    "afterSha256": "4d3e00a567b1f595282efab5d1edd25aa6b3e9bcfe014a1b95a0ba22ed21d280",
+    "delta": "One appended dated receipt and conventional updated_at only",
+    "status": "backlog"
+  },
+  "evidenceFiles": {
+    "README.md": {
+      "bytes": 10258,
+      "sha256": "5397c97a2a613f6ec1b1acf01f1ac29e340b660effe38fe09751c643fcbec37c"
+    },
+    "assessment-probes.json": {
+      "bytes": 2630,
+      "sha256": "002ebb2638277681472e879e050cfb83630bd8636b4fb1191b26f007319f166f"
+    },
+    "clean-check.txt": {
+      "bytes": 261,
+      "sha256": "34c1bfd2ee70abe4e35bea8485ef537b797793ee924815bd306dc0e796ccff33"
+    },
+    "combined-manifest.json": {
+      "bytes": 25861,
+      "sha256": "4635d9b6517770c1fc66b4d61f478fc981706cfde492491990a9d1a299cbd0a2"
+    },
+    "combined.txt": {
+      "bytes": 30242,
+      "sha256": "5198e2d2451949f565653d714972f3f614a3d0fbed0b95871813cca47d4740ed"
+    },
+    "grid-after.txt": {
+      "bytes": 52,
+      "sha256": "ad37b20360b4afee5af0b000c9f6a0f9a23a03969ee60254c492e090c6b74627"
+    },
+    "headless-ready.json": {
+      "bytes": 722,
+      "sha256": "b323e8ae93382d3bcd61960e583862b4d0bbf56780e90bfbfb8fdcce4ebf5a8f"
+    },
+    "operator-check.mjs": {
+      "bytes": 2611,
+      "sha256": "189539f35f8a2294416b774580b56f7aab5c08dec95c4ee8a2c383abe7c6a7ed"
+    },
+    "operator-check.txt": {
+      "bytes": 117,
+      "sha256": "481594a701b7d58807550dab5c183608aa1d066cb186a7df708d64c6ed061196"
+    },
+    "operator-inventory.json": {
+      "bytes": 13308,
+      "sha256": "f686cbf8ee6ff2ba6cc4c65609d38e21746d3b4097acbb22d9f8f13fb9e47df4"
+    },
+    "ordered.txt": {
+      "bytes": 363,
+      "sha256": "3089c66532fe72d831f8d265d0afe0ecb6c6b89ba3cf24522ff3cd3e0b50c8d5"
+    },
+    "platform-host.txt": {
+      "bytes": 1455,
+      "sha256": "d3199d4c0e2262f267e1204c8d182639c325682e442fff4dc1c01cd5e5740e62"
+    },
+    "qa-public.json": {
+      "bytes": 14240,
+      "sha256": "2dce9fd4ead13c2a8b4e21990d29994fe946637c206285d02ef5311d4110c43f"
+    },
+    "review-public.json": {
+      "bytes": 11910,
+      "sha256": "2664e8cbcf751daf75a455598d91052e1d0c972eec859e82051111d54118623d"
+    },
+    "window-after.txt": {
+      "bytes": 52,
+      "sha256": "ac16773ec8a0735e10938abdab81fa85fa09117cc6d39e7a1331f72d29984676"
+    }
+  },
+  "continuation": "Freeze this Writer result at return. Operator alone owns the separate named-path Git checkpoint. Separate activation owns final Play evidence, T-036 and the morning handoff.",
+  "invalidators": "Any intervention in assessed candidate or tests invalidates reuse. Material basis, input, manifest or evidence changes require affected-claim re-entry.",
+  "ownPaths": [
+    "build_tenants/main/studies/one-world-review/README.md",
+    "build_tenants/main/studies/one-world-review/assessment-probes.json",
+    "build_tenants/main/studies/one-world-review/attestation.json",
+    "build_tenants/main/studies/one-world-review/clean-check.txt",
+    "build_tenants/main/studies/one-world-review/combined-manifest.json",
+    "build_tenants/main/studies/one-world-review/combined.txt",
+    "build_tenants/main/studies/one-world-review/grid-after.txt",
+    "build_tenants/main/studies/one-world-review/headless-ready.json",
+    "build_tenants/main/studies/one-world-review/operator-check.mjs",
+    "build_tenants/main/studies/one-world-review/operator-check.txt",
+    "build_tenants/main/studies/one-world-review/operator-inventory.json",
+    "build_tenants/main/studies/one-world-review/ordered.txt",
+    "build_tenants/main/studies/one-world-review/platform-host.txt",
+    "build_tenants/main/studies/one-world-review/qa-public.json",
+    "build_tenants/main/studies/one-world-review/review-public.json",
+    "build_tenants/main/studies/one-world-review/window-after.txt",
+    ".ai-workspace/tickets/backlog/T-035-prove-one-world-without-a-screen.md"
+  ]
+}
