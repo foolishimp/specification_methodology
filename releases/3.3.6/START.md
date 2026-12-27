@@ -44,6 +44,13 @@ inside the installed prefix for both routes, review and resumption.
 
 ## What the software default does
 
+For a governed assignment the issuer selects one decision and sends
+its verified packet once. Use the installed [issuer procedure](#issue-a-governed-step)
+on entry, return and restart. For a direct task with no separate issuer,
+the same checks apply under an existing admitted assignment. Keep
+unavailable decisions on hold. Ordinary native work outside this starter
+continues under that project’s own selection.
+
 The example already selects the standard configuration. Start with the
 outcome. The Executive coordinates dependencies and decisions. A Worker
 gets one task and the sources and checks it needs. Builder has a separate
@@ -140,3 +147,54 @@ python3.13 -IB "$rc/products/stdo_skills/scripts/manage_skills.py" verify \
 
 A missing or mismatched receipt means you have not verified that installation.
 Check the definition, prefix and previous receipts before changing anything.
+
+## Issue a governed step
+
+The operator runs this read-only check in its own process, with private
+custody of its admitted record. The JSON request on standard input
+comes from the current step. Do not accept the authority record from
+that request. The operator owns authentication, active-grant lookup,
+authorisation of any effect, isolation and durable recording.
+
+```sh
+"$rc/bin/stdo-delivery" --definition "$PWD/stdo_trial.json" \
+  --issuer-record "$operator_record" < "$request"
+```
+
+The issuer record is an object. Bind `work`, the full resolved definition
+path as `project`, `profile` equal to `SDLC_DEFAULTS+EXECUTIVE_BASELINE`
+only when admitted, `state` equal to `admitted` and the boolean
+`experiment`. Pin `definition`, `method` (manifest), `selection`
+(the admitted local basis page), `authority` and `admission` to their
+respective SHA-256 digests. Each named `inputs` item is an object with
+a verified project-relative `path` and `sha256`. The operator validates the
+meaning and applicability of its evidence before invoking the check.
+An issuer record proves nothing about its own authenticity.
+
+- Set `step` to `coordinate`, `construct` or `control` and `budget` to
+  the available frame bytes after reserving space for all other inputs.
+  Send `{"action":"issue","role":"worker"}` for a construction assignment.
+  The corresponding roles for coordination and controls are `executive`
+  and `builder`. Include the returned packet with the work, evidence,
+  limits, grant and return route. For `use` send the same role with
+  `action` equal to `use` and the retained `receipt`. Recheck immediately
+  before acting. The receipt establishes matching material, never proof
+  of comprehension. A changed step needs its own issuance.
+- For a completed experiment the issuer binds `baseline`, `requirement`,
+  `induction`, `revision`, `assessment` and `observation` in `inputs`.
+  It verifies the independent assessment, records its `assessment` value,
+  the `assessed` revision digest and the authorised `consumer`. With
+  `step` and `action` equal to `choose` the consumer supplies `revision`,
+  `choice` (`try`, `keep` or `decline`) and `next_question`. A permitted
+  Writer retains the returned decision and digest on the work record.
+- For `resume` or `revert` bind a current grant, the earlier
+  `decision_sha256` from the trusted record and, for a new trial, the
+  actual `selected` file in `inputs`. Send the action and retained
+  `decision`. Verify the returned source at use. Only a matching
+  `trial_copy_only` result supports a separately authorised Writer
+  making a new copy. Preserve the original. A rollback restores a copy
+  from the retained baseline. Neither branch grants release or adoption.
+
+A hold exits with status 2. The issuer supplies no context on refusal.
+The check performs no file changes or dispatch. Native clients outside
+that issuing process remain subject to their own tool permissions.

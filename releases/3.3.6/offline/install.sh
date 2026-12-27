@@ -30,6 +30,8 @@ for f in assets/stdo-{skills,purpose-context}-v3.3.6.zip; do
     python3.13 -IB -m zipfile -e "$f" "$dst/products"
 done
 cp scripts/project.py "$dst/bin/setup-project"
+cp scripts/delivery.py "$dst/bin/stdo-delivery"
+chmod 755 "$dst/bin/stdo-delivery"
 cat > "$dst/bin/stdo" <<'WRAPPER'
 #!/bin/bash
 set -eu
