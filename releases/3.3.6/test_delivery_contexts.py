@@ -63,6 +63,13 @@ class Delivery(unittest.TestCase):
             for role in ROLES:
                 self.assertIn("--role " + role, work)
             self.assertIn("--prototype", work)
+            for entry in [work, (skills / "stdo-review/SKILL.md").read_text()]:
+                self.assertIn(READER.as_uri(), entry)
+                self.assertIn("only `frame --role builder`", entry)
+                self.assertIn("Derived Reviewer frame", entry)
+                self.assertIn("Independent assessment", entry)
+                self.assertIn("--held-common", entry)
+                self.assertIn("--context-budget", entry)
             self.assertIn("frame --role executive",
                           (skills / "stdo-executive/references/EXECUTIVE.md").read_text())
 

@@ -190,6 +190,23 @@ def prepared(args):
         body += '\nFor this exact Skills package installation and purpose selection, use [Getting Started](../../' + bundle + '/GETTING_STARTED.md). Frozen native setup instructions retain their original release scope; the current guide locates the independently selected Products.\n'
         body += '\nFor ticketed work or resumption, bind the current ticket or sufficient admitted carrier and actual source/evidence under the selected native TICKETS and ACTIVATION laws. Construct only the next decision context, preserve its declared acquisition bounds, and reconcile invalidated support or unknown effects before dependent work. Record facts/results through the permitted native return route; only the granted Writer updates work state. Private context, a summary or an index is no rival authority and resets no completed work.\n'
         body += '\nUse the [host and role guide](../../' + bundle + '/GETTING_STARTED.md#how-to-use-stdo). Direct Skills use the native coding agent. The standalone Builder is optional and holds live model dispatch.\n'
+        if name in ('stdo-work', 'stdo-review') and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
+            reader = (Path(method['native_root']) / 'scripts/read_basis.py').as_uri()
+            body += (
+                '\nFor the admitted software starter, select by the current decision. '
+                'Read one initial context through the [verified reader](' + reader + ') with `--definition` and `--stdo`. '
+                'Checking the recorded inputs, result or authority of a transition uses only `frame --role builder`, '
+                'even when inspecting a Worker return. A new implementation uses Worker. '
+                'Coordination or recovery of an outcome across assignments uses Executive. '
+                'For independent assessment start with the governing requirement, then '
+                '`read --member standards/EXECUTIVE_BASELINE.md --heading "Derived Reviewer frame"` '
+                'and `read --member standards/EVALUATION.md --heading "Independent assessment"`. '
+                'Keep the reviewed author’s context separate. '
+                'For work from an experiment include `--prototype` in the selected frame call. '
+                'A Reviewer reads only the applicable cycle and review owners directly. '
+                'Use `--context-budget` to limit delivered frame bytes. '
+                'Send `--held-common` with `common.sha256` only when those verified lines remain applicable and in hand.\n'
+            )
         if name == 'stdo-work' and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
             reader = (Path(method['native_root']) / 'scripts/read_basis.py').as_uri()
             body += '\nAfter intake, follow the Product selection. For the new software default use the [verified reader](' + reader + ') with `frame --role worker` for construction, `frame --role executive` for coordination or `frame --role builder` for control decisions. Supply `--stdo` and `--definition`. Include `--prototype` on first use for work from an experiment or a trial revision. Extend a still valid held role with `--prototype --reuse` and the retained `role_sha256` only if needed later. Use `--section-budget` for a declared section byte limit. Keep ordinary work direct and preserve existing alternatives.\n'
