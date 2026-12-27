@@ -1,0 +1,227 @@
+{
+  "baseline": "play-6f94fb0420d5fde3",
+  "sources": {
+    "candidate/selection.ts": "8cc7c3c7a1901264823bb90780515554dfee557473274e64aa46a657363e3bf7",
+    "visits.mjs": "0309e16b364bf63bf465d092b93bc99d491aca45c96395bc71e250f11de4efa5",
+    "session.mjs": "6d3970e4b4053b849ad8e75194d55502aa2bbaf79183ce653d01e18a423f1a61"
+  },
+  "counts": {
+    "preserved": 5,
+    "corrected": 32,
+    "unavailable": 30
+  },
+  "library": {
+    "models": 7,
+    "items": 40,
+    "links": 54
+  },
+  "simulations": 1,
+  "commands": [],
+  "reads": [
+    {
+      "role": "record",
+      "at": 1320,
+      "answer": "ced4ed3c453b9ba64f61be0de5f7a89e80b43814fdb7e0347fa1647678a1ad62",
+      "outcomes": {
+        "P.in": "corrected",
+        "admit-P": "corrected",
+        "start": "preserved",
+        "seal": "corrected",
+        "close": "corrected"
+      }
+    },
+    {
+      "role": "record",
+      "at": 1321,
+      "answer": "d0db8bc2d0968fefdd80fc638aee82ea17809afb616e07d2ee1328a49fd32feb",
+      "outcomes": {
+        "P.in": "corrected",
+        "admit-P": "corrected",
+        "start": "preserved",
+        "seal": "corrected",
+        "close": "corrected",
+        "calculated": "corrected"
+      }
+    },
+    {
+      "role": "record",
+      "at": 1328,
+      "answer": "43a07a7c4b2aa3497741e9b52a736586d28ce7f72ca5105cdfa0ecd17923df05",
+      "outcomes": {
+        "P.in": "corrected",
+        "admit-P": "corrected",
+        "start": "preserved",
+        "seal": "corrected",
+        "close": "corrected",
+        "calculated": "corrected",
+        "recorded": "corrected",
+        "desk": "corrected"
+      }
+    },
+    {
+      "role": "record",
+      "at": 1352,
+      "answer": "23d906b70202fac225ae1652fe8dabdc7a15478a4320aefffe10c00a95aa84ea",
+      "outcomes": {
+        "P.in": "corrected",
+        "admit-P": "corrected",
+        "start": "preserved",
+        "seal": "corrected",
+        "close": "corrected",
+        "calculated": "corrected",
+        "recorded": "corrected",
+        "desk": "corrected",
+        "R.in": "corrected"
+      }
+    },
+    {
+      "role": "record",
+      "at": 1360,
+      "answer": "601e95d8980173dcafd1d0e37580427b29e0c126670bea098177b5260b693065",
+      "outcomes": {
+        "P.in": "corrected",
+        "admit-P": "corrected",
+        "start": "preserved",
+        "seal": "corrected",
+        "close": "corrected",
+        "calculated": "corrected",
+        "recorded": "corrected",
+        "desk": "corrected",
+        "R.in": "corrected"
+      }
+    },
+    {
+      "role": "controller",
+      "at": 1320,
+      "answer": "2719b44ac2073f51aa3928cb293cec596db5cf0c365e283f5c3879abdc46d5a0",
+      "outcomes": {
+        "P.in": "unavailable",
+        "admit-P": "unavailable",
+        "seal": "unavailable",
+        "close": "unavailable"
+      }
+    },
+    {
+      "role": "controller",
+      "at": 1321,
+      "answer": "95d5f4bed55b8bdf50754448e9c2980b6210636cc952c7075614c6ed919c2a95",
+      "outcomes": {
+        "P.in": "unavailable",
+        "admit-P": "unavailable",
+        "seal": "unavailable",
+        "close": "unavailable"
+      }
+    },
+    {
+      "role": "controller",
+      "at": 1328,
+      "answer": "95bb80a3a903a021ed081c1ac0de9582131e6cbe4e66f43fa4a9e522bbceb2e5",
+      "outcomes": {
+        "P.in": "unavailable",
+        "admit-P": "unavailable",
+        "seal": "unavailable",
+        "close": "unavailable"
+      }
+    },
+    {
+      "role": "controller",
+      "at": 1352,
+      "answer": "0081022def4068f14b0b262474f6a2a96900f41604437716f32d2be6493b5dd2",
+      "outcomes": {
+        "P.in": "unavailable",
+        "admit-P": "unavailable",
+        "seal": "unavailable",
+        "close": "unavailable",
+        "R.in": "unavailable"
+      }
+    },
+    {
+      "role": "controller",
+      "at": 1360,
+      "answer": "562dcde61a4276926cc090de1c39e0f04f616919ae5d2915a3d852ad300a8beb",
+      "outcomes": {
+        "P.in": "unavailable",
+        "admit-P": "unavailable",
+        "seal": "unavailable",
+        "close": "unavailable",
+        "R.in": "unavailable"
+      }
+    },
+    {
+      "role": "desk",
+      "at": 1320,
+      "answer": "c507711311db7887a4aaeef469d1d95285155ef3e148c460d0700bcac12deea6",
+      "outcomes": {}
+    },
+    {
+      "role": "desk",
+      "at": 1321,
+      "answer": "8c85afbced6ab294355fba8b87d59a8497c5cbeca76bc09fcbba327ad17a25bf",
+      "outcomes": {}
+    },
+    {
+      "role": "desk",
+      "at": 1328,
+      "answer": "803713555429396a28be519b791c5c4e8bfc740ae04a2a8d4c68ce9f4283e200",
+      "outcomes": {
+        "desk": "unavailable"
+      }
+    },
+    {
+      "role": "desk",
+      "at": 1352,
+      "answer": "6a66c117b47b809bcc6ea7070660cc5b86ce9ebbbdf159bf1efb7e65b75c358c",
+      "outcomes": {
+        "desk": "unavailable"
+      }
+    },
+    {
+      "role": "desk",
+      "at": 1360,
+      "answer": "d4714bc8118476d6eca0c07705aca3b0d63bcb9f7d0d65fba5bcd1f015cb66c2",
+      "outcomes": {
+        "desk": "unavailable"
+      }
+    },
+    {
+      "role": "observer",
+      "at": 1320,
+      "answer": "74f0eab10388568f6429338ee5202daf2fe9fc6ce70a4029951eb7c5eee3be2a",
+      "outcomes": {
+        "P.in": "unavailable"
+      }
+    },
+    {
+      "role": "observer",
+      "at": 1321,
+      "answer": "9b1030459cd2dac745ec238fb9308fc758129a595b1960672112177fc45db4f5",
+      "outcomes": {
+        "P.in": "unavailable"
+      }
+    },
+    {
+      "role": "observer",
+      "at": 1328,
+      "answer": "02d36d9083838627ea36e7e8ba30dce96cc14bb9fae985207c8c2b560c8ea708",
+      "outcomes": {
+        "P.in": "unavailable"
+      }
+    },
+    {
+      "role": "observer",
+      "at": 1352,
+      "answer": "43dbe644c1f9a908efaa5de3cc1e9921ce56cb8ad3c4a7a7502b8005edfa70f9",
+      "outcomes": {
+        "P.in": "unavailable"
+      }
+    },
+    {
+      "role": "observer",
+      "at": 1360,
+      "answer": "244aa5ae314e6fa753595f97e0521e0b192501a5892716477dec8202774b7397",
+      "outcomes": {
+        "P.in": "unavailable"
+      }
+    }
+  ]
+}

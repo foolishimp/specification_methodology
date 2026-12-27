@@ -1,0 +1,86 @@
+// Only isolated headless contexts and the generated local document.
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+import {chromium} from 'playwright'
+import AxeBuilder from '@axe-core/playwright'
+import {buildPage} from './build.mjs'
+
+const url=pathToFileURL(await buildPage()).href
+const browser=await chromium.launch({headless:true})
+const button=(where,name)=>where.getByRole('button',{name,exact:true})
+const menu=(where,name)=>where.getByRole('combobox',{name,exact:true})
+const region=(page,name)=>page.getByRole('region',{name,exact:true})
+const errors=[]
+const checks=[]
+async function audit(page,step) {
+  await page.evaluate(()=>document.fonts.ready)
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)
+  assert.equal(overflow,false,step+' fits')
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()
+  assert.deepEqual(result.violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target)]),[],step)
+  checks.push(step)
+}
+try {
+  for (const [width,colorScheme] of [[1280,'light'],[390,'dark']]) {
+    const context=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce',colorScheme})
+    await context.route(/^https?:/,route=>{errors.push(route.request().url());return route.abort()})
+    const page=await context.newPage()
+    page.setDefaultTimeout(3500)
+    page.on('pageerror',e=>errors.push(e.message))
+    await page.goto(url)
+    await page.getByRole('heading',{name:'Choose a project'}).waitFor()
+    assert.equal(await page.getByText(/predict|P&L received|close decision/i).count(),0)
+    await audit(page,width+' projects')
+    await button(page,'G7 trade').click()
+    await button(page,'Run simulation').waitFor()
+    assert.equal(await page.getByText('P&L received',{exact:true}).count(),0)
+    await audit(page,width+' before run')
+    await button(page,'Run simulation').press('Enter')
+    const a=region(page,'View A')
+    await a.getByRole('heading',{name:'Close decision'}).waitFor()
+    await a.getByText('Risk missing at close').waitFor()
+    await button(a,'P&L received').click()
+    await a.getByText(/No producer is available/).waitFor()
+    assert.equal(await button(a,'Follow producer').count(),0)
+    await a.getByText('Producer link',{exact:true}).waitFor()
+    await button(a,'Valuation begins').press('Enter')
+    await button(page,'Split view').click()
+    const b=region(page,'View B')
+    await menu(b,'Read as').selectOption('controller')
+    await menu(b,'New York time').selectOption('1320')
+    assert.equal(await button(b,'Risk received').count(),0)
+    assert.equal(await button(a,'Risk received').count(),1)
+    await audit(page,width+' split')
+    await button(a,'Follow producer').press('Enter')
+    await a.getByRole('heading',{name:'Risk result'}).waitFor()
+    await button(a,'producer · Valuation').click()
+    await button(a,'part · Calculation').click()
+    await a.getByRole('heading',{name:'Calculation'}).waitFor()
+    await audit(page,width+' system detail')
+    for(let n=0;n<3;n++) await button(a,'Back').press('Enter')
+    assert.equal(await button(a,'Follow producer').evaluate(el=>el===document.activeElement),true)
+    assert.equal(await button(a,'Valuation begins').getAttribute('aria-pressed'),'true')
+    assert.equal(await menu(b,'New York time').inputValue(),'1320')
+    await button(page,'Close View B').click()
+    await button(page,'Split view').click()
+    assert.equal(await menu(b,'Read as').inputValue(),'record')
+    await button(page,'Projects').click()
+    await button(page,'The build chain').click()
+    await page.getByRole('searchbox').fill('session brief')
+    await button(page,'A session brief').click()
+    await button(a,'checks · Required reading').click()
+    await button(a,'tested by · Check each reply').press('Enter')
+    await a.getByRole('heading',{name:'Check each reply'}).waitFor()
+    assert.equal(await menu(a,'New York time').count(),0)
+    await audit(page,width+' catalogue')
+    await button(a,'Back').click()
+    assert.equal(await button(a,'tested by · Check each reply').evaluate(el=>el===document.activeElement),true)
+    const theme=button(page,'Dark mode')
+    const before=await theme.getAttribute('aria-pressed')
+    await theme.click()
+    assert.notEqual(await theme.getAttribute('aria-pressed'),before)
+    await context.close()
+  }
+  assert.deepEqual(errors,[])
+  console.log('Offline journeys passed',checks)
+} finally { await browser.close() }
