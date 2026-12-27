@@ -27,7 +27,7 @@ The owning sections for the default flow, recording before return, criteria and 
 
 Read first, in bytes, each with what it decides:
 
-- [SDLC_DEFAULTS, Selected default flow](../SDLC_DEFAULTS.md#selected-default-flow): 2638; which step of the flow comes next.
+- [SDLC_DEFAULTS, Selected default flow](../SDLC_DEFAULTS.md#selected-default-flow): 1883; which step of the flow comes next.
 - [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716, within Work reference, context and continuation; what to record before return, and where.
 - [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1215; which criteria count, and what still counts as failure.
 - [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2437; what a test may expect.
@@ -90,7 +90,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 177728; read first 19844; bound outside the routes 34264.
+Bytes: routes 176973; read first 19089; bound outside the routes 34264.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

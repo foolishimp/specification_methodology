@@ -234,6 +234,19 @@ unchanged status observation (ACTIVATION, Roles and delegation; ACTIVATION, Clos
 First resolve the accepted Project Reference-Frame Basis's default-flow
 selection. When it selects `standards/SDLC_DEFAULTS.md`, acquire that exact
 projection and its material deciding owners; check its identity and freshness.
+
+For the new software default use [delivery contexts](../../../standards/SDLC_DEFAULTS.md#delivery-contexts)
+in that selection. At assignment and return bind the next decision to
+`Executive context` for coordination, `Worker context` for construction
+or `Builder context` for transition controls. Acquire only the needed
+sections with the verified [basis reader](PRODUCT_BASIS.md). Follow
+`From a proof of concept to the next experiment` on prototype work.
+Use the reader’s `frame` operation with `--role executive`, `--role worker`
+or `--role builder`. Include `--prototype` when the decision concerns
+the experiment cycle. It returns the selected guidance and the governing
+frame or control sections. Follow further material owners as needed.
+For independent assessment use the separate review frame. Preserve
+older and alternative configurations and the limits on execution.
 Keep incremental QA, a bounded repair verification and a named acceptance or
 release assessment as separate claims. If an older selected cut has no such
 projection, use its actual owning clauses, acquired as this section states; the skill supplies no adoption

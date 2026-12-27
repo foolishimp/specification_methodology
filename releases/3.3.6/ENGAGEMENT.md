@@ -2,7 +2,11 @@
 
 **Start in the project with Codex or Claude.** Give the agent a named
 outcome, the files or ticket it may work on, a completion check and any
-decisions you reserve. Choose the role for the work. Builder is optional.
+decisions you reserve. The new software default provides three
+contexts. Use the Executive for delivery, the Worker for the assigned
+change and Builder for transition controls. The standalone application is
+separate. Route prototypes through the selected experiment cycle.
+Respect the project's actual frame and grant.
 
 | What you want | Codex | Claude Code | What you get |
 |---|---|---|---|

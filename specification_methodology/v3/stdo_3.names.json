@@ -67,15 +67,17 @@
       "1a765b6edc808345 compact-source-acquisition",
       "5f78aeb465fbea52 coordinated-skill-handoff",
       "6059cceaaa5e8d4e host-binding",
-      "5f78aeb465fbea52 receive"
+      "5f78aeb465fbea52 receive",
+      "238234379ab9ab13 review-flow-from-the-selected-basis"
     ],
     "build_tenants/common/plugins/spec/references/GETTING_STARTED.md": [
       "f9782d2805cf8e8d coordinate-work-and-review",
       "7fe1f3cd57a8b83c existing-stdo-governed-project",
+      "5c33d290877d2582 how-to-use-stdo",
       "e8f33c82ec5f5046 new-project",
       "2aa1f69eba8bdfcd prerequisites",
       "5642624cefe16402 read-the-installed-documentation",
-      "5f521076698d35ee the-operating-loop",
+      "4a000aa1b3a2ac02 the-operating-loop",
       "6059cceaaa5e8d4e use-the-selected-native-skills",
       "cb8309f41de8b519 using-stdo",
       "1171b95ac59fd2d6 verify-the-hosts-plugin-copy"
@@ -116,7 +118,7 @@
     "build_tenants/common/plugins/spec/skills/stdo-work/SKILL.md": [
       "5d697532551b938b choose-the-entry",
       "7210a9ac715aec36 construct-and-prove",
-      "2f9bad965cad23b0 select-the-product-basis",
+      "43027c14d350d1e6 select-the-product-basis",
       "c5b2d0a99b8446ba start-with-your-own-control-intake"
     ],
     "build_tenants/common/standards/ACTIVATION.md": [
@@ -448,6 +450,7 @@
       "c039bcb219372dc7 documents",
       "d530eba03c5c95ee frame-index",
       "895e02bac5c0b673 library-and-installed-basis",
+      "e77b8150927c60e0 readme",
       "76eb73bbb7b0d6ed reference-frames",
       "c03d046c63c8431e routes",
       "40ffeca9cefe3cee terms"
@@ -490,13 +493,18 @@
       "e2b2ef538b632fad successor-baseline-conservation-stdo-up-015"
     ],
     "build_tenants/common/standards/SDLC_DEFAULTS.md": [
+      "608bd6cb92beb648 builder-context",
       "0f8804beeb558ae1 causal-triage",
+      "965e9534131b9887 delivery-contexts",
+      "e92f368e2598f994 executive-context",
+      "7d580ef4ae1e6709 from-a-proof-of-concept-to-the-next-experiment",
       "57bd16372b5d5f40 recording-before-return",
       "9e62df0799c6b880 resuming-work",
-      "610952fc052f805f selected-default-flow",
+      "cce25660186f9270 selected-default-flow",
       "80f3c864dc5b1f14 selection-and-binding",
       "b11203977c6d93ed verification-and-stopping",
-      "8a5135183044d0d4 work-reference-context-and-continuation"
+      "8a5135183044d0d4 work-reference-context-and-continuation",
+      "8b8d09657858ff77 worker-context"
     ],
     "build_tenants/common/standards/SPEC_METHOD.md": [
       "bae6afa8cf7fa8d0 ambiguity-governance-and-lifecycle",
@@ -609,7 +617,7 @@
     "build_tenants/common/standards/documentation/README.md": [
       "c7228d061f98dd57 historical-material",
       "259b6b51c4d46c3d optional-visual-documentation",
-      "571b6836446434ce read-and-use-stdo",
+      "f3f89780d9c5a539 read-and-use-stdo",
       "b4e40b3c77fe53d7 work-and-context"
     ],
     "build_tenants/common/standards/examples/DETERMINISTIC_CONTRACTS.md": [
@@ -628,7 +636,8 @@
     ],
     "build_tenants/common/standards/templates/README.md": [
       "596603220950d421 every-template-and-where-it-goes",
-      "83ce372597e441bc goals-intent-and-product"
+      "83ce372597e441bc goals-intent-and-product",
+      "f69d36712050ddd8 standards-templates"
     ],
     "development/TOOLS.md": [
       "f9284c6b0f0200ff current-development-tools"
@@ -744,6 +753,52 @@
       "16ace1013a0b310c adoptable-sdlc-defaults"
     ]
   },
+  "withdrawn": [
+    "CS-01",
+    "CS-02",
+    "CS-03",
+    "CS-04",
+    "CS-05",
+    "CS-06",
+    "CS-07",
+    "CS-08",
+    "CS-09",
+    "DOC-01",
+    "DOC-02",
+    "DOC-03",
+    "DOC-04",
+    "DOC-05",
+    "DOC-06",
+    "PR-01",
+    "PR-02",
+    "PR-03",
+    "PR-04",
+    "PR-05",
+    "QF-01",
+    "QF-02",
+    "QF-03",
+    "QF-04",
+    "QF-05",
+    "QF-06",
+    "QF-07",
+    "QF-08",
+    "QF-09",
+    "SDLC-01",
+    "SDLC-02",
+    "SDLC-03",
+    "SDLC-04",
+    "SDLC-05",
+    "SDLC-06",
+    "SDLC-07",
+    "SDLC-08",
+    "SDLC-09",
+    "SDLC-10",
+    "TOOL-01",
+    "TOOL-02",
+    "TOOL-03",
+    "TOOL-04",
+    "TOOL-05"
+  ],
   "pages": {
     "AGENTS.md": [
       "current-builder-and-tools",
@@ -858,7 +913,10 @@
       "work-carrier-and-context-continuity"
     ],
     "build_tenants/common/plugins/spec/references/GETTING_STARTED.md": [
+      "add-builder-when-you-need-recorded-controls",
+      "ask-an-executive-to-coordinate",
       "change-requirement-truth",
+      "check-project-startup",
       "choose-and-consume-task-context",
       "common-stops",
       "contents",
@@ -867,6 +925,7 @@
       "existing-stdo-governed-project",
       "find-the-first-changed-layer",
       "get-ready-to-work",
+      "how-to-use-stdo",
       "install-current-host-bindings",
       "iterate-requirements",
       "keep-the-ticket-and-context-in-step",
@@ -875,11 +934,13 @@
       "owning-references",
       "prerequisites",
       "read-the-installed-documentation",
+      "scenarios-to-avoid",
       "start-code-development-and-testing",
       "the-operating-loop",
       "use-the-selected-native-skills",
       "using-stdo",
-      "verify-the-hosts-plugin-copy"
+      "verify-the-hosts-plugin-copy",
+      "work-directly-with-the-native-coding-agent"
     ],
     "build_tenants/common/plugins/spec/references/HOST_BINDING.md": [
       "bind-the-actual-host",
@@ -1518,14 +1579,19 @@
       "two-commit-construction-and-one-publication-transaction"
     ],
     "build_tenants/common/standards/SDLC_DEFAULTS.md": [
+      "builder-context",
       "causal-triage",
+      "delivery-contexts",
+      "executive-context",
+      "from-a-proof-of-concept-to-the-next-experiment",
       "recording-before-return",
       "resuming-work",
       "sdlc-default-frame-guidance",
       "selected-default-flow",
       "selection-and-binding",
       "verification-and-stopping",
-      "work-reference-context-and-continuation"
+      "work-reference-context-and-continuation",
+      "worker-context"
     ],
     "build_tenants/common/standards/SPEC_METHOD.md": [
       "ambiguity-governance-and-lifecycle",
@@ -2187,15 +2253,6 @@
     "CO-7",
     "CO-8",
     "CO-9",
-    "CS-01",
-    "CS-02",
-    "CS-03",
-    "CS-04",
-    "CS-05",
-    "CS-06",
-    "CS-07",
-    "CS-08",
-    "CS-09",
     "DM-1",
     "DM-2",
     "DM-3",
@@ -2207,12 +2264,6 @@
     "DO-6",
     "DO-7",
     "DO-8",
-    "DOC-01",
-    "DOC-02",
-    "DOC-03",
-    "DOC-04",
-    "DOC-05",
-    "DOC-06",
     "DQ-1",
     "DQ-10",
     "DQ-11",
@@ -2664,20 +2715,6 @@
     "PQ-7",
     "PQ-8",
     "PQ-9",
-    "PR-01",
-    "PR-02",
-    "PR-03",
-    "PR-04",
-    "PR-05",
-    "QF-01",
-    "QF-02",
-    "QF-03",
-    "QF-04",
-    "QF-05",
-    "QF-06",
-    "QF-07",
-    "QF-08",
-    "QF-09",
     "REQ-PROJ-STARTER-001",
     "RF-001",
     "RF-002",
@@ -2710,16 +2747,6 @@
     "RQ-7",
     "RQ-8",
     "RQ-9",
-    "SDLC-01",
-    "SDLC-02",
-    "SDLC-03",
-    "SDLC-04",
-    "SDLC-05",
-    "SDLC-06",
-    "SDLC-07",
-    "SDLC-08",
-    "SDLC-09",
-    "SDLC-10",
     "SL-1",
     "SL-10",
     "SL-11",
@@ -2733,11 +2760,6 @@
     "SL-7",
     "SL-8",
     "SL-9",
-    "TOOL-01",
-    "TOOL-02",
-    "TOOL-03",
-    "TOOL-04",
-    "TOOL-05",
     "UA-1",
     "UA-2",
     "UA-3",

@@ -2,66 +2,140 @@
 
 This is a selectable projection of existing method law for ordinary software
 work. It connects the current work reference and bounded context to QA,
-diagnosis, re-entry, verification and durable continuation;
-the linked sections remain the single deciding owners. It adds no result,
-actor, workflow engine, permission or mandatory Executive configuration.
+diagnosis, re-entry, verification and durable continuation. The linked
+sections remain the single deciding owners. Each Product retains authority
+over configuration and effects.
 
 ## Selection and binding
 
-Select this guidance in the accepted Project Reference-Frame Basis, binding
-its exact source identity and the governing method cut. The
-[basis template](templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
-proposes it ready for adoption. An existing Product may select it through its
-own authorized basis change; merely installing or finding it selects nothing.
-Keep the Product's policy values, explicit gates and accepted alternatives.
-No numeric priority cutoff, review ratio or additional gate is supplied here.
+The [starter basis](templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
+preselects this flow and EXECUTIVE_BASELINE together for new software
+projects. Admit the completed basis against the exact Method cut.
+Installing software supplies no work grant. Existing projects retain
+their accepted configuration until an authorised change. Keep explicit
+alternatives, policy values and gates. No numeric threshold is implied.
 
-Bind the exact claim, affected subject and basis, existing grant, carrier,
-applicable obligations, actors and decision owner, evidence and stop conditions.
-Use a sufficient direct Writer where the accepted configuration permits one.
-Use coordination only for the material authority, dependency, capability or
-attention boundary that requires it; adopt the optional Executive profile
-separately. Sources: [ACTIVATION, The step](ACTIVATION.md#the-step),
+Bind the claim, subject, basis, grant, work record, obligations, actors,
+decision owner, evidence and stopping conditions. Use a direct Writer
+where sufficient. Coordinate across material authority, dependency,
+capability or attention boundaries. Follow the selected configuration.
+
+[ACTIVATION, The step](ACTIVATION.md#the-step),
 [TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution) and
 [EXECUTIVE_BASELINE, Engagement applicability](EXECUTIVE_BASELINE.md#engagement-applicability).
 
 ## Selected default flow
 
-1. **Recover the work reference and construct bounded context.** Start from
-   the exact admitted ticket, sprint entry or run contract. Bind its current
-   question, subject/basis, grant, result/evidence routes and surviving
-   obligations. Apply [work continuity](#work-reference-context-and-continuation)
-   below before relying on a summary or prior result. A new session alone
-   neither resets progress nor requires another ticket.
-2. **Construct and perform incremental QA.** Check the admitted step against
-   its requirement/design and the smallest adequate falsifier. State the
-   observed predicate, subject, oracle, coverage and residuals. A local pass
-   supports that bounded predicate; it supplies no unnamed Product acceptance,
-   qualification or release claim. Preserve selected gates and mandatory
-   conditions. Sources: [ASSURANCE](ASSURANCE.md),
-   [EVALUATION, Claims](EVALUATION.md#claims) and
-   [EVALUATION, Landing, closure and release](EVALUATION.md#landing-closure-and-release).
-3. **Triage a discrepancy before selecting a repair.** Use [Causal triage](#causal-triage)
-   and retain plausible unresolved causes. Repeated failure, escalating
-   repair cost or growing review context calls for bounded diagnosis of the
-   frame and capability; it authorizes neither another code patch nor an
-   upstream change. Source: [SPEC_METHOD intake](SPEC_METHOD.md#universal-intake-triage).
-4. **Re-enter at the owning layer.** Record the change intent/class, affected
-   Product boundary, first changed layer, downstream impact and whether release
-   scope changes. Reuse the admitted ticket, sprint entry or run intake when
-   it still covers the work. A changed requested outcome or territory needs
-   owner re-entry and admission before dependent effects. Select `stdo-ticket`
-   only when its durable-state need and effect grant hold; an unrelated finding
-   does not silently enlarge this work. Sources: [change classes](SPEC_METHOD.md#change-classes),
-   [TICKETS carrier selection](TICKETS.md#carrier-selection).
-5. **Repair, verify and dispose the bounded result.** Reconcile the affected
-   requirement, design, implementation, tests and displaced path; retain
-   unaffected valid support. Apply [Verification and stopping](#verification-and-stopping).
-   The authorized decision owner chooses `accept`, `local_repair`, `re_enter`
-   or `reject` under [ACTIVATION, Disposition](ACTIVATION.md#disposition). Preserve the
-   result and lawful next action through the named durable surface before
-   return. A new scope or missing authority returns to that owner before
-   continuation.
+1. **Recover the work.** Bind the admitted ticket, sprint or run, current
+   question, exact subject and basis, grant, evidence, obligations and return
+   route. [Reconcile current state](#work-reference-context-and-continuation)
+   before relying on a summary. Use the [selected context](#delivery-contexts).
+2. **Build and check.** For work from a prototype, apply
+   [the experiment cycle](#from-a-proof-of-concept-to-the-next-experiment).
+   For other work proceed directly. Derive the smallest adequate falsifier
+   from the requirement and design. Record the predicate, subject, oracle,
+   observations, coverage and gaps. Respect the selected gates.
+   See [ASSURANCE](ASSURANCE.md) and [claims](EVALUATION.md#claims).
+3. **Diagnose differences.** [Distinguish causes](#causal-triage) and keep
+   uncertainty explicit. Repeated failure, rising repair cost or growing
+   context calls for bounded diagnosis of the frame and capability before
+   another repair. See [intake](SPEC_METHOD.md#universal-intake-triage).
+4. **Return to the owner.** Record intent, [change class](SPEC_METHOD.md#change-classes),
+   Product boundary, first changed layer, downstream and release impact.
+   Reuse the [current record](TICKETS.md#carrier-selection) where sufficient.
+   Use `stdo-ticket` only for authorised durable work. New findings cannot
+   enlarge the grant. Obtain changed authority before dependent effects.
+5. **Verify and return.** Reconcile the affected requirement, design,
+   implementation, tests and displaced paths. Keep valid evidence.
+   [Check stopping conditions](#verification-and-stopping). The decision
+   owner chooses [disposition](ACTIVATION.md#disposition). Retain the
+   result, gaps and next authorised action or owner decision. Keep work
+   closure separate from [acceptance and release](EVALUATION.md#landing-closure-and-release).
+
+## Delivery contexts
+
+For a new governed software project the [starter basis](templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
+selects the Executive, Worker and Builder arrangement when admitted.
+Respect an existing selection or explicit alternative. On entry, handoff
+and restart read the assigned context and its material owners. Select
+[Executive](#executive-context), [Worker](#worker-context) or
+[Builder](#builder-context) by the actual assignment. Keep required
+independent [review](EXECUTIVE_BASELINE.md#derived-reviewer-frame)
+separate.
+Use [bounded context](ACTIVATION.md#context-construction-under-an-envelope).
+Reuse verified, still applicable sections by reference. Transfer the
+needed facts and unresolved effects, never the entire conversation by
+default. Measure the complete input against any declared limit. When a
+required fact cannot fit, split the decision or return the gap.
+
+## Executive context
+
+Coordinate an assigned outcome across work boundaries. Start with the
+mandate, delivery target, dependencies, available capabilities, open
+decisions and closed results. Select the next ready work. Give the Worker
+one bounded assignment. Keep independent work moving during review.
+After each return reconcile changes and holds against the same outcome.
+Delegate writes. Keep implementation detail with the Worker unless a
+decision depends on it. Use the [Executive frame](EXECUTIVE_BASELINE.md#derived-executive-frame).
+
+## Worker context
+
+Start with the assignment, exact inputs, governing requirement and design,
+permitted territory and effects, relevant pattern revisions, checks and
+return destination. A sufficient direct Writer can complete a bounded
+change. Return the changed subject, observations, failures, unresolved
+work and evidence. Request missing authority from its owner. Use the
+[Worker frame](EXECUTIVE_BASELINE.md#derived-worker-frame).
+Where independent review is required, give a separate eligible reviewer
+the exact frozen subject and [review frame](EXECUTIVE_BASELINE.md#derived-reviewer-frame).
+
+## Builder context
+
+For a governed transition supply only the selected graph and step,
+exact reviewed input identities, permission and isolation boundaries,
+current state, checks and evidence needed for that transition. Verify
+bindings at admission and use. Return the observed result, refusal or
+hold and its evidence. Reconcile any uncertain effect before retry.
+Keep domain choices and model reasoning outside the control decision.
+For graph execution use the selected [runtime](ODD.md#the-runtime-owns-continuation-and-re-entry)
+and [authority bindings](ODD.md#execution-authority-audit).
+A frame grants no execution. If the separately bound Builder is absent,
+hold Builder-dependent effects and continue authorised direct work.
+A direct check cannot claim enforcement by Builder.
+
+## From a proof of concept to the next experiment
+
+Apply this cycle by default when learning from an experiment, turning a
+prototype into governed software or trying a reviewed revision. Recover
+the current step on return. Ordinary changes need no preliminary experiment.
+
+1. **Proof of concept.** State the question, permitted effects, bound and
+   stopping observation. Preserve the baseline, exact inputs and trace,
+   including failures and interruptions. Compare with the requirement.
+   Separate behaviour to keep, defects to correct and open questions.
+   An answered question [ends the experiment](SPEC_METHOD.md#outcome-conservation).
+   Account for any [sprint debt](TICKETS.md#close-review).
+2. **Induct.** Identify a reusable computation. Try a permitted operation,
+   parameter or composition in the selected calculus. Keep domain decisions
+   with their owners. Test the closest fit against a distinguishing case.
+   Reject a mismatch, keep the counterexample and route any irreducible
+   gap to the pattern owner. Where adopted use [Prime](DESIGN_MODULE.md#prime-semantic-atoms-and-admitted-domain).
+3. **Formal version.** Under the construction grant, implement the
+   [bound computation](SPEC_METHOD.md#build-tenant-binding) separately.
+   Compare expanded and composed results, identity, order, time, effects,
+   permissions, failures and costs. Replay observations without repeating
+   effects. Explain intended corrections against the requirement. Obtain
+   the [assessment](EVALUATION.md#independent-assessment) the claim needs.
+4. **Promote into a PoC.** The authorised consumer may select the exact
+   assessed revision for a fresh copy, keep the old pin or decline. Record
+   the [decision](TICKETS.md#recorded-judgment-and-owner-ruling-continuity),
+   question, pins, evidence, counterexample and limits with the existing
+   work. A trial supplies no wider adoption, acceptance or release.
+5. **Next PoC.** Under valid authority for the next question, recover
+   that decision, check the pins again and compare on the same task.
+   Retain the original and support reversion. Withhold affected use on
+   drift or missing evidence. Preserve valid independent results. Reuse
+   the attempt's result under its contract. Never inherit an expired grant.
 
 ## Work reference, context and continuation
 

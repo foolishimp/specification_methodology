@@ -42,7 +42,44 @@ outcome, limits and reserved decisions. A direct role needs no Executive.
 See the [role guide](ENGAGEMENT.md)
 inside the installed prefix for both routes, review and resumption.
 
+## What the software default does
+
+The example already selects the standard configuration. Start with the
+outcome. The Executive coordinates dependencies and decisions. A Worker
+gets one task and the sources and checks it needs. Builder has a separate
+context for the inputs and evidence of a governed transition. The
+[standalone runtime](BUILDER.md) is separate. A small change can go
+straight to a Worker.
+
+You can inspect the Worker input from the example directory.
+
+```sh
+reader="$rc/store/releases/v3.3.6/plugins/spec/scripts/read_basis.py"
+python3.13 -IB "$reader" frame --role worker --stdo "$rc/bin/stdo" --definition stdo_trial.json
+```
+
+Substitute `executive` or `builder` for the assigned decision. Add
+`--prototype` for the experiment cycle. The result identifies the sources,
+sections and their byte count. The complete request also includes the
+assignment and its material evidence.
+
+Try a new copy of the greeting task with this request in either client.
+
+> I tried printing Hello with a capital H. Build the greeting from this
+> experiment using the requirement. Keep my original, show what changed
+> and give me the choice of which version to try next. Stay in this copy.
+
+Expect the Worker to keep the counterexample, derive the correction,
+verify the exact output and return the candidate for the next trial.
+A later session recovers your choice and checks the same revision.
+Neither a test pass nor an installation decides for you.
+
 ## Use your own project
+
+For a new project use the installed template at
+`standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md`. The
+software defaults are preselected. Admit the completed project basis
+or specify the alternative. Existing projects keep their choices.
 
 Use an existing Product Definition that already selects this exact Method,
 or establish it through an authorised adoption. An existing 3.3.5 installation

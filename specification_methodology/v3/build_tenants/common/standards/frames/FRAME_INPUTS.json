@@ -394,10 +394,10 @@
     {
       "first": "ticket-build",
       "second": "candidate-evaluate",
-      "first_alone": 43996,
+      "first_alone": 43241,
       "second_alone": 41040,
       "second_after_first": 21472,
-      "first_after_second": 24428
+      "first_after_second": 23673
     }
   ],
   "frames": [
@@ -848,7 +848,7 @@
       "id": "ticket-build",
       "path": "standards/frames/ticket-build.md",
       "bytes": 8755,
-      "sha256": "e2e75ff465904196235ae6ca28672a51882e94af0d4e263e4b06a749eac92e75",
+      "sha256": "cbc599980d7a70ef7f3aaac8fc3918e8612effd1efe38b80bf723364bfd2098f",
       "task": "For one admitted ticket: whether the change built under its contract meets each evaluation criterion on the exact basis, and which construction-availability value the work result returns.",
       "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, citing and checking pages, ticket status and lanes, work state, independent assessment and reuse.",
       "qualification": "not qualified in this form",
@@ -982,10 +982,10 @@
         }
       ],
       "size": {
-        "routes_bytes": 177728,
-        "read_first_bytes": 19844,
+        "routes_bytes": 176973,
+        "read_first_bytes": 19089,
         "binds_outside_routes_bytes": 34264,
-        "adopt_alone_bytes": 43996
+        "adopt_alone_bytes": 43241
       },
       "result": {
         "text": "a work result for independent evaluation, recorded before return on the durable result and evidence surface the admitted contract names: one construction-availability value, with the transition evidence `candidate_ready` needs; for each of the contract's `evaluation_criteria`, its core value with the predicate evaluated, or its standing as not performed; and the residuals",
@@ -1042,8 +1042,8 @@
           "anchor": "selected-default-flow",
           "acquire": "read_first",
           "variable": "which step of the flow comes next",
-          "section_sha256": "2f8a30ba7382795e15c433d8c0551e252cbec5067f9592ce07a50e42f85fb2f1",
-          "bytes": 2638
+          "section_sha256": "3792d2fa049414149396588319e62a7c86d5446577190b02b94adacd61a34261",
+          "bytes": 1883
         },
         {
           "owner": "standards/SDLC_DEFAULTS.md",

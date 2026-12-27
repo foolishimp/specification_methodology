@@ -21,7 +21,8 @@ work, or release authorities that own its decisions.
   Definition binds, and the installed release's manifest
 - REFERENCE_FRAME member identity: its entry in that manifest
 - adopted optional profile or project-defined configuration:
-  `<identity or explicit none>`
+  EXECUTIVE_BASELINE in the selected cut for new software work unless
+  the owner records another [configuration](#sdlc-default-selection)
 - source-acquisition and basis-verification route: `<exact route>`
 
 Availability does not establish adoption. Adoption does not activate a frame.
@@ -31,15 +32,17 @@ profiles retain their own meaning.
 
 ## SDLC Default Selection
 
-Proposed selection for an ordinary software Product: adopt
-SDLC_DEFAULTS, Selected default flow, the existing-law
-projection from the current work reference through bounded context,
-incremental QA, causal triage, owner/carrier re-entry, bounded verification and
-durable continuation. Completing and admitting this declaration selects that
-default unless the adopting authority records an explicit alternative in this section;
-an unadmitted template selects nothing. It requires no new Product-local
-workflow law and does not itself select the optional Executive configuration.
+For new governed software projects, completing and admitting this
+declaration selects SDLC_DEFAULTS, Selected default flow and Delivery
+contexts, with EXECUTIVE_BASELINE. Use the Executive for coordination,
+the Worker for implementation and the Builder context for deterministic
+controls. Enter From a proof of concept to the next experiment by default
+when the work involves a prototype. Keep routine work direct.
 
+- Builder binding and permitted operations: direct work only until an
+  authorised runtime and graph are bound. Hold any required missing control.
+- The owner can select an explicit alternative. Installation alone
+  confers no authority. Retain an existing project's admitted selection.
 - selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis of
   [Exact Method And Optional Profile Basis](#exact-method-and-optional-profile-basis), or `<separately admitted projection, by name; its digest in the
   admitting record>`;

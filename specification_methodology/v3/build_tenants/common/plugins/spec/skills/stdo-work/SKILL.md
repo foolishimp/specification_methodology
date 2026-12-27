@@ -50,6 +50,14 @@ verified selection; that selection grants no work or mutation authority.
 
 Resolve the accepted frame basis's default-flow selection through
 [the selected review flow](../../references/COORDINATED_HANDOFF.md#review-flow-from-the-selected-basis).
+For the new software default, read only the assigned
+[delivery context](../../../../standards/SDLC_DEFAULTS.md#delivery-contexts)
+and its governing sections after intake. Use [the basis reader](../../scripts/read_basis.py)
+with `frame --role worker` for construction, `frame --role executive` for
+coordination or `frame --role builder` for controls. Add `--prototype`
+when the decision concerns the experiment cycle. Route work from an
+experiment through [the prototype cycle](../../../../standards/SDLC_DEFAULTS.md#from-a-proof-of-concept-to-the-next-experiment)
+without waiting for the caller to name a process. Keep ordinary changes direct.
 Bind the present claim as incremental QA, bounded repair/work closure, or a
 named acceptance/qualification/release boundary. Follow its causal triage,
 owner re-entry and stopping route without importing newer law or inventing

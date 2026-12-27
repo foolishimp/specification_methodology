@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read only a named section from a manager-verified Product basis.
+"""Read named sections or one delivery frame from a manager-verified Product basis.
 
 This projection helper owns no admission, access policy, actor or dispatch.
 The caller must already be permitted to read its exact control/source routes.
@@ -262,10 +262,33 @@ def sections(text: str, requested):
     return result
 
 
+# The starter narrows acquisition. The Product still selects the basis,
+# the assignment and any additional material needed for this decision.
+FRAMES = {
+    "executive": ("EXECUTIVE_BASELINE", ["Derived Executive frame"]),
+    "worker": ("EXECUTIVE_BASELINE", ["Derived Worker frame"]),
+    "builder": ("ODD", ["The runtime owns continuation and re-entry", "Execution authority audit"]),
+}
+
+
+def selection(args):
+    if args.command == "read":
+        yield args.member, args.heading
+    elif args.command == "frame":
+        names = ["Delivery contexts", args.role.capitalize() + " context"]
+        if args.prototype:
+            names.append("From a proof of concept to the next experiment")
+        yield "standards/SDLC_DEFAULTS.md", names
+        owner, headings = FRAMES[args.role]
+        yield "standards/" + owner + ".md", headings
+
+
 def run(args):
     root, manifest, result = verified(args)
-    if args.command == "read":
-        member = args.member
+    is_frame = args.command == "frame"
+    if is_frame:
+        result.update(role=args.role, prototype=args.prototype, members=[], section_bytes=0)
+    for member, requested in selection(args):
         path = PurePosixPath(member)
         if (not re.fullmatch(r"standards/[A-Za-z0-9_./-]+\.md", member)
                 or path.as_posix() != member or any(p in {".", ".."} for p in path.parts)):
@@ -289,8 +312,9 @@ def run(args):
         if digest(raw) != entries[0].get("sha256"):
             raise Refusal("member_digest_mismatch")
         text = raw.decode("utf-8")
-        result.update({"member_uri": uri, "member_sha256": digest(raw)})
-        if args.list_headings:
+        part = {} if is_frame else result
+        part.update({"member_uri": uri, "member_sha256": digest(raw)})
+        if not is_frame and args.list_headings:
             parsed = headings(text)
             counts = {}
             for _, _, name in parsed:
@@ -298,10 +322,18 @@ def run(args):
             result["headings"] = [{"heading": name, "level": level, "first_line": line + 1,
                                    "unique": counts[name] == 1} for line, level, name in parsed]
         else:
-            result["sections"] = sections(text, args.heading)
+            part["sections"] = sections(text, requested)
+            if is_frame:
+                result["members"].append(part)
+                result["section_bytes"] += sum(len(s["text"].encode()) for s in part["sections"])
         # The entire file was hashed locally; only the requested projection is returned.
         if selected.read_bytes() != raw:
             raise Refusal("member_changed")
+    if is_frame:
+        for part in result["members"]:
+            member = part["member_uri"].removeprefix(result["basis_uri"])
+            if digest((root / member).read_bytes()) != part["member_sha256"]:
+                raise Refusal("member_changed")
     if digest(Path(result["definition"]).read_bytes()) != result["definition_sha256"]:
         raise Refusal("definition_changed")
     return result
@@ -310,12 +342,16 @@ def run(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "read"):
+    for name in ("check", "read", "frame"):
         sub = commands.add_parser(name)
         sub.add_argument("--stdo", required=True, help="explicit existing manager executable")
         sub.add_argument("--store", help="explicit selected store; omit only when its default is bound")
         sub.add_argument("--definition", required=True)
         sub.add_argument("--timeout", type=float, default=30)
+        if name == "frame":
+            sub.add_argument("--role", choices=tuple(FRAMES), required=True)
+            sub.add_argument("--prototype", action="store_true",
+                             help="include the experiment cycle when material to the assignment")
         if name == "read":
             sub.add_argument("--member", required=True, help="manifest-relative standards/*.md route")
             selection = sub.add_mutually_exclusive_group(required=True)
