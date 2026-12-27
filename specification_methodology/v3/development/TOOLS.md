@@ -1,6 +1,6 @@
 # Current development tools
 
-[3.3.5 candidate startup](../../../stdo_skills/GETTING_STARTED.md#how-to-use-stdo) covers native Codex and Claude work, assigned coordination and optional Builder. Construction retains the published 3.3.3 Method.
+[STDO 3.3.6 startup](../../../stdo_skills/GETTING_STARTED.md#how-to-use-stdo) covers native Codex and Claude work, assigned coordination and optional Builder. Construction retains the published 3.3.3 Method.
 
 The current source arrangement has separate owners for the Method, Purpose Context
 and STDO Skills. See the repository

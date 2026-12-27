@@ -1,16 +1,27 @@
-# STDO 3.3.5
+# STDO 3.3.6
 
-[How to use STDO](stdo_skills/GETTING_STARTED.md#how-to-use-stdo) · [Install from source and release files](releases/3.3.5/RELEASE.md#install-from-a-published-download) · [Try the offline kit](releases/3.3.5/START.md) · [Migrate a project](releases/3.3.5/MIGRATION.md) · [Review scope](releases/3.3.5/RELEASE.md)
+[Download the release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology/v3.3.6) · [Install](releases/3.3.6/RELEASE.md#install-from-a-published-download) · [Try the greeting](releases/3.3.6/START.md#open-a-fresh-client-in-the-example-folder) · [Migrate a project](releases/3.3.6/MIGRATION.md)
 
-Open Codex or Claude Code in the project. Give it an outcome, a work
-boundary and a completion check. Use the native STDO Skills directly for a
-bounded task. Ask an Executive to coordinate when the task needs handoffs.
-The grant comes from the human. The role limits which actions it permits.
+Use [STDO Skills](stdo_skills/GETTING_STARTED.md#how-to-use-stdo) with
+Codex or Claude Code. For a bounded change, give the agent an outcome,
+a work boundary and a completion check. Use the [Executive](releases/3.3.6/ENGAGEMENT.md)
+when the work needs coordination or independent handoffs.
+The human grants permission. The assigned role limits which actions it permits.
 
-The optional [Builder preview](releases/3.3.5/BUILDER.md) adds recorded
-checks. Live model dispatch is disabled. Review the [five operating
-risks](releases/3.3.5/LIMITS.md) before relying on those controls.
+## Install the stable release
 
-For an official release, match the annotated Product tags and GitHub
-release record. For private evaluation, use the offline kit and its
-checksums. Existing projects keep their selected version until adoption.
+The offline runtime targets macOS arm64 and CPython 3.13. Download the
+seven release files into one folder. In a separate full Git checkout
+with tags, select the source identified by the Skills tag.
+
+```sh
+git checkout --detach stdo_skills/v3.3.6
+```
+
+Follow the [installation guide](releases/3.3.6/RELEASE.md#install-from-a-published-download)
+to verify the files, install into a new prefix and set up a disposable
+project. Existing projects keep their selected Method until adoption.
+
+The optional [Builder preview](releases/3.3.6/BUILDER.md) is separate.
+Live model dispatch is disabled. Review the [operating limits](releases/3.3.6/LIMITS.md)
+before relying on those controls.

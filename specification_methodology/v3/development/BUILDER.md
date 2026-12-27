@@ -1,6 +1,6 @@
 # Builder and tools
 
-[3.3.5 candidate startup](../../../stdo_skills/GETTING_STARTED.md#how-to-use-stdo) covers native Codex and Claude work, assigned coordination and optional Builder. Construction retains the published 3.3.3 Method.
+[STDO 3.3.6 startup](../../../stdo_skills/GETTING_STARTED.md#how-to-use-stdo) covers native Codex and Claude work, assigned coordination and optional Builder. Construction retains the published 3.3.3 Method.
 
 The [Product Definition](../stdo_3.json) binds the published predecessor
 Method used for construction. Resolve its exact basis every time. A release
