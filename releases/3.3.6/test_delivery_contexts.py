@@ -98,6 +98,23 @@ class Delivery(unittest.TestCase):
                                 text.index("--role"))
                 self.assertNotIn("implement even a one-line change with `frame", text)
 
+    def test_review_has_a_direct_route(self):
+        starter = PROJECT / "specification/REFERENCE_FRAME_BASIS.md"
+        for host in HOSTS:
+            root = PROJECT / host
+            for path in [starter, root / "skills/stdo-review/SKILL.md",
+                         root / "skills/stdo-work/SKILL.md",
+                         root / "skills/stdo-executive/references/EXECUTIVE.md",
+                         root / "stdo-skills/GETTING_STARTED.md"]:
+                with self.subTest(path=path):
+                    text = " ".join(path.read_text().replace("**", "").split())
+                    self.assertIn("Independent review is direct.", text)
+                    self.assertIn("Do not request or wait for a Reviewer packet.", text)
+                    self.assertIn("separate grant", text)
+                    self.assertIn("frozen subject", text)
+                    self.assertLess(text.index("Independent review is direct."),
+                                    text.index("Executive, Worker and Builder assignments only"))
+
     def test_role_content_and_restart(self):
         for role, owners in ROLES.items():
             for experiment in (False, True):

@@ -194,6 +194,11 @@ def prepared(args):
             reader = (Path(method['native_root']) / 'scripts/read_basis.py').as_uri()
             body = (
                 '\n**Before acting on an admitted software starter**, bind the grant, selection and admission record. '
+                '**Independent review is direct.** The issuer has no Reviewer role. '
+                'Do not request or wait for a Reviewer packet. An eligible Reviewer needs a '
+                'separate grant, governing sources and a frozen subject. Derive expectations '
+                'before examining it. Preserve required review holds.\n\n'
+                '**For Executive, Worker and Builder assignments only.** '
                 'Use the issued packet once. Have the operator recheck its receipt at use. '
                 'Hold for a missing or stale packet or failed check. Do not reread its frame. '
                 'Use the Worker packet for construction, Executive for coordination and Builder for transition checks. '

@@ -4,8 +4,13 @@ This disposable software project selects the installed Method bound in
 its Product Definition. Its default is SDLC_DEFAULTS, Selected default
 flow and Delivery contexts, with the EXECUTIVE_BASELINE configuration.
 
-Use the installed `bin/stdo-delivery` at issue and use of an assigned
-step. The issuer supplies the verified admission and selected decision.
+Independent review is direct. The issuer has no Reviewer role.
+Do not request or wait for a Reviewer packet. Give the eligible Reviewer
+a separate grant, governing sources and frozen subject. Derive independent
+expectations before examining the candidate. Keep required review holds.
+
+Use the installed `bin/stdo-delivery` for Executive, Worker and Builder
+assignments only, at issue and use of the step. The issuer supplies the verified admission and selected decision.
 Receive the verified packet once. A step with no admission, a missing
 receipt or an unrelated role stays on hold. A previously issued packet
 on this exact basis takes the place of rereading its unchanged sections.

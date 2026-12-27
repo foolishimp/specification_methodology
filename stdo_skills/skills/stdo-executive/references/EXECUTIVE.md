@@ -12,7 +12,12 @@ Resolve the user's outcome and proxy grant through native control intake.
 The role label alone grants nothing. Keep the work identity across turns.
 
 For the new software default, bind intake and basis selection.
-Use the issued packet once. Have the operator recheck its receipt at use.
+Independent review is direct. The issuer has no Reviewer role.
+Do not request or wait for a Reviewer packet. Give the eligible Reviewer
+a separate grant, governing sources and frozen subject. Derive independent
+expectations before examining the candidate. Keep required review holds.
+
+For Executive, Worker and Builder assignments only, use the issued packet once. Have the operator recheck its receipt at use.
 Hold for a missing or stale packet or failed check. Do not reread its frame.
 Only for separate inspection or a project using direct acquisition, use the
 native `scripts/read_basis.py frame --role executive` with the bound

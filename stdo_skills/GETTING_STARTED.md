@@ -14,7 +14,12 @@ time. The Executive coordinates, a Worker constructs and Builder checks
 transition inputs and evidence. Direct work stays available. The
 standalone Builder runtime is separate.
 
-Use the issued packet once. Have the operator recheck its receipt at use.
+Independent review is direct. The issuer has no Reviewer role.
+Do not request or wait for a Reviewer packet. Give the eligible Reviewer
+a separate grant, governing sources and frozen subject. Derive independent
+expectations before examining the candidate. Keep required review holds.
+
+For Executive, Worker and Builder assignments only, use the issued packet once. Have the operator recheck its receipt at use.
 Hold for a missing or stale packet or failed check. Do not reread its frame.
 Only for separate inspection or a project using direct acquisition, use the
 installed native `scripts/read_basis.py`

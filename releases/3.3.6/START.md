@@ -44,7 +44,12 @@ inside the installed prefix for both routes, review and resumption.
 
 ## What the software default does
 
-For a governed assignment the issuer selects one decision and sends
+Independent review is direct. The issuer has no Reviewer role.
+Do not request or wait for a Reviewer packet. Give the eligible Reviewer
+a separate grant, governing sources and frozen subject. Derive independent
+expectations before examining the candidate. Keep required review holds.
+
+For Executive, Worker and Builder the issuer selects one decision and sends
 its verified packet once. Use the installed [issuer procedure](#issue-a-governed-step)
 on entry, return and restart. For a direct task with no separate issuer,
 the same checks apply under an existing admitted assignment. Keep
