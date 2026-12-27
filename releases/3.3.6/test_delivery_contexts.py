@@ -82,6 +82,25 @@ class Delivery(unittest.TestCase):
                 self.assertIn(host + "/stdo-skills/decision.py --role executive",
                               (skills / "stdo-executive" / relative).read_text())
 
+    def test_transition_entry_selects_only_builder(self):
+        # The control executable is installed under stdo-executive. Its
+        # location must not send a transition check through coordination.
+        for host in HOSTS:
+            with self.subTest(host=host):
+                command = f"python3.13 -IB {host}/stdo-skills/decision.py --role builder"
+                for relative in ("SKILL.md", "references/EXECUTIVE.md"):
+                    text = (PROJECT / host / "skills/stdo-executive" / relative).read_text()
+                    entry = text.partition("decision.py --role executive")[0]
+                    self.assertIn("`" + command + "`", entry)
+                    self.assertIn("token-fit", entry)
+                    self.assertIn("delegate", entry)
+                result = json.loads(invoke(*command.split()))
+                self.assertEqual((result["status"], result["mode"], result["role"]),
+                                 ("checked", "direct", "builder"))
+                self.assertEqual(result["definition_sha256"], sha(DEFINITION.read_bytes()))
+                self.assertFalse(result["common"]["included"])
+                self.assertFalse(result["prototype"])
+
     def test_relocated_command_uses_this_project(self):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp).resolve() / "copied project"

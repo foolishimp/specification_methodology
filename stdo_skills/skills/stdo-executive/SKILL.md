@@ -9,9 +9,25 @@ through a separate Writer, including for ticket and Git changes. Preserve
 the assigned role on a short continuation such as “go”. Live Builder
 dispatch remains held.
 
-Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
-In a project with the 3.3.6 companion Skills, run the matching command
-from its root for direct coordination. It resolves the current project's
+**Transition checks.** In the 3.3.6 software starter, a request
+to check input limits or permission to delegate (`token-fit`, `delegate`)
+uses only the Builder context. The location of `govern.mjs` under
+`stdo-executive` does not assign coordination. Skip Executive and Worker
+reads for this check. For a direct check run one command from the project
+root unless the current Builder context is already in hand.
+
+- Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role builder`.
+- Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role builder`.
+
+Read the complete result once. Reuse it for both checks. Run only the
+authorised checks and return their verdicts and exit codes. No verdict
+grants a launch. Stop here for a check-only request.
+For development packages substitute `stdo-skills-dev` for `stdo-skills`.
+Keep an explicitly supervised step on its issued context and receipt.
+
+**Coordination.** Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
+Only an assigned Executive uses the following
+3.3.6 command from the project root. It resolves the current project's
 definition even after a copy. Read the complete return once. Reuse a
 current decision across the startup and Skill instructions.
 
@@ -19,7 +35,7 @@ current decision across the startup and Skill instructions.
 - Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role executive`.
 
 In development installations use `stdo-skills-dev` in place of `stdo-skills`.
-Substitute `--role worker` for construction or `--role builder` for controls.
+Direct construction uses `--role worker` through `stdo-work`.
 Use `--prototype` when the request or evidence involves an experiment.
 An explicitly supervised assignment uses its supplied context and receipt.
 Keep other project selections on their own routes.
@@ -34,6 +50,9 @@ or use the separate Builder checks when installed. An Executive cannot
 acquire edit, independent review, approval or launch rights by delegation.
 
 ## Optional decision check
+
+Use the Builder context above for a transition check, including when using
+this tool directly. An assigned Executive keeps its own coordination role.
 
 Use Node 24 or later to run `node scripts/govern.mjs` from this skill directory
 with one JSON question on standard input. For example, the following checks

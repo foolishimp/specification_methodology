@@ -21,8 +21,9 @@ Use `python3.13 -IB .agents/stdo-skills/decision.py --role worker`
 in Codex or `python3.13 -IB .claude/stdo-skills/decision.py --role worker`
 in Claude. Run from this project root. Reuse a successful startup read.
 A bounded change needs no Executive or issuer.
-Use `--role executive` to coordinate. Use the Builder context
-(`--role builder`) only for a transition check. No live dispatch is authorised.
+Use only the Builder context (`--role builder`) for a transition check such
+as `token-fit` or `delegate`, even though its tool lives under `stdo-executive`.
+Reserve `--role executive` for coordination. No live dispatch is authorised.
 Stop the affected step on a failed check or missing authority.
 
 ## From a proof of concept to the next experiment

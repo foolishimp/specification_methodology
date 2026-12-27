@@ -22,8 +22,24 @@ expectations before examining the candidate. Keep required review holds.
 Direct work needs no issuer. Bind the actual instruction, authority,
 scope, check and return. A sufficient existing human instruction can
 cover the exact bounded contract. Record that binding before acting.
-In a project with the 3.3.6 companion Skills, run the matching command
-from its root for direct coordination. It resolves the current project's
+**Transition checks.** In the 3.3.6 software starter, a request
+to check input limits or permission to delegate (`token-fit`, `delegate`)
+uses only the Builder context. The location of `govern.mjs` under
+`stdo-executive` does not assign coordination. Skip Executive and Worker
+reads for this check. For a direct check run one command from the project
+root unless the current Builder context is already in hand.
+
+- Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role builder`.
+- Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role builder`.
+
+Read the complete result once. Reuse it for both checks. Run only the
+authorised checks and return their verdicts and exit codes. No verdict
+grants a launch. Stop here for a check-only request.
+For development packages substitute `stdo-skills-dev` for `stdo-skills`.
+Keep an explicitly supervised step on its issued context and receipt.
+
+**Coordination.** Only an assigned Executive uses the following
+3.3.6 command from the project root. It resolves the current project's
 definition even after a copy. Read the complete return once. Reuse a
 current decision across the startup and Skill instructions.
 
@@ -31,7 +47,7 @@ current decision across the startup and Skill instructions.
 - Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role executive`.
 
 In development installations use `stdo-skills-dev` in place of `stdo-skills`.
-Substitute `--role worker` for construction or `--role builder` for controls.
+Direct construction uses `--role worker` through `stdo-work`.
 Use `--prototype` when the request or evidence involves an experiment.
 Add a newly relevant cycle with `--prototype --reuse` and a
 still valid `role_sha256`. Respect context and section budgets, the actual
