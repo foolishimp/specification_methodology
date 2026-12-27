@@ -16,7 +16,7 @@
 | intake_source | Jim asked to continue the parallel builds using STDO, Builder and Multiverse as the real case, including their existing code, models and dependencies. |
 | triaged_at | 2026-12-22T14:22:12+11:00 |
 | created_at | 2026-12-22T14:22:12+11:00 |
-| updated_at | 2026-12-23T19:15:53+11:00 |
+| updated_at | 2026-12-28T01:39:26+10:30 |
 
 **Local grant.** The Executive assigned this disconnected increment under Jim’s direction, the [Multiverse frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) and [selected definition](../../../stdo_app_builder.json). MV-CHAIN-A/B owns the starter and overview, MV-CHAIN-C assembles and tests the project including Multiverse, and MV-CHAIN-D/F supplies the Method, Builder and shared patterns. The Writers share a host. The source is `14052d79e260997ebe75824b3711d8d84930cba2`, main tenant tree `0d99fc2bf9ec139b20f50478c72d74041930e474`. The managed contract remains `drafted`. No migration, live Builder work, independent evaluation, acceptance or release is authorised here.
 
@@ -108,6 +108,8 @@ Jim requested a 3.3.5 update to the Multiverse world models. Under the [Phase 1 
 **Local package.** Two packs of build `85a8fabe5b93` matched byte for byte. Kit manifest SHA-256 `6f7ff064ae790124899978111748c28cb78e732d154a93a8ee891c6790037a05`. Under the ignored tenant output `dist/multiverse-lab/`, `multiverse-models-335.zip` contains the kit and three project/model pairs. The extracted kit passed all 27 sidecar checks in Chromium and all 27 in WebKit through local stdio and an MCP Apps test host. `models-335/` holds the local evidence and optional configuration for the same private browser origin on port 4190. No host configuration was installed. Independent QA can recheck the frozen kit and its source bindings. The owner retains acceptance and lane decisions.
 
 ## Bug items
+
+**28 December 2026.** [B-010](B-010-reconcile-build-chain-ux-evidence.md) records the source change that prevents the whole-project comparison from passing. The construction basis is now STDO 3.3.6. The example publications still cite their original 3.3.5 sources. Keep their identities and the current inspection results separate.
 
 | ID | Source | Severity | Priority and reason | Cause and owner | State | Disposition and proof to return |
 |---|---|---|---|---|---|---|

@@ -29,6 +29,10 @@ Use [mcp.mjs](mcp.mjs) as a Node stdio server with `MULTIVERSE_WINDOW_URL` set p
 
 Choose `omission` for the copy. For a detailed map, use `{"run":"original","mode":"world","x":0,"y":0,"w":1120,"h":740}`. The [reader](reader.mjs) also supports `trace` and `find` with zero-based pages. Access is local to this experiment. The URL is private. No pairing with a live desktop or shared host is required.
 
+## STDO 3.3.6 on 28 December 2026
+
+The adapter checks the release selected by the Multiverse definition and displays that version in the browser. The six checks below passed again on 3.3.6 and W52B. They cover two static observations, including a deliberate omission. For the running Harbour Works schedule and browser measurements with distant placements, use the [separate trial](../trial/README.md). [B-010](../../../../../.ai-workspace/tickets/backlog/B-010-reconcile-build-chain-ux-evidence.md) tracks the changed UX source in the wider project comparison.
+
 ## Evidence from 27 December 2026
 
 Run both the [headless comparison](proof.test.mjs) and [MCP and browser checks](transport.test.mjs) after sourcing the environment above.

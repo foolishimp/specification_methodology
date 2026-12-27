@@ -6,6 +6,8 @@ The [proposed architecture](ARCHITECTURE.md) separates each viewport from the si
 
 The [STDO and Builder trial](viewport/README.md) exercises a separate local process with real reading lists, two independent viewports and the same bounded observations available through MCP.
 
+The [Harbour Works trial](trial/README.md) runs a six-command schedule while panes follow, pin and reconnect. It also measures work and response size through the browser using the static Builder catalogue. See the [T-037 restart instructions](../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) for the verified installation and open decisions.
+
 ## Open the canvas
 
 From the repository root with the main tenant's existing dependencies, run

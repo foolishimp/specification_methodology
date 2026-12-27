@@ -58,6 +58,6 @@ process.on('message',op=>{
     pulses++
     if(pulses<=6)void project.tick()
     if(pulses===9){clearInterval(timer);audit()}
-  },90)
+  },250)
 })
 process.send({url:service.url})

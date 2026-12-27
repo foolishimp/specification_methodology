@@ -1,6 +1,6 @@
 # Harbour Works and the Builder window
 
-[Design and controls](DESIGN.md) · [Recorded results and source identities](evidence.json) · [T-037](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#testing-a-running-project-and-bounded-reads) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
+[Design and controls](DESIGN.md) · [STDO 3.3.6 results](evidence-v3.3.6.json) · [T-037 restart](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
 
 The local owner performed the same six commands with zero, one and three readers. Each run of the schedule produced the same command history, traces and simulated charges. Separately, a browser reading 13 Builder frames visited 13 placement rows even with 100,000 additional positions outside its window. Each of the nine checks detected a deliberately faulty implementation.
 
@@ -37,7 +37,17 @@ node check.mjs --verify
 node --test boundary.test.mjs
 ```
 
-[check.mjs](check.mjs) runs the unmodified candidate first. For each control it starts a fresh test process with [one in-memory edit](mutate.mjs). The [same exercise](exercise.mjs) must exit unsuccessfully at the named check and report the observation. A missing import, ambiguous mutation or process failure fails the harness. The preview loads no faults. Use `node check.mjs` for a new observation without comparison. The optional `--record` writes a new evidence file only where none exists.
+[check.mjs](check.mjs) runs the unmodified candidate first. For each control it starts a fresh test process with [one in-memory edit](mutate.mjs). The [same exercise](exercise.mjs) must exit unsuccessfully at the named check and report the observation. A missing import, ambiguous mutation or process failure fails the harness. The preview loads no faults. Use `node check.mjs` for a new observation without comparison. The optional `--record` creates a file named for the verified release, such as `evidence-v3.3.6.json`, and refuses to overwrite one.
+
+## STDO 3.3.6 on 28 December 2026
+
+All nine checks passed and all nine faulty versions failed the intended check. Replay matched 338 responses across positions 0–6. The mixed-position fault first appeared at position 1. The fixed window still used 16 cell probes, 13 placement reads and a 3,941-byte HTTP body at all four sizes.
+
+The adapter checks the selected Method URI, manifest and each section receipt against the Multiverse definition. The [test clock](probe-owner.mjs) now pulses every 250 ms. A reader that first sees a later command explicitly selects saved position 1. The test requires a reply to that request, concurrent reads across at least three intermediate positions and a replay of every answer. The preview still advances every four seconds.
+
+## Original STDO 3.3.5 results
+
+The [original evidence](evidence.json) belongs to commit `6d2feaa0c` with its original 3.3.5 installation. Retain that source and environment together for historical comparison.
 
 The first recorded run on 27 December 2026 observed the following. The number of concurrent reads varies with scheduling. Verification compares the source identities and the stable observations, and checks that the overlap and mixed-position assertions still hold.
 

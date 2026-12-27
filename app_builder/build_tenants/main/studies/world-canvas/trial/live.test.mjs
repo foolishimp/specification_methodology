@@ -44,10 +44,12 @@ async function exercise(readers=0,subscriber='none') {
         const result=await observe(url,input)
         const position=result.answer.confirmed.through
         replies.push(result)
-        assert.ok(position>=last)
-        if(mode==='pin'&&position>=1)pinned??=position
-        if(pinned!==null)assert.equal(position,pinned)
-        visits.push({mode,position,x})
+        if(input.position==='latest')assert.ok(position>=last)
+        else assert.equal(position,input.position)
+        // Select the first saved position explicitly. A delayed first poll may
+        // already see a later commit, especially with the extra Run in control 2.
+        if(mode==='pin'&&position>=1)pinned=1
+        visits.push({mode,position,x,requested:input.position})
         last=position
         // Detach and reattach the moving reader between commits.
         if(mode==='pan'&&i===4)await sleep(75)
@@ -131,7 +133,7 @@ export async function scheduleChecks(only) {
       const during=run.visits.filter(v=>v.position>0&&v.position<6)
       assert.ok(new Set(during.filter(v=>v.mode==='follow').map(v=>v.position)).size>=3,'Insufficient overlapping reads')
     }
-    assert.ok(three.visits.some(v=>v.mode==='pin'&&v.position===1))
+    assert.ok(three.visits.some(v=>v.mode==='pin'&&v.requested===1&&v.position===1))
     assert.ok(new Set(three.visits.filter(v=>v.mode==='pan').map(v=>v.x)).size===3)
     check(2,equivalent(one,zero)&&equivalent(three,zero),{
       readers:[0,1,3],digests:[zero,one,three].map(r=>digest(r.commits)),

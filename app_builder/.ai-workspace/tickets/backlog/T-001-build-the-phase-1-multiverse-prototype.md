@@ -16,13 +16,17 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-23T19:15:53+11:00 |
+| updated_at | 2026-12-28T01:39:26+10:30 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. [STDO Builder](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) has no recorded admission, dispatch or owner answer for this ticket.
 
 On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing criteria at `f542e7922e8008f23b2f4c25b521b027d6ff70c7`.
 
 ## Resume Multiverse
+
+**28 December 2026 · Start here.** Open a fresh client in `app_builder/` and use [T-037 · Clean restart](T-037-build-and-run-apps-on-one-canvas.md#clean-restart) on STDO 3.3.6. The nine-check trial is ready for an independent recheck. [B-009](B-009-independent-qa-review-9.md) retains the original findings. [T-038](T-038-bring-bounded-reads-to-the-authoring-canvas.md) proposes bringing the bounded reader to the selected editor. [B-010](B-010-reconcile-build-chain-ux-evidence.md) isolates the older Build chain source drift. No new acceptance or managed run follows from this handoff.
+
+### Earlier Phase 1 checkpoints
 
 **23 December 2026.** Start with the [main tenant](../../../build_tenants/main/design/DESIGN.md) and the [checkout guide](../../../README.md#working-in-a-checkout). The [T-008 checkpoint](T-008-trace-the-build-chain.md#binding-checkpoint) at `9deb75b61db883656f3511457a95315cce5d8df7` records the Method 3.3.3 and standalone W52B bindings used for the local PoC. The interactive sidecar is checkpointed at `476b6baef`.
 

@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto'
 
 const root=fileURLToPath(new URL('../../../../../',import.meta.url))
 const sha=b=>createHash('sha256').update(b).digest('hex')
-const checked=(command,args)=>JSON.parse(execFileSync(command,args,{cwd:root,encoding:'utf8',timeout:45000,maxBuffer:8*1024*1024}))
+const checked=(command,args)=>JSON.parse(execFileSync(command,args,{cwd:root,encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024}))
 const route=m=>JSON.stringify([m.file,m.section])
 const freeze=value=>{
   if(value && typeof value==='object' && !Object.isFrozen(value)){
@@ -28,7 +28,7 @@ for name in ['definition','settings','method','builder']:
     s[name]()
 file='.stdo-builder/graph.json'
 s['exact'](s['ROOT'],file,s['LOCAL'][file])
-print(json.dumps(dict(graph=s['LOCAL'][file],method=s['METHOD_SHA'],builder=s['BUILDER_SHA'],version=s['BUILDER'])))
+print(json.dumps(dict(graph=s['LOCAL'][file],uri=s['METHOD'],method=s['METHOD_SHA'],builder=s['BUILDER_SHA'],version=s['BUILDER'])))
 `])
   const definition=join(root,'stdo_app_builder.json')
   const graphBytes=readFileSync(join(root,'.stdo-builder/graph.json'))
@@ -36,7 +36,11 @@ print(json.dumps(dict(graph=s['LOCAL'][file],method=s['METHOD_SHA'],builder=s['B
   const vectors=JSON.parse(graphBytes).vectors
   const frames=vectors.flatMap(v=>Object.entries(v.frames).map(([role,frame])=>({title:v.name,role,frame})))
   const {STDO_PREFIX,STDO_STORE,STDO_BUILDER_PREFIX}=process.env
-  const path=join(STDO_STORE,'releases/v3.3.5')
+  // The store also contains older examples. Use only the verified construction basis.
+  const match=/^stdo:\/\/releases\/(v\d+\.\d+\.\d+)\/$/.exec(pins.uri)
+  assert.ok(match,'Expected an exact installed Method release')
+  const path=join(STDO_STORE,'releases',match[1])
+  assert.equal(sha(readFileSync(join(path,'manifest.json'))),pins.method)
   const release={path,manager:join(STDO_PREFIX,'bin/stdo'),store:STDO_STORE,reader:join(path,'plugins/spec/scripts/read_basis.py')}
   const basis={places:{definition},release}
   const code=join(STDO_BUILDER_PREFIX,'lib/stdo-builder','stdo-builder-'+pins.version,'src/algorithms/brief.js')
@@ -54,7 +58,7 @@ print(json.dumps(dict(graph=s['LOCAL'][file],method=s['METHOD_SHA'],builder=s['B
     assert.equal(receipt.valid,true)
     assert.equal(receipt.definition_sha256,sha(readFileSync(definition)))
     assert.equal(receipt.manifest_sha256,pins.method)
-    assert.equal(receipt.member_uri,'stdo://releases/v3.3.5/'+file)
+    assert.equal(receipt.member_uri,pins.uri+file)
     assert.equal(receipt.member_sha256,sha(readFileSync(join(path,file))))
     assert.deepEqual(receipt.sections.map(s=>s.heading),[...names])
     for(const s of receipt.sections){

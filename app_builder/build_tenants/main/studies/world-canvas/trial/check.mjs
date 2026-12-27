@@ -15,11 +15,12 @@ const sources=()=>Object.fromEntries([
 ].map(name=>[name,createHash('sha256').update(readFileSync(file(name))).digest('hex')]))
 const initial=sources()
 const data=execute(await prepare(),'original')
+const record='evidence-'+data.pins.uri.split('/').at(-2)+'.json'
 const source=JSON.stringify(data)
 function exercise(control) {
   const args=control?['--import','./mutate.mjs','exercise.mjs']:['exercise.mjs']
   const {stdout,stderr,status,error}=spawnSync(process.execPath,args,{
-    cwd,input:source,timeout:90000,encoding:'utf8',env:{...process.env,TRIAL_CONTROL:String(control)}})
+    cwd,input:source,timeout:240000,encoding:'utf8',env:{...process.env,TRIAL_CONTROL:String(control)}})
   if(error)throw error
   if(!stdout||!([0,1].includes(status)))throw Error('Infrastructure failure '+stderr)
   const reply=JSON.parse(stdout)
@@ -42,11 +43,11 @@ for(const n of [6,7,1,2,3,4,5,8,9]){
 assert.deepEqual(sources(),initial,'Source changed during the trial')
 const report={node:process.version,inputs:initial,builder:data.pins,observation:data.digest,checks:evidence}
 if(process.argv.includes('--record')){
-  writeFileSync(file('evidence.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'})
-  console.log('Recorded evidence.json')
+  writeFileSync(file(record),JSON.stringify(report,null,2)+'\n',{flag:'wx'})
+  console.log('Recorded '+record)
 }
 if(process.argv.includes('--verify')){
-  const archived=JSON.parse(readFileSync(file('evidence.json')))
+  const archived=JSON.parse(readFileSync(file(record)))
   // Scheduling changes how many replies arrive, including at the initial cut.
   // All replies must pass; the bad run must actually mix two positions.
   for(const r of [archived,report]){

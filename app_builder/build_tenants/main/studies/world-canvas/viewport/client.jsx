@@ -99,7 +99,7 @@ function Rows({data,go,page,change,visit}){
   const {mode,rows,focus}=data
   return <div className="rows">
     {mode==='links'&&<div className="origin">
-      <small>{focus.role?'STDO Builder · '+focus.role:'STDO 3.3.5 · '+focus.zone}</small>
+      <small>{focus.role?'STDO Builder · '+focus.role:'STDO '+__METHOD_VERSION__+' · '+focus.zone}</small>
       <h2>{name(focus)}</h2>
       {focus.role?<p>Requests {metric(focus)} in its reading list.</p>:
         <p>{focus.file} · lines {focus.line}–{focus.end}<br/>{focus.count} references in Builder</p>}
@@ -180,7 +180,7 @@ export function App(){
   }
   return <>
     <div className="mast">
-      <div className="mark"><Orbit/><div><h1>Multiverse</h1><small>STDO 3.3.5 + Builder W52B</small></div></div>
+      <div className="mark"><Orbit/><div><h1>Multiverse</h1><small>STDO {__METHOD_VERSION__} + Builder W52B</small></div></div>
       <div className="actions">
         {b?<button onClick={()=>setB(null)}><X/>Close split</button>:<>
           <button onClick={()=>setB({...a,run:'original'})}><Columns2/>Split</button>

@@ -7,11 +7,11 @@ import {build} from 'esbuild'
 import {prepare,execute} from './builder.mjs'
 import {reader} from './reader.mjs'
 
-async function assets(){
+async function assets(version){
   const dir=fileURLToPath(new URL('.',import.meta.url))
   const read=file=>readFile(resolve(dir,file),'utf8')
   const bundle=await build({absWorkingDir:dir,entryPoints:['client.jsx'],bundle:true,write:false,minify:true,
-    metafile:true,jsx:'automatic',target:'es2022',define:{'process.env.NODE_ENV':'"production"'}})
+    metafile:true,jsx:'automatic',target:'es2022',define:{'process.env.NODE_ENV':'"production"',__METHOD_VERSION__:JSON.stringify(version)}})
   if(Object.keys(bundle.metafile.inputs).some(i=>/builder\.mjs|reader\.mjs|\.json$|node:/.test(i)))
     throw Error('Unexpected source in the browser bundle')
   const base=(await read('../style.css')).split('header,nav,')[0]
@@ -27,8 +27,8 @@ async function assets(){
 }
 
 export async function serve(){
-  const resources=await assets()
   const source=await prepare()
+  const resources=await assets(source.pins.uri.split('/').at(-2).slice(1))
   const data=reader(['original','omission'].map(name=>execute(source,name)))
   const path='/'+randomBytes(20).toString('hex')+'/'
   let origin

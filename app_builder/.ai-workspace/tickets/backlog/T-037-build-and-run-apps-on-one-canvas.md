@@ -17,7 +17,53 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-27T15:39:23+10:30 |
 | created_at | 2026-12-27T15:39:23+10:30 |
-| updated_at | 2026-12-27T22:40:13+10:30 |
+| updated_at | 2026-12-28T01:46:01+10:30 |
+
+## Clean restart
+
+**28 December 2026.** Jim confirmed the upgrade and requested a ticketed local check-in before restarting. Direct Writer scope covers the Multiverse handoff, preserving both original review posts and the migration, binding the observation adapter to the selected release and rerunning affected checks. Use deterministic checks and the existing project frame. No push, live Builder dispatch, review assignment, lane change or acceptance.
+
+**Where we are.** The [World canvas](../../../build_tenants/main/studies/world-canvas/README.md) remains Jim’s selected experience. The [nine checks](../../../build_tenants/main/studies/world-canvas/trial/README.md) use the same machine in a separate read-only pane. The owner commits a six-command schedule while readers attach. Each individual Run is synchronous. Real Builder reading lists provide static inspection data only.
+
+| Checkpoint | What it preserves |
+|---|---|
+| `0ec39664c` | T-036, World canvas, static viewport and the original [B-009](B-009-independent-qa-review-9.md) |
+| `6d2feaa0c` | The nine tests, original 3.3.5 results and [Claude’s proposed controls](../../comments/claude/20261227T214524_REVIEW_viewport-trial-that-could-fail.md). The [T-028 post](../../comments/claude/20261226T231647_REVIEW_t028-contract-candidate-independent-qa.md) is also archived unchanged. |
+| `7a8d09834` | Multiverse changes from the migration session. Construction now uses 3.3.6 and W52B. Published examples retain their own 3.3.5 pins. |
+| [3.3.6 evidence](../../../build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json) | The Git command below identifies the exact check-in that added this file, including the adapter fix, test harness and tickets. This local check-in supersedes the earlier uncommitted status. |
+
+**28 December · Writer return.** The installed reader returned a 3.3.6 citation where the adapter required 3.3.5. The adapter now uses the verified release for its reader, citation checks and browser labels. The first upgraded trial then stopped in the test harness when a reader missed command 1 during control 2. That attempt supplies no result. The test now selects saved command 1 explicitly and allows 250 ms between owner pulses. The owner still proceeds without any reader acknowledgement.
+
+All nine checks passed and rejected their respective faults. With zero, one and three readers, the same six commands produced three evaluations and 54 steps. All 338 responses matched replay across positions 0–6. The faulty status first diverged at position 1. At 39 through 100,039 placements the browser received 3,941 bytes for 13 controls, reading 13 rows in 16 cells. The three boundary and six static viewport tests passed. The new evidence has SHA-256 `4ae57b58c8ce7e4e9b07cb0c7d71825602fd29d2625ab58746e3cfacf678f26d`. All 34 source hashes matched. The [3.3.5 record](../../../build_tenants/main/studies/world-canvas/trial/evidence.json) remains intact.
+
+### Start in the Multiverse checkout
+
+Open the next Codex or Claude client in `app_builder/`. From there load the repository helper, which selects the private installation. The absolute manager must agree with the one returned by the installed host. Use the Claude path under `.claude/` when applicable. On this Mac the system Git shim prompted for the Xcode licence. The first line selects the working command-line tools for this shell only.
+
+```sh
+export PATH="/opt/homebrew/bin:/Library/Developer/CommandLineTools/usr/bin:$PATH"
+. ../scripts/stdo-env.sh
+STDO=$(python3.13 -IB .agents/stdo-skills/decision.py --manager)
+test "$STDO" = "$STDO_PREFIX/bin/stdo" || exit 1
+"$STDO" status --definition stdo_app_builder.json --verify
+"$STDO" bootstrap --definition stdo_app_builder.json --check
+git status --short -- .
+git log -1 --diff-filter=A --format='%H %s' -- build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json
+cd build_tenants/main/studies/world-canvas/trial
+node check.mjs --verify
+node --test boundary.test.mjs
+node preview.mjs
+```
+
+If the shared environment helper is absent, follow the [checkout instructions](../../../README.md#working-in-a-checkout) with the published 3.3.6 installation and standalone W52B. The host bindings and installed prefixes are local. Stop on a different definition or digest. The manager verified manifest `1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba` and both managed startup blocks. The optional 3.3.6 starter returned `starter_not_selected` and the SDLC index declined the default. Follow [the existing project frame](../../../specification/REFERENCE_FRAME_BASIS.md) and the installed sources. Keep the original work and owner authority. A new session grants no adoption of a starter.
+
+Use the newly printed private address. The link expires when the server stops or after 12 hours. Compare command 6 in A with command 3 in B. In A choose **Show copy**. For Builder use `node preview.mjs --builder`. For the authoring canvas use `node ../build.mjs --serve`. Saved browser projects belong to their original origin. Keep private exports out of Git. The other session’s root and sibling work is outside this Product.
+
+### Pending decisions and work
+
+1. **Independent QA.** First check [B-009](B-009-independent-qa-review-9.md) for a later return. If still pending, the next QA task is one separately authorised read-only recheck against the exact canvas commit returned above, the [design](../../../build_tenants/main/studies/world-canvas/trial/DESIGN.md) and the retained controls. The reviewer records the return in B-009. Keep any lower-severity follow-ups as tickets. A Writer pass does not close the review.
+2. **Experience and ownership.** Jim retains the Harbour Works walkthrough, acceptance and decisions on saved positions, summary meaning and the shared read interface. F1–F5 have new experimental evidence only. [T-038](T-038-bring-bounded-reads-to-the-authoring-canvas.md) carries F6–F7 and the proposed editor integration. No shared contract change is approved.
+3. **Separate Build chain issue.** [B-010](B-010-reconcile-build-chain-ux-evidence.md) describes the one changed UX source. Do not replace historical hashes to turn the full comparison green. [T-036](T-036-compare-linked-views-in-play.md), live sidecar evaluation and the [earlier Phase 1 decisions](T-001-build-the-phase-1-multiverse-prototype.md#earlier-phase-1-checkpoints) remain separate. Keep desktop automation off and use MCP interchange for pairing.
 
 ## Question for this experiment
 
