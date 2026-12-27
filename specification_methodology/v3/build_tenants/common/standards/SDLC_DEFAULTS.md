@@ -242,12 +242,13 @@ or a fresh context does not establish it. Other adopted configurations retain
 their own recheck conditions. Tests never impersonate required assessment.
 
 Before renaming, moving or removing a page, heading or id that a page cites,
-list its citers with `stdo check-references --definition <definition> --cited`.
+use the verified absolute manager as `"$STDO"` and list its citers with
+`"$STDO" check-references --definition <definition> --cited TARGET`.
 A renamed heading keeps its earlier anchor as an alias on the line directly
-after it, so no citer changes; `stdo retarget` rewrites the citers of a moved
+after it, so no citer changes; `"$STDO" retarget` rewrites the citers of a moved
 or renamed page. After editing pages and before closing the work, run
-`stdo record-names --definition <definition> --write`, then
-`stdo check-references --definition <definition>`, repair each breach and
+`"$STDO" record-names --definition <definition> --write`, then
+`"$STDO" check-references --definition <definition>`, repair each breach and
 read each note once.
 Source: [SPEC_METHOD, Citing and checking](SPEC_METHOD.md#citing-and-checking).
 

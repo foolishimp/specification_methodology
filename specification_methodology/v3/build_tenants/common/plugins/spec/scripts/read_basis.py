@@ -298,32 +298,38 @@ def project_selection(result):
     label = r"Software[ \t]+starter[ \t]+profile"
     atx = re.compile(r"[ \t]*#{1,6}[ \t]+" + label + r"[ \t#]*", re.IGNORECASE)
     plain = re.compile(r"[ \t]*" + label + r"[ \t]*", re.IGNORECASE)
-    # Only a closed, top-level example can quote the declaration syntax.
-    # In particular, the indented end of a fence in a list is not a new
-    # opener. Keep ambiguous or unclosed examples visible to conflict checks.
-    literal = set()
-    opening = None
-    for i, line in enumerate(lines):
-        if opening is not None:
-            if closing_fence.fullmatch(line):
-                literal.update(range(opening, i + 1))
-                opening = None
-            continue
-        marker = re.match(r"(`{3,}|~{3,})(.*)$", line)
-        if marker and (marker[1][0] != "`" or "`" not in marker[2]):
-            opening = i
-            closing_fence = re.compile(r" {0,3}" + re.escape(marker[1][0])
-                                       + "{" + str(len(marker[1])) + r",}[ \t]*")
+    def example_ranges(opener):
+        start = None
+        for i, line in enumerate(lines):
+            if start is not None:
+                if close.fullmatch(line):
+                    yield start, i
+                    start = None
+                continue
+            marker = opener.fullmatch(line)
+            if marker and (marker[1][0] != "`" or "`" not in marker[2]):
+                start = i
+                close = re.compile(r" {0,3}" + re.escape(marker[1][0])
+                                   + "{" + str(len(marker[1])) + r",}[ \t]*")
+
+    # An indented delimiter can open an example or close one in a list.
+    # Only an identical, complete top-level span in both readings can
+    # quote a reserved field. An ambiguous span never hides a conflict.
+    fence = r"(`{3,}|~{3,})(.*)"
+    top = set(example_ranges(re.compile(fence)))
+    possible = set(example_ranges(re.compile(r" {0,3}" + fence)))
+    literal = {i for start, stop in top & possible for i in range(start, stop + 1)}
 
     fields = []
     boundaries = []
     for i, line in enumerate(lines):
         if i in literal:
             continue
-        # A thematic break below an ATX subheading is not a Setext
-        # underline. It cannot end the enclosing profile section.
-        underlined = (i + 1 < len(lines) and line.strip()
-                      and not re.match(r" {0,3}#{1,6}(?:[ \t]|$)", line)
+        # For the one machine field accept only an unambiguous plain
+        # Setext title. A break after a list, quote or other block has
+        # no power to terminate the field.
+        underlined = (i + 1 < len(lines)
+                      and re.fullmatch(r" {0,3}[^\W\d_][\w \t.,'():/-]*", line)
                       and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", lines[i + 1]))
         if atx.fullmatch(line) or (underlined and plain.fullmatch(line)):
             fields.append(i)

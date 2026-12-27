@@ -130,9 +130,13 @@ Builder enforcement or whole-session spending guarantee.
 
 For a first installation use the kit's START guide. Installation does not
 select a new Method for an existing project. Verify its Product Definition.
-Inspect `stdo bootstrap --definition FILE --dry-run` and apply with
-`stdo bootstrap --definition FILE` if the planned edits are authorised.
-Use `stdo bootstrap --definition FILE --check` to confirm the declared
+Use the verified absolute manager launcher for `"$STDO"`. The installed
+3.3.6 `decision.py --manager` reports the path without reading a role.
+With a single host use its installed launcher. Prior to Skills setup use
+the absolute launcher from the installation. Ignore other managers on PATH.
+Inspect `"$STDO" bootstrap --definition FILE --dry-run` and apply with
+`"$STDO" bootstrap --definition FILE` if the planned edits are authorised.
+Use `"$STDO" bootstrap --definition FILE --check` to confirm the declared
 blocks. For both hosts check that the plan names both `AGENTS.md` and
 `CLAUDE.md` at the intended project root. Recheck after adopting another
 basis. Keep your own instructions outside the managed block.

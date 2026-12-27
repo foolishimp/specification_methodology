@@ -218,10 +218,10 @@ a new activation or wholesale rehash. Refresh bindings on material change.
    Preserve solution space where variation cannot change a governed property.
 2. Implement and self-review the bounded change. Before renaming, moving or
    removing a page, heading or id that a page cites, list its citers with
-   `"$STDO" check-references --definition <definition> --cited`. A renamed
+   `"$STDO" check-references --definition <definition> --cited TARGET`. A renamed
    heading keeps its earlier
    anchor as an alias on the line directly after it, so no citer changes;
-   `stdo retarget` rewrites the citers of a moved or renamed page. After
+   `"$STDO" retarget` rewrites the citers of a moved or renamed page. After
    editing pages, run `"$STDO" record-names --definition <definition> --write`,
    then `"$STDO" check-references --definition <definition>`, repair each
    breach and read each note once

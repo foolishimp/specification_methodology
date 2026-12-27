@@ -92,17 +92,25 @@ class Delivery(unittest.TestCase):
                 launcher = PROJECT / host / "stdo-skills/decision.py"
                 for search in ("/usr/bin:/bin", f"{base}:/usr/bin:/bin"):
                     with self.subTest(host=host, search=search):
+                        # The page check needs a written names record. Run
+                        # the documented sequence in its own project copy.
+                        workspace = base / (host + "-" + str(len(search)))
+                        shutil.copytree(PROJECT, workspace,
+                                        ignore=shutil.ignore_patterns(".agents", ".claude"))
+                        definition = workspace / DEFINITION.name
                         env = dict(os.environ, PATH=search)
                         result = subprocess.check_output(
                             [sys.executable, "-IB", launcher, "--manager"],
                             cwd=PROJECT, env=env, text=True, timeout=20)
                         manager = Path(result.rstrip("\n"))
                         self.assertEqual(manager, MANAGER)
-                        for action, options in [("status", ["--verify"]), ("record-names", []),
+                        for action, options in [("status", ["--verify"]), ("record-names", ["--write"]),
+                                                ("bootstrap", ["--check"]),
+                                                ("check-references", ["--cited", "specification/requirements/GREETING.md"]),
                                                 ("check-references", [])]:
-                            answer = subprocess.run([manager, action, "--definition", DEFINITION, *options],
-                                                    cwd=PROJECT, env=env, capture_output=True, timeout=90)
-                            self.assertEqual(answer.returncode, 0, answer.stderr[-400:])
+                            answer = subprocess.run([manager, action, "--definition", definition, *options],
+                                                    cwd=workspace, env=env, capture_output=True, timeout=90)
+                            self.assertEqual(answer.returncode, 0, (action, answer.stdout[-400:], answer.stderr[-400:]))
                             if action == "status":
                                 self.assertTrue(json.loads(answer.stdout)["valid"])
 
@@ -262,6 +270,10 @@ class Delivery(unittest.TestCase):
                 ("list", original + "\n- ~~~\n  example\n  ~~~\n\n" + duplicate, False),
                 ("subheading", original.replace("## Direct work", "### Owner exception\n---\n"
                                                  "alternative\n\n## Direct work"), False),
+                ("list break", original.replace("## Direct work", "- Owner exception\n---\n"
+                                                 "alternative\n\n## Direct work"), False),
+                ("indented", original + "\n  ~~~\nexample\n~~~\n\n" + duplicate
+                 + "\n~~~\nnote\n~~~\n", False),
                 ("literal", original + "\n~~~\n- selected projection: example\n~~~\n", True),
             ]
             for name, text, selected in examples:

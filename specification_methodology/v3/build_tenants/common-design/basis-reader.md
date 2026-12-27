@@ -119,11 +119,14 @@ the cycle only. Never infer sufficient authority from delivery.
 
 The project field begins the declaration after optional YAML front matter
 and an optional single Markdown `#` title. Its value runs to the next
-level-one or level-two heading or the end. A thematic break after a
-subheading does not end the field. A second profile heading, including
+level-one or level-two ATX heading, a plain letter-led underlined title
+or the end. Use an ATX heading for a complex title immediately following
+the field. A thematic break after a list, quote or subheading does not end
+the field. A second profile heading, including
 an underlined name, or a legacy choice slot requires reconciliation.
 Quote those reserved forms in a closed example with the opening fence
-at column zero. An ambiguous, indented or unclosed fence cannot hide a
-competing field. The rest of the project page can
+at column zero. Its opening and closing lines must agree whether or not
+indented openers are counted. An ambiguous, indented or unclosed fence
+cannot hide a competing field. The rest of the project page can
 use its own Markdown, including HTML and setext headings. The restricted
 shipped-page parser applies to the installed Method alone.

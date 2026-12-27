@@ -135,7 +135,7 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   `"$STDO" check-references --definition <definition>` and bind each
   breach as a finding; for each page, heading or id it renamed, moved or
   removed, list the citers with
-  `"$STDO" check-references --definition <definition> --cited` and confirm
+  `"$STDO" check-references --definition <definition> --cited TARGET` and confirm
   each still resolves (SPEC_METHOD, Citing and checking).
 - Check satisfied closure conditions; your review event cannot establish them
   or create an additional closing ceremony.
