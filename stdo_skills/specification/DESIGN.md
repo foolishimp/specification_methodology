@@ -46,6 +46,23 @@ to the grant, host capabilities or inputs reopen affected decisions only.
 Installation tests check the routes and source identity. Q19 observes
 the decisions and runnable work separately.
 
+For [SK-22 and SK-23](requirements/README.md) the two hosts use the same
+verified native reader and procedure. Follow the selected Product basis
+after intake. The admitted software starter selects the three delivery
+contexts without an extra host flag. Supply one assigned role to the
+reader. Add the experiment cycle on the first read when relevant.
+If it becomes relevant later, extend the retained role input only while
+its identities and authority still hold. Reacquire after invalidation.
+Use Purpose Context for its applicable constraints and preserve unknowns.
+
+For the Builder context, `skills/stdo-executive/scripts/govern.mjs`
+takes a single supported question. A local check cannot authorise a
+launch or prove workspace isolation. Keep the external runtime
+separate. Compare ordinary work, a coordinated handoff and a resumed
+experiment under [Q20 through Q22](requirements/SCENARIOS.md). Retain
+the actual requests, returned sections, costs, evidence, holds and
+consumer decisions. Measure discovery, activation and execution separately.
+
 Both hosts use `scripts/manage_skills.py` for their bindings.
 
 The wrappers route relevant SDLC decisions to the same Purpose Context adapter

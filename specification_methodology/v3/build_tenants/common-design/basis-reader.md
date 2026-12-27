@@ -6,7 +6,7 @@
 - Supersedes: none
 - Superseded by: none
 
-The `spec` plugin's basis reader, [`read_basis.py`](../common/plugins/spec/scripts/read_basis.py), returns one owning section of one standard of a Product's verified basis, or the list of its headings, or a refusal. It reads Markdown with a closed subset of CommonMark and Python's standard library alone, since the plugin runs where no parser is installed. This page declares its calculus as the [reference tooling design](reference-tooling.md) does: closed carrier sets, each operation as a total function, the laws and their tests. Code units are named `read_basis.function`. The tests are the class `PluginReader` and `HeadingAliases.test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name` in the manager's [`test_reference_binding`](../../../v2/tests/test_reference_binding.py).
+The `spec` plugin's basis reader, [`read_basis.py`](../common/plugins/spec/scripts/read_basis.py), returns named sections, a heading list or a delivery context on the verified basis, or a refusal. It reads Markdown with a closed subset of CommonMark and Python's standard library alone, since the plugin runs where no parser is installed. This page declares its calculus as the [reference tooling design](reference-tooling.md) does: closed carrier sets, each operation as a total function, the laws and their tests. Code units are named `read_basis.function`. The tests are the class `PluginReader` and `HeadingAliases.test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name` in the manager's [`test_reference_binding`](../../../v2/tests/test_reference_binding.py).
 
 ## Operational assumptions
 
@@ -47,8 +47,26 @@ Refusal reasons of the verification, in the order `read_basis.verified` and `run
 | sections | page text, requested words → one section per request: its heading, first and last line, digest and text; or a refusal | each request names exactly one heading, by its words or else by an alias that holds the anchor of the words, or the run is refused; a section runs from its heading to the next heading of its level or a shallower one, or to the end | `read_basis.sections` | `HeadingAliases.test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name`, `PluginReader.test_an_id_at_a_paragraph_opening_is_resolved_by_the_check_in_the_section_the_reader_reads` |
 | check | manager, store, definition → the verified identities; or a refusal | the manager's verification, the manifest's route and digest and the definition's bytes are each compared before anything is returned | `read_basis.verified`, `run` | `PluginReader.test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager` |
 | read | check's inputs, member route, words or the heading list → sections or headings of the verified member; or a refusal | as check, and the member's route, inventory entry, resolved path and digest before the text is parsed, and its bytes again after | `read_basis.run`, `main` | `PluginReader.test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager` |
+| frame | check inputs, one delivery role, optional experiment, retained identity and section budget → verified projection or refusal | resolve a unique catalogue entry, validate the page and named sections and compare their declared and actual sizes and digests | `read_basis.frame` | `test_delivery_contexts.py` |
 
 ## Laws
+
+The [delivery contexts](COORDINATED_SKILLS.md#host-and-context-binding)
+extend the reader through composition of existing operations. The
+catalogue is the verified `standards/frames/FRAME_INPUTS.json`. Resolve
+`sdlc-` plus the requested role to exactly one entry. Retain its task,
+page identity, read-first section identities and the conditional cycle.
+Bind a reusable role digest to the definition path and bytes, installed
+Method, catalogue and declaration. Reuse is valid only for an actor
+holding those ordinary sections after rechecking the project selection,
+assignment and evidence. An extension adds only the cycle. The digest
+cannot attest that the caller retained the input or still has authority.
+
+Reject an unknown role, mismatched retained identity, absent owner,
+ambiguous section, inconsistent size or digest, input drift, or excess
+before returning any section. The budget counts returned UTF-8 section
+bytes. The separately identified page, shared declaration, transport,
+tool history and the rest of the request retain their own costs.
 
 - **Every line has one kind.** `headings` gives each line exactly one kind of the table and returns headings only for a page every line of which it placed. A page it cannot place is refused with the reason of the first line it could not place. Tests: `PluginReader.test_the_reader_refuses_an_html_block_of_a_kind_that_interrupts_a_paragraph`, `PluginReader.test_the_reader_refuses_a_div_block`, `PluginReader.test_the_reader_refuses_a_lone_tag_line_wherever_it_stands`, `PluginReader.test_the_reader_refuses_a_lone_tag_that_opens_a_list_item_or_a_quote_and_would_hide_a_heading`, `PluginReader.test_the_reader_refuses_a_line_opening_with_an_angle_bracket_after_a_list_or_quote_marker_it_adds`, `PluginReader.test_the_reader_refuses_script_that_continues_a_paragraph`, `PluginReader.test_the_reader_refuses_an_anchor_line_alone_anywhere_but_directly_after_a_heading`, `PluginReader.test_the_reader_refuses_an_autolink_that_opens_a_paragraph`, `PluginReader.test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them`, `PluginReader.test_the_reader_reads_a_line_opening_with_an_angle_bracket_that_continues_a_paragraph`.
 - **Refusal over a guess.** Where CommonMark could hide a heading or make one the subset does not read, in an HTML block, a container, an indented line, a comment or a setext underline, the reader refuses; it never returns a heading CommonMark would not give. The tests of the law that every line has one kind hold it case by case; no test proves it over every page.

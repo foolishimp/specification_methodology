@@ -40,6 +40,55 @@ verification yields an incomplete/refused issuer return, not a ready intake.
 
 ## Host and context binding
 
+**Governed software starter.** This revision implements
+[SDLC-01, SDLC-07 and SDLC-11 through SDLC-14](../../specification/requirements/SDLC_DEFAULTS.md#required-behavior)
+in addition to CS-01 through CS-09. Product admission selects the flow
+and Executive configuration together unless an explicit alternative
+governs. Installation makes the starter available. The supplied new
+project selects it in its own declaration. Neither setup nor migration
+rewrites an existing selection. Resolve scope, basis and grant before
+selecting a role. Missing authority holds the affected operation.
+
+| Decision | Initial input and owner | Return |
+|---|---|---|
+| Coordinate | Executive frame, outcome, dependencies, mandates, closed results | Next bounded assignment, disposition or hold, with no edits |
+| Construct | Worker frame, exact change, territory, inputs and falsifier | Candidate or refusal with observed evidence and residuals |
+| Check a transition | Builder frame, step, exact plan, bindings, limits and observed effects | Deterministic verdict or hold for the supplied predicate only |
+
+Each role has one declaration in the existing frame catalogue. The
+reader verifies the basis, catalogue, page and selected owner sections.
+The declaration routes to the governing Method. Its common parts are
+shared. Use the declared first reads once per valid context and follow
+material routes on demand. Compare the bytes needed with the declared
+section budget before returning material. A changed identity or an
+incomplete read invalidates the affected projection. A verified source
+projection supplies no assignment, coverage or authority to act.
+
+For routine work stay with the sufficient Worker. Use the existing
+handoff for a separate Writer or independent assessment. No host is
+required to start an agent. Absent a bound runtime, hold execution and
+allow separately authorised direct work. The local control checks
+reported evidence against an expected effect or a measured interval
+against a limit. Missing evidence is unresolved. A mismatch falsifies
+the predicate. Consult the actual authority and isolation controls
+before any effect, including retries.
+
+When an experiment supplies an input, add the cycle to the role
+selection. Use the work record to carry the question, baseline and
+trace, distinguishing case, proposed operation or composition, formal
+revision, assessment and decision. Compare the composed and expanded
+behaviour including effects. The authorised consumer may retain the
+original, decline or select the assessed revision in a fresh copy.
+Start the next question only after recovering the decision, revision
+and current grant. Reopen affected obligations on drift. A trial grants
+no promotion to wider use.
+
+[Qualification](../../specification/requirements/SDLC_DEFAULTS.md#qualification-obligations)
+checks the actual host entry, decision evidence, selected sections,
+repeated acquisition and the complete observable request separately.
+The negative controls include an existing alternative, insufficient
+capacity, substituted revision and a missing execution grant.
+
 The issuer records what the selected host actually passes: task packet, inherited
 history/instructions, available tool permissions, worksite and returned result.
 It selects fresh context where the frame requires it. A platform that cannot
