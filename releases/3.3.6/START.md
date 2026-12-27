@@ -61,7 +61,14 @@ python3.13 -IB "$reader" frame --role worker --stdo "$rc/bin/stdo" --definition 
 Substitute `executive` or `builder` for the assigned decision. Add
 `--prototype` for the experiment cycle. The result identifies the sources,
 sections and their byte count. The complete request also includes the
-assignment and its material evidence.
+assignment and its material evidence. For a declared section limit use
+`--section-budget` with the available UTF-8 bytes. The reader refuses
+overflow without returning a partial section. When working from a
+prototype include the cycle with the first read. If the question changes
+later, use `--prototype --reuse` with the previous `role_sha256` only
+when the original sections, work authority and evidence are still valid.
+Changed inputs require a fresh check. This reader supports one selected
+local starter declaration. A different composition keeps its own route.
 
 Try a new copy of the greeting task with this request in either client.
 

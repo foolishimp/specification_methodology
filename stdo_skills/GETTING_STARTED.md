@@ -17,7 +17,10 @@ standalone Builder runtime is separate.
 After intake and verification, use the installed native `scripts/read_basis.py`
 with `frame --role executive`, `frame --role worker` or `frame --role builder`
 and the selected `--stdo` and `--definition`. Add `--prototype` for work from
-an experiment. Retain the counterexample, trial decision and exact revision
+an experiment on the initial read. A later refinement may add just
+the cycle using `--prototype --reuse` and a valid retained `role_sha256`.
+Use `--section-budget` for a declared section byte limit, then account for
+remaining request costs. Retain the counterexample, trial decision and exact revision
 for the next experiment. Respect the Product's existing selection.
 
 | What you want | Codex | Claude Code | What you get |

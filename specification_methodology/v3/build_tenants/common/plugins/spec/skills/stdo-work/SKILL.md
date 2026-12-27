@@ -55,7 +55,10 @@ For the new software default, read only the assigned
 and its governing sections after intake. Use [the basis reader](../../scripts/read_basis.py)
 with `frame --role worker` for construction, `frame --role executive` for
 coordination or `frame --role builder` for controls. Add `--prototype`
-when the decision concerns the experiment cycle. Route work from an
+on first use when the decision concerns the experiment cycle. For
+later refinement of a still valid held frame, use `--prototype --reuse`
+with the earlier `role_sha256`. Respect the section budget and any
+separate request limit. Route work from an
 experiment through [the prototype cycle](../../../../standards/SDLC_DEFAULTS.md#from-a-proof-of-concept-to-the-next-experiment)
 without waiting for the caller to name a process. Keep ordinary changes direct.
 Bind the present claim as incremental QA, bounded repair/work closure, or a

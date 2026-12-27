@@ -734,8 +734,10 @@ class F14Sections(unittest.TestCase):
 
 TENANT_FRAMES = ('bootstrap', 'ticket-build', 'candidate-evaluate', 'rf-task-a', 'rf-task-b', 'ac-task-a',
                  'traversal-task-f', 'eb-task-d', 'dm-task-d', 'configuration', 'binding', 'stale-summary',
-                 'acceptance-release', 'member-build-assess', 'product-composition')
+                 'acceptance-release', 'member-build-assess', 'product-composition',
+                 'sdlc-executive', 'sdlc-worker', 'sdlc-builder')
 NEW_FRAMES = ('ticket-build', 'candidate-evaluate')
+DELIVERY_FRAMES = ('sdlc-executive', 'sdlc-worker', 'sdlc-builder')
 
 
 class TenantFrames(unittest.TestCase):
@@ -814,7 +816,7 @@ class TenantFrames(unittest.TestCase):
                 data = self.outputs[TENANT / entry['path']].decode()
                 self.assertIn(f'## Evaluation Family\n\n{entry["task"]}\n', data)
                 self.assertTrue(entry['inputs'])
-                if entry['id'] in NEW_FRAMES:
+                if entry['id'] in NEW_FRAMES + DELIVERY_FRAMES:
                     self.assertNotIn('qualification_task', entry)
                     self.assertEqual(entry['qualification'], 'not qualified in this form')
                 else:

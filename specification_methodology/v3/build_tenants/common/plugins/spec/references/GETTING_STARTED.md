@@ -156,7 +156,7 @@ Bind the actual claim before work: incremental QA, bounded repair/work closure,
 or a named Product acceptance, qualification or release. A local test result
 supports its tested predicate; it does not establish a larger boundary.
 
-New governed software projects start with the
+The admitted software starter supplies the
 [Executive, Worker and Builder contexts](../../../standards/SDLC_DEFAULTS.md#delivery-contexts).
 For a small change the Worker can act directly. For a prototype use
 [the experiment cycle](../../../standards/SDLC_DEFAULTS.md#from-a-proof-of-concept-to-the-next-experiment)

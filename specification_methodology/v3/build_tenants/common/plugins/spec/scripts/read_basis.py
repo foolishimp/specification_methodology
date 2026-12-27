@@ -262,35 +262,93 @@ def sections(text: str, requested):
     return result
 
 
-# The starter narrows acquisition. The Product still selects the basis,
-# the assignment and any additional material needed for this decision.
-FRAMES = {
-    "executive": ("EXECUTIVE_BASELINE", ["Derived Executive frame"]),
-    "worker": ("EXECUTIVE_BASELINE", ["Derived Worker frame"]),
-    "builder": ("ODD", ["The runtime owns continuation and re-entry", "Execution authority audit"]),
-}
+CATALOG = "standards/frames/FRAME_INPUTS.json"
+CYCLE = "from-a-proof-of-concept-to-the-next-experiment"
+ROLES = ("executive", "worker", "builder")
 
 
-def selection(args):
-    if args.command == "read":
-        yield args.member, args.heading
-    elif args.command == "frame":
-        names = ["Delivery contexts", args.role.capitalize() + " context"]
-        if args.prototype:
-            names.append("From a proof of concept to the next experiment")
-        yield "standards/SDLC_DEFAULTS.md", names
-        owner, headings = FRAMES[args.role]
-        yield "standards/" + owner + ".md", headings
+def project_selection(result):
+    """The starter has a single local declaration. Its text remains the Product's decision."""
+    definition = Path(result["definition"])
+    entries = decoded(definition.read_bytes())["reference_frame_bases"]
+    matches = [e for e in entries if result["definition_id"] in e["applies_to"]]
+    if len(matches) != 1:
+        raise Refusal("starter_scope_not_unique")
+    uri = matches[0]["uri"]
+    if not re.fullmatch(r"\./[A-Za-z0-9_./-]+\.md", uri):
+        raise Refusal("unsupported_starter_declaration")
+    parent = definition.parent.resolve(strict=True)
+    path = parent / uri
+    if ".." in Path(uri).parts or path.resolve(strict=True) != path or not path.is_file():
+        raise Refusal("invalid_starter_declaration")
+    return path, digest(path.read_bytes())
+
+
+def frame(args, result, read_member):
+    selection, selection_sha = project_selection(result)
+    catalog = read_member(CATALOG)
+    identity = "sdlc-" + args.role
+    entries = [f for f in decoded(catalog)["frames"] if f["id"] == identity]
+    if len(entries) != 1:
+        raise Refusal("frame_missing_or_ambiguous")
+    entry = entries[0]
+    if entry["path"] != "standards/frames/" + identity + ".md":
+        raise Refusal("frame_path_mismatch")
+    page = read_member(entry["path"])
+    if digest(page) != entry["sha256"] or len(page) != entry["bytes"]:
+        raise Refusal("frame_declaration_mismatch")
+    # Content identity enables reuse only after the caller has checked the
+    # actual mandate, evidence, retained material and continuing applicability.
+    key = [result["definition"], result["definition_sha256"], selection_sha,
+           result["basis_uri"], result["manifest_sha256"], digest(catalog), identity, entry["sha256"]]
+    role_sha = digest(json.dumps(key, separators=(",", ":")).encode())
+    if args.reuse is not None and (not args.prototype or args.reuse != role_sha):
+        raise Refusal("retained_role_mismatch")
+    routes = entry["routes"]
+    initial = [r for r in routes if r["acquire"] == "read_first"]
+    extra = [r for r in routes if r["anchor"] == CYCLE and r["owner"] == "standards/SDLC_DEFAULTS.md"]
+    if (not initial or len(extra) != 1 or extra[0]["acquire"] != "when_material"
+            or sum(r["bytes"] for r in initial) != entry["size"]["read_first_bytes"]):
+        raise Refusal("invalid_frame_routes")
+    chosen = ([] if args.reuse else initial) + (extra if args.prototype else [])
+    required = sum(r["bytes"] for r in chosen)
+    if args.section_budget is not None and required > args.section_budget:
+        raise Refusal("section_budget_exceeded")
+    by_owner = {}
+    for r in chosen:
+        by_owner.setdefault(r["owner"], []).append(r)
+    members = []
+    for owner, targets in by_owner.items():
+        raw = read_member(owner)
+        text = raw.decode("utf-8")
+        names = headings(text)
+        requested = []
+        for route in targets:
+            found = [name for _, _, name in names if anchor(name) == route["anchor"]]
+            if len(found) != 1:
+                raise Refusal("frame_heading_missing_or_ambiguous")
+            requested.append(found[0])
+        selected = sections(text, requested)
+        for item, target in zip(selected, targets, strict=True):
+            if item["sha256"] != target["section_sha256"] or len(item["text"].encode()) != target["bytes"]:
+                raise Refusal("frame_section_mismatch")
+        members.append(dict(member_uri=result["basis_uri"] + owner, member_sha256=digest(raw),
+                            sections=selected))
+    if project_selection(result) != (selection, selection_sha):
+        raise Refusal("project_selection_changed")
+    result.update(role=args.role, prototype=args.prototype, role_sha256=role_sha,
+                  project_selection_sha256=selection_sha, reused_role=args.reuse is not None,
+                  catalog_sha256=digest(catalog), members=members, section_bytes=required,
+                  declaration={k: entry[k] for k in ("id", "path", "sha256", "bytes", "size", "qualification")})
 
 
 def run(args):
     root, manifest, result = verified(args)
-    is_frame = args.command == "frame"
-    if is_frame:
-        result.update(role=args.role, prototype=args.prototype, members=[], section_bytes=0)
-    for member, requested in selection(args):
+    observed = {}
+
+    def read_member(member):
         path = PurePosixPath(member)
-        if (not re.fullmatch(r"standards/[A-Za-z0-9_./-]+\.md", member)
+        if (member != CATALOG and not re.fullmatch(r"standards/[A-Za-z0-9_./-]+\.md", member)
                 or path.as_posix() != member or any(p in {".", ".."} for p in path.parts)):
             raise Refusal("invalid_member_route")
         standards = manifest["standards"]
@@ -305,16 +363,23 @@ def run(args):
         uri = result["basis_uri"] + member
         route = call(args.stdo, args.store, ["resolve", uri], args.timeout)
         selected = Path(route.get("path", "")).resolve(strict=True)
-        expected_path = root / member
-        if route.get("uri") != uri or selected != expected_path or not selected.is_relative_to(root):
+        if route.get("uri") != uri or selected != root / member or not selected.is_relative_to(root):
             raise Refusal("member_route_mismatch")
         raw = selected.read_bytes()
         if digest(raw) != entries[0].get("sha256"):
             raise Refusal("member_digest_mismatch")
+        observed[selected] = entries[0]["sha256"]
+        return raw
+
+    if args.command == "frame":
+        frame(args, result, read_member)
+    elif args.command == "read":
+        if args.member == CATALOG:
+            raise Refusal("invalid_member_route")
+        raw = read_member(args.member)
         text = raw.decode("utf-8")
-        part = {} if is_frame else result
-        part.update({"member_uri": uri, "member_sha256": digest(raw)})
-        if not is_frame and args.list_headings:
+        result.update(member_uri=result["basis_uri"] + args.member, member_sha256=digest(raw))
+        if args.list_headings:
             parsed = headings(text)
             counts = {}
             for _, _, name in parsed:
@@ -322,18 +387,10 @@ def run(args):
             result["headings"] = [{"heading": name, "level": level, "first_line": line + 1,
                                    "unique": counts[name] == 1} for line, level, name in parsed]
         else:
-            part["sections"] = sections(text, requested)
-            if is_frame:
-                result["members"].append(part)
-                result["section_bytes"] += sum(len(s["text"].encode()) for s in part["sections"])
-        # The entire file was hashed locally; only the requested projection is returned.
-        if selected.read_bytes() != raw:
+            result["sections"] = sections(text, args.heading)
+    for path, expected in observed.items():
+        if path.resolve(strict=True) != path or digest(path.read_bytes()) != expected:
             raise Refusal("member_changed")
-    if is_frame:
-        for part in result["members"]:
-            member = part["member_uri"].removeprefix(result["basis_uri"])
-            if digest((root / member).read_bytes()) != part["member_sha256"]:
-                raise Refusal("member_changed")
     if digest(Path(result["definition"]).read_bytes()) != result["definition_sha256"]:
         raise Refusal("definition_changed")
     return result
@@ -349,7 +406,10 @@ def main(argv=None):
         sub.add_argument("--definition", required=True)
         sub.add_argument("--timeout", type=float, default=30)
         if name == "frame":
-            sub.add_argument("--role", choices=tuple(FRAMES), required=True)
+            sub.add_argument("--role", choices=ROLES, required=True)
+            sub.add_argument("--section-budget", type=int,
+                             help="maximum returned UTF-8 section bytes, excluding metadata and host input")
+            sub.add_argument("--reuse", help="role_sha256 already held for this --prototype extension")
             sub.add_argument("--prototype", action="store_true",
                              help="include the experiment cycle when material to the assignment")
         if name == "read":

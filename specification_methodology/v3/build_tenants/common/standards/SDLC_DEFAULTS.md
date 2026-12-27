@@ -58,8 +58,12 @@ For a new governed software project the [starter basis](templates/PROJECT_REFERE
 selects the Executive, Worker and Builder arrangement when admitted.
 Respect an existing selection or explicit alternative. On entry, handoff
 and restart read the assigned context and its material owners. Select
-[Executive](#executive-context), [Worker](#worker-context) or
-[Builder](#builder-context) by the actual assignment. Keep required
+[Executive](frames/sdlc-executive.md), [Worker](frames/sdlc-worker.md) or
+[Builder](frames/sdlc-builder.md) by the actual assignment. Read its
+declaration and the common parts once while applicable. Include the
+experiment cycle on the first read when the task needs it. If it becomes
+material later, add that section to the verified context. Recheck the
+selection, grant, subject and evidence before reuse. Keep required
 independent [review](EXECUTIVE_BASELINE.md#derived-reviewer-frame)
 separate.
 Use [bounded context](ACTIVATION.md#context-construction-under-an-envelope).

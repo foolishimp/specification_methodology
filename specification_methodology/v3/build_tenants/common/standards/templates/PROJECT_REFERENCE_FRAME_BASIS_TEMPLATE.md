@@ -38,6 +38,11 @@ contexts, with EXECUTIVE_BASELINE. Use the Executive for coordination,
 the Worker for implementation and the Builder context for deterministic
 controls. Enter From a proof of concept to the next experiment by default
 when the work involves a prototype. Keep routine work direct.
+Use the selected Method's [Executive](../frames/sdlc-executive.md),
+[Worker](../frames/sdlc-worker.md) and [Builder](../frames/sdlc-builder.md)
+declarations with their common parts. Resolve the deciding sources
+and actual grants before each activation. Retain eligible section
+identities for the next decision. Recheck material changes before reuse.
 
 - Builder binding and permitted operations: direct work only until an
   authorised runtime and graph are bound. Hold any required missing control.

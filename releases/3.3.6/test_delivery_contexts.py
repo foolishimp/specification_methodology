@@ -92,6 +92,77 @@ class Delivery(unittest.TestCase):
                 self.assertEqual(reply["section_bytes"], sum(len(s["text"].encode()) for s in sections))
                 print(role, "experiment" if experiment else "ordinary", reply["section_bytes"], "bytes")
 
+    def test_role_declarations_and_cost(self):
+        catalog = METHOD / "standards/frames/FRAME_INPUTS.json"
+        entries = json.loads(catalog.read_bytes())["frames"]
+        reads = {}
+        for role in ROLES:
+            with self.subTest(role=role):
+                named = [r for r in entries if r["id"] == "sdlc-" + role]
+                self.assertEqual(len(named), 1, role)
+                entry = named[0]
+                result = frame(role)
+                self.assertEqual(result["catalog_sha256"], sha(catalog.read_bytes()))
+                self.assertEqual(result["declaration"]["sha256"], sha((METHOD / entry["path"]).read_bytes()))
+                self.assertEqual(result["declaration"]["id"], entry["id"])
+                self.assertEqual(result["section_bytes"], entry["size"]["read_first_bytes"])
+                targets = {(r["owner"], r["section_sha256"], r["bytes"])
+                           for r in entry["routes"] if r["acquire"] == "read_first"}
+                actual = {(part["member_uri"].removeprefix(result["basis_uri"]), item["sha256"], len(item["text"].encode()))
+                          for part in result["members"] for item in part["sections"]}
+                self.assertEqual(actual, targets)
+                reads[role] = actual
+        combined = set().union(*reads.values())
+        total = sum(row[2] for row in combined)
+        for role, selected in reads.items():
+            size = sum(row[2] for row in selected)
+            self.assertLess(size, total)
+            print(role, size, "of", total, "unique first-read bytes across the three roles")
+
+    def test_refine_without_rereading(self):
+        role = frame("worker")
+        experiment = frame("worker", "--prototype")
+        amount = experiment["section_bytes"] - role["section_bytes"]
+        self.assertGreater(amount, 0)
+        flags = ("--prototype", "--reuse", role["role_sha256"])
+        delta = frame("worker", *flags, "--section-budget", str(amount))
+        self.assertEqual([s["heading"] for m in delta["members"] for s in m["sections"]], [CYCLE])
+        self.assertEqual(delta["section_bytes"], amount)
+        self.assertEqual(delta["role_sha256"], role["role_sha256"])
+        self.assertEqual(delta["members"][0]["sections"][0], experiment["members"][0]["sections"][-1])
+        for target, args in [
+            ("worker", (*flags, "--section-budget", str(amount - 1))),
+            ("worker", ("--section-budget", str(role["section_bytes"] - 1))),
+            ("worker", ("--section-budget", "-1")),
+            ("worker", ("--reuse", role["role_sha256"])),
+            ("executive", flags),
+            ("worker", ("--prototype", "--reuse", "0" * 64)),
+        ]:
+            refused = frame(target, *args, expect=1)
+            self.assertEqual(refused["status"], "refused")
+            self.assertNotIn("members", refused)
+        self.assertEqual(frame("worker", "--section-budget", str(role["section_bytes"])), role)
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp).resolve() / "new-project"
+            shutil.copytree(PROJECT, copy, ignore=shutil.ignore_patterns(".agents", ".claude"))
+            definition = copy / DEFINITION.name
+            self.assertEqual(frame("worker", *flags, definition=definition, expect=1)["reason"],
+                             "retained_role_mismatch")
+            prior = frame("worker", definition=definition)["role_sha256"]
+            basis = copy / "specification/REFERENCE_FRAME_BASIS.md"
+            original = basis.read_bytes()
+            basis.write_bytes(b"# Existing direct project\n")
+            self.assertEqual(frame("worker", "--prototype", "--reuse", prior, definition=definition,
+                                   expect=1)["reason"], "retained_role_mismatch")
+            basis.unlink()
+            missing = frame("worker", definition=definition, expect=1)
+            self.assertNotIn("members", missing)
+            basis.write_bytes(original)
+            definition.write_bytes(definition.read_bytes() + b"\\n")
+            self.assertEqual(frame("worker", "--prototype", "--reuse", prior, definition=definition,
+                                   expect=1)["reason"], "retained_role_mismatch")
+        print("extended", role["section_bytes"], "held bytes with", amount, "new bytes")
+
     def test_ticket_read_limit(self):
         catalog = json.loads((METHOD / "standards/frames/FRAME_INPUTS.json").read_bytes())
         for f in catalog["frames"]:

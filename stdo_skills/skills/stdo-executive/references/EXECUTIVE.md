@@ -16,8 +16,10 @@ native `scripts/read_basis.py frame --role executive` with the bound
 manager and definition. Retain outcome, dependencies, returns and open
 decisions. A Worker acquires its own `--role worker` context. Use
 `--role builder` for the transition inputs and evidence only. Include
-`--prototype` when learning from an experiment or trying an assessed
-revision. Retain the original and the consumer's decision for restart.
+`--prototype` on first use when learning from an experiment or
+trying an assessed revision. If newly material, extend a still valid
+held context with `--prototype --reuse` and its `role_sha256` after
+checking project selection, grant, subject and evidence. Retain the original and the consumer's decision for restart.
 Keep other selections on their own routes.
 
 First establish the principal, named outcome, assigned workspace, permitted

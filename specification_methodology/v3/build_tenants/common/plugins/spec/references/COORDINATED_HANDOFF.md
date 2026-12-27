@@ -245,6 +245,17 @@ Use the reader’s `frame` operation with `--role executive`, `--role worker`
 or `--role builder`. Include `--prototype` when the decision concerns
 the experiment cycle. It returns the selected guidance and the governing
 frame or control sections. Follow further material owners as needed.
+The starter reader requires authority to read the Product's single local
+frame declaration for its own scope. Follow its actual selection. Use
+named reads for a different or composed basis. For a declared bound on
+returned section bytes pass `--section-budget`. This excludes metadata,
+the declaration, common parts, prior context and the rest of the request.
+Read a known experiment with the role once. If an experiment becomes
+material later and the initial role sections are still held, recheck the
+grant, evidence and project selection. Supply `--prototype --reuse` with
+the retained `role_sha256`. That extension returns the additional section
+only. A missing or mismatched input requires re-entry. A digest alone
+cannot establish that earlier material is held or authorise reuse.
 For independent assessment use the separate review frame. Preserve
 older and alternative configurations and the limits on execution.
 Keep incremental QA, a bounded repair verification and a named acceptance or

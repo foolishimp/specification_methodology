@@ -22,6 +22,7 @@
     ],
     "build_tenants/common-design/COORDINATED_SKILLS.md": [
       "eb02e4dcfb6a6b79 coordinated-native-skill-design",
+      "1839c608c075e740 host-and-context-binding",
       "52f1c309ca7aef89 qualification-and-distribution"
     ],
     "build_tenants/common-design/README.md": [
@@ -31,7 +32,8 @@
       "4450687f079fd982 review-flow-owner-and-projection-design"
     ],
     "build_tenants/common-design/basis-reader.md": [
-      "e7b26dc7ecf66c27 basis-reader-design"
+      "e7b26dc7ecf66c27 basis-reader-design",
+      "9d93a7e317ead8eb laws"
     ],
     "build_tenants/common-design/definition-adoption.md": [
       "f14aea306f9018fd definition-adoption-design"
@@ -495,7 +497,7 @@
     "build_tenants/common/standards/SDLC_DEFAULTS.md": [
       "608bd6cb92beb648 builder-context",
       "0f8804beeb558ae1 causal-triage",
-      "965e9534131b9887 delivery-contexts",
+      "f6c394778fb11239 delivery-contexts",
       "e92f368e2598f994 executive-context",
       "7d580ef4ae1e6709 from-a-proof-of-concept-to-the-next-experiment",
       "57bd16372b5d5f40 recording-before-return",
@@ -634,6 +636,9 @@
     "build_tenants/common/standards/examples/SDLC_DEFAULTS.md": [
       "32cba3c39350c931 sdlc-default-cases"
     ],
+    "build_tenants/common/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md": [
+      "ae899dc62346891e sdlc-default-selection"
+    ],
     "build_tenants/common/standards/templates/README.md": [
       "596603220950d421 every-template-and-where-it-goes",
       "83ce372597e441bc goals-intent-and-product",
@@ -654,7 +659,8 @@
       "2cb705dbf24b4a34 preceding-coordinated-skills-delivery",
       "88896b2f4677796b published-builder-release",
       "ac299f232361467c published-documentation-predecessor",
-      "15ec44ca89a603f0 published-predecessor"
+      "15ec44ca89a603f0 published-predecessor",
+      "c0ebf7901a60c821 roadmap"
     ],
     "specification/INTENT.md": [
       "8d3dd7c8fdacebdf direction",
@@ -736,7 +742,7 @@
       "75fecbcd42cc6be1 bounded-transitions-and-reference-frames",
       "6b43fc0bf35c73c0 build-tenant-binding-requirement",
       "34690594a206658e categorical-demonstration-standard",
-      "5a239c64a066bd5e common-requirements",
+      "fab443a156527faa common-requirements",
       "d75c74c16dca1b70 constraint-surfaces-and-logic-compression",
       "0de3a6e80dc37a34 foundational-reduction-requirement",
       "f6c2a7ab261ac9d3 reference-binding-requirement",
@@ -2747,6 +2753,10 @@
     "RQ-7",
     "RQ-8",
     "RQ-9",
+    "SDLC-11",
+    "SDLC-12",
+    "SDLC-13",
+    "SDLC-14",
     "SL-1",
     "SL-10",
     "SL-11",
