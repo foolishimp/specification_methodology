@@ -81,9 +81,11 @@
       "id": "W13"
     },
     {
-      "after_sha256": "fd5a234043670c6d4d4b9e8aa96267f66d42dbfedc1108aba967c5e4590cfae3",
+      "after_sha256": "214d2d8b30e4941e5980bc680c2d4c2582d0b9d5a038f5f4e82a8f40d372692a",
       "before_sha256": "fd5a234043670c6d4d4b9e8aa96267f66d42dbfedc1108aba967c5e4590cfae3",
-      "changed_fields": [],
+      "changed_fields": [
+        "source_refs"
+      ],
       "id": "W14"
     },
     {
@@ -195,9 +197,11 @@
       "id": "W32"
     },
     {
-      "after_sha256": "5a1e26c69117852d37fff503ae5c928ac4b4109837c9b05aa629456feb68cc17",
+      "after_sha256": "e6cea474245bc40e5f7f21f1330df812bc71c40ff1de1eb6b142e416bc609db3",
       "before_sha256": "5a1e26c69117852d37fff503ae5c928ac4b4109837c9b05aa629456feb68cc17",
-      "changed_fields": [],
+      "changed_fields": [
+        "source_refs"
+      ],
       "id": "W33"
     },
     {
@@ -243,9 +247,12 @@
       "id": "W40"
     },
     {
-      "after_sha256": "5904420c61f2d8c431b1bbe16c39eb82109c6233b2b6a5d4ae5f64dc0e7f517e",
+      "after_sha256": "d839c89819c9b647f0ca8fe0c53141c95b773d74d87b8817710c2f483520c889",
       "before_sha256": "5904420c61f2d8c431b1bbe16c39eb82109c6233b2b6a5d4ae5f64dc0e7f517e",
-      "changed_fields": [],
+      "changed_fields": [
+        "source_refs",
+        "text"
+      ],
       "id": "W41"
     }
   ],

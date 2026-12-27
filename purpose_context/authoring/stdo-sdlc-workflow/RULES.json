@@ -1334,11 +1334,11 @@
       "kind": "obligation",
       "precedence": [],
       "quotes": [
-        "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --definition <definition> --cited`, naming the page, the page and heading, or the id.",
-        "A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page.",
-        "After editing pages and before closing the work, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`, repair each breach and read each note once."
+        "Before renaming, moving or removing a page, heading or id that a page cites, use the verified absolute manager as `\"$STDO\"` and list its citers with `\"$STDO\" check-references --definition <definition> --cited TARGET`.",
+        "A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `\"$STDO\" retarget` rewrites the citers of a moved or renamed page.",
+        "After editing pages and before closing the work, run `\"$STDO\" record-names --definition <definition> --write`, then `\"$STDO\" check-references --definition <definition>`, repair each breach and read each note once."
       ],
-      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --definition <definition> --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`, repair each breach and read each note once; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, use the verified absolute manager as `\"$STDO\"` and list its citers with `\"$STDO\" check-references --definition <definition> --cited TARGET`. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `\"$STDO\" retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `\"$STDO\" record-names --definition <definition> --write`, then `\"$STDO\" check-references --definition <definition>`, repair each breach and read each note once. TARGET names the page, page and heading, or id. The names record that `\"$STDO\" record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
       "unknowns": [],
       "when": {
         "all": [],

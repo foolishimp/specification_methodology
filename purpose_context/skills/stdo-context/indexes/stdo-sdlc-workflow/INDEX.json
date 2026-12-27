@@ -1,6 +1,6 @@
 {
-  "corpus_sha256": "4733e580bb52f4f0098ebeab937ff1706ab364b444a6e9cdaf51b715715dcfa7",
-  "input_view_sha256": "575bae8850a1be937a021458a35ae6185a90c22af250995bd77ea0c8074ae05d",
+  "corpus_sha256": "6080cbe6cec5a62ec27d2f103e623bdb047fe74d54ac14dcdf802e446f555522",
+  "input_view_sha256": "9f636cb3789115ac033fd172619bed23f820c03381b8b05200d558271104c4cc",
   "profile": "stdo.context-index/1",
   "purpose_id": "sdlc-workflow/1",
   "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
@@ -410,7 +410,7 @@
           "start_line": 190
         },
         {
-          "end_line": 275,
+          "end_line": 276,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 223
         }
@@ -1025,7 +1025,7 @@
           "start_line": 1206
         },
         {
-          "end_line": 275,
+          "end_line": 276,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 223
         }
@@ -1304,7 +1304,7 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 275,
+          "end_line": 276,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 223
         },
@@ -1314,7 +1314,7 @@
           "start_line": 672
         }
       ],
-      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --definition <definition> --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`, repair each breach and read each note once; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, use the verified absolute manager as `\"$STDO\"` and list its citers with `\"$STDO\" check-references --definition <definition> --cited TARGET`. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `\"$STDO\" retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `\"$STDO\" record-names --definition <definition> --write`, then `\"$STDO\" check-references --definition <definition>`, repair each breach and read each note once. TARGET names the page, page and heading, or id. The names record that `\"$STDO\" record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
       "unknowns": [],
       "when": {
         "all": [],
