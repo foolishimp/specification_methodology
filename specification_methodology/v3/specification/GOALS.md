@@ -2,6 +2,12 @@
 
 ## Roadmap
 
+**Governed software starter.** A new project receives the
+[default delivery contexts and experiment cycle](requirements/SDLC_DEFAULTS.md#required-behavior)
+through ordinary setup. Show first use, measured context, safe handoff
+and restart on both hosts under the [qualification obligations](requirements/SDLC_DEFAULTS.md#qualification-obligations).
+Existing projects keep their selection.
+
 **3.3.3 · Published foundation.** The Method, manager, Purpose Context and STDO
 Skills form the public release. Builder follows a separate private track.
 

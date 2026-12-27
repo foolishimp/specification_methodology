@@ -8,6 +8,7 @@
 | GS-04 Retire obsolete active routes | Old local engine, registry/formal guides and legacy tenant source archived | Exact preimages, coherent current routes and dependency sweep |
 | GS-05 Package honestly | Separate development/release inventories; exact native release binding; historical releases untouched | Fresh disposable package/install/verify/remove and preserved release hashes |
 | GS-06 Deliver the adopted SDLC default | Relevant work/review/refresh routes select the declared workflow purpose and source default | Bounded actual-use evidence for drift, causal re-entry, repair stopping, real boundary assessment, uncertainty and evidence reuse |
+| GS-07 Use the software starter on first entry | Both hosts consume the selected role context and conditional experiment cycle under [SK-22 and SK-23](requirements/README.md) | [Q20 through Q22](requirements/SCENARIOS.md) with actual reads, decisions, evidence and a fresh return |
 
 T-016 carries the current Skills retirement. The earlier work record is
 the repository

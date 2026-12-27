@@ -1,8 +1,10 @@
 # Common Requirements
 
-The current [adoptable SDLC defaults](SDLC_DEFAULTS.md) require a selected
-default QA, causal triage, lawful re-entry and bounded verification route,
-with explicit qualification obligations. This source increment changes no
+The [software starter requirements](SDLC_DEFAULTS.md#required-behavior)
+select the Executive, Worker and Builder contexts with the SDLC flow.
+They cover economical context acquisition, evidence controls and the
+experiment cycle. [Qualification](SDLC_DEFAULTS.md#qualification-obligations)
+includes first use on each supported host and preservation of alternatives. This source increment changes no
 installed construction basis or historical acceptance record.
 
 The common requirements bind both build tenants' candidates. This file holds the requirements that come from this Product. The other files hold the rest:
