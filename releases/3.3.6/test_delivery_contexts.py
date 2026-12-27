@@ -82,6 +82,30 @@ class Delivery(unittest.TestCase):
                 self.assertIn(host + "/stdo-skills/decision.py --role executive",
                               (skills / "stdo-executive" / relative).read_text())
 
+    def test_page_checks_use_installed_manager(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            other = base / "stdo"
+            other.write_text("#!/bin/sh\nexit 67\n")
+            other.chmod(0o755)
+            for host in HOSTS:
+                launcher = PROJECT / host / "stdo-skills/decision.py"
+                for search in ("/usr/bin:/bin", f"{base}:/usr/bin:/bin"):
+                    with self.subTest(host=host, search=search):
+                        env = dict(os.environ, PATH=search)
+                        result = subprocess.check_output(
+                            [sys.executable, "-IB", launcher, "--manager"],
+                            cwd=PROJECT, env=env, text=True, timeout=20)
+                        manager = Path(result.rstrip("\n"))
+                        self.assertEqual(manager, MANAGER)
+                        for action, options in [("status", ["--verify"]), ("record-names", []),
+                                                ("check-references", [])]:
+                            answer = subprocess.run([manager, action, "--definition", DEFINITION, *options],
+                                                    cwd=PROJECT, env=env, capture_output=True, timeout=90)
+                            self.assertEqual(answer.returncode, 0, answer.stderr[-400:])
+                            if action == "status":
+                                self.assertTrue(json.loads(answer.stdout)["valid"])
+
     def test_transition_entry_selects_only_builder(self):
         # The control executable is installed under stdo-executive. Its
         # location must not send a transition check through coordination.

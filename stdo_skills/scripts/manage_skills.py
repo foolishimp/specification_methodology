@@ -211,9 +211,18 @@ def prepared(args):
                 'project = Path(__file__).resolve().parents[2]\n'
                 f'definition = project / {str(definition)!r}\n'
                 f'reader = {str(reader)!r}\nmanager = {str(manager)!r}\n'
+                'if sys.argv[1:] == ["--manager"]:\n'
+                '    print(manager)\n'
+                '    sys.exit(0)\n'
                 'os.execv(sys.executable, [sys.executable, "-IB", reader, "frame", "--direct",\n'
                 '                         *sys.argv[1:], "--stdo", manager, "--definition", str(definition)])\n'
             ).encode()
+            body = (
+                '\n**Selected manager.** Run `' + command + ' --manager` from the project root '
+                'to locate the absolute launcher without reading a role. Use that path as '
+                '`"$STDO"` for verification and page checks, even if a different manager '
+                'is on PATH. Verify the actual definition and selected basis before use.\n'
+            ) + body
             intro = (
                 '\n**For the selected software starter.** Direct work needs no issuer. '
                 'Check the actual instruction, limits, evidence and return. Record an existing '

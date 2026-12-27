@@ -23,7 +23,18 @@ cd "$rc/example"
 "$rc/bin/stdo" bootstrap --definition stdo_trial.json --check
 ```
 
-Keep the receipt and digest printed for each host. You can substitute
+Keep the receipt and digest printed for each host. Use the full launcher
+path for every manager command. In a fresh shell at the example root,
+Codex can recover and verify it with the following commands.
+
+```sh
+STDO=$(python3.13 -IB .agents/stdo-skills/decision.py --manager) &&
+  "$STDO" status --definition stdo_trial.json --verify
+```
+
+For Claude use `.claude` in place of `.agents`. This lookup reads no role.
+Use the verified launcher for page checks. Ignore any other `stdo` on PATH.
+ You can substitute
 `codex` or `claude` for `both` to install just those Skills. The bootstrap
 always covers all targets declared in that Product Definition.
 
