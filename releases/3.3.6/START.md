@@ -51,7 +51,13 @@ context for the inputs and evidence of a governed transition. The
 [standalone runtime](BUILDER.md) is separate. A small change can go
 straight to a Worker.
 
-You can inspect the Worker input from the example directory.
+For even a one-line implementation, read the Worker input before
+acting. A successful `check` verifies the installation only. Retain the
+admission decision for the exact task, authority, scope, evidence and
+return path. Hold a missing decision or required frame. A frame read
+alone cannot authorise a change or constrain a native tool.
+
+From the example directory run the following command.
 
 ```sh
 reader="$rc/store/releases/v3.3.6/plugins/spec/scripts/read_basis.py"

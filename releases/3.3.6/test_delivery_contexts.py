@@ -70,6 +70,8 @@ class Delivery(unittest.TestCase):
                 self.assertIn("Independent assessment", entry)
                 self.assertIn("--held-common", entry)
                 self.assertIn("--context-budget", entry)
+                self.assertIn("loads no role", entry)
+                self.assertLess(entry.index("frame --role worker"), entry.index("Follow the exact"))
             self.assertIn("frame --role executive",
                           (skills / "stdo-executive/references/EXECUTIVE.md").read_text())
 

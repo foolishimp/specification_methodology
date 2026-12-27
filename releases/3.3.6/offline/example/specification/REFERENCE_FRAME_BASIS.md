@@ -7,6 +7,10 @@ flow and Delivery contexts, with the EXECUTIVE_BASELINE configuration.
 Choose the context for the current decision before reading the return.
 The Executive coordinates and resumes the outcome across assignments.
 A Worker implements a change. A bounded greeting can proceed directly.
+Even for a single line, read `frame --role worker` before submission.
+A successful `check` verifies the installed basis only. Record the
+admission of the exact work contract separately. Hold any missing
+context or required admission before acting.
 Use only the Builder context for a deterministic transition check,
 including checking the result of a Worker’s plan. Independent assessment
 uses the separate Derived Reviewer frame in EXECUTIVE_BASELINE and

@@ -192,24 +192,26 @@ def prepared(args):
         body += '\nUse the [host and role guide](../../' + bundle + '/GETTING_STARTED.md#how-to-use-stdo). Direct Skills use the native coding agent. The standalone Builder is optional and holds live model dispatch.\n'
         if name in ('stdo-work', 'stdo-review') and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
             reader = (Path(method['native_root']) / 'scripts/read_basis.py').as_uri()
-            body += (
-                '\nFor the admitted software starter, select by the current decision. '
-                'Read one initial context through the [verified reader](' + reader + ') with `--definition` and `--stdo`. '
-                'Checking the recorded inputs, result or authority of a transition uses only `frame --role builder`, '
-                'even when inspecting a Worker return. A new implementation uses Worker. '
-                'Coordination or recovery of an outcome across assignments uses Executive. '
-                'For independent assessment start with the governing requirement, then '
+            body = (
+                '\n**Before acting on an admitted software starter**, bind the grant, selection and admission record. '
+                'Use the [verified reader](' + reader + ') with `--definition` and `--stdo`. '
+                '`check` verifies the installation only. It loads no role. '
+                'Read one context for this decision before changing a file, submitting work or issuing an assignment. '
+                'Withhold the effect if its required context or admission is missing.\n\n'
+                '- Implement even a one-line change with `frame --role worker`.\n'
+                '- Coordinate or resume work across assignments with `frame --role executive`.\n'
+                '- For a deterministic transition check use only `frame --role builder`, even for a Worker return.\n'
+                '- For an independent assessment derive expectations first. Use '
                 '`read --member standards/EXECUTIVE_BASELINE.md --heading "Derived Reviewer frame"` '
                 'and `read --member standards/EVALUATION.md --heading "Independent assessment"`. '
-                'Keep the reviewed author’s context separate. '
-                'For work from an experiment include `--prototype` in the selected frame call. '
-                'A Reviewer reads only the applicable cycle and review owners directly. '
-                'Use `--context-budget` to limit delivered frame bytes. '
-                'Send `--held-common` with `common.sha256` only when those verified lines remain applicable and in hand.\n'
-            )
-        if name == 'stdo-work' and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
-            reader = (Path(method['native_root']) / 'scripts/read_basis.py').as_uri()
-            body += '\nAfter intake, follow the Product selection. For the new software default use the [verified reader](' + reader + ') with `frame --role worker` for construction, `frame --role executive` for coordination or `frame --role builder` for control decisions. Supply `--stdo` and `--definition`. Include `--prototype` on first use for work from an experiment or a trial revision. Extend a still valid held role with `--prototype --reuse` and the retained `role_sha256` only if needed later. Use `--section-budget` for a declared section byte limit. Keep ordinary work direct and preserve existing alternatives.\n'
+                'Keep the reviewed author’s context separate.\n\n'
+                'When learning from an experiment, include `--prototype` with the selected frame. '
+                'For later refinement use `--prototype --reuse` with the current `role_sha256`. '
+                'A Reviewer reads applicable cycle and review owners directly. '
+                'Use `--context-budget` for delivered frame bytes and `--section-budget` for routed sections. '
+                'Use `--held-common` with `common.sha256` only for applicable lines still in hand. '
+                'Follow an existing choice or explicit alternative on its own terms.\n'
+            ) + body
         if name == 'stdo-work':
             body += '\nWhen assigned as Executive, use the [shared delivery procedure](../stdo-executive/references/EXECUTIVE.md) on entry, return and resumption. Bind the mandate and Executive frame before coordinating. Keep the receiving model unless configured. Choose sufficient effort for this assignment and record why.\n'
         files['skills/' + name + '/SKILL.md'] = (header + body).encode()
