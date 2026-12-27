@@ -241,7 +241,10 @@ in that selection. At assignment and return bind the next decision to
 or `Builder context` for transition controls. Acquire only the needed
 sections with the verified [basis reader](PRODUCT_BASIS.md). Follow
 `From a proof of concept to the next experiment` on prototype work.
-Use the reader’s `frame` operation with `--role executive`, `--role worker`
+Use the issued packet once. Have the operator recheck its receipt at use.
+Hold for a missing or stale packet or failed check. Do not reread its frame.
+Only for separate inspection or a project using direct acquisition, use
+the reader’s `frame` operation with `--role executive`, `--role worker`
 or `--role builder`. Include `--prototype` when the decision concerns
 the experiment cycle. It returns the selected guidance and the governing
 frame or control sections. Follow further material owners as needed.

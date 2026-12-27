@@ -52,7 +52,10 @@ Resolve the accepted frame basis's default-flow selection through
 [the selected review flow](../../references/COORDINATED_HANDOFF.md#review-flow-from-the-selected-basis).
 For the new software default, read only the assigned
 [delivery context](../../../../standards/SDLC_DEFAULTS.md#delivery-contexts)
-and its governing sections after intake. Use [the basis reader](../../scripts/read_basis.py)
+and its governing sections after intake. Use the issued packet once.
+Have the operator recheck its receipt at use. Hold for a missing or stale
+packet or failed check. Do not reread its frame. Only for separate inspection
+or a project using direct acquisition, use [the basis reader](../../scripts/read_basis.py)
 with `frame --role worker` for construction, `frame --role executive` for
 coordination or `frame --role builder` for controls. Add `--prototype`
 on first use when the decision concerns the experiment cycle. For
