@@ -298,25 +298,36 @@ def project_selection(result):
     label = r"Software[ \t]+starter[ \t]+profile"
     atx = re.compile(r"[ \t]*#{1,6}[ \t]+" + label + r"[ \t#]*", re.IGNORECASE)
     plain = re.compile(r"[ \t]*" + label + r"[ \t]*", re.IGNORECASE)
+    # Only a closed, top-level example can quote the declaration syntax.
+    # In particular, the indented end of a fence in a list is not a new
+    # opener. Keep ambiguous or unclosed examples visible to conflict checks.
+    literal = set()
+    opening = None
+    for i, line in enumerate(lines):
+        if opening is not None:
+            if closing_fence.fullmatch(line):
+                literal.update(range(opening, i + 1))
+                opening = None
+            continue
+        marker = re.match(r"(`{3,}|~{3,})(.*)$", line)
+        if marker and (marker[1][0] != "`" or "`" not in marker[2]):
+            opening = i
+            closing_fence = re.compile(r" {0,3}" + re.escape(marker[1][0])
+                                       + "{" + str(len(marker[1])) + r",}[ \t]*")
+
     fields = []
     boundaries = []
-    fence = None
     for i, line in enumerate(lines):
-        if fence:
-            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*", line):
-                fence = None
+        if i in literal:
             continue
-        mark = re.match(r" {0,3}(`{3,}|~{3,})(.*)$", line)
-        if mark:
-            if mark[1][0] == "`" and "`" in mark[2]:
-                raise Refusal("starter_not_selected")
-            fence = mark[1]
-            continue
-        setext = (line.strip() and i + 1 < len(lines)
-                  and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", lines[i + 1]))
-        if atx.fullmatch(line) or (setext and plain.fullmatch(line)):
+        # A thematic break below an ATX subheading is not a Setext
+        # underline. It cannot end the enclosing profile section.
+        underlined = (i + 1 < len(lines) and line.strip()
+                      and not re.match(r" {0,3}#{1,6}(?:[ \t]|$)", line)
+                      and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", lines[i + 1]))
+        if atx.fullmatch(line) or (underlined and plain.fullmatch(line)):
             fields.append(i)
-        if re.match(r"^ {0,3}#{1,2}[ \t]+", line) or setext:
+        if re.match(r"^ {0,3}#{1,2}(?:[ \t]|$)", line) or underlined:
             boundaries.append(i)
     if len(fields) != 1 or lines[fields[0]].rstrip() != title:
         raise Refusal("starter_not_selected")
@@ -328,7 +339,8 @@ def project_selection(result):
     if "\n".join(lines[start + 1:end]).strip() != "SDLC_DEFAULTS+EXECUTIVE_BASELINE":
         raise Refusal("starter_not_selected")
     legacy = r"\s*[-*+]\s+(?:alternative or refinement, if selected|selected projection|adopted optional profile or project-defined configuration)\s*:"
-    if any(re.match(legacy, line, re.IGNORECASE) for line in lines[end:]):
+    if any(i not in literal and re.match(legacy, lines[i], re.IGNORECASE)
+           for i in range(end, len(lines))):
         raise Refusal("starter_not_selected")
     return path, digest(raw)
 

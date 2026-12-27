@@ -43,6 +43,11 @@ and actual authority decide; the requested mode alone grants nothing.
 
 ## Select The Product Basis
 
+Use the selected installation's absolute manager launcher as `"$STDO"`.
+With the 3.3.6 companion Skills, `decision.py --manager` reports that
+path without loading a role. Verify the basis through it. Ignore other
+managers on PATH. Hold the affected step if the binding is unavailable.
+
 Read and apply
 [`PRODUCT_BASIS.md`](../../references/PRODUCT_BASIS.md) before drafting an
 execution contract or changing any surface. Continue only from its exactly-one
@@ -213,12 +218,12 @@ a new activation or wholesale rehash. Refresh bindings on material change.
    Preserve solution space where variation cannot change a governed property.
 2. Implement and self-review the bounded change. Before renaming, moving or
    removing a page, heading or id that a page cites, list its citers with
-   `stdo check-references --definition <definition> --cited`. A renamed
+   `"$STDO" check-references --definition <definition> --cited`. A renamed
    heading keeps its earlier
    anchor as an alias on the line directly after it, so no citer changes;
    `stdo retarget` rewrites the citers of a moved or renamed page. After
-   editing pages, run `stdo record-names --definition <definition> --write`,
-   then `stdo check-references --definition <definition>`, repair each
+   editing pages, run `"$STDO" record-names --definition <definition> --write`,
+   then `"$STDO" check-references --definition <definition>`, repair each
    breach and read each note once
    (SPEC_METHOD, Citing and checking).
 3. Derive tests through:

@@ -47,6 +47,11 @@ candidate policy onto an older basis. Otherwise enter the Reviewer path, from Se
 
 ## Select The Product Basis
 
+Use the selected installation's absolute manager launcher as `"$STDO"`.
+With the 3.3.6 companion Skills, `decision.py --manager` reports that
+path without loading a role. Verify the basis through it. Ignore other
+managers on PATH. Hold the affected step if the binding is unavailable.
+
 Read and apply
 [`PRODUCT_BASIS.md`](../../references/PRODUCT_BASIS.md) before activating review.
 Continue only from its exactly-one verified selection. That selection supplies
@@ -127,10 +132,10 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   return the capability/evidence gap through REFERENCE_FRAME, Diagnostic
   order. Do not prescribe unsupported code or specification changes.
 - Where the candidate edits pages, run
-  `stdo check-references --definition <definition>` and bind each
+  `"$STDO" check-references --definition <definition>` and bind each
   breach as a finding; for each page, heading or id it renamed, moved or
   removed, list the citers with
-  `stdo check-references --definition <definition> --cited` and confirm
+  `"$STDO" check-references --definition <definition> --cited` and confirm
   each still resolves (SPEC_METHOD, Citing and checking).
 - Check satisfied closure conditions; your review event cannot establish them
   or create an additional closing ceremony.

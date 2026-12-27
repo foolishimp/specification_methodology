@@ -226,6 +226,32 @@ class Delivery(unittest.TestCase):
                     self.assertEqual(refusal["reason"], "starter_not_selected")
                     self.assertNotIn("members", refusal)
 
+    def test_project_markdown_boundaries(self):
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp).resolve() / "selection"
+            shutil.copytree(PROJECT, copy, ignore=shutil.ignore_patterns(".agents", ".claude"))
+            definition = copy / DEFINITION.name
+            basis = copy / "specification/REFERENCE_FRAME_BASIS.md"
+            original = basis.read_text()
+            duplicate = "Software starter profile\n------------------------\n\nalternative\n"
+            examples = [
+                ("list", original + "\n- ~~~\n  example\n  ~~~\n\n" + duplicate, False),
+                ("subheading", original.replace("## Direct work", "### Owner exception\n---\n"
+                                                 "alternative\n\n## Direct work"), False),
+                ("literal", original + "\n~~~\n- selected projection: example\n~~~\n", True),
+            ]
+            for name, text, selected in examples:
+                basis.write_text(text)
+                for flags in ((), ("--direct",)):
+                    with self.subTest(case=name, flags=flags):
+                        result = frame("worker", *flags, definition=definition,
+                                       expect=0 if selected else 1)
+                        if selected:
+                            self.assertEqual(result["status"], "checked")
+                        else:
+                            self.assertIn("starter_not_selected", json.dumps(result))
+                            self.assertNotIn("members", result)
+
     def test_review_has_a_direct_route(self):
         starter = PROJECT / "specification/REFERENCE_FRAME_BASIS.md"
         for host in HOSTS:

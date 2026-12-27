@@ -128,6 +128,14 @@ class Issuance(unittest.TestCase):
         self.grant["selection"] = pin(self.basis)
         self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "starter_not_selected")
 
+    def test_list_fence_cannot_hide_competing_profile(self):
+        with self.basis.open("a") as page:
+            page.write("\n- ~~~\n  example\n  ~~~\n\n"
+                       "Software starter profile\n------------------------\n\nalternative\n")
+        self.grant["selection"] = pin(self.basis)
+        result = self.ask("issue", "held", role="builder")
+        self.assertEqual(result["reason"], "starter_not_selected")
+
     def test_evidence_is_checked_beyond_its_pin(self):
         for key, change in (("induction", "x"), ("assessment", "x"), ("observation", "x"),
                             ("induction", dict(counterexample=" ")), ("induction", dict(baseline="0"*64)),
