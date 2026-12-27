@@ -15,7 +15,7 @@ Use `cohort-release-v3.3.6.json` to identify the Method and both companion
 archives. Verify the record and the assets against the digests from the
 same release before extracting. Install the Method with its paired manager.
 Check the installed manifest against `stdo-v3.3.6-manifest.json`,
-SHA-256 `7c711d59ab2848acf7728dbe0a92e2a83f61cb06519d2fccd9c39ca28de63089`.
+SHA-256 `06f6eac808aa1a410c991345eee4be96992d50cc0f9c3f1221dd55ab441d345f`.
 
 Extract `stdo-skills-v3.3.6.zip` and `stdo-purpose-context-v3.3.6.zip`
 side by side. Check `stdo_skills/INVENTORY.json` and the independently
