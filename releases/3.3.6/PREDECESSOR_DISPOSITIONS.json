@@ -16,14 +16,14 @@
   },
   "successor": {
     "version": "3.3.6",
-    "native_commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
-    "tag_object": "790f9a66863a4eb383d757b8a390920ef31ce180",
-    "native_manifest_sha256": "860e5a8462218d51cedf1ad7ac0e516b35f581ceb208e1144f32e0df2bcb30dc",
-    "source_commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
-    "companion_source_commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+    "native_commit": "db5fbe461ea37a36262a38505933db48794fa62d",
+    "tag_object": "c2488bafb63d40821a08f41aca53a9efb639d63c",
+    "native_manifest_sha256": "45968977c6dff54c3546879cef84972b690a28b860f9b6f807a6f4d4e2be6b03",
+    "source_commit": "15ac935eb0572311f2d9764c3d50254666f11031",
+    "companion_source_commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
     "companion_trees": {
-      "stdo_skills": "221fdf54d299c53cae04ad9762a152397b80a180",
-      "purpose_context": "9c151e5189d0c3e8de66bbb220295f0c8a6cb1f8"
+      "stdo_skills": "755ea2c23a9d0ac1b335433415d5a5fddea7d660",
+      "purpose_context": "3745f19cf4dd3236d5c40f4ffa7ffb7548823f67"
     }
   },
   "standing": "Proposed comparisons for exact-subject review and owner decision. No acceptance, qualification or publication decision.",
@@ -81,13 +81,13 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/.claude-plugin/plugin.json",
           "sha256": "3261a9dbb0b20b5d25f9a3461c2cc3bf16c6c6512036336bb1c692f2c60be4c1",
           "bytes": 549
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/.codex-plugin/plugin.json",
           "sha256": "99e3b4739a89430b860c73d42d6ccaaf12486416c36ae9f600afc64437e98c83",
           "bytes": 1245
@@ -121,19 +121,19 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/GETTING_STARTED.md",
           "sha256": "9b3b3543e572f8f1c21141ffc3c39005009aa9841ed4a7b73c9450a7f16220ef",
           "bytes": 66973
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/README.md",
-          "sha256": "f7d0bd2a68aa742ab60fac9fab37babd0b4b4d11abb0c21c7547fbe386888151",
+          "sha256": "afe3c8f2e9ff82f9f2e95f01720e6659420aed81b28187677520b51d257c6a22",
           "bytes": 55746
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/documentation/README.md",
           "sha256": "f7c99c96eb497c747e0fecc127b27f129463a13cc0e092e0d87a0a93e034be3f",
           "bytes": 3397
@@ -143,7 +143,7 @@
     {
       "claim": "Installation, receipts and move guidance",
       "disposition": "superseded",
-      "semantic_comparison": "The manager now refuses recognizable orphaned startup instructions before any declared target is written. Receipt ownership and relocation rules are unchanged. Recreate both bindings on the new selection. Both managed startup blocks route a selected software default to one role and its experiment branch when applicable. An issued packet is used once and its receipt rechecked at use. The reader remains available for inspection or direct acquisition under another selection.",
+      "semantic_comparison": "The manager now refuses recognizable orphaned startup instructions before any declared target is written. Receipt ownership and relocation rules are unchanged. Recreate both bindings on the new selection. Both managed startup blocks route a selected software default to one role and its experiment branch when applicable. Direct work checks the local starter selection and retrieves its decision sections without an issuer. Only explicitly supervised steps recheck an issued receipt.",
       "authority": "PRODUCT_DEFINITION, manager bootstrap and release verification. Skills installation and move rules.",
       "predecessor_sources": [
         {
@@ -179,34 +179,34 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/GETTING_STARTED.md",
           "sha256": "9b3b3543e572f8f1c21141ffc3c39005009aa9841ed4a7b73c9450a7f16220ef",
           "bytes": 66973
         },
         {
           "path": "stdo_skills/scripts/manage_skills.py",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "ba20374167e82941e1d6e96f81ef4b2555552cae937019155d686618b0c74412",
-          "bytes": 21859
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "9b7b760a295bce5431c92c27f2ae4d39829ffe3f3dff5d02c7e6c040714094e0",
+          "bytes": 21654
         },
         {
           "path": "stdo_skills/RELEASE.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "6a6c5267e2565bc534ae52a42ec8661d7aef1b5e30c14350dbdf40472a340a03",
           "bytes": 4101
         },
         {
           "path": "stdo_skills/specification/composition/DEPENDENCIES.json",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "5edb985a8d6ff7efa2f440ab69c10a63c20dc9ab735052bb04cc51e6bbe83147",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "cadc7cef2fa85941c034314f4f9ef7dfc26ce7f45911b234e058fc149f6de150",
           "bytes": 358
         },
         {
           "path": "stdo_skills/skills/stdo-executive/references/EXECUTIVE.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "82938cde9ad608b7ce66b0d9dc439f02794fab0bb098b5cfbef5e2be4f046f0f",
-          "bytes": 9266
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "9b410dacc0153f698d385557d96fe6462ffe667fbe36c447fe37cb447634b50d",
+          "bytes": 9407
         }
       ]
     },
@@ -225,7 +225,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PRODUCT_DEFINITION.md",
           "sha256": "edcbfc5879f0aaa6fbcce6f7955a247d3194c4ac2885cf7089c07e09344a6c85",
           "bytes": 130205
@@ -247,7 +247,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PRODUCT_DEFINITION.md",
           "sha256": "edcbfc5879f0aaa6fbcce6f7955a247d3194c4ac2885cf7089c07e09344a6c85",
           "bytes": 130205
@@ -269,7 +269,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PRODUCT_DEFINITION.md",
           "sha256": "edcbfc5879f0aaa6fbcce6f7955a247d3194c4ac2885cf7089c07e09344a6c85",
           "bytes": 130205
@@ -291,7 +291,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PRODUCT_DEFINITION.md",
           "sha256": "edcbfc5879f0aaa6fbcce6f7955a247d3194c4ac2885cf7089c07e09344a6c85",
           "bytes": 130205
@@ -313,7 +313,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PRODUCT_DEFINITION.md",
           "sha256": "edcbfc5879f0aaa6fbcce6f7955a247d3194c4ac2885cf7089c07e09344a6c85",
           "bytes": 130205
@@ -335,7 +335,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PRODUCT_DEFINITION.md",
           "sha256": "edcbfc5879f0aaa6fbcce6f7955a247d3194c4ac2885cf7089c07e09344a6c85",
           "bytes": 130205
@@ -357,7 +357,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/release/release-note.md",
           "sha256": "92bc874d58dd5ff20363c0363fc3d9590d451ec0bf1886fe70b7cd3a9c25e8e4",
           "bytes": 3112
@@ -379,7 +379,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/release/release-note.md",
           "sha256": "92bc874d58dd5ff20363c0363fc3d9590d451ec0bf1886fe70b7cd3a9c25e8e4",
           "bytes": 3112
@@ -389,7 +389,7 @@
     {
       "claim": "Remaining native rules and installed plugin operations",
       "disposition": "superseded",
-      "semantic_comparison": "Admission of the default software starter selects the Executive configuration and delivery contexts. The experiment branch applies to learning from prototypes. Existing choices, direct work, separate review and execution grants stand. Standalone Builder remains separate. The offline operator also checks assignment, receipt, experiment disposition and recovery against the issuer record without acquiring permission or performing any effect.",
+      "semantic_comparison": "Admission of the default software starter selects the Executive configuration and delivery contexts. The experiment branch applies to learning from prototypes. Existing choices, direct work, separate review and execution grants stand. Standalone Builder remains separate. The offline operator also checks assignment, receipt, linked experiment records, disposition and recovery against the issuer record without acquiring permission or performing any effect.",
       "authority": "SDLC-01, SDLC-07 and SDLC-11 through SDLC-14, selection and starter design.",
       "predecessor_sources": [
         {
@@ -923,569 +923,569 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/LICENSE",
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
           "bytes": 11358
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/LICENSE",
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
           "bytes": 11358
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/claude-skills/refresh/SKILL.md",
           "sha256": "5447d98602d4eab43afa49fc570c218ab6f9106b4cbec9be9f067e1b3249c260",
           "bytes": 667
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/COORDINATED_HANDOFF.md",
-          "sha256": "39b830a940c77c70109ab0eb87877ffd7368ddcef347f9a27de0ab66d0c282ed",
-          "bytes": 29381
+          "sha256": "f2bdc39c6a914d74fd1e8ed1a3bf628267dd74688a3d540085a6d48e4e55083b",
+          "bytes": 29426
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/HEADING_MAP.md",
           "sha256": "592ad3b2b9d56c477f3822243cc53662232c68e51287f858149529743300c58b",
           "bytes": 49047
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/HOST_BINDING.md",
           "sha256": "a84ba19cf3f56c0626ca4d61fbcf3ba20258c0bf7f909465a7f6aa3c92d64671",
           "bytes": 5847
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/PRODUCT_BASIS.md",
           "sha256": "aa07be8014803f01496ec0db084802defe6f1820d9f0b6e05f83ecc2b82f8348",
           "bytes": 4328
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/REFRESH.md",
           "sha256": "597fafff2ce1af67b91e93b688e1db62ed5f05d4b984269df9848b1910d885fe",
           "bytes": 6526
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/scripts/claude_tool_gate.py",
           "sha256": "d36b78356f4cc7ae47556fccf703332c7581bc970aeb1a61a486f7a058cc3574",
           "bytes": 6300
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/scripts/read_basis.py",
-          "sha256": "9d7c9e0a8a4f6f83d23103796525fb05bb0797a4478d8e52d0e2bd2999d72848",
-          "bytes": 23785
+          "sha256": "cf51d678ff27caa84ec9ce355535ce5747c1fbd122fccdea6df16da7ad215d2e",
+          "bytes": 24976
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-help/SKILL.md",
           "sha256": "37a93120efe133c40de261f5af6501f64c6c211411b9eeace13a93e8008d5725",
           "bytes": 6448
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-help/agents/openai.yaml",
           "sha256": "af3add1ac0464524f1fbb33dd63c49787c1c905e883a3cbd0d48a8075474a20e",
           "bytes": 278
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-review/SKILL.md",
           "sha256": "e9c91b36e0d75c7758dd7763129865554a54ba07d2e251d93cf9d32af91c72f8",
           "bytes": 10519
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-review/agents/openai.yaml",
           "sha256": "e736f9789012d0365e5dec0973cd394a48009aa06548b83cea5912643eb7d9d4",
           "bytes": 290
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-status/SKILL.md",
           "sha256": "2ee181354027b8c275633e47bef7cd0c8510c4a1b77f0fa3ac781419e09f2010",
           "bytes": 6578
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-status/agents/openai.yaml",
           "sha256": "b8a9e5843fcb27d5a774ae34ebabe91b039d1999af1b4efd57dcdc5a16383e37",
           "bytes": 284
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-ticket/SKILL.md",
           "sha256": "cecc491275cdf1877c3db421f0cc8c386fb089bb9e5d1fb058dfe740e6104122",
           "bytes": 8852
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-ticket/agents/openai.yaml",
           "sha256": "0ca0733a5bf692cf9b9318c1eb1a64d66262b60b2357b59e24fa4d6dfc4d0d99",
           "bytes": 285
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-work/SKILL.md",
-          "sha256": "b2a2e1351ed0694109860863ca63be40671a1d878964602e69a29e3768542d94",
-          "bytes": 17601
+          "sha256": "9e33924afd1f15ae0351e05decbd826ccd5da1870292d49898ac3e13f31724b5",
+          "bytes": 17687
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/skills/stdo-work/agents/openai.yaml",
           "sha256": "88995a63dc11355deb2f72948a84702f555cc52a4398843f391c7901c0bf7d3f",
           "bytes": 267
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/ACTIVATION.md",
           "sha256": "d548f08d4d12ceccf8e92014606422543d4e97b14803b99d4bda83f1c944669d",
           "bytes": 153792
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/ASSURANCE.md",
           "sha256": "4ccb7b112f1e8f0fee3d2007c6bab8434b5698d4778b2d8755babcc2010d0aa9",
           "bytes": 94043
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/AXIOMATIC_CALCULUS.md",
           "sha256": "809ae3938b1c87c402465697392bb35ab040dedb866211a5937bc22484c26736",
           "bytes": 96168
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/CONFORMANCE.md",
           "sha256": "d780a67d98c7844b19ff30767c19b52b979cd25f992baa9852bf38bbaa99b36d",
           "bytes": 65892
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/DESIGN_MODULE.md",
           "sha256": "2a876e3e0b6022591b6e501c1e0c9fd649dc4e57baef9ea7cfc4311ded23250f",
           "bytes": 184970
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/EVALUATION.md",
           "sha256": "96dea5bffa475970b01aa3913782248672f754a7a7e709f3d9bac27ee655371e",
           "bytes": 97917
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/EXECUTIVE_BASELINE.md",
           "sha256": "3e315e455897784bb0247608e7c94b06315541414538b5803233b0d8cf08e8b5",
           "bytes": 187649
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/FOUNDATIONS.md",
           "sha256": "95a3e8d0aa92ea4f5dc3b042da89f4588a9c79d960a3724cb8f311eb2dc1b164",
           "bytes": 140318
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/GLOSSARY.md",
           "sha256": "4a6ced2501bf69b200a462a99677a7f5ba1c796013af6cf3ac5256bbe30035e7",
           "bytes": 51398
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/IDENTITY.md",
           "sha256": "532b1979b6015c3c4a6b3914a26af14098060955a065f2d4de171280d1735d82",
           "bytes": 30519
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/ODD.md",
           "sha256": "11bc129c902dec8b36b0c4ffbeea632d655b49ad60102417b6eb104b088bcd06",
           "bytes": 70110
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/POSTING_GUIDE.md",
           "sha256": "64a2a1fe1c8ed23eba7e6de1319cfe28f214e194613d97741c72cb40060d1a1f",
           "bytes": 5718
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/PROFILES.md",
           "sha256": "a50600cf060ce2136884ce1990495d4d39f1acd108cb27889be9f102dc717726",
           "bytes": 9555
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/README.md",
-          "sha256": "f7d0bd2a68aa742ab60fac9fab37babd0b4b4d11abb0c21c7547fbe386888151",
+          "sha256": "afe3c8f2e9ff82f9f2e95f01720e6659420aed81b28187677520b51d257c6a22",
           "bytes": 55746
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/REFERENCE_FRAME.md",
           "sha256": "68cdf9b190c82f0f40aeeac0f5c656d0e12b48d6a23695c1bbd75d18aa9ccde2",
           "bytes": 110624
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/RELEASE.md",
           "sha256": "7193d631e92e13268cba766ba1672610e7e0e2b1a15c8347b146c14fb778938b",
           "bytes": 68788
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/SDLC_DEFAULTS.md",
-          "sha256": "f626c6cbd74060a80f535922326d5f53b5992e5df46706f1ccc6c592a0a2b039",
-          "bytes": 16943
+          "sha256": "379dd18b45bd6f38e6d462393122a5f921f8013a35fe387ae7596bc2fdcb430b",
+          "bytes": 17100
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/SPEC_METHOD.md",
           "sha256": "4de97949f8495be4ed700078d48a7364a7ed0fa298673f1c38ca70e1675bf5a3",
           "bytes": 165948
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/TICKETS.md",
           "sha256": "7f0e5cf11e7c15d8e1cb32cd91efe49117a2f2084de1d6d4732e18b17b77a81f",
           "bytes": 107248
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/TRAVERSAL_OCCURRENCE.md",
           "sha256": "5c915b3ca9acc239e188d96a30aca9f83878ed96b57f1ee00bd03d818eeb9dfb",
           "bytes": 105678
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/UX.md",
           "sha256": "ea59abb59e6d69c6f3f48f45b1589768fa7a081bf0c3aa7ade9805e64fee3b4f",
           "bytes": 63933
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/WORLD_MODEL.md",
           "sha256": "61de072e977cae8de20cc3837f05b155e4691a8d99bffcf87d6d985860d17db5",
           "bytes": 86799
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/WRITING_GUIDE.md",
           "sha256": "4f0f96bd318db549929b93d003baf518ba4f48799720409c7e5c29965c4dc537",
           "bytes": 4244
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/documentation/README.md",
           "sha256": "f7c99c96eb497c747e0fecc127b27f129463a13cc0e092e0d87a0a93e034be3f",
           "bytes": 3397
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/documentation/index.html",
           "sha256": "14660a12d2e7cdf36e11684c8ebd6b159e070f4c7af9bcf4ac54773ecb46053c",
           "bytes": 4183
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/examples/DETERMINISTIC_CONTRACTS.md",
           "sha256": "1296663b22815b3f5576d37a6b104ea45e4873f14b8ec283b30338609be55aa4",
           "bytes": 13805
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/examples/GENERIC_REGISTER.md",
           "sha256": "e578d0cde1229e396b2c73f3518ff0d978508c898c5a1e4558ddbc6a0aff0af2",
           "bytes": 2486
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/examples/PRODUCT_COMPOSITION.md",
           "sha256": "8186e747fb0683c881c5cd4648bfe755acaa498ea90dcd43767e3fdc39384c13",
           "bytes": 9346
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/examples/SDLC_DEFAULTS.md",
           "sha256": "8da2d62a3f88d7ba6fd6d7b0632180713505ecf3d68429b87608b9877f7da997",
           "bytes": 7060
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/examples/deterministic_contracts.py",
           "sha256": "6332c115740cf279b27b4eaa13c0d53d8103a31beee238abe0f5a3621f1ce052",
           "bytes": 11009
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/schemas/installed-release-manifest.schema.json",
           "sha256": "6454ddae1268e3918785c8bf5203648723390288ef3a8d9da51b7c0193f60eab",
           "bytes": 7222
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/schemas/product-definition.schema.json",
           "sha256": "d928147375c833065de1a4b84d8ad81c9616a4917d90ec17b37865ddbeb72894",
           "bytes": 17060
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/AGENTS_TEMPLATE.md",
-          "sha256": "4ca481f0c7f1122ca919ef8b7e29c744a721155c5e4e80f13ba8103eb5b92f6c",
-          "bytes": 2414
+          "sha256": "da7a23fca8c93a2a97a3e25f646a187ff0a7ae0b8083dd55c807b57af4c1fe27",
+          "bytes": 2535
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/CLAUDE_TEMPLATE.md",
-          "sha256": "4ca481f0c7f1122ca919ef8b7e29c744a721155c5e4e80f13ba8103eb5b92f6c",
-          "bytes": 2414
+          "sha256": "da7a23fca8c93a2a97a3e25f646a187ff0a7ae0b8083dd55c807b57af4c1fe27",
+          "bytes": 2535
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/GOALS_TEMPLATE.md",
           "sha256": "61e92d51728e2b04a25c4a88a0f68c5d69a3ec7ac0df9041872b10839ccd6e2b",
           "bytes": 617
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/INTENT_TEMPLATE.md",
           "sha256": "85b1e6c83b30d619e9f7f8018315022b6963edaa03f908e7aac38a16d5bdab26",
           "bytes": 371
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md",
           "sha256": "a8e8b98f65bacbbd0017f0d7d89ace6f01e15461fac13438cea460621b3db0f1",
           "bytes": 2560
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json",
           "sha256": "b9e3fef7311b5f2e1b9a3bd7bf2f48f282667eabf2e0bcaec7c1f9979d0208d6",
           "bytes": 3543
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/PRODUCT_TEMPLATE.md",
           "sha256": "0d11150eed5ea661090e9ab619f6361586b3978ef353b9e75d6cd371ef5ddbfe",
           "bytes": 1738
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md",
-          "sha256": "a96bbbda465708e45aa6b57bb721abe2d1107265a60df68db9fad42d030596ec",
-          "bytes": 17197
+          "sha256": "a4cbcf9308aa9fecc03632a66cef6bc1284cbe93e6d657707a5f7e15331ab463",
+          "bytes": 17513
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/README.md",
           "sha256": "2e50232919b16734d3cc3d53cb920c6e95a35dc0eecc821b59d047af509846d0",
           "bytes": 13153
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/TENANT_REGISTRY_TEMPLATE.md",
           "sha256": "8dd5d925a82f63683c9702a5fe8732eaa4afaead626ddfe49e270fb0a79e08a9",
           "bytes": 1803
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/common/README_TEMPLATE.md",
           "sha256": "e88790f0521229ca41cadc82af434908e5d8782748ccc93eb287d0e2fb5efae8",
           "bytes": 220
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/common/design/README_TEMPLATE.md",
           "sha256": "39fc8c62c97b31a9874b75d6d4e6aa93c07fee2c9bcfb72683b3a5cb4949f15c",
           "bytes": 738
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md",
           "sha256": "35b665a4bd3d2bdba5b7f0953f09c6527ddc1de3054fb2e7f987120ffc1cd147",
           "bytes": 2006
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md",
           "sha256": "9e2f2ef24b7b6a2a43de3a9c5982e5f0fb3b12c54d3c375f81236460a8a9e4ea",
           "bytes": 3227
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/README_TEMPLATE.md",
           "sha256": "0236d71e75b917f4b008474478eda7662e62fc7b11cc7409b8299b2e26f3ef96",
           "bytes": 206
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/README_TEMPLATE.md",
           "sha256": "5fef20074e4851b3bdd7f708611e5cff86dac6c4835786629e2ca2aeb62d8024",
           "bytes": 2208
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md",
           "sha256": "4271cd0da44e94c38bb68f10dcc3c4eb09823f8d82250578157eb08b79ff7060",
           "bytes": 1691
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md",
           "sha256": "0fa2e1d92536f73f078c25afd93f4f99f97c83902b737e986463f549e28b589d",
           "bytes": 2853
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/fp/INTENT_TEMPLATE.md",
           "sha256": "76e33d7a4a75d77644eec20f6d5d3611894320eab05e36580d29cf90c28a4490",
           "bytes": 432
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/fp/README_TEMPLATE.md",
           "sha256": "4542edc7e3a51bfba843530f1ee6b03fd3615f27a65d0f8815ae054225a5594c",
           "bytes": 353
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json",
           "sha256": "996e1f2cd55090519e7c487ec46333afd2994a546c15190bb11d862e3a0683c4",
           "bytes": 426
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md",
           "sha256": "1432362afe35b5816259e6bef0163ffc38db6639557cd4541d2804ff04d02991",
           "bytes": 220
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/docs/README_TEMPLATE.md",
           "sha256": "9c3425ff8b49c2b5573e9b8f0130b7a3e5f7d3ddcc01204aec363327e0872e7f",
           "bytes": 188
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/requirements/README_TEMPLATE.md",
           "sha256": "ef5bd5fe0ac4e2688a8188db97f50373d909067084f35b178494b76b834880b8",
           "bytes": 1122
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/templates/requirements/STARTER_REQUIREMENTS_TEMPLATE.md",
           "sha256": "86165ef6955f5f56e096c23bb4bf07b155c75de76060d3e248fcc48b14218077",
           "bytes": 363
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/.claude-plugin/plugin.json",
           "sha256": "3261a9dbb0b20b5d25f9a3461c2cc3bf16c6c6512036336bb1c692f2c60be4c1",
           "bytes": 549
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/.codex-plugin/plugin.json",
           "sha256": "99e3b4739a89430b860c73d42d6ccaaf12486416c36ae9f600afc64437e98c83",
           "bytes": 1245
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/plugins/spec/references/GETTING_STARTED.md",
           "sha256": "9b3b3543e572f8f1c21141ffc3c39005009aa9841ed4a7b73c9450a7f16220ef",
           "bytes": 66973
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/release/release-note.md",
           "sha256": "92bc874d58dd5ff20363c0363fc3d9590d451ec0bf1886fe70b7cd3a9c25e8e4",
           "bytes": 3112
         },
         {
           "path": "specification_methodology/v3/specification/GOALS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "3546c3297ffeca913752228ee9a85bf37d13e627fe98f19183c41a4e3c8eb376",
           "bytes": 27011
         },
         {
           "path": "specification_methodology/v3/specification/requirements/README.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
           "path": "specification_methodology/v3/specification/requirements/SDLC_DEFAULTS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "5d4304e0d8e6fdc141e1470a85498123566422438e5b93698f746aea9340cfd4",
           "bytes": 9865
         },
         {
           "path": "specification_methodology/v3/build_tenants/common-design/COORDINATED_SKILLS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "e2af6af66324739af06287b4e7c3166a8d887ca281dabf0bddb2553f50740466",
-          "bytes": 9629
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "d7cf770c57c5970d739ca3af1b2f7aeb73be31f67392003189d95a179bb468b1",
+          "bytes": 11032
         },
         {
           "path": "specification_methodology/v3/build_tenants/common-design/basis-reader.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "0d3e31db87c00c1da89543ebc2d2eab2a2ccef527ead550bdda429dad316dad0",
-          "bytes": 15170
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "1afba2bf20485b9cf85a2249b627e8ed096f14109fa833879ccf0639ee5e6160",
+          "bytes": 16022
         },
         {
           "path": "specification_methodology/v3/stdo_3.names.json",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "57721adc48ab0c48cb19228da9b4b7ef29a8ff12b9205c9187250cbe83dadfef",
           "bytes": 88497
         },
         {
           "path": "specification_methodology/v3/.ai-workspace/common-build/frame-tools/test_generate_frames.py",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "a3fc1913f1542c21a485de442d9ec09bb78d14e866dc83253f00962d90fadf73",
           "bytes": 111696
         },
         {
           "path": "releases/3.3.6/offline/example/specification/REFERENCE_FRAME_BASIS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "3adf901676d61d8f867381c31e8802ce2798a34461a2991d020f95936b40dfba",
-          "bytes": 2371
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "a5c604160e370a68f56a96b314b078a3f4a1dbef9157e587ce5b13b83768913e",
+          "bytes": 2081
         },
         {
           "path": "releases/3.3.6/offline/scripts/delivery.py",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "108535552634b195725d54eaaf31147cb9b82b4caf9d4ab9d46c4995873910f9",
-          "bytes": 9079
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "8edab552c9ff71a01a6e07bd4da421475ade06735bbf98a7abdbff18199b4591",
+          "bytes": 12549
         },
         {
           "path": "releases/3.3.6/offline/install.sh",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "b01cc1c3673e2a6ff438e6abd3ba494e16cc415549ba662cd3522e92120b66e0",
           "bytes": 2127
         },
         {
           "path": "releases/3.3.6/START.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "181774cb14b0071a9b5aafe43997be05e53bf15e60207362261cc28dc43bd6f3",
-          "bytes": 11568
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "b27a6c7d80c7f48e33d15c5791b50824fae1313f46d186951415472a66485b3c",
+          "bytes": 11841
         },
         {
           "path": "releases/3.3.6/test_issuer.py",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "c1d406960ea8ea2f455404bea274c9d793c234c2307aeb75553f52ef4d6e6bf1",
-          "bytes": 6637
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "3ff31be8c63833f4a42eb130d2907fe7967c93c085bfff100b6b250e5d968ac6",
+          "bytes": 9749
         }
       ]
     },
     {
       "claim": "Frame tasks and prior qualification",
       "disposition": "superseded",
-      "semantic_comparison": "Three additional role declarations. Delivery includes common lines and the selected page on first adoption, verified read-first owners, optional experiment and bounded reuse. The ticket-build acquisition is 43,241 bytes plus material inputs. No qualification transfers.",
+      "semantic_comparison": "Three additional role declarations. Direct delivery reads the verified decision sections. Formal delivery includes common lines and the selected page on first adoption, verified read-first owners, optional experiment and bounded reuse. The ticket-build acquisition is 43,241 bytes plus material inputs. No qualification transfers.",
       "authority": "SDLC-12 and the installed frame catalogue, reader and role owners.",
       "predecessor_sources": [
         {
@@ -1587,124 +1587,124 @@
       ],
       "successor_sources": [
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/FRAME_INPUTS.json",
-          "sha256": "ea9f10bf74753d3f370b3ab4874e57cf364affa33f6a4f1eced39fc5d8020399",
+          "sha256": "b3b0cd126e5b9d57f905d332aa11b618b72e179cf4177263edd18bf02bd3b3e6",
           "bytes": 260921
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/bootstrap.md",
           "sha256": "05f6c0d7d66967750184190acce53bbe0eb0042cd3169c9de0310fc7d95b0c57",
           "bytes": 11706
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/ticket-build.md",
           "sha256": "cbc599980d7a70ef7f3aaac8fc3918e8612effd1efe38b80bf723364bfd2098f",
           "bytes": 8755
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/candidate-evaluate.md",
           "sha256": "ee583c43fe645a248a3733787e42baba6b4da4d6e417e99e95f283018ee58b64",
           "bytes": 7209
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/rf-task-a.md",
           "sha256": "c0ae32e52d44d0e6cf8425bcc9342a07cd0c58fda5d7284e55825fec5c2667bb",
           "bytes": 5911
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/rf-task-b.md",
           "sha256": "42545158692178280944127b9d450423dcabe55add34532a78b36e77006f52ae",
           "bytes": 5066
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/ac-task-a.md",
           "sha256": "fd185fd280387c3289aa9a91a0c03c05b90eb5aeaa85c90b3d9ec7f944e1201f",
           "bytes": 5371
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/traversal-task-f.md",
           "sha256": "61fea121b720ea2f1c7213b1c7756d375e30f1ac927ce80ab77e40048d02b506",
           "bytes": 5861
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/eb-task-d.md",
           "sha256": "40a99abc233b27b5f13dd1f54359ab39f7fdac7ed451390ee51bf345539987d8",
           "bytes": 6623
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/dm-task-d.md",
           "sha256": "96e23bebc017e535b2d5e798d683d6bf009f787388446183f33e787a5e6c741a",
           "bytes": 6311
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/configuration.md",
           "sha256": "07bf1fbc61187cf82ff5a988b48eef8b7a4c3f6d0b8c17a13bab503904763f28",
           "bytes": 6105
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/binding.md",
           "sha256": "f6993d487ee63eb085d3ca5f8275c4af153861db9fe294944253ec714ef89d93",
           "bytes": 5199
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/stale-summary.md",
           "sha256": "e8077a63ee2a28d9c94adb18d8e57c7671c5ecae56d9deeb0092acb1b152633d",
           "bytes": 5297
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/acceptance-release.md",
           "sha256": "5fdfa1cb7fcf04549ade1c95d80001ca6747658710ff420837c312b7d5d87996",
           "bytes": 5053
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/member-build-assess.md",
           "sha256": "e223741846b3f59426d7e98bc107e4e84a7954a56781d9f16ab7f427c5f786b5",
           "bytes": 5143
         },
         {
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
           "path": "specification_methodology/v3/standards/frames/product-composition.md",
           "sha256": "bc179ae4ed2327cb1cd92e41eae4c73d2d5b1a53092d915ee1230875a31e6dc0",
           "bytes": 3950
         },
         {
           "path": "specification_methodology/v3/standards/frames/sdlc-builder.md",
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
-          "sha256": "91e3e1432e293f0e9e6dfd1292eb2edd5315a90d0f321ad995b34d11086bf880",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
+          "sha256": "c9caf3baa4133a3c18e4b3cbde2aacf70824bf3c0b316d21c2126c46f0ebaa40",
           "bytes": 4005
         },
         {
           "path": "specification_methodology/v3/standards/frames/sdlc-executive.md",
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
-          "sha256": "ec1e7c33628829bc9345379332441df690dd0c3ce105edbec4a4ed84048e2458",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
+          "sha256": "ac9d554095486e0c9a0bf1616103c82c43ae06facc995d44fd5d204667a14be6",
           "bytes": 3920
         },
         {
           "path": "specification_methodology/v3/standards/frames/sdlc-worker.md",
-          "commit": "8f39a121e810ad728769ac68f2b0949ff5bca1e8",
-          "sha256": "302e9d1421865b831d212a43784299d759eaf230e855394aef4ca19933ed20d6",
+          "commit": "db5fbe461ea37a36262a38505933db48794fa62d",
+          "sha256": "e905f8815a5215e8d158f620b437a148fa7e1fedca2f4257139a49582946b055",
           "bytes": 3930
         },
         {
           "path": "releases/3.3.6/test_delivery_contexts.py",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "aaef1b73e64b2b83125fe74a5fa9196245d241ed13cf7032bcf56f30e0873b4a",
-          "bytes": 18217
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "50e47dc3571dfcc834d4b9af1071ea22ce5d0385bf14b9c938d2fc9bb3abae55",
+          "bytes": 21415
         }
       ]
     },
@@ -1788,49 +1788,49 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/design/TOOLCHAIN_MANAGER.md",
           "sha256": "94eb8d47b1d0ee49f4775a7d0c81fe8baa4773023e5c6dce6006ddb1cc061429",
           "bytes": 55439
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/pyproject.toml",
           "sha256": "3d4f04e1e0ca99e6a0e7f568ce33abcdbd3f370d7dd4217f6cad8a63e268e325",
           "bytes": 523
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/__init__.py",
           "sha256": "7db250af67d7f82a1d48bd8011c12bc8e61a5ab435373779a51d8791a6462e8a",
           "bytes": 149
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_reference_scope.py",
           "sha256": "94d60b8d1f0b49b08787b80c9cf85d993015d7f34cb3504d880aa0aac5dea5aa",
           "bytes": 497871
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
@@ -1841,20 +1841,20 @@
           "bytes": 244699
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/product_definition.py",
           "sha256": "a9e24dc08ad524c96608085cf587a6d19b20ca8a7b4e7ee30b83be1af5a2f46b",
           "bytes": 35780
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/cli.py",
           "sha256": "4add97218470bcc1679dafcc4d26929ca50637b33241a886c6df588b986ba28f",
           "bytes": 23985
         },
         {
           "path": "specification_methodology/v2/tests/test_toolchain.py",
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "sha256": "38a989df2b8ad38ed8414012465c987bb9f349a82ce5c0050ecdfafd9bdd2263",
           "bytes": 75615
         }
@@ -1885,7 +1885,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "releases/3.3.6/COHORT_INPUTS.json",
           "sha256": "8a2df7ff676fb1c46f249092e84916053ac89e3ad6ab2dfdde797bdbc8208e94",
           "bytes": 5006
@@ -1941,32 +1941,32 @@
       ],
       "successor_sources": [
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/stdo-sdlc-workflow/INDEX.json",
-          "sha256": "9d02d8bded82606ebb8007d82a79757f613d5a4197accd88e94050c111520237",
+          "sha256": "8f2c8550bf4cf963a881ee5dd50dad4f374f305a837cda34766e80b38b2674da",
           "bytes": 56285
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/stdo-sdlc-workflow/GROUNDS.json",
-          "sha256": "fb49067c907564d10325243b2ec1df6ad2961f11adb56a2efca68033c4cb13d1",
+          "sha256": "34403722a72166a93cdad5a4262833196d249b650d9b7c36fa87551fd85dfe72",
           "bytes": 19545
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/stdo-sdlc-workflow/SOURCES.json",
-          "sha256": "8b8ee7d14adc9b7bead81dc634c56fbaba272e817a8fb4d04d2bbc97aadad76d",
+          "sha256": "1ca1bca07d05d22bc1cdf60eed31a1eef1ffa26a9939099565ea8533cad9484d",
           "bytes": 2354
         },
         {
           "path": "purpose_context/authoring/stdo-sdlc-workflow/GROUNDS.lock.json",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "b6d43736af453689637ac98ab1c4abfb7df94cc4bea3a37a4695efd17e710c46",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "8ff0b07b787bbd07ed8407d7c07e4948565f2f6500093430798118ca102e4e97",
           "bytes": 15297
         },
         {
           "path": "purpose_context/authoring/stdo-sdlc-workflow/RULES.json",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "933a30b3f303fd1cb893b2ba47d924e2038f45f575ba25a6a0db31e435768182",
           "bytes": 57893
         }
@@ -1999,21 +1999,21 @@
       ],
       "successor_sources": [
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/stdo-python-pure-refactor/INDEX.json",
-          "sha256": "66ed11c0079059adabd662b24bf9e817aa96e4b317af70d86ec3578ce5622b57",
+          "sha256": "a11384540a661bc06903b5f500307c55cf45f422b680f986ed31e89ba2dda2c9",
           "bytes": 172761
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/stdo-python-pure-refactor/GROUNDS.json",
-          "sha256": "221f6beec75a1c0af578c847f9368392ea44289760c34e662875e261d90d35a4",
+          "sha256": "27eee95e1a64a50e981aebab4f280881049b4585526a106ecbdddfe33518e956",
           "bytes": 66616
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/stdo-python-pure-refactor/SOURCES.json",
-          "sha256": "25ce0090a667d98abf38241e95c81a9d566119d63318e5634bdcffff3d573be4",
+          "sha256": "f22caf3b6b7a5df8371eb134eeec71bc8247cc54ad602f2bc4bdfedd47394a9e",
           "bytes": 3209
         }
       ]
@@ -2050,34 +2050,34 @@
       ],
       "successor_sources": [
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/RELEASE.md",
           "sha256": "13dd0cc49f558046f7cd6dba78ea8e78d602126dc32488ee6c64ae5dfeebb28a",
           "bytes": 3456
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/PUBLIC_MANIFEST.json",
-          "sha256": "7f14b2904f81475aad441ec6dc73178b6c60afd7b8ba579ec5f7b9110d2d6348",
+          "sha256": "fe64c9bc2e34e5d1f4639b48d89550e2dbba039de2382d9c4cfdd1c53749005b",
           "bytes": 34398
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "purpose_context/skills/stdo-context/indexes/CATALOG.json",
-          "sha256": "a3ca959c662373d839a69798e529e727869ed90637a418bc75b1dd99003c38a8",
+          "sha256": "98598cf6a1895d323c389013852735c6b636708119caf75b61ac1d700e8710c8",
           "bytes": 105180
         },
         {
           "asset": "stdo-purpose-context-v3.3.6.zip",
-          "sha256": "a64c179da9fb2cff69ac9e9754184f19811e17d0e0cdbe4710b6becc0df2d996",
-          "bytes": 313177
+          "sha256": "6eade6abfd37ede7396c8b877a0c62b49db3dc2bde40ccbb8e7d3328461fe30e",
+          "bytes": 313510
         }
       ]
     },
     {
       "claim": "STDO Skills host bindings",
       "disposition": "superseded",
-      "semantic_comparison": "Both hosts use the same procedure and role projection under the admitted software starter, preserving explicit alternatives and ordinary direct assignments. Tests require independent assessment and actual trial evidence for execution claims. An issued packet replaces a repeat read in both clients. Independent review has its own grant and proceeds directly without any issuer packet. Configuration grants no launch.",
+      "semantic_comparison": "Both hosts use the same procedure and role projection under the admitted software starter, preserving explicit alternatives and ordinary direct assignments. Tests require independent assessment and actual trial evidence for execution claims. Only supervised assignments require an issued packet. Direct work uses the checked reader from either host. Independent review has its own grant and proceeds directly without any issuer packet. Configuration grants no launch.",
       "authority": "Skills SK-21 through SK-23 and Q20 through Q22. Explicit owner selection of revision 2 for construction on 3.3.5 with separately granted fallback.",
       "predecessor_sources": [
         {
@@ -2202,121 +2202,121 @@
       ],
       "successor_sources": [
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/RELEASE.md",
           "sha256": "6a6c5267e2565bc534ae52a42ec8661d7aef1b5e30c14350dbdf40472a340a03",
           "bytes": 4101
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/stdo_skills.json",
           "sha256": "e0945e7b1f380c5abff2c08867e65adbbb4a2c201a0a8acf31b6f0adce17bb80",
           "bytes": 3531
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/scripts/manage_skills.py",
-          "sha256": "ba20374167e82941e1d6e96f81ef4b2555552cae937019155d686618b0c74412",
-          "bytes": 21859
+          "sha256": "9b7b760a295bce5431c92c27f2ae4d39829ffe3f3dff5d02c7e6c040714094e0",
+          "bytes": 21654
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/specification/composition/DEPENDENCIES.json",
-          "sha256": "5edb985a8d6ff7efa2f440ab69c10a63c20dc9ab735052bb04cc51e6bbe83147",
+          "sha256": "cadc7cef2fa85941c034314f4f9ef7dfc26ce7f45911b234e058fc149f6de150",
           "bytes": 358
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/skills/stdo-executive/references/EXECUTIVE.md",
-          "sha256": "82938cde9ad608b7ce66b0d9dc439f02794fab0bb098b5cfbef5e2be4f046f0f",
-          "bytes": 9266
+          "sha256": "9b410dacc0153f698d385557d96fe6462ffe667fbe36c447fe37cb447634b50d",
+          "bytes": 9407
         },
         {
           "asset": "stdo-skills-v3.3.6.zip",
-          "sha256": "6e4049f6125a46e183d22f17cb4b216049a900d66a7d18e22c370b436ff7812a",
-          "bytes": 70861
+          "sha256": "08d614af76d3ab5c75b2827bfe180acd1f038772857177a314b66ae1708ea87e",
+          "bytes": 71435
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/skills/stdo-executive/SKILL.md",
-          "sha256": "302483a7be049137ec8ad8287350734718c633e345e70ca2043bdcc13eff8b8a",
-          "bytes": 2252
+          "sha256": "363394cbede96d2de8ed89fe1ef6f0e1b2bfbb5621bf1244f8a462db60e2804a",
+          "bytes": 2595
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/skills/stdo-executive/scripts/govern.mjs",
           "sha256": "ce5527b0851ab5b137599fc571ea5d9503d2e6eb8219f7b4f0f77464ccb20590",
           "bytes": 489
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/skills/stdo-executive/scripts/algorithms/govern.js",
           "sha256": "f167f7f6d6271975b22769f469895eb62de9c9126d9165b986a88d34c4271830",
           "bytes": 10685
         },
         {
           "path": "stdo_skills/AGENTS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "69c2a23186f6f49fcfafc369c98fb87219d9f1a8f2aa37851d971efed671d77a",
           "bytes": 3565
         },
         {
           "path": "stdo_skills/CLAUDE.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "72f068fadb541f114c999606b58160c5a8a97818eae61b0ff46830d0e445d531",
           "bytes": 3500
         },
         {
           "path": "stdo_skills/specification/GOALS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "2fa97693e425690134153b138fb82248d66bb0c13a24f1c639df295da4b9a1ac",
           "bytes": 2575
         },
         {
           "path": "stdo_skills/specification/PRODUCT.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "f6f3201ce9b7aa196c6007e4d693190356ed2402791cf2baafd1d255a8cd9c42",
           "bytes": 5652
         },
         {
           "path": "stdo_skills/specification/REFERENCE_FRAME_BASIS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "615a15f05bfd02a8f996a8ad6f6436014c2890966e5d073b3fe474bbb9be22b6",
           "bytes": 4339
         },
         {
           "path": "stdo_skills/specification/requirements/README.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "4823cff29527f1f474555e5dea7eb126fc9da7d40c375d79b8a7ea59bf4f4143",
           "bytes": 5074
         },
         {
           "path": "stdo_skills/GETTING_STARTED.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "8e205c07bf1c84c02937e0c1fb6dc2559891196a64462519a710b461a55a5a65",
-          "bytes": 17639
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "9d61d20d1a3c9f22e66b006e164b8a12346d515cf7bf996e5c23191ea1159727",
+          "bytes": 17850
         },
         {
           "path": "stdo_skills/README.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "243ef3a17658fa94f5d0ab15c487628d3e9dadfcec61615d67d216f8e15cbb94",
           "bytes": 5100
         },
         {
           "path": "stdo_skills/scripts/INSTALLATION.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "69175a7eb5eb4f1f1638f1ab8b1ffcbab18018bbb05060aa41eaf3efb1e21504",
           "bytes": 9135
         },
         {
           "path": "stdo_skills/specification/DESIGN.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
-          "sha256": "2d9dce7cadb1ed69e14888b499c112b5b423ab15836796f2bc9f7725e2103aa2",
-          "bytes": 5618
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
+          "sha256": "02efaec99f887497dcfdf5f1e707da7a66b38e144b714e221c884b515e58ca98",
+          "bytes": 6334
         },
         {
           "path": "stdo_skills/specification/requirements/SCENARIOS.md",
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "sha256": "019364444de80839bf9e345ec6fd9e21b47d396bb413b0744b33caa2cd29b4d2",
           "bytes": 6901
         }
@@ -2366,39 +2366,39 @@
       ],
       "successor_sources": [
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/RELEASE.md",
           "sha256": "6a6c5267e2565bc534ae52a42ec8661d7aef1b5e30c14350dbdf40472a340a03",
           "bytes": 4101
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/stdo_skills.json",
           "sha256": "e0945e7b1f380c5abff2c08867e65adbbb4a2c201a0a8acf31b6f0adce17bb80",
           "bytes": 3531
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/scripts/manage_skills.py",
-          "sha256": "ba20374167e82941e1d6e96f81ef4b2555552cae937019155d686618b0c74412",
-          "bytes": 21859
+          "sha256": "9b7b760a295bce5431c92c27f2ae4d39829ffe3f3dff5d02c7e6c040714094e0",
+          "bytes": 21654
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/specification/composition/DEPENDENCIES.json",
-          "sha256": "5edb985a8d6ff7efa2f440ab69c10a63c20dc9ab735052bb04cc51e6bbe83147",
+          "sha256": "cadc7cef2fa85941c034314f4f9ef7dfc26ce7f45911b234e058fc149f6de150",
           "bytes": 358
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/skills/stdo-executive/references/EXECUTIVE.md",
-          "sha256": "82938cde9ad608b7ce66b0d9dc439f02794fab0bb098b5cfbef5e2be4f046f0f",
-          "bytes": 9266
+          "sha256": "9b410dacc0153f698d385557d96fe6462ffe667fbe36c447fe37cb447634b50d",
+          "bytes": 9407
         },
         {
           "asset": "stdo-skills-v3.3.6.zip",
-          "sha256": "6e4049f6125a46e183d22f17cb4b216049a900d66a7d18e22c370b436ff7812a",
-          "bytes": 70861
+          "sha256": "08d614af76d3ab5c75b2827bfe180acd1f038772857177a314b66ae1708ea87e",
+          "bytes": 71435
         }
       ]
     },
@@ -2417,7 +2417,7 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "releases/3.3.6/COHORT_INPUTS.json",
           "sha256": "8a2df7ff676fb1c46f249092e84916053ac89e3ad6ab2dfdde797bdbc8208e94",
           "bytes": 5006
@@ -2457,25 +2457,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "releases/3.3.6/COHORT_INPUTS.json",
           "sha256": "8a2df7ff676fb1c46f249092e84916053ac89e3ad6ab2dfdde797bdbc8208e94",
           "bytes": 5006
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "releases/3.3.6/tools/release_basis.py",
           "sha256": "60db79a972081982a55bc31865d4d1ab66eb268b7658cf0608e0be3e9a57b3df",
           "bytes": 29839
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "releases/3.3.6/tools/ref_transaction.py",
           "sha256": "808d71609b45410d113e6a59dc653319656081e6af12c7dcc7d6d2283a479d30",
           "bytes": 37809
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "releases/3.3.6/tools/tests/protected-3.3.5.txt",
           "sha256": "e167b9065bef6a1925b18232eeeae3daaaf6145416534bf1794c22d3b0a2cfcf",
           "bytes": 3840
@@ -2508,19 +2508,19 @@
       ],
       "successor_sources": [
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "DEVELOPMENT_PRODUCTS.json",
           "sha256": "9be6d1876498dd8f9d4831e9abe267eec9c77c77d6482b0573110f451c8a30b2",
           "bytes": 2566
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/stdo_3.json",
           "sha256": "138b7e17e33ac202cea34247d1f11f1760301215a63dc0e306b406371c4f0a2c",
           "bytes": 4216
         },
         {
-          "commit": "683a1c718e0622ed06dc9faa3f4364ff5d546899",
+          "commit": "92c1c858ecb51cbf475519a0c884f9acebf58bbd",
           "path": "stdo_skills/stdo_skills.json",
           "sha256": "e0945e7b1f380c5abff2c08867e65adbbb4a2c201a0a8acf31b6f0adce17bb80",
           "bytes": 3531
@@ -2560,25 +2560,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
@@ -2618,25 +2618,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
@@ -2676,25 +2676,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
@@ -2734,25 +2734,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
@@ -2792,25 +2792,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
@@ -2850,25 +2850,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
@@ -2908,25 +2908,25 @@
       ],
       "successor_sources": [
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/specification/requirements/README.md",
           "sha256": "a0663fd760004e6953d368db54391d36fe8fab974a28891515cc1af8a941ff9d",
           "bytes": 50752
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v3/build_tenants/common-design/reference-tooling.md",
           "sha256": "8d25e71770d4f7dd08e900c998c3d37d4b612e921d8002b448f66ca44dfd8c99",
           "bytes": 189479
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/src/stdo_toolchain/retarget.py",
           "sha256": "85eae0e05e37ee6ea6b092c7b434fd22e3843e83f07377073da122370dc49255",
           "bytes": 114823
         },
         {
-          "commit": "dcec55a330443445ab93c2f8d0e52691354a66c1",
+          "commit": "15ac935eb0572311f2d9764c3d50254666f11031",
           "path": "specification_methodology/v2/tests/test_retarget_targets.py",
           "sha256": "e7a27412cbe4d92e867a35add22b123ea70428f294e3a6c0174172b403b9462f",
           "bytes": 71736
