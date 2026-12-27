@@ -19,9 +19,9 @@ HERE = Path(__file__).resolve().parents[1]
 PIN = HERE / ".stdo-sdlc.local"
 RECEIPT = Path(".agents/stdo-skills.receipt.json")
 CONFIG = "stdo-skills/CONFIG.json"
-METHOD_SHA = "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4"
-SKILLS_SHA = "cc1fc85dc1a6428db9957af474a3dfce16da07aa162353662a6f833b3ee4939a"
-CONTEXT_SHA = "82d49686c5e23fff06de23c04fef695cd55c1ada292e41d7f4864c71378b7d24"
+METHOD_SHA = "1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba"
+SKILLS_SHA = "a8a8cfcc25cc55206ce2bbfa64ba296c461d54fb0f01fc8248f27766976300fd"
+CONTEXT_SHA = "1965aee864e67d041d82ddef7d2eec17f6d52113230f63ab704c4f7fcfceda82"
 BUILDER = {
     "version": "3.3.3-dev.w52b.g771c83dda8",
     "manifest_sha256": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
@@ -113,11 +113,11 @@ def installation(prefix):
     method = json.loads(run(prefix / "bin/stdo", "status", "--definition", definition, "--verify"))
     if (not method["installed"] or not method["valid"] or method["failures"]
             or method["manifest_sha256"] != METHOD_SHA
-            or method["basis"] != "stdo://releases/v3.3.5/"
-            or Path(method["path"]) != prefix / "store/releases/v3.3.5"
+            or method["basis"] != "stdo://releases/v3.3.6/"
+            or Path(method["path"]) != prefix / "store/releases/v3.3.6"
             or sha(prefix / "products/stdo_skills/INVENTORY.json") != SKILLS_SHA
             or sha(prefix / "products/purpose_context/PUBLIC_MANIFEST.json") != CONTEXT_SHA):
-        raise SystemExit("Expected the published STDO 3.3.5 installation and companions.")
+        raise SystemExit("Expected the published STDO 3.3.6 installation and companions.")
     if os.environ.get("STDO_BUILDER_PREFIX"):
         inspect_builder(Path(os.environ["STDO_BUILDER_PREFIX"]).resolve(strict=True), prefix)
     return method

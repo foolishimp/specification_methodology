@@ -132,7 +132,7 @@ The [Product Definition](stdo_app_builder.json) selects the installed STDO basis
 
 From `app_builder/`, load the repository's development tools when present.
 In a separate checkout without that helper, set `STDO_PREFIX` to the
-private STDO 3.3.5 installation. The same Product pin applies to Codex
+private STDO 3.3.6 installation. The same Product pin applies to Codex
 and Claude. Verify it before using either client.
 
 ```sh
@@ -165,7 +165,7 @@ If only the definition digest changed, `python3.13 -B scripts/bind.py "$STDO_PRE
 backs up and refreshes the Codex binding within the same installation.
 Choose a new directory outside Git under an existing parent. Verify both hosts
 again after a change. For a different installation, preserve the old receipts
-and use the [migration guide](https://github.com/foolishimp/specification_methodology/blob/stdo_skills/v3.3.5/releases/3.3.5/MIGRATION.md).
+and use the [migration guide](https://github.com/foolishimp/specification_methodology/blob/stdo_skills/v3.3.6/releases/3.3.6/MIGRATION.md).
 
 Use a dedicated clean checkout of the parent repository for any separately authorised Builder run. Builder switches branches and records commits. Triage the independent QA reports before dispatch. The [pending owner decision](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) belongs to its original isolated checkout.
 
