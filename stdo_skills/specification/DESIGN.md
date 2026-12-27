@@ -55,6 +55,17 @@ If it becomes relevant later, extend the retained role input only while
 its identities and authority still hold. Reacquire after invalidation.
 Use Purpose Context for its applicable constraints and preserve unknowns.
 
+For direct work, carry the host request and its bounded grant through
+normal intake. Let the actor select the role and experiment branch without
+preloading either in a test prompt. The installed entry supplies a runnable
+reader command. A direct assignment requires no operator. On a separately
+supervised step use the received context once and recheck the receipt
+before use. Keep missing authority or a required failed check on hold.
+The reviewer has a separate grant and reads directly. Test both first
+requests from the installed guide with native client tools. Compare the
+same requests on the previous kit and record actual changes, first reads,
+host usage and unmet obligations even when the client refuses.
+
 For the Builder context, `skills/stdo-executive/scripts/govern.mjs`
 takes a single supported question. A local check cannot authorise a
 launch or prove workspace isolation. Keep the external runtime

@@ -55,6 +55,29 @@ selecting a role. Missing authority holds the affected operation.
 | Construct | Worker frame, exact change, territory, inputs and falsifier | Candidate or refusal with observed evidence and residuals |
 | Check a transition | Builder frame, step, exact plan, bindings, limits and observed effects | Deterministic verdict or hold for the supplied predicate only |
 
+**First use.** In an admitted software starter the host reads the actual
+request and grant. A sufficient direct assignment needs no external
+operator, issued packet or separate admission file. The actor binds the
+outcome, grant, working area, check and stop in the current work record.
+It selects its role and recognises prototype work from the question and
+evidence. The project declaration supplies one explicit profile field.
+The installed reader checks that field before delivery. A missing,
+contrary or ambiguous selection cannot activate starter guidance.
+
+The direct route returns the selected role's verified first sections
+and any applicable cycle. A bounded decision may use that projection.
+Full adoption of a shipped frame still requires its declaration and
+common parts. Reuse valid material. Follow additional owners when needed.
+Measure first use, reuse and complete requests separately. Independent
+review uses its separate authority and source acquisition.
+
+An explicitly supervised step may instead use the issuer check. Bind the
+actual authorised record, receipt and evidence at issue and use. Hold
+on missing controls on that route. Never fall back to direct operation
+to bypass a required gate. For a trial, check the induction, run and
+assessment against the actual input identities and result. The operator
+verifies their truth and controls effects. A digest alone cannot do so.
+
 Each role has one declaration in the existing frame catalogue. The
 reader verifies the basis, catalogue, page and selected owner sections.
 The declaration routes to the governing Method. Its common parts are
