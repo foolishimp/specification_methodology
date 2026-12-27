@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "8080325a391392b9504f0d60d820088f4e6077142af79a32a38f0d54558f6060",
-    "INDEX.json": "88baa942592dba3346b3e1fa3526b49d4410dae6526c86211a5cc286bcb5ab61",
+    "GROUNDS.json": "07c06fa4a38866653c4a405505039ef0c5de007dee4f149ee5dfd17278d68354",
+    "INDEX.json": "1b031d5e67455da1a036b1fcf097e46015a1abfccfc78542f9a2d135bd67d01c",
     "PURPOSE.json": "4c3c149f5838c23e38343d486a1d64a9c0a22fa98b6cc4edb53195ef0f40d5e6",
     "SOURCE-DELTA.json": "7a838911671c91e152974a63fa96c7d0522c98d0d7899a921dff01eabf185260",
-    "SOURCES.json": "760a6d49d8843572dc8b71360cb5083e19cde7b0d8cc4fb2d63433874d0e6386"
+    "SOURCES.json": "587279ecf675846750a29c63dd93f88da3811b39f4507b2c0e337126186acc2f"
   },
   "index_id": "stdo-python-pure-refactor",
   "inputs": [
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "24898eeeab42bcd99d80473c25d33d2121e01a47ef73163d99c12480dcc37a3c",
-    "index_sha256": "cdcdf47c82159bc195135f8543f495e3ae7414580ee4c593fcedb238531ba8f9",
+    "corpus_sha256": "ffe5a845c79c9aae81879177a23ef8930c13cc9c6d99ed6df5d5eba7516c1aff",
+    "index_sha256": "cfccdc824f42595df4e9a2c7a44bf2b8a1e0f40938502a031eb8c6a77325fd15",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 113,
     "semantic_coverage": "unassessed",
@@ -49,7 +49,7 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "f58f71bdd7430efb5d377bd06b229fc15a56eec924259e72b957e497d9eb7d0c",
+    "manifest_sha256": "7c711d59ab2848acf7728dbe0a92e2a83f61cb06519d2fccd9c39ca28de63089",
     "uri": "stdo://releases/v3.3.6/"
   },
   "profile": "purpose-context.grounded-provenance/1",

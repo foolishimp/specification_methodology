@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "349dfc7728568bd1eeda96d85282c756e576b0784bdcd72982a485888b266933",
-    "INDEX.json": "f6327a95f3b4c06d12ea0047f265838583751bdc5fc5de8ca2afa829691b2a40",
+    "GROUNDS.json": "73998e8dc972c23552af7d2c197ebb396b7e3a6aa36e2e3580ff127e7287459b",
+    "INDEX.json": "c3617d7f9abf04cf63ad69c52235a54beec29c3c74932473f32f7c421c669bb5",
     "PURPOSE.json": "11fae2a74430e29c23efff844ace052c26b0ff6f2d3c5bd06be03feb21781a2e",
-    "SOURCE-DELTA.json": "90a17bd6cc308aab828104006a57a0d75347859bd06e1f31d7d743d02962c0b8",
-    "SOURCES.json": "abaeafa898bd4fc436ac28e737b187a374bdd3301bd24a076c766358b7aef8f7"
+    "SOURCE-DELTA.json": "c3d0533c2d8d65273b238c814bef3c2f312449619e1a4fa863498cc07318f980",
+    "SOURCES.json": "f072a52b0d6759029d2841564ff8b3248a2cfe4af9ee3611b3b08c2348228751"
   },
   "index_id": "stdo-sdlc-workflow",
   "inputs": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "authoring/stdo-sdlc-workflow/GROUNDS.lock.json",
-      "sha256": "b6d00f313c821654de041d49f58624fcd87e0ab3273c53880259b89af313635a"
+      "sha256": "b6d43736af453689637ac98ab1c4abfb7df94cc4bea3a37a4695efd17e710c46"
     },
     {
       "path": "scripts/build_indexes.py",
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "645ed5069a5542b9ba85204c631078058d8b7c4ea2d6a8610e245b662a9747dd",
-    "index_sha256": "9775c828550fb7ac1117c11f6cdb26bda6ef8e740e245d806b496a04ef4a7ebc",
+    "corpus_sha256": "ef00340ca979976178626a95837332c3dc2def39355c5a710f1e29d3fcb27086",
+    "index_sha256": "63cf311b114cca9bc36f872d8a2438b0c044f1a03bbda85dbef44e951688f1da",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 41,
     "semantic_coverage": "unassessed",
@@ -49,7 +49,7 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "f58f71bdd7430efb5d377bd06b229fc15a56eec924259e72b957e497d9eb7d0c",
+    "manifest_sha256": "7c711d59ab2848acf7728dbe0a92e2a83f61cb06519d2fccd9c39ca28de63089",
     "uri": "stdo://releases/v3.3.6/"
   },
   "profile": "purpose-context.grounded-provenance/1",
