@@ -1,0 +1,70 @@
+# Harbour Works and the Builder window
+
+[Design and controls](DESIGN.md) · [Recorded results and source identities](evidence.json) · [T-037](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#testing-a-running-project-and-bounded-reads) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
+
+The local owner performed the same six commands with zero, one and three readers. Each run of the schedule produced the same command history, traces and simulated charges. Separately, a browser reading 13 Builder frames visited 13 placement rows even with 100,000 additional positions outside its window. Each of the nine checks detected a deliberately faulty implementation.
+
+## Try it
+
+Use the main tenant’s existing packages, Playwright Chromium, Node 24.7.0 and the private installation. From the repository root run
+
+```sh
+. scripts/stdo-env.sh
+cd app_builder/build_tenants/main/studies/world-canvas/trial
+node preview.mjs
+```
+
+Open the private loopback URL. The owner runs the first command immediately and another every four seconds until the sixth. Closing the tab leaves it running. Reopening connects to the current position. The process keeps all seven positions, including the starting state, for up to twelve hours. Ctrl+C stops it.
+
+- Leave A following and B pinned at command 1. At command 6 choose **Show copy** in A. Its wind farm supplies the east terminal. The original remains visible in B.
+- Select position 3 in B to compare the 15 kW terminal with the 5 kW copy. The figures show the last completed run at the selected position. Changing the camera or the position never issues a Run.
+- Focus a map and use the arrow keys or Home. Choose a site to see its application and revision. A new terminal is a separate application with its own identities.
+
+| Command | Application | Wind | Power charge | Net P&L |
+|---|---|---:|---:|---:|
+| 1 | Energy terminal | 10 kW | $6 | $15,894 |
+| 3 | Revised terminal | 15 kW | $9 | $15,891 |
+| 6 | East terminal | 5 kW | $3 | $15,897 |
+
+For the static case run `node preview.mjs --builder`. Choose **Method sections** and pan down. The [verified adapter](../viewport/builder.mjs) reads 13 frames and 26 headings with 176 declared references. No agents run. The [original inspection page](../viewport/README.md) remains available for tracing individual references and the omission. Its previous 1,712-byte measurement applied to the index result alone.
+
+## Repeat the nine checks
+
+From the same directory run
+
+```sh
+node check.mjs --verify
+node --test boundary.test.mjs
+```
+
+[check.mjs](check.mjs) runs the unmodified candidate first. For each control it starts a fresh test process with [one in-memory edit](mutate.mjs). The [same exercise](exercise.mjs) must exit unsuccessfully at the named check and report the observation. A missing import, ambiguous mutation or process failure fails the harness. The preview loads no faults. Use `node check.mjs` for a new observation without comparison. The optional `--record` writes a new evidence file only where none exists.
+
+The first recorded run on 27 December 2026 observed the following. The number of concurrent reads varies with scheduling. Verification compares the source identities and the stable observations, and checks that the overlap and mixed-position assertions still hold.
+
+| Check | Candidate result | What the faulty version did |
+|---|---|---|
+| 1 · No readers | Six commands, three evaluator calls, 54 steps, zero reads | Waited for the first read and committed nothing |
+| 2 · Independent readers | Byte-identical histories with zero, one and three HTTP readers | Issued Run on first read, increasing the count to four and the steps to 72 |
+| 3 · Stalled delivery | Six commits, one outstanding delivery and five notices coalesced | Waited for acknowledgement and stopped after command 1 |
+| 4 · Hostile local reader | Six replies altered, six subsequent reads intact, unchanged history | Shared the last result, corrupting all six checks and the history |
+| 5 · Single position | 180 answers matched replay across positions 0–6 | Returned the preceding status at position 1 |
+| 6 · Work | 16 cell probes and 13 rows at 39, 390, 3,900 and 100,039 placements | Visited every row while rendering the same 13 controls |
+| 7 · Payload | 3,941 bytes at every size, identical apart from revision | Leaked project totals, changing the body at each size |
+| 8 · Crowding | 4,009 visible centres in four regions, 695 bytes, zero detail rows for both group counts | Included outsiders, counting 4,122, then exceeded the budget with 2,000 groups |
+| 9 · Stable identity | Removing Types refused the saved lookup. Constitutional chain kept its name and position. | Reused the old address for Change classes |
+
+The [additional checks](boundary.test.mjs) cover access withdrawn during a delayed read, invalid inputs, small byte budgets, crossed browser replies, pinning, closing every page during execution and reconnecting. They also exercise the desktop and narrow dark views with automated accessibility checks.
+
+## What was measured
+
+**Execution.** The [owner](owner.mjs) uses the original [workspace transition](../workspace.mjs) and [application evaluator](../candidate/machine.ts). Each timer pulse schedules one command. A commit retains the command, project digest and any run trace. The [child process](probe-owner.mjs) independently counts evaluator calls, including calls whose result might be discarded. The parent receives the final audit over private IPC. [Readers](live.test.mjs) query the same owner while commands are arriving. The three roles are following, pinned and panning. Replay and direct enumeration check answers against their named prefixes. A pulse is a logical position. The synthetic charges measure the business example. No machine time or hosting cost is inferred.
+
+**Observation.** The [same adapter](read.mjs) uses the staged v3 platform read and reply checks on both paths. It supplies the owner’s local record grant, the request and the exact observed command prefix or static catalogue root. A window and budget extend the question locally. The [shared protocol](../../../parallel/CONTRACT.md#public-calls) stays unchanged. The browser has no write route. A selection can name one identity directly. A request bound to an obsolete layout revision is refused.
+
+**Placement.** The [catalogue](catalogue.mjs) uses frame name and role or file and heading for identity, with saved cell coordinates retained across the tested change. A rename requires a new identity in this trial. The [grid](grid.mjs) indexes permitted centres at publication. Each read covers up to eight by eight whole cells. Dense reads sum cell counts only inside the question. [Growth checks](spatial.test.mjs) add synthetic, explicitly distant rows to the real 39 placements before indexing. They count table reads, rendered controls and the complete JSON response body received by Chromium, excluding HTTP headers. Both dense cases add 4,000 local placements, first in two groups and then in 2,000 groups. Outside rows must never enter the total.
+
+## Limits
+
+This is a new read-only pane using the existing canvas artwork and machine. The original authoring canvas still enumerates its whole scene. The trial has one authorised local record scope and no multi-tenant visibility model. The grid takes space and construction work proportional to the project. Each retained position owns an index. Command history is limited to this six-command study. There is no bound demonstrated for growing histories, search, network latency, storage, CPU time or arbitrary cameras.
+
+The schedule advances while readers observe. Each individual evaluation is synchronous. Continuous computation within one Run, cloud scheduling and production scale remain open. The checks are Writer evidence for the local trial. Independent recheck, product adoption, acceptance and release remain separate decisions.
