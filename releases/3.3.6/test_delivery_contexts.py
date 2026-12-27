@@ -158,7 +158,12 @@ class Delivery(unittest.TestCase):
             missing = frame("worker", definition=definition, expect=1)
             self.assertNotIn("members", missing)
             basis.write_bytes(original)
-            definition.write_bytes(definition.read_bytes() + b"\\n")
+            prior_bytes = definition.read_bytes()
+            definition.write_bytes(prior_bytes + b"\\n")
+            malformed = frame("worker", *flags, definition=definition, expect=1)
+            self.assertNotIn("members", malformed)
+            definition.write_bytes(prior_bytes + b"\n")
+            self.assertEqual(json.loads(prior_bytes), json.loads(definition.read_bytes()))
             self.assertEqual(frame("worker", "--prototype", "--reuse", prior, definition=definition,
                                    expect=1)["reason"], "retained_role_mismatch")
         print("extended", role["section_bytes"], "held bytes with", amount, "new bytes")
