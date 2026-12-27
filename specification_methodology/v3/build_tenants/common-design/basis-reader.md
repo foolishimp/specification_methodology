@@ -119,7 +119,7 @@ the cycle only. Never infer sufficient authority from delivery.
 
 The project field begins the declaration after optional YAML front matter
 and an optional single Markdown `#` title. Its value runs to the next
-level-one or level-two heading or the end. A second field or a legacy
+level-one or level-two heading or the end. A second profile heading, including an underlined name, or a legacy
 choice slot requires reconciliation. The rest of the project page can
 use its own Markdown, including HTML and setext headings. The restricted
 shipped-page parser applies to the installed Method alone.

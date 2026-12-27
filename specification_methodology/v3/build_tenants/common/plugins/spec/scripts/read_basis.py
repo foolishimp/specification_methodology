@@ -293,17 +293,38 @@ def project_selection(result):
             raise Refusal("starter_not_selected")
         lines = lines[closing + 1:]
     title = "## Software starter profile"
-    fields = [i for i, line in enumerate(lines)
-              if re.fullmatch(r"[ \t]*#{1,6}[ \t]+Software starter profile[ \t#]*",
-                              line, re.IGNORECASE)]
+    # A competing field can also be written as an underlined heading.
+    # It cannot opt in the project or coexist with a selected header.
+    label = r"Software[ \t]+starter[ \t]+profile"
+    atx = re.compile(r"[ \t]*#{1,6}[ \t]+" + label + r"[ \t#]*", re.IGNORECASE)
+    plain = re.compile(r"[ \t]*" + label + r"[ \t]*", re.IGNORECASE)
+    fields = []
+    boundaries = []
+    fence = None
+    for i, line in enumerate(lines):
+        if fence:
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*", line):
+                fence = None
+            continue
+        mark = re.match(r" {0,3}(`{3,}|~{3,})(.*)$", line)
+        if mark:
+            if mark[1][0] == "`" and "`" in mark[2]:
+                raise Refusal("starter_not_selected")
+            fence = mark[1]
+            continue
+        setext = (line.strip() and i + 1 < len(lines)
+                  and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", lines[i + 1]))
+        if atx.fullmatch(line) or (setext and plain.fullmatch(line)):
+            fields.append(i)
+        if re.match(r"^ {0,3}#{1,2}[ \t]+", line) or setext:
+            boundaries.append(i)
     if len(fields) != 1 or lines[fields[0]].rstrip() != title:
         raise Refusal("starter_not_selected")
     start = fields[0]
     prefix = [line for line in lines[:start] if line.strip()]
     if prefix and (len(prefix) != 1 or not re.fullmatch(r"# [^<\r\n]+", prefix[0])):
         raise Refusal("starter_not_selected")
-    end = next((i for i in range(start + 1, len(lines))
-                if re.match(r"^#{1,2}[ \t]+", lines[i])), len(lines))
+    end = next((i for i in boundaries if i > start), len(lines))
     if "\n".join(lines[start + 1:end]).strip() != "SDLC_DEFAULTS+EXECUTIVE_BASELINE":
         raise Refusal("starter_not_selected")
     legacy = r"\s*[-*+]\s+(?:alternative or refinement, if selected|selected projection|adopted optional profile or project-defined configuration)\s*:"
