@@ -18,6 +18,7 @@ current decision across the startup and Skill instructions.
 - Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role executive`.
 - Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role executive`.
 
+In development installations use `stdo-skills-dev` in place of `stdo-skills`.
 Substitute `--role worker` for construction or `--role builder` for controls.
 Use `--prototype` when the request or evidence involves an experiment.
 An explicitly supervised assignment uses its supplied context and receipt.

@@ -174,6 +174,8 @@ def prepared(args):
     if release and method['basis'] != release['native_method']:
         raise ValueError('Selected Product native basis differs from release package')
     configuration['native_method'] = method
+    if method['basis']['uri'] == 'stdo://releases/v3.3.6/':
+        configuration['project_root'] = str((args.project_root or args.workspace).resolve())
     files = {bundle + '/CONFIG.json': encode(configuration), bundle + '/manage_skills.py': read(package / 'scripts/manage_skills.py')}
     for guide in ['GETTING_STARTED.md', 'RELEASE.md', 'scripts/INSTALLATION.md']:
         files[bundle + '/' + guide] = read(package / guide)
@@ -200,7 +202,7 @@ def prepared(args):
             definition = Path(method['definition'])
             # Receipt verification materialises the same files in a temporary
             # destination. Only the declared project root determines routing.
-            workspace = (args.project_root or args.workspace).resolve()
+            workspace = Path(configuration['project_root'])
             if definition.is_relative_to(workspace):
                 definition = definition.relative_to(workspace)
             files[bundle + '/decision.py'] = (
@@ -225,7 +227,16 @@ def prepared(args):
                 '--heading "Independent assessment"`. Keep required review holds.\n\n'
             )
             if name == 'stdo-review':
-                body = intro + 'Review under your own grant. Do not acquire a construction or coordination frame.\n' + body
+                body = (
+                    '\n**If assigned to issue an independent assessment**, stay in coordination. '
+                    'Under the direct starter use `' + command + ' --role executive` once '
+                    'unless already held. On an explicitly supervised step use the supplied '
+                    'context and recheck its receipt. Hold a missing or failed check. '
+                    'Apply the native Issue procedure. Do not perform the assessment.\n\n'
+                    '**If assigned as the assessing Reviewer**, use only your separate grant. '
+                    'Do not acquire a construction or coordination frame. The following '
+                    'direct review instructions apply to the assessing Reviewer.\n'
+                ) + intro + body
             else:
                 body = intro + (
                     'Only an explicitly supervised step needs an issued packet. Use it once, '
@@ -309,6 +320,9 @@ def owned(args):
 
 def verify_configuration(path):
     value = json.loads(read(path)); method = value['native_method']
+    if method['basis']['uri'] == 'stdo://releases/v3.3.6/':
+        if str(Path(path).absolute().parents[2].resolve()) != value.get('project_root'):
+            raise ValueError('Project binding moved. Reinstall for the current project.')
     if executable(method['manager']['invocation']) != method['manager'] or sha(read(method['definition'])) != method['definition_sha256']:
         raise ValueError('Selected native manager or Product changed')
     observed, _ = native_method(method['definition'], method['method_root'], method['manager']['invocation'])

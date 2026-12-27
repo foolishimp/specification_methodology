@@ -137,8 +137,20 @@ class Issuance(unittest.TestCase):
             with self.subTest(key=key, change=change):
                 revision = self.trial()
                 raw = (self.definition.parent / key).read_text()
-                self.evidence(key, change if isinstance(change, str) else dict(json.loads(raw), **change))
-                self.ask("choose", "held", choice="try", revision=revision, next_question="Repeat?")
+                changed = self.evidence(key, change if isinstance(change, str)
+                                        else dict(json.loads(raw), **change))
+                if key in ("induction", "observation"):
+                    # Rebind the outer record so that its stale link cannot
+                    # mask a missing check on the changed evidence itself.
+                    record = json.loads((self.definition.parent / "assessment").read_bytes())
+                    record[key] = changed
+                    self.evidence("assessment", record)
+                refusal = self.ask("choose", "held", choice="try", revision=revision,
+                                   next_question="Repeat?")
+                if isinstance(change, dict):
+                    self.assertEqual(refusal["reason"], key + "_mismatch")
+                else:
+                    self.assertIn("Expecting value", refusal["reason"])
 
     def test_identical_revision_is_not_a_correction(self):
         self.trial()

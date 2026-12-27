@@ -64,7 +64,10 @@ required check. Reading context grants no action.
 
 In a project with the 3.3.6 companion Skills, run the matching command
 from its root for direct coordination. It resolves the current project's
-definition even after a copy. Read the complete return once. Reuse a
+definition even after a copy. Installation receipts are local to the original
+project. A moved receipt fails verification. Install the Skills afresh in the
+new project before relying on its installation. For development packages
+substitute `stdo-skills-dev` for `stdo-skills`. Read the complete return once. Reuse a
 current decision across the startup and Skill instructions.
 
 - Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role executive`.

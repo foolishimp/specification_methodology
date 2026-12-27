@@ -69,7 +69,10 @@ class Delivery(unittest.TestCase):
                 self.assertIn("Derived Reviewer frame", entry)
                 self.assertIn("Independent assessment", entry)
             self.assertNotIn("--role worker", review)
-            self.assertNotIn("--role executive", review)
+            self.assertIn("If assigned to issue an independent assessment", review)
+            self.assertIn("If assigned as the assessing Reviewer", review)
+            self.assertIn("--role executive", review.split("If assigned as the assessing Reviewer")[0])
+            self.assertNotIn("--role executive", review.split("If assigned as the assessing Reviewer")[1])
             self.assertIn("only `--role builder`", work)
             self.assertIn("--held-common", work)
             self.assertIn("--context-budget", work)
@@ -107,6 +110,25 @@ class Delivery(unittest.TestCase):
                         self.assertEqual(result["reason"], "starter_not_selected")
                         self.assertNotIn("members", result)
             self.assertEqual((PROJECT / "specification/REFERENCE_FRAME_BASIS.md").read_text(), original)
+
+    def test_receipt_cannot_verify_a_copied_project(self):
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp).resolve() / "copied project"
+            shutil.copytree(PROJECT, copy)
+            data = json.loads((copy / DEFINITION.name).read_bytes())
+            data["constitution"]["stdo"]["basis"]["manifest_sha256"] = "0" * 64
+            (copy / DEFINITION.name).write_text(json.dumps(data))
+            for host, client in ((".agents", "codex"), (".claude", "claude")):
+                digest = sha((PROJECT / host / "stdo-skills.receipt.json").read_bytes())
+                program = copy / host / "stdo-skills/manage_skills.py"
+                proc = subprocess.run([sys.executable, "-IB", program, "verify", "--workspace",
+                                       copy, "--host", client, "--receipt-sha256", digest],
+                                       capture_output=True, text=True, timeout=120)
+                self.assertEqual(proc.returncode, 2, (proc.stdout, proc.stderr))
+                self.assertIn("Project binding moved", proc.stderr)
+                launcher = copy / host / "stdo-skills/decision.py"
+                self.assertNotIn("members", json.loads(invoke(sys.executable, "-IB", launcher,
+                                     "--role", "worker", expect=1, cwd=copy)))
 
     def test_direct_and_supervised_routes_are_distinct(self):
         native = METHOD / "plugins/spec"
@@ -168,7 +190,13 @@ class Delivery(unittest.TestCase):
             basis.write_text("---\ntitle: Example\n---\n" + template.read_text()
                              + "\nAppendix\n========\n\n<div>Extra notes</div>\n")
             self.assertEqual(frame("worker", "--direct", definition=definition)["status"], "checked")
-            for text in (template.read_text() + "\n- alternative or refinement, if selected: custom\n",
+            for accepted in (field + "\nOther notes\n-----------\n\nDetails\n",
+                             template.read_text() + "\n```md\n" + field + "```\n"):
+                basis.write_text(accepted)
+                self.assertEqual(frame("worker", "--direct", definition=definition)["status"], "checked")
+            for text in (template.read_text() + "\nSoftware starter profile\n-----\n\nalternative\n",
+                         template.read_text() + "\nSOFTWARE STARTER PROFILE\n=====\n\nalternative\n",
+                         template.read_text() + "\n- alternative or refinement, if selected: custom\n",
                          template.read_text() + "\n- selected projection: another route\n",
                          "<!--\n" + field + "-->\n", "---\n" + field, "", field + field, "```\n" + field + "```\n", field + "declined",
                          "SDLC_DEFAULTS+EXECUTIVE_BASELINE", field.replace("##", "###"),
