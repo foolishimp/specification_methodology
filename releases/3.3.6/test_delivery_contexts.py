@@ -63,17 +63,50 @@ class Delivery(unittest.TestCase):
             for role in ROLES:
                 self.assertIn("--role " + role, work)
             self.assertIn("--prototype", work)
-            for entry in [work, (skills / "stdo-review/SKILL.md").read_text()]:
+            review = (skills / "stdo-review/SKILL.md").read_text()
+            for entry in (work, review):
                 self.assertIn(READER.as_uri(), entry)
-                self.assertIn("only `--role builder`", entry)
                 self.assertIn("Derived Reviewer frame", entry)
                 self.assertIn("Independent assessment", entry)
-                self.assertIn("--held-common", entry)
-                self.assertIn("--context-budget", entry)
-                self.assertIn("loads no role", entry)
-                self.assertLess(entry.index("--role worker"), entry.index("Follow the exact"))
-            self.assertIn("--role executive",
-                          (skills / "stdo-executive/references/EXECUTIVE.md").read_text())
+            self.assertNotIn("--role worker", review)
+            self.assertNotIn("--role executive", review)
+            self.assertIn("only `--role builder`", work)
+            self.assertIn("--held-common", work)
+            self.assertIn("--context-budget", work)
+            self.assertIn("loads no role", work)
+            self.assertLess(work.index("--role worker"), work.index("Follow the exact"))
+            for relative in ("SKILL.md", "references/EXECUTIVE.md"):
+                self.assertIn(host + "/stdo-skills/decision.py --role executive",
+                              (skills / "stdo-executive" / relative).read_text())
+
+    def test_relocated_command_uses_this_project(self):
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp).resolve() / "copied project"
+            shutil.copytree(PROJECT, copy)
+            basis = copy / "specification/REFERENCE_FRAME_BASIS.md"
+            original = basis.read_text()
+            for host in HOSTS:
+                launcher = host + "/stdo-skills/decision.py"
+                work = (copy / host / "skills/stdo-work/SKILL.md").read_text()
+                self.assertIn("python3.13 -IB " + launcher + " --role worker", work)
+                self.assertNotIn(str(DEFINITION), work)
+                for selected in (True, False):
+                    basis.write_text(original if selected else original.replace(
+                                     "SDLC_DEFAULTS+EXECUTIVE_BASELINE", "alternative"))
+                    proc = subprocess.run([sys.executable, "-IB", launcher, "--role", "worker"],
+                        cwd=copy, capture_output=True, text=True, timeout=120,
+                        env={**{k:v for k,v in os.environ.items() if not k.startswith("STDO_")},
+                             "PATH":"/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"})
+                    result = json.loads(proc.stdout)
+                    if selected:
+                        self.assertEqual(proc.returncode, 0, proc.stderr)
+                        self.assertEqual(result["definition"], str(copy / DEFINITION.name))
+                        self.assertEqual(result["project_selection_sha256"], sha(basis.read_bytes()))
+                    else:
+                        self.assertEqual(proc.returncode, 1, proc.stderr)
+                        self.assertEqual(result["reason"], "starter_not_selected")
+                        self.assertNotIn("members", result)
+            self.assertEqual((PROJECT / "specification/REFERENCE_FRAME_BASIS.md").read_text(), original)
 
     def test_direct_and_supervised_routes_are_distinct(self):
         native = METHOD / "plugins/spec"
@@ -83,7 +116,6 @@ class Delivery(unittest.TestCase):
             root = PROJECT / host
             routes.extend([PROJECT / entry,
                            root / "skills/stdo-work/SKILL.md",
-                           root / "skills/stdo-review/SKILL.md",
                            root / "skills/stdo-executive/references/EXECUTIVE.md",
                            root / "stdo-skills/GETTING_STARTED.md"])
         for path in routes:
@@ -131,8 +163,14 @@ class Delivery(unittest.TestCase):
             template = METHOD / "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"
             basis.write_bytes(template.read_bytes())
             self.assertEqual(frame("worker", "--direct", definition=definition)["status"], "checked")
-            field = "## Software starter profile\\n\\nSDLC_DEFAULTS+EXECUTIVE_BASELINE\\n"
-            for text in ("", field + field, "```\\n" + field + "```\\n", field + "declined",
+            field = "## Software starter profile\n\nSDLC_DEFAULTS+EXECUTIVE_BASELINE\n"
+            self.assertEqual(len(field.splitlines()), 3)
+            basis.write_text("---\ntitle: Example\n---\n" + template.read_text()
+                             + "\nAppendix\n========\n\n<div>Extra notes</div>\n")
+            self.assertEqual(frame("worker", "--direct", definition=definition)["status"], "checked")
+            for text in (template.read_text() + "\n- alternative or refinement, if selected: custom\n",
+                         template.read_text() + "\n- selected projection: another route\n",
+                         "<!--\n" + field + "-->\n", "---\n" + field, "", field + field, "```\n" + field + "```\n", field + "declined",
                          "SDLC_DEFAULTS+EXECUTIVE_BASELINE", field.replace("##", "###"),
                          field.replace("EXECUTIVE_BASELINE", "other")):
                 basis.write_text(text)
@@ -155,8 +193,9 @@ class Delivery(unittest.TestCase):
                     self.assertIn("Do not request or wait for a Reviewer packet.", text)
                     self.assertIn("separate grant", text)
                     self.assertIn("frozen subject", text)
-                    self.assertLess(text.index("Independent review is direct."),
-                                    text.index("Only an explicitly supervised step"))
+                    if path.parent.name != "stdo-review":
+                        self.assertLess(text.index("Independent review is direct."),
+                                        text.index("Only an explicitly supervised step"))
 
     def test_role_content_and_restart(self):
         for role, owners in ROLES.items():

@@ -16,9 +16,11 @@ files, success condition and limits in the work record. Keep the result
 with the implementation. Never infer a write, run or publication grant
 from the profile itself. Honour any narrower instruction.
 
-Before editing, use the installed `bin/stdo-delivery` alongside `bin/stdo`
-with `--definition stdo_trial.json --role worker`. In a copied project keep
-using the same installation. A bounded change needs no Executive or issuer.
+For direct construction acquire the Worker context once before editing.
+Use `python3.13 -IB .agents/stdo-skills/decision.py --role worker`
+in Codex or `python3.13 -IB .claude/stdo-skills/decision.py --role worker`
+in Claude. Run from this project root. Reuse a successful startup read.
+A bounded change needs no Executive or issuer.
 Use `--role executive` to coordinate. Use the Builder context
 (`--role builder`) only for a transition check. No live dispatch is authorised.
 Stop the affected step on a failed check or missing authority.

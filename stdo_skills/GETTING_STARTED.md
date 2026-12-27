@@ -22,12 +22,17 @@ expectations before examining the candidate. Keep required review holds.
 Direct work needs no issuer. Bind the actual instruction, authority,
 scope, check and return. A sufficient existing human instruction can
 cover the exact bounded contract. Record that binding before acting.
-Read the selected decision once. Use the installed `bin/stdo-delivery`
-with `--definition` and `--role worker` for construction, `--role executive`
-for coordination or `--role builder` for transition checks. Equivalently
-use `scripts/read_basis.py frame --direct` with the installed `--stdo`.
-When the request or evidence involves an experiment include `--prototype`
-on first use. Add a newly relevant cycle with `--prototype --reuse` and a
+In a project with the 3.3.6 companion Skills, run the matching command
+from its root for direct coordination. It resolves the current project's
+definition even after a copy. Read the complete return once. Reuse a
+current decision across the startup and Skill instructions.
+
+- Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role executive`.
+- Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role executive`.
+
+Substitute `--role worker` for construction or `--role builder` for controls.
+Use `--prototype` when the request or evidence involves an experiment.
+Add a newly relevant cycle with `--prototype --reuse` and a
 still valid `role_sha256`. Respect context and section budgets, the actual
 grant and the existing project choice. Hold missing authority or a failed
 required check. Reading context grants no action.

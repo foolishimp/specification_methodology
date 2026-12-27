@@ -97,7 +97,8 @@ def validate_trial(directory, inputs, seen):
         return type(value) is str and bool(value.strip())
 
     require(all(nonempty_pin(seen[key]) for key in TRIAL_INPUTS), "empty_evidence")
-    require(not route("baseline").samefile(route("revision")), "original_required")
+    require(seen["baseline"] != seen["revision"] and
+            not route("baseline").samefile(route("revision")), "original_required")
     induction = facts("induction", ("baseline", "requirement", "operation", "counterexample"))
     require(induction["baseline"] == seen["baseline"]
             and induction["requirement"] == seen["requirement"]

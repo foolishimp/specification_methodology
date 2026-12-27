@@ -100,12 +100,12 @@ class Issuance(unittest.TestCase):
 
     def trial(self):
         requirement = self.grant["inputs"]["requirement"]["sha256"]
-        baseline = self.evidence("baseline", 'print("Hello")\\n')
-        rev = self.evidence("revision", 'print("hello")\\n')
+        baseline = self.evidence("baseline", 'print("Hello")\n')
+        rev = self.evidence("revision", 'print("hello")\n')
         ind = self.evidence("induction", dict(baseline=baseline, requirement=requirement,
             operation="Use the required lowercase greeting", counterexample="Hello"))
         obs = self.evidence("observation", dict(revision=rev, requirement=requirement,
-            command="python3 revision", exit=0, expected="hello\\n", observed="hello\\n"))
+            command="python3 revision", exit=0, expected="hello\n", observed="hello\n"))
         self.evidence("assessment", dict(revision=rev, requirement=requirement, induction=ind,
             observation=obs, verdict="satisfied", reviewer="fixture reviewer",
             rationale="The exact output and exit status match the bound requirement."))
@@ -124,7 +124,7 @@ class Issuance(unittest.TestCase):
         self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "empty_evidence")
 
     def test_caller_profile_cannot_override_selection(self):
-        self.basis.write_text("This project explicitly declines the software starter.\\n")
+        self.basis.write_text("This project explicitly declines the software starter.\n")
         self.grant["selection"] = pin(self.basis)
         self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "starter_not_selected")
 
@@ -139,6 +139,13 @@ class Issuance(unittest.TestCase):
                 raw = (self.definition.parent / key).read_text()
                 self.evidence(key, change if isinstance(change, str) else dict(json.loads(raw), **change))
                 self.ask("choose", "held", choice="try", revision=revision, next_question="Repeat?")
+
+    def test_identical_revision_is_not_a_correction(self):
+        self.trial()
+        rev = self.evidence("revision", (self.definition.parent / "baseline").read_text())
+        self.grant["assessed"] = rev
+        self.assertEqual(self.ask("choose", "held", choice="try", revision=rev,
+                                  next_question="Repeat?")["reason"], "original_required")
 
     def test_consumer_and_recovery(self):
         rev = self.trial()

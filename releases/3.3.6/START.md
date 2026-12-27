@@ -62,8 +62,19 @@ still valid `role_sha256`. Respect context and section budgets, the actual
 grant and the existing project choice. Hold missing authority or a failed
 required check. Reading context grants no action.
 
+In a project with the 3.3.6 companion Skills, run the matching command
+from its root for direct coordination. It resolves the current project's
+definition even after a copy. Read the complete return once. Reuse a
+current decision across the startup and Skill instructions.
+
+- Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role executive`.
+- Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role executive`.
+
+Substitute `--role worker` for construction or `--role builder` for controls.
+Use `--prototype` when the request or evidence involves an experiment.
+
 The installed example already selects this profile. The native client
-runs the following check for direct construction. There is no packet
+can also run this equivalent check for direct construction. One route suffices. There is no packet
 to prepare before trying the greeting.
 
 ```sh
@@ -148,7 +159,8 @@ Check the definition, prefix and previous receipts before changing anything.
 
 ## Issue a governed step
 
-Use this section only for an explicitly supervised step.
+Use this section only if the assignment explicitly requires operator
+supervision and receipt verification.
 The operator runs this check in its own process, with a private,
 stable directory for the admitted record and delivery receipts.
 Issuing reserves `.stdo-issued-<receipt>` there before delivering the
@@ -188,7 +200,7 @@ An issuer record proves nothing about its own authenticity.
   of comprehension. A changed step needs its own issuance.
 - For a completed experiment the issuer binds `baseline`, `requirement`,
   `induction`, `revision`, `assessment` and `observation` in `inputs`.
-  Keep baseline and revision separate. Use JSON objects with exactly
+  Keep baseline and revision in separate files with distinct content. Use JSON objects with exactly
   these fields for the three evidence records. File references below are
   SHA-256 digests of the matching inputs.
 

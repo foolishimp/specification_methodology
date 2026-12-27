@@ -191,14 +191,26 @@ def prepared(args):
         body += '\nFor ticketed work or resumption, bind the current ticket or sufficient admitted carrier and actual source/evidence under the selected native TICKETS and ACTIVATION laws. Construct only the next decision context, preserve its declared acquisition bounds, and reconcile invalidated support or unknown effects before dependent work. Record facts/results through the permitted native return route; only the granted Writer updates work state. Private context, a summary or an index is no rival authority and resets no completed work.\n'
         body += '\nUse the [host and role guide](../../' + bundle + '/GETTING_STARTED.md#how-to-use-stdo). Direct Skills use the native coding agent. The standalone Builder is optional and holds live model dispatch.\n'
         if name in ('stdo-work', 'stdo-review') and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
-            import shlex
             reader = Path(method['native_root']) / 'scripts/read_basis.py'
             manager = Path(method['manager']['invocation']).absolute()
-            delivery = manager.with_name('stdo-delivery')
-            command = ([str(delivery)] if delivery.is_file() else
-                       ['python3.13', '-IB', str(reader), 'frame', '--direct', '--stdo', str(manager)])
-            command.extend(['--definition', method['definition']])
-            body = (
+            host_root = '.agents' if args.host == 'codex' else '.claude'
+            command = 'python3.13 -IB ' + host_root + '/' + bundle + '/decision.py'
+            # A copied project must inspect its own declaration. An explicitly
+            # external Product remains external to the Skills workspace.
+            definition = Path(method['definition'])
+            workspace = args.workspace.resolve()
+            if definition.is_relative_to(workspace):
+                definition = definition.relative_to(workspace)
+            files[bundle + '/decision.py'] = (
+                '"""Read the current project selection using the installed Method."""\n'
+                'from pathlib import Path\nimport os\nimport sys\n\n'
+                'project = Path(__file__).resolve().parents[2]\n'
+                f'definition = project / {str(definition)!r}\n'
+                f'reader = {str(reader)!r}\nmanager = {str(manager)!r}\n'
+                'os.execv(sys.executable, [sys.executable, "-IB", reader, "frame", "--direct",\n'
+                '                         *sys.argv[1:], "--stdo", manager, "--definition", str(definition)])\n'
+            ).encode()
+            intro = (
                 '\n**For the selected software starter.** Direct work needs no issuer. '
                 'Check the actual instruction, limits, evidence and return. Record an existing '
                 'exact grant without asking for it again. Hold missing authority or a failed check. '
@@ -209,19 +221,25 @@ def prepared(args):
                 '`--definition` and `--stdo`, `read --member standards/EXECUTIVE_BASELINE.md '
                 '--heading "Derived Reviewer frame"` and `read --member standards/EVALUATION.md '
                 '--heading "Independent assessment"`. Keep required review holds.\n\n'
-                'Only an explicitly supervised step needs an issued packet. Use it once, '
-                'have the operator recheck its receipt at use and hold if either is missing, stale '
-                'or invalid. Never fall back to direct work on failure.\n\n'
-                '**Direct construction.** Before editing, even for a one-line change, run '
-                '`' + shlex.join(command) + ' --role worker` once. For coordination substitute '
-                '`--role executive`. For a transition check use only `--role builder`. '
-                'A basis `check` loads no role. When learning from an experiment, include '
-                '`--prototype` with that first read without waiting for a process request. '
-                'Use `--prototype --reuse` with the retained `role_sha256` only to add a newly '
-                'relevant cycle on the same basis. Respect `--context-budget` and `--section-budget`. '
-                'For formal adoption use the full reader frame with its common lines. '
-                'Only that mode accepts `--held-common` for still applicable material.\n'
-            ) + body
+            )
+            if name == 'stdo-review':
+                body = intro + 'Review under your own grant. Do not acquire a construction or coordination frame.\n' + body
+            else:
+                body = intro + (
+                    'Only an explicitly supervised step needs an issued packet. Use it once, '
+                    'have the operator recheck its receipt at use and hold if either is missing, stale '
+                    'or invalid. Never fall back to direct work on failure.\n\n'
+                    '**Direct construction.** Before editing, even for a one-line change, acquire this decision once from the project root. If already held on the verified basis, reuse it. Otherwise run '
+                    '`' + command + ' --role worker` once. For coordination substitute '
+                    '`--role executive`. For a transition check use only `--role builder`. '
+                    'A basis `check` loads no role. When learning from an experiment, include '
+                    '`--prototype` with that first read without waiting for a process request. '
+                    'Read the full returned sections. Do not clip them or repeat a successful acquisition. '
+                    'Use `--prototype --reuse` with the retained `role_sha256` only to add a newly '
+                    'relevant cycle on the same basis. Respect `--context-budget` and `--section-budget`. '
+                    'For formal adoption use the full reader frame with its common lines. '
+                    'Only that mode accepts `--held-common` for still applicable material.\n'
+                ) + body
 
         if name == 'stdo-work':
             body += '\nWhen assigned as Executive, use the [shared delivery procedure](../stdo-executive/references/EXECUTIVE.md) on entry, return and resumption. Bind the mandate and Executive frame before coordinating. Keep the receiving model unless configured. Choose sufficient effort for this assignment and record why.\n'

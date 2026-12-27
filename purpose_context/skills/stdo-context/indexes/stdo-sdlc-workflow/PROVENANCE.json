@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "34403722a72166a93cdad5a4262833196d249b650d9b7c36fa87551fd85dfe72",
-    "INDEX.json": "8f2c8550bf4cf963a881ee5dd50dad4f374f305a837cda34766e80b38b2674da",
+    "GROUNDS.json": "83136aeb70fd9e5b7bf453b665aa4041c4632ac0ec456e2c420ef450ff817d42",
+    "INDEX.json": "1ded5f09c5eee84c32f1bbaff1c96f319e3e2372e6b0a36af447cb9f8de0f61e",
     "PURPOSE.json": "11fae2a74430e29c23efff844ace052c26b0ff6f2d3c5bd06be03feb21781a2e",
-    "SOURCE-DELTA.json": "e0279e7aea684e1ff8d85d8ef181e6e31617a3e4d45b00e05bf563e654191380",
-    "SOURCES.json": "1ca1bca07d05d22bc1cdf60eed31a1eef1ffa26a9939099565ea8533cad9484d"
+    "SOURCE-DELTA.json": "bdf1cafbbaa5d4bda2695da5d853b02487740e4e0a67e5c3a7440e7c8469bd7c",
+    "SOURCES.json": "a5c623b4badab3bdc4b41e80ae138ee150b7a389f12a71d7b4495b1957a78bbc"
   },
   "index_id": "stdo-sdlc-workflow",
   "inputs": [
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "92ac9333b78d1840c9a50eaaec3e4398311e84f569f0a79462df9f024ef0fdb5",
-    "index_sha256": "e13508f67372721ad6d929fef38f3593da9bcbc07c7abbfd889eae7604a86fae",
+    "corpus_sha256": "bb83ee8042ed3e4c9980cb17c6b038210ee014133cde358c4888175c00db73b2",
+    "index_sha256": "42220d3ab399716f0fa833009607131de8d20cef6807de2999932c0aa52302e9",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 41,
     "semantic_coverage": "unassessed",
@@ -49,7 +49,7 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "45968977c6dff54c3546879cef84972b690a28b860f9b6f807a6f4d4e2be6b03",
+    "manifest_sha256": "6e7a813bdd88b02b9c0605c23853e7367439b4381169d7d86346b09be548a1fc",
     "uri": "stdo://releases/v3.3.6/"
   },
   "profile": "purpose-context.grounded-provenance/1",

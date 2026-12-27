@@ -10,9 +10,16 @@ the assigned role on a short continuation such as “go”. Live Builder
 dispatch remains held.
 
 Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
-For direct coordination in the installed 3.3.6 software starter, use
-`bin/stdo-delivery --definition FILE --role executive` beside the verified
-manager before assigning work. Include `--prototype` for an experiment.
+In a project with the 3.3.6 companion Skills, run the matching command
+from its root for direct coordination. It resolves the current project's
+definition even after a copy. Read the complete return once. Reuse a
+current decision across the startup and Skill instructions.
+
+- Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role executive`.
+- Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role executive`.
+
+Substitute `--role worker` for construction or `--role builder` for controls.
+Use `--prototype` when the request or evidence involves an experiment.
 An explicitly supervised assignment uses its supplied context and receipt.
 Keep other project selections on their own routes.
 
