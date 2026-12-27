@@ -49,52 +49,41 @@ Do not request or wait for a Reviewer packet. Give the eligible Reviewer
 a separate grant, governing sources and frozen subject. Derive independent
 expectations before examining the candidate. Keep required review holds.
 
-For Executive, Worker and Builder the issuer selects one decision and sends
-its verified packet once. Use the installed [issuer procedure](#issue-a-governed-step)
-on entry, return and restart. For a direct task with no separate issuer,
-the same checks apply under an existing admitted assignment. Keep
-unavailable decisions on hold. Ordinary native work outside this starter
-continues under that project’s own selection.
+Direct work needs no issuer. Bind the actual instruction, authority,
+scope, check and return. A sufficient existing human instruction can
+cover the exact bounded contract. Record that binding before acting.
+Read the selected decision once. Use the installed `bin/stdo-delivery`
+with `--definition` and `--role worker` for construction, `--role executive`
+for coordination or `--role builder` for transition checks. Equivalently
+use `scripts/read_basis.py frame --direct` with the installed `--stdo`.
+When the request or evidence involves an experiment include `--prototype`
+on first use. Add a newly relevant cycle with `--prototype --reuse` and a
+still valid `role_sha256`. Respect context and section budgets, the actual
+grant and the existing project choice. Hold missing authority or a failed
+required check. Reading context grants no action.
 
-The example already selects the standard configuration. Start with the
-outcome. The Executive coordinates dependencies and decisions. A Worker
-gets one task and the sources and checks it needs. Builder has a separate
-context for the inputs and evidence of a governed transition. The
-[standalone runtime](BUILDER.md) is separate. A small change can go
-straight to a Worker.
-
-Use the issued Worker packet for even a one-line implementation.
-Recheck its receipt at use. Request the missing assignment from its
-issuer if you have no packet. A successful `check` verifies the
-installation only. Retain the
-admission decision for the exact task, authority, scope, evidence and
-return path. Hold a missing decision or required frame. A frame read
-alone cannot authorise a change or constrain a native tool.
-
-The following command is only for separate inspection of Method
-sources. It cannot issue an assignment. Skip it when working with
-a supplied packet.
+The installed example already selects this profile. The native client
+runs the following check for direct construction. There is no packet
+to prepare before trying the greeting.
 
 ```sh
-reader="$rc/store/releases/v3.3.6/plugins/spec/scripts/read_basis.py"
-python3.13 -IB "$reader" frame --role worker --stdo "$rc/bin/stdo" --definition stdo_trial.json
+"$rc/bin/stdo-delivery" --definition stdo_trial.json --role worker
 ```
 
-Substitute `executive` or `builder` for the assigned decision. Add
-`--prototype` for the experiment cycle. The result identifies the sources,
-sections and their byte count. First use delivers the frame declaration,
-common lines and read-first sections together. Set `--context-budget` in
-UTF-8 bytes to bound that material. Supply `--held-common` with the
-previous `common.sha256` only if those lines are still held and applicable.
-The complete request also includes metadata, transport, history, the
-assignment and its material evidence. For a declared section limit use
-`--section-budget` with the available UTF-8 bytes. The reader refuses
-overflow without returning a partial section. When working from a
-prototype include the cycle with the first read. If the question changes
-later, use `--prototype --reuse` with the previous `role_sha256` only
-when the original sections, work authority and evidence are still valid.
-Changed inputs require a fresh check. This reader supports one selected
-local starter declaration. A different composition keeps its own route.
+The direct reader returns only verified decision sections and source
+identities. For formal adoption use the installed
+`plugins/spec/scripts/read_basis.py frame` without `--direct` and bind
+`--stdo`, `--definition` and `--role`. Include the declaration and common
+lines. Use `--held-common` only for matching lines still in hand.
+`--context-budget` limits delivered material and `--section-budget` limits
+its sections in UTF-8 bytes. Allow separately for metadata, history,
+requests and evidence. A refusal supplies no partial material.
+
+Only an explicitly supervised step needs an issued packet. Use it once,
+have the operator recheck its receipt at use and hold if either is
+missing, stale or invalid. Never fall back to direct work on failure. See the
+[optional issuer procedure](#issue-a-governed-step). The
+[standalone runtime](BUILDER.md) remains separate.
 
 Try a new copy of the greeting task with this request in either client.
 
@@ -159,6 +148,7 @@ Check the definition, prefix and previous receipts before changing anything.
 
 ## Issue a governed step
 
+Use this section only for an explicitly supervised step.
 The operator runs this check in its own process, with a private,
 stable directory for the admitted record and delivery receipts.
 Issuing reserves `.stdo-issued-<receipt>` there before delivering the
@@ -180,7 +170,9 @@ path as `project`, `profile` equal to `SDLC_DEFAULTS+EXECUTIVE_BASELINE`
 only when admitted, `state` equal to `admitted` and the boolean
 `experiment`. Pin `definition`, `method` (manifest), `selection`
 (the admitted local basis page), `authority` and `admission` to their
-respective SHA-256 digests. Each named `inputs` item is an object with
+respective SHA-256 digests. Empty inputs are refused. Supply at least
+one nonempty pinned input even before implementation exists. The
+governing requirement can be that input. Each named `inputs` item is an object with
 a verified project-relative `path` and `sha256`. The operator validates the
 meaning and applicability of its evidence before invoking the check.
 An issuer record proves nothing about its own authenticity.
@@ -196,7 +188,19 @@ An issuer record proves nothing about its own authenticity.
   of comprehension. A changed step needs its own issuance.
 - For a completed experiment the issuer binds `baseline`, `requirement`,
   `induction`, `revision`, `assessment` and `observation` in `inputs`.
-  It verifies the independent assessment, records its `assessment` value,
+  Keep baseline and revision separate. Use JSON objects with exactly
+  these fields for the three evidence records. File references below are
+  SHA-256 digests of the matching inputs.
+
+  | Record | Fields |
+  |---|---|
+  | `induction` | `baseline`, `requirement`, `operation` and `counterexample` |
+  | `observation` | `revision`, `requirement`, `command`, integer `exit` of zero and identical strings `expected` and `observed` |
+  | `assessment` | `revision`, `requirement`, `induction`, `observation`, `verdict` of `satisfied`, `reviewer` and `rationale` |
+
+  Supply nonblank descriptions. The check binds the files and compares
+  recorded outputs. The operator verifies execution, the meaning of
+  the evidence and the independence of the review. It records the `assessment` value,
   the `assessed` revision digest and the authorised `consumer`. With
   `step` and `action` equal to `choose` the consumer supplies `revision`,
   `choice` (`try`, `keep` or `decline`) and `next_question`. A permitted
@@ -206,7 +210,7 @@ An issuer record proves nothing about its own authenticity.
   recovery, even if its contents should match the reviewed revision.
 - For `resume` or `revert` bind a current grant, the earlier
   `decision_sha256` from the trusted record and, for a new trial, the
-  actual `selected` file in `inputs`. Send the action and retained
+  actual separate `selected` copy in `inputs`. Send the action and retained
   `decision`. Verify the returned source at use. Only a matching
   `trial_copy_only` result supports a separately authorised Writer
   making a new copy. Preserve the original. A rollback restores a copy

@@ -65,17 +65,17 @@ class Delivery(unittest.TestCase):
             self.assertIn("--prototype", work)
             for entry in [work, (skills / "stdo-review/SKILL.md").read_text()]:
                 self.assertIn(READER.as_uri(), entry)
-                self.assertIn("only `frame --role builder`", entry)
+                self.assertIn("only `--role builder`", entry)
                 self.assertIn("Derived Reviewer frame", entry)
                 self.assertIn("Independent assessment", entry)
                 self.assertIn("--held-common", entry)
                 self.assertIn("--context-budget", entry)
                 self.assertIn("loads no role", entry)
-                self.assertLess(entry.index("frame --role worker"), entry.index("Follow the exact"))
-            self.assertIn("frame --role executive",
+                self.assertLess(entry.index("--role worker"), entry.index("Follow the exact"))
+            self.assertIn("--role executive",
                           (skills / "stdo-executive/references/EXECUTIVE.md").read_text())
 
-    def test_issued_packet_precedes_inspection(self):
+    def test_direct_and_supervised_routes_are_distinct(self):
         native = METHOD / "plugins/spec"
         routes = [native / "skills/stdo-work/SKILL.md",
                   native / "references/COORDINATED_HANDOFF.md"]
@@ -89,14 +89,57 @@ class Delivery(unittest.TestCase):
         for path in routes:
             with self.subTest(path=path):
                 text = " ".join(path.read_text().lower().split())
-                self.assertIn("recheck its receipt at use", text)
-                self.assertIn("hold for a missing or stale packet or failed check", text)
-                self.assertIn("do not reread its frame", text)
-                self.assertLess(text.index("use the issued packet once"),
-                                text.index("only for separate inspection"))
-                self.assertLess(text.index("only for separate inspection"),
-                                text.index("--role"))
-                self.assertNotIn("implement even a one-line change with `frame", text)
+                self.assertIn("direct", text)
+                self.assertIn("supervis", text)
+                self.assertIn("receipt", text)
+                self.assertIn("--role", text)
+                self.assertNotIn("only for separate inspection or a project", text)
+                self.assertNotIn("use the worker packet for", text)
+
+    def test_direct_entry_and_reuse(self):
+        command = [PREFIX / "bin/stdo-delivery", "--definition", DEFINITION]
+        for role in ROLES:
+            direct = json.loads(invoke(*command, "--role", role))
+            complete = frame(role)
+            self.assertEqual(direct, frame(role, "--direct"))
+            self.assertEqual(direct["members"], complete["members"])
+            self.assertEqual(direct["mode"], "direct")
+            self.assertEqual(direct["context_bytes"], complete["section_bytes"])
+            self.assertLess(direct["context_bytes"], complete["context_bytes"])
+            self.assertNotIn("text", direct["declaration"])
+            self.assertEqual(direct["common"], dict(included=False, reused=False))
+            self.assertNotEqual(direct["role_sha256"], complete["role_sha256"])
+            for flags in (["--context-budget", str(direct["context_bytes"] - 1)],
+                          ["--section-budget", "0"], ["--prototype", "--reuse", complete["role_sha256"]]):
+                held = json.loads(invoke(*command, "--role", role, *flags, expect=2))
+                self.assertEqual(set(held), {"status", "reason"})
+            first = json.loads(invoke(*command, "--role", role, "--prototype"))
+            delta = json.loads(invoke(*command, "--role", role, "--prototype",
+                                      "--reuse", direct["role_sha256"]))
+            self.assertEqual([s["heading"] for m in delta["members"] for s in m["sections"]], [CYCLE])
+            self.assertEqual(first["context_bytes"], direct["context_bytes"] + delta["context_bytes"])
+            self.assertNotIn("members", frame(role, "--direct", "--held-common",
+                             complete["common"]["sha256"], expect=1))
+            print("context", role, direct["context_bytes"], complete["context_bytes"], delta["context_bytes"])
+
+    def test_only_active_project_selection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp).resolve() / "selection"
+            shutil.copytree(PROJECT, copy, ignore=shutil.ignore_patterns(".agents", ".claude"))
+            definition = copy / DEFINITION.name
+            basis = copy / "specification/REFERENCE_FRAME_BASIS.md"
+            template = METHOD / "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"
+            basis.write_bytes(template.read_bytes())
+            self.assertEqual(frame("worker", "--direct", definition=definition)["status"], "checked")
+            field = "## Software starter profile\\n\\nSDLC_DEFAULTS+EXECUTIVE_BASELINE\\n"
+            for text in ("", field + field, "```\\n" + field + "```\\n", field + "declined",
+                         "SDLC_DEFAULTS+EXECUTIVE_BASELINE", field.replace("##", "###"),
+                         field.replace("EXECUTIVE_BASELINE", "other")):
+                basis.write_text(text)
+                for flags in ((), ("--direct",)):
+                    refusal = frame("worker", *flags, definition=definition, expect=1)
+                    self.assertEqual(refusal["reason"], "starter_not_selected")
+                    self.assertNotIn("members", refusal)
 
     def test_review_has_a_direct_route(self):
         starter = PROJECT / "specification/REFERENCE_FRAME_BASIS.md"
@@ -113,7 +156,7 @@ class Delivery(unittest.TestCase):
                     self.assertIn("separate grant", text)
                     self.assertIn("frozen subject", text)
                     self.assertLess(text.index("Independent review is direct."),
-                                    text.index("Executive, Worker and Builder assignments only"))
+                                    text.index("Only an explicitly supervised step"))
 
     def test_role_content_and_restart(self):
         for role, owners in ROLES.items():
@@ -230,7 +273,7 @@ class Delivery(unittest.TestCase):
             original = basis.read_bytes()
             basis.write_bytes(b"# Existing direct project\n")
             self.assertEqual(frame("worker", "--prototype", "--reuse", prior, definition=definition,
-                                   expect=1)["reason"], "retained_role_mismatch")
+                                   expect=1)["reason"], "starter_not_selected")
             basis.unlink()
             missing = frame("worker", definition=definition, expect=1)
             self.assertNotIn("members", missing)
@@ -276,6 +319,11 @@ class Delivery(unittest.TestCase):
             for action in ("plan", "install", "install"):
                 invoke(PREFIX / "bin/setup-project", action, definition, "both", cwd=copy)
                 self.assertEqual(alt.read_bytes(), before)
+            for role in ROLES:
+                for mode in ((), ("--direct",)):
+                    reply = frame(role, *mode, definition=definition, expect=1)
+                    self.assertEqual(reply["reason"], "starter_not_selected")
+            alt.write_bytes((PROJECT / "specification/REFERENCE_FRAME_BASIS.md").read_bytes())
             data = json.loads(definition.read_bytes())
             data["constitution"]["stdo"]["basis"]["manifest_sha256"] = "0" * 64
             definition.write_text(json.dumps(data))

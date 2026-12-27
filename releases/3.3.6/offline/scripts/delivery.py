@@ -1,5 +1,8 @@
 #!/usr/bin/env python3.13
-"""Issuer checks for one admitted software starter step.
+"""Read one direct software decision context or check an explicitly supervised step.
+
+Direct use verifies the installed Method and the project's selected profile.
+The caller checks the request and its limits. Reading grants no authority.
 
 The issuing process owns its verified grant and observed evidence. Keep that
 channel separate from the recipient's JSON request. No command here launches
@@ -59,6 +62,7 @@ def observe(directory, records):
         f = directory / rel
         require(f.resolve(strict=True) == f and f.is_file(), "unavailable_evidence")
         observed[key] = digest(f.read_bytes())
+        require(nonempty_pin(observed[key]), "empty_evidence")
         require(observed[key] == record["sha256"], "changed_evidence")
     return observed
 
@@ -73,12 +77,53 @@ def reader(definition, *args):
     return reply
 
 
-def trial(scope, seen, query):
+def nonempty_pin(value):
+    return pinned(value) and value not in ("0" * 64, digest(b""))
+
+
+def validate_trial(directory, inputs, seen):
+    """Check the retained chain. The operator still verifies the facts and reviewer."""
+    def route(key):
+        return directory / inputs[key]["path"]
+
+    def facts(key, keys):
+        raw = route(key).read_bytes()
+        require(digest(raw) == seen[key], "changed_evidence")
+        obj = load(raw)
+        require(set(obj) == set(keys), "invalid_" + key)
+        return obj
+
+    def text(value):
+        return type(value) is str and bool(value.strip())
+
+    require(all(nonempty_pin(seen[key]) for key in TRIAL_INPUTS), "empty_evidence")
+    require(not route("baseline").samefile(route("revision")), "original_required")
+    induction = facts("induction", ("baseline", "requirement", "operation", "counterexample"))
+    require(induction["baseline"] == seen["baseline"]
+            and induction["requirement"] == seen["requirement"]
+            and text(induction["operation"]) and text(induction["counterexample"]),
+            "induction_mismatch")
+    observed = facts("observation", ("revision", "requirement", "command", "exit",
+                                      "expected", "observed"))
+    require(observed["revision"] == seen["revision"]
+            and observed["requirement"] == seen["requirement"]
+            and text(observed["command"]) and type(observed["exit"]) is int
+            and observed["exit"] == 0 and type(observed["expected"]) is str
+            and observed["expected"] == observed["observed"], "observation_mismatch")
+    links = ("revision", "requirement", "induction", "observation")
+    assessment = facts("assessment", (*links, "verdict", "reviewer", "rationale"))
+    require(all(assessment[k] == seen[k] for k in links)
+            and assessment["verdict"] == "satisfied" and text(assessment["reviewer"])
+            and text(assessment["rationale"]), "assessment_mismatch")
+
+
+def trial(directory, scope, seen, query):
     require(TRIAL_INPUTS <= seen.keys(), "trial_evidence_missing")
     require(scope["experiment"] and scope["assessment"] == "satisfied"
             and scope["assessed"] == seen["revision"], "assessment_required")
     require(isinstance(scope["consumer"], str) and scope["consumer"].strip(),
             "consumer_required")
+    validate_trial(directory, scope["inputs"], seen)
     origin = {k: scope[k] for k in ("work", "method", "definition", "selection", "consumer")}
     evidence = {k: scope["inputs"][k] for k in sorted(TRIAL_INPUTS)}
     if query["action"] == "choose":
@@ -95,8 +140,8 @@ def trial(scope, seen, query):
             "invalid_recovery")
     record = query["decision"]
     require(identity(record) == scope["decision_sha256"] and record["origin"] == origin
-            and record["evidence"] == evidence and pinned(record["authority"])
-            and pinned(record["admission"]), "decision_drift")
+            and record["evidence"] == evidence and nonempty_pin(record["authority"])
+            and nonempty_pin(record["admission"]), "decision_drift")
     choice = record["choice"]
     require(choice in ("try", "keep", "decline") and record["next_question"].strip(),
             "invalid_record")
@@ -105,13 +150,16 @@ def trial(scope, seen, query):
     if query["action"] == "revert":
         return dict(status="restore_copy", source=seen["baseline"], retain=seen["revision"])
     require(seen.get("selected") == seen["revision"], "selected_revision_drift")
+    selected = directory / scope["inputs"]["selected"]["path"]
+    require(all(not selected.samefile(directory / scope["inputs"][key]["path"])
+                for key in ("baseline", "revision")), "separate_copy_required")
     return dict(status="trial_copy_only", source=seen["revision"], preserve=seen["baseline"],
                 next_question=record["next_question"])
 
 
 def check(definition, grant, query):
-    require(grant["state"] == "admitted" and pinned(grant["admission"])
-            and pinned(grant["authority"]) and isinstance(grant["work"], str)
+    require(grant["state"] == "admitted" and nonempty_pin(grant["admission"])
+            and nonempty_pin(grant["authority"]) and isinstance(grant["work"], str)
             and grant["work"].strip(), "admission_required")
     require(grant["profile"] == "SDLC_DEFAULTS+EXECUTIVE_BASELINE"
             and type(grant["experiment"]) is bool, "starter_not_selected")
@@ -142,7 +190,7 @@ def check(definition, grant, query):
         # Reuse the validated starter-selection path without exposing a role body.
         reply = reader(definition, "frame", "--role", "builder")
         require(reply["project_selection_sha256"] == grant["selection"], "selection_changed")
-        result = trial(grant, seen, query)
+        result = trial(definition.parent, grant, seen, query)
     require(reply["manifest_sha256"] == grant["method"] and
             reply["definition_sha256"] == grant["definition"], "wrong_basis")
     require(observe(definition.parent, grant["inputs"]) == seen, "inputs_changed")
@@ -180,13 +228,29 @@ def issue_once(directory, reply):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--definition", type=Path, required=True)
-    parser.add_argument("--issuer-record", type=Path, required=True)
+    route = parser.add_mutually_exclusive_group(required=True)
+    route.add_argument("--role", choices=tuple(ROLES.values()), help="direct decision")
+    route.add_argument("--issuer-record", type=Path, help="supervised step only")
+    parser.add_argument("--prototype", action="store_true")
+    parser.add_argument("--reuse", help="retained direct role digest for a prototype extension")
+    parser.add_argument("--context-budget", type=int)
+    parser.add_argument("--section-budget", type=int)
     args = parser.parse_args()
     try:
-        raw = args.issuer_record.read_bytes()
-        reply = check(args.definition.resolve(strict=True), load(raw), load(sys.stdin.buffer.read()))
-        require(args.issuer_record.read_bytes() == raw, "issuer_record_changed")
-        reply = issue_once(args.issuer_record.resolve(strict=True).parent, reply)
+        definition = args.definition.resolve(strict=True)
+        flags = ["--prototype"] if args.prototype else []
+        for key in ("reuse", "context_budget", "section_budget"):
+            value = getattr(args, key)
+            if value is not None:
+                flags.extend(["--" + key.replace("_", "-"), str(value)])
+        if args.role:
+            reply = reader(definition, "frame", "--direct", "--role", args.role, *flags)
+        else:
+            require(not flags, "issuer_controls_context")
+            raw = args.issuer_record.read_bytes()
+            reply = check(definition, load(raw), load(sys.stdin.buffer.read()))
+            require(args.issuer_record.read_bytes() == raw, "issuer_record_changed")
+            reply = issue_once(args.issuer_record.resolve(strict=True).parent, reply)
     except (OSError, TypeError, KeyError, ValueError, AttributeError, subprocess.SubprocessError) as error:
         print(json.dumps(dict(status="held", reason=str(error) if isinstance(error, ValueError)
                               else "missing_or_invalid_input")))

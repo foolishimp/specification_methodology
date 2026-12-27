@@ -13,6 +13,8 @@ installation. The public record and tag identify an authorised publication.
   `python3.13 -IB releases/3.3.6/test_delivery_contexts.py "$rc"`
   from the source root with Node 24 available. Check the actual frames,
   their sizes, a changed pin, preserved alternatives and control refusals.
+  Run `python3.13 -IB releases/3.3.6/test_issuer.py "$rc"` to check
+  supervised assignments, evidence links and use of a separate trial copy.
   In fresh clients compare routine work with work from an experiment.
   Check that the original remains available and a changed trial revision
   stops dependent use. Retain observations separately from install receipts.

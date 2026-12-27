@@ -92,13 +92,56 @@ class Issuance(unittest.TestCase):
         self.requirement.write_text("Changed")
         self.ask("use", "held", role="worker", receipt=receipt)
 
-    def test_consumer_and_recovery(self):
-        for name in ("baseline", "revision", "induction", "observation", "assessment"):
-            p = self.definition.parent / name
-            p.write_text(name)
-            self.grant["inputs"][name] = self.record(p)
-        rev = self.grant["inputs"]["revision"]["sha256"]
+    def evidence(self, name, data):
+        p = self.definition.parent / name
+        p.write_text(data if isinstance(data, str) else json.dumps(data))
+        self.grant["inputs"][name] = self.record(p)
+        return pin(p)
+
+    def trial(self):
+        requirement = self.grant["inputs"]["requirement"]["sha256"]
+        baseline = self.evidence("baseline", 'print("Hello")\\n')
+        rev = self.evidence("revision", 'print("hello")\\n')
+        ind = self.evidence("induction", dict(baseline=baseline, requirement=requirement,
+            operation="Use the required lowercase greeting", counterexample="Hello"))
+        obs = self.evidence("observation", dict(revision=rev, requirement=requirement,
+            command="python3 revision", exit=0, expected="hello\\n", observed="hello\\n"))
+        self.evidence("assessment", dict(revision=rev, requirement=requirement, induction=ind,
+            observation=obs, verdict="satisfied", reviewer="fixture reviewer",
+            rationale="The exact output and exit status match the bound requirement."))
         self.grant.update(step="choose", consumer="test consumer", assessment="satisfied", assessed=rev)
+        return rev
+
+    def test_minimum_inputs_and_empty_pins(self):
+        for key in ("authority", "admission"):
+            original = self.grant[key]
+            self.grant[key] = hashlib.sha256(b"").hexdigest()
+            self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "admission_required")
+            self.grant[key] = original
+        self.grant["inputs"] = {}
+        self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "missing_evidence")
+        self.evidence("requirement", "")
+        self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "empty_evidence")
+
+    def test_caller_profile_cannot_override_selection(self):
+        self.basis.write_text("This project explicitly declines the software starter.\\n")
+        self.grant["selection"] = pin(self.basis)
+        self.assertEqual(self.ask("issue", "held", role="builder")["reason"], "starter_not_selected")
+
+    def test_evidence_is_checked_beyond_its_pin(self):
+        for key, change in (("induction", "x"), ("assessment", "x"), ("observation", "x"),
+                            ("induction", dict(counterexample=" ")), ("induction", dict(baseline="0"*64)),
+                            ("observation", dict(exit=False)), ("observation", dict(observed="Hello")),
+                            ("observation", dict(revision="a"*64)), ("assessment", dict(verdict="unknown")),
+                            ("assessment", dict(observation="d"*64)), ("assessment", dict(reviewer=""))):
+            with self.subTest(key=key, change=change):
+                revision = self.trial()
+                raw = (self.definition.parent / key).read_text()
+                self.evidence(key, change if isinstance(change, str) else dict(json.loads(raw), **change))
+                self.ask("choose", "held", choice="try", revision=revision, next_question="Repeat?")
+
+    def test_consumer_and_recovery(self):
+        rev = self.trial()
         for choice in ("keep", "decline", "try"):
             request = dict(choice=choice, next_question="Will the exact revision repeat?", revision=rev)
             self.grant.update(step="choose")
@@ -111,6 +154,12 @@ class Issuance(unittest.TestCase):
         self.grant["inputs"]["selected"] = self.grant["inputs"]["baseline"]
         self.ask("resume", "held", **args)
         selected = self.definition.parent / "separate-copy"
+        self.grant["inputs"]["selected"] = self.grant["inputs"]["revision"]
+        self.assertEqual(self.ask("resume", "held", **args)["reason"], "separate_copy_required")
+        selected.hardlink_to(self.definition.parent / "revision")
+        self.grant["inputs"]["selected"] = self.record(selected)
+        self.assertEqual(self.ask("resume", "held", **args)["reason"], "separate_copy_required")
+        selected.unlink()
         shutil.copyfile(self.definition.parent / "revision", selected)
         self.grant["inputs"]["selected"] = self.record(selected)
         self.ask("resume", "held", decision=dict(picked["decision"], next_question="changed"))

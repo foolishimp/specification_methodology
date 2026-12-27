@@ -191,36 +191,38 @@ def prepared(args):
         body += '\nFor ticketed work or resumption, bind the current ticket or sufficient admitted carrier and actual source/evidence under the selected native TICKETS and ACTIVATION laws. Construct only the next decision context, preserve its declared acquisition bounds, and reconcile invalidated support or unknown effects before dependent work. Record facts/results through the permitted native return route; only the granted Writer updates work state. Private context, a summary or an index is no rival authority and resets no completed work.\n'
         body += '\nUse the [host and role guide](../../' + bundle + '/GETTING_STARTED.md#how-to-use-stdo). Direct Skills use the native coding agent. The standalone Builder is optional and holds live model dispatch.\n'
         if name in ('stdo-work', 'stdo-review') and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
-            reader = (Path(method['native_root']) / 'scripts/read_basis.py').as_uri()
+            import shlex
+            reader = Path(method['native_root']) / 'scripts/read_basis.py'
+            manager = Path(method['manager']['invocation']).absolute()
+            delivery = manager.with_name('stdo-delivery')
+            command = ([str(delivery)] if delivery.is_file() else
+                       ['python3.13', '-IB', str(reader), 'frame', '--direct', '--stdo', str(manager)])
+            command.extend(['--definition', method['definition']])
             body = (
-                '\n**Before acting on an admitted software starter**, bind the grant, selection and admission record. '
+                '\n**For the selected software starter.** Direct work needs no issuer. '
+                'Check the actual instruction, limits, evidence and return. Record an existing '
+                'exact grant without asking for it again. Hold missing authority or a failed check. '
+                'Keep an existing alternative on its own route.\n\n'
                 '**Independent review is direct.** The issuer has no Reviewer role. '
-                'Do not request or wait for a Reviewer packet. An eligible Reviewer needs a '
-                'separate grant, governing sources and a frozen subject. Derive expectations '
-                'before examining it. Preserve required review holds.\n\n'
-                '**For Executive, Worker and Builder assignments only.** '
-                'Use the issued packet once. Have the operator recheck its receipt at use. '
-                'Hold for a missing or stale packet or failed check. Do not reread its frame. '
-                'Use the Worker packet for construction, Executive for coordination and Builder for transition checks. '
-                'Keep independent assessment separate.\n\n'
-                '**Only for separate inspection or a project using direct acquisition** use the [verified reader](' + reader + ') with `--definition` and `--stdo`. '
-                '`check` verifies the installation only. It loads no role. '
-                'Acquire one context for this decision before changing a file, submitting work or issuing an assignment. '
-                'Withhold the effect if its required context or admission is missing.\n\n'
-                '- For construction, including a one-line change, inspect `frame --role worker`.\n'
-                '- For coordination or resumption across assignments inspect `frame --role executive`.\n'
-                '- For a deterministic transition check use only `frame --role builder`, even for a Worker return.\n'
-                '- For an independent assessment derive expectations first. Use '
-                '`read --member standards/EXECUTIVE_BASELINE.md --heading "Derived Reviewer frame"` '
-                'and `read --member standards/EVALUATION.md --heading "Independent assessment"`. '
-                'Keep the reviewed author’s context separate.\n\n'
-                'When learning from an experiment, include `--prototype` with the selected frame. '
-                'For later refinement use `--prototype --reuse` with the current `role_sha256`. '
-                'A Reviewer reads applicable cycle and review owners directly. '
-                'Use `--context-budget` for delivered frame bytes and `--section-budget` for routed sections. '
-                'Use `--held-common` with `common.sha256` only for applicable lines still in hand. '
-                'Follow an existing choice or explicit alternative on its own terms.\n'
+                'Do not request or wait for a Reviewer packet. Use a separate grant and frozen subject. '
+                'Derive expectations first. Use the [verified reader](' + reader.as_uri() + ') with '
+                '`--definition` and `--stdo`, `read --member standards/EXECUTIVE_BASELINE.md '
+                '--heading "Derived Reviewer frame"` and `read --member standards/EVALUATION.md '
+                '--heading "Independent assessment"`. Keep required review holds.\n\n'
+                'Only an explicitly supervised step needs an issued packet. Use it once, '
+                'have the operator recheck its receipt at use and hold if either is missing, stale '
+                'or invalid. Never fall back to direct work on failure.\n\n'
+                '**Direct construction.** Before editing, even for a one-line change, run '
+                '`' + shlex.join(command) + ' --role worker` once. For coordination substitute '
+                '`--role executive`. For a transition check use only `--role builder`. '
+                'A basis `check` loads no role. When learning from an experiment, include '
+                '`--prototype` with that first read without waiting for a process request. '
+                'Use `--prototype --reuse` with the retained `role_sha256` only to add a newly '
+                'relevant cycle on the same basis. Respect `--context-budget` and `--section-budget`. '
+                'For formal adoption use the full reader frame with its common lines. '
+                'Only that mode accepts `--held-common` for still applicable material.\n'
             ) + body
+
         if name == 'stdo-work':
             body += '\nWhen assigned as Executive, use the [shared delivery procedure](../stdo-executive/references/EXECUTIVE.md) on entry, return and resumption. Bind the mandate and Executive frame before coordinating. Keep the receiving model unless configured. Choose sufficient effort for this assignment and record why.\n'
         files['skills/' + name + '/SKILL.md'] = (header + body).encode()

@@ -17,18 +17,22 @@ Do not request or wait for a Reviewer packet. Give the eligible Reviewer
 a separate grant, governing sources and frozen subject. Derive independent
 expectations before examining the candidate. Keep required review holds.
 
-For Executive, Worker and Builder assignments only, use the issued packet once. Have the operator recheck its receipt at use.
-Hold for a missing or stale packet or failed check. Do not reread its frame.
-Only for separate inspection or a project using direct acquisition, use the
-native `scripts/read_basis.py frame --role executive` with the bound
-manager and definition. Retain outcome, dependencies, returns and open
-decisions. A Worker acquires its own `--role worker` context. Use
-`--role builder` for the transition inputs and evidence only. Include
-`--prototype` on first use when learning from an experiment or
-trying an assessed revision. If newly material, extend a still valid
-held context with `--prototype --reuse` and its `role_sha256` after
-checking project selection, grant, subject and evidence. Retain the original and the consumer's decision for restart.
-Keep other selections on their own routes.
+Direct work needs no issuer. Bind the actual instruction, authority,
+scope, check and return. A sufficient existing human instruction can
+cover the exact bounded contract. Record that binding before acting.
+Read the selected decision once. Use the installed `bin/stdo-delivery`
+with `--definition` and `--role worker` for construction, `--role executive`
+for coordination or `--role builder` for transition checks. Equivalently
+use `scripts/read_basis.py frame --direct` with the installed `--stdo`.
+When the request or evidence involves an experiment include `--prototype`
+on first use. Add a newly relevant cycle with `--prototype --reuse` and a
+still valid `role_sha256`. Respect context and section budgets, the actual
+grant and the existing project choice. Hold missing authority or a failed
+required check. Reading context grants no action.
+
+Only an explicitly supervised step needs an issued packet. Use it once,
+have the operator recheck its receipt at use and hold if either is
+missing, stale or invalid. Never fall back to direct work on failure.
 
 First establish the principal, named outcome, assigned workspace, permitted
 actions, limits and reserved decisions. Construct context for the next action.

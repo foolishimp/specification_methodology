@@ -10,6 +10,12 @@ the assigned role on a short continuation such as “go”. Live Builder
 dispatch remains held.
 
 Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
+For direct coordination in the installed 3.3.6 software starter, use
+`bin/stdo-delivery --definition FILE --role executive` beside the verified
+manager before assigning work. Include `--prototype` for an experiment.
+An explicitly supervised assignment uses its supplied context and receipt.
+Keep other project selections on their own routes.
+
 Apply [Executive delivery](references/EXECUTIVE.md) to the assigned outcome
 now, after each return and when resuming. Use the same procedure in Codex
 and Claude. Leave direct work and independent review in their assigned roles.

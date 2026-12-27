@@ -19,17 +19,22 @@ Do not request or wait for a Reviewer packet. Give the eligible Reviewer
 a separate grant, governing sources and frozen subject. Derive independent
 expectations before examining the candidate. Keep required review holds.
 
-For Executive, Worker and Builder assignments only, use the issued packet once. Have the operator recheck its receipt at use.
-Hold for a missing or stale packet or failed check. Do not reread its frame.
-Only for separate inspection or a project using direct acquisition, use the
-installed native `scripts/read_basis.py`
-with `frame --role executive`, `frame --role worker` or `frame --role builder`
-and the selected `--stdo` and `--definition`. Add `--prototype` for work from
-an experiment on the initial read. A later refinement may add just
-the cycle using `--prototype --reuse` and a valid retained `role_sha256`.
-Use `--section-budget` for a declared section byte limit, then account for
-remaining request costs. Retain the counterexample, trial decision and exact revision
-for the next experiment. Respect the Product's existing selection.
+Direct work needs no issuer. Bind the actual instruction, authority,
+scope, check and return. A sufficient existing human instruction can
+cover the exact bounded contract. Record that binding before acting.
+Read the selected decision once. Use the installed `bin/stdo-delivery`
+with `--definition` and `--role worker` for construction, `--role executive`
+for coordination or `--role builder` for transition checks. Equivalently
+use `scripts/read_basis.py frame --direct` with the installed `--stdo`.
+When the request or evidence involves an experiment include `--prototype`
+on first use. Add a newly relevant cycle with `--prototype --reuse` and a
+still valid `role_sha256`. Respect context and section budgets, the actual
+grant and the existing project choice. Hold missing authority or a failed
+required check. Reading context grants no action.
+
+Only an explicitly supervised step needs an issued packet. Use it once,
+have the operator recheck its receipt at use and hold if either is
+missing, stale or invalid. Never fall back to direct work on failure.
 
 | What you want | Codex | Claude Code | What you get |
 |---|---|---|---|
