@@ -38,6 +38,16 @@ Use the verified launcher for page checks. Ignore any other `stdo` on PATH.
 `codex` or `claude` for `both` to install just those Skills. The bootstrap
 always covers all targets declared in that Product Definition.
 
+The disposable starter leaves its design unwritten and has no names
+record. A full `check-references` on the untouched example exits 2.
+For page checks in a writable copy, record the names first and check
+the authored requirement. From the example folder run the following.
+
+```sh
+"$rc/bin/stdo" record-names --definition stdo_trial.json --write
+"$rc/bin/stdo" check-references --definition stdo_trial.json --cited specification/requirements/GREETING.md
+```
+
 ## Open a fresh client in the example folder
 
 Start with `$stdo-status` in Codex or `/stdo-status` in Claude Code.
@@ -251,8 +261,10 @@ An issuer record proves nothing about its own authenticity.
   the decision to the recipient. Resolve the actual selected copy on
   recovery, even if its contents should match the reviewed revision.
 - For `resume` or `revert` bind a current grant, the earlier
-  `decision_sha256` from the trusted record and, for a new trial, the
-  actual separate `selected` copy in `inputs`. Send the action and retained
+  `decision_sha256` from the trusted record. For a decision to try the
+  revision, both actions require the actual separate `selected` copy in
+  `inputs`. A missing, changed or aliased copy holds the action. Preserve
+  any later work and reconcile before retrying. Send the action and retained
   `decision`. Verify the returned source at use. Only a matching
   `trial_copy_only` result supports a separately authorised Writer
   making a new copy. Preserve the original. A rollback restores a copy

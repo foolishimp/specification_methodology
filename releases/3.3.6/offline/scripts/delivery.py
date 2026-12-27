@@ -148,12 +148,12 @@ def trial(directory, scope, seen, query):
             "invalid_record")
     if choice != "try":
         return dict(status="no_trial", disposition=choice, preserved=seen["baseline"])
-    if query["action"] == "revert":
-        return dict(status="restore_copy", source=seen["baseline"], retain=seen["revision"])
     require(seen.get("selected") == seen["revision"], "selected_revision_drift")
     selected = directory / scope["inputs"]["selected"]["path"]
     require(all(not selected.samefile(directory / scope["inputs"][key]["path"])
                 for key in ("baseline", "revision")), "separate_copy_required")
+    if query["action"] == "revert":
+        return dict(status="restore_copy", source=seen["baseline"], retain=seen["revision"])
     return dict(status="trial_copy_only", source=seen["revision"], preserve=seen["baseline"],
                 next_question=record["next_question"])
 

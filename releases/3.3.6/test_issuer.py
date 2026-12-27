@@ -174,6 +174,30 @@ class Issuance(unittest.TestCase):
         self.assertEqual(self.ask("choose", "held", choice="try", revision=rev,
                                   next_question="Repeat?")["reason"], "original_required")
 
+    def test_revert_requires_the_exact_separate_copy(self):
+        rev = self.trial()
+        self.grant["step"] = "choose"
+        picked = self.ask("choose", "record", choice="try", revision=rev,
+                          next_question="Does the copy repeat?")
+        self.grant.update(step="revert", decision_sha256=picked["decision_sha256"])
+        args = dict(decision=picked["decision"])
+        self.assertEqual(self.ask("revert", "held", **args)["reason"], "selected_revision_drift")
+        target = self.definition.parent / "trial-copy"
+        target.write_text("other work")
+        self.grant["inputs"]["selected"] = self.record(target)
+        self.assertEqual(self.ask("revert", "held", **args)["reason"], "selected_revision_drift")
+        self.grant["inputs"]["selected"] = self.grant["inputs"]["revision"]
+        self.assertEqual(self.ask("revert", "held", **args)["reason"], "separate_copy_required")
+        target.unlink()
+        target.hardlink_to(self.definition.parent / "revision")
+        self.grant["inputs"]["selected"] = self.record(target)
+        self.assertEqual(self.ask("revert", "held", **args)["reason"], "separate_copy_required")
+        target.unlink()
+        shutil.copyfile(self.definition.parent / "revision", target)
+        self.grant["inputs"]["selected"] = self.record(target)
+        self.assertEqual(self.ask("revert", "restore_copy", **args)["source"],
+                         self.grant["inputs"]["baseline"]["sha256"])
+
     def test_consumer_and_recovery(self):
         rev = self.trial()
         for choice in ("keep", "decline", "try"):

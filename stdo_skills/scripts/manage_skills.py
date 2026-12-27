@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -223,6 +224,12 @@ def prepared(args):
                 '`"$STDO"` for verification and page checks, even if a different manager '
                 'is on PATH. Verify the actual definition and selected basis before use.\n'
             ) + body
+            review_read = ['python3.13', '-IB', str(reader), 'read', '--definition',
+                           str(definition), '--stdo', str(manager)]
+            frame_read = shlex.join(review_read + ['--member', 'standards/EXECUTIVE_BASELINE.md',
+                                                   '--heading', 'Derived Reviewer frame'])
+            assessment_read = shlex.join(review_read + ['--member', 'standards/EVALUATION.md',
+                                                        '--heading', 'Independent assessment'])
             intro = (
                 '\n**For the selected software starter.** Direct work needs no issuer. '
                 'Check the actual instruction, limits, evidence and return. Record an existing '
@@ -230,10 +237,10 @@ def prepared(args):
                 'Keep an existing alternative on its own route.\n\n'
                 '**Independent review is direct.** The issuer has no Reviewer role. '
                 'Do not request or wait for a Reviewer packet. Use a separate grant and frozen subject. '
-                'Derive expectations first. Use the [verified reader](' + reader.as_uri() + ') with '
-                '`--definition` and `--stdo`, `read --member standards/EXECUTIVE_BASELINE.md '
-                '--heading "Derived Reviewer frame"` and `read --member standards/EVALUATION.md '
-                '--heading "Independent assessment"`. Keep required review holds.\n\n'
+                'Derive expectations first. From the project root use the [verified reader]('
+                + reader.as_uri() + '). Put `read` before its options. Run each command separately. '
+                'Check the exit and complete result before proceeding. Keep required review holds.\n\n'
+                '```sh\n' + frame_read + '\n' + assessment_read + '\n```\n\n'
             )
             if name == 'stdo-review':
                 body = (

@@ -19,13 +19,20 @@ root unless the current Builder context is already in hand.
 - Codex uses `python3.13 -IB .agents/stdo-skills/decision.py --role builder`.
 - Claude uses `python3.13 -IB .claude/stdo-skills/decision.py --role builder`.
 
-Read the complete result once. Reuse it for both checks. Run only the
+Read the complete result once. Reuse it for both checks. Even a preview
+requests the role. Do not run another role command to locate the manager.
+Report every role request, including a clipped or extra read. Run only the
 authorised checks and return their verdicts and exit codes. No verdict
 grants a launch. Stop here for a check-only request.
 For development packages substitute `stdo-skills-dev` for `stdo-skills`.
 Keep an explicitly supervised step on its issued context and receipt.
 
-**Coordination.** Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
+**Coordination.** When handing off a change, give the Writer the project
+root, exact inputs with their paths and digests, permitted output paths,
+checks, stop conditions and return route. Identify any separate grant
+still needed. Keep the original outside the write scope.
+
+Begin with [the existing Executive frame](references/EXECUTIVE.md#bind-the-executive-before-coordinating).
 Only an assigned Executive uses the following
 3.3.6 command from the project root. It resolves the current project's
 definition even after a copy. Read the complete return once. Reuse a

@@ -94,7 +94,7 @@ class Delivery(unittest.TestCase):
             changed = entry.read_bytes().replace(b"Builder is optional", b"changed startup")
             self.assertNotEqual(changed, entry.read_bytes())
             entry.write_bytes(changed)
-            result = subprocess.run([setup, "install", definition, "codex"], cwd=project,
+            result = subprocess.run([setup, "install", definition.name, "codex"], cwd=project,
                                     capture_output=True, text=True, timeout=120)
             self.assertEqual(result.returncode, 1)
             command = [str(MANAGER), "bootstrap", "--definition", str(definition), "--dry-run"]
@@ -308,6 +308,22 @@ class Delivery(unittest.TestCase):
                         else:
                             self.assertIn("starter_not_selected", json.dumps(result))
                             self.assertNotIn("members", result)
+
+    def test_exact_review_commands(self):
+        for host in HOSTS:
+            for skill in ("stdo-work", "stdo-review"):
+                with self.subTest(host=host, skill=skill):
+                    guide = (PROJECT / host / "skills" / skill / "SKILL.md").read_text()
+                    commands = [shlex.split(line) for line in guide.splitlines()
+                                if line.startswith("python3.13 -IB ") and "read_basis.py" in line]
+                    self.assertEqual(len(commands), 2)
+                    for cmd, member, heading in zip(commands, ["EXECUTIVE_BASELINE", "EVALUATION"],
+                                                    ["Derived Reviewer frame", "Independent assessment"]):
+                        self.assertEqual(cmd, ["python3.13", "-IB", str(READER), "read", "--definition",
+                                               DEFINITION.name, "--stdo", str(MANAGER), "--member",
+                                               f"standards/{member}.md", "--heading", heading])
+                        reply = json.loads(invoke(*cmd))
+                        self.assertIn(heading, json.dumps(reply))
 
     def test_review_has_a_direct_route(self):
         starter = PROJECT / "specification/REFERENCE_FRAME_BASIS.md"
