@@ -14,7 +14,9 @@ Keep direct independent review separate.
 Choose the context for the current decision before reading the return.
 The Executive coordinates and resumes the outcome across assignments.
 A Worker implements a change. A bounded greeting can proceed directly.
-Even for a single line, read `frame --role worker` before submission.
+Use the supplied Worker packet even for a one-line change. Recheck
+its receipt at use. If that context is missing, hold for the issuer.
+A direct reader inspection cannot replace issued material.
 A successful `check` verifies the installed basis only. Record the
 admission of the exact work contract separately. Hold any missing
 context or required admission before acting.

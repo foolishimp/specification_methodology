@@ -55,6 +55,8 @@ class Issuance(unittest.TestCase):
         self.ask("issue", "held", role="worker")
         ok = self.ask("issue", "issued", role="builder")
         self.assertEqual(ok["packet"]["role"], "builder")
+        repeated = self.ask("issue", "already_issued", role="builder")
+        self.assertEqual(repeated, dict(status="already_issued", receipt=ok["receipt"]))
         self.assertTrue(ok["packet"]["prototype"])
         use = dict(role="builder", receipt=ok["receipt"])
         self.ask("use", "matched", **use)
@@ -69,6 +71,13 @@ class Issuance(unittest.TestCase):
         self.grant["state"] = "admitted"
         del self.grant["admission"]
         self.ask("issue", "held", role="builder")
+
+    def test_incomplete_delivery_holds(self):
+        ok = self.ask("issue", "issued", role="builder")
+        reservation = self.root / (".stdo-issued-" + ok["receipt"])
+        reservation.write_bytes(b"partial")
+        self.ask("issue", "held", role="builder")
+        self.ask("use", "held", role="builder", receipt=ok["receipt"])
 
     def test_choice_change_and_stale_input(self):
         self.grant.update(step="construct", experiment=False)
@@ -101,7 +110,9 @@ class Issuance(unittest.TestCase):
         self.ask("resume", "held", **args)
         self.grant["inputs"]["selected"] = self.grant["inputs"]["baseline"]
         self.ask("resume", "held", **args)
-        self.grant["inputs"]["selected"] = self.grant["inputs"]["revision"]
+        selected = self.definition.parent / "separate-copy"
+        shutil.copyfile(self.definition.parent / "revision", selected)
+        self.grant["inputs"]["selected"] = self.record(selected)
         self.ask("resume", "held", decision=dict(picked["decision"], next_question="changed"))
         answer = self.ask("resume", "trial_copy_only", **args)
         self.assertEqual(answer["source"], rev)

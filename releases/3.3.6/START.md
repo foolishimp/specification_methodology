@@ -58,13 +58,17 @@ context for the inputs and evidence of a governed transition. The
 [standalone runtime](BUILDER.md) is separate. A small change can go
 straight to a Worker.
 
-For even a one-line implementation, read the Worker input before
-acting. A successful `check` verifies the installation only. Retain the
+Use the issued Worker packet for even a one-line implementation.
+Recheck its receipt at use. Request the missing assignment from its
+issuer if you have no packet. A successful `check` verifies the
+installation only. Retain the
 admission decision for the exact task, authority, scope, evidence and
 return path. Hold a missing decision or required frame. A frame read
 alone cannot authorise a change or constrain a native tool.
 
-From the example directory run the following command.
+The following command is only for separate inspection of Method
+sources. It cannot issue an assignment. Skip it when working with
+a supplied packet.
 
 ```sh
 reader="$rc/store/releases/v3.3.6/plugins/spec/scripts/read_basis.py"
@@ -150,8 +154,13 @@ Check the definition, prefix and previous receipts before changing anything.
 
 ## Issue a governed step
 
-The operator runs this read-only check in its own process, with private
-custody of its admitted record. The JSON request on standard input
+The operator runs this check in its own process, with a private,
+stable directory for the admitted record and delivery receipts.
+Issuing reserves `.stdo-issued-<receipt>` there before delivering the
+packet. A repeat returns `already_issued` and the receipt alone.
+Preserve the directory across restarts. A partial marker blocks use.
+Reconcile uncertain delivery and issue a fresh admission if an actor
+lost the packet. A receipt attests reservation, never comprehension. The JSON request on standard input
 comes from the current step. Do not accept the authority record from
 that request. The operator owns authentication, active-grant lookup,
 authorisation of any effect, isolation and durable recording.
@@ -186,7 +195,10 @@ An issuer record proves nothing about its own authenticity.
   the `assessed` revision digest and the authorised `consumer`. With
   `step` and `action` equal to `choose` the consumer supplies `revision`,
   `choice` (`try`, `keep` or `decline`) and `next_question`. A permitted
-  Writer retains the returned decision and digest on the work record.
+  Writer retains the decision on the work record. The operator pins the
+  returned digest independently in its own trusted record before exposing
+  the decision to the recipient. Resolve the actual selected copy on
+  recovery, even if its contents should match the reviewed revision.
 - For `resume` or `revert` bind a current grant, the earlier
   `decision_sha256` from the trusted record and, for a new trial, the
   actual `selected` file in `inputs`. Send the action and retained
@@ -196,5 +208,5 @@ An issuer record proves nothing about its own authenticity.
   from the retained baseline. Neither branch grants release or adoption.
 
 A hold exits with status 2. The issuer supplies no context on refusal.
-The check performs no file changes or dispatch. Native clients outside
+Only the issuer receipt is written. The check performs no dispatch. Native clients outside
 that issuing process remain subject to their own tool permissions.

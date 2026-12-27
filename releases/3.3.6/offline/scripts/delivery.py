@@ -1,5 +1,5 @@
 #!/usr/bin/env python3.13
-"""Read-only issuer checks for one admitted software starter step.
+"""Issuer checks for one admitted software starter step.
 
 The issuing process owns its verified grant and observed evidence. Keep that
 channel separate from the recipient's JSON request. No command here launches
@@ -8,6 +8,7 @@ a Worker, writes a decision, or authenticates an issuer on a caller's behalf.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -148,6 +149,34 @@ def check(definition, grant, query):
     return result
 
 
+def issue_once(directory, reply):
+    """The operator keeps a private directory for the life of the assignment.
+
+    Reserve the exact receipt before releasing any bytes. An interrupted
+    delivery stays reserved. Only a fresh admission can replace a lost packet.
+    """
+    if reply["status"] not in ("issued", "matched"):
+        return reply
+    token = reply["receipt"]
+    marker = directory / (".stdo-issued-" + token)
+    if reply["status"] == "issued":
+        try:
+            fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            pass
+        else:
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(token.encode())
+                stream.flush()
+                os.fsync(stream.fileno())
+            return reply
+    require(not marker.is_symlink() and marker.is_file() and marker.read_bytes() == token.encode(),
+            "delivery_unconfirmed")
+    if reply["status"] == "issued":
+        return dict(status="already_issued", receipt=token)
+    return reply
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--definition", type=Path, required=True)
@@ -157,6 +186,7 @@ def main():
         raw = args.issuer_record.read_bytes()
         reply = check(args.definition.resolve(strict=True), load(raw), load(sys.stdin.buffer.read()))
         require(args.issuer_record.read_bytes() == raw, "issuer_record_changed")
+        reply = issue_once(args.issuer_record.resolve(strict=True).parent, reply)
     except (OSError, TypeError, KeyError, ValueError, AttributeError, subprocess.SubprocessError) as error:
         print(json.dumps(dict(status="held", reason=str(error) if isinstance(error, ValueError)
                               else "missing_or_invalid_input")))
