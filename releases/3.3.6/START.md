@@ -60,7 +60,11 @@ python3.13 -IB "$reader" frame --role worker --stdo "$rc/bin/stdo" --definition 
 
 Substitute `executive` or `builder` for the assigned decision. Add
 `--prototype` for the experiment cycle. The result identifies the sources,
-sections and their byte count. The complete request also includes the
+sections and their byte count. First use delivers the frame declaration,
+common lines and read-first sections together. Set `--context-budget` in
+UTF-8 bytes to bound that material. Supply `--held-common` with the
+previous `common.sha256` only if those lines are still held and applicable.
+The complete request also includes metadata, transport, history, the
 assignment and its material evidence. For a declared section limit use
 `--section-budget` with the available UTF-8 bytes. The reader refuses
 overflow without returning a partial section. When working from a

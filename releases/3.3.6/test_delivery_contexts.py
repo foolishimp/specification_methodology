@@ -119,6 +119,31 @@ class Delivery(unittest.TestCase):
             self.assertLess(size, total)
             print(role, size, "of", total, "unique first-read bytes across the three roles")
 
+    def test_complete_first_use_and_common_reuse(self):
+        first = frame("worker")
+        common = first["common"]
+        declaration = first["declaration"]
+        self.assertEqual(sha(common["text"].encode()), common["sha256"])
+        readme = (METHOD / "standards/README.md").read_bytes()
+        self.assertEqual(common["text"].encode(),
+                         readme[readme.index(b"### Common parts of every"):readme.index(b"### Frame index")])
+        self.assertEqual(declaration["text"].encode(), (METHOD / declaration["path"]).read_bytes())
+        self.assertEqual(first["context_bytes"], declaration["size"]["adopt_alone_bytes"])
+        held = ("--held-common", common["sha256"])
+        next_role = frame("builder", *held)
+        self.assertNotIn("text", next_role["common"])
+        self.assertTrue(next_role["common"]["reused"])
+        self.assertEqual(next_role["declaration"]["id"], "sdlc-builder")
+        self.assertEqual(next_role["context_bytes"] + common["bytes"],
+                         next_role["declaration"]["size"]["adopt_alone_bytes"])
+        amount = first["context_bytes"]
+        self.assertEqual(frame("worker", "--context-budget", str(amount)), first)
+        for bad in [("--context-budget", str(amount - 1)), ("--held-common", "0" * 64)]:
+            refusal = frame("worker", *bad, expect=1)
+            for key in ("members", "common", "declaration"):
+                self.assertNotIn(key, refusal)
+        print("first Worker", amount, "bytes, subsequent Builder", next_role["context_bytes"], "bytes")
+
     def test_refine_without_rereading(self):
         role = frame("worker")
         experiment = frame("worker", "--prototype")
@@ -128,6 +153,9 @@ class Delivery(unittest.TestCase):
         delta = frame("worker", *flags, "--section-budget", str(amount))
         self.assertEqual([s["heading"] for m in delta["members"] for s in m["sections"]], [CYCLE])
         self.assertEqual(delta["section_bytes"], amount)
+        self.assertEqual(delta["context_bytes"], amount)
+        self.assertNotIn("text", delta["common"])
+        self.assertNotIn("text", delta["declaration"])
         self.assertEqual(delta["role_sha256"], role["role_sha256"])
         self.assertEqual(delta["members"][0]["sections"][0], experiment["members"][0]["sections"][-1])
         for target, args in [

@@ -65,8 +65,12 @@ cannot attest that the caller retained the input or still has authority.
 Reject an unknown role, mismatched retained identity, absent owner,
 ambiguous section, inconsistent size or digest, input drift, or excess
 before returning any section. The budget counts returned UTF-8 section
-bytes. The separately identified page, shared declaration, transport,
-tool history and the rest of the request retain their own costs.
+bytes. Return the full declaration and common lines at first use. Validate the
+adoption cost, deliver shared lines once when retained by digest and
+withhold all bodies on frame budget overflow. Count these and the
+requested sections in the delivered frame cost. The caller accounts
+separately for the rest of the request, including metadata, transport,
+history and evidence.
 
 - **Every line has one kind.** `headings` gives each line exactly one kind of the table and returns headings only for a page every line of which it placed. A page it cannot place is refused with the reason of the first line it could not place. Tests: `PluginReader.test_the_reader_refuses_an_html_block_of_a_kind_that_interrupts_a_paragraph`, `PluginReader.test_the_reader_refuses_a_div_block`, `PluginReader.test_the_reader_refuses_a_lone_tag_line_wherever_it_stands`, `PluginReader.test_the_reader_refuses_a_lone_tag_that_opens_a_list_item_or_a_quote_and_would_hide_a_heading`, `PluginReader.test_the_reader_refuses_a_line_opening_with_an_angle_bracket_after_a_list_or_quote_marker_it_adds`, `PluginReader.test_the_reader_refuses_script_that_continues_a_paragraph`, `PluginReader.test_the_reader_refuses_an_anchor_line_alone_anywhere_but_directly_after_a_heading`, `PluginReader.test_the_reader_refuses_an_autolink_that_opens_a_paragraph`, `PluginReader.test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them`, `PluginReader.test_the_reader_reads_a_line_opening_with_an_angle_bracket_that_continues_a_paragraph`.
 - **Refusal over a guess.** Where CommonMark could hide a heading or make one the subset does not read, in an HTML block, a container, an indented line, a comment or a setext underline, the reader refuses; it never returns a heading CommonMark would not give. The tests of the law that every line has one kind hold it case by case; no test proves it over every page.

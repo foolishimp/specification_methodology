@@ -288,7 +288,8 @@ def frame(args, result, read_member):
     selection, selection_sha = project_selection(result)
     catalog = read_member(CATALOG)
     identity = "sdlc-" + args.role
-    entries = [f for f in decoded(catalog)["frames"] if f["id"] == identity]
+    declarations = decoded(catalog)
+    entries = [f for f in declarations["frames"] if f["id"] == identity]
     if len(entries) != 1:
         raise Refusal("frame_missing_or_ambiguous")
     entry = entries[0]
@@ -314,6 +315,29 @@ def frame(args, result, read_member):
     required = sum(r["bytes"] for r in chosen)
     if args.section_budget is not None and required > args.section_budget:
         raise Refusal("section_budget_exceeded")
+    # Adoption needs the declaration and shared lines as well as the routes.
+    # Revalidate all three on each read, even if they need not be sent again.
+    owner = "standards/README.md"
+    shared = read_member(owner)
+    common, = sections(shared.decode("utf-8"), ["Common parts of every shipped declaration"])
+    common_bytes = len(common["text"].encode())
+    if (common_bytes != declarations["common_bytes"] or
+            common_bytes + len(page) + entry["size"]["read_first_bytes"] != entry["size"]["adopt_alone_bytes"]):
+        raise Refusal("frame_adoption_size_mismatch")
+    if args.held_common is not None and args.held_common != common["sha256"]:
+        raise Refusal("retained_common_mismatch")
+    include_page = args.reuse is None
+    include_common = include_page and args.held_common is None
+    context_bytes = required + (len(page) if include_page else 0) + (common_bytes if include_common else 0)
+    if args.context_budget is not None and context_bytes > args.context_budget:
+        raise Refusal("context_budget_exceeded")
+    shared_lines = dict(member_uri=result["basis_uri"] + owner, member_sha256=digest(shared),
+                        sha256=common["sha256"], bytes=common_bytes, reused=not include_common)
+    if include_common:
+        shared_lines["text"] = common["text"]
+    declaration = {k: entry[k] for k in ("id", "path", "sha256", "bytes", "size", "qualification")}
+    if include_page:
+        declaration["text"] = page.decode("utf-8")
     by_owner = {}
     for r in chosen:
         by_owner.setdefault(r["owner"], []).append(r)
@@ -339,7 +363,7 @@ def frame(args, result, read_member):
     result.update(role=args.role, prototype=args.prototype, role_sha256=role_sha,
                   project_selection_sha256=selection_sha, reused_role=args.reuse is not None,
                   catalog_sha256=digest(catalog), members=members, section_bytes=required,
-                  declaration={k: entry[k] for k in ("id", "path", "sha256", "bytes", "size", "qualification")})
+                  context_bytes=context_bytes, common=shared_lines, declaration=declaration)
 
 
 def run(args):
@@ -407,6 +431,9 @@ def main(argv=None):
         sub.add_argument("--timeout", type=float, default=30)
         if name == "frame":
             sub.add_argument("--role", choices=ROLES, required=True)
+            sub.add_argument("--context-budget", type=int,
+                             help="maximum UTF-8 bytes of delivered declaration, common lines and sections")
+            sub.add_argument("--held-common", help="sha256 of the common lines already read and retained")
             sub.add_argument("--section-budget", type=int,
                              help="maximum returned UTF-8 section bytes, excluding metadata and host input")
             sub.add_argument("--reuse", help="role_sha256 already held for this --prototype extension")
