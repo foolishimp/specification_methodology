@@ -9,6 +9,13 @@ installation. The public record and tag identify an authorised publication.
 
 - [Start](START.md) from a fresh prefix. [Compare the two routes](ENGAGEMENT.md).
   Everyday work uses native Codex or Claude Skills without a Builder.
+- After setting up both hosts, run
+  `python3.13 -IB releases/3.3.6/test_delivery_contexts.py "$rc"`
+  from the source root with Node 24 available. Check the actual frames,
+  their sizes, a changed pin, preserved alternatives and control refusals.
+  In fresh clients compare routine work with work from an experiment.
+  Check that the original remains available and a changed trial revision
+  stops dependent use. Retain observations separately from install receipts.
 - [Check migration](MIGRATION.md) from an explicit pin. Verify that local
   text survives bootstrap, incomplete pairs and orphaned headings stop
   setup, and the installer refuses collisions. Check each host receipt.
