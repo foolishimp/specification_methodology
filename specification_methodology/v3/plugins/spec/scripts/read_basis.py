@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read only a named section from a manager-verified Product basis.
+"""Read named sections or one delivery frame from a manager-verified Product basis.
 
 This projection helper owns no admission, access policy, actor or dispatch.
 The caller must already be permitted to read its exact control/source routes.
@@ -262,12 +262,189 @@ def sections(text: str, requested):
     return result
 
 
+CATALOG = "standards/frames/FRAME_INPUTS.json"
+CYCLE = "from-a-proof-of-concept-to-the-next-experiment"
+ROLES = ("executive", "worker", "builder")
+
+
+def project_selection(result):
+    """The starter has a single local declaration. Its text remains the Product's decision."""
+    definition = Path(result["definition"])
+    entries = decoded(definition.read_bytes())["reference_frame_bases"]
+    matches = [e for e in entries if result["definition_id"] in e["applies_to"]]
+    if len(matches) != 1:
+        raise Refusal("starter_scope_not_unique")
+    uri = matches[0]["uri"]
+    if not re.fullmatch(r"\./[A-Za-z0-9_./-]+\.md", uri):
+        raise Refusal("unsupported_starter_declaration")
+    parent = definition.parent.resolve(strict=True)
+    path = parent / uri
+    if ".." in Path(uri).parts or path.resolve(strict=True) != path or not path.is_file():
+        raise Refusal("invalid_starter_declaration")
+    raw = path.read_bytes()
+    text = raw.decode("utf-8")
+    # Only the declaration header is machine-readable. The project owns
+    # the remaining Markdown and need not use the shipped-page subset.
+    lines = text.removeprefix("\ufeff").splitlines()
+    if lines and lines[0].rstrip() == "---":
+        closing = next((i for i, line in enumerate(lines[1:], 1)
+                        if line.rstrip() in ("---", "...")), None)
+        if closing is None:
+            raise Refusal("starter_not_selected")
+        lines = lines[closing + 1:]
+    title = "## Software starter profile"
+    # A competing field can also be written as an underlined heading.
+    # It cannot opt in the project or coexist with a selected header.
+    label = r"Software[ \t]+starter[ \t]+profile"
+    atx = re.compile(r"[ \t]*#{1,6}[ \t]+" + label + r"[ \t#]*", re.IGNORECASE)
+    plain = re.compile(r"[ \t]*" + label + r"[ \t]*", re.IGNORECASE)
+    def example_ranges(opener):
+        start = None
+        for i, line in enumerate(lines):
+            if start is not None:
+                if close.fullmatch(line):
+                    yield start, i
+                    start = None
+                continue
+            marker = opener.fullmatch(line)
+            if marker and (marker[1][0] != "`" or "`" not in marker[2]):
+                start = i
+                close = re.compile(r" {0,3}" + re.escape(marker[1][0])
+                                   + "{" + str(len(marker[1])) + r",}[ \t]*")
+
+    # An indented delimiter can open an example or close one in a list.
+    # Only an identical, complete top-level span in both readings can
+    # quote a reserved field. An ambiguous span never hides a conflict.
+    fence = r"(`{3,}|~{3,})(.*)"
+    top = set(example_ranges(re.compile(fence)))
+    possible = set(example_ranges(re.compile(r" {0,3}" + fence)))
+    literal = {i for start, stop in top & possible for i in range(start, stop + 1)}
+
+    fields = []
+    boundaries = []
+    for i, line in enumerate(lines):
+        if i in literal:
+            continue
+        # For the one machine field accept only an unambiguous plain
+        # Setext title. A break after a list, quote or other block has
+        # no power to terminate the field.
+        underlined = (i + 1 < len(lines)
+                      and re.fullmatch(r" {0,3}[^\W\d_][\w \t.,'():/-]*", line)
+                      and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", lines[i + 1]))
+        if atx.fullmatch(line) or (underlined and plain.fullmatch(line)):
+            fields.append(i)
+        if re.match(r"^ {0,3}#{1,2}(?:[ \t]|$)", line) or underlined:
+            boundaries.append(i)
+    if len(fields) != 1 or lines[fields[0]].rstrip() != title:
+        raise Refusal("starter_not_selected")
+    start = fields[0]
+    prefix = [line for line in lines[:start] if line.strip()]
+    if prefix and (len(prefix) != 1 or not re.fullmatch(r"# [^<\r\n]+", prefix[0])):
+        raise Refusal("starter_not_selected")
+    end = next((i for i in boundaries if i > start), len(lines))
+    if "\n".join(lines[start + 1:end]).strip() != "SDLC_DEFAULTS+EXECUTIVE_BASELINE":
+        raise Refusal("starter_not_selected")
+    legacy = r"\s*[-*+]\s+(?:alternative or refinement, if selected|selected projection|adopted optional profile or project-defined configuration)\s*:"
+    if any(i not in literal and re.match(legacy, lines[i], re.IGNORECASE)
+           for i in range(end, len(lines))):
+        raise Refusal("starter_not_selected")
+    return path, digest(raw)
+
+
+def frame(args, result, read_member):
+    selection, selection_sha = project_selection(result)
+    if args.direct and args.held_common is not None:
+        raise Refusal("direct_context_has_no_common")
+    catalog = read_member(CATALOG)
+    identity = "sdlc-" + args.role
+    declarations = decoded(catalog)
+    entries = [f for f in declarations["frames"] if f["id"] == identity]
+    if len(entries) != 1:
+        raise Refusal("frame_missing_or_ambiguous")
+    entry = entries[0]
+    if entry["path"] != "standards/frames/" + identity + ".md":
+        raise Refusal("frame_path_mismatch")
+    page = read_member(entry["path"])
+    if digest(page) != entry["sha256"] or len(page) != entry["bytes"]:
+        raise Refusal("frame_declaration_mismatch")
+    # Content identity enables reuse only after the caller has checked the
+    # actual mandate, evidence, retained material and continuing applicability.
+    key = [result["definition"], result["definition_sha256"], selection_sha,
+           result["basis_uri"], result["manifest_sha256"], digest(catalog), identity, entry["sha256"], args.direct]
+    role_sha = digest(json.dumps(key, separators=(",", ":")).encode())
+    if args.reuse is not None and (not args.prototype or args.reuse != role_sha):
+        raise Refusal("retained_role_mismatch")
+    routes = entry["routes"]
+    initial = [r for r in routes if r["acquire"] == "read_first"]
+    extra = [r for r in routes if r["anchor"] == CYCLE and r["owner"] == "standards/SDLC_DEFAULTS.md"]
+    if (not initial or len(extra) != 1 or extra[0]["acquire"] != "when_material"
+            or sum(r["bytes"] for r in initial) != entry["size"]["read_first_bytes"]):
+        raise Refusal("invalid_frame_routes")
+    chosen = ([] if args.reuse else initial) + (extra if args.prototype else [])
+    required = sum(r["bytes"] for r in chosen)
+    if args.section_budget is not None and required > args.section_budget:
+        raise Refusal("section_budget_exceeded")
+    # Adoption needs the declaration and shared lines as well as the routes.
+    # Revalidate all three on each read, even if they need not be sent again.
+    owner = "standards/README.md"
+    shared = read_member(owner)
+    common, = sections(shared.decode("utf-8"), ["Common parts of every shipped declaration"])
+    common_bytes = len(common["text"].encode())
+    if (common_bytes != declarations["common_bytes"] or
+            common_bytes + len(page) + entry["size"]["read_first_bytes"] != entry["size"]["adopt_alone_bytes"]):
+        raise Refusal("frame_adoption_size_mismatch")
+    if args.held_common is not None and args.held_common != common["sha256"]:
+        raise Refusal("retained_common_mismatch")
+    include_page = args.reuse is None and not args.direct
+    include_common = include_page and args.held_common is None
+    context_bytes = required + (len(page) if include_page else 0) + (common_bytes if include_common else 0)
+    if args.context_budget is not None and context_bytes > args.context_budget:
+        raise Refusal("context_budget_exceeded")
+    shared_lines = dict(member_uri=result["basis_uri"] + owner, member_sha256=digest(shared),
+                        sha256=common["sha256"], bytes=common_bytes, reused=not include_common)
+    if include_common:
+        shared_lines["text"] = common["text"]
+    declaration = {k: entry[k] for k in ("id", "path", "sha256", "bytes", "size", "qualification")}
+    if include_page:
+        declaration["text"] = page.decode("utf-8")
+    by_owner = {}
+    for r in chosen:
+        by_owner.setdefault(r["owner"], []).append(r)
+    members = []
+    for owner, targets in by_owner.items():
+        raw = read_member(owner)
+        text = raw.decode("utf-8")
+        names = headings(text)
+        requested = []
+        for route in targets:
+            found = [name for _, _, name in names if anchor(name) == route["anchor"]]
+            if len(found) != 1:
+                raise Refusal("frame_heading_missing_or_ambiguous")
+            requested.append(found[0])
+        selected = sections(text, requested)
+        for item, target in zip(selected, targets, strict=True):
+            if item["sha256"] != target["section_sha256"] or len(item["text"].encode()) != target["bytes"]:
+                raise Refusal("frame_section_mismatch")
+        members.append(dict(member_uri=result["basis_uri"] + owner, member_sha256=digest(raw),
+                            sections=selected))
+    if project_selection(result) != (selection, selection_sha):
+        raise Refusal("project_selection_changed")
+    if args.direct:
+        shared_lines = {"included": False, "reused": False}
+    result.update(role=args.role, prototype=args.prototype, role_sha256=role_sha,
+                  mode="direct" if args.direct else "declaration",
+                  project_selection_sha256=selection_sha, reused_role=args.reuse is not None,
+                  catalog_sha256=digest(catalog), members=members, section_bytes=required,
+                  context_bytes=context_bytes, common=shared_lines, declaration=declaration)
+
+
 def run(args):
     root, manifest, result = verified(args)
-    if args.command == "read":
-        member = args.member
+    observed = {}
+
+    def read_member(member):
         path = PurePosixPath(member)
-        if (not re.fullmatch(r"standards/[A-Za-z0-9_./-]+\.md", member)
+        if (member != CATALOG and not re.fullmatch(r"standards/[A-Za-z0-9_./-]+\.md", member)
                 or path.as_posix() != member or any(p in {".", ".."} for p in path.parts)):
             raise Refusal("invalid_member_route")
         standards = manifest["standards"]
@@ -282,14 +459,22 @@ def run(args):
         uri = result["basis_uri"] + member
         route = call(args.stdo, args.store, ["resolve", uri], args.timeout)
         selected = Path(route.get("path", "")).resolve(strict=True)
-        expected_path = root / member
-        if route.get("uri") != uri or selected != expected_path or not selected.is_relative_to(root):
+        if route.get("uri") != uri or selected != root / member or not selected.is_relative_to(root):
             raise Refusal("member_route_mismatch")
         raw = selected.read_bytes()
         if digest(raw) != entries[0].get("sha256"):
             raise Refusal("member_digest_mismatch")
+        observed[selected] = entries[0]["sha256"]
+        return raw
+
+    if args.command == "frame":
+        frame(args, result, read_member)
+    elif args.command == "read":
+        if args.member == CATALOG:
+            raise Refusal("invalid_member_route")
+        raw = read_member(args.member)
         text = raw.decode("utf-8")
-        result.update({"member_uri": uri, "member_sha256": digest(raw)})
+        result.update(member_uri=result["basis_uri"] + args.member, member_sha256=digest(raw))
         if args.list_headings:
             parsed = headings(text)
             counts = {}
@@ -299,8 +484,8 @@ def run(args):
                                    "unique": counts[name] == 1} for line, level, name in parsed]
         else:
             result["sections"] = sections(text, args.heading)
-        # The entire file was hashed locally; only the requested projection is returned.
-        if selected.read_bytes() != raw:
+    for path, expected in observed.items():
+        if path.resolve(strict=True) != path or digest(path.read_bytes()) != expected:
             raise Refusal("member_changed")
     if digest(Path(result["definition"]).read_bytes()) != result["definition_sha256"]:
         raise Refusal("definition_changed")
@@ -310,12 +495,24 @@ def run(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "read"):
+    for name in ("check", "read", "frame"):
         sub = commands.add_parser(name)
         sub.add_argument("--stdo", required=True, help="explicit existing manager executable")
         sub.add_argument("--store", help="explicit selected store; omit only when its default is bound")
         sub.add_argument("--definition", required=True)
         sub.add_argument("--timeout", type=float, default=30)
+        if name == "frame":
+            sub.add_argument("--role", choices=ROLES, required=True)
+            sub.add_argument("--direct", action="store_true",
+                             help="verified decision sections only, without formal frame adoption")
+            sub.add_argument("--context-budget", type=int,
+                             help="maximum UTF-8 bytes of delivered declaration, common lines and sections")
+            sub.add_argument("--held-common", help="sha256 of the common lines already read and retained")
+            sub.add_argument("--section-budget", type=int,
+                             help="maximum returned UTF-8 section bytes, excluding metadata and host input")
+            sub.add_argument("--reuse", help="role_sha256 already held for this --prototype extension")
+            sub.add_argument("--prototype", action="store_true",
+                             help="include the experiment cycle when material to the assignment")
         if name == "read":
             sub.add_argument("--member", required=True, help="manifest-relative standards/*.md route")
             selection = sub.add_mutually_exclusive_group(required=True)

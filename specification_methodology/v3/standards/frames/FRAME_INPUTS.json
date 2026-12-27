@@ -394,10 +394,10 @@
     {
       "first": "ticket-build",
       "second": "candidate-evaluate",
-      "first_alone": 43996,
+      "first_alone": 43241,
       "second_alone": 41040,
       "second_after_first": 21472,
-      "first_after_second": 24428
+      "first_after_second": 23673
     }
   ],
   "frames": [
@@ -486,7 +486,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "77c827d2030536cecfd74e8efbcdbe4bbb3eac44039290bf252a4ed9aea63b6b"
+          "section_sha256": "add95933ebd5d4a21bd2d721e8801dc01727a962c7ff94699eff55b2a287d8af"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -848,7 +848,7 @@
       "id": "ticket-build",
       "path": "standards/frames/ticket-build.md",
       "bytes": 8755,
-      "sha256": "e2e75ff465904196235ae6ca28672a51882e94af0d4e263e4b06a749eac92e75",
+      "sha256": "88a1b94a11f2c345ca6e6b56e8a3993d90558cd2e0ac20c399b04762cade1a11",
       "task": "For one admitted ticket: whether the change built under its contract meets each evaluation criterion on the exact basis, and which construction-availability value the work result returns.",
       "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, citing and checking pages, ticket status and lanes, work state, independent assessment and reuse.",
       "qualification": "not qualified in this form",
@@ -982,10 +982,10 @@
         }
       ],
       "size": {
-        "routes_bytes": 177728,
-        "read_first_bytes": 19844,
+        "routes_bytes": 177043,
+        "read_first_bytes": 19089,
         "binds_outside_routes_bytes": 34264,
-        "adopt_alone_bytes": 43996
+        "adopt_alone_bytes": 43241
       },
       "result": {
         "text": "a work result for independent evaluation, recorded before return on the durable result and evidence surface the admitted contract names: one construction-availability value, with the transition evidence `candidate_ready` needs; for each of the contract's `evaluation_criteria`, its core value with the predicate evaluated, or its standing as not performed; and the residuals",
@@ -1042,8 +1042,8 @@
           "anchor": "selected-default-flow",
           "acquire": "read_first",
           "variable": "which step of the flow comes next",
-          "section_sha256": "2f8a30ba7382795e15c433d8c0551e252cbec5067f9592ce07a50e42f85fb2f1",
-          "bytes": 2638
+          "section_sha256": "3792d2fa049414149396588319e62a7c86d5446577190b02b94adacd61a34261",
+          "bytes": 1883
         },
         {
           "owner": "standards/SDLC_DEFAULTS.md",
@@ -1138,8 +1138,8 @@
           "anchor": "verification-and-stopping",
           "acquire": "when_material",
           "variable": "when the work claim closes, and where the step stops",
-          "section_sha256": "9db487835cdb0b90f505e9cab97533d3a617b8512aa56de9ab6074d9e6f00127",
-          "bytes": 3353
+          "section_sha256": "667148379506abcd9991bfc045a97d4c97bb2d0dc56b85f03604c6537176579f",
+          "bytes": 3423
         },
         {
           "owner": "standards/TICKETS.md",
@@ -1267,7 +1267,7 @@
       "id": "candidate-evaluate",
       "path": "standards/frames/candidate-evaluate.md",
       "bytes": 7209,
-      "sha256": "ee583c43fe645a248a3733787e42baba6b4da4d6e417e99e95f283018ee58b64",
+      "sha256": "338a78e9dc46b779aaaa1d29ab684420ef2bfac3257169910c0698c895eb3d8e",
       "task": "For one claim about one exact candidate: the core value each declared predicate takes at the candidate's identity, the findings that support those values with the smallest bounded correction of each, and the planned predicates not performed.",
       "scope": "The owning sections for assessment, review results, recording before return, stopping, disposition, reuse, severity and the core result algebra.",
       "qualification": "not qualified in this form",
@@ -1333,7 +1333,7 @@
         {
           "owner": "standards/SDLC_DEFAULTS.md",
           "anchor": "verification-and-stopping",
-          "section_sha256": "9db487835cdb0b90f505e9cab97533d3a617b8512aa56de9ab6074d9e6f00127"
+          "section_sha256": "667148379506abcd9991bfc045a97d4c97bb2d0dc56b85f03604c6537176579f"
         },
         {
           "owner": "standards/README.md",
@@ -1397,7 +1397,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 121166,
+        "routes_bytes": 121236,
         "read_first_bytes": 18434,
         "binds_outside_routes_bytes": 41645,
         "adopt_alone_bytes": 41040
@@ -1495,8 +1495,8 @@
           "anchor": "verification-and-stopping",
           "acquire": "when_material",
           "variable": "when the review stops",
-          "section_sha256": "9db487835cdb0b90f505e9cab97533d3a617b8512aa56de9ab6074d9e6f00127",
-          "bytes": 3353
+          "section_sha256": "667148379506abcd9991bfc045a97d4c97bb2d0dc56b85f03604c6537176579f",
+          "bytes": 3423
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -5307,6 +5307,682 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "core-values",
           "acquire": "read_first",
+          "section_sha256": "847a5af3ac612e25327439dc8c788a5b456bb2a99a515f735ba4f6e32a248806",
+          "bytes": 3455
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "authority-kinds",
+          "acquire": "when_material",
+          "section_sha256": "89e391c38bcfb8fdf7004d400e6d3a97b9d46f73c457bca4aef911403e1fc104",
+          "bytes": 3611
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "assertions-and-observation",
+          "acquire": "when_material",
+          "section_sha256": "f59e5afd3fe1bae67db92731fe8c3ba5fb78d28ba952b040ef4b5d6fd89f56fc",
+          "bytes": 6044
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "parallel-derivation-and-mutual-assurance",
+          "acquire": "when_material",
+          "section_sha256": "7e8ea09e7d614a0c88f52a7944aa38ebef26cac975a0cf820267ee3c03ae7a38",
+          "bytes": 3375
+        },
+        {
+          "owner": "standards/EVALUATION.md",
+          "anchor": "separation",
+          "acquire": "when_material",
+          "section_sha256": "dbf212cc83caba84752ec7a3964bce17052b57afe09de3bfab8fb0412a4804de",
+          "bytes": 3006
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "closed-result-and-reuse",
+          "acquire": "when_material",
+          "section_sha256": "0143733a70172a2f276bf87aba0e564bd39713b163ea7424af5d94f6b6454559",
+          "bytes": 5608
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "rf-014-capability-fit",
+          "acquire": "when_material",
+          "section_sha256": "fcca1421774a558bdb037a5adfe5728a99cec1fb973dcddce1cf69cb3c09edf6",
+          "bytes": 790
+        }
+      ]
+    },
+    {
+      "id": "sdlc-executive",
+      "path": "standards/frames/sdlc-executive.md",
+      "bytes": 3920,
+      "sha256": "ac9d554095486e0c9a0bf1616103c82c43ae06facc995d44fd5d204667a14be6",
+      "task": "Which authorised outcome can advance now, and which decision or evidence remains outstanding?",
+      "scope": "One executive decision under the selected software starter. Follow the experiment route when a prototype is material.",
+      "qualification": "not qualified in this form",
+      "inputs": [
+        "outcome, Product selection, authority and current checkpoint",
+        "dependencies, open decisions, held effects and closed Worker or Reviewer returns"
+      ],
+      "parts": {
+        "boundary": {
+          "scope": "Coordinate only. Preserve owner decisions, separate writing and independent assessment."
+        }
+      },
+      "part_links": [
+        {
+          "owner": "standards/README.md",
+          "anchor": "evaluation-family",
+          "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "subject-and-basis",
+          "section_sha256": "cb8d6efd8c8ccb1cb5aadfb8e8c21de05b4015f18a058d8363b17b710cbde631"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "material-manifold",
+          "section_sha256": "ea0ed5fb6375c20e2e9b6f12d471215a9ee156bbd072bed89ccac4217582767f"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "coordinates-and-equality",
+          "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "invariants",
+          "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "authorities",
+          "section_sha256": "9a18bc27f4a52c640f8b033ac70e099a08bb20cf7bebaced346e4613194a0e17"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "evidence",
+          "section_sha256": "222b1a117450490725d8e03d1155bc5e6c40513a8a88852f8e126006bffaf260"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "capability-envelope",
+          "section_sha256": "d5f125224e0d59594bdb0afd8e0f5e1c870f2ee132234c837c2c7a2072929b5d"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "boundary-and-exclusions",
+          "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "invalidation-and-recharting",
+          "section_sha256": "231ca1bca1e706f3b7eec4058d8439e6fea79418beff28aff836206760050cef"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "qualification",
+          "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "common-parts-of-every-shipped-declaration",
+          "section_sha256": "b2d8a49df5f0afa257cb3c5929cd5bb0b077b5282b9ef94ffdba2184d2e65177"
+        }
+      ],
+      "size": {
+        "routes_bytes": 124206,
+        "read_first_bytes": 7993,
+        "binds_outside_routes_bytes": 35601,
+        "adopt_alone_bytes": 27310
+      },
+      "result": {
+        "text": "one disposition or next bounded assignment and explicit holds",
+        "links": [
+          {
+            "owner": "standards/SDLC_DEFAULTS.md",
+            "anchor": "executive-context",
+            "section_sha256": "410ee5ab1fb06f7d4b4e3ff1d8d0a21814d1b97f7d436eb1e744f6daa4926678"
+          }
+        ]
+      },
+      "binds": [
+        {
+          "text": "Construction relation",
+          "common": "construction",
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "construction-relation",
+          "section_sha256": "10378a6460c3413e3036f430afa7c7ab237cc538f1c74dbe65448744ddf2aed2",
+          "bytes": 10756
+        },
+        {
+          "text": "Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy.",
+          "common": "assurance",
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "assurance-relations",
+          "span_until": "formal-representation",
+          "section_sha256": "859b146a8d548772c21a700ddb9c77331997cd8e0176de032f2eedfd9a7616b3",
+          "bytes": 34264
+        },
+        {
+          "text": "Reassess material changed reliance while retaining original evidence and established applicability.",
+          "common": "reuse",
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "change-impact-and-evidence-reuse",
+          "section_sha256": "0b3a370e00cacb129ff63c89d09f19141079ed3ec1a22cda41b6c0a42014b325",
+          "bytes": 4754
+        }
+      ],
+      "routes": [
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "delivery-contexts",
+          "acquire": "read_first",
+          "section_sha256": "c85f4e900d57234650ea06a9f890855f811bd48801ceb8f5a19d102a275bba6e",
+          "bytes": 1373
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "executive-context",
+          "acquire": "read_first",
+          "section_sha256": "410ee5ab1fb06f7d4b4e3ff1d8d0a21814d1b97f7d436eb1e744f6daa4926678",
+          "bytes": 543
+        },
+        {
+          "owner": "standards/EXECUTIVE_BASELINE.md",
+          "anchor": "derived-executive-frame",
+          "acquire": "read_first",
+          "section_sha256": "fcdbc5e6899369f5f5b7be79ab6396798a990032cc160cd83305b6c8a22c9388",
+          "bytes": 6077
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "from-a-proof-of-concept-to-the-next-experiment",
+          "acquire": "when_material",
+          "section_sha256": "5162e3699db140436052e6d85bea40bc426c8ab6cc080c48cbab8d2a8366c0c9",
+          "bytes": 2274
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "selected-default-flow",
+          "acquire": "when_material",
+          "section_sha256": "3792d2fa049414149396588319e62a7c86d5446577190b02b94adacd61a34261",
+          "bytes": 1883
+        },
+        {
+          "owner": "standards/EVALUATION.md",
+          "anchor": "independent-assessment",
+          "acquire": "when_material",
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "results",
+          "acquire": "when_material",
+          "section_sha256": "fdda386433b76287b9196074c33289501184186177dc43621006285ec72b2bd4",
+          "bytes": 42100
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "core-values",
+          "acquire": "when_material",
+          "section_sha256": "847a5af3ac612e25327439dc8c788a5b456bb2a99a515f735ba4f6e32a248806",
+          "bytes": 3455
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "authority-kinds",
+          "acquire": "when_material",
+          "section_sha256": "89e391c38bcfb8fdf7004d400e6d3a97b9d46f73c457bca4aef911403e1fc104",
+          "bytes": 3611
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "assertions-and-observation",
+          "acquire": "when_material",
+          "section_sha256": "f59e5afd3fe1bae67db92731fe8c3ba5fb78d28ba952b040ef4b5d6fd89f56fc",
+          "bytes": 6044
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "parallel-derivation-and-mutual-assurance",
+          "acquire": "when_material",
+          "section_sha256": "7e8ea09e7d614a0c88f52a7944aa38ebef26cac975a0cf820267ee3c03ae7a38",
+          "bytes": 3375
+        },
+        {
+          "owner": "standards/EVALUATION.md",
+          "anchor": "separation",
+          "acquire": "when_material",
+          "section_sha256": "dbf212cc83caba84752ec7a3964bce17052b57afe09de3bfab8fb0412a4804de",
+          "bytes": 3006
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "closed-result-and-reuse",
+          "acquire": "when_material",
+          "section_sha256": "0143733a70172a2f276bf87aba0e564bd39713b163ea7424af5d94f6b6454559",
+          "bytes": 5608
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "rf-014-capability-fit",
+          "acquire": "when_material",
+          "section_sha256": "fcca1421774a558bdb037a5adfe5728a99cec1fb973dcddce1cf69cb3c09edf6",
+          "bytes": 790
+        }
+      ]
+    },
+    {
+      "id": "sdlc-worker",
+      "path": "standards/frames/sdlc-worker.md",
+      "bytes": 3930,
+      "sha256": "e905f8815a5215e8d158f620b437a148fa7e1fedca2f4257139a49582946b055",
+      "task": "What bounded change satisfies this assignment and which observations could falsify it?",
+      "scope": "One worker decision under the selected software starter. Follow the experiment route when a prototype is material.",
+      "qualification": "not qualified in this form",
+      "inputs": [
+        "assignment, exact subject, checkpoint, input identities, access and change territory",
+        "requirement, design, test authority, affected dependencies and return destination"
+      ],
+      "parts": {
+        "boundary": {
+          "scope": "Construct only under the separate grant. Preserve independent review and acceptance boundaries."
+        }
+      },
+      "part_links": [
+        {
+          "owner": "standards/README.md",
+          "anchor": "evaluation-family",
+          "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "subject-and-basis",
+          "section_sha256": "cb8d6efd8c8ccb1cb5aadfb8e8c21de05b4015f18a058d8363b17b710cbde631"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "material-manifold",
+          "section_sha256": "ea0ed5fb6375c20e2e9b6f12d471215a9ee156bbd072bed89ccac4217582767f"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "coordinates-and-equality",
+          "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "invariants",
+          "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "authorities",
+          "section_sha256": "9a18bc27f4a52c640f8b033ac70e099a08bb20cf7bebaced346e4613194a0e17"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "evidence",
+          "section_sha256": "222b1a117450490725d8e03d1155bc5e6c40513a8a88852f8e126006bffaf260"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "capability-envelope",
+          "section_sha256": "d5f125224e0d59594bdb0afd8e0f5e1c870f2ee132234c837c2c7a2072929b5d"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "boundary-and-exclusions",
+          "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "invalidation-and-recharting",
+          "section_sha256": "231ca1bca1e706f3b7eec4058d8439e6fea79418beff28aff836206760050cef"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "qualification",
+          "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "common-parts-of-every-shipped-declaration",
+          "section_sha256": "b2d8a49df5f0afa257cb3c5929cd5bb0b077b5282b9ef94ffdba2184d2e65177"
+        }
+      ],
+      "size": {
+        "routes_bytes": 121453,
+        "read_first_bytes": 5240,
+        "binds_outside_routes_bytes": 35601,
+        "adopt_alone_bytes": 24567
+      },
+      "result": {
+        "text": "the candidate or refusal with performed checks, gaps and return route",
+        "links": [
+          {
+            "owner": "standards/SDLC_DEFAULTS.md",
+            "anchor": "worker-context",
+            "section_sha256": "6c08b901ef6ea6c9c11662a3bb7e55a5a18bcedc8f86286af3db547d1d5e3512"
+          }
+        ]
+      },
+      "binds": [
+        {
+          "text": "Construction relation",
+          "common": "construction",
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "construction-relation",
+          "section_sha256": "10378a6460c3413e3036f430afa7c7ab237cc538f1c74dbe65448744ddf2aed2",
+          "bytes": 10756
+        },
+        {
+          "text": "Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy.",
+          "common": "assurance",
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "assurance-relations",
+          "span_until": "formal-representation",
+          "section_sha256": "859b146a8d548772c21a700ddb9c77331997cd8e0176de032f2eedfd9a7616b3",
+          "bytes": 34264
+        },
+        {
+          "text": "Reassess material changed reliance while retaining original evidence and established applicability.",
+          "common": "reuse",
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "change-impact-and-evidence-reuse",
+          "section_sha256": "0b3a370e00cacb129ff63c89d09f19141079ed3ec1a22cda41b6c0a42014b325",
+          "bytes": 4754
+        }
+      ],
+      "routes": [
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "delivery-contexts",
+          "acquire": "read_first",
+          "section_sha256": "c85f4e900d57234650ea06a9f890855f811bd48801ceb8f5a19d102a275bba6e",
+          "bytes": 1373
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "worker-context",
+          "acquire": "read_first",
+          "section_sha256": "6c08b901ef6ea6c9c11662a3bb7e55a5a18bcedc8f86286af3db547d1d5e3512",
+          "bytes": 600
+        },
+        {
+          "owner": "standards/EXECUTIVE_BASELINE.md",
+          "anchor": "derived-worker-frame",
+          "acquire": "read_first",
+          "section_sha256": "4b43bbc3b685822b7979b39c3ef5cdc4c3772d3604f6e45592e002485317f324",
+          "bytes": 3267
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "from-a-proof-of-concept-to-the-next-experiment",
+          "acquire": "when_material",
+          "section_sha256": "5162e3699db140436052e6d85bea40bc426c8ab6cc080c48cbab8d2a8366c0c9",
+          "bytes": 2274
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "selected-default-flow",
+          "acquire": "when_material",
+          "section_sha256": "3792d2fa049414149396588319e62a7c86d5446577190b02b94adacd61a34261",
+          "bytes": 1883
+        },
+        {
+          "owner": "standards/EVALUATION.md",
+          "anchor": "independent-assessment",
+          "acquire": "when_material",
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "results",
+          "acquire": "when_material",
+          "section_sha256": "fdda386433b76287b9196074c33289501184186177dc43621006285ec72b2bd4",
+          "bytes": 42100
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "core-values",
+          "acquire": "when_material",
+          "section_sha256": "847a5af3ac612e25327439dc8c788a5b456bb2a99a515f735ba4f6e32a248806",
+          "bytes": 3455
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "authority-kinds",
+          "acquire": "when_material",
+          "section_sha256": "89e391c38bcfb8fdf7004d400e6d3a97b9d46f73c457bca4aef911403e1fc104",
+          "bytes": 3611
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "assertions-and-observation",
+          "acquire": "when_material",
+          "section_sha256": "f59e5afd3fe1bae67db92731fe8c3ba5fb78d28ba952b040ef4b5d6fd89f56fc",
+          "bytes": 6044
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "parallel-derivation-and-mutual-assurance",
+          "acquire": "when_material",
+          "section_sha256": "7e8ea09e7d614a0c88f52a7944aa38ebef26cac975a0cf820267ee3c03ae7a38",
+          "bytes": 3375
+        },
+        {
+          "owner": "standards/EVALUATION.md",
+          "anchor": "separation",
+          "acquire": "when_material",
+          "section_sha256": "dbf212cc83caba84752ec7a3964bce17052b57afe09de3bfab8fb0412a4804de",
+          "bytes": 3006
+        },
+        {
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "closed-result-and-reuse",
+          "acquire": "when_material",
+          "section_sha256": "0143733a70172a2f276bf87aba0e564bd39713b163ea7424af5d94f6b6454559",
+          "bytes": 5608
+        },
+        {
+          "owner": "standards/REFERENCE_FRAME.md",
+          "anchor": "rf-014-capability-fit",
+          "acquire": "when_material",
+          "section_sha256": "fcca1421774a558bdb037a5adfe5728a99cec1fb973dcddce1cf69cb3c09edf6",
+          "bytes": 790
+        }
+      ]
+    },
+    {
+      "id": "sdlc-builder",
+      "path": "standards/frames/sdlc-builder.md",
+      "bytes": 4005,
+      "sha256": "c9caf3baa4133a3c18e4b3cbde2aacf70824bf3c0b316d21c2126c46f0ebaa40",
+      "task": "Do the supplied plan, permissions and evidence support this exact transition?",
+      "scope": "One builder decision under the selected software starter. Follow the experiment route when a prototype is material.",
+      "qualification": "not qualified in this form",
+      "inputs": [
+        "selected step, dependencies, reviewed identities and current state",
+        "permission, isolation, declared limits, observations and material unknowns"
+      ],
+      "parts": {
+        "boundary": {
+          "scope": "Check the predicate only. A verdict cannot supply execution authority, isolation or consumer approval."
+        }
+      },
+      "part_links": [
+        {
+          "owner": "standards/README.md",
+          "anchor": "evaluation-family",
+          "section_sha256": "0387b87ad0a5fa8a2720d3c35262d9f05ff7f1976edeb1d8bd12f2777f2e2c35"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "subject-and-basis",
+          "section_sha256": "cb8d6efd8c8ccb1cb5aadfb8e8c21de05b4015f18a058d8363b17b710cbde631"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "material-manifold",
+          "section_sha256": "ea0ed5fb6375c20e2e9b6f12d471215a9ee156bbd072bed89ccac4217582767f"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "coordinates-and-equality",
+          "section_sha256": "10932d552cdce54859964728077fa23cfc73b6762149fa2e204406b735df87ab"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "invariants",
+          "section_sha256": "97cc1e26b30a026e57f6e1465dca474e3be8cc7f47b87df572677632734d1406"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "authorities",
+          "section_sha256": "9a18bc27f4a52c640f8b033ac70e099a08bb20cf7bebaced346e4613194a0e17"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "evidence",
+          "section_sha256": "222b1a117450490725d8e03d1155bc5e6c40513a8a88852f8e126006bffaf260"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "capability-envelope",
+          "section_sha256": "d5f125224e0d59594bdb0afd8e0f5e1c870f2ee132234c837c2c7a2072929b5d"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "boundary-and-exclusions",
+          "section_sha256": "f8fd6ca741cfc6e9699ae8e57a1bb4d2fd99a5eea252583fe1f5b560e2aae1d1"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "invalidation-and-recharting",
+          "section_sha256": "231ca1bca1e706f3b7eec4058d8439e6fea79418beff28aff836206760050cef"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "qualification",
+          "section_sha256": "c684f863223374a41849c23db1e7609ad2c4dd5813e26e110a5cbbdcb2650d6e"
+        },
+        {
+          "owner": "standards/README.md",
+          "anchor": "common-parts-of-every-shipped-declaration",
+          "section_sha256": "b2d8a49df5f0afa257cb3c5929cd5bb0b077b5282b9ef94ffdba2184d2e65177"
+        }
+      ],
+      "size": {
+        "routes_bytes": 120240,
+        "read_first_bytes": 4027,
+        "binds_outside_routes_bytes": 35601,
+        "adopt_alone_bytes": 23429
+      },
+      "result": {
+        "text": "a bounded control verdict or hold with evidence and remaining uncertainty",
+        "links": [
+          {
+            "owner": "standards/SDLC_DEFAULTS.md",
+            "anchor": "builder-context",
+            "section_sha256": "d9089f76d296ca3f889a1e0b340a8161a167016134231696d259312e280c3376"
+          }
+        ]
+      },
+      "binds": [
+        {
+          "text": "Construction relation",
+          "common": "construction",
+          "owner": "standards/ACTIVATION.md",
+          "anchor": "construction-relation",
+          "section_sha256": "10378a6460c3413e3036f430afa7c7ab237cc538f1c74dbe65448744ddf2aed2",
+          "bytes": 10756
+        },
+        {
+          "text": "Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy.",
+          "common": "assurance",
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "assurance-relations",
+          "span_until": "formal-representation",
+          "section_sha256": "859b146a8d548772c21a700ddb9c77331997cd8e0176de032f2eedfd9a7616b3",
+          "bytes": 34264
+        },
+        {
+          "text": "Reassess material changed reliance while retaining original evidence and established applicability.",
+          "common": "reuse",
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "change-impact-and-evidence-reuse",
+          "section_sha256": "0b3a370e00cacb129ff63c89d09f19141079ed3ec1a22cda41b6c0a42014b325",
+          "bytes": 4754
+        }
+      ],
+      "routes": [
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "delivery-contexts",
+          "acquire": "read_first",
+          "section_sha256": "c85f4e900d57234650ea06a9f890855f811bd48801ceb8f5a19d102a275bba6e",
+          "bytes": 1373
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "builder-context",
+          "acquire": "read_first",
+          "section_sha256": "d9089f76d296ca3f889a1e0b340a8161a167016134231696d259312e280c3376",
+          "bytes": 786
+        },
+        {
+          "owner": "standards/ODD.md",
+          "anchor": "the-runtime-owns-continuation-and-re-entry",
+          "acquire": "read_first",
+          "section_sha256": "762123b4ac99e49a00093dd25cabe2b2a4abe5ce47a9682598cb7fe808842a3a",
+          "bytes": 579
+        },
+        {
+          "owner": "standards/ODD.md",
+          "anchor": "execution-authority-audit",
+          "acquire": "read_first",
+          "section_sha256": "8a02832a8fd71380e494a22579762c6391f6ea88d5b5297aabc0aaf7bdca6384",
+          "bytes": 1289
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "from-a-proof-of-concept-to-the-next-experiment",
+          "acquire": "when_material",
+          "section_sha256": "5162e3699db140436052e6d85bea40bc426c8ab6cc080c48cbab8d2a8366c0c9",
+          "bytes": 2274
+        },
+        {
+          "owner": "standards/SDLC_DEFAULTS.md",
+          "anchor": "selected-default-flow",
+          "acquire": "when_material",
+          "section_sha256": "3792d2fa049414149396588319e62a7c86d5446577190b02b94adacd61a34261",
+          "bytes": 1883
+        },
+        {
+          "owner": "standards/EVALUATION.md",
+          "anchor": "independent-assessment",
+          "acquire": "when_material",
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "results",
+          "acquire": "when_material",
+          "section_sha256": "fdda386433b76287b9196074c33289501184186177dc43621006285ec72b2bd4",
+          "bytes": 42100
+        },
+        {
+          "owner": "standards/FOUNDATIONS.md",
+          "anchor": "core-values",
+          "acquire": "when_material",
           "section_sha256": "847a5af3ac612e25327439dc8c788a5b456bb2a99a515f735ba4f6e32a248806",
           "bytes": 3455
         },

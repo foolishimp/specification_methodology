@@ -234,6 +234,34 @@ unchanged status observation (ACTIVATION, Roles and delegation; ACTIVATION, Clos
 First resolve the accepted Project Reference-Frame Basis's default-flow
 selection. When it selects `standards/SDLC_DEFAULTS.md`, acquire that exact
 projection and its material deciding owners; check its identity and freshness.
+
+For the new software default use [delivery contexts](../../../standards/SDLC_DEFAULTS.md#delivery-contexts)
+in that selection. At assignment and return bind the next decision to
+`Executive context` for coordination, `Worker context` for construction
+or `Builder context` for transition controls. Acquire only the needed
+sections with the verified [basis reader](PRODUCT_BASIS.md). Follow
+`From a proof of concept to the next experiment` on prototype work.
+Reviewers read directly under their separate grant. For an explicitly
+supervised assignment, use its issued context once and have its issuer
+recheck the receipt at use. Hold on a missing or stale required binding.
+For other work no issuer is needed. Use `--direct` on
+the reader’s `frame` operation with `--role executive`, `--role worker`
+or `--role builder`. Include `--prototype` when the decision concerns
+the experiment cycle. It returns the selected guidance and the governing
+frame or control sections. Follow further material owners as needed.
+The starter reader requires authority to read the Product's single local
+frame declaration for its own scope. Follow its actual selection. Use
+named reads for a different or composed basis. For a declared bound on
+returned section bytes pass `--section-budget`. This excludes metadata,
+the declaration, common parts, prior context and the rest of the request.
+Read a known experiment with the role once. If an experiment becomes
+material later and the initial role sections are still held, recheck the
+grant, evidence and project selection. Supply `--prototype --reuse` with
+the retained `role_sha256`. That extension returns the additional section
+only. A missing or mismatched input requires re-entry. A digest alone
+cannot establish that earlier material is held or authorise reuse.
+For independent assessment use the separate review frame. Preserve
+older and alternative configurations and the limits on execution.
 Keep incremental QA, a bounded repair verification and a named acceptance or
 release assessment as separate claims. If an older selected cut has no such
 projection, use its actual owning clauses, acquired as this section states; the skill supplies no adoption

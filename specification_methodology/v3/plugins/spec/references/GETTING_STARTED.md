@@ -32,7 +32,8 @@ recipe requires a published release and its verified record. For a new pin
 
 **Start in the project with Codex or Claude.** Give the agent a named
 outcome, the files or ticket it may work on, a completion check and any
-decisions you reserve. Choose the role for the work. Builder is optional.
+decisions you reserve. Use the [default delivery contexts](../../../standards/SDLC_DEFAULTS.md#delivery-contexts)
+on new software work. The standalone Builder runtime is optional.
 
 | What you want | Codex | Claude Code | What you get |
 |---|---|---|---|
@@ -155,6 +156,13 @@ Bind the actual claim before work: incremental QA, bounded repair/work closure,
 or a named Product acceptance, qualification or release. A local test result
 supports its tested predicate; it does not establish a larger boundary.
 
+The admitted software starter supplies the
+[Executive, Worker and Builder contexts](../../../standards/SDLC_DEFAULTS.md#delivery-contexts).
+For a small change the Worker can act directly. For a prototype use
+[the experiment cycle](../../../standards/SDLC_DEFAULTS.md#from-a-proof-of-concept-to-the-next-experiment)
+on the same work route. Builder execution needs a separately selected
+runtime and grant. Keep explicit alternatives on already bound projects.
+
 The [SDLC default](../../../standards/SDLC_DEFAULTS.md) projects existing law:
 
 1. **Work and check.** Use the existing admitted carrier and a sufficient direct
@@ -204,7 +212,8 @@ The [worked cases](../../../standards/examples/SDLC_DEFAULTS.md) explain these
 routes; they are not actual-use evidence.
 
 The [frame-basis template](../../../standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
-proposes this default ready for adoption. An existing Product selects it through
+preselects the flow and Executive profile together for new software work.
+An existing Product selects it through
 its authorized frame-basis change, binding exact projection identity and the
 operative method. Merely finding this guide or installing a skill selects
 nothing. Preserve the Product's accepted alternatives, optional profiles,
@@ -928,7 +937,8 @@ once.
 Read the Product Definition and frame-basis template guides from that same
 installed cut when completing this release-specific setup. The installed
 [frame template](../../../standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
-proposes the SDLC default for adoption. Complete and bind that selection through
+preselects the software configuration. Keep it or record the authorised
+alternative. Complete and bind that selection through
 the Product's authorized frame basis; copying or installing it does not supply
 that owner decision.
 

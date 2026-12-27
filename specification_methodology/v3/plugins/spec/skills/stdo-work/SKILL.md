@@ -43,6 +43,11 @@ and actual authority decide; the requested mode alone grants nothing.
 
 ## Select The Product Basis
 
+Use the selected installation's absolute manager launcher as `"$STDO"`.
+With the 3.3.6 companion Skills, `decision.py --manager` reports that
+path without loading a role. Verify the basis through it. Ignore other
+managers on PATH. Hold the affected step if the binding is unavailable.
+
 Read and apply
 [`PRODUCT_BASIS.md`](../../references/PRODUCT_BASIS.md) before drafting an
 execution contract or changing any surface. Continue only from its exactly-one
@@ -50,6 +55,22 @@ verified selection; that selection grants no work or mutation authority.
 
 Resolve the accepted frame basis's default-flow selection through
 [the selected review flow](../../references/COORDINATED_HANDOFF.md#review-flow-from-the-selected-basis).
+For the new software default, read only the assigned
+[delivery context](../../../../standards/SDLC_DEFAULTS.md#delivery-contexts)
+and its governing sections after intake. A bounded direct request
+can supply the grant and work record. Check authority, scope, test and
+return before action. Direct work needs no issuer. When supervision is
+explicitly required, use the issued context once and recheck its receipt
+with the operator. Hold on failure. Otherwise use
+[the basis reader](../../scripts/read_basis.py) in `--direct` mode
+with `frame --role worker` for construction, `frame --role executive` for
+coordination or `frame --role builder` for controls. Add `--prototype`
+on first use when the decision concerns the experiment cycle. For
+later refinement of a still valid held frame, use `--prototype --reuse`
+with the earlier `role_sha256`. Respect the section budget and any
+separate request limit. Route work from an
+experiment through [the prototype cycle](../../../../standards/SDLC_DEFAULTS.md#from-a-proof-of-concept-to-the-next-experiment)
+without waiting for the caller to name a process. Keep ordinary changes direct.
 Bind the present claim as incremental QA, bounded repair/work closure, or a
 named acceptance/qualification/release boundary. Follow its causal triage,
 owner re-entry and stopping route without importing newer law or inventing
@@ -197,12 +218,12 @@ a new activation or wholesale rehash. Refresh bindings on material change.
    Preserve solution space where variation cannot change a governed property.
 2. Implement and self-review the bounded change. Before renaming, moving or
    removing a page, heading or id that a page cites, list its citers with
-   `stdo check-references --definition <definition> --cited`. A renamed
+   `"$STDO" check-references --definition <definition> --cited TARGET`. A renamed
    heading keeps its earlier
    anchor as an alias on the line directly after it, so no citer changes;
-   `stdo retarget` rewrites the citers of a moved or renamed page. After
-   editing pages, run `stdo record-names --definition <definition> --write`,
-   then `stdo check-references --definition <definition>`, repair each
+   `"$STDO" retarget` rewrites the citers of a moved or renamed page. After
+   editing pages, run `"$STDO" record-names --definition <definition> --write`,
+   then `"$STDO" check-references --definition <definition>`, repair each
    breach and read each note once
    (SPEC_METHOD, Citing and checking).
 3. Derive tests through:
