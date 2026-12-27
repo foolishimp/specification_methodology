@@ -198,7 +198,9 @@ def prepared(args):
             # A copied project must inspect its own declaration. An explicitly
             # external Product remains external to the Skills workspace.
             definition = Path(method['definition'])
-            workspace = args.workspace.resolve()
+            # Receipt verification materialises the same files in a temporary
+            # destination. Only the declared project root determines routing.
+            workspace = (args.project_root or args.workspace).resolve()
             if definition.is_relative_to(workspace):
                 definition = definition.relative_to(workspace)
             files[bundle + '/decision.py'] = (
@@ -330,6 +332,7 @@ def main():
         for field in ['package', 'workspace', 'definition', 'method-root', 'purpose-context']:
             p.add_argument('--' + field, type=Path, required=True)
         p.add_argument('--host', choices=['codex', 'claude'], required=True)
+        p.add_argument('--project-root', type=Path, help='Project used for a staged installation receipt')
         p.add_argument('--stdo', default=shutil.which('stdo'));p.add_argument('--python', default=sys.executable)
     for name in ['verify', 'remove']:
         p = sub.add_parser(name);p.add_argument('--workspace', type=Path, required=True)

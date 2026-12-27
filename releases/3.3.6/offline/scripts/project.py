@@ -45,7 +45,7 @@ def manage(verb, client, *extra, workspace=project):
                '--workspace', workspace, *extra)
 
 inputs = ['--package', skills, '--stdo', manager, '--method-root', method,
-          '--purpose-context', prefix/'products/purpose_context', '--definition', definition]
+          '--purpose-context', prefix/'products/purpose_context', '--definition', definition, '--project-root', project]
 
 def verify(client, digest):
     return manage('verify', client, '--receipt-sha256', digest)
