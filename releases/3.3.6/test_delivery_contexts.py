@@ -75,6 +75,29 @@ class Delivery(unittest.TestCase):
             self.assertIn("frame --role executive",
                           (skills / "stdo-executive/references/EXECUTIVE.md").read_text())
 
+    def test_issued_packet_precedes_inspection(self):
+        native = METHOD / "plugins/spec"
+        routes = [native / "skills/stdo-work/SKILL.md",
+                  native / "references/COORDINATED_HANDOFF.md"]
+        for host, entry in HOSTS.items():
+            root = PROJECT / host
+            routes.extend([PROJECT / entry,
+                           root / "skills/stdo-work/SKILL.md",
+                           root / "skills/stdo-review/SKILL.md",
+                           root / "skills/stdo-executive/references/EXECUTIVE.md",
+                           root / "stdo-skills/GETTING_STARTED.md"])
+        for path in routes:
+            with self.subTest(path=path):
+                text = " ".join(path.read_text().lower().split())
+                self.assertIn("recheck its receipt at use", text)
+                self.assertIn("hold for a missing or stale packet or failed check", text)
+                self.assertIn("do not reread its frame", text)
+                self.assertLess(text.index("use the issued packet once"),
+                                text.index("only for separate inspection"))
+                self.assertLess(text.index("only for separate inspection"),
+                                text.index("--role"))
+                self.assertNotIn("implement even a one-line change with `frame", text)
+
     def test_role_content_and_restart(self):
         for role, owners in ROLES.items():
             for experiment in (False, True):

@@ -14,7 +14,10 @@ time. The Executive coordinates, a Worker constructs and Builder checks
 transition inputs and evidence. Direct work stays available. The
 standalone Builder runtime is separate.
 
-After intake and verification, use the installed native `scripts/read_basis.py`
+Use the issued packet once. Have the operator recheck its receipt at use.
+Hold for a missing or stale packet or failed check. Do not reread its frame.
+Only for separate inspection or a project using direct acquisition, use the
+installed native `scripts/read_basis.py`
 with `frame --role executive`, `frame --role worker` or `frame --role builder`
 and the selected `--stdo` and `--definition`. Add `--prototype` for work from
 an experiment on the initial read. A later refinement may add just

@@ -11,7 +11,10 @@ Method's derived Executive frame govern first entry, return and resumption.
 Resolve the user's outcome and proxy grant through native control intake.
 The role label alone grants nothing. Keep the work identity across turns.
 
-For the new software default, after intake and basis selection use the
+For the new software default, bind intake and basis selection.
+Use the issued packet once. Have the operator recheck its receipt at use.
+Hold for a missing or stale packet or failed check. Do not reread its frame.
+Only for separate inspection or a project using direct acquisition, use the
 native `scripts/read_basis.py frame --role executive` with the bound
 manager and definition. Retain outcome, dependencies, returns and open
 decisions. A Worker acquires its own `--role worker` context. Use
