@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -65,7 +66,10 @@ def preflight(client):
     digest = expected['receipt_sha256']
     verify(client, digest)
     if any(row['action'] != 'unchanged' for row in plan['targets']):
-        sys.exit('Startup blocks differ. Inspect and reconcile with stdo bootstrap before retrying.')
+        preview = shlex.join([str(manager), 'bootstrap', '--definition',
+                              str(definition), '--dry-run'])
+        sys.exit('Startup blocks differ. Inspect the plan and reconcile the changes '
+                 f'before retrying.\n{preview}')
     print(client, 'Skills already installed and verified', flush=True)
     print(json.dumps({'status': 'already_installed', 'host': client, 'receipt': str(receipt),
                       'receipt_sha256': digest}), flush=True)

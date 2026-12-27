@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -81,6 +82,26 @@ class Delivery(unittest.TestCase):
             for relative in ("SKILL.md", "references/EXECUTIVE.md"):
                 self.assertIn(host + "/stdo-skills/decision.py --role executive",
                               (skills / "stdo-executive" / relative).read_text())
+
+    def test_startup_drift_names_the_selected_manager(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp).resolve() / "owner's copy"
+            shutil.copytree(PROJECT, project, ignore=shutil.ignore_patterns(".agents", ".claude"))
+            setup = PREFIX / "bin/setup-project"
+            definition = project / DEFINITION.name
+            invoke(setup, "install", definition, "codex", cwd=project)
+            entry = project / "CLAUDE.md"
+            changed = entry.read_bytes().replace(b"Builder is optional", b"changed startup")
+            self.assertNotEqual(changed, entry.read_bytes())
+            entry.write_bytes(changed)
+            result = subprocess.run([setup, "install", definition, "codex"], cwd=project,
+                                    capture_output=True, text=True, timeout=120)
+            self.assertEqual(result.returncode, 1)
+            command = [str(MANAGER), "bootstrap", "--definition", str(definition), "--dry-run"]
+            self.assertIn(shlex.join(command), result.stderr)
+            preview = json.loads(invoke(*command, cwd=project))
+            self.assertTrue(preview["dry_run"])
+            self.assertEqual(entry.read_bytes(), changed)
 
     def test_page_checks_use_installed_manager(self):
         with tempfile.TemporaryDirectory() as temp:
