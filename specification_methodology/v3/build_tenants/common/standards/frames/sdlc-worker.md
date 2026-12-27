@@ -23,7 +23,7 @@ One worker decision under the selected software starter. Follow the experiment r
 
 Read first, in bytes:
 
-- [SDLC_DEFAULTS, Delivery contexts](../SDLC_DEFAULTS.md#delivery-contexts): 1216.
+- [SDLC_DEFAULTS, Delivery contexts](../SDLC_DEFAULTS.md#delivery-contexts): 1373.
 - [SDLC_DEFAULTS, Worker context](../SDLC_DEFAULTS.md#worker-context): 600.
 - [EXECUTIVE_BASELINE, Derived Worker frame](../EXECUTIVE_BASELINE.md#derived-worker-frame): 3267.
 
@@ -67,7 +67,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 121296; read first 5083; bound outside the routes 35601.
+Bytes: routes 121453; read first 5240; bound outside the routes 35601.
 
 [Common lines](../README.md#capability-envelope).
 

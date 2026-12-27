@@ -23,7 +23,7 @@ One executive decision under the selected software starter. Follow the experimen
 
 Read first, in bytes:
 
-- [SDLC_DEFAULTS, Delivery contexts](../SDLC_DEFAULTS.md#delivery-contexts): 1216.
+- [SDLC_DEFAULTS, Delivery contexts](../SDLC_DEFAULTS.md#delivery-contexts): 1373.
 - [SDLC_DEFAULTS, Executive context](../SDLC_DEFAULTS.md#executive-context): 543.
 - [EXECUTIVE_BASELINE, Derived Executive frame](../EXECUTIVE_BASELINE.md#derived-executive-frame): 6077.
 
@@ -67,7 +67,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 124049; read first 7836; bound outside the routes 35601.
+Bytes: routes 124206; read first 7993; bound outside the routes 35601.
 
 [Common lines](../README.md#capability-envelope).
 

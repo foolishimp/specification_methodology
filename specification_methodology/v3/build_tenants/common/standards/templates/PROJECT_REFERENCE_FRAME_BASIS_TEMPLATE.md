@@ -30,7 +30,15 @@ The authorities [Declaration And Authority](#declaration-and-authority) names ow
 this concrete basis; the selected methods and
 profiles retain their own meaning.
 
+## Software starter profile
+
+SDLC_DEFAULTS+EXECUTIVE_BASELINE
+
 ## SDLC Default Selection
+
+The preceding field is the project selection. To opt out, replace its
+value with `alternative` and describe the selected route below. Keep a
+single field. An absent or different value disables starter reads.
 
 For new governed software projects, completing and admitting this
 declaration selects SDLC_DEFAULTS, Selected default flow and Delivery
@@ -40,7 +48,7 @@ controls. Enter From a proof of concept to the next experiment by default
 when the work involves a prototype. Keep routine work direct.
 Use the selected Method's [Executive](../frames/sdlc-executive.md),
 [Worker](../frames/sdlc-worker.md) and [Builder](../frames/sdlc-builder.md)
-declarations with their common parts. Resolve the deciding sources
+contexts directly. For formal adoption read the declaration and its common parts. Resolve the deciding sources
 and actual grants before each activation. Retain eligible section
 identities for the next decision. Recheck material changes before reuse.
 

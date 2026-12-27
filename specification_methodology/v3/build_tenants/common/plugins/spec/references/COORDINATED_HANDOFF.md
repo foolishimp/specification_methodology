@@ -241,9 +241,10 @@ in that selection. At assignment and return bind the next decision to
 or `Builder context` for transition controls. Acquire only the needed
 sections with the verified [basis reader](PRODUCT_BASIS.md). Follow
 `From a proof of concept to the next experiment` on prototype work.
-Use the issued packet once. Have the operator recheck its receipt at use.
-Hold for a missing or stale packet or failed check. Do not reread its frame.
-Only for separate inspection or a project using direct acquisition, use
+Reviewers read directly under their separate grant. For an explicitly
+supervised assignment, use its issued context once and have its issuer
+recheck the receipt at use. Hold on a missing or stale required binding.
+For other work no issuer is needed. Use `--direct` on
 the reader’s `frame` operation with `--role executive`, `--role worker`
 or `--role builder`. Include `--prototype` when the decision concerns
 the experiment cycle. It returns the selected guidance and the governing

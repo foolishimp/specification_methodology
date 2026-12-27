@@ -100,3 +100,19 @@ Class A: the code conforms, and only the design was missing. Class B: a small ch
 | CS-09: it returns a unique bounded section or an explicit refusal or incomplete result | sections; outcomes; one section or a refusal | `read_basis.sections`, `main` | `HeadingAliases.test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name` |
 | the owning-section rule of ACTIVATION, Acquisition: a section runs to the next heading of its level or a shallower one, and a line in a fenced block is never a heading | line kinds; headings; sections | `read_basis.headings`, `sections` | `PluginReader` |
 | none: the reader agrees with the reference check | every shipped page read as the check reads it; one anchor | `read_basis.headings`, `anchor` | `PluginReader.test_the_reader_and_the_check_find_the_same_headings_in_every_shipped_page`, `PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them` |
+
+## Direct delivery for the software starter
+
+After resolving the single local project basis, `frame` checks the exact
+level-two Software starter profile field. Its only active value is
+`SDLC_DEFAULTS+EXECUTIVE_BASELINE`. An absent, duplicate, differently
+nested or contrary field refuses starter delivery even if a caller
+provides the digest of the changed file. Other projects retain their
+named-section reader and selected procedure.
+
+`--direct` returns verified decision sections and source identities.
+It validates the same catalogue, declaration, common owner and budgets
+as formal acquisition. It makes no claim that a declaration or common
+text was held. The two modes have distinct reuse keys. When a prototype
+becomes relevant later, use the same mode and valid role key to add
+the cycle only. Never infer sufficient authority from delivery.

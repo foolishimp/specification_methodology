@@ -281,11 +281,27 @@ def project_selection(result):
     path = parent / uri
     if ".." in Path(uri).parts or path.resolve(strict=True) != path or not path.is_file():
         raise Refusal("invalid_starter_declaration")
-    return path, digest(path.read_bytes())
+    raw = path.read_bytes()
+    text = raw.decode("utf-8")
+    # The selected field is an exact level-two section of the local basis.
+    # Prose, examples, fenced text and a caller's profile cannot opt a project in.
+    title = "Software starter profile"
+    parsed = headings(text)
+    selected = [h for h in parsed if h[2].casefold() == title.casefold()]
+    if len(selected) != 1 or selected[0][1:] != (2, title):
+        raise Refusal("starter_not_selected")
+    start = selected[0][0]
+    end = next((i for i, depth, name in parsed if i > start and depth <= 2), len(physical_lines(text)))
+    body = "".join(physical_lines(text)[start + 1:end]).strip()
+    if body != "SDLC_DEFAULTS+EXECUTIVE_BASELINE":
+        raise Refusal("starter_not_selected")
+    return path, digest(raw)
 
 
 def frame(args, result, read_member):
     selection, selection_sha = project_selection(result)
+    if args.direct and args.held_common is not None:
+        raise Refusal("direct_context_has_no_common")
     catalog = read_member(CATALOG)
     identity = "sdlc-" + args.role
     declarations = decoded(catalog)
@@ -301,7 +317,7 @@ def frame(args, result, read_member):
     # Content identity enables reuse only after the caller has checked the
     # actual mandate, evidence, retained material and continuing applicability.
     key = [result["definition"], result["definition_sha256"], selection_sha,
-           result["basis_uri"], result["manifest_sha256"], digest(catalog), identity, entry["sha256"]]
+           result["basis_uri"], result["manifest_sha256"], digest(catalog), identity, entry["sha256"], args.direct]
     role_sha = digest(json.dumps(key, separators=(",", ":")).encode())
     if args.reuse is not None and (not args.prototype or args.reuse != role_sha):
         raise Refusal("retained_role_mismatch")
@@ -326,7 +342,7 @@ def frame(args, result, read_member):
         raise Refusal("frame_adoption_size_mismatch")
     if args.held_common is not None and args.held_common != common["sha256"]:
         raise Refusal("retained_common_mismatch")
-    include_page = args.reuse is None
+    include_page = args.reuse is None and not args.direct
     include_common = include_page and args.held_common is None
     context_bytes = required + (len(page) if include_page else 0) + (common_bytes if include_common else 0)
     if args.context_budget is not None and context_bytes > args.context_budget:
@@ -360,7 +376,10 @@ def frame(args, result, read_member):
                             sections=selected))
     if project_selection(result) != (selection, selection_sha):
         raise Refusal("project_selection_changed")
+    if args.direct:
+        shared_lines = {"included": False, "reused": False}
     result.update(role=args.role, prototype=args.prototype, role_sha256=role_sha,
+                  mode="direct" if args.direct else "declaration",
                   project_selection_sha256=selection_sha, reused_role=args.reuse is not None,
                   catalog_sha256=digest(catalog), members=members, section_bytes=required,
                   context_bytes=context_bytes, common=shared_lines, declaration=declaration)
@@ -431,6 +450,8 @@ def main(argv=None):
         sub.add_argument("--timeout", type=float, default=30)
         if name == "frame":
             sub.add_argument("--role", choices=ROLES, required=True)
+            sub.add_argument("--direct", action="store_true",
+                             help="verified decision sections only, without formal frame adoption")
             sub.add_argument("--context-budget", type=int,
                              help="maximum UTF-8 bytes of delivered declaration, common lines and sections")
             sub.add_argument("--held-common", help="sha256 of the common lines already read and retained")

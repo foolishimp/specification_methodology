@@ -23,7 +23,7 @@ One builder decision under the selected software starter. Follow the experiment 
 
 Read first, in bytes:
 
-- [SDLC_DEFAULTS, Delivery contexts](../SDLC_DEFAULTS.md#delivery-contexts): 1216.
+- [SDLC_DEFAULTS, Delivery contexts](../SDLC_DEFAULTS.md#delivery-contexts): 1373.
 - [SDLC_DEFAULTS, Builder context](../SDLC_DEFAULTS.md#builder-context): 786.
 - [ODD, The runtime owns continuation and re-entry](../ODD.md#the-runtime-owns-continuation-and-re-entry): 579.
 - [ODD, Execution authority audit](../ODD.md#execution-authority-audit): 1289.
@@ -68,7 +68,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 120083; read first 3870; bound outside the routes 35601.
+Bytes: routes 120240; read first 4027; bound outside the routes 35601.
 
 [Common lines](../README.md#capability-envelope).
 
