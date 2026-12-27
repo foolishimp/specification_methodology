@@ -11,6 +11,15 @@ Method's derived Executive frame govern first entry, return and resumption.
 Resolve the user's outcome and proxy grant through native control intake.
 The role label alone grants nothing. Keep the work identity across turns.
 
+For the new software default, after intake and basis selection use the
+native `scripts/read_basis.py frame --role executive` with the bound
+manager and definition. Retain outcome, dependencies, returns and open
+decisions. A Worker acquires its own `--role worker` context. Use
+`--role builder` for the transition inputs and evidence only. Include
+`--prototype` when learning from an experiment or trying an assessed
+revision. Retain the original and the consumer's decision for restart.
+Keep other selections on their own routes.
+
 First establish the principal, named outcome, assigned workspace, permitted
 actions, limits and reserved decisions. Construct context for the next action.
 Check that the proposed action fits the actual role and remaining authority.

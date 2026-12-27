@@ -1,16 +1,16 @@
 {
   "index_id": "stdo-sdlc-workflow",
   "method": {
-    "manifest_sha256": "ce2c910665480212b525123db5c7e75fa1f6a5cd706589f64e5e95853d23c69b",
+    "manifest_sha256": "f58f71bdd7430efb5d377bd06b229fc15a56eec924259e72b957e497d9eb7d0c",
     "uri": "stdo://releases/v3.3.6/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
     "W01": [
       {
-        "end_line": 26,
+        "end_line": 25,
         "heading": "Selection and binding",
-        "sha256": "9e5ed2222ae9357e74ed8d6460dfd298f88bfdb52e30ca212d26063811d31360",
+        "sha256": "dfd8e4f2042406c757714eb6ca8e6c4779b6267536c1dad6ec570b443742e609",
         "source": "SDLC_DEFAULTS",
         "start_line": 9
       },
@@ -27,6 +27,13 @@
         "sha256": "c43273d8627974ad4b67fd93cd1f9693c9c73ab48453d18f7f2d280499694a42",
         "source": "PRODUCT_DEFINITION",
         "start_line": 1608
+      },
+      {
+        "end_line": 69,
+        "heading": "Delivery contexts",
+        "sha256": "6556e4d2b447908f29b64e122928a18c1f626a1e2343f35df82b5fe485ebb87b",
+        "source": "SDLC_DEFAULTS",
+        "start_line": 55
       }
     ],
     "W02": [
@@ -90,11 +97,11 @@
     ],
     "W07": [
       {
-        "end_line": 64,
+        "end_line": 53,
         "heading": "Selected default flow",
-        "sha256": "9ebf6ff4251628ad49b3cfdae09fafcb2bb234c750356a58e27a492e057692b3",
+        "sha256": "52a41d61ff0dc7913f68715b6d90dfbab34b29658d17e540e01a49a842246f95",
         "source": "SDLC_DEFAULTS",
-        "start_line": 28
+        "start_line": 27
       },
       {
         "end_line": 131,
@@ -109,6 +116,13 @@
         "sha256": "255644a7836208a9226c10f04b51b4b7d9253c141c9e112fa2fee75fe3eac12c",
         "source": "EVALUATION",
         "start_line": 141
+      },
+      {
+        "end_line": 138,
+        "heading": "From a proof of concept to the next experiment",
+        "sha256": "8aad790883a10fd6809c0d56dcec68d898c1d3c03bb9fd774aecd3b5531e4de0",
+        "source": "SDLC_DEFAULTS",
+        "start_line": 106
       }
     ],
     "W08": [
@@ -145,11 +159,11 @@
         "start_line": 199
       },
       {
-        "end_line": 141,
+        "end_line": 215,
         "heading": "Causal triage",
         "sha256": "38136d89b44cbd449bcb9a614f5a087aa1f3060d703b4a5a06278cb64eaf46b5",
         "source": "SDLC_DEFAULTS",
-        "start_line": 111
+        "start_line": 185
       }
     ],
     "W11": [
@@ -161,11 +175,11 @@
         "start_line": 1002
       },
       {
-        "end_line": 64,
+        "end_line": 53,
         "heading": "Selected default flow",
-        "sha256": "9ebf6ff4251628ad49b3cfdae09fafcb2bb234c750356a58e27a492e057692b3",
+        "sha256": "52a41d61ff0dc7913f68715b6d90dfbab34b29658d17e540e01a49a842246f95",
         "source": "SDLC_DEFAULTS",
-        "start_line": 28
+        "start_line": 27
       }
     ],
     "W12": [
@@ -184,11 +198,11 @@
         "start_line": 1206
       },
       {
-        "end_line": 141,
+        "end_line": 215,
         "heading": "Causal triage",
         "sha256": "38136d89b44cbd449bcb9a614f5a087aa1f3060d703b4a5a06278cb64eaf46b5",
         "source": "SDLC_DEFAULTS",
-        "start_line": 111
+        "start_line": 185
       }
     ],
     "W13": [
@@ -209,11 +223,11 @@
         "start_line": 190
       },
       {
-        "end_line": 195,
+        "end_line": 269,
         "heading": "Verification and stopping",
         "sha256": "9db487835cdb0b90f505e9cab97533d3a617b8512aa56de9ab6074d9e6f00127",
         "source": "SDLC_DEFAULTS",
-        "start_line": 143
+        "start_line": 217
       }
     ],
     "W15": [
@@ -436,11 +450,11 @@
         "start_line": 1206
       },
       {
-        "end_line": 195,
+        "end_line": 269,
         "heading": "Verification and stopping",
         "sha256": "9db487835cdb0b90f505e9cab97533d3a617b8512aa56de9ab6074d9e6f00127",
         "source": "SDLC_DEFAULTS",
-        "start_line": 143
+        "start_line": 217
       }
     ],
     "W34": [
@@ -459,9 +473,9 @@
         "start_line": 1223
       },
       {
-        "end_line": 26,
+        "end_line": 25,
         "heading": "Selection and binding",
-        "sha256": "9e5ed2222ae9357e74ed8d6460dfd298f88bfdb52e30ca212d26063811d31360",
+        "sha256": "dfd8e4f2042406c757714eb6ca8e6c4779b6267536c1dad6ec570b443742e609",
         "source": "SDLC_DEFAULTS",
         "start_line": 9
       }
@@ -606,11 +620,11 @@
     ],
     "W41": [
       {
-        "end_line": 195,
+        "end_line": 269,
         "heading": "Verification and stopping",
         "sha256": "9db487835cdb0b90f505e9cab97533d3a617b8512aa56de9ab6074d9e6f00127",
         "source": "SDLC_DEFAULTS",
-        "start_line": 143
+        "start_line": 217
       },
       {
         "end_line": 693,

@@ -15,7 +15,7 @@ now, after each return and when resuming. Use the same procedure in Codex
 and Claude. Leave direct work and independent review in their assigned roles.
 
 For a bounded change assigned directly to a Writer, use `stdo-work`.
-Do not activate an Executive by default. Coordinate through the native Skills
+The default configuration keeps direct assignments direct. Coordinate through the native Skills
 or use the separate Builder checks when installed. An Executive cannot
 acquire edit, independent review, approval or launch rights by delegation.
 

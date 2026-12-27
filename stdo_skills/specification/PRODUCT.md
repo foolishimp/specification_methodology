@@ -73,9 +73,9 @@ Jim owns Product scope, acceptance and release. The 2026-11-12 instruction
 separated Purpose Context from Skills and visual documentation. On 2026-12-21
 Jim retired the visual tools from current source and the next release.
 Root coordinates this change. Each Writer works in its granted source territory.
-The [proposed revision](REFERENCE_FRAME_BASIS.md) preserves direct Writer work
-where sufficient and independent review where required. Jim retains the decision
-on adoption of revision 2 for construction on 3.3.5. Prior receipts retain
+The [adopted revision](REFERENCE_FRAME_BASIS.md) preserves direct Writer work
+where sufficient and independent review where required. Jim selected
+revision 2 for construction on 3.3.5 on 27 December 2026. Prior receipts retain
 their historical basis and limits; they supply no blanket approval of this source.
 The owner's 2026-11-14 instruction additionally admits the shared SDLC default,
 Purpose Context coverage and rebuild requirements, and this Product's consuming

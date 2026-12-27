@@ -5,17 +5,17 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "c31487d6b1a110fc08461a3c4380636efb3bfdec7036398df6c3d327c9625c36",
-    "INDEX.json": "2094db0df742f1b56c39ea816d7571ce676ca67cff0d436edb02bfc3bf99fad9",
+    "GROUNDS.json": "349dfc7728568bd1eeda96d85282c756e576b0784bdcd72982a485888b266933",
+    "INDEX.json": "f6327a95f3b4c06d12ea0047f265838583751bdc5fc5de8ca2afa829691b2a40",
     "PURPOSE.json": "11fae2a74430e29c23efff844ace052c26b0ff6f2d3c5bd06be03feb21781a2e",
-    "SOURCE-DELTA.json": "d9416bf7b0620a3590223cc0239891555ac4286adc47a0f0babdbe1039578a23",
-    "SOURCES.json": "320b0357430595c7442e81b017b52a2c33c6e71a7c7eb70f489847f1eb96e3a7"
+    "SOURCE-DELTA.json": "90a17bd6cc308aab828104006a57a0d75347859bd06e1f31d7d743d02962c0b8",
+    "SOURCES.json": "abaeafa898bd4fc436ac28e737b187a374bdd3301bd24a076c766358b7aef8f7"
   },
   "index_id": "stdo-sdlc-workflow",
   "inputs": [
     {
       "path": "authoring/stdo-sdlc-workflow/RULES.json",
-      "sha256": "237cc3c51751b3439a07e21c8a7d4b235b91029eec52f8aba91bd8643d91b647"
+      "sha256": "933a30b3f303fd1cb893b2ba47d924e2038f45f575ba25a6a0db31e435768182"
     },
     {
       "path": "authoring/stdo-sdlc-workflow/PURPOSE.json",
@@ -23,7 +23,7 @@
     },
     {
       "path": "authoring/stdo-sdlc-workflow/GROUNDS.lock.json",
-      "sha256": "dac9cb2de6f78be3b5eebd072bcdb8f87fc234675c904549cb157e212ba0d8e3"
+      "sha256": "b6d00f313c821654de041d49f58624fcd87e0ab3273c53880259b89af313635a"
     },
     {
       "path": "scripts/build_indexes.py",
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "a13aa7f08ecf3ab5897f83a7533b32b4354749158b1948d6fb187ea8cbec83f5",
-    "index_sha256": "3345f786edbb39431fc3738a03a67b38625e701f9c2a81fc52380ac186d3932e",
+    "corpus_sha256": "645ed5069a5542b9ba85204c631078058d8b7c4ea2d6a8610e245b662a9747dd",
+    "index_sha256": "9775c828550fb7ac1117c11f6cdb26bda6ef8e740e245d806b496a04ef4a7ebc",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 41,
     "semantic_coverage": "unassessed",
@@ -49,7 +49,7 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "ce2c910665480212b525123db5c7e75fa1f6a5cd706589f64e5e95853d23c69b",
+    "manifest_sha256": "f58f71bdd7430efb5d377bd06b229fc15a56eec924259e72b957e497d9eb7d0c",
     "uri": "stdo://releases/v3.3.6/"
   },
   "profile": "purpose-context.grounded-provenance/1",

@@ -9,7 +9,16 @@ Purpose Context separately. Development source remains available through its exp
 
 **Start in the project with Codex or Claude.** Give the agent a named
 outcome, the files or ticket it may work on, a completion check and any
-decisions you reserve. Choose the role for the work. Builder is optional.
+decisions you reserve. For the software starter, use one assigned context at a
+time. The Executive coordinates, a Worker constructs and Builder checks
+transition inputs and evidence. Direct work stays available. The
+standalone Builder runtime is separate.
+
+After intake and verification, use the installed native `scripts/read_basis.py`
+with `frame --role executive`, `frame --role worker` or `frame --role builder`
+and the selected `--stdo` and `--definition`. Add `--prototype` for work from
+an experiment. Retain the counterexample, trial decision and exact revision
+for the next experiment. Respect the Product's existing selection.
 
 | What you want | Codex | Claude Code | What you get |
 |---|---|---|---|
@@ -212,9 +221,8 @@ Obtain the current entries through the same adapter:
 The canonical skill routes to the matching usage reference. Its 3.3 SDLC entry is
 `stdo-sdlc-workflow`, bound to the actual complete native cut. The caller
 binds its complete installed constitution and actual selection of the default.
-The historical development entry retains its explicit trial/adoption boundary. The current frame template proposes the shared default when
-a concrete basis is admitted; merely installing Skills or finding the index does
-not adopt it. Optional profiles and Product policy values remain explicit.
+The historical development entry retains its explicit trial/adoption boundary. The software starter selects the shared flow and Executive configuration
+when admitted. Preserve the Product's selected alternative, gates and policy values.
 
 The latest release-target Python entry is
 `stdo-python-pure-refactor`. A 3.0.4 or 3.0.5 consumer uses its own matching

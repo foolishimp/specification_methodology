@@ -166,7 +166,7 @@ the package constructor only after the actual native tag/install exists:
 ```sh
 "$stdo_python" -B stdo_skills/scripts/package.py --out /absolute/fresh/skills-package \
   --version 3.3.6 --method-root "$stdo_method_root" \
-  --method-manifest-sha256 ce2c910665480212b525123db5c7e75fa1f6a5cd706589f64e5e95853d23c69b \
+  --method-manifest-sha256 f58f71bdd7430efb5d377bd06b229fc15a56eec924259e72b957e497d9eb7d0c \
   --purpose-context "$stdo_context_root"
 ```
 

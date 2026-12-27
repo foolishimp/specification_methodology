@@ -1,10 +1,10 @@
 # Project reference-frame basis
 
-Proposed identity `urn:stdo-skills:frame-basis:sdlc-defaults:2`
+Adopted identity `urn:stdo-skills:frame-basis:sdlc-defaults:2`
 uses the verified STDO 3.3.5 construction basis selected by the
-[Product Definition](../stdo_skills.json). Jim has not decided whether
-to adopt this revision. Use established authority for work in this
-Product. Hold any step that needs adoption of this revision.
+[Product Definition](../stdo_skills.json). Jim adopted this revision on
+27 December 2026 for Skills construction. A consuming project retains
+its own selection and grants.
 
 The 12–14 November alignment, coverage and SDLC work retains identity
 `urn:stdo-skills:frame-basis:sdlc-defaults:1` on its original basis.
