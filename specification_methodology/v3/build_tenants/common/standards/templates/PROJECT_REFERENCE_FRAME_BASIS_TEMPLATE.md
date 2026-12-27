@@ -1,5 +1,17 @@
 # Project Reference-Frame Basis
 
+## Software starter profile
+
+SDLC_DEFAULTS+EXECUTIVE_BASELINE
+
+## Completing this declaration
+
+Keep the profile immediately after the project title. Its section is
+the only selection. To opt out, replace its contents with `alternative`
+and the identity, owner, scope and digest of the chosen route. No other
+part of this template selects a profile. Keep existing choices on their
+own route.
+
 This starter projects
 PRODUCT_DEFINITION, Collective reference-frame basis. It is not
 authority. Replace every placeholder and admit the completed declaration
@@ -20,9 +32,7 @@ work, or release authorities that own its decisions.
 - complete selected STDO cut and inventory: the basis the Product
   Definition binds, and the installed release's manifest
 - REFERENCE_FRAME member identity: its entry in that manifest
-- adopted optional profile or project-defined configuration:
-  EXECUTIVE_BASELINE in the selected cut for new software work unless
-  the owner records another [configuration](#sdlc-default-selection)
+- profile identity: see [Software starter profile](#software-starter-profile)
 - source-acquisition and basis-verification route: `<exact route>`
 
 Availability does not establish adoption. Adoption does not activate a frame.
@@ -30,18 +40,10 @@ The authorities [Declaration And Authority](#declaration-and-authority) names ow
 this concrete basis; the selected methods and
 profiles retain their own meaning.
 
-## Software starter profile
-
-SDLC_DEFAULTS+EXECUTIVE_BASELINE
-
 ## SDLC Default Selection
 
-The preceding field is the project selection. To opt out, replace its
-value with `alternative` and describe the selected route below. Keep a
-single field. An absent or different value disables starter reads.
-
-For new governed software projects, completing and admitting this
-declaration selects SDLC_DEFAULTS, Selected default flow and Delivery
+With the starter field unchanged, completing and admitting this
+declaration for new software selects SDLC_DEFAULTS, Selected default flow and Delivery
 contexts, with EXECUTIVE_BASELINE. Use the Executive for coordination,
 the Worker for implementation and the Builder context for deterministic
 controls. Enter From a proof of concept to the next experiment by default
@@ -54,14 +56,8 @@ identities for the next decision. Recheck material changes before reuse.
 
 - Builder binding and permitted operations: direct work only until an
   authorised runtime and graph are bound. Hold any required missing control.
-- The owner can select an explicit alternative. Installation alone
-  confers no authority. Retain an existing project's admitted selection.
-- selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis of
-  [Exact Method And Optional Profile Basis](#exact-method-and-optional-profile-basis), or `<separately admitted projection, by name; its digest in the
-  admitting record>`;
-- existing-law owners: the projection's exact linked owners in that basis;
-- alternative or refinement, if selected: `<identity, owner and affected scope,
-  or none; retain the default otherwise>`;
+- Installation alone confers no authority. Retain an existing project's
+  admitted selection and the exact linked owners of its projection.
 - Product-specific policy values and explicit gates: bind only those this
   Product selects in [Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy);
 - direct Writer use: permitted when one capable context and admitted grant

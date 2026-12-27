@@ -283,17 +283,31 @@ def project_selection(result):
         raise Refusal("invalid_starter_declaration")
     raw = path.read_bytes()
     text = raw.decode("utf-8")
-    # The selected field is an exact level-two section of the local basis.
-    # Prose, examples, fenced text and a caller's profile cannot opt a project in.
-    title = "Software starter profile"
-    parsed = headings(text)
-    selected = [h for h in parsed if h[2].casefold() == title.casefold()]
-    if len(selected) != 1 or selected[0][1:] != (2, title):
+    # Only the declaration header is machine-readable. The project owns
+    # the remaining Markdown and need not use the shipped-page subset.
+    lines = text.removeprefix("\ufeff").splitlines()
+    if lines and lines[0].rstrip() == "---":
+        closing = next((i for i, line in enumerate(lines[1:], 1)
+                        if line.rstrip() in ("---", "...")), None)
+        if closing is None:
+            raise Refusal("starter_not_selected")
+        lines = lines[closing + 1:]
+    title = "## Software starter profile"
+    fields = [i for i, line in enumerate(lines)
+              if re.fullmatch(r"[ \t]*#{1,6}[ \t]+Software starter profile[ \t#]*",
+                              line, re.IGNORECASE)]
+    if len(fields) != 1 or lines[fields[0]].rstrip() != title:
         raise Refusal("starter_not_selected")
-    start = selected[0][0]
-    end = next((i for i, depth, name in parsed if i > start and depth <= 2), len(physical_lines(text)))
-    body = "".join(physical_lines(text)[start + 1:end]).strip()
-    if body != "SDLC_DEFAULTS+EXECUTIVE_BASELINE":
+    start = fields[0]
+    prefix = [line for line in lines[:start] if line.strip()]
+    if prefix and (len(prefix) != 1 or not re.fullmatch(r"# [^<\r\n]+", prefix[0])):
+        raise Refusal("starter_not_selected")
+    end = next((i for i in range(start + 1, len(lines))
+                if re.match(r"^#{1,2}[ \t]+", lines[i])), len(lines))
+    if "\n".join(lines[start + 1:end]).strip() != "SDLC_DEFAULTS+EXECUTIVE_BASELINE":
+        raise Refusal("starter_not_selected")
+    legacy = r"\s*[-*+]\s+(?:alternative or refinement, if selected|selected projection|adopted optional profile or project-defined configuration)\s*:"
+    if any(re.match(legacy, line, re.IGNORECASE) for line in lines[end:]):
         raise Refusal("starter_not_selected")
     return path, digest(raw)
 

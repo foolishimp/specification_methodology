@@ -116,3 +116,10 @@ as formal acquisition. It makes no claim that a declaration or common
 text was held. The two modes have distinct reuse keys. When a prototype
 becomes relevant later, use the same mode and valid role key to add
 the cycle only. Never infer sufficient authority from delivery.
+
+The project field begins the declaration after optional YAML front matter
+and an optional single Markdown `#` title. Its value runs to the next
+level-one or level-two heading or the end. A second field or a legacy
+choice slot requires reconciliation. The rest of the project page can
+use its own Markdown, including HTML and setext headings. The restricted
+shipped-page parser applies to the installed Method alone.
