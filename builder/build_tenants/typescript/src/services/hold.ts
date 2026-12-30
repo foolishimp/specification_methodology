@@ -14,7 +14,7 @@ import type * as FileSystem from "effect/FileSystem"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import { held, holding, keeping, left, type Holder, type Left } from "../kit/exclusive_hold.js"
-import { endMarked, marked, named, tableRead, type Ended, type Mark, type Sought, type Unread } from "../kit/supervised_child.js"
+import { endMarked, marked, processNames, tableRead, type Ended, type Mark, type Sought, type Unread } from "../kit/supervised_child.js"
 
 export type { Ended, Holder, Left, Mark, Sought, Unread }
 
@@ -58,7 +58,7 @@ export const holdLive: Layer.Layer<Hold, never, FileSystem.FileSystem | ChildPro
       left: (file) => left(file).pipe(Effect.provideContext(context)),
       alive: (sought) =>
         marked(sought).pipe(
-          Effect.map((f): Alive => ({ alive: f.alive.map(named), unplaced: f.unplaced.map(named) })),
+          Effect.flatMap((f) => Effect.map(processNames([...f.alive, ...f.unplaced]), (names): Alive => ({ alive: names.slice(0, f.alive.length), unplaced: names.slice(f.alive.length) }))),
           Effect.catch((e) => Effect.succeed<Cannot>({ cannot: e.why, ...(e.table === undefined ? {} : { table: e.table }) })),
           Effect.provideContext(context)
         ),

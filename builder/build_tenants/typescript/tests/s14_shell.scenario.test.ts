@@ -15,7 +15,7 @@
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006 REQ-FLOW-007
  */
-import { chmodSync, readFileSync, writeFileSync } from "node:fs"
+import { chmodSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { alive, killAll, scriptAgent, strayLines, type Agent } from "./script_agent.js"
@@ -107,6 +107,9 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
 
   it("case 10: the script returns and leaves the shell in a session of its own, working in the workspace's folder; the framework cannot place it, ends no process, names it, and the run is cut off; nothing is committed, judged or started while it is alive; once the user ends it, a run goes on", async () => {
     const { ws, agent, ticket } = await before(true)
+    ws.env.PATH = `${agent.bin}:${ws.env.PATH}`
+    writeFileSync(join(agent.state, "session-mark"), `STDO_BUILDER_SESSION_${ticket.replace(/[^A-Za-z0-9]/g, "_")}=${encodeURIComponent(ws.root)}\n`)
+    agent.present("unplaced")
     agent.does("shell-place,fail")
     const first = await ws.run("")
     const shell = agent.further()[0] ?? -1
@@ -114,7 +117,8 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     const named = `the process ${shell}, started `
     expect(first.code, first.out).toBe(1)
     expect(first.out).toContain(named)
-    expect(first.out).toContain(`running /bin/zsh ${join(agent.state, "further.zsh")}`)
+    expect(first.out).toContain(`running ${realpathSync("/bin/zsh")}`)
+    expect(first.out).not.toContain(join(agent.state, "further.zsh"))
     expect(first.out).toContain("cannot place")
     expect(first.out).toContain("End each process named here, then start a run again")
     expect(alive(shell)).toBe(true)
@@ -129,13 +133,13 @@ describe("S14 cases 8 to 10: the further process is a shell", () => {
     const second = await ws.run("")
     expect(second.code, second.out).toBe(2)
     expect(second.out).toContain(named)
-    expect(second.out).toContain("running /bin/zsh")
+    expect(second.out).toContain(`running ${realpathSync("/bin/zsh")}`)
     expect(second.out).toContain(`holds/${ticket}`)
     expect(ws.log().slice(before2).map((e) => e.event)).toEqual(["run started", "run ended"])
     const answered = await ws.answer("yes")
     expect(answered.code, answered.out).toBe(2)
     expect(answered.out).toContain(named)
-    expect(answered.out).toContain("running /bin/zsh")
+    expect(answered.out).toContain(`running ${realpathSync("/bin/zsh")}`)
     expect(alive(shell)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
     // The user ends the shell; the run they start goes on: it notes that the run was cut off (REQ-FLOW-007), names what the shell wrote into the workspace's folder, and judges and commits nothing of the step before the user has ruled (S14).

@@ -19,7 +19,12 @@
  * its start, among the workspace's notes under git's own directory (D245),
  * the step's result committed first and the user's change by hand after it
  * (D241); where those identities cannot serve, the commit's stand in, and the
- * user is asked on every file that differs from it (D246, D255). `take_up` gives the ticket, read from main by git; the run
+ * user is asked on every file that differs from it (D246, D255). While they
+ * are kept, the ruling on what changed is owed on their ticket, which the run
+ * takes as the active one wherever main holds its file; once it is settled,
+ * where main does not hold that file in its active lane, the run takes
+ * nothing of main in, puts the folder on main and is refused before any step
+ * (D258). `take_up` gives the ticket, read from main by git; the run
  * holds it (C11), pulls it if it lies in the backlog, and takes main into its
  * branch (C13). It asks the method's manager, once, where the method release
  * the definition file selects is installed, for the sessions' packets (D89).
@@ -42,6 +47,14 @@
  * Every ending of a run in which a session failed names where what that
  * session printed is kept (D81).
  *
+ * Where the run commits what lies uncommitted as the user's change by hand,
+ * the entry of that commit holds how many files it holds, and the run's result
+ * keeps the commit, its branch and its files, also where a fault ends the run
+ * after it, git's refusal of what follows within the commit once the branch is
+ * moved among them, so the run's first words say so; and where the run goes no
+ * further, cut off by a signal or with its session not over, those words are
+ * the first it says, before why (D259).
+ *
  * The run is the terms `run` and `closing` of the calculus page (section 5):
  * `open`, the log read and `run started`, decided on by their outcome; then
  * `run'`, decided on by its outcome; then `run ended`, decided on by its
@@ -49,30 +62,35 @@
  * minutes, read before it goes again. Every entry the run adds names it by its
  * id.
  *
- * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17
+ * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17 H5
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008 REQ-FLOW-010
  */
 import type { Release } from "../algorithms/brief.js"
 import { done } from "../algorithms/done.js"
 import type { Board } from "../algorithms/facts.js"
-import { take_up, type TakeUp } from "../algorithms/take_up.js"
-import { readLine } from "../algorithms/facts.js"
+import { declaresFirst, ONLY_SIMPLEST, take_up, type TakeUp } from "../algorithms/take_up.js"
+import { bindingOf, readLine } from "../algorithms/facts.js"
+import { termOf } from "../algorithms/passes.js"
+import { fieldsOf } from "../kit/field_lines.js"
+import { AS_IT_WAS } from "../algorithms/stands.js"
 import type { Changed } from "../algorithms/trespass.js"
-import { decide, each, end, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
+import { decide, each, end, fault, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
 import { Files } from "../services/files.js"
-import { Git } from "../services/git.js"
+import { Git, GitRefused } from "../services/git.js"
 import { Hold, type Sought } from "../services/hold.js"
 import type { Flow, Services } from "../services/services.js"
-import { BY_HAND, commitOf, committed } from "./commit.js"
+import { Sessions } from "../services/sessions.js"
+import { BY_HAND, commitOf, committed, heldFrom, type ByHand } from "./commit.js"
 import { logFound, logsStarted, note } from "./events.js"
 import { gather, hereOf } from "./gather.js"
-import { pull, placedOf, takeUp } from "./branch.js"
-import { changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
+import { leave, pull, placedOf, takeUp } from "./branch.js"
+import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
+import { beforePull, beforeRecording, permitsPlainIntake } from "./intake.js"
 import { writeSimplest } from "./ticket.js"
-import { at, boardAt, boardOf, builds, frameworkPart, holdOf, markOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardAt, boardOf, builds, frameworkPart, holdOf, lineOf, markOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -91,6 +109,8 @@ export interface Ran {
   readonly printed: readonly string[]
   /** What changed among the branches, tags and stash, and outside the workspace's folder, while a session worked, or that the run cannot tell, in its words (D228). */
   readonly noted?: readonly string[]
+  /** What the run committed as the user's change by hand, which its first words name (REQ-FLOW-003 step 1, D259). */
+  readonly byHand?: ByHand
 }
 
 /** What the command `run` gives: why `open` refused it, or how the run ended. */
@@ -101,13 +121,47 @@ interface Built {
   readonly ending: Ending
   readonly printed: readonly string[]
   readonly noted?: readonly string[]
+  readonly byHand?: ByHand
+  /** A fault after the run acquired a warning or committed changes by hand (D75, D228, D259). */
+  readonly fault?: Fault
 }
 
 const built = (ending: Ending, printed?: readonly string[], noted?: readonly string[]): Built => ({ ending, printed: printed ?? [], ...(noted === undefined || noted.length === 0 ? {} : { noted }) })
 
-/** The run's words on what it cannot tell, before those of its ending (D228). */
-const withSaid = (said: readonly string[], f: Flow<Built, Fault>): Flow<Built, Fault> =>
-  said.length === 0 ? f : decide(f, (b) => end({ ...b, noted: [...said, ...(b.noted ?? [])] }))
+/** Keep the words already owed even if a later operation faults (D75, D228). */
+const withSaid = (root: string, said: readonly string[], f: Flow<Built, Fault>): Flow<Built, Fault> =>
+  said.length === 0 ? f : decide(outcome(f), (o) =>
+    end("fault" in o
+      ? { ...built(faultEnding(root, o.fault, undefined, undefined), undefined, said), fault: o.fault }
+      : { ...o.value, noted: [...said, ...(o.value.noted ?? [])] }))
+
+/**
+ * What the run committed as the user's change by hand, in the words it says
+ * first: the branch, how many files the commit holds and each by its path in
+ * the workspace's folder, as added, changed or removed, at most as many as a
+ * run names, with how many there are; and where it completes a merge in
+ * progress, that it does (REQ-FLOW-003 step 1, REQ-PARAM-001, D259).
+ */
+export const byHandWords = (h: ByHand): string => {
+  const n = h.files.length
+  const files = n === 0 ? "no file differs from the commit the folder was on" : `${n} ${n === 1 ? "file" : "files"}, ${atMost(h.files)}`
+  return `This run first committed what lay uncommitted in the workspace's folder, as your change by hand, on the branch ${h.line}${h.merged === true ? ", completing the merge that was in progress" : ""}: ${files}.`
+}
+
+/**
+ * The commit of the user's change by hand, noted with how many files it holds
+ * and the name and content of none, then the rest of the run; the commit is
+ * kept with how the run ends, and with the fault where one ends it. From the
+ * commit on, its words are what the run says first wherever it goes no
+ * further, cut off by a signal or with its session not over, and until it
+ * ends (REQ-FLOW-003 step 1, REQ-FLOW-007, D259).
+ */
+const withByHand = (root: string, run: string, h: ByHand | undefined, f: Flow<Built, Fault>): Flow<Built, Fault> =>
+  h === undefined
+    ? f
+    : using(Sessions, (sessions) => sequence(sessions.sayFirst(byHandWords(h)),
+      decide(outcome(sequence(note(root, { event: "commit made", run, commit: h.commit, why: "what the user left uncommitted", held: h.files.length }), f)), (o) =>
+        end("fault" in o ? { ...built(faultEnding(root, o.fault, undefined, undefined)), byHand: h, fault: o.fault } : { ...o.value, byHand: h }))))
 
 /** What the ticket and the run are, read in the terms that enclose `build`, with the method release once the run has found where it is installed (D89). */
 interface Building {
@@ -121,7 +175,7 @@ interface Building {
 const releaseOf = (ws: Workspace): Flow<Release | undefined> => {
   const release = ws.release
   if (release === undefined) return end(undefined)
-  return using(Files, (files) => decide(files.methodAt(release.uri, ws.root), (path) => end(path === undefined ? release : { ...release, path })))
+  return using(Files, (files) => decide(files.methodAt(release.uri, release.manifest, ws.root), (path) => end(path === undefined ? release : { ...release, path })))
 }
 
 /**
@@ -141,6 +195,21 @@ const takeIn = (b: Building, stepped: boolean): Flow<Ending | undefined, Fault> 
       : using(Git, (git) => decide(git.textAt(b.ws.root, b.ws.main, ticketPath("active", b.ticket)), (onMain) =>
         end(onMain === undefined ? { ending: "stopped", ticket: b.ticket, why: `the ticket ${b.ticket} no longer lies in the active lane on ${b.ws.main}, the branch it left` } : undefined))))
 
+/**
+ * A reading on main for the simplest ticket or a completed round has already used this basis (D302).
+ * Preserve the run's check results, bounds and release only while their governing inputs still match.
+ * Otherwise re-enter on the same ticket with a fresh run before making any further decision.
+ */
+const afterReading = (b: Building, stepped: boolean): Flow<Ending | undefined, Fault> =>
+  using(Files, (files) => using(Git, (git) =>
+    decide(each(b.ws.basis, ([place, id]) =>
+      decide(files.read(at(b.ws.root, place)), (text) =>
+        decide(git.identityOfText(b.ws.root, text ?? ""), (now) => end(now === id ? undefined : place)))), (places) => {
+      const changed = places.filter((place) => place !== undefined)
+      return end(changed.length === 0 ? undefined : refusedOrStopped(b, stepped,
+        `The files governing this run changed when it took in ${b.ws.main}: ${changed.join(", ")}. The work remains on ${lineOf(b.ticket)}. Check those files and start a run again on that branch`, changed))
+    })))
+
 /** One round of `build`: the steps on the governing graph, until none may run, where `done` holds; main taken in again where it moved, or the ticket merged. */
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
   decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
@@ -148,13 +217,15 @@ const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state
     const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) =>
       decide(git.holdsAll(b.ws.root, b.ws.main), (holds): Flow<Round<RunState, Built>, Fault> =>
         !holds
-          ? decide(takeIn(b, after.sessions > 0), (stopped) => end(stopped === undefined ? { again: after } : { leave: built(stopped, after.failed, after.noted) }))
+          ? decide(takeIn(b, after.sessions > 0), (taken) =>
+            decide(taken === undefined ? afterReading(b, after.sessions > 0) : end(taken), (stopped) =>
+              end(stopped === undefined ? { again: after } : { leave: built(stopped, after.failed, after.noted) })))
           : decide(mergeIntoMain(b.ws, b.ticket, b.run), (m) =>
             end({
               leave: built(
                 "stopped" in m
                   ? m.refused === true ? refusedOrStopped(b, after.sessions > 0, m.stopped, m.files) : { ending: "stopped", ticket: b.ticket, why: m.stopped, ...(m.files === undefined ? {} : { files: m.files }) }
-                  : { ending: "done", ticket: b.ticket, merged: m.merged, into: m.into, ...(m.outside === undefined ? {} : { outside: m.outside }) },
+                  : { ending: "done", ticket: b.ticket, merged: m.merged, into: m.into, ...(m.outside === undefined ? {} : { outside: m.outside }), ...(m.unchanged === true ? { unchanged: true as const } : {}) },
                 after.failed,
                 after.noted
               )
@@ -162,21 +233,45 @@ const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state
     return decide(outcome(merging), (o) => end("fault" in o ? { leave: built(faultEnding(b.ws.root, o.fault, b.ticket, after.vector), after.failed) } : o.value))
   })
 
+/** Only start a traversal after reading the branch governing its steps. */
+const traverse = (b: Building): Flow<Built, Fault> => {
+  const { ws, ticket } = b
+  return decide(hereOf(ws, ticket), (here) => decide(releaseOf(ws), (release) => {
+    const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, failed: [] }
+    return repeat<RunState, Built, never, Services>(state, round({ ...b, ...(release === undefined ? {} : { release }) }, here), {
+      reached: (st) => minutesReached(ws, st) !== undefined,
+      leave: (st) => built({ ending: "stopped", ticket, ...(st.vector === undefined ? {} : { vector: st.vector }), why: minutesReached(ws, st) ?? "" }, st.failed)
+    })
+  }))
+}
+
+/** The branch may have changed since selection or taken in main. Check its release before using its files. */
+const governing = (root: string, main: string, within: string, on: string | undefined, manifest: string): Flow<Workspace | Ending, Fault> =>
+  decide(releaseRefused(root, manifest), (failure): Flow<Workspace | Ending, Fault> =>
+    failure !== undefined ? end(failure) : decide(openWorkspace(root, main, within, on), (current): Flow<Workspace | Ending, Fault> =>
+      "refused" in current ? end({ ending: "refused", why: "not well formed", reasons: current.refused }) : end(current)))
+
 /** `build(t)`: the ticket held, pulled where it lies in the backlog, with the folder put on its branch, main taken in, and the rounds. */
-const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: string): Flow<Built, Fault> => {
-  const b: Building = { ws, ticket, run }
-  const rounds: Flow<Built, Fault> = decide(takeIn(b, false), (stopped): Flow<Built, Fault> =>
-    stopped !== undefined
-      ? end(built(stopped))
-      : decide(hereOf(ws, ticket), (here) => decide(releaseOf(ws), (release) => {
-        const state: RunState = { attempts: new Map(), began: now().millis, sessions: 0, failed: [] }
-        return repeat<RunState, Built, never, Services>(state, round({ ...b, ...(release === undefined ? {} : { release }) }, here), {
-          reached: (st) => minutesReached(ws, st) !== undefined,
-          leave: (st) => built({ ending: "stopped", ticket, ...(st.vector === undefined ? {} : { vector: st.vector }), why: minutesReached(ws, st) ?? "" }, st.failed)
-        })
-      })))
-  const inHold: Flow<Built, Fault> = lane === "backlog"
-    ? decide(pull(ws, ticket, run), (refused): Flow<Built, Fault> => (refused !== undefined ? end(built({ ending: "refused", why: "branch", fault: refused })) : rounds))
+const build = (ws: Workspace, ticket: string, lane: "active" | "backlog" | "simplest", run: string, manifest: string): Flow<Built, Fault> => {
+  const b: Building = { ws: { ...ws, on: lineOf(ticket) }, ticket, run }
+  const rounds: Flow<Built, Fault> = decide(takeIn(b, false), (stopped): Flow<Built, Fault> => {
+    if (stopped !== undefined) return end(built(stopped))
+    if (lane === "simplest") return decide(afterReading(b, false), (stop) => stop === undefined ? traverse(b) : end(built(stop)))
+    return decide(governing(ws.root, ws.main, ws.within, b.ws.on, manifest), (current): Flow<Built, Fault> => {
+      if ("ending" in current) return end(built(current))
+      if (!declaresFirst(current.graph)) {
+        return using(Git, (git) => decide(git.textAt(ws.root, ws.main, ticketPath("active", ticket)), (text) =>
+          fieldsOf(text ?? "").get("simplest") === "yes"
+            ? withSaid(ws.root, declaresFirst(ws.graph) ? [ONLY_SIMPLEST] : [], traverse({ ...b, ws: current }))
+            :
+            end(built(refusedOrStopped(b, false, `${ONLY_SIMPLEST}. Restore the first vector and start a run again`, undefined)))))
+      }
+      return traverse({ ...b, ws: current })
+    })
+  })
+  const inHold: Flow<Built, Fault> = lane !== "active"
+    ? decide(lane === "simplest" ? pull(ws, ticket, run) : decide(beforePull(ws, ticket), result =>
+      typeof result === "string" ? end(result) : pull(ws, ticket, run, result.admission)), (refused): Flow<Built, Fault> => (refused !== undefined ? end(built({ ending: "refused", why: "branch", fault: refused })) : rounds))
     : rounds
   // A hold left by a run whose process ended says that run was cut off, with any session it started that neither returned nor failed (REQ-FLOW-007). On an active ticket, `run'` has noted it and taken that hold already (D232); so this finds one the start of the run did not see.
   return using(Hold, (hold) =>
@@ -186,12 +281,25 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog", run: s
         decide(held(hold, holdOf(ws.notes, ticket), inHold), (h) => end("done" in h ? h.done : built({ ending: "refused", why: "held", holds: [{ file: holdOf(ws.notes, ticket), ...(h.heldBy === undefined ? {} : { by: h.heldBy }) }] }))))))
 }
 
-/** The vector of a session whose record of its start cannot serve and gives no step the graph holds: the last whose work began, by the ticket's checklist, of those the graph holds; else the first (D241, D246). */
-const lastBegun = (ws: Workspace, written: string | undefined): string =>
-  frameworkPart(written ?? "").split("\n").reduce<string | undefined>((v, l) => {
+/**
+ * The vector of a session whose record of its start cannot serve and gives no step the graph holds (D241, D246, D263): the one a binding of
+ * the ticket's checklist that has not ended names; else, of the first vector for a ticket and then the vectors of the ticket's term in its
+ * order, the first the checklist shows not delivered; else the last a delivery names; else the first.
+ */
+const lastNamed = (ws: Workspace, written: string | undefined): string => {
+  const lines = frameworkPart(written ?? "").split("\n").flatMap((l) => {
     const line = readLine(l)
-    return (line?.line === "began" || line?.line === "bound" || line?.line === "delivered") && vectors(ws).some((w) => w.name === line.vector) ? line.vector : v
-  }, undefined) ?? vectors(ws).find((v) => v.first === true)?.name ?? vectors(ws)[0]?.name ?? ""
+    return line === undefined ? [] : [line]
+  })
+  const known = (name: string): boolean => vectors(ws).some((w) => w.name === name)
+  const b = bindingOf(lines)
+  const delivered = lines.flatMap((l) => (l.line === "delivered" && known(l.vector) ? [l.vector] : []))
+  const first = vectors(ws).find((v) => v.first === true)?.name
+  const simplest = fieldsOf(written ?? "").get("simplest") === "yes"
+  const order = [...(first === undefined || simplest ? [] : [first]), ...((simplest ? undefined : termOf(ws.graph, fieldsOf(written ?? "").get("term"))) ?? ws.graph.byDefault)]
+  return (b !== undefined && b.ended === undefined && known(b.bound.vector) ? b.bound.vector : undefined) ??
+    order.find((n) => known(n) && !delivered.includes(n)) ?? delivered.at(-1) ?? first ?? vectors(ws)[0]?.name ?? ""
+}
 
 /**
  * The release check of `run'` (REQ-FLOW-010): the record the settings on main
@@ -209,10 +317,10 @@ const releaseRefused = (root: string, manifest: string): Flow<Ending | undefined
 
 /** `run'`: refused where the release recorded is not what is running; then the branch looked at, what is not committed told apart and committed where no run holds a ticket, the ticket taken up, and built. */
 const runOn = (root: string, on: string | undefined, within: string, named: string | undefined, run: string, manifest: string): Flow<Built, Fault> =>
-  decide(releaseRefused(root, manifest), (refused): Flow<Built, Fault> => refused !== undefined ? end(built(refused)) : runOnMain(root, on, within, named, run))
+  decide(releaseRefused(root, manifest), (refused): Flow<Built, Fault> => refused !== undefined ? end(built(refused)) : runOnMain(root, on, within, named, run, manifest))
 
 /** `run'` past the release check. */
-const runOnMain = (root: string, on: string | undefined, within: string, named: string | undefined, run: string): Flow<Built, Fault> =>
+const runOnMain = (root: string, on: string | undefined, within: string, named: string | undefined, run: string, manifest: string): Flow<Built, Fault> =>
   decide(openWorkspace(root, on ?? "", within, on), (opened): Flow<Built, Fault> => {
     if ("refused" in opened) {
       return end(built({ ending: "refused", why: opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed", reasons: opened.refused }))
@@ -270,33 +378,62 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
             ))), () => end(undefined)))
       // The table of processes is read once before anything else on a ticket and before any session is started; where it cannot be read, the run starts nothing and is refused, in the one sentence of D249 (REQ-FLOW-003 step 1).
       const tableRead: Flow<Ending | undefined, Fault> = decide(hold.table(), (t) => end(t === undefined ? undefined : { ending: "refused", why: "ps", fault: t.cannot } satisfies Ending))
-      return decide(decide(tableRead, (t): Flow<Ending | undefined, Fault> => t !== undefined ? end(t) : leftOver), (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => decide(sequence(cutOffNoted, placedOf(root, on)), (placed): Flow<Built, Fault> =>
-        // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239).
+      return decide(decide(tableRead, (t): Flow<Ending | undefined, Fault> => t !== undefined ? end(t) : leftOver), (cannot): Flow<Built, Fault> => cannot !== undefined ? end(built(cannot)) : decide(cutOff, (cut): Flow<Built, Fault> => withSaid(root, cut.said, decide(sequence(cutOffNoted, placedOf(root, on, within)), (placed): Flow<Built, Fault> =>
+        // Then, before anything is committed, the branch the folder is on is looked at, and taken up where the run can (REQ-FLOW-003 step 1, D239). The ticket whose ruling is owed is the active one, wherever main holds its file (D258).
         decide(takeUp(root, placed, run), (up): Flow<Built, Fault> => {
-          if ("refused" in up) return withSaid(cut.said, end(built({ ending: "refused", why: "branch", fault: up.refused })))
-          const ws: Workspace = { ...found, main: up.main, on: up.on }
-          return decide(told(ws, placed.active[0]?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withSaid([...cut.said, ...t0.said],
-            t0.ending !== undefined ? end(built(t0.ending)) : decide(boardAt(root, ws.main), (board) =>
-              decide(holdsNow(board), (holds): Flow<Built, Fault> => {
-                const heldBy = board.active.filter((t) => holds.some((f) => f.file === holdOf(notes, t.name))).map((t) => t.name)
-                const input = { board, held: heldBy, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }) }
-                const first = take_up({ ...input, mainDone: true })
-                // Only where the first two rules give nothing does the third rule of take_up turn on what done says on main.
-                const taken: Flow<TakeUp, Fault> = first.take === "none" && board.active.length === 0 && named === undefined
-                  ? decide(gather(ws, { folder: root, line: ws.main }), (g) => end(take_up({ ...input, mainDone: done(ws.graph, g).done === "yes" })))
-                  : end(first)
-                return decide(taken, (t): Flow<Built, Fault> => {
-                  if (t.take === "none") return end(built({ ending: "refused", why: t.why, ...(t.why === "held" ? { holds } : {}) }))
-                  if (t.take !== "simplest") return build(ws, t.name, t.lane, run)
-                  return decide(writeSimplest(root), (ticket) =>
-                    sequence(
-                      decide(committed({ folder: root, line: ws.main }, `board: the simplest ticket ${ticket}`, [ticketPath("backlog", ticket)]), (commit) =>
-                        commit === undefined ? end(undefined) : note(root, { event: "commit made", run, ticket, commit, why: "the simplest ticket written" })),
-                      build(ws, ticket, "backlog", run)
-                    ))
-                })
+          if ("refused" in up) return end(built({ ending: "refused", why: "branch", fault: up.refused }))
+          const checked = up.on === on ? end({ ...found, main: up.main, on: up.on }) : governing(root, up.main, within, up.on, manifest)
+          return decide(checked, (ws): Flow<Built, Fault> => {
+          if ("ending" in ws) return end(built(ws))
+          return decide(ws.settings.intake ? end(true) : permitsPlainIntake(root, ws.main), permitted => {
+            if (!permitted) return end(built({ ending: "refused", why: "branch", fault: "Restore the committed intake before recording changes" }))
+            const a = placed.active[0]
+            // Include pending board edits in selection, ahead of the first by-hand commit.
+            const admission = a ? beforeRecording(ws, a.name, "active") : decide(boardOf(root), board => {
+              const first = take_up({ board, held: [], graph: ws.graph, limit: LIMIT,
+                mainDone: true, ...(named === undefined ? {} : { named }) })
+              return first.take === "ticket" ? beforeRecording(ws, first.name, first.lane) : end(undefined)
+            })
+            return decide(admission, (why): Flow<Built, Fault> => {
+              if (why !== undefined) return end(built({ ending: "refused", why: "branch", fault: why }))
+            return decide(told(ws, a?.name, cut.cut, run, heldNow), (t0): Flow<Built, Fault> => withByHand(root, run, t0.byHand, withSaid(root, t0.said,
+              t0.refused !== undefined ? fault(t0.refused) : t0.ending !== undefined ? end(built(t0.ending)) : decide(a?.owed === true ? recordOf(ws, a.name) : end(undefined), (r): Flow<Built, Fault> => {
+              // Still owed where another run holds the ticket, so nothing was compared or committed.
+              const owed = a !== undefined && r !== undefined && ("kept" in r || "unreadable" in r) ? a.name : undefined
+              // Once the ruling on a ticket whose file has left main's active lane is settled, and the step's result committed on its branch, nothing of main is taken in and nothing is judged on it: the folder is put on main, and the run is refused before any step (REQ-FLOW-003 step 1, REQ-FLOW-004, REQ-FLOW-008 step 1, D258).
+              if (a !== undefined && a.off !== undefined && owed === undefined) return decide(leave(root, a), (words) => end(built({ ending: "refused", why: "left", fault: words })))
+              return decide(boardAt(root, ws.main), (board) =>
+                // The hold of the ticket whose ruling is owed is read too, wherever main holds its file.
+                decide(holdsNow(owed === undefined || board.active.some((t) => t.name === owed) ? board : { ...board, active: [...board.active, { name: owed }] }), (holds): Flow<Built, Fault> => {
+                  const heldBy = [...board.active.map((t) => t.name), ...(owed === undefined || board.active.some((t) => t.name === owed) ? [] : [owed])].filter((t) => holds.some((f) => f.file === holdOf(notes, t)))
+                  const input = { board, held: heldBy, graph: ws.graph, limit: LIMIT, ...(named === undefined ? {} : { named }), ...(owed === undefined ? {} : { owed }) }
+                  const first = take_up({ ...input, mainDone: true })
+                  // Only where the first two rules give nothing does the third rule of take_up turn on what done says on main.
+                  const taken: Flow<TakeUp, Fault> = first.take === "none" && board.active.length === 0 && named === undefined
+                    ? decide(gather(ws, { folder: root, line: ws.main }), (g) => end(take_up({ ...input, mainDone: done(ws.graph, g).done === "yes" })))
+                    : end(first)
+                  return decide(taken, (t): Flow<Built, Fault> => {
+                    if (t.take === "none") {
+                      if (t.note && t.why === "nothing") return end(built({ ending: "refused", why: t.why, fault: t.note }))
+                      return end(built({ ending: "refused", why: t.why, ...(t.why === "held" ? { holds } : {}) }, undefined, t.note ? [t.note] : []))
+                    }
+                    const explain = (flow: Flow<Built, Fault>) => declaresFirst(ws.graph) ? flow : withSaid(root, [ONLY_SIMPLEST], flow)
+                    if (t.take !== "simplest") return explain(build(ws, t.name, t.lane, run, manifest))
+                    if (ws.settings.intake) return explain(end(built({ ending: "refused", why: "branch",
+                      fault: "Use triage before creating the first ticket under governed intake." })))
+                    return explain(decide(writeSimplest(root), (ticket) =>
+                      sequence(
+                        decide(committed({ folder: root, line: ws.main }, `board: the simplest ticket ${ticket}`, [ticketPath("backlog", ticket)]), (commit) =>
+                          commit === undefined ? end(undefined) : note(root, { event: "commit made", run, ticket, commit, why: "the simplest ticket written" })),
+                        build(ws, ticket, "simplest", run, manifest)
+                      )))
+                  })
+                }))
               }))))
-        }))))
+            })
+          })
+          })
+        })))))
     })
   })
 
@@ -314,22 +451,29 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
  * (D246, D255). Where a file differs on which no yes was
  * given, the run asks the user and ends as waiting, and commits nothing.
  * Otherwise what is not committed of what the step writes, and each file the
- * user said yes to, is committed as the step's result, and the identities are
+ * user said yes to, is committed as the step's result, where the identities
+ * are an evaluating session's with what is not committed of what the working
+ * session of that vector writes (`resultPaths`, D260), and the identities are
  * let go; then what is still not committed is the user's change by hand, and
- * is committed as that, on the branch the folder is on. While another run
+ * is committed as that, on the branch the folder is on, and given with each
+ * file that differs between the commit the folder was on and it, as git gives
+ * it, and with git's refusal where git refused what follows once the branch
+ * was moved (D259). While another run
  * holds a ticket, its session may be at work: nothing is compared or
  * committed until it returns.
  */
-type Told = { readonly ending?: Ending; readonly said: readonly string[] }
+type Told = { readonly ending?: Ending; readonly said: readonly string[]; readonly byHand?: ByHand; readonly refused?: Fault }
 const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[], run: string, heldNow: (board: Board) => Flow<readonly string[]>): Flow<Told, Fault> =>
   decide(decide(boardOf(ws.root), heldNow), (heldAtStart): Flow<Told, Fault> => {
     if (heldAtStart.length > 0) return end({ said: [] })
     // Below the top of a larger repository, the merge in progress this commit completes is the take-in's alone, of main into the active ticket's branch; a merge of the user's own is left as it is (D201, D240).
-    const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(commitOf({ folder: ws.root, line: ws.on ?? ws.main }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main), (c): Flow<Told, Fault> =>
+    const line = ws.on ?? ws.main
+    const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(commitOf({ folder: ws.root, line }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main), (c): Flow<Told, Fault> =>
       "unresolved" in c
         // A merge git could not make, left in the folder while a ticket is active, keeps the run on it stopped until the user resolves it (REQ-FLOW-008); each file is named as the take-in named it, from the repository's top and said so where it lies outside the folder (D240).
         ? end({ ending: ticket === undefined ? { ending: "refused", why: "unresolved", files: fromTop(ws, c.unresolved), fault: resolveWhere(ws, c.unresolved) } : { ending: "stopped", ticket, why: `git could not merge ${fromTop(ws, c.unresolved).join(", ")}, and the merge is not resolved. ${resolveWhere(ws, c.unresolved)}`, files: fromTop(ws, c.unresolved) }, said })
-        : c.commit === undefined ? end({ said }) : sequence(note(ws.root, { event: "commit made", run, commit: c.commit, why: "what the user left uncommitted" }), end({ said })))
+        // The run notes the commit, and its first words name it (`withByHand`, D259); where git refused what follows once the branch was moved, the run ends on that refusal, with the commit.
+        : c.commit === undefined ? end({ said }) : end({ said, byHand: { commit: c.commit, line, files: heldFrom(c.within ?? "", c.files ?? []), ...(c.merged === true ? { merged: true as const } : {}) }, ...(c.refused === undefined ? {} : { refused: new GitRefused(ws.root, c.refused) }) }))
     if (ticket === undefined) return byHand([])
     const wasCut = cut.includes(ticket)
     type Kept = { readonly kept: Started; readonly changed: readonly Changed[] }
@@ -338,7 +482,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
       const keptNow: Flow<Kept | undefined, Fault> = decide(standing(ws, here, ticket, wasCut), (s): Flow<Kept | undefined, Fault> =>
         "none" in s ? end(undefined)
           : "kept" in s ? end({ kept: s.kept, changed: s.changed })
-          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastBegun(ws, written), s.standIn.kind ?? "work", s.standIn.from))))
+          : using(Files, (files) => decide(files.read(at(ws.root, ticketPath("active", ticket))), (written) => stoodIn(ws, here, ticket, s.standIn.vector ?? lastNamed(ws, written), s.standIn.kind ?? "work", s.standIn.from))))
       return decide(keptNow, (first): Flow<Told, Fault> => {
         if (first === undefined) return byHand([])
         // A place the step writes that is neither in the folder nor in the commit it is on is no path to commit.
@@ -356,7 +500,7 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         return sequence(
           // Asked at the start of the run, before any step, the entry names no vector (CALCULUS section 8, D227).
           note(ws.root, { event: "user asked", run, ticket, why: `what changed while the session on ${k.vector} worked`, named: first.changed.length }),
-          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood, ws.main), ruling: first.changed.length } satisfies Ending, said: [] })
+          end({ ending: { ending: "waiting", ticket, vector: k.vector, question: changedQuestion(k.vector, first.changed, k.stood, ws.main, ticket), ruling: first.changed.length } satisfies Ending, said: [] })
         )
       })
     })
@@ -370,7 +514,11 @@ const ended = (root: string, run: string, ending: Ending): Flow<void, Fault> =>
     ending: ending.ending,
     ...("ticket" in ending ? { ticket: ending.ticket } : {}),
     ...("vector" in ending && ending.vector !== undefined ? { vector: ending.vector } : {}),
-    why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged"
+    why: ending.ending === "refused" ? (ending.fault ?? ending.why) : ending.ending === "stopped" ? ending.why : ending.ending === "waiting" ? "the user is asked" : "the ticket is merged",
+    // Where the last working session left what was refused as it was: where the no's findings or the user's reason, and what the session printed, are kept, which `stands` reads (REQ-ALG-012, D263).
+    ...(ending.ending === "stopped" && ending.asWas !== undefined
+      ? { result: AS_IT_WAS, ...(ending.asWas.by === "evaluation" ? { findings: ending.asWas.kept } : { path: ending.asWas.kept }), ...(ending.printed === undefined ? {} : { printed: ending.printed }) }
+      : {})
   })
 
 /**
@@ -409,10 +557,18 @@ export const run = (folder: string, named: string | undefined, manifest: string)
       // A fault before `run started` is written ends the run as refused, and the log holds nothing of it.
       if ("fault" in s) return end(refusedFor(root, s.fault, false))
       const logStarted = s.value
-      return decide(outcome(runOn(root, on, within, named, runId, manifest)), (r): Flow<RunGiven> =>
-        "fault" in r
-          // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
-          ? r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))
-          : closing(root, runId, { ending: r.value.ending, logStarted, printed: r.value.printed, ...(r.value.noted === undefined ? {} : { noted: r.value.noted }) }))
+      const ending = decide(outcome(runOn(root, on, within, named, runId, manifest)), (r): Flow<RunGiven> => {
+        // A fault met outside every repeat ends the run as refused; where it is in writing the log, the log holds nothing of it.
+        if ("fault" in r) return r.fault._tag === "LogRefused" ? end(refusedFor(root, r.fault, logStarted)) : closing(root, runId, refusedFor(root, r.fault, logStarted))
+        const b = r.value
+        const details = { ...(b.byHand === undefined ? {} : { byHand: b.byHand }), ...(b.noted === undefined ? {} : { noted: b.noted }) }
+        if (b.fault !== undefined) {
+          const refused = { ...refusedFor(root, b.fault, logStarted), ...details }
+          return b.fault._tag === "LogRefused" ? end(refused) : closing(root, runId, refused)
+        }
+        return closing(root, runId, { ending: b.ending, logStarted, printed: b.printed, ...details })
+      })
+      // The run has reached its ending, whose words say first what it committed by hand: from here it no longer says them where it goes no further (D259).
+      return decide(ending, (given) => using(Sessions, (sessions) => sequence(sessions.sayFirst(undefined), end(given))))
     })
   })

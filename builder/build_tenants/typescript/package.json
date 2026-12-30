@@ -8,6 +8,7 @@
   "bin": { "stdo-builder": "dist/src/programs/cli.js" },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && mkdir -p dist/src/method && cp src/method/graph.json src/method/registry.json dist/src/method/",
+    "build:guided": "pnpm build && node scripts/stage-guided.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --testTimeout 30000",
     "check:compliance": "node scripts/compliance.mjs",

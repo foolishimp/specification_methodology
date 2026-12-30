@@ -83,8 +83,8 @@ export const isWord = (t: Term, events: readonly string[]): boolean => nullable(
 // The grammar of section 8, as the page writes it.
 const COMMIT = "commit made"
 
-// set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"
-const setUp = either(seq("set-up", maybe(COMMIT)), "ticket written", "release recorded")
+// set-up  = "set-up" [ "commit made" ] | "ticket written" | "ticket confirmed" | "release recorded"
+const setUp = either(seq("set-up", maybe(COMMIT)), "ticket written", "ticket confirmed", "release recorded")
 // answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 const answer = seq("answer written", any("answer written"), maybe(COMMIT), maybe("vector closed"))
 

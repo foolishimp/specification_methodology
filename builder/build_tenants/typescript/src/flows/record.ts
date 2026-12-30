@@ -1,11 +1,7 @@
 /**
- * The user's command to record the release that builds the product
- * (REQ-FLOW-010): the settings on main are given the record of the release of
- * this product that is running, in place of the record there was. It changes
- * nothing else, adds nothing to the event log and commits nothing: the next
- * run commits it as the user's, with what else the user left uncommitted on
- * main (REQ-FLOW-001). Where the settings already record what is running, it
- * writes nothing.
+ * Record the running Builder in the settings on the permitted branch
+ * (REQ-FLOW-010). A change adds a release recorded event (REQ-FLOW-007).
+ * The command commits nothing. A matching record leaves both files alone.
  *
  * The settings are read as any value and written back in their one written
  * form (C14), each field as it was and in its place; a record not there is put
@@ -47,7 +43,7 @@ export const recordRelease = (folder: string, manifest: string): Flow<RecordGive
   decide(open(folder), (opened): Flow<RecordGiven, Fault> => {
     if ("refused" in opened) return end(opened)
     const place = at(opened.root, PLACES.settings)
-    return decide(placedOf(opened.root, opened.on), (placed): Flow<RecordGiven, Fault> => {
+    return decide(placedOf(opened.root, opened.on, opened.within), (placed): Flow<RecordGiven, Fault> => {
     const off = elsewhere(placed)
     if (off !== undefined) return end({ elsewhere: off })
     return using(Files, (files) =>

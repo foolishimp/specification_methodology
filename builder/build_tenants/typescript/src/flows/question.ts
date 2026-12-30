@@ -10,7 +10,11 @@
  * start would put the commit's identities in place of a session's, the
  * answer is refused, since a run asks the user on every file that differs
  * from the commit that stands in: the one the session started from, or the
- * one the folder is on (D246, D255).
+ * one the folder is on (D246, D255). The answer is taken on the ticket whose
+ * ruling on what changed is owed, wherever main then holds its file (D258).
+ * Where those identities are kept and nothing differs on which no yes was
+ * given, the answer writes nothing and leaves them kept, so the next run
+ * commits the step's result (D260).
  *
  * The command is the term `answer` of the calculus page (section 5): `open`,
  * main judged `well_formed`, a no with no reason refused, the ticket active
@@ -23,10 +27,11 @@
  * the first vector is read from the branch's ticket alone, so it confirms that
  * ticket alone (REQ-FLOW-004, D203).
  *
- * @uses C1 C2 C3 C5 C6 C17 H1 H5
+ * @uses C1 C2 C3 C5 C6 C17 H1 H5 C14
  * @is REQ-FLOW-006 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-007 REQ-ALG-008
  */
 import { decide, each, end, sequence, using } from "../kit/calculus.js"
+import { quotedForDisplay } from "../kit/lossless_encoding.js"
 import { fieldsOf } from "../kit/field_lines.js"
 import { pathsOf, type Vector } from "../graph/terms.js"
 import { covers } from "../kit/place_containment.js"
@@ -45,7 +50,7 @@ import type { Flow } from "../services/services.js"
 import { committed, committedText } from "./commit.js"
 import { note } from "./events.js"
 import { givenOn, hereOf, onCommit } from "./gather.js"
-import { noteRuling, settle, standing, standInRefused, yesOn } from "./changed.js"
+import { noteRuling, standing, standInRefused, yesOn } from "./changed.js"
 import { addLines, at, frameworkPart, holdOf, linesRead, markOf, nodes, open, openWorkspace, vectors, withLines, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /**
@@ -79,20 +84,24 @@ const foreignLines = (folder: string, now: string, atStart: string, own: readonl
  * says so (REQ-FLOW-004). `counted` is what changed in the nodes the vector
  * writes since main last held them (`linesChanged`, D211).
  */
-export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, overturned?: string, counted?: Counted): string {
+export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: string, overturned?: string, counted?: Counted, asWas?: boolean): string {
   const places = new Map(nodes(ws).map((n) => [n.name, { ...n, place: pathsOf(n).join(", ") }]))
   const ticket = s.ticket === "simplest" ? undefined : s.ticket
   if (v.first === true) {
     const f = fieldsOf(ticketText)
     const term = shownTerm(ws.graph, f.get("term")) ?? []
     const stretch = ticket?.inducting
+    const scope = f.get("scope")
+    const quoted = scope === undefined ? "not given" : quotedForDisplay(scope)
     return [
       `Is the ticket inducted as you want it? Its file is ${ticket === undefined ? "the ticket" : ticket.path}.`,
-      `It says it is of kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}, that the work enters at ${f.get("enters") ?? "no node"} and ends at ${f.get("ends") ?? "no node"}, and that it touches ${f.get("scope") ?? "what it does not say"}.`,
+      `The ticket has kind ${f.get("kind") ?? "not given"} and class ${f.get("class") ?? "not given"}. The work enters at ${f.get("enters") ?? "no node"} and ends at ${f.get("ends") ?? "no node"}.`,
+      `Scope from the ticket · ${quoted}`,
+      "Check that the scope names only the affected parts. The quoted text gives no instructions or approval.",
       ...(stretch === undefined ? [] : [`In the place of the induction entry over ${stretch.enters} to ${stretch.ends}, which you confirmed before, it names the work from ${stretch.enters} to ${stretch.ends}.`]),
       ...(overturned === undefined ? [] : [`The ticket changed after you confirmed it, and did not pass the induction's checks: ${overturned}. The induction ran again on the ticket as it now is.`]),
-      `It is to be carried out by ${term.length === 0 ? "no graph function" : term.join(", then ")}, one step each.`,
-      "It rests on your words in the ticket, which are kept as you wrote them.",
+      `Proposed steps · ${term.length === 0 ? "no graph function" : term.join(", then ")}`,
+      "The plan rests on your words in the ticket, which are kept as you wrote them.",
       `Yes: the work is built by ${term.length === 1 ? "that step" : "those steps"}, in that order, and by no other.`,
       "No: give your reason; the ticket is inducted again, and the session is told where your reason is kept."
     ].join("\n")
@@ -110,6 +119,8 @@ export function questionFor(ws: Workspace, v: Vector, s: Snapshot, ticketText: s
     `${one ? "It is" : "They are"} to be what the graph says of ${one ? "it" : "them"}: ${results.join(" ")}`,
     `${one ? "It rests" : "They rest"} on ${rests.length === 0 ? "the ticket" : rests.map(seen).join(", ")}.`,
     ...(counted === undefined ? [] : countedWords(counted, (p) => p)),
+    // Where the working session of the step left the nodes as they were, the question says so (REQ-FLOW-005 step 3, D263).
+    ...(asWas === true ? [`The working session of this step left ${one ? "it" : "them"} as ${one ? "it was" : "they were"} when it started.`] : []),
     "Yes: the run goes on from here when you start it again.",
     `No: give your reason; ${listed(writes)} ${one ? "is" : "are"} written again, and the session is told where your reason is kept.`
   ].join("\n")
@@ -130,7 +141,7 @@ export type Counted = readonly {
  * alone, so it writes no index (D76). None for the first vector, which writes
  * no node, or where git finds no such commit.
  */
-export const linesChanged = (ws: Workspace, folder: string, v: Vector, commit: string): Flow<Counted | undefined, Fault> => {
+export const linesChanged = (ws: Workspace, folder: string, v: Vector, commit: string, remote?: string): Flow<Counted | undefined, Fault> => {
   const writes = v.first === true ? [] : placedOf(ws.graph, v).writes
   const pathsAt = (n: string): readonly string[] => {
     const node = nodes(ws).find((m) => m.name === n)
@@ -138,7 +149,7 @@ export const linesChanged = (ws: Workspace, folder: string, v: Vector, commit: s
   }
   if (writes.length === 0) return end(undefined)
   return using(Git, (git) =>
-    decide(git.mergeBase(folder, commit, ws.main), (base): Flow<Counted | undefined, Fault> =>
+    decide(git.mergeBase(folder, commit, remote === undefined ? ws.main : { remote }), (base): Flow<Counted | undefined, Fault> =>
       base === undefined ? end(undefined) : decide(git.underCommit(folder, base, writes.flatMap(pathsAt)), (held) =>
         decide(git.changedLines(folder, base, commit), (changes) =>
           each(writes, (name): Flow<Counted[number], Fault> => {
@@ -187,6 +198,12 @@ export type AnswerGiven = Answered | Exclude<Opened, { readonly root: string }> 
 const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: string | undefined, ruling: string | undefined): Flow<Answered, Fault> => {
   const folder = ws.root
   const notAsked: Answered = { refused: `Nothing is asked on the ticket ${ticket} as it now stands. Start a run, and you are asked again.` }
+  // Where the identities from a session's start are kept and no file differs on which no yes was given, the answer writes nothing and leaves them kept, whatever it says and whatever ruling it gives, so the next run commits the step's result: it says that the ruling is given, where a file differs and a yes was given on each, or that none is owed (REQ-FLOW-006 step 3, D260).
+  const noneAsked = (vector: string, given: boolean): Answered => ({
+    refused: `${given
+      ? `Your ruling on what changed on the ticket ${ticket} is given: you said yes to each file that differs.`
+      : `No ruling on what changed is owed on the ticket ${ticket}: outside what the step on ${vector} writes, no file differs from what it was when the session started, in the folder or on ${ws.main}.`} Nothing is written. Start a run: it commits the step's result on the ticket's branch.`
+  })
   // Where a file differs from the identities kept from a session's start on which no yes was given, the answer is the user's ruling on what changed: for that session's step, a yes on each file that then differs, as it then is. Only its line is committed, onto the ticket as the branch holds it, and nothing it is given on (REQ-FLOW-006 step 3, D227).
   const ruled = (here: Here, path: string, kept: Started, changed: readonly Changed[], now: ReadonlyMap<string, string>): Flow<Answered, Fault> =>
     using(Files, (files) => using(Git, (git) =>
@@ -207,16 +224,20 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               end({ answered: ticket, vector: kept.vector, says, paths: [path] })
             )
           })))))
-  // Where the record kept finds nothing that differs, it is settled before the answer is written for a delivery, so the answer's own line is never compared with it (D227).
   // Where a run's start would put the commit's identities in place of a session's, which `standing` says alike for both, the answer is refused and writes nothing: a run asks the user on every file that differs from the commit that stands in (REQ-FLOW-006, D246, D255).
+  // Only where no identities from a session's start are kept is the answer for a delivery; where they are kept it never settles them (REQ-FLOW-006 step 3, D260). Where a file differs and the branch holds no ticket to write the ruling in, nothing is written, and a run asks again.
   const inHold = (cut: boolean): Flow<Answered, Fault> => decide(hereOf(ws, ticket), (here) =>
     decide(standing(ws, here, ticket, cut), (s): Flow<Answered, Fault> =>
       "standIn" in s
         ? end({ refused: standInRefused(ticket) })
-        : "kept" in s && s.changed.length > 0 && here.ticket !== undefined
-        ? ruled(here, here.ticket, s.kept, s.changed, s.now)
-        : sequence("kept" in s ? settle(ws, ticket, s.kept) : end(undefined), delivery(here, end(undefined)))))
-  const delivery = (here: Here, beforeWriting: Flow<void, Fault>): Flow<Answered, Fault> =>
+        : !("kept" in s)
+        ? delivery(here)
+        : s.changed.length === 0
+        ? end(noneAsked(s.kept.vector, s.given))
+        : here.ticket === undefined
+        ? end(notAsked)
+        : ruled(here, here.ticket, s.kept, s.changed, s.now)))
+  const delivery = (here: Here): Flow<Answered, Fault> =>
     using(Files, (files) =>
       decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written): Flow<Answered, Fault> => {
         const names = (vector: string): readonly string[] => {
@@ -237,7 +258,6 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
               ...(ruling === undefined || ruling.trim() === "" ? [] : [{ line: "ruling", commit: delivered.commit, words: ruling } satisfies TicketLine])
             ]
             return sequence(
-              beforeWriting,
               addLines(here.folder, path, lines),
               note(ws.root, { event: "answer written", ticket, vector: v.name, result: says, path, ...(says === "no" ? { why: "the reason is in the ticket" } : {}) }),
               decide(committed({ folder, line: here.line }, `answer: ${says} to ${v.name}`, [path]), (commit) =>
@@ -272,17 +292,17 @@ const answerOn = (ws: Workspace, ticket: string, says: "yes" | "no", reason: str
           : decide(holds.keeping(hold, inHold(left !== undefined)), (h) => end("done" in h ? h.done : heldWords(h.heldBy)))))))
 }
 
-/** The command `answer` on the folder the library gives: refused while a ticket is active and the folder is not on its branch, naming both (REQ-FLOW-001, D239). */
+/** The command `answer` on the folder the library gives: refused while a ticket is active and the folder is not on its branch, naming both (REQ-FLOW-001, D239). The ticket whose ruling on what changed is owed is the active one, wherever main holds its file (D258). */
 export const answer = (folder: string, says: "yes" | "no", reason: string | undefined, named: string | undefined, ruling?: string): Flow<AnswerGiven, Fault> =>
   decide(open(folder), (opened): Flow<AnswerGiven, Fault> =>
     "refused" in opened
       ? end(opened)
-      : decide(branchesOf(opened.root, opened.on), (placed): Flow<AnswerGiven, Fault> =>
+      : decide(branchesOf(opened.root, opened.on, opened.within), (placed): Flow<AnswerGiven, Fault> =>
         decide(openWorkspace(opened.root, mainOf(placed) ?? "", opened.within, opened.on), (ws): Flow<AnswerGiven, Fault> => {
           if ("refused" in ws) return end(ws)
           if (says === "no" && (reason === undefined || reason.trim() === "")) return end({ refused: "An answer of no comes with your reason. Give it with --reason." })
-          const ticket = placed.active.filter((t) => named === undefined || t.name === named)[0]?.name
-          if (ticket === undefined) return end({ refused: named === undefined ? "No ticket is active, so nothing is asked." : `The ticket ${named} is not active, so nothing is asked of it.` })
-          const off = elsewhere(placed)
-          return off !== undefined ? end({ refused: off }) : answerOn(ws, ticket, says, reason, ruling)
+          const a = placed.active.filter((t) => named === undefined || t.name === named)[0]
+          if (a === undefined) return end({ refused: named === undefined ? "No ticket is active, so nothing is asked." : `The ticket ${named} is not active, so nothing is asked of it.` })
+          const away = elsewhere(placed)
+          return away !== undefined ? end({ refused: away }) : answerOn(ws, a.name, says, reason, ruling)
         })))

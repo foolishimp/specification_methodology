@@ -42,6 +42,7 @@ export interface Identities {
   /** By path relative to the folder: each file and folder at the places, and each folder above one. */
   readonly identities: IdentityMap
   /** The paths of the files alone at the places, in git's order. */
+  readonly link?: string
   readonly files: readonly string[]
   /** All the content but the places asked to be left apart, where some are: the entries at the top and in each folder that holds one of them, but those, each with its identity. */
   readonly beside?: string
@@ -81,6 +82,7 @@ const asks = (folder: string, args: readonly string[], extra?: { input?: string 
     )
   )
 
+const isLink = (entry: string): boolean => entry.startsWith("120000 ")
 const parts = (output: string): readonly string[] => output.split("\0").filter((p) => p !== "")
 
 /**
@@ -120,11 +122,26 @@ export const identitiesOf = (folder: string, index: string, places: readonly str
       identities.set(path, identity)
       if (type === "blob") files.push(path)
     }
-    if (apart.length === 0) return { root, identities, files }
+    // A recursive Git listing stops before a link above a requested path. For
+    // each path missing its parent, ask about the first missing component.
+    const missing = new Set<string>()
+    for (const place of places) {
+      for (let slash = place.indexOf("/"); slash >= 0; slash = place.indexOf("/", slash + 1)) {
+        const prefix = place.slice(0, slash)
+        if (!identities.has(prefix)) {
+          missing.add(prefix)
+          break
+        }
+      }
+    }
+    const link = listed.find(isLink) ?? (missing.size === 0 ? undefined :
+      parts(yield* asks(folder, ["ls-tree", "-z", "--full-tree", root, "--", ...missing])).find(isLink))
+    const result = { root, identities, files, ...(link === undefined ? {} : { link: link.slice(link.indexOf("\t") + 1) }) }
+    if (apart.length === 0) return result
     // Git lists the entries at the top and in each folder that holds a place apart, and not the folders it passes through on the way.
     const holding = [...new Set(apart.flatMap((p) => (p.includes("/") ? [`${p.slice(0, p.lastIndexOf("/"))}/`] : [])))]
     const beside = parts(yield* asks(folder, ["ls-tree", "-z", "--full-tree", root, "--", ".", ...holding])).filter((line) => !apart.some((p) => covers(p, line.slice(line.indexOf("\t") + 1))))
-    return { root, identities, files, beside: beside.join("\n") }
+    return { ...result, beside: beside.join("\n") }
   })
 
 /**

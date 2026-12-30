@@ -71,3 +71,18 @@ export function read<S extends Schema.Codec<unknown, unknown, never, never>>(sha
     }
   }
 }
+
+/** Reject non-UTF-8 reviewed records. Retain any BOM for the exact-form check. */
+export function utf8(bytes: Uint8Array): string | undefined {
+  try {
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes)
+  } catch {
+    return undefined
+  }
+}
+
+/** One JSON string, escaping display controls even when JSON permits them.
+ * Every extra escape here stands for one BMP code unit. */
+export const quotedForDisplay = (value: string): string =>
+  writeLine(text, value).replace(/[\u007f-\u009f\p{Bidi_Control}\u2028\u2029]/gu,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)

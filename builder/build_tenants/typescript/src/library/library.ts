@@ -31,7 +31,8 @@ import type { Listed } from "../graph/registry.js"
 import type { Standing, TicketStands } from "../algorithms/stands.js"
 import type { Reason } from "../algorithms/well_formed.js"
 import { checksLive } from "../services/checks.js"
-import { filesLive } from "../services/files.js"
+import { anything, read } from "../kit/lossless_encoding.js"
+import { Files, filesLive } from "../services/files.js"
 import { gitLive } from "../services/git.js"
 import { holdLive } from "../services/hold.js"
 import { eventLogLive } from "../services/log.js"
@@ -41,11 +42,13 @@ import { standInSessions } from "../services/stand_in.js"
 import { atMost } from "../flows/changed.js"
 import { answer as answerFlow, type AnswerGiven, type Answered } from "../flows/question.js"
 import { recordRelease as recordFlow, type RecordGiven } from "../flows/record.js"
-import { run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
-import { setUp, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
+import { byHandWords, run as runFlow, type Ending, type Ran, type RunGiven } from "../flows/run.js"
+import { setUp, type Bound, type Method, type Refused, type Release, type SetUp } from "../flows/setup.js"
+import { PROFILE } from "../flows/context.js"
 import { registryOf, show as showFlow } from "../flows/show.js"
+import { inspect, type Blocked, type Proposal } from "../flows/intake.js"
 import { ticket as ticketFlow, type TicketWritten, type Written } from "../flows/ticket.js"
-import { GIT_NEEDED, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
+import { GIT_NEEDED, lineOf, PLACES, UNRELEASED, type Builder, type BuilderRecord, type Fault, type Opened } from "../flows/workspace.js"
 
 /** What every command gives back: its result, the same in plain words, and the exit code a program gives. */
 export interface Said<A> {
@@ -153,21 +156,67 @@ const notWellFormed = (reasons: readonly Reason[], method: Method): string => [
   ...(reasons.every((r) => r.where.startsWith(PLACES.settings)) ? [] : [`The method's own graph and registry of this release are at ${method.graph} and ${method.registry}; to work by them, put them in place at ${PLACES.graph} and ${PLACES.registry}.`])
 ].join("\n")
 
+/** Run a read-only profile from the selected build. The actor supplies data
+ * only. The same service supervises the Method and context providers.
+ * @uses C12 C14
+ * @is REQ-INTERFACE-001 REQ-FLOW-004
+ */
+export interface GuideGiven {
+  readonly profile?: string
+  readonly request?: string
+  readonly reader?: string
+  readonly at?: string
+  readonly pin?: string
+}
+
+export const guide = (workspace: string, given: GuideGiven = {}): Promise<Said<unknown>> =>
+  perform(command(workspace, (folder, method) => Effect.gen(function*() {
+    const files = yield* Files
+    const home = method.graph.slice(0, -"graph.json".length)
+    const entry = home + "standards/candidate/development/guided/guide.py"
+    if (!(yield* files.exists(entry))) return { unstarted: "Build the guided configuration against its selected Method first." }
+    // Use only the trusted build directory as the provider's working directory.
+    return yield* files.provide(["python3", "-IB", entry, "--root=" + folder,
+      "--profile=" + (given.profile ?? ""), "--request=" + (given.request ?? ""),
+      "--reader=" + (given.reader ?? ""), "--at=" + (given.at ?? ""), "--pin=" + (given.pin ?? "")], home)
+  }), result => {
+    if ("unstarted" in result) return { exitCode: 2, words: result.unstarted }
+    const data = read(anything, result.output)
+    return "value" in data ? { exitCode: result.code, words: result.output.trimEnd(), result: data.value }
+      : { exitCode: 2, words: result.errors.trim() || "The selected profile returned no readable report." }
+  }))
+
 // ---- Set up
+
+/** The release's example of a context binding, beside its instructions (REQ-INTERFACE-003, D261). */
+export const BINDING_EXAMPLE = "CONTEXT_BINDING.example.json"
+
+/** A context binding named at set-up, by its absolute path; none where none is named. */
+const contextPlace = (given: string | undefined) =>
+  given === undefined ? Effect.succeed(undefined) : Effect.map(Effect.service(Path.Path), (path) => path.resolve(given))
+
+/** What set-up says of a context binding it recorded: its place, and whether the provider it names is on this machine (REQ-FLOW-002, D261). */
+const contextWords = (c: Bound): string =>
+  `The settings record the context binding at ${c.place}. ${c.provider.here
+    ? `The provider it names, ${c.provider.name} (\`${c.provider.command.join(" ")}\`), is on this machine.`
+    : `The provider it names, ${c.provider.name} (\`${c.provider.command.join(" ")}\`), is not on this machine. Set-up installs and fetches nothing for it: supply it apart, and until then each brief that would give the context names that gap and goes on by the method's own sections.`}`
 
 export interface SetupOptions {
   readonly name: string
   readonly release?: Release
+  /** A context binding, by its path: the settings record it (REQ-FLOW-002, D261). */
+  readonly context?: string
 }
 
 export const setup = (workspace: string, options: SetupOptions): Promise<Said<SetUp>> => {
   const release = options.release ?? RELEASE
   return perform(
-    command(workspace, (folder, method) => setUp(folder, options.name, release, method), (done: SetUp | Refused): Said<SetUp> => {
+    Effect.flatMap(contextPlace(options.context), (context) => command(workspace, (folder, method) => setUp(folder, options.name, release, method, context), (done: SetUp | Refused): Said<SetUp> => {
       if ("refused" in done) {
         const r = done.refused
         if ("olderGit" in r) return { exitCode: 2, words: gitWords(r.olderGit) }
         if ("inside" in r) return { exitCode: 2, words: insideWords(r.inside) }
+        if ("binding" in r) return { exitCode: 2, words: `Set-up is refused, and nothing is written: the context binding ${r.binding} is not there or does not read as a binding of the profile ${PROFILE}. Name a binding such as the release's ${BINDING_EXAMPLE}, or none.` }
         return {
           exitCode: 2,
           words: `Set-up is refused: ${r.folder} lies inside the git repository at ${r.top}, and that repository ignores it. Set the product up in a folder the repository does not ignore, in a folder that is in no git repository, or in the top folder of one.`
@@ -182,25 +231,58 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
           ? `The method release ${release.uri} is installed and verified.`
           : `The method release ${release.uri} could not be installed or verified: ${done.method.refused}`,
         ...(done.wrote.includes(PLACES.settings) ? [`The settings record ${builderWords(done.builder)} as the one that builds this product.`] : []),
+        ...(done.context === undefined || !done.wrote.includes(PLACES.settings) ? [] : [contextWords(done.context)]),
         ...(done.ticket === undefined ? [] : [`A first ticket is written: ${done.ticket}, to write the intent and the product definition of what is here.`]),
         ...(done.unfound ?? []).map((key) => `Set-up found no ${key} of the system here, so the definition file gives it the folder ${key}, which is not there yet. Where it lies elsewhere, give its paths in the definition file instead.`),
         `Next: write a ticket, stdo-builder ticket ${workspace} "<what the product is to do>", then start a run, stdo-builder run ${workspace}.`
       ]
       return { exitCode: "installed" in done.method ? 0 : 1, words: lines.join("\n"), result: done }
-    }))
+    })))
 }
 
 // ---- A ticket
 
-export const ticket = (workspace: string, words: string): Promise<Said<Written>> =>
-  perform<Written>(command(workspace, (folder) => ticketFlow(folder, words), (got: TicketWritten): Said<Written> => {
-    if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
-    if ("refused" in got) return { exitCode: 2, words: "A ticket says, in your words, what you want. Give the words." }
-    if ("elsewhere" in got) return { exitCode: 2, words: `${got.elsewhere}. Nothing is written.` }
+export type { Proposal }
+
+const ticketRefusal = (workspace: string, got: Blocked): Said<never> => ({
+  exitCode: 2, words: "folder" in got ? openWords(workspace, got)
+    : "elsewhere" in got ? `${got.elsewhere}. Nothing is written.`
+    : "A ticket says, in your words, what you want. Give the words."
+})
+
+/** Read-only references for comparison. A caller can supply words only. */
+export const triage = (workspace: string, words: string, find = ""): Promise<Said<Proposal>> =>
+  perform<Proposal>(command(workspace, folder => inspect(folder, words, false, find.trim()), got => {
+    if ("plain" in got) return { exitCode: 2, words: "Select governed intake." }
+    if (!("proposal" in got)) return ticketRefusal(workspace, got)
+    const result = got.proposal
+    const what = result.action === "hold" ? result.reason : result.action === "create"
+      ? `Create only this request with --admission ${result.admission}.` : result.action === "reconcile"
+      ? "Confirm the surviving file " + result.carrier + " with --admission " + result.admission + "."
+      : `${result.action} · ${result.carrier}`
+    const c = result.context
+    const evidence = result.action === "hold" ? [] : ["Comparison " + result.evidence]
+    const lines = c ? [what, ...evidence, ...(c.reviewed ? ["Reviewed inputs: " + c.reviewed.path] : []), `Request ${c.request}`, `Subject ${c.subject}`, ...c.sources,
+      ...(c.sourceCount > c.sources.length ? ["Showing " + c.sources.length + " of " + c.sourceCount + " sources. Inspect " + PLACES.settings + "."] : []),
+      ...(find.trim() ? [c.matches + " matching references on a board of " + c.ticketCount + ". Verify meaning at the source."] : []),
+      ...c.tickets,
+      ...(c.matches > c.tickets.length ? ["Showing " + c.tickets.length + " of " + c.matches + " tickets. Use --find to narrow references or show for the board."] : [])
+    ] : [what]
+    return { exitCode: result.action === "hold" ? 2 : 0, words: lines.join("\n"), result }
+  }))
+
+export const ticket = (workspace: string, words: string, admission?: string): Promise<Said<Written>> =>
+  perform<Written>(command(workspace, (folder) => ticketFlow(folder, words, admission), (got: TicketWritten): Said<Written> => {
+    if ("withheld" in got) return { exitCode: 2, words: got.withheld }
+    if ("reconciled" in got) return {
+      exitCode: 0, words: "Confirmed the existing ticket " + got.reconciled + " and recorded its identity. No new ticket was written.", result: got
+    }
+    if (!("written" in got || "there" in got)) return ticketRefusal(workspace, got)
     if ("there" in got) return { exitCode: 2, words: `The ticket ${got.there} is there already, with these words.`, result: got }
     return {
       exitCode: 0,
-      words: `The ticket ${got.written} is written in the backlog, at ${PLACES.lanes.backlog}/${got.written}.md.\nNext: start a run, stdo-builder run ${workspace}.`,
+      words: `The ticket ${got.written} is written in the backlog, at ${PLACES.lanes.backlog}/${got.written}.md.\n` +
+        (admission === undefined ? `Next: start a run, stdo-builder run ${workspace}.` : "Check the board. This admission covered only ticket creation."),
       result: got
     }
   }))
@@ -216,6 +298,8 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         exitCode: 0,
         words: [
           `The work on the ticket ${e.ticket} is done. It lies in the done lane and its branch is merged into ${e.into}, the branch it left, at ${e.merged}.`,
+          // Where the merge brought no change of an asset, the words say so (REQ-FLOW-003, D263).
+          ...(e.unchanged === true ? ["The ticket's work changed no asset."] : []),
           // Inside a larger repository, each file outside the workspace's folder the merge took in, at most as many as a run names, with how many there are (REQ-FLOW-008 step 2, REQ-PARAM-001, D256).
           ...(e.outside === undefined || e.outside.length === 0 ? [] : [`The merge took these files outside the workspace's folder into ${e.into}, the branch the ticket left: ${atMost(e.outside)}.`]),
           ...kept
@@ -251,6 +335,8 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         exitCode: 1,
         words: [
           `The run stopped on the ticket ${e.ticket}${e.vector === undefined ? "" : `, at ${e.vector}`}: ${e.why}.`,
+          // Where the last working session left what was refused as it was, the no still holds, and the words name where it is kept (REQ-FLOW-005 step 3, D263).
+          ...(e.asWas === undefined ? [] : [e.asWas.by === "evaluation" ? `The evaluation's no still holds: its findings are at ${e.asWas.kept}.` : `Your no still holds: your reason is kept in the ticket at ${e.asWas.kept}.`]),
           ...(e.checks === undefined || e.checks.length === 0 ? [] : [`What did not pass: ${e.checks.join(", ")}.`]),
           ...(e.files === undefined || e.files.length === 0 ? [] : [`The files: ${e.files.join(", ")}.`]),
           ...(e.found === undefined ? [] : [`What the checks found is at ${e.found}.`]),
@@ -271,9 +357,11 @@ const endingWords = (workspace: string, e: Ending, printed: readonly string[], m
         ps: `no session is started, and nothing is ended or committed. ${e.fault ?? ""} Then start a run again.`,
         alive: `${e.fault ?? ""}. Nothing is started on the ticket while one of them is alive. End them, then start a run again.`,
         branch: `${e.fault ?? ""}. Then start a run again.`,
+        // The ticket whose ruling was owed, once it is settled, where main no longer holds its file in the active lane (D258).
+        left: `${e.fault ?? ""}.`,
         main: `${e.fault ?? ""}.${(e.files ?? []).length === 0 ? "" : ` The files: ${(e.files ?? []).join(", ")}.`}`,
         limit: "the limit on active tickets is reached. Finish an active ticket first.",
-        nothing: `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
+        nothing: e.fault ? `${e.fault}. Restore the first vector to build an ordinary ticket.` : `there is nothing to build. Write a ticket to change something: stdo-builder ticket ${workspace} "<what you want>".`,
         unresolved: `git could not merge ${(e.files ?? []).join(", ")}, and the merge is not resolved. ${e.fault ?? "Resolve it in the workspace's folder, and commit there"}, then start a run again.`,
         fault: `${e.fault ?? "the workspace could not be read or written"}.`
       }[e.why]
@@ -292,6 +380,8 @@ export const run = (workspace: string, options: RunOptions = {}): Promise<Said<R
     if ("folder" in ran) return { exitCode: 2, words: openWords(workspace, ran) }
     const said = endingWords(workspace, ran.ending, ran.printed, method)
     const words = [
+      // What the run committed as the user's change by hand comes before anything else it says (D259).
+      ...(ran.byHand === undefined ? [] : [byHandWords(ran.byHand)]),
       ...(ran.logStarted ? [`The event log was not found; this run starts a new one, at ${PLACES.log}.`] : []),
       // The log the run was adding to was gone when it next added to it: said once (D247).
       ...(ran.logRestarted === true ? [`The event log this run was adding to was not found; this run started a new one, at ${PLACES.log}.`] : []),
@@ -351,6 +441,16 @@ export const answer = (workspace: string, says: "yes" | "no", options: AnswerOpt
 
 // ---- Where the work stands
 
+/** Where a ticket is held up: the vector, and the checks that said no where any did, with where what they found is kept; or, where the last working session left what was refused as it was, that it did, and where the findings or the user's reason and what the session printed are kept (REQ-ALG-012, D263). */
+const heldUpWords = (w: Extract<NonNullable<TicketStands["waits"]>, { on: "held up" }>): string => {
+  if (w.asWas !== undefined) {
+    const no = w.asWas.findings !== undefined ? `the evaluation's findings are at ${w.asWas.findings}` : `your reason is kept in the ticket at ${w.asWas.reason ?? ""}`
+    return `, held up at ${w.vector}: the working session left what was refused as it was; ${no}${w.asWas.printed === undefined ? "" : `; what the session printed is kept at ${w.asWas.printed}`}`
+  }
+  const checks = w.checks.length === 0 ? "" : `: ${w.checks.join(", ")} did not pass`
+  return `, held up at ${w.vector}${checks}${w.found === undefined ? "" : `; what was found is at ${w.found}`}`
+}
+
 const ticketWords = (t: TicketStands): string => {
   const waits = t.waits === undefined
     ? ""
@@ -359,7 +459,7 @@ const ticketWords = (t: TicketStands): string => {
     : t.waits.on === "answer"
     ? `, waits for your answer on ${t.waits.vector}`
     : t.waits.on === "held up"
-    ? `, held up at ${t.waits.vector}: ${t.waits.checks.join(", ")} did not pass${t.waits.found === undefined ? "" : `; what was found is at ${t.waits.found}`}`
+    ? heldUpWords(t.waits)
     : t.waits.on === "work"
     ? `, to be built at ${t.waits.vector}`
     : t.waits.on === "induction"
@@ -384,13 +484,19 @@ const ticketWords = (t: TicketStands): string => {
       return `${s.vector} ${s.kind} ${s.ended}${s.seconds === undefined ? "" : ` ${s.seconds}s`}${reported === "" ? "" : `, ${reported}`}`
     }).join("; ")}`
   const sums = t.runs === undefined ? "" : spent(t.runs.cost, t.runs.unit, t.runs.calls)
-  return `- ${t.name}: ${t.lane}${waits}${asOf}${question}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
+  // Where the ruling is owed on a ticket whose file the branch it left holds outside the active lane: where, and that its own branch holds the work (D258).
+  const moved = t.moved === undefined
+    ? ""
+    : `\n  its file was ${t.moved.lane === undefined ? "removed" : `moved to the ${t.moved.lane === "backlog" ? "backlog" : "done lane"}`} on ${t.moved.left}, the branch it left; its own branch, ${lineOf(t.name)}, holds the work`
+  return `- ${t.name}: ${t.lane}${waits}${asOf}${t.reviewed ? `\n  Reviewed inputs: ${t.reviewed.path} (recorded reference only, recheck with triage)` : ""}${moved}${question}${changed}${last}${sessions}${sums === "" ? "" : `\n  in all: ${sums}`}`
 }
 
 export const show = (workspace: string): Promise<Said<Standing>> =>
   perform(command(workspace, showFlow, (got, method): Said<Standing> => {
     if ("folder" in got) return { exitCode: 2, words: openWords(workspace, got) }
     if ("refused" in got) return { exitCode: 2, words: notWellFormed(got.refused, method) }
+    if ("missingBranch" in got) return { exitCode: 2,
+      words: `The branch the active ticket left, ${got.missingBranch}, is missing. Fetch it and run show again.` }
     const lines = [
       ...(got.elsewhere === undefined ? [] : [`${got.elsewhere}.`]),
       got.tickets.length === 0 ? "No ticket is on the board." : "The tickets:",

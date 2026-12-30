@@ -62,6 +62,8 @@ export interface LogEntry {
   readonly cost?: string
   readonly calls?: number
   readonly processes?: number
+  /** How many files a commit of the user's change by hand holds (REQ-FLOW-007). */
+  readonly held?: number
 }
 
 const made: string[] = []
@@ -77,34 +79,34 @@ export function temporary(prefix: string): string {
 
 /**
  * The term in force for a ticket of the workspace at `root`, in a commit: from
- * the ticket's text in that commit, read by the workspace's own graph, as
- * `gather` reads it (REQ-ALG-006). None where the commit holds no such
- * ticket. Where the workspace's graph does not read, the check fails at the
- * first session it is asked of, since no session could then be checked.
+ * the ticket, settings, graph, registry and definition all come from that
+ * commit. Later edits cannot change which sessions the earlier term names.
+ * A missing ticket yields no term. An unreadable governing graph fails the check.
  */
 export function inForceAt(root: string): InForce {
-  const own = (...path: string[]): string => readFileSync(join(root, ...path), "utf8")
-  let graph: WellFormed | undefined
-  let why = ""
-  try {
-    const v = well_formed(own(".stdo-builder", "graph.json"), own(".stdo-builder", "registry.json"), placesNamedIn(own("stdo_hello.json")))
-    if ("yes" in v) graph = v.yes
-    else why = v.no.map((r) => `${r.where}: ${r.says}`).join("; ")
-  } catch (e) {
-    why = String(e)
-  }
+  const graphs = new Map<string, WellFormed>()
   return (ticket, commit) => {
-    if (graph === undefined) throw new Error(`the graph of the workspace at ${root} does not read, so its sessions cannot be checked: ${why}`)
-    const text = ["active", "completed"].map((lane) => {
-      try {
-        return execFileSync("git", ["-C", root, "show", `${commit}:./.ai-workspace/tickets/${lane}/${ticket}.md`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
-      } catch {
-        return undefined
+    const own = (path: string): string =>
+      execFileSync("git", ["-C", root, "cat-file", "blob", `${commit}:./${path}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+    const paths = ["active", "completed"].map(lane => `.ai-workspace/tickets/${lane}/${ticket}.md`)
+    // An absent path in a readable tree is distinct from a failed history read.
+    const found = execFileSync("git", ["-C", root, "--literal-pathspecs", "ls-tree", "-z", "--name-only", commit, "--", ...paths],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).split("\0")
+    const path = paths.find(name => found.includes(name))
+    if (path === undefined) return undefined
+    const text = own(path)
+    let g = graphs.get(commit)
+    if (g === undefined) {
+      const definition = (JSON.parse(own(".stdo-builder/settings.json")) as { readonly definition?: string }).definition ?? "stdo_hello.json"
+      const v = well_formed(own(".stdo-builder/graph.json"), own(".stdo-builder/registry.json"), placesNamedIn(own(definition)))
+      if ("no" in v) {
+        const why = v.no.map((r) => `${r.where}: ${r.says}`).join("; ")
+        throw new Error(`the graph at ${commit} in ${root} does not read, so its sessions cannot be checked: ${why}`)
       }
-    }).find((t) => t !== undefined)
-    if (text === undefined) return undefined
+      g = v.yes
+      graphs.set(commit, g)
+    }
     const fields = fieldsOf(text)
-    const g = graph
     const first = g.graph.vectors.find((v) => v.first === true)?.name
     const simplest = fields.get("simplest") === "yes"
     const term = simplest ? undefined : termOf(g, fields.get("term"))

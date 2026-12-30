@@ -159,7 +159,8 @@ Tests REQ-FLOW-009, which is deferred.
   deletes the ticket there, commits that and starts a run.
 - At the end: after the no, the ticket was inducted again, and what was added
   to it answers the reason. After the edit, the user was asked to confirm again, and
-  the requirements were built again. After the ticket was deleted, the run was
+  then asked about the requirements as they stood before any session worked
+  on them. After the ticket was deleted, the run was
   refused with nothing to build. Main is as S1 left it, apart from the board.
   The ticket's branch is still there. At each point, asked where the work
   stands, the framework gave the ticket's state: in the backlog, waiting for

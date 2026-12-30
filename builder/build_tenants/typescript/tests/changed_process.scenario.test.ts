@@ -114,7 +114,7 @@ beforeAll(async () => {
       const from = c.ws.log().length
       const running = c.ws.start(["run", c.ws.root])
       await until(() => c.agent.waiting("write-specification.work"), 60)
-      // The tips once the session is at work: the line that its work began is committed before it starts (REQ-FLOW-005 step 1).
+      // The tips once the session is at work (REQ-FLOW-005 step 2).
       const tipsBefore = tips(c)
       writeFileSync(c.ws.path("notes-of-the-user.md"), "what I noted while it worked\n")
       c.agent.open("write-specification.work")

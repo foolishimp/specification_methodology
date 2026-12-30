@@ -301,14 +301,15 @@ describe("REQ-METHOD-006 acceptance 4: a no from the one evaluation reopens the 
   }, 180_000)
 
   it("the build is written again after the no, and its working packet names where the findings are", () => {
-    expect(sessionsIn(log)).toEqual(["write-build work", "write-build evaluation", "write-build work", "write-build evaluation", "write-build work", "write-build evaluation"])
+    expect(sessionsIn(log)).toEqual(["write-build work", "write-build evaluation", "write-build work"])
     const brief = readFileSync(ws.path(".stdo-builder", "local", "briefs", "write-build.work.md"), "utf8").split("\n")
     expect(brief.filter((l) => l.startsWith("- as it stands, ")).some((l) => l.includes("the evaluation said no to it (in the ticket ") && l.includes(", with its findings at build_tenants/main/evaluations/build/findings.md"))).toBe(true)
   })
 
-  it("a no of the evaluation at each of the attempts the graph allows ends them, and the run stops on the build", () => {
+  it("the working session after the no leaves the build as it was: the no still holds, no second evaluation is made, and the run stops on the build, naming the findings (REQ-FLOW-005 step 3)", () => {
     expect(ran.code, ran.out).toBe(1)
-    expect(ran.out).toContain("write-build could not close after 3 attempts: its evaluation said no each time")
+    expect(ran.out).toContain("at write-build: the working session left what was refused as it was.")
+    expect(ran.out).toContain("The evaluation's no still holds: its findings are at build_tenants/main/evaluations/build/findings.md.")
     expect(log.some((e) => e.event === "user asked")).toBe(false)
   })
 })

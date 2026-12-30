@@ -195,7 +195,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
   it("the bundle's note names exactly the requirements that the requirement files mark as put off", () => {
     const named = [...note(given.bundle).split("## Put off")[1]?.matchAll(/^- (REQ-[A-Z]+-[0-9]+) /gm) ?? []].map((m) => m[1] ?? "").sort()
     expect(named).toEqual(putOff(join(tenant, "..", "..", "specification", "requirements")))
-    // The note of 3.2.0 named three things put off that no requirement file marked (R-8); these four are now marked.
+    // The note of 3.2.0 named three things put off that no requirement file marked (R-8); the three names below are now marked.
     for (const name of ["REQ-INTERFACE-001", "REQ-VERIFY-002", "REQ-VERIFY-003"]) expect(named).toContain(name)
     expect(note(given.bundle)).toContain("Model Context Protocol")
   })

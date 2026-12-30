@@ -30,23 +30,24 @@
  * @uses C1 C4 C7 C13 C14 C5 C6 C17 H1 H5
  * @is REQ-FLOW-003 REQ-FLOW-005 REQ-ALG-001 REQ-ALG-012 REQ-FLOW-004
  */
-import { decide, each, end, repeat, using, type Round } from "../kit/calculus.js"
+import { decide, each, end, fault, repeat, using, type Round } from "../kit/calculus.js"
 import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
 import { MINUTES, pathsOf } from "../graph/terms.js"
 import { covers } from "../kit/place_containment.js"
-import { bindingOf, declaration, FRAMEWORK, TICKET, ASKED, workedIn, type Given, type Recorded, type Snapshot, type TicketLine } from "../algorithms/facts.js"
-import { identity } from "../algorithms/identity.js"
+import { bindingOf, declaration, FRAMEWORK, TICKET, ASKED, type Given, type Recorded, type Refused, type Snapshot, type TicketLine } from "../algorithms/facts.js"
+import { nodesOf } from "../graph/walk.js"
+import { identity, samePlace } from "../algorithms/identity.js"
 import { takesPart } from "../algorithms/next.js"
-import { checkOrder, composes, confirmedOn, counts, inducting, recordsOf, termOf, type Confirmed } from "../algorithms/passes.js"
+import { checkOrder, composes, confirmedOn, confirmedTerm, counts, inducting, recordsOf, termOf, termWrites, type Confirmed } from "../algorithms/passes.js"
 import { apart } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, well_formed } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
-import { Git } from "../services/git.js"
+import { Git, GitRefused } from "../services/git.js"
 import type { Flow, Services } from "../services/services.js"
-import { at, boardOf, declarationsOf, foundPath, frameworkPlaces, laneOfTicket, LINES, linesRead, LOCAL, lineOf, nodes, PLACES, placesNamedIn, placesOf, ticketPath, userPart, vectors, type Fault, type Workspace } from "./workspace.js"
+import { at, boardOf, declarationsOf, foundPath, frameworkPlaces, laneOfTicket, LINES, linesRead, LOCAL, lineOf, nodes, PLACES, placesNamedIn, placesOf, SettingsShape, ticketPath, userPart, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** The workspace's folder, on main or on a ticket's branch with its ticket. */
 export interface Here {
@@ -67,7 +68,7 @@ export interface Here {
  * before the merge, or main was returned to a commit before it. On main the
  * ticket lies in the active lane.
  */
-export const hereOf = (ws: Workspace, ticket: string): Flow<Here> => {
+export const hereOf = (ws: Workspace, ticket: string): Flow<Here, Fault> => {
   const folder = ws.root
   return decide(boardOf(folder), (board): Flow<Here> => {
     const lane = laneOfTicket(board, ticket) ?? "active"
@@ -88,6 +89,13 @@ export const identitiesIn = (folder: string, places: readonly string[], aside?: 
       return decide(files.exists(index), (there): Flow<Identities, Fault> =>
         decide(there ? end(undefined) : files.makeFolder(at(folder, LOCAL)), () => git.identities(folder, index, places, !there, aside)))
     }))
+
+/** C1 content at a selected set of nodes, keyed by name in both readings (D297). */
+const assetIdentities = (selected: ReturnType<typeof nodes>, tree: ReadonlyMap<string, string>) =>
+  selected.flatMap((node) => {
+    const id = identity(node, tree)
+    return id === undefined ? [] : [[node.name, id] as const]
+  })
 
 /** The assets of the folder now: the identities of the folder, of each asset by its node's name and of each node's declaration (D168), and the ticket's text with the identities of that text without the framework's part, whole and without its term (D141, D202). */
 export interface Now {
@@ -113,16 +121,15 @@ const ticketIdentities = (folder: string, written: string): Flow<{ readonly whol
 const assetsNow = (ws: Workspace, here: Here, aside?: readonly string[]): Flow<Now, Fault> =>
   using(Files, (files) => {
     const assets = nodes(ws).flatMap(pathsOf)
-    return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket], aside), (tree) =>
-      decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written) =>
+    return decide(identitiesIn(here.folder, here.ticket === undefined ? assets : [...assets, here.ticket], aside), (tree): Flow<Now, Fault> =>
+      tree.link !== undefined
+        ? fault(new GitRefused(here.folder, `symbolic link at ${tree.link} in a declared input. Replace the link with a tracked file or folder or declare its target directly inside the workspace, then run again`))
+        : decide(here.ticket === undefined ? end(undefined) : files.read(at(here.folder, here.ticket)), (written) =>
         decide(written === undefined ? end(undefined) : ticketIdentities(here.folder, written), (ids) =>
           end({
             tree,
             // Beside each asset's identity, that of what each node declares of itself, read once with the graph (D168).
-            identities: new Map([...nodes(ws).flatMap((node) => {
-              const id = identity(node, tree.identities)
-              return id === undefined ? [] : [[node.name, id] as const]
-            }), ...ws.declared]),
+            identities: new Map([...assetIdentities(nodes(ws), tree.identities), ...ws.declared]),
             ...(written === undefined ? {} : { written }),
             ...(ids === undefined ? {} : { whole: ids.whole, asked: ids.asked })
           }))))
@@ -139,8 +146,7 @@ const ticketOf = (ws: Workspace, here: Here, now: Now, fields: ReadonlyMap<strin
     ...(enters === undefined ? {} : { enters }),
     ...(term === undefined ? {} : { term }),
     ...(now.asked === undefined ? {} : { asked: now.asked }),
-    ...(lines.some((l) => l.line === "ruling") ? { ruled: true as const } : {}),
-    worked: workedIn(lines)
+    ...(lines.some((l) => l.line === "ruling") ? { ruled: true as const } : {})
   }
 }
 
@@ -170,29 +176,32 @@ export type OnCommit = ReadonlyMap<string, string>
  */
 export const onCommit = (ws: Workspace, folder: string, commit: string, ticket: string | undefined): Flow<OnCommit | undefined, Fault> =>
   using(Git, (git) => {
-    const own = [PLACES.graph, PLACES.registry, ws.settings.definition]
+    const own = [PLACES.graph, PLACES.registry, PLACES.settings, ws.settings.definition]
     const lanes = ticket === undefined ? [] : [ticketPath("active", ticket), ticketPath("done", ticket)]
     return decide(git.underCommit(folder, commit, [...nodes(ws).flatMap(pathsOf), ...lanes, ...own]), (tree): Flow<OnCommit | undefined, Fault> => {
       if (tree === undefined) return end(undefined)
       const place = lanes.find((l) => tree.has(l))
       const same = own.every((p) => tree.get(p) === ws.basis.get(p))
-      const declared: Flow<ReadonlyMap<string, string>, Fault> = same
-        ? end(ws.declared)
-        : decide(each(own, (p) => git.textAt(folder, commit, p)), ([graphText, registryText, definition]) => {
-          const verdict = well_formed(graphText ?? "", registryText ?? "", placesNamedIn(definition ?? ""))
-          return "no" in verdict
-            ? end(new Map<string, string>())
-            : decide(each(declarationsOf(verdict.yes), ([key, written]) => decide(git.identityOfText(folder, written), (id) => end([key, id] as const))), (ids) => end(new Map(ids)))
+      const recorded: Flow<OnCommit, Fault> = same
+        ? end(new Map([...assetIdentities(nodes(ws), tree), ...ws.declared]))
+        : decide(each([PLACES.graph, PLACES.registry, PLACES.settings], (p) => git.textAt(folder, commit, p)), ([graphText, registryText, settingsText]) => {
+          const settings = read(SettingsShape, settingsText ?? "")
+          if ("refused" in settings) return end(new Map<string, string>())
+          return decide(git.textAt(folder, commit, settings.value.definition), (definition) => {
+            const verdict = well_formed(graphText ?? "", registryText ?? "", placesNamedIn(definition ?? ""))
+            if ("no" in verdict) return end(new Map<string, string>())
+            const graph = verdict.yes
+            const before = new Map(nodesOf(graph.graph, graph.registry).map((n) => [n.name, n]))
+            const kept = nodes(ws).filter((n) => samePlace(n, before.get(n.name)))
+            return decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(folder, written), (id) => end([key, id] as const))),
+              (ids) => end(new Map([...assetIdentities(kept, tree), ...ids])))
+          })
         })
       return decide(place === undefined ? end(undefined) : git.textAt(folder, commit, place), (written) =>
         decide(written === undefined ? end(undefined) : ticketIdentities(folder, written), (ids) =>
-          decide(declared, (declarations) =>
+          decide(recorded, (assets) =>
             end(new Map([
-              ...nodes(ws).flatMap((node) => {
-                const id = identity(node, tree)
-                return id === undefined ? [] : [[node.name, id] as const]
-              }),
-              ...[...declarations].filter(([key]) => key.startsWith(declaration(""))),
+              ...assets,
               ...(ids === undefined ? [] : [[TICKET, ids.whole] as const, [ASKED, ids.asked] as const])
             ])))))
     })
@@ -222,7 +231,7 @@ const givenOf = (l: Extract<TicketLine, { line: "resolved" }>, on: OnCommit, tic
  * first vector's name, of the branch's ticket alone (REQ-ALG-004, D200, D203).
  * Done tickets are read only until every name is found.
  */
-const resolutionsOf = (ws: Workspace, here: Here, lines: readonly TicketLine[]): Flow<ReadonlyMap<string, Recorded>, Fault> =>
+const resolutionsOf = (ws: Workspace, here: Here, lines: readonly TicketLine[]): Flow<{ readonly records: ReadonlyMap<string, Recorded>; readonly refused: ReadonlyMap<string, Refused> }, Fault> =>
   using(Files, (files) => {
     const first = ws.graph.graph.vectors.find((v) => v.first === true)
     const wanted = [...nodes(ws).flatMap((n) => (n.accepted ?? []).map((k) => [n.name, k === "evaluation" ? "evaluation" : "user"] as const)), ...(first === undefined ? [] : [[first.name, "user"] as const])]
@@ -253,11 +262,21 @@ const resolutionsOf = (ws: Workspace, here: Here, lines: readonly TicketLine[]):
           return on === undefined || moved.has(`${f.l.at} ${f.l.commit}`) ? [] : [{ at: f.l.at, by: f.l.by, g: givenOf(f.l, on, f.ticket, f.path) }]
         })
         const of = (at: string, by: "evaluation" | "user"): Given | undefined => given.find((x) => x.at === at && x.by === by)?.g
-        return end(new Map(given.map(({ at }): readonly [string, Recorded] => {
-          const verdict = of(at, "evaluation")
-          const answer = of(at, "user")
-          return [at, { ...(verdict === undefined ? {} : { verdict }), ...(answer === undefined ? {} : { answer }) }]
-        })))
+        // At each node, the last resolution of the branch's own ticket, of either kind, where it is a no (REQ-FLOW-005 step 1, D263).
+        const ownLast = new Map(lines.flatMap((l) => (l.line === "resolved" && l.at !== first?.name ? [[l.at, l] as const] : [])))
+        const refused = new Map([...ownLast].flatMap(([at, l]): readonly (readonly [string, Refused])[] => {
+          const on = onOf.get(`${l.commit} ${here.name ?? ""}`)
+          if (l.says !== "no" || on === undefined || here.name === undefined || here.ticket === undefined) return []
+          return [[at, { ...givenOf(l, on, here.name, here.ticket), by: l.by, ...(l.findings === undefined ? {} : { findings: l.findings }) }]]
+        }))
+        return end({
+          records: new Map(given.map(({ at }): readonly [string, Recorded] => {
+            const verdict = of(at, "evaluation")
+            const answer = of(at, "user")
+            return [at, { ...(verdict === undefined ? {} : { verdict }), ...(answer === undefined ? {} : { answer }) }]
+          })),
+          refused
+        })
       })
     }))
   })
@@ -299,8 +318,12 @@ const boundNow = (ws: Workspace, here: Here, lines: readonly TicketLine[], whole
 /** What a command check's key leaves aside (CALCULUS L2): what the framework and an evaluating session write between readings, and the branch's ticket, whose framework part the framework adds to (D202). */
 const asideOf = (ws: Workspace, here: Here): readonly string[] => [...apart(ws.graph, frameworkPlaces(ws)), ...(here.ticket === undefined ? [] : [here.ticket])]
 
-/** The reading of the folder, `snapshot` of CALCULUS section 5; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done where `counts` says (L3). */
-export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snapshot, Fault> =>
+/**
+ * The reading of the folder, `snapshot` of CALCULUS section 5; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done where `counts` says (L3).
+ * With `opening`, it is the step's first reading: for a vector of the ticket's confirmed term it holds main's content where the ticket's branch and main last
+ * met (`base`), which the rule of what the step does first reads (REQ-FLOW-005 step 1, D263).
+ */
+export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: true): Flow<Snapshot, Fault> =>
   using(Files, (files) =>
     using(Checks, (checks) =>
       using(Git, (git) =>
@@ -312,9 +335,24 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
           const first = ws.graph.graph.vectors.find((v) => v.first === true)
           const ticket = ticketOf(ws, here, now, fields, lines)
           const bare: Snapshot = { identities, ticket, vectors: new Map() }
-          return decide(resolutionsOf(ws, here, lines), (recordsRead): Flow<Snapshot, Fault> => {
-            const records = new Map([...recordsRead].filter(([name]) => ticket !== "simplest" || name !== first?.name))
-            const accepted: Snapshot = { ...bare, records }
+          return decide(resolutionsOf(ws, here, lines), (read): Flow<Snapshot, Fault> => {
+            const all = new Map([...read.records].filter(([name]) => ticket !== "simplest" || name !== first?.name))
+            // At a node a vector of the ticket's confirmed term writes, a resolution is read from the branch's ticket alone: one of a done ticket closes none of them (REQ-ALG-004, D263).
+            const term = termWrites(ws.graph, { ...bare, records: all })
+            const own = (g: Given | undefined): Given | undefined => (g === undefined || g.ticket === here.name ? g : undefined)
+            const records = term.size === 0 ? all : new Map([...all].flatMap(([name, r]): readonly (readonly [string, Recorded])[] => {
+              if (!term.has(name)) return [[name, r]]
+              const verdict = own(r.verdict)
+              const answer = own(r.answer)
+              return verdict === undefined && answer === undefined ? [] : [[name, { ...(verdict === undefined ? {} : { verdict }), ...(answer === undefined ? {} : { answer }) }]]
+            }))
+            const step = vectors(ws).find((v) => v.name === stepping)
+            // Main's content where the ticket's branch and main last met, on a step's first reading on a vector of the confirmed term (D263).
+            const ofTerm = opening === true && step !== undefined && confirmedTerm(ws.graph, { ...bare, records }).has(step.name)
+            const baseOf: Flow<ReadonlyMap<string, string> | undefined, Fault> = !ofTerm ? end(undefined) : decide(git.mergeBase(here.folder, "HEAD", ws.main), (met) =>
+              met === undefined ? end(undefined) : onCommit(ws, here.folder, met, undefined))
+            return decide(baseOf, (base): Flow<Snapshot, Fault> => {
+            const accepted: Snapshot = { ...bare, records, ...(read.refused.size === 0 ? {} : { refused: read.refused }), ...(base === undefined ? {} : { base }) }
             const on = confirmedOn(ws.graph, accepted)
             // Who changed the ticket since the user confirmed it: the session bound to a stretch, as the checklist shows, or else the user (REQ-FLOW-004).
             return decide(on === undefined || here.ticket === undefined ? end(false) : boundNow(ws, here, lines, now.whole), (bound): Flow<Snapshot, Fault> =>
@@ -338,7 +376,6 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
               })
               const top = new Set(ws.graph.graph.vectors)
               const taking = vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)))
-              const step = vectors(ws).find((v) => v.name === stepping)
               const order = checkOrder(ws.graph, taking)
               // The checks of each place in the order of the edges, each where `counts` says on what was read before it (CALCULUS L3).
               type Done = readonly (readonly [string, Ran])[]
@@ -360,5 +397,6 @@ export const gather = (ws: Workspace, here: Here, stepping?: string): Flow<Snaps
                     : { ...read, vectors: new Map([...read.vectors].map(([name, f]) => [name, name === first?.name ? { ...f, composes: composes(ws.graph, fields, read, confirmed) } : f])) })
                 }))
               }))))
+            })
           })
         })))))

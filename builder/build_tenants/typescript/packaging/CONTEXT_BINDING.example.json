@@ -1,0 +1,39 @@
+{
+  "profile": "stdo-builder.context-binding/1",
+  "provider": {
+    "name": "Purpose Context",
+    "command": ["python3", "-B", "stdo-context/scripts/context.py"],
+    "public_manifest_sha256": "c2bd656bed1d279257379f8673bd3c93b8236c510e928f8f50a229ecf09b1e6d",
+    "index_id": "stdo-3.1.0-rc.3-sdlc-workflow-v1"
+  },
+  "contexts": [
+    {
+      "frame": "write-build",
+      "revision": 1,
+      "kind": "work",
+      "bundle": "context-work",
+      "query": "QUERY.json",
+      "assessment": "ASSESSMENT.json",
+      "byte_budget": 131072,
+      "context": "delivery/CONTEXT.json",
+      "markdown": "delivery/CONTEXT.md",
+      "facts": {
+        "action": { "input": "kind of session" },
+        "adopted_defaults": { "holds": true },
+        "sdlc_workflow": { "holds": true },
+        "profile_executive": { "holds": false },
+        "boundary_kind": { "holds": "none" },
+        "finding_present": { "input": "findings kept" },
+        "recurring_failure": { "input": "findings kept" },
+        "repair_planned": { "input": "findings kept" },
+        "review_in_scope": { "holds": false },
+        "reuse_evidence": { "holds": true },
+        "source_changed": { "holds": false },
+        "operative_basis": { "input": "method release" },
+        "target_product": { "input": "product definition" },
+        "task": { "input": "ticket", "was": "<the name of the ticket the assessment admits>" },
+        "grant": { "left": true }
+      }
+    }
+  ]
+}

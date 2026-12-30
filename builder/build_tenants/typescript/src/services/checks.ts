@@ -29,7 +29,7 @@ import { memo } from "../kit/memo.js"
 import { formOf, namesIn, type Form } from "../kit/pattern_search.js"
 import { withPaths } from "../kit/path_in_command.js"
 import { covers } from "../kit/place_containment.js"
-import { supervise } from "../kit/supervised_child.js"
+import { checking } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
 import { covered, type Check } from "../graph/terms.js"
 import { Files } from "./files.js"
@@ -118,7 +118,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
           // A node's name in braces stands for the paths of its asset (REQ-GRAPH-003).
           const argv = withPaths(run.argv, site.places)
           const [command = "", ...args] = argv
-          return supervise({ command, args, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(
+          return checking({ command, args, cwd: site.folder, deadline: site.minutes * 60_000, merged: true },
+            (result) => Effect.succeed(result)).pipe(
             Effect.provideContext(context),
             Effect.map((o): Ran => {
               if (o.outcome === "returned") {
@@ -135,6 +136,10 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const written = site.ticket === undefined ? "" : yield* files.read(`${site.folder}/${site.ticket}`)
             if (written === undefined) return { result: "cannot", found: `no ticket at ${site.ticket}` } satisfies Ran
             const value = fieldsOf(written).get(run.field)
+            if (run.plain_text) {
+              const plain = value !== undefined && /[\p{L}\p{N}\p{P}\p{S}]/u.test(value) && !/[\p{Cc}\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(value)
+              return { result: plain ? "yes" : "no", found: plain ? `${run.field} has plain text` : `give ${run.field} as one nonblank line of plain text without control characters` } satisfies Ran
+            }
             const holds = run.is !== undefined ? value === run.is : run.is_not !== undefined ? value !== run.is_not : value !== undefined
             return { result: holds ? "yes" : "no", found: `the ticket's ${run.field} is ${value ?? "not given"}` } satisfies Ran
           })
@@ -188,7 +193,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const keyOf = (check: Check, site: Site): readonly string[] => {
       const run = check.run
       const read = (paths: readonly string[]) => paths.flatMap((p) => [p, site.tree.identities.get(p) ?? ""])
-      if (run.kind === "ticket_field") return [run.kind, run.field, run.is ?? "", run.is_not ?? "", ...read(site.ticket === undefined ? [] : [site.ticket])]
+      if (run.kind === "ticket_field") return [run.kind, run.field, run.plain_text ? "plain" : run.is !== undefined ? "is" : run.is_not !== undefined ? "is_not" : "present", run.is ?? "", run.is_not ?? "", ...read(site.ticket === undefined ? [] : [site.ticket])]
       if (run.kind === "traced") return [run.kind, run.pattern, run.deferred, ...(run.others ?? []), ...read(site.places.get(run.from) ?? []), "", ...read(site.places.get(run.into) ?? [])]
       // A command may read any file of the folder: all of it but what lies apart, or all of it where it names a place apart.
       const argv = run.kind === "command" ? withPaths(run.argv, site.places) : []

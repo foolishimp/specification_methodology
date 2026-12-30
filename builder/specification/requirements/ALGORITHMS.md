@@ -44,6 +44,11 @@ Acceptance:
 From: product definition, the term "Content identity"; intent, guard rail 5;
 the user, in ticket 261123-001543-eae1.
 
+**Proposed under T-053 C1, B-004 F2 (REQ-ALG-001-A3).** If a place
+is, crosses or contains a symbolic link visible to Git, name the link
+and refuse the reading before dispatch, verdict reuse or an answer.
+Keep unrelated links outside this test.
+
 ### REQ-ALG-002 `well_formed : {graph, registry} → yes, or the reasons`
 
 Yes when all of these hold: every node a node depends on is declared, and no
@@ -96,16 +101,26 @@ resolution of each kind at a node is read from the branch's ticket; where it
 holds none of that kind there, from the done ticket merged last that holds
 one.
 
+Every vector of a ticket's confirmed term rests on the ticket. At a node such
+a vector writes, the last resolution of each kind is read from the branch's
+ticket alone: such a vector is closed for the ticket only where, at each node
+it writes, the resolutions that accept the node were given under this ticket
+and stand for the content as it is. A resolution of a done ticket closes none
+of them, so every step of the confirmed term is made. A node the term's
+vectors only rest on is accepted as now, by whichever ticket's resolution
+stands. Under a term that is not a confirmed one, as for the simplest ticket,
+resolutions are read as above.
+
 Laws:
 
 - No session's own report is a check.
 - A check may read a resolution of an evaluation, or of the user. Each stands
   only for the content identities it was given on, which git gives under the
   commit it names: those of the node it is recorded at, of what that node
-  declares (REQ-GRAPH-003) and of the nodes it depends on and, at the node a
-  ticket enters at, of the branch's ticket without its term and without the
-  framework's part, so neither a new term nor a line the framework adds
-  reopens it. The user's confirmation of the induction stands for the ticket
+  declares (REQ-GRAPH-003) and of the nodes it depends on and, at each node a
+  vector of the ticket's confirmed term writes, of the branch's ticket
+  without its term and without the framework's part, so neither a new term
+  nor a line the framework adds reopens it. The user's confirmation of the induction stands for the ticket
   without the framework's part, and for what the first vector declares of it.
   On changed content, or where git does not hold the commit, it counts as
   absent. A resolution of the user also counts as absent where main, taken
@@ -115,7 +130,9 @@ Laws:
 - A check gives the same result on the same content. Its result may be used
   again for exactly the content it reads, and for no other.
 - Who or what wrote an asset makes no difference: a resolution at a node
-  accepts it, whichever vector or ticket wrote it.
+  accepts it, whichever vector or ticket wrote it. Which ticket holds the
+  resolution makes a difference only at a node a vector of the confirmed term
+  writes (above).
 - A node's checks are run only where their answer can change what the
   framework does next: where the node is there, its records stand or the step
   is on a vector that writes it, and every node it depends on is accepted or
@@ -140,23 +157,26 @@ Acceptance:
   changes a file of that node, and a session writes the file back as it was
   at the yes: the yes counts as absent. Where main changed no file of the
   node, the yes stands.
+- On a built product, under a ticket whose term is the design and then the
+  code, the code is not accepted, and the ticket is not merged, unless a
+  resolution under this ticket accepts the code, though a done ticket's
+  resolution was given on the code as it is. The requirements, which the term
+  only rests on, are accepted by the done ticket's.
 
 From: product definition, the terms "Check", "Evaluation" and "Ticket", and
 "The framework's own work for a step is small and does not grow with the
-history of the work"; intent, guard rail 3; the user, in ticket
-261124-091541-a64b.
+history of the work"; intent, guard rail 3; the user, in tickets
+261124-091541-a64b and 261128-192335-897c.
+
+**Proposed under T-053 C1, B-004 F1 (REQ-ALG-004-A9).** A resolution
+depends on the places selected at that time. Recheck consumers when a
+binding moves or expands, including a change to an existing file with
+the same contents. Retain independent resolutions.
 
 ### REQ-ALG-005 `open : {vector, workspace} → yes or no`
 
 A vector is open when `passes` does not say yes for it on the workspace as it
 is now. Otherwise it is closed.
-
-`changed` is the set of nodes the vector rests on, with the branch's ticket
-without its term and without the framework's part at the node the ticket
-enters at, whose content identity differs from the one under the commit of
-the last resolution of the vector's evaluation at a node it is recorded at,
-or of the user's where the vector declares no evaluation. Where it has
-neither yet, `changed` is empty.
 
 Laws:
 
@@ -176,7 +196,7 @@ Acceptance:
 
 From: product definition, "A vector is closed when the checks of the assets it
 writes pass against the workspace as it is now" and "Change"; intent, guard
-rail 3; the user, in ticket 261124-091541-a64b.
+rail 3; the user, in tickets 261124-091541-a64b and 261128-192335-897c.
 
 ### REQ-ALG-006 `next : {graph, workspace} → one vector, or none`
 
@@ -211,7 +231,7 @@ Acceptance:
 From: intent, guard rail 1 and outcome 2; intent, model, "The graph fixes where
 the agent can be in the work and where it can go next."
 
-### REQ-ALG-007 `brief : {vector, kind of session, workspace, method release} → references`
+### REQ-ALG-007 `brief : {vector, kind of session, workspace, method release, context} → references`
 
 What a session is given for a step: the activation packet of the reference
 frame the vector declares for that kind of session (REQ-GRAPH-002). It holds
@@ -247,7 +267,15 @@ to do its work. It holds:
   the frame names, the file and the section of the release that state it.
   Where the frame names terms and the release is not found on this machine,
   the brief says so, names it by its identity alone, and says that the session
-  judges by the brief alone.
+  judges by the brief alone. Where the settings record a context binding
+  (REQ-FLOW-002) that names a context for the session's frame, by the frame's
+  name and revision and the kind of session, the brief names that context:
+  the place and content identity of its prepared result, its query by name
+  and exact identity, and the provider and its index by identity. It is
+  given by reference, as the
+  method release is, and is no proof and no evidence. Where no binding is
+  recorded, or it names no context for the frame, the brief says nothing of a
+  context.
 - **The attention surface.** What the graph declares must be true of the
   asset, and the asset as it stands: for each node the session writes or
   judges, whether it is there; what the last resolutions at it of the
@@ -262,7 +290,9 @@ to do its work. It holds:
   it is judged as the ticket's work. Where the user's change by hand was
   committed on the ticket's branch (REQ-FLOW-003, step 1), it also names
   each commit that holds one, and says that the lines it changed are the
-  user's and not the ticket's work. The work is the gap between the asset
+  user's and not the ticket's work. Where the working session of the step
+  left the nodes it judges as they were (REQ-FLOW-005, step 3), it says so.
+  The work is the gap between the asset
   as it stands and what is required of it, against what it rests on as it now
   is: with nothing there, all of it; after a no, what was found; after a change
   to what an accepted asset rests on, what the change requires, which may be
@@ -273,7 +303,73 @@ to do its work. It holds:
   that the term written is the confirmed one with that entry alone replaced,
   and the commit that holds the ticket as the user confirmed it. For an asset that collided (REQ-ALG-013): the commit that holds main's
   content of it, the commit that holds the branch's, and the tickets on each
-  side.
+  side. Where the step's own inputs make it known, the place where the
+  session's work starts: a file or test the workspace holds now, by its path,
+  that the session may open, in the asset it writes or judges or in an asset
+  it rests on, and for an evaluating session in its evidence alone. It is
+  each such path the ticket names or, for a working session, the last
+  findings name; each such path the command line of a `command` check the
+  brief gives names as an argument; where the asset the session writes or
+  judges is a single file, that file; and the line that a requirement name
+  the ticket gives, matching the pattern of a `traced` check the brief gives,
+  locates in one of those assets. A requirement name finds a place; none is
+  needed for one. Where none of these gives one, the brief names the asset by
+  its place, says that the file where the work starts is not known from the
+  step's inputs, and names no file of the asset in its stead. A path so named
+  that the workspace does not hold now, and a requirement name that none of
+  those assets states, is each a gap of its own, named as not found; the
+  brief's other parts are as they would be.
+  For a context the subject and the basis name, or would name but for a gap,
+  two sets of checks, each with its result. Those the provider's public check
+  made of it for this brief, which the provider attests: the method release
+  against the one the definition file selects, the provider and its index,
+  the corpus as it is now, the purpose, the query, the bytes, and the
+  assessment accepted for that exact query. Those the framework makes
+  itself, which the provider need not make or name: the product the query
+  names against the definition file's identity, the frame, its revision and
+  the kind of session the binding names the context for against the
+  session's, the binding against the identity the settings record,
+  whether the context's place and the place where the work starts lie where
+  the session may read, and each fact the query decides on against the value
+  this session's own inputs give it. For each such fact, the task and the
+  grant the query states among them, the binding names the input of the step
+  it stands for: the method release and the product the definition file
+  selects, the ticket, the frame and its revision, the kind of session,
+  whether the user decides on the asset, the last resolution at the node and
+  the commit it names, whether the findings of a no are kept, or whether the
+  asset is there and what it rests on changed since it was accepted; or a
+  value the binding states as holding for every session it names the context
+  for. The framework compares those inputs' values and identities and reads
+  no words of the query. A fact the binding
+  names no input for is unresolved. A grant the binding names as left to each
+  session binds no input, and the session's own grant may then differ. The
+  session's authority is the brief's alone, whatever task or authority the
+  query states, so one context serves sessions with different authorities
+  where its query binds none of them; where the query binds a task or a grant,
+  a session whose input for it differs faces another question, though the
+  corpus and the index still serve it. Its standing is in two parts: whether
+  its bytes are verified, and whether an assessment accepted for that exact query supports
+  its answer, with the question that assessment covers. A digest that matches
+  verifies the bytes and no more. Where every check holds and such an
+  assessment supports the answer, the brief names the context as reused, and
+  its answer stands for that question and no other. The brief names, by the
+  place of the provider's result, the gaps that result lists; what lies
+  outside the covered question falls to its owner, which the session finds
+  among those the brief names by place: the
+  method's law to the sections of the method release the subject and the
+  basis name; the product's, and any other law the definition file adopts, to
+  the authorities and the local constitution the definition file names and
+  the assets the session rests on; the context's own standing to the
+  provider's public check; and a fact to the workspace as it is now. Where
+  the provider is not on this machine, the binding has changed, a check of
+  either set fails, no assessment is accepted for the query, or a fact the
+  query decides on is unresolved or differs from this session's input for it,
+  the context carries no coverage, whatever the standing of its bytes: the
+  brief names that gap, with each fact unresolved or different and its value
+  in the query and in the session's inputs, and the owner of what the
+  context would have covered, says that no earlier answer of the context stands for the work, and is otherwise
+  as with no binding. A change of the workspace that changes no input the
+  checks bind leaves the standing as it was.
 - **The checks, each in its exact form:** those of the assets the vector
   writes, and those of other assets that run or read them. For `command`, the
   command line as it is run, and the folder it is run in. For
@@ -301,6 +397,7 @@ to do its work. It holds:
   lies inside a larger git repository, that the files outside the folder are
   the user's and no part of the step, and that a git command given without a
   path acts on the whole repository. Whether the user decides on the asset.
+  A context, whatever it says, adds nothing to what the session may write.
 - **The exclusions.** The session reads nothing of the framework: its
   installation, the graph, the registry, the settings and the event log. Of
   the method it reads only the sections the brief names; where the brief
@@ -308,6 +405,10 @@ to do its work. It holds:
   session, the evidence is the assets its vector names and the assets they
   were made from; what a working session printed, the working packets and
   what the checks found are named, by their places, as not to be read.
+  A session may read the context its brief names, and of the method still
+  only the sections the brief names. An evaluating session is given only a
+  context the binding names for its own frame; one the binding names for a
+  working session is never given to it, and is no evidence.
 - **The stop conditions.** The attempts and the time the graph allows, and
   the limits the settings set on a run. A working session whose work needs a
   change it may not make says in what it prints what change and why, and
@@ -325,6 +426,12 @@ Laws:
 - A brief says nothing on how the session is to do its work.
 - Its size is bounded (REQ-PARAM-001), whatever the size of the assets, the
   length of the ticket or of the event log, or the number of earlier steps.
+- The framework makes, changes and assesses no context. It gives the
+  provider's public select, consume and check results, and judges no coverage
+  of its own: its own checks compare identities, places and the values of
+  the step's inputs the binding names. A brief holds no
+  line of a context, of the provider's catalog or of the method; and nothing of a context, its checks or a measure of a
+  session's work is recorded in the event log or the ticket.
 
 Acceptance:
 
@@ -376,18 +483,93 @@ Acceptance:
 - Every evaluating brief names as its evidence the assets its vector names
   and those they were made from, and names what a working session printed,
   the working packets and what the checks found, each by its place, as not
-  to be read.
+  to be read. The place where its work starts, where one is named, lies in
+  that evidence.
 - Every brief says what its session may write, and that anything else that
   differs when the session is over is named to the user before anything of
   the step is judged or committed.
 - Inside a larger repository, a working brief and an evaluating brief each
   hold the sentence on the larger repository that the authority and the
   territory give. At the top of a repository, neither holds it.
+- In a disposable installed product, with a real provider of the context
+  supplied separately on the machine and a binding whose context an
+  independent assessment supports for its query, two working sessions on
+  different subjects, each new and started as a process of its own, are each
+  given the context as reused, and each its own subject, authority and the
+  place where its work starts. The second brief names the prepared result the
+  first was given, by the same place and content identity, and names just the
+  checks made again for it; the trace kept with the measure below shows the
+  context prepared once, before the first, and only those checks made for the
+  second. Two briefs that give equal results are no evidence of reuse. The
+  brief each received and the place each first opens are inspected. The
+  evaluating session that follows is given only the context the binding names
+  for its frame, or none, and its evidence as above.
+- The product's full check runs the cases of the acceptance above with the
+  real provider on a clean copy of the product's source with the project's
+  normal prerequisites. The provider and the other inputs those cases need are
+  held with the tests or fetched by the check, not by the product, each pinned
+  by its identity and verified before it is used. The check's result counts
+  those cases apart, and it fails where a group of them is skipped or not
+  found. An input the person running the check names explicitly is used where
+  it is valid; where it is missing or not valid, the check stops with a
+  diagnostic that names that input and how to supply it, and no default input
+  stands in for it.
+- With an answer supported for its question and a material question it does
+  not cover, the brief names the answer as standing for that question alone,
+  and the owners of what lies outside it, each by place.
+- With the method release, the query or the assessment's standing each
+  changed in turn, the next brief names the gap and the owner of what the
+  context covered, and names no earlier answer of the context as standing.
+  A context whose bytes are verified and for whose query no assessment is
+  accepted is named as verified bytes with an unassessed answer.
+- With the query naming another product, or the binding naming the context
+  for another frame or kind of session, the framework's own check fails and
+  the brief names that gap, though the provider's public check holds and
+  names no product, frame or kind of session of its own.
+- On a product set up with no binding, no brief says anything of a context,
+  and scenario S1 ends as it should.
+- With a binding, every brief of scenario S1 is within the size REQ-PARAM-001
+  gives.
+- On a built product, under a ticket whose words name no requirement and no
+  path and ask for an option on the existing command and for its existing
+  tests to cover it, where the command line of the tests' check names the
+  test file it runs, the working brief for the build names that test file by
+  its path as where the work starts. Under the same ticket with no such check,
+  the brief names the asset by its place, says that the file where the work
+  starts is not known, and names no file of the asset.
+- With the provider's delivery and its assessment as stored, each digest
+  matching, the provider's public check holding, and the product, the frame,
+  its revision, the kind of session and the binding as they were, a working
+  session after a no whose findings are kept, where the binding names the
+  query's fact on findings as standing for whether they are kept and the
+  query was prepared with none, is given the context as verified bytes whose
+  answer does not stand for its work. The brief names that fact, its value in
+  the query and in the session's inputs, and the owner of what the context
+  would have covered. The same context, given to a session whose write grant
+  alone differs and whose query's grant the binding names as left to each
+  session, is given as reused.
+- Where a path the ticket names is not in the workspace now, or a requirement
+  name it gives is stated in none of the assets the session writes, judges or
+  rests on, the brief names it as not found, and its other parts are as they
+  would be.
+- Qualification of a context measures, from a session's start to its first
+  successful read or test that is specific to its work, the time and the
+  input tokens the agent reports, with the brief of the previous release, the
+  baseline the design names, and with
+  the brief with the context, on the same task, model, effort, tools and
+  cache conditions; new, cache-write and cache-read input apart where the
+  agent reports them, and each measure it does not report named as
+  unavailable; cold and warm apart, each with its number of samples; and the
+  preparation of the context apart from the work of each brief. That measure
+  is kept in the workspace, outside the event log, the ticket and the
+  product's records. The size of the method's own bootstrap is not a measure
+  of it.
 
 From: product definition, "Change" and the term "Ticket"; intent, guard rails
-5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
+4, 5 and 7; the method's REFERENCE_FRAME standard, section 11; the user, in
 tickets 261123-100659-a0d5, 261124-001024-40f8, 261124-091541-a64b,
-261124-220448-c7ab and 261125-043021-2fed.
+261124-220448-c7ab, 261125-043021-2fed, 261126-142522-5e02,
+261128-192030-d29f and 261128-192335-897c.
 
 ### REQ-ALG-008 `trespass : {what the step writes, the identities taken at the session's start, the workspace as it is, main} → files, each added, changed or removed, those changed on main apart, and whether the identities were missing`
 
@@ -395,7 +577,11 @@ What a step writes is what its session's packet names it may write
 (REQ-ALG-007): for a working session, the assets of its vector and the
 workspace's own `.gitignore`, and for the first vector's session the part of
 the branch's ticket that session writes; for an evaluating session, its
-findings and its verdict, and nothing else.
+findings and its verdict, and nothing else. That is what the comparison
+counts as the step's own. The result of an evaluating session's step holds
+more: with its findings and its verdict, what is not committed of what the
+working session of that vector writes, and each file the user said yes to
+(REQ-FLOW-003, step 1).
 
 When a session starts, the framework takes the content identity of every file
 of the workspace that git does not ignore, as the workspace's folder holds
@@ -419,11 +605,13 @@ whatever the file: the step's own work, committed on main, is returned too.
 
 The framework keeps the identities taken at a session's start, with the name
 of the commit the folder was on then and the name of the commit main was on
-then, as the record of that start among its own files, in git's own
-directory for the workspace's folder (REQ-FLOW-001),
+then, as the record of that start for the session's ticket, among its own
+files, in git's own directory for the workspace's folder (REQ-FLOW-001),
 as identities and never as content, from the session's
 start until the result of its step is committed (REQ-FLOW-003, step 1, and
-REQ-FLOW-005, step 7), or the next session of that step takes its own. Where
+REQ-FLOW-005, step 7), wherever main then holds the ticket's file and
+whatever answer the user gives meanwhile (REQ-FLOW-006), or the next
+session of that step takes its own. Where
 they are missing, cannot be read, name a step the graph does not hold or name
 what git no longer holds, the identities of the commit the session started
 from stand in their place, with nothing counted as what the step writes, and
@@ -526,8 +714,15 @@ Acceptance:
 
 From: product definition, "neither writes the other's"; intent, guard rails
 1, 2, 3, 5 and 7 and outcome 2; the user, in tickets 261124-001024-40f8,
-261124-091541-a64b, 261124-190535-753f, 261125-014851-46cb and
-261125-083337-0fdf.
+261124-091541-a64b, 261124-190535-753f, 261125-014851-46cb,
+261125-083337-0fdf, 261125-212850-f248 and 261126-061423-47c0.
+
+**Proposed under T-053 C1, B-010 F1.** When a run receives an interrupt,
+terminate or hang-up signal during a declared command check, finish
+stopping that process group before exiting with the first signal's code.
+Start no further check or step. This covers children remaining in the
+check's group. It does not claim control of an escaped group or survival
+of an uncatchable kill.
 
 ### REQ-ALG-009 `progress : {what the checks found after the last working session of the attempt, what they find after this one} → yes or no`
 
@@ -542,20 +737,24 @@ Acceptance:
 From: product definition, the term "Step"; intent, guard rail 1; the user, in
 ticket 261123-100659-a0d5.
 
-### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
+### REQ-ALG-010 `take_up : {board, tickets a run holds, the ticket whose ruling is owed, the ticket the user names, graph, main} → a ticket, the simplest ticket, or none`
 
 The board is the three ticket lanes as main has them (REQ-FLOW-001):
 backlog, active and done. In order:
 
-1. an active ticket that no run holds, the first by name;
-2. where fewer tickets are active than the limit the user set
+1. the ticket whose ruling on what changed is owed (REQ-FLOW-001), where no
+   run holds it, whatever its lane on main, or where main holds it no
+   longer;
+2. an active ticket that no run holds, the first by name;
+3. where fewer tickets are active than the limit the user set
    (REQ-PARAM-001), the first ticket in the backlog by name;
-3. where no ticket is active and `done` says no on main, the simplest ticket:
+4. where no ticket is active and `done` says no on main, the simplest ticket:
    build the workspace to the specification as it stands;
-4. none.
+5. none.
 
-Where the user names a ticket, it is that ticket under the same conditions, or
-none.
+A ticket whose ruling is owed counts among the active tickets, wherever main
+holds its file. Where the user names a ticket, it is that ticket under the
+same conditions, or none.
 
 Laws:
 
@@ -570,9 +769,13 @@ Acceptance:
 - Inside a larger repository, no ticket waits and `done` says yes on main. A
   file outside the workspace's folder is changed and committed on main:
   `take_up` gives none.
+- The ruling on what changed is owed on a ticket whose file lies in the
+  backlog on main, after another ticket there by name: `take_up` gives the
+  ticket whose ruling is owed, and none where the user names the other. The
+  same where main holds its file no longer.
 
 From: product definition, "Ask" and the term "Ticket"; the user, in tickets
-261123-001543-eae1 and 261124-091541-a64b.
+261123-001543-eae1, 261124-091541-a64b and 261125-212850-f248.
 
 ### REQ-ALG-011 `done : {graph, workspace} → yes, or the vectors and checks that say no`
 
@@ -592,14 +795,23 @@ From: intent, guard rail 3 and outcome 3.
 
 ### REQ-ALG-012 `stands : {graph, board, workspace, event log} → where the work stands`
 
+**Proposed under T-053 C1/C2, B-011 F2 and B-023 F6.** In a fresh
+clone use the local branch when present and its existing remote-tracking
+reference otherwise. Show the same pending question from either checkout
+without running the ticket, fetching or creating any branch. If the branch
+the ticket left cannot be found, identify it and explain recovery.
+
 In the graph's own names:
 
 - For each ticket on the board, its lane, and for an active one what it waits
   on, the first of these that holds: the user's ruling on what changed while
   a session worked, with the question again (REQ-FLOW-006); the user's
   answer, and to what; to be
-  inducted; held up, with the vector, the checks that said no and where what
-  they found is kept; in build, with the vector of the last step; to be
+  inducted; held up, with the vector, the checks that said no, where any
+  did, and where what they found is kept, or, where the last working session
+  left what was refused as it was (REQ-FLOW-005, step 3), that it did, where
+  the findings or the user's reason and what the session printed are kept;
+  in build, with the vector of the last step; to be
   merged. The first is read, where no run holds the ticket, from the
   identities kept from the session's start and the workspace and main as
   they are (REQ-ALG-008), with the files changed on main named apart. The
@@ -609,7 +821,14 @@ In the graph's own names:
   rest are read from the event log: how the last run on the ticket ended, and
   its last step. It says which it read each from, with when that was written,
   and that a run reads the workspace again.
-- A ticket that has a branch and is not on the board: withdrawn.
+- A ticket whose ruling on what changed is owed (REQ-FLOW-001) and whose file
+  does not lie in main's active lane: that it waits on that ruling, with the
+  question again, as an active one does; that its file was moved on main,
+  and to which lane, or removed there; and the branch it left, named as the
+  branch it left, apart from the ticket's own. Once the ruling is settled, it
+  is given as any other ticket.
+- A ticket that has a branch, is not on the board and whose ruling is not
+  owed: withdrawn.
 - While a ticket is active and the folder is not on its branch: that the
   folder is on another branch, naming both, and that a run and an answer are
   refused until the folder is put back on the ticket's branch (REQ-FLOW-001).
@@ -668,11 +887,17 @@ Acceptance:
 - A ticket is active and the folder is on another branch: it answers, names
   both branches, and says that a run and an answer are refused until the
   folder is put back.
+- A ruling on what changed is awaited on a ticket whose file the user
+  removed on main: it gives that the ticket waits on that ruling, with the
+  question, says that the ticket's file was removed on main, and names the
+  branch the ticket left as that branch and not the ticket's own. The same
+  where the user moved the file to the backlog, naming the backlog.
 
 From: product definition, "Show" and "What happened is recovered from these
 three"; intent, outcome 5; the user, in tickets 261122-232152-1198,
 261123-001543-eae1, 261123-021212-4e94, 261124-001024-40f8,
-261124-091541-a64b and 261125-083337-0fdf.
+261124-091541-a64b, 261125-083337-0fdf, 261125-212850-f248 and
+261128-192335-897c.
 
 ### REQ-ALG-013 `collides : {branch, main, graph} → assets`
 
@@ -691,3 +916,16 @@ Acceptance:
 - Two tickets that each changed the code: the code.
 
 From: product definition, "Several tickets may be active at once".
+
+### REQ-ALG-014 Reviewed references on the board
+
+**Proposed under T-053 C1/C2.** Reuse the recorded reference from the
+December Builder for [governed intake](FLOWS.md#req-flow-004-a-ticket).
+Given a command ticket with a recorded review, recover its exact manifest
+reference from the ticket name in every lane, independently of the
+current selection and the local event log. A reference reports no
+verification or authority. A malformed marker cannot select a review.
+
+Check a fresh reading after restart, changed inputs, a different selected
+review, missing evidence and a handwritten marker. Preserve ordinary
+tickets and their current names.

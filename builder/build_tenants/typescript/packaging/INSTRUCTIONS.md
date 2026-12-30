@@ -66,6 +66,52 @@ method release, and writes:
 - a block of the product's commands in `AGENTS.md` and `CLAUDE.md`, so that an
   agent started in the folder can run them for you.
 
+### With a prepared context
+
+```
+stdo-builder setup <workspace> --name "<a name for the product>" --context <binding>
+```
+
+A context binding names governing context prepared and assessed apart, for
+the sessions of some frames. It is read by the Purpose Context provider, whose
+`stdo-context` program is supplied apart from STDO Builder: STDO Builder
+neither installs nor fetches it. The binding names that provider by the
+command that runs it and the pin of its public manifest, and, for each frame
+by its name, the revision and the kind of session (`work` or `evaluation`) the
+context is for, the provider's bound folder, the query, the assessment
+accepted for that query, the prepared result, and for each fact of the query
+the input of the step it stands for, a value that holds for every session, or
+`{"left": true}` for a grant left to each session. Its places are read from
+the binding's own folder. The release holds an example,
+`CONTEXT_BINDING.example.json`; copy it beside the context you prepared with
+the provider's `bind` and `consume`, and change what differs.
+
+Bind each fact to what the assessment actually covers. Where the query is
+about one ticket, as the example's is, bind `task` to the input `ticket`, with
+`was` naming the ticket the assessment admits: a session under any other
+ticket is then given no coverage. A fact stated with `holds` must hold for
+every session the entry names; a live fact, such as the findings or the
+ticket, is bound to its input. A grant left to each session lets sessions with
+different write grants reuse the same context.
+
+The settings record the binding's place and the sha256 of its content. Set-up
+says whether the provider is on this machine. For each session whose frame the
+binding names, the run has the provider's public `select` and `check` made
+again, and the packet names the context by its place and identity, with its
+standing: reused, where every check holds and an accepted assessment supports
+its answer; otherwise no coverage, naming the gap and the owners of what it
+would have covered. A context adds nothing to what a session may write, and an
+evaluating session is given only one bound for its own frame and kind of
+session, and only where it is reused. A binding whose content differs from
+what the settings record is used for nothing, its provider's command among it,
+until it is recorded again. With no binding, or none for a frame, a run goes on
+by the method's own sections, as before.
+
+A binding prepared after set-up, for a ticket that exists only then, is
+recorded by hand: in `.stdo-builder/settings.json`, `"context": {"place":
+"<the binding's absolute path>", "identity": "<the sha256 of its content>"}`.
+Remove `context` to stop using it. The run reads the settings as they stand.
+
 ### Inside a larger git repository
 
 Where the folder lies below the top of a larger git repository, set-up says so
@@ -150,13 +196,31 @@ A run works on one ticket and goes on without you until it ends, in one of
 four ways, which it tells you in plain words with what you can do next:
 
 - done: the ticket lies in `.ai-workspace/tickets/completed/` and its branch
-  is merged into the branch it left, which the run names;
+  is merged into the branch it left, which the run names; where the ticket's
+  work changed no asset, the run says so;
 - waiting for your answer, or for your ruling on what changed while a
   session worked;
 - stopped: it names the step and why;
 - refused before any step: it says why, for example that a run is already at
   work, that there is nothing to build, or that another release of STDO
   Builder is recorded as the one that builds the product.
+
+### What a step does first
+
+A step starts with a working session where a gap is known: a node it writes
+is not there; a check of one says no; your last no or an evaluation's, given
+under this ticket, stands on that node as it still is; or the step is one of
+the ticket's confirmed steps and has delivered nothing under the ticket yet,
+so each node it writes is as main held it when the ticket's branch last took
+main in and no yes or no of this ticket was given on it as it is. Otherwise
+the step starts by judging what is there: the checks, then the evaluation
+where none stands for the content as it is, then your question where no
+answer of yours does. Under a ticket, only a yes given under that ticket
+accepts a node its confirmed steps write. Nothing is judged twice. Where a
+working session leaves what it writes as it was: after a no, the run stops,
+says so and names where the no is kept; where nothing had been delivered,
+what is there is judged, and the evaluation or your question says the session
+left it as it was.
 
 Where a session failed in the run, the run names where what it printed is
 kept: a file for each session, under `.stdo-builder/local/printed/`, which
@@ -177,10 +241,15 @@ them. A process that has left its parent, is in no group with a process of
 the session, shows no environment, and works in the workspace's folder is one
 the framework cannot place: a job of your own started there is one. It does
 not end it, and names it by its number,
-when it started and its command. Where such a process is there, or one of the
-session's is still alive after the run has tried to end it, the session is not
-over: the run commits, judges and starts nothing more, names each process,
-exits with 1 and is cut off too. End each process it names, then start a run
+when it started and, when available, its executable path. Builder obtains the path separately
+from the kernel and checks the process number and start before reporting it.
+A failed lookup leaves the number and start alone. The executable path is
+limited to 200 characters. This applies to every process Builder names. It omits arguments, including
+ordinary operands such as `CC=cc`, and mutable process titles. Neither
+provides a verified argument vector for the current executable. Where a process it cannot place is
+there, or one of the session's is still alive after the run has tried to end
+it, the session is not over: the run commits, judges and starts nothing more,
+names each process, exits with 1 and is cut off too. End each process it names, then start a run
 again. Where the run cannot read the process table with `ps` when the session
 would be over, the session is not over either: the run is cut off in the same
 way, says in one sentence that `ps` was not found or could not read the table
@@ -301,10 +370,24 @@ ticket's branch only when a run pulls it again.
 
 What you change by hand in the folder and leave uncommitted, a run commits as
 your change, on the branch the folder is on, when it starts. Where the
-identities from a session's start are kept and its ticket is active, it
-compares first, and commits nothing until you have ruled; then it commits what
-the step writes and the files you said yes to as the step's result, and the
-rest as your change by hand.
+identities from a session's start are kept, wherever main then holds the
+ticket's file, it compares first, and commits nothing until you have ruled;
+then it commits what the step writes and the files you said yes to as the
+step's result, and the rest as your change by hand.
+
+The run names those files first, before anything else it says: the branch
+the commit is on, how many files it holds, and each file by its path in the
+workspace's folder, as added, changed or removed, at most 20 with how many
+there are. Where that commit completes a merge in progress, the words say
+so, and inside a larger repository they name each file outside the folder it
+holds by its path from the repository's top, and say it lies outside the
+folder. Where nothing lies uncommitted, the run says nothing of it. The event
+log's entry for that commit holds how many files it holds, and neither their
+names nor their content. The framework's commits, this one among them, run
+no hook of the repository and are not signed. The first run over a folder
+that was under no git before it was set up commits every file there that git
+does not ignore, a file of secrets such as `.env` among them: name each file
+that is not to be committed in `.gitignore` before that run.
 
 The identities taken at a session's start, with each yes you gave on what
 changed, and the hold a run keeps on a ticket lie in a folder of the
@@ -388,12 +471,16 @@ the files as they were when you gave it; if they change, you are asked again.
 An answer given after the files changed since the question is refused: start a
 run, and you are asked again.
 
+You rule on what changed while a session worked with the same command. Once
+no file differs that you have not said yes to, an answer given again before
+the next run writes nothing, a yes or a no: it says that your ruling is given,
+or that none is owed, and that the run commits the step's result.
+
 ## What the ticket holds
 
 The ticket is the work order. Your words are yours; the induction's session adds
 the triage and the term. As the work goes on, the framework adds lines that
-start `- framework: `: the checklist of where the work of a step began and
-what has been delivered, each yes or no
+start `- framework: `: the checklist of what has been delivered, each yes or no
 of an evaluation or of yours, with your reason, and each ruling, each with the
 commit it was given on. Those lines are the framework's part. It names findings
 and what a session printed by path, and copies none of them. Editing your part
@@ -464,6 +551,11 @@ read as it stands.
   the checks that did not pass and where what they found is kept. Change what
   needs changing, by hand or by editing the ticket to give direction, and
   start a run again. Nothing is undone for you, and nothing is put back.
+- After a no, the step's working session left what was refused as it was:
+  the run says so, names where the evaluation's findings are or that your
+  reason is in the ticket, and where the session printed. No evaluation is
+  made and you are not asked again. Change what needs changing, or edit the
+  ticket to give direction, and start a run again.
 - The folder was found on a branch that is not the ticket's after a session:
   the run names that branch and stops, and nothing of the step is judged or
   committed. A run started while the folder is on such a branch is refused,
@@ -491,17 +583,29 @@ while a session works, or while your ruling on what changed is awaited, is put
 to you first, as any file main gains then; after your yes main is taken in,
 and what this section says of it holds.
 
-Withdraw a ticket or put it back only when no session works on it and no
-ruling on what changed is awaited, and leave the folder on main. Done while a
-session works, the question names the ticket's file as changed on main. At
-either time your answer is refused, since no ticket is active, and so is each
-run until the folder is on the branch you build on. What the session wrote
-lies uncommitted in the folder; `git switch` carries it to main, and the next
-run commits it there as your change by hand, with no question and no word of
-it. Before you switch, set it aside (`git stash -u`) or remove it; where a run
-has committed it, undo that commit on main with `git revert`. Where a session
-moved the ticket's file on main, or moved main back, put main back to the
-commit it was on, as above: the ticket is active again, and the run goes on.
+A ticket withdrawn or put back while a session works on it, or while your
+ruling on what changed is awaited, is still the ticket whose ruling is owed.
+Put the folder back on the ticket's branch after your commit on main, as for
+any change of main. The run asks your ruling, and the question names the
+ticket's file as removed or moved on main; nothing the session wrote is
+committed on any branch before you rule. After your yes, what the step writes
+and the files you said yes to are committed on the ticket's branch as the
+step's result; after a no, put back what is not to stand, and the framework
+puts nothing back. Once the ruling is settled, the run takes nothing of main
+in, judges nothing on the ticket and starts no session on it: it puts the
+folder on main, the branch the ticket left, with nothing uncommitted in it,
+says which ticket was withdrawn or put back and that its branch holds the
+work, and is refused before any step. A withdrawn ticket's work stays on its
+branch, and nothing of it reaches main. A ticket put back waits in the
+backlog; when a run pulls it again, the work goes on from its branch, each
+step as "What a step does first" says. The same holds where a session moves the
+ticket's file on main, or moves main so that the file leaves its active lane;
+after a no, put main back to the commit it was on, and the run goes on. Until
+you rule, `show` gives the ticket as waiting on your ruling, says that its
+file was removed or moved on main, and names main as the branch it left; while
+the folder is on main, a run and an answer are refused, naming the ticket and
+its branch, and nothing is committed. Done while no session works on the
+ticket and no ruling is awaited, nothing is asked: leave the folder on main.
 
 ## The settings
 
@@ -597,9 +701,10 @@ There is one function for each command. Each names the workspace by its path
 or a `file:` URI, and gives a promise of `{ exitCode, words, result }`: the
 exit code the command gives, what it prints, and the same result as data.
 
-- `setup(workspace, { name, release })`: set up a product. `release` is the
+- `setup(workspace, { name, release, context })`: set up a product. `release` is the
   method release, `{ uri, manifest }`; where it is not given, `RELEASE`, also
-  exported, is used.
+  exported, is used. `context` is the path of a context binding, as
+  `--context` gives.
 - `ticket(workspace, words)`: write a ticket in your own words.
 - `run(workspace, { ticket, standIn })`: start a run. `ticket` names the
   ticket to work on; `standIn` is a fixtures folder, as `--stand-in` gives.

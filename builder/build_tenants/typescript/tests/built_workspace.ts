@@ -15,7 +15,7 @@
  * @is REQ-METHOD-006 REQ-ALG-004 REQ-VERIFY-004
  */
 import { ASKED, declaration, TICKET, type BranchTicket, type CheckResult, type Given, type Recorded, type Snapshot, type VectorFacts } from "../src/algorithms/facts.js"
-import { composes, recordsOf, standingKeys } from "../src/algorithms/passes.js"
+import { composes, recordsOf, standingKeys, termWrites } from "../src/algorithms/passes.js"
 import type { WellFormed } from "../src/algorithms/well_formed.js"
 import { reference, sequence } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
@@ -58,18 +58,20 @@ export function built(graph: WellFormed, ticket: Snapshot["ticket"], changes: Re
 }
 
 /**
- * The snapshot with each acceptance at the node the ticket enters at given
- * also on the ticket without its term as it is (D141): what the user accepted
- * there after the ticket was inducted.
+ * The snapshot with each acceptance at the node the ticket enters at, and at
+ * each node a vector of its confirmed term writes, given also on the ticket
+ * without its term as it is (D141, D263): what was accepted there under the
+ * ticket after it was inducted.
  */
 export function acceptedOn(graph: WellFormed, s: Snapshot): Snapshot {
   if (s.ticket === "simplest" || s.ticket.enters === undefined) return s
   const asked = s.ticket.asked ?? ""
   const enters = s.ticket.enters
+  const term = termWrites(graph, s)
   const give = (g: Given): Given => ({ ...g, on: new Map([...g.on, [ASKED, asked]]) })
   return {
     ...s,
-    records: new Map([...(s.records ?? [])].map(([at, r]) => [at, at !== enters ? r : {
+    records: new Map([...(s.records ?? [])].map(([at, r]) => [at, at !== enters && !term.has(at) ? r : {
       ...(r.verdict === undefined ? {} : { verdict: give(r.verdict) }),
       ...(r.answer === undefined ? {} : { answer: give(r.answer) })
     }]))

@@ -11,10 +11,12 @@
  * branch has also written. Git cannot merge them; the run stops naming the
  * file, and the next run stops again without committing anything. Once the
  * user resolves the file in the workspace's folder, the run goes on,
- * whether they wrote it anew or kept the branch's side.
+ * whether they wrote it anew or kept the branch's side; its first words say
+ * that its commit of the user's change by hand completes the merge, and name
+ * the file it holds (REQ-FLOW-003 step 1).
  *
  * @uses C14 C5 C6
- * @is REQ-VERIFY-002 REQ-FLOW-004 REQ-FLOW-008
+ * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-008
  */
 import { execFileSync } from "node:child_process"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -113,10 +115,22 @@ describe("QA-04 a file git cannot merge", () => {
     expect(markers(conflict.ws)).toBe("")
   })
 
+  it("REQ-FLOW-003 step 1: the run's first words say that its commit of the user's change by hand completes the merge in progress, on the ticket's branch, and name the file it holds, as changed", () => {
+    const first = conflict.third.out.split("\n")[0] ?? ""
+    expect(first, conflict.third.out).toContain("as your change by hand")
+    expect(first).toContain(`stdo/${conflict.ticket}`)
+    expect(first).toContain("completing the merge that was in progress")
+    expect(first).toContain("1 file, specification/requirements/HELLO.md (changed)")
+  })
+
   it("goes on too where the user kept the branch's side, so nothing differs from the branch but the merge itself", async () => {
     expect(kept.third.out).not.toContain("could not merge")
     expect(kept.third.out).not.toContain("would not take main")
     expect(await kept.ws.gitSays(["merge-base", "--is-ancestor", "main", `stdo/${kept.ticket}`])).toBe(0)
     expect(markers(kept.ws)).toBe("")
+    // The commit completes the merge, and no file differs from the branch's side the folder was on (REQ-FLOW-003 step 1).
+    const first = kept.third.out.split("\n")[0] ?? ""
+    expect(first, kept.third.out).toContain("completing the merge that was in progress")
+    expect(first).not.toContain("HELLO.md")
   })
 })

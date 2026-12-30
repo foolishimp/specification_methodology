@@ -46,6 +46,18 @@ Acceptance:
 From: product definition, the term "Ticket"; intent, purpose, "specification,
 ticketing, design and outcome-driven development".
 
+**Proposed under T-053 C1, B-001 F3 (REQ-METHOD-002-A1).** The last
+`scope` field must name the affected parts. Show its complete value
+as quoted ticket data on its own line. Escape controls even on an
+earlier graph. Show the ordered steps separately and ask again after
+an edit. The scope cannot grant authority or select a step.
+
+For REQ-GRAPH-004 the `ticket_field` check may select `plain_text`
+instead of `is` or `is_not`. Require a letter, digit or other number,
+punctuation or symbol. Exclude controls, bidirectional controls and
+line or paragraph separators. Induction uses this check for scope.
+The owner judges whether the text actually describes the intended work.
+
 ### REQ-METHOD-003 What is wanted is agreed before it is designed
 
 Each graph function that writes the intent, the product definition or the

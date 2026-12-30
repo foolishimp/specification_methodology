@@ -89,11 +89,12 @@ const LAYER_EFFECT = {
 const GLOBALS = new Map([
   ["process", ["C11", "C12", "programs"]], // the holder's process, a session's signals and processes (D212), the exit code (section 4)
   ["console", ["programs"]], // the words the program prints
+  ["TextDecoder", ["C14"]], // decode the exact manifest bytes once
   ["TextEncoder", ["C12"]], // a child's input as bytes
   ["URL", ["library"]], // a workspace given by its file: URI
   ["Date", ["C16"]], // the clock, read in one place
   ...["fetch", "require", "Buffer", "globalThis", "eval", "Function", "setTimeout", "setInterval", "setImmediate", "queueMicrotask", "crypto",
-    "performance", "XMLHttpRequest", "WebSocket", "Deno", "Bun", "__dirname", "__filename", "Math.random", "TextDecoder", "Intl"].map((n) => [n, []])
+    "performance", "XMLHttpRequest", "WebSocket", "Deno", "Bun", "__dirname", "__filename", "Math.random", "Intl"].map((n) => [n, []])
 ])
 
 // The entries of the kit with effects, and the modules that may run their code
@@ -481,7 +482,9 @@ for (const [file, m] of modules) {
     m.code.split("\n").forEach((text, i) => {
       if (/\bChildProcess\.make\b|\.spawn\(/.test(text) && entry !== "C12") fail(file, i + 1, "starts a process; only C12 starts one")
       // An identity is computed by C1 alone: none is made by hand from characters and shifts.
-      if (/\bcharCodeAt\b|\bcodePointAt\b|\bMath\.imul\b|<<|>>>/.test(text) && entry !== "C1") fail(file, i + 1, "computes a hash by hand; content identities are C1's")
+      // C14 emits a single Unicode escape for display. Only that exact conversion is encoding.
+      const identityCode = entry === "C14" ? text.replace("c.charCodeAt(0).toString(16).padStart(4,", "") : text
+      if (/\bcharCodeAt\b|\bcodePointAt\b|\bMath\.imul\b|<<|>>>/.test(identityCode) && entry !== "C1") fail(file, i + 1, "computes a hash by hand; content identities are C1's")
     })
   }
 

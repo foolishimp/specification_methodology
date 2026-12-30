@@ -1243,6 +1243,228 @@
         "withdrawn": [],
         "log": "not found"
       }
+    },
+    {
+      "covers": [
+        "REQ-ALG-012 acceptance 12"
+      ],
+      "says": "A ruling on what changed is awaited on a ticket whose file the user removed on main, and the folder is on the ticket's branch, whose board holds it in the active lane: it waits on that ruling, with the question; its file is given as removed on main, the branch it left, named as that branch; and it is not withdrawn.",
+      "given": {
+        "fixture": "method",
+        "board": {
+          "backlog": [
+            {
+              "name": "261120-b"
+            }
+          ],
+          "active": [
+            {
+              "name": "261119-a"
+            }
+          ],
+          "done": []
+        },
+        "branches": [
+          "261119-a"
+        ],
+        "views": {
+          "261119-a": {
+            "changes": [
+              {
+                "path": "specification/INTENT.md",
+                "lines": 12
+              }
+            ],
+            "ticket": {
+              "inducted": true,
+              "ruling": {
+                "vector": "write-build",
+                "question": "While the session on write-build worked, these files of the workspace's folder changed on main, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:\n- tickets/active/261119-a.md (removed on main)"
+              }
+            }
+          }
+        },
+        "log": null,
+        "moved": {
+          "261119-a": {
+            "left": "main"
+          }
+        }
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261120-b",
+            "lane": "backlog",
+            "changed": []
+          },
+          {
+            "name": "261119-a",
+            "lane": "active",
+            "waits": {
+              "on": "ruling",
+              "vector": "write-build",
+              "question": "While the session on write-build worked, these files of the workspace's folder changed on main, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:\n- tickets/active/261119-a.md (removed on main)",
+              "from": "kept"
+            },
+            "changed": [
+              {
+                "asset": "intent",
+                "lines": 12
+              }
+            ],
+            "moved": {
+              "left": "main"
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "not found"
+      }
+    },
+    {
+      "covers": [
+        "REQ-ALG-012 acceptance 12"
+      ],
+      "says": "The same where the user moved its file to the backlog, and the board read is main's, which holds it there: it is given as an active one, waiting on the ruling, its file moved to the backlog on main.",
+      "given": {
+        "fixture": "method",
+        "board": {
+          "backlog": [
+            {
+              "name": "261119-a"
+            },
+            {
+              "name": "261120-b"
+            }
+          ],
+          "active": [],
+          "done": []
+        },
+        "branches": [
+          "261119-a"
+        ],
+        "views": {
+          "261119-a": {
+            "changes": [
+              {
+                "path": "specification/INTENT.md",
+                "lines": 12
+              }
+            ],
+            "ticket": {
+              "inducted": true,
+              "ruling": {
+                "vector": "write-build",
+                "question": "While the session on write-build worked, these files of the workspace's folder changed on main, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:\n- tickets/active/261119-a.md (removed on main)"
+              }
+            }
+          }
+        },
+        "log": null,
+        "moved": {
+          "261119-a": {
+            "left": "main",
+            "lane": "backlog"
+          }
+        }
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261120-b",
+            "lane": "backlog",
+            "changed": []
+          },
+          {
+            "name": "261119-a",
+            "lane": "active",
+            "waits": {
+              "on": "ruling",
+              "vector": "write-build",
+              "question": "While the session on write-build worked, these files of the workspace's folder changed on main, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:\n- tickets/active/261119-a.md (removed on main)",
+              "from": "kept"
+            },
+            "changed": [
+              {
+                "asset": "intent",
+                "lines": 12
+              }
+            ],
+            "moved": {
+              "left": "main",
+              "lane": "backlog"
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "not found"
+      }
+    },
+    {
+      "covers": [
+        "REQ-ALG-012 acceptance 12"
+      ],
+      "says": "The same where main holds its file no longer and the board read is main's: the ticket has a branch and is not on that board, and it is not withdrawn, since its ruling is owed.",
+      "given": {
+        "fixture": "method",
+        "board": {
+          "backlog": [],
+          "active": [],
+          "done": []
+        },
+        "branches": [
+          "261119-a"
+        ],
+        "views": {
+          "261119-a": {
+            "changes": [
+              {
+                "path": "specification/INTENT.md",
+                "lines": 12
+              }
+            ],
+            "ticket": {
+              "inducted": true,
+              "ruling": {
+                "vector": "write-build",
+                "question": "While the session on write-build worked, these files of the workspace's folder changed on main, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:\n- tickets/active/261119-a.md (removed on main)"
+              }
+            }
+          }
+        },
+        "log": null,
+        "moved": {
+          "261119-a": {
+            "left": "main"
+          }
+        }
+      },
+      "expect": {
+        "tickets": [
+          {
+            "name": "261119-a",
+            "lane": "active",
+            "waits": {
+              "on": "ruling",
+              "vector": "write-build",
+              "question": "While the session on write-build worked, these files of the workspace's folder changed on main, the branch the ticket left, each by its path in the workspace. Each changed while the session worked; it may have been the session or you, and none of them counts as what the step writes:\n- tickets/active/261119-a.md (removed on main)",
+              "from": "kept"
+            },
+            "changed": [
+              {
+                "asset": "intent",
+                "lines": 12
+              }
+            ],
+            "moved": {
+              "left": "main"
+            }
+          }
+        ],
+        "withdrawn": [],
+        "log": "not found"
+      }
     }
   ],
   "elsewhere": [

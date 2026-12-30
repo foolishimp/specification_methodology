@@ -13,8 +13,9 @@ export const TICKET = "the ticket"
 
 /**
  * The key under which the identity of the branch's ticket without its term is
- * kept: what an answer or verdict at the vector the ticket enters by stands
- * for, so a term that changes at an induction entry opens none of them (D141).
+ * kept: what an answer or verdict at a node a vector of the ticket's confirmed
+ * term writes stands for, so a term that changes at an induction entry opens
+ * none of them (D141, D263).
  */
 export const ASKED = "the ticket but its term"
 
@@ -82,8 +83,13 @@ export interface BranchTicket {
   readonly inducting?: { readonly enters: string; readonly ends: string }
   /** Whether the ticket holds a ruling of the user, which binds every later session (REQ-FLOW-004). */
   readonly ruled?: true
-  /** The names the ticket's checklist and resolutions name: each vector whose work began or was delivered, and each name a resolution is at (REQ-FLOW-005 step 1, D209). */
-  readonly worked?: readonly string[]
+}
+
+/** The last resolution under the branch's ticket at a node, where it is a no: of an evaluation or of the user, with what it was given on (REQ-FLOW-005 step 1, D263). */
+export interface Refused extends Given {
+  readonly by: "evaluation" | "user"
+  /** For an evaluation's no, where its findings are. */
+  readonly findings?: string
 }
 
 /** The workspace's folder as it is now. */
@@ -102,6 +108,13 @@ export interface Snapshot {
    * and, by node, each commit on the branch since then that holds the user's change by hand there (D244).
    */
   readonly main?: { readonly commit: string; readonly holds: readonly string[]; readonly byHand?: ReadonlyMap<string, readonly string[]> }
+  /** By node, the last resolution under the branch's ticket at it, where that is a no (REQ-FLOW-005 step 1, D263). */
+  readonly refused?: ReadonlyMap<string, Refused>
+  /**
+   * On a step's first reading, for a vector of the ticket's confirmed term: the identity of each node as main holds it where the ticket's
+   * branch and main last met, by its name; a node main holds none of there has none (REQ-FLOW-005 step 1, D263).
+   */
+  readonly base?: ReadonlyMap<string, string>
 }
 
 const noFacts: VectorFacts = {}
@@ -139,12 +152,20 @@ export interface LogEntry {
   readonly calls?: number
   readonly ending?: string
   readonly why?: string
+  /** For a run that ended where the last working session left what was refused as it was: where the evaluation's findings, or the ticket that holds the user's reason, and what the session printed are kept (D263). */
+  readonly findings?: string
+  readonly path?: string
+  readonly printed?: string
+  /** For the user asked on a vector's delivery: the commit the delivery names (D263). */
+  readonly commit?: string
+  /** For the user asked on what changed while a session worked: how many files were named. */
+  readonly named?: number
 }
 
 /**
  * The framework's part of a ticket (REQ-FLOW-001, REQ-FLOW-004; D202): every
  * line of the field `framework`, wherever it lies. The branch it left
- * (`left`), the checklist (`began`, `delivered`, `bound`, `unbound`), the
+ * (`left`), the checklist (`delivered`, `bound`, `unbound`), the
  * resolutions (`resolved`), the rulings (`ruling`) and the rulings on what
  * changed (`changed`).
  */
@@ -153,7 +174,6 @@ export const FRAMEWORK = "framework"
 export type TicketLine =
   /** The branch the folder was on when the ticket was pulled: main for the ticket until it is merged (REQ-FLOW-001, REQ-FLOW-004; D239). */
   | { readonly line: "left"; readonly branch: string }
-  | { readonly line: "began"; readonly vector: string; readonly commit: string }
   | { readonly line: "delivered"; readonly vector: string; readonly commit: string; readonly decision?: true; readonly when?: string }
   | { readonly line: "bound"; readonly vector: string; readonly enters: string; readonly ends: string; readonly commit: string }
   | { readonly line: "unbound"; readonly commit: string }
@@ -171,8 +191,6 @@ export function lineText(l: TicketLine): string {
   switch (l.line) {
     case "left":
       return `left ${l.branch}`
-    case "began":
-      return `began ${l.vector} at ${l.commit}`
     case "delivered":
       return `delivered ${l.vector}${l.decision === true ? ` ${DECISION}` : ""} at ${l.commit}${l.when === undefined ? "" : ` (${l.when})`}`
     case "bound":
@@ -210,7 +228,6 @@ export function readLine(words: string): TicketLine | undefined {
     return { line: "delivered", vector: w[1] ?? "", commit: w[i + 1] ?? "", ...(decision ? { decision: true as const } : {}), ...(when === undefined ? {} : { when: when.slice(1, -1) }) }
   }
   if (w[0] === "left" && w.length === 2 && w[1] !== "") return { line: "left", branch: w[1] ?? "" }
-  if (w[0] === "began" && w.length === 4 && w[2] === "at") return { line: "began", vector: w[1] ?? "", commit: w[3] ?? "" }
   if (w[0] === "bound" && w.length === 8) return { line: "bound", vector: w[1] ?? "", enters: w[3] ?? "", ends: w[5] ?? "", commit: w[7] ?? "" }
   if (w[0] === "unbound" && w.length === 3) return { line: "unbound", commit: w[2] ?? "" }
   if (w[0] === "resolved" && w.length === 7 && (w[1] === "evaluation" || w[1] === "user") && (w[2] === "yes" || w[2] === "no")) {
@@ -260,7 +277,3 @@ export function awaiting(lines: readonly TicketLine[], names: (vector: string) =
   }
   return waiting
 }
-
-/** The names the checklist and the resolutions of a ticket name: each vector whose work began or was delivered, and each name a resolution is at (REQ-FLOW-005 step 1). */
-export const workedIn = (lines: readonly TicketLine[]): readonly string[] =>
-  [...new Set(lines.flatMap((l) => (l.line === "began" || l.line === "delivered" ? [l.vector] : l.line === "resolved" ? [l.at] : [])))]

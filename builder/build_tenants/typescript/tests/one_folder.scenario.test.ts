@@ -45,7 +45,7 @@ const ticketOf = (said: Said): string => /The ticket (\S+) is written/.exec(said
 let dev: { ws: Workspace; ticket: string; mainBefore: string; devBefore: string; elsewhere: Said; done: Said; worktreesBefore: string; worktreesAfter: string; log: LogEntry[]; mine: string; knownAfter: string; heldAsItWas: readonly string[]; pulledAt: { commit: string; subject: string } }
 let off: { ws: Workspace; ticket: string; run: Said; answer: Said; written: Said; show: Said; detached: Said; detachedKept: boolean; quiet: boolean; tipsKept: boolean; mine: string; done: Said }
 let outside: { ws: Workspace; ticket: string; run: Said; branchBefore: string; branchAfter: string }
-let clone: { ws: Workspace; ticket: string; asked: Said; run: Said; log: LogEntry[]; local: string; remote: string; fromMain: boolean; bare: Said; bareBranches: string }
+let clone: { views: readonly { said: Said; quiet: boolean }[]; ws: Workspace; ticket: string; asked: Said; run: Said; log: LogEntry[]; local: string; remote: string; fromMain: boolean; bare: Said; bareBranches: string }
 let r9: { ws: Workspace; ticket: string; run: Said }
 let code: { ws: Workspace; ticket: string; asked: Said; answered: Said; run: Said; log: LogEntry[]; atYes: string }
 
@@ -154,6 +154,15 @@ beforeAll(async () => {
     // A clone of the workspace, on main, whose active ticket waits for the user's answer on its induction.
     const there = new Workspace(cli)
     execFileSync("git", ["clone", "-q", "--branch", "main", ws.root, there.root], { env: there.env })
+    // Both local checkouts have all the refs. Only one branch is local.
+    const onTicket = new Workspace(cli)
+    execFileSync("git", ["clone", "-q", "--branch", `stdo/${ticket}`, ws.root, onTicket.root], { env: onTicket.env })
+    const views = await Promise.all([there, onTicket].map(async copy => {
+      const state = () => [copy.git(["show-ref"]), copy.git(["status", "--porcelain"]), JSON.stringify(copy.log())].join("\n")
+      const before = state()
+      const said = await copy.show()
+      return { said, quiet: before === state() }
+    }))
     const run = await there.run(S1_FIXTURES)
     const tip = (name: string): string => there.git(["rev-parse", name]).trim()
     const remote = tip(`origin/stdo/${ticket}`)
@@ -163,7 +172,7 @@ beforeAll(async () => {
     const bare = new Workspace(cli)
     execFileSync("git", ["clone", "-q", "--single-branch", "--branch", "main", ws.root, bare.root], { env: bare.env })
     const refused = await bare.run(S1_FIXTURES)
-    return { ws: there, ticket, asked, run, log: there.log(), local: tip(`stdo/${ticket}`), remote, fromMain, bare: refused, bareBranches: bare.git(["branch", "--list", "stdo/*"]).trim() }
+    return { views, ws: there, ticket, asked, run, log: there.log(), local: tip(`stdo/${ticket}`), remote, fromMain, bare: refused, bareBranches: bare.git(["branch", "--list", "stdo/*"]).trim() }
   }
   const answerMoved = async () => {
     const ws = new Workspace(cli)
@@ -342,4 +351,12 @@ describe("REQ-FLOW-008, REQ-ALG-004: the user's yes on the code, then a commit o
     expect(code.log.some((e) => e.event === "ticket merged")).toBe(false)
     expect(code.ws.git(["ls-tree", "--name-only", "main", `.ai-workspace/tickets/active/${code.ticket}.md`]).trim()).not.toBe("")
   })
+})
+
+it("shows the pending question in either fresh clone without creating a branch, log or commit", () => {
+  for (const { said, quiet } of clone.views) {
+    expect(said.code, said.out).toBe(0)
+    expect(said.out).toContain("waits for your answer on induct-ticket")
+    expect(quiet).toBe(true)
+  }
 })

@@ -9,12 +9,22 @@ These requirements cover how the user reaches the product and its workspace.
 ### REQ-INTERFACE-001 One library, instanced in four ways
 
 **Status**: Active for the library, the command-line program and an
-application of the user's own. The program that serves the commands as tools
-over the Model Context Protocol and the service with an API are Deferred: the
-user put them off on 23 November 2026, in ticket 261124-055459-1851.
+application of the user's own. The [4.0 intake assignment](../../.ai-workspace/tickets/active/T-053-C1-builder-intake.md)
+selects the direct CLI over the library for comparison, creation and
+reconciliation. The development `guide` command uses the same library
+and supervised provider service for both selected procedures. Present
+the next question, its governing section, evidence, disproof and permitted
+return. A combined reading preserves separate outcomes. A read-only
+inspection grants no dispatch, publication or portfolio authority.
+Check decisions, references, refusals and observed
+effects against the library on the same inputs. The private Model
+Context Protocol trial remains an earlier consumer. Deferred work covers delivery
+of the Model Context Protocol adapter and the service with an API. The earlier deferral in ticket
+261124-055459-1851 retains its 3.2 scope.
 
-The product's commands are functions of one library: to set a product up, start
-a run, give an answer, show where the work stands, list the registry and
+The product's commands are functions of one library: to set a product up,
+compare an intended outcome, write a ticket, start a run, give an answer,
+show where the work stands, list the registry and
 record the release that builds a product (REQ-FLOW-010). The library can be
 instanced in four ways:
 
@@ -111,10 +121,17 @@ Where they speak of the one merge a run completes, they say that a file the
 user has staged elsewhere in the repository then is in it (REQ-FLOW-008), and
 that the user commits that merge first, or unstages what is not to go with
 it. They
-say what a run commits as the user's own change; that what changed while a
+say what a run commits as the user's own change, and, in the same place,
+that the run's first words name those files (REQ-FLOW-003, step 1), that
+the framework's commits run no hook of the repository and are not signed,
+and that the first run over a folder that was under no git commits every
+file there that git does not ignore, so a file that is not to be committed
+is named in `.gitignore` before that run; that what changed while a
 session worked, outside what its step writes, is named to the user, and the
 run waits for the user's ruling before it judges or commits anything of the
 step; what a yes and a no then mean (REQ-FLOW-006); and when a run stops.
+Where they say how an answer is given to that ruling, they say that an
+answer given again before the run writes nothing (REQ-FLOW-006, step 3).
 Where they say what changed while a session worked, and what a run notes
 among the branches, they say that each file of the folder that main, the
 branch the ticket left, gained while a session's identities were kept is put
@@ -164,8 +181,20 @@ command given from inside a session the framework started, on its workspace,
 is refused (REQ-INTERFACE-001). They say where the user reads a
 question: in the run's ending, and in what `show`
 gives. They say what the ticket holds as the work goes on, and which part of
-it is the framework's (REQ-FLOW-004). They assume no knowledge of the
-framework's source.
+it is the framework's (REQ-FLOW-004). Where they say how a ticket is
+withdrawn or put back, they say what follows where that is done while a
+session works on the ticket or a ruling on what changed is awaited, and
+where a session moves the ticket's file on main or moves main: the ruling is
+asked and given as for any ticket, nothing the session wrote is committed on
+any branch before it, and once it is settled the step's result stays on the
+ticket's branch alone, and the run puts the folder on the branch the ticket
+left and says so (REQ-FLOW-004). They set no time at which a ticket may not
+be withdrawn or put back. They say how a context binding is named at
+set-up and what it names, name the provider it needs, which
+is supplied apart from the product and which the product neither installs
+nor fetches, and say that with no binding a run goes on by the method's own
+sections (REQ-ALG-007). The release holds an example of a binding, which they
+name. They assume no knowledge of the framework's source.
 
 The release also carries a getting-started guide: a page of its own at the
 top of the release, beside the installation page and the instructions, and
@@ -176,7 +205,8 @@ user gives in ticket 261123-054924-2092: installing the product; setting the
 product up in a folder inside a larger git repository; a first ticket in the
 user's words, through each question a run ends at, with a ruling given with
 the first answer; what the ticket then holds; a change by a second ticket; a
-change by hand with no ticket; a run with nothing changed, which is refused;
+change by hand with no ticket, with the run's words that name what it
+commits as that change; a run with nothing changed, which is refused;
 what `show` gives; and the three places what happened is read from. It gives
 the exact commands and what the product printed. It is written from one real
 run of the product, which it names by its date, and it states no figure that
@@ -206,12 +236,16 @@ Acceptance:
   on the installed release. A guide that gives a line the release does not
   print, such as a version in another form than the release prints, fails the
   cut, which names the line.
+- The release holds the binding example the instructions name, and the
+  instructions name the provider it needs.
 
 From: goals, "First build"; intent, outcome 5; the user, in tickets
 261123-001543-eae1, 261123-021212-4e94, 261123-054924-2092,
 261123-185201-a149, 261124-001024-40f8, 261124-055459-1851,
 261124-091541-a64b, 261124-220448-c7ab, 261125-014851-46cb,
-261125-043021-2fed and 261125-083337-0fdf.
+261125-043021-2fed, 261125-083337-0fdf, 261125-212850-f248,
+261126-021425-37e0, 261126-061423-47c0, 261126-142522-5e02 and
+261128-192030-d29f.
 
 ### REQ-INTERFACE-004 The product is released as its sibling products are
 

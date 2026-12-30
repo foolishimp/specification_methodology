@@ -94,9 +94,9 @@ K1 to K4 are plain functions and are not part of C17.
 |---|---|
 | `well_formed` | `decode ; resolve names ; place each vector: the nodes it writes and the nodes it rests on` (C14 ; C6, over C5; section 10) |
 | `passes` | `all(the checks of the nodes it writes, verdict, answer, nodes)`, each check done as L3 lets. The verdict and the answer are each read at the nodes the vector records them at, and stand exactly where nothing they were given on differs now: `since`, C2 over the identities at their standing keys as given and as now (`identitiesAt`). A key with no content has no identity and is in neither map, so it differs only where it is in one. Each node it writes is there, and each node it rests on is accepted (section 10, T6) |
-| `open` | `not passes`, with C2 for what changed |
+| `open` | `not passes` |
 | `next` | `first of ⟦t⟧ open` (section 10, T4) |
-| `brief` | C5 over the vector, with C2 for what changed |
+| `brief` | C5 over the vector, with C2 for what changed since a resolution was given; its sixth parameter, after the basis (D88), what the step read of the start and of the context the settings bind for the frame (REQ-ALG-007's fifth input, the context), gives `startLines` and `standing`, each a pure term over it (D261) |
 | `trespass` | `difference(identities at the start, identities now)` (C2), less what the step writes, what the framework wrote and what the user said yes to |
 | `progress` | the measure of C9 over two sets of check results |
 | `take_up` | `first(rule…)` |
@@ -178,13 +178,18 @@ run'     = read the record in main's settings >> read what is running (D197)
                    >> each active ticket whose hold was left: decide(a record from a session's start is kept) {
                         yes → say it cannot tell what changed among the branches, tags and stash, nor, inside a larger repository, outside the folder } (D228)
                    >> each active ticket whose hold was left: note(run cut off) >> held(t, nothing) (D232)
-                   >> read the branches, the active ticket and the branch it left, by git (D239) >> decide(where the folder is) {
+                   >> read the branches, the active ticket and the branch it left, by git (D239), a ticket whose ruling on what changed is owed, read from the records under git's own directory, being active and first wherever the branch it left holds its file (D258) >> decide(where the folder is) {
                         on no branch, or on a ticket's branch, with no ticket active → end refused, naming it
                         not on the active ticket's branch → decide(the branch is only a remote one, or the ticket records no branch it left) {
                           yes → make the local branches from the remote ones; or record the branch the folder is on as the one it left >> commit
                                 >> put the folder on the ticket's branch >> decide(git put it there) { no → end refused, naming the working tree that has it and how to remove it, or what git names }
                           no  → end refused, naming both branches }
                         on it, or no ticket active → main is the branch the ticket left, or the one the folder is on }
+                   >> decide(the working settings lost a committed intake selection) { yes → end refused }
+                   >> for automatic commits, compare the recorded settings with the proposed tree
+                      >> retain the recorded settings in the commit's own index when a refusal
+                         would be displaced, leaving the user's index and file alone
+                      >> refuse if the merge or a named write would have to resolve that choice
                    >> read the holds >> decide(a ticket is held) {
                      no → decide(how the record from a session's start on the active ticket stands, read under git's own directory (D245): `standing`) {
                             kept, and compared          → nothing
@@ -195,13 +200,16 @@ run'     = read the record in main's settings >> read what is running (D197)
                             yes → compare, the folder and main as it is now, before main is taken in (D257) >> decide(what differs, on which no yes was given) {
                               files → note(user asked, how many) >> end waiting, with the question, which says first, where the commit stood in, that the identities are missing (D246), and names the files changed on main apart (D257); nothing of main taken in
                               none  → nothing }
-                                  >> commit what the step writes and each file of the folder the user said yes to, as the step's result, none of those changed on main >> settle (D227, D241, D257) }
+                                  >> commit what the step writes, with, where the record is an evaluating session's, what the working session of that vector writes (D260), and each file of the folder the user said yes to, as the step's result, none of those changed on main >> settle (D227, D241, D257) }
                           >> commit what is still not committed, as the user's change by hand, completing a merge in progress where the folder is the repository's top, whosever it is (D47), and below the top only where it is the take-in's, leaving the user's own there as it is (D201, D240)
                              >> decide(unresolved, anywhere in the repository while the take-in's merge is in progress, else under the folder) {
                                files → decide(a ticket is active) {
                                          yes → end stopped, naming each file from the folder, or from the repository's top where it lies outside, and saying so and where to resolve it
-                                         no  → end refused, naming them the same way } (D47, D240) } }
-                   >> read main's board by git >> decide(take_up, with main taken as done) {
+                                         no  → end refused, naming them the same way } (D47, D240)
+                               a commit → say first, wherever the run goes no further until it ends, what it committed, in the words below >> note(commit made, with how many files it holds and the name and content of none), kept with how the run ends, a fault's ending among them, and the refusal of git's that comes with the commit where git refused what follows once the branch was moved, on which the run then ends as on a fault; the run's first words name its branch, how many files it holds and each, as git gives it from the commit the folder was on, as added, changed or removed, at most as many as a run names, and that it completes a merge where it does (D259) } }
+                   >> decide(the ticket's file has left the active lane of the branch it left, and its record is settled) {
+                        yes → put the folder on the branch it left >> end refused, naming the ticket, where main holds its file and that its branch holds the work, with what the user can do next; nothing of main taken in, no session started (D258) }
+                   >> read main's board by git >> decide(take_up, with main taken as done, and the ticket whose record is still kept counted active, wherever main holds its file (D258)) {
                      none, no ticket active and none named → read snapshot of main
                           >> decide(take_up, with done on main) { as below }
                      none     → end refused
@@ -210,7 +218,9 @@ run'     = read the record in main's settings >> read what is running (D197)
 
 build(t) = read whether t's hold was left by a process that has ended (C11) >> decide(it was) { yes → note(run cut off) (D205; a hold `run'` did not see, D232) }
            >> decide(outcome(held(t,
-             decide(t lies in the backlog) { yes → record the branch it leaves in t >> move it to the active lane >> commit on main
+             decide(t lies in the backlog) { yes → for governed user work, require current continuation on t
+                                                  >> for a command name there, check its D227 identity
+                                                  >> record the branch it leaves in t, where t records another (D258) >> move it to the active lane >> commit on main
                                                   >> make its branch there >> put the folder on it >> decide(git did) { no → end refused }
                                                   >> note(ticket pulled, with main and the branch) (D239) }
              >> take-in(t, no session of the run started) >> read where the method release is installed (D89)
@@ -241,7 +251,7 @@ round(t) = steps(⟦t⟧) >> read the branch >> decide(it holds all of main) {
                            >> merge into main: a commit of the branch's whole tree with both parents, main moved to it, the folder put on main; no file written (D240)
                            >> decide(merged) {
                                 refused → decide(a session of the run started) { no → end refused, naming what git names; yes → end stopped, naming it }
-                                yes     → note(ticket merged, with main's name) >> end done, naming main, and, inside a larger repository, each file outside the folder that differs between main before the merge and the merge's commit (D256) }}}
+                                yes     → note(ticket merged, with main's name) >> end done, naming main, and, inside a larger repository, each file outside the folder that differs between main before the merge and the merge's commit (D256), and that the ticket's work changed no asset where no file of a node differs between the two (D263) }}}
 
 On a workflow, `done` holds where `next` gives none: both read one snapshot,
 over the vectors that take part, and `next` gives none only where each of
@@ -271,14 +281,19 @@ vector(w) = read snapshot >> decide(next among the vectors of w) {
                        open, judged no   → decide(within v's attempts) { yes → again, a new attempt; no → end stopped }
                        open              → decide(progress within the attempt) { yes → again; no → end stopped }}}
 
-step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → end stopped }
-           >> decide(a working session is needed: the first entry to v under the confirmed term, D209, or a check, a verdict or an answer says no, or a change) {
-                yes → each part of v's function, in the order written (C5, C6): decide(the part) {
-                        a session  → decide(a part ran before it) { yes → read snapshot (D165, D204) } >> session(work, v)
-                        a workflow → steps(it) >> decide(how they ended) { ended → end } }}
-           >> decide(v declares an evaluation; a part ran, or no verdict stands, or it says cannot) {
-                yes → decide(a part ran) { yes → read snapshot(v) }
-                      >> decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
+step(v)  = read snapshot(v), the step's first, with main's content where the branch and main last met for a vector of the confirmed term
+           >> decide(a check it did cannot be run) { yes → end stopped }
+           >> decide(gap(v), the one rule of what the step does first, D263) {
+                a gap → each part of v's function, in the order written (C5, C6): decide(the part) {
+                          a session  → decide(a part ran before it) { yes → read snapshot (D165, D204) } >> session(work, v)
+                          a workflow → steps(it) >> decide(how they ended) { ended → end } }
+                        >> read snapshot(v) >> decide(every node v writes is as it was at the session's start, each is there and no check says no) {
+                             yes → decide(why the gap) {
+                                     a no under t → commit >> note(vector left open) >> end stopped, naming where the no's findings or the user's reason and what the session printed are kept
+                                     nothing delivered → judged as it stands, the packet or the question saying so } }
+                none  → judged as it stands }
+           >> decide(v declares an evaluation, and no resolution of one stands for the content as it is, or the one that stands says cannot) {
+                yes → decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
                            yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
                                    yes → note(verdict read) >> decide(it says yes or no) {
                                            yes → commit >> at each node the verdict is recorded at, add its resolution to t >> commit (D164, D203) }
@@ -293,15 +308,16 @@ step(v)  = read snapshot(v) >> decide(a check it did cannot be run) { yes → en
                 open   → commit >> note(vector left open) >> end open }
 
 session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
+           >> read the ticket's words and, for a working session, the last findings >> read where the work starts (D261)
+           >> decide(the settings bind a context for the session's frame) { yes → the provider's public select and check >> keep what they print under the local folder (D261) }
            >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
-           >> decide(a working session on the first entry to v) { yes → add `began` to t's checklist >> commit (D209) }
            >> note(session started) >> read, held by the run alone, the branches, tags and stash, and, inside a larger repository, what git lists outside the folder and the commit the folder is on (D228, D243)
            >> take and keep the identities of the folder, with the commit main is on (D227, D257)
            >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)
            >> keep what it printed, in a file of its own (D218)
            >> note(session processes ended, where it ended any)
            >> decide(settled: a signal received from the session's start, or the session not over) {
-                yes → go no further, leaving the hold, naming each process where the session is not over (D214, D221) }
+                yes → go no further, leaving the hold, saying first what the run committed as the user's change by hand, where it did (D259), then naming each process where the session is not over (D214, D221) }
            >> note(session returned or failed, with the cost and calls it printed, D91)
            >> read them again, and name what differs, as changed while the session worked, main among the branches, not said to hold no ticket where it changed a file of the folder (D257); and, inside a larger repository, each file outside the folder that differs between the commit the folder was on at the start and the one it is on now, as committed while the session worked, and, apart, each that differs between main's commit at the start and now, as committed on main, or that git cannot compare the two (D228, D243, D256, D257)
            >> decide(the folder is on the ticket's branch) { no → end stopped, naming the branch; nothing committed }
@@ -314,7 +330,7 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
 
 answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> decide(the answer is no, with no reason) { yes → end refused }
-           >> read the branches by git >> decide(the ticket is active) { no → end refused }
+           >> read the branches by git >> decide(a ticket is active, or its ruling on what changed is owed, wherever main holds its file (D258)) { no → end refused }
            >> decide(the folder is on its branch) { no → end refused, naming both branches } (D239)
            >> read the live processes of the ticket's sessions (C12) >> decide(none, and the framework can tell) { no → end refused } (D216; where the table cannot be read, in its one sentence, naming no process, D249)
            >> decide(outcome(held(ticket, letting go as it found the hold, so a hold a cut-off run left is left so (D232),
@@ -324,6 +340,8 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                   yes → add the user's ruling on what changed to the ticket, a yes with each file's identity now, and with each file changed on main, named apart, at the identity main gives it now (D257), a yes or a no with each line of the framework's part that changed while the session worked
                         >> note in the record the identity of the ruling's line and each file of a yes
                         >> note(answer written) >> commit that line alone >> end (D227, D230) }
+                >> decide(identities kept, and nothing differs on which no yes was given) {
+                  yes → end refused, saying that the ruling is given, where a file differs that a yes was given on, or that none is owed, and that the next run commits the step's result on the ticket's branch; nothing is written, and the record stays kept, wherever main holds the ticket's file (D258, D260) }
                 >> read the ticket >> read identities, and those under the commit of the last delivery for the user's decision (D204)
                 >> decide(that delivery has no answer of the user after it, and nothing the answer would stand for differs now from that commit) {
                   no → end refused
@@ -334,15 +352,34 @@ answer   = open >> read main >> decide(well_formed) { no → end refused }
                 ended                        → end }
 
 show     = open >> read main >> decide(well_formed) { no → end refused }
-           >> read board >> read git's lines and merges
+           >> read board >> read git's lines and merges >> read where main holds the file of each ticket whose ruling on what changed is owed (D258)
            >> each active ticket: read its ticket, and what git holds under the commit its confirmation names (D204) >> read what its branch changed
            >> each done ticket: read what its merge brought
            >> read log (one fold) >> stands
 
 registry = open >> read main >> decide(well_formed) { no → end refused; yes → end(its registry) }
 
+triage   = open >> placed >> read graph >> board and declared files
+           >> compare request and subject identities with the user's ruling
+           >> end with references and the next action or reason to withhold
+
 ticket   = open >> decide(words are given) { no → end refused }
-           >> read the identity of its text, and the clock >> create(ticket file) >> note(ticket written)
+           >> refuse an admission without intake or loss of a committed selection
+           >> for intake.reviewed, read the selected manifest and its members
+           >> bind that selection to the comparison
+           >> where intake is selected, check the offer again under the workspace hold
+           >> keep a reviewed manifest reference in the original ticket name
+              through the last effect, including any contrary comparison at HEAD or on main
+              by exact request and any other wording yielding the same final newline bytes
+           >> for creation require the cited carriers and comparison of the residual
+           >> check receipt and log paths >> decide(the operation) {
+                create    → read identity and clock >> create(ticket file) >> check content >> note(ticket written)
+                reconcile → check the one surviving backlog name and content >> note(ticket confirmed) }
+           >> create(the missing identity, D227)
+
+guide    = resolve the built Method >> select the staged read-only provider
+           >> supervise the fixed command with data arguments (C12)
+           >> read the return (C14) >> report assessment, hold or invalid basis
 
 record   = open >> read the settings >> read what is running (D197)
            >> decide(the settings read as an object) { no → end refused }
@@ -470,7 +507,7 @@ order, and the check refuses it.
 
 Every entry a run adds names the run by its id (`run`). Today only some of
 them do; the code is corrected to name it in all. The entries that name no run
-are set-up's, the answers', `ticket written` and `release recorded` (D205).
+are set-up's, the answers', `ticket written`, `ticket confirmed` and `release recorded` (D205).
 These never overlap: an answer holds its ticket, set-up writes before any
 run, and `ticket` and `record` each add one entry. Two runs started in the same
 millisecond share an id (D75), and the check refuses a log where they did. An
@@ -497,7 +534,7 @@ vector. The check reads the log in three parts.
    entry, and one after it to the term that replaced it (T5).
 
 ```
-set-up  = "set-up" [ "commit made" ] | "ticket written" | "release recorded"
+set-up  = "set-up" [ "commit made" ] | "ticket written" | "ticket confirmed" | "release recorded"
 answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 
 run     = "run started" { "session processes ended" } [ "run cut off" ] [ "commit made" ] [ "user asked" ]
@@ -802,3 +839,69 @@ commentary, sections 3 to 6). In the terms of this page:
   whether a ticket or an edit opened the gap is not asked.
 - **The cost of a step** follows the gap: a check is done only where its
   value can change `passes` (L3), and once for what it reads (L2). **Resumption** is L11.
+
+### Reviewed inputs for governed intake
+
+Proposed for T-053 C1/C2. Set `intake.reviewed` to the lowercase SHA-256
+of `reviewed-inputs/<digest>.json`. Reuse the December `reviewed-inputs/1`
+shape, in declared order. It has `format`, `revision`, `scope` and
+`members`. Each member has `id`, `role`, `path` and `sha256`. Use compact
+JSON with an optional final newline or two-space JSON with a final
+newline. The manifest is limited to 65,536 bytes and 1 to 32 members,
+each at most 8 MiB. Read local, Git-visible regular files only.
+A member path and identifier must each be unique. Reject ambiguous
+case, links, malformed digests and noncanonical records.
+
+The selected digest commits to all members. Keep comparison evidence
+in `intake.sources` as usual. Ordinary sources alone assert no such
+relationship. The ticket name retains the December `--reviewed-<digest>`
+suffix, so `show` can display the original reference even after settings
+change. Reuse the existing admission and content receipt. Recheck at
+`triage`, `ticket` and first pull. Trust in settings, issuer, unobserved
+external writers and control of later execution belong to the host.
+
+### Reading an interrupted ticket
+
+Proposed for T-053 C1/C2. The existing branch selection finds a local
+branch or the remote-tracking reference in a clone. Use the same selection
+for read-only history, question and change counts. Keep branch changes
+with the run. If the branch left is missing, report which one to fetch.
+
+For a handwritten name without a review or receipt, reuse the writer's
+suffix construction to rule out a command name. Check any surviving
+receipt first. For a reviewed input, check the link count on the open
+descriptor so that one file cannot fill two evidence paths by hard link.
+
+### Current inputs and session frames
+
+Proposed under T-053 C1. Carry the applicable parts of D297, D298 and
+D302 from Builder revision `82cb839f8daa`. Compare ordered bindings
+and their content in the historical and current graphs. If historical
+declarations cannot be reconstructed, withhold the affected evidence.
+Check Git modes at selected paths and their parents. Use the same
+reading for answers and runs.
+
+After switching branch and after taking in main, reopen governing files
+and verify the recorded Builder. Compare settings, graph, registry and
+definition identities before repeating a completed traversal. Keep the
+intake decision outside its own subject. For a verified Method the
+reader checks each selected section before counting or starting the
+session. A release named by identity alone still confers no verified
+section claim.
+
+### Interruption of a declared check
+
+Proposed under T-053 C1. Apply D301 from Builder revision `82cb839f8daa`
+to the command check in REQ-ALG-004 and REQ-ALG-008. Bind the signal
+before starting the job, give each check a separate process group and
+close its child scope before exit. Reuse the existing grace interval,
+signal codes and session settlement. The command result is the only
+observation in this path. This Builder has no managed names writer.
+
+### Scope at induction
+
+Proposed under T-053 C1. Transfer D300 from Builder `82cb839f8daa`.
+H5 supplies the last field to the check and the question. C14 quotes
+the whole field and renders the ordered term on another line. Include
+the field condition in the cache key. Preserve the separate check of
+what the user originally wrote.

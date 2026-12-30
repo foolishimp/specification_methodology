@@ -44,6 +44,9 @@ const GUIDE = "GETTING_STARTED.md"
  * The run the guide is written from, and the figures it gave, as the user
  * records them in ticket 261123-054924-2092 (REQ-INTERFACE-003): the date,
  * the sessions and the costs of the two tickets and of the change by hand.
+ * That run rebuilt the product definition and the requirements after the
+ * change by hand; the guide says so of that run, and says without a figure
+ * that this release asks on them as they stand (REQ-FLOW-005 step 1).
  * Wherever the guide names a version of the product, it names the release it
  * ships in.
  */
@@ -167,9 +170,16 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     // Nothing it says contradicts it: a commit on main while the folder is put on main is put to the user first while a session works.
     expect(said).toContain("Done while a session works, or while your ruling on what changed is awaited, each file of the folder your commit changes is put to you first, and main is taken in after your yes.")
     expect(said).not.toContain("with how many there are; it holds no ticket.")
-    // A withdrawal or a putting back of the ticket is not said to be taken in after a yes; the page says when either may be done.
+    // A withdrawal or a putting back of the ticket is not said to be taken in after a yes; the page sets no time at which either may not be done, and says what follows while a session works or a ruling is awaited (REQ-INTERFACE-003, D258).
     expect(said).not.toContain("A withdrawal, a putting back or an edit on main made while a session works")
-    expect(said).toContain("Withdraw a ticket or put it back only when no session works on it and no ruling on what changed is awaited")
+    expect(said).not.toContain("Withdraw a ticket or put it back only when")
+    expect(said).not.toContain("since no ticket is active")
+    for (const words of [
+      "A ticket withdrawn or put back while a session works on it, or while your ruling on what changed is awaited, is still the ticket whose ruling is owed.",
+      "nothing the session wrote is committed on any branch before you rule",
+      "Once the ruling is settled, the run takes nothing of main in, judges nothing on the ticket and starts no session on it: it puts the folder on main, the branch the ticket left, with nothing uncommitted in it, says which ticket was withdrawn or put back and that its branch holds the work",
+      "The same holds where a session moves the ticket's file on main, or moves main so that the file leaves its active lane"
+    ]) expect(said, words).toContain(words)
     // Nor does the limit say that only the files not committed are put to the user, or that nothing a session committed is asked about.
     expect(said).not.toContain("only each file not committed is put to you")
     expect(said).not.toContain("what a session committed of its own is not asked about")
@@ -191,6 +201,63 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
     const kept = join(made.place, "lib", "stdo-builder", basename(made.release))
     expect(readFileSync(join(kept, "INSTRUCTIONS.md"), "utf8")).toContain(GUIDE)
     expect(readFileSync(join(kept, GUIDE), "utf8")).toBe(guide)
+  })
+
+  it("where the instructions say what a run commits as the user's own change, they say in the same place that the run's first words name those files, that the framework's commits run no hook and are not signed, and that the first run over a folder that was under no git commits every file git does not ignore, so a file not to be committed is named in .gitignore before it (ticket 261126-021425-37e0)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    const at = said.indexOf("What you change by hand in the folder and leave uncommitted, a run commits as your change")
+    expect(at).toBeGreaterThanOrEqual(0)
+    // The same place: the paragraph that says what a run commits as the user's change, and the one that follows it.
+    const place = said.slice(at, at + 2000)
+    for (const words of [
+      "The run names those files first, before anything else it says: the branch the commit is on, how many files it holds, and each file by its path in the workspace's folder, as added, changed or removed, at most 20 with how many there are",
+      "Where nothing lies uncommitted, the run says nothing of it",
+      "The framework's commits, this one among them, run no hook of the repository and are not signed",
+      "The first run over a folder that was under no git before it was set up commits every file there that git does not ignore",
+      "name each file that is not to be committed in `.gitignore` before that run"
+    ]) expect(place, words).toContain(words)
+  })
+
+  it("REQ-INTERFACE-003: where the instructions say how a question is answered, they say that an answer given again to the ruling on what changed before the run writes nothing (ticket 261126-061423-47c0)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    const at = said.indexOf("## Answer a question")
+    expect(at).toBeGreaterThanOrEqual(0)
+    const section = said.slice(at, said.indexOf("## ", at + 3))
+    expect(section).toContain("You rule on what changed while a session worked with the same command.")
+    expect(section).toContain("Once no file differs that you have not said yes to, an answer given again before the next run writes nothing, a yes or a no: it says that your ruling is given, or that none is owed, and that the run commits the step's result.")
+  })
+
+  it("REQ-INTERFACE-003: the release holds the binding example the instructions name, with no place of one machine in it, and the instructions say how a binding is named at set-up, name the provider it needs, supplied apart and neither installed nor fetched, and say that with no binding a run goes on by the method's own sections (ticket 261126-142522-5e02)", () => {
+    const said = instructions.replace(/\s+/g, " ")
+    expect(said).toContain("stdo-builder setup <workspace> --name \"<a name for the product>\" --context <binding>")
+    expect(said).toContain("Purpose Context provider, whose `stdo-context` program is supplied apart from STDO Builder: STDO Builder neither installs nor fetches it.")
+    expect(said).toContain("The release holds an example, `CONTEXT_BINDING.example.json`")
+    expect(said).toContain("With no binding, or none for a frame, a run goes on by the method's own sections")
+    const example = readFileSync(join(made.release, "CONTEXT_BINDING.example.json"), "utf8")
+    expect(example).toBe(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"))
+    const binding = JSON.parse(example) as { profile: string; provider: { name: string; command: string[] }; contexts: { bundle: string; query: string; context: string; markdown: string }[] }
+    expect(binding.profile).toBe("stdo-builder.context-binding/1")
+    expect(binding.provider.name).toBe("Purpose Context")
+    const places = [...binding.provider.command, ...binding.contexts.flatMap((c) => [c.bundle, c.query, c.context, c.markdown])]
+    expect(places.filter((p) => p.startsWith("/") || p.startsWith("~") || p.includes(".."))).toEqual([])
+    // The example's query is about one ticket, so its task is bound to the ticket the assessment admits, and its grant is left to each session.
+    const facts = (JSON.parse(example) as { contexts: { facts: Record<string, unknown> }[] }).contexts.map((c) => c.facts)
+    for (const f of facts) {
+      expect(f["task"]).toEqual({ input: "ticket", was: "<the name of the ticket the assessment admits>" })
+      expect(f["grant"]).toEqual({ left: true })
+    }
+    expect(said).toContain("bind `task` to the input `ticket`, with `was` naming the ticket the assessment admits: a session under any other ticket is then given no coverage.")
+    expect(said).toContain("A binding whose content differs from what the settings record is used for nothing, its provider's command among it, until it is recorded again.")
+    expect(said).toContain("A binding prepared after set-up, for a ticket that exists only then, is recorded by hand: in `.stdo-builder/settings.json`,")
+  })
+
+  it("the guide gives, for the change by hand with no ticket, the run's words that name what it commits as that change, as the release prints them (ticket 261126-021425-37e0)", () => {
+    const printed = [...guide.matchAll(/^```text\n([\s\S]*?)^```$/gm)].flatMap((m) => (m[1] ?? "").split("\n"))
+    const byHand = guide.slice(guide.indexOf("## A change by hand, with no ticket"), guide.indexOf("## A run with nothing changed"))
+    const line = printed.find((l) => byHand.includes(l) && l.includes("as your change by hand"))
+    expect(line, byHand).toBeDefined()
+    expect(line).toContain("on the branch main")
+    expect(line).toContain("specification/INTENT.md (changed)")
   })
 
   it("the guide names the date of the run it is written from, each figure it states is one that run gave, and each version it names is the release's own", () => {
@@ -396,7 +463,7 @@ describe("REQ-INTERFACE-004 the product is released as its sibling products are"
     // Beside the instructions, the installation page, the getting-started guide, the release note, the licences, the
     // manifest and the install, the release holds lib/ alone, and in it only code, the package.json files node reads,
     // and the method's graph.
-    expect(readdirSync(made.release).sort()).toEqual(["GETTING_STARTED.md", "INSTALL.md", "INSTRUCTIONS.md", "LICENSE", "RELEASE_NOTE.md", "install.sh", "lib", "licenses", "manifest.json"])
+    expect(readdirSync(made.release).sort()).toEqual(["CONTEXT_BINDING.example.json", "GETTING_STARTED.md", "INSTALL.md", "INSTRUCTIONS.md", "LICENSE", "RELEASE_NOTE.md", "install.sh", "lib", "licenses", "manifest.json"])
     const lib = filesUnder(join(made.release, "lib"))
     const runs = (f: string): boolean => /\.(js|mjs|cjs|node|wasm)$/.test(f) || basename(f) === "package.json" || f === "src/method/graph.json" || f === "src/method/registry.json"
     expect(lib.filter((f) => !runs(f))).toEqual([])

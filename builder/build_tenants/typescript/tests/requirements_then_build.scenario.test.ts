@@ -82,11 +82,11 @@ describe("on a built product, under a ticket whose term is the requirements and 
     expect(buildRun.out).toContain("waits for your answer on write-build")
   })
 
-  it("REQ-FLOW-005 step 1: the checklist shows that the work of each began, before the step's resolutions", () => {
+  it("REQ-FLOW-005 step 1: the checklist holds the step's resolutions and no line that the work of a step began: what a step does first is read from the workspace", () => {
     const text = ws.read(".ai-workspace", "tickets", "active", `${ticket}.md`) ?? ""
-    for (const vector of ["write-requirements", "write-build"]) expect(text).toMatch(new RegExp(`^- framework: began ${vector} at [0-9a-f]{40}$`, "m"))
-    expect(text.indexOf("began write-requirements")).toBeLessThan(text.indexOf("resolved user yes at requirements"))
-    expect(text.indexOf("began write-build")).toBeLessThan(text.indexOf("resolved evaluation"))
+    expect(text).toContain("resolved user yes at requirements")
+    expect(text).toContain("resolved evaluation")
+    expect(text).not.toMatch(/^- framework: began /m)
   })
 
   it("REQ-FLOW-006: the question on the requirements says that 1 line of their file of 100 changed and 99 remain as they were, and that every other file is as it was", () => {

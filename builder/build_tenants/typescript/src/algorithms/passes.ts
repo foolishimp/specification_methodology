@@ -27,15 +27,20 @@
  * unless the session bound to a stretch of the confirmed term made it; that
  * session may change nothing but the entry's place (REQ-FLOW-004).
  *
+ * At each node a vector of the ticket's confirmed term writes, a record stands
+ * on the ticket without its term too (`termWrites`). What a step does first is
+ * one rule, `gapAt`, over the term, the resolutions the ticket holds, the
+ * content as it is and main's content (REQ-FLOW-005 step 1, D263).
+ *
  * @uses C2 C3 C5 C6 C7 C14
- * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004 REQ-METHOD-003
+ * @is REQ-ALG-004 REQ-METHOD-006 REQ-FLOW-004 REQ-FLOW-005 REQ-METHOD-003
  */
 import { difference, paths } from "../kit/map_difference.js"
 import { all, type Tri } from "../kit/three_valued.js"
 import { restsOn, type Acceptance, type Stretch, type Vector } from "../graph/terms.js"
-import { carries, denoted, nodesOf, type Denoted, type TermEntry } from "../graph/walk.js"
+import { carries, denoted, nodesOf, vectorsOf, type Denoted, type TermEntry } from "../graph/walk.js"
 import { readTerm } from "../graph/written.js"
-import { ASKED, declaration, factsOf, TICKET, type CheckResult, type Given, type Recorded, type Snapshot } from "./facts.js"
+import { ASKED, declaration, factsOf, TICKET, type CheckResult, type Given, type Recorded, type Refused, type Snapshot } from "./facts.js"
 import { arrowOf, below, beyond, breaks, checksOf, declaredAt, placedOf, type Arrow, type WellFormed } from "./well_formed.js"
 
 export interface Outcome {
@@ -133,9 +138,9 @@ export function checkOrder(graph: WellFormed, among: readonly Vector[]): readonl
   return [...among.filter((v) => v.first === true).map((v) => v.name), ...[...graph.below.keys()].filter((n) => read.has(n))]
 }
 
-/** Whether a reading does the checks declared of `at`, on what it read before them in `checkOrder`, for the step on `stepping` where there is one: CALCULUS L3. On the first entry to a vector its working session starts whatever a check says, so none is done (D209). */
+/** Whether a reading does the checks declared of `at`, on what it read before them in `checkOrder`, for the step on `stepping` where there is one: CALCULUS L3. On a step's first reading where nothing has been delivered by the vector under the ticket, its working session starts whatever a check says, so none is done (D263). */
 export function counts(graph: WellFormed, at: string, snapshot: Snapshot, stepping?: Vector): boolean {
-  if (stepping !== undefined && firstEntry(graph, stepping, snapshot)) return false
+  if (stepping !== undefined && undelivered(graph, stepping, snapshot)) return false
   if (graph.graph.vectors.some((v) => v.first === true && v.name === at)) return stepping?.name === at || standing(graph, at, "decision", snapshot)?.says === "yes"
   const own = (n: string): boolean => stepping !== undefined && placedOf(graph, stepping).writes.includes(n)
   return snapshot.identities.has(at) && (own(at) || recordsWhy(graph, at, snapshot) === undefined) &&
@@ -411,13 +416,13 @@ export function recordsOf(graph: WellFormed, v: Vector, kind: Acceptance): reado
 /**
  * What a record kept under `at` stands for: under the first vector's name, the
  * ticket and what that vector declares of it; at a node, that node, what it
- * declares of itself, the nodes it depends on and, where the ticket enters at
- * it, the ticket without its term (D141, D168, D175).
+ * declares of itself, the nodes it depends on and, where a vector of the
+ * ticket's confirmed term writes it, the ticket without its term (D141, D168,
+ * D175, D263).
  */
 export function standingKeys(graph: WellFormed, at: string, snapshot: Snapshot): readonly string[] {
   if (graph.graph.vectors.some((v) => v.first === true && v.name === at)) return [TICKET, declaration(at)]
-  const enters = snapshot.ticket === "simplest" ? undefined : snapshot.ticket.enters
-  return [at, declaration(at), ...(dependsOf(graph).get(at) ?? []), ...(enters === at ? [ASKED] : [])]
+  return [at, declaration(at), ...(dependsOf(graph).get(at) ?? []), ...(termWrites(graph, snapshot).has(at) ? [ASKED] : [])]
 }
 
 /**
@@ -513,19 +518,74 @@ export function passes(graph: WellFormed, vector: Vector, snapshot: Snapshot): P
 }
 
 /**
- * The first entry to a vector under the ticket's confirmed term (REQ-FLOW-005
- * step 1, D209): the confirmation of the induction stands, the term names the
- * vector, and the ticket's checklist and resolutions name neither the vector
- * nor a name it records at. Its working session then starts with no question
- * and no evaluation before it. The first vector, an inner vector and every
- * vector of the simplest ticket are judged first, as is a vector after any
- * work under the ticket.
+ * The vectors of the ticket's confirmed term, by name: where the user's
+ * confirmation of the induction stands with a yes, each vector the ticket's
+ * term names, with every vector of the inner workflows of each; none for the
+ * simplest ticket, on main, or where the confirmation does not stand
+ * (REQ-ALG-004, REQ-FLOW-005 step 1, D263).
  */
-export function firstEntry(graph: WellFormed, v: Vector, snapshot: Snapshot): boolean {
+export function confirmedTerm(graph: WellFormed, snapshot: Snapshot): ReadonlySet<string> {
   const ticket = snapshot.ticket
   const first = graph.graph.vectors.find((w) => w.first === true)
-  if (ticket === "simplest" || first === undefined || v.first === true || !(ticket.term ?? []).includes(v.name)) return false
-  if (standing(graph, first.name, "decision", snapshot)?.says !== "yes") return false
-  const worked = new Set(ticket.worked ?? [])
-  return ![v.name, ...recordsOf(graph, v, "evaluation"), ...recordsOf(graph, v, "decision")].some((n) => worked.has(n))
+  if (ticket === "simplest" || first === undefined || ticket.term === undefined) return new Set()
+  if (standing(graph, first.name, "decision", snapshot)?.says !== "yes") return new Set()
+  const named = graph.graph.vectors.filter((w) => w.first !== true && (ticket.term ?? []).includes(w.name))
+  return new Set(named.flatMap((w) => [w.name, ...vectorsOf(w.function, graph.registry).map((x) => x.name)]))
+}
+
+/** The nodes the vectors of the ticket's confirmed term write: at each, a resolution is read from the branch's ticket alone and stands on the ticket without its term (REQ-ALG-004, D263). */
+export function termWrites(graph: WellFormed, snapshot: Snapshot): ReadonlySet<string> {
+  const term = confirmedTerm(graph, snapshot)
+  if (term.size === 0) return new Set()
+  return new Set(vectorsOf(graph.graph, graph.registry).filter((v) => term.has(v.name)).flatMap((v) => placedOf(graph, v).writes))
+}
+
+/**
+ * Nothing has been delivered by the vector under the ticket (REQ-FLOW-005
+ * step 1, D263): it is of the ticket's confirmed term, and each node it writes
+ * is as main holds it where the ticket's branch and main last met (`base`),
+ * and the ticket holds no resolution at it given on the node's content as it
+ * is. Only a step's first reading holds `base`, so every later reading of the
+ * step says no here.
+ */
+export function undelivered(graph: WellFormed, v: Vector, snapshot: Snapshot): boolean {
+  const base = snapshot.base
+  if (base === undefined || v.first === true || !confirmedTerm(graph, snapshot).has(v.name)) return false
+  return placedOf(graph, v).writes.every((n) => {
+    const now = snapshot.identities.get(n)
+    const r = snapshot.records?.get(n)
+    const judgedNow = [r?.verdict, r?.answer].some((g) => g !== undefined && now !== undefined && g.on.get(n) === now)
+    return now === base.get(n) && !judgedNow
+  })
+}
+
+/** Why a gap is known at a vector, which starts its step with a working session (REQ-FLOW-005 step 1, D263). */
+export type Gap =
+  | { readonly gap: "not there" }
+  | { readonly gap: "check" }
+  /** The last resolution under this ticket at a node it writes is a no, and the node is as the no was given on. */
+  | { readonly gap: "no"; readonly at: string; readonly refused: Refused }
+  | { readonly gap: "nothing delivered" }
+  /** For the first vector: the user's no to the induction stands (REQ-FLOW-004). */
+  | { readonly gap: "induction refused" }
+
+/**
+ * The one rule of what a step does first (REQ-FLOW-005 step 1, D263): the
+ * gap known at the vector, or none, where the step starts with judgement. It
+ * reads the term, the resolutions the ticket holds, the content as it is and
+ * main's content, and no line of the checklist. The first vector for a
+ * ticket, which writes no node, starts with its working session where a check
+ * says no or the user's no to the induction stands (REQ-FLOW-004).
+ */
+export function gapAt(graph: WellFormed, v: Vector, snapshot: Snapshot, p: Passes = passes(graph, v, snapshot)): Gap | undefined {
+  const checkNo = p.outcomes.some((o) => o.source === "check" && o.result === "no")
+  if (v.first === true) return checkNo ? { gap: "check" } : standsFor(graph, v, "decision", snapshot)?.says === "no" ? { gap: "induction refused" } : undefined
+  const writes = placedOf(graph, v).writes
+  if (!writes.every((n) => snapshot.identities.has(n))) return { gap: "not there" }
+  if (checkNo) return { gap: "check" }
+  for (const n of writes) {
+    const r = snapshot.refused?.get(n)
+    if (r !== undefined && r.on.get(n) === snapshot.identities.get(n)) return { gap: "no", at: n, refused: r }
+  }
+  return undelivered(graph, v, snapshot) ? { gap: "nothing delivered" } : undefined
 }

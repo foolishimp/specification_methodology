@@ -90,7 +90,7 @@ export type Run =
   /** A command, run in the workspace's folder; yes when it exits with zero. */
   | { readonly kind: "command"; readonly argv: readonly string[] }
   /** A field of the branch's ticket: present; or equal to `is`; or not equal to `is_not` (absent counts as not equal). */
-  | { readonly kind: "ticket_field"; readonly field: string; readonly is?: string; readonly is_not?: string }
+  | { readonly kind: "ticket_field"; readonly field: string; readonly plain_text?: true; readonly is?: string; readonly is_not?: string }
   /** Every line the user wrote in the branch's ticket, as main holds it, is still in it. */
   | { readonly kind: "ticket_kept" }
   /**
@@ -231,7 +231,7 @@ export function isName(name: string): boolean {
 }
 
 /** A place is a path relative to the workspace: parts joined by "/", none empty, "." or "..". A path does not start with `#`. */
-function isPlace(place: string): boolean {
+export function isPlace(place: string): boolean {
   return !place.startsWith("#") && place.split("/").every((part) => part !== "" && part !== "." && part !== "..")
 }
 
@@ -294,6 +294,9 @@ export function reference(name: string, stretch: { readonly enters?: string | un
 function checkOf(check: Check, where: string): Check {
   if (check.name.trim() === "") throw new TermRefused("checks", where, "has no name")
   const run = check.run
+  if (run.kind === "ticket_field" && run.plain_text && (run.is !== undefined || run.is_not !== undefined)) {
+    throw new TermRefused("checks", `${where} '${check.name}'`, "combines plain_text with is or is_not")
+  }
   if (run.kind === "ticket_field" && run.is !== undefined && run.is_not !== undefined) {
     throw new TermRefused("checks", `${where} '${check.name}'`, "says both is and is_not")
   }

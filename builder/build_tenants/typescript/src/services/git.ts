@@ -73,7 +73,7 @@ export class Git extends Context.Service<Git, {
   readonly currentLine: (folder: string) => Effect.Effect<string | undefined, GitRefused>
   readonly tipOf: (folder: string, name: string) => Effect.Effect<string | undefined, GitRefused>
   /** Commits what the folder holds, or only `paths`, on the line named `line`, staging where it must in an index of the commit's own at `index`, in a place git ignores within the folder; none where nothing changed, and the files where git could not merge them. Below the top of a repository, a merge in progress is completed only where it takes in what the line `taken` holds (D240). */
-  readonly commit: (folder: string, index: string, line: string, message: string, paths?: readonly string[], taken?: string) => Effect.Effect<Committed, GitRefused>
+  readonly commit: (folder: string, index: string, line: string, message: string, paths?: readonly string[], taken?: string, guard?: Lines.CommitGuard) => Effect.Effect<Committed, GitRefused>
   /** Commits on `line` the file at `path` as `text` gives it, and nothing else the folder holds; none where the line's tip holds that text there (REQ-FLOW-006 step 3, D227). */
   readonly commitText: (folder: string, index: string, line: string, message: string, path: string, text: string) => Effect.Effect<string | undefined, GitRefused>
   /** Puts the file at `path` as the line `from` has it in the folder, by git. */
@@ -89,6 +89,7 @@ export class Git extends Context.Service<Git, {
   /** Of the files asked for, by a name of git's and a path from the folder, those git holds, by their place in the list (D239). */
   readonly presentAt: (folder: string, asked: readonly (readonly [string, string])[]) => Effect.Effect<ReadonlySet<number>, GitRefused>
   /** The names of the files at a folder's path under a name of git's (D239). */
+  readonly modesAt: (folder: string, rev: string, path: string) => Effect.Effect<ReadonlyMap<string, string>, GitRefused>
   readonly namesAt: (folder: string, rev: string, path: string) => Effect.Effect<readonly string[], GitRefused>
   /** Takes the line `from` into `line`, which the folder is on, in the folder (D240). */
   readonly takeInto: (folder: string, line: string, from: string, message: string) => Effect.Effect<Merged, GitRefused>
@@ -97,12 +98,12 @@ export class Git extends Context.Service<Git, {
   readonly holdsAll: (folder: string, name: string) => Effect.Effect<boolean, GitRefused>
   readonly changedLines: (folder: string, from: string, to?: string) => Effect.Effect<readonly Lines.Changed[], GitRefused>
   /** The commit where `from` and the line `name` last met; none where they share none. */
-  readonly mergeBase: (folder: string, from: string, name: string) => Effect.Effect<string | undefined, GitRefused>
+  readonly mergeBase: (folder: string, from: string, name: Lines.HistoryLine) => Effect.Effect<string | undefined, GitRefused>
   /** The commits the line `line` holds and `from` does not, but merges, whose message is `message` alone and which change a file at `paths`; oldest first (D244). */
   readonly commitsWith: (folder: string, from: string, line: string, message: string, paths: readonly string[]) => Effect.Effect<readonly string[], GitRefused>
   /** The lines named one of `names`, or below one. */
   readonly linesNamed: (folder: string, names: readonly string[]) => Effect.Effect<readonly string[], GitRefused>
-  readonly mergesOn: (folder: string, line: string) => Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], GitRefused>
+  readonly mergesOn: (folder: string, line: Lines.HistoryLine) => Effect.Effect<readonly { readonly commit: string; readonly parents: readonly string[] }[], GitRefused>
 }>()("stdo-builder/Git") {}
 
 export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSpawner> = Layer.effect(
@@ -134,7 +135,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       makeRepository: (folder, line) => lift(Lines.makeRepository(folder, line)),
       currentLine: (folder) => lift(Lines.currentLine(folder)),
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
-      commit: (folder, index, line, message, paths, taken) => lift(Lines.commit(folder, index, line, message, paths, taken)),
+      commit: (folder, index, line, message, paths, taken, guard) => lift(Lines.commit(folder, index, line, message, paths, taken, guard)),
       commitText: (folder, index, line, message, path, text) => lift(Lines.commitText(folder, index, line, message, path, text)),
       takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       makeLine: (folder, line, commit) => lift(Lines.makeLine(folder, line, commit)),
@@ -142,6 +143,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       heldElsewhere: (folder, line) => lift(Lines.heldElsewhere(folder, line)),
       remoteLines: (folder, names) => lift(Lines.remoteLines(folder, names)),
       presentAt: (folder, asked) => lift(Lines.presentAt(folder, asked)),
+      modesAt: (folder, rev, path) => lift(Lines.modesAt(folder, rev, path)),
       namesAt: (folder, rev, path) => lift(Lines.namesAt(folder, rev, path)),
       takeInto: (folder, line, from, message) => lift(Lines.takeInto(folder, line, from, message)),
       mergeInto: (folder, line, from, message) => lift(Lines.mergeInto(folder, line, from, message)),

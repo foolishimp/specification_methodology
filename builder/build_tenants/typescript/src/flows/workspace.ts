@@ -32,7 +32,7 @@
  * @uses C14 C5 C6 C3 C4 C13 C16 C17 H5 H1
  * @is REQ-FLOW-001 REQ-FLOW-002 REQ-FLOW-004 REQ-FLOW-007 REQ-FLOW-010 REQ-INTERFACE-001 REQ-INTERFACE-002 REQ-ALG-012 REQ-PARAM-001
  */
-import { decide, each, end, sequence, using } from "../kit/calculus.js"
+import { decide, each, end, fault, sequence, using } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
 import { fieldsOf, valuesOf, withoutField } from "../kit/field_lines.js"
 import { anything, count, list, literal, names, oneOf, optional, read, record, text, write, writeLine } from "../kit/lossless_encoding.js"
@@ -44,7 +44,7 @@ import { declaration, FRAMEWORK, lineText, readLine, type Board, type TicketLine
 import type { Release } from "../algorithms/brief.js"
 import type { FrameworkPlaces } from "../algorithms/trespass.js"
 import { well_formed, type Reason, type WellFormed } from "../algorithms/well_formed.js"
-import { Files, type FileRefused } from "../services/files.js"
+import { Files, FileRefused } from "../services/files.js"
 import { Git, type GitRefused } from "../services/git.js"
 import type { LogRefused } from "../services/log.js"
 import { Sessions, type Mark } from "../services/sessions.js"
@@ -124,7 +124,24 @@ export const insideSession = (folder: string): Flow<string | undefined, Fault> =
 
 // ---- The settings
 
+// REQ-FLOW-004. An owner's comparison names inputs, never their contents.
+// The comparison itself is excluded from its subject to avoid a circular identity.
+const IntakeShape = record({
+  reviewed: optional(text),
+  sources: list(text),
+  review: optional(record({
+    subject: text, requests: list(text), evidence: text,
+    decision: oneOf([literal("continue"), literal("satisfied"), literal("create"), literal("reconcile"), literal("disputed")]),
+    carrier: optional(text),
+    gap: optional(record({
+      against: list(text), owner: text, constraints: text, reuse: text,
+      interaction: text, increment: text, disproof: text
+    }))
+  }))
+})
+
 export interface Settings {
+  readonly intake?: typeof IntakeShape.Type
   /** The definition file the method requires. */
   readonly definition: string
   /** The record of the release of this product that builds the governed product, as it stands: any value, which only a run reads (REQ-FLOW-010, D197). */
@@ -139,6 +156,8 @@ export interface Settings {
   readonly limits?: { readonly sessions?: number; readonly minutes?: number }
   /** For each agent, the fields of the one object it prints that report its cost and its calls, and the cost's unit (D91, D102). */
   readonly reports?: Readonly<Record<string, Reports>>
+  /** The context binding the user named at set-up, by its place and the sha256 of its content (REQ-FLOW-002, REQ-ALG-007, D261). */
+  readonly context?: { readonly place: string; readonly identity: string }
 }
 
 /** The fields of what an agent prints that report a session's cost and its calls, and the unit the cost is in. */
@@ -149,6 +168,7 @@ export interface Reports {
 }
 
 export const SettingsShape = record({
+  intake: optional(IntakeShape),
   definition: text,
   builder: optional(anything),
   agents: names(list(text)),
@@ -156,7 +176,8 @@ export const SettingsShape = record({
   evaluation: text,
   vectors: optional(names(record({ work: optional(text), evaluation: optional(text) }))),
   limits: optional(record({ sessions: optional(count), minutes: optional(count) })),
-  reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) })))
+  reports: optional(names(record({ cost: optional(text), calls: optional(text), unit: optional(text) }))),
+  context: optional(record({ place: text, identity: text }))
 })
 
 /** The tools of the default agent's session: the agent's own, for reading, writing and running commands, and none that starts another agent (D198). */
@@ -328,6 +349,13 @@ export const frameworkPart = (written: string): string => valuesOf(written, FRAM
 /** A ticket's text with lines added to the framework's part, at its end. */
 export const withLines = (text: string, lines: readonly TicketLine[]): string =>
   `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${lines.map((l) => `- ${FRAMEWORK}: ${lineText(l)}\n`).join("")}`
+/** Adds lines to the framework's part of the ticket at `path` in `folder`, at its end, each given by its words after the field (D202, D263). */
+export const addWords = (folder: string, path: string, words: readonly string[]): Flow<void, Fault> =>
+  using(Files, (files) =>
+    decide(files.read(at(folder, path)), (written) => {
+      const text = written ?? ""
+      return words.length === 0 ? end(undefined) : files.write(at(folder, path), `${text}${text === "" || text.endsWith("\n") ? "" : "\n"}${words.map((w) => `- ${FRAMEWORK}: ${w}\n`).join("")}`)
+    }))
 /** Adds lines to the framework's part of the ticket at `path` in `folder`, at its end. */
 export const addLines = (folder: string, path: string, lines: readonly TicketLine[]): Flow<void, Fault> =>
   using(Files, (files) =>
@@ -378,7 +406,9 @@ export interface Workspace {
   readonly declared: ReadonlyMap<string, string>
   /** The method release the definition file selects, by its identity, where it names one (D89). */
   readonly release?: Release
-  /** The identities of main's graph, registry and definition file, by path, from their texts: a record under a commit where they are the same declares as `declared` gives (D203). */
+  /** The product the definition file selects, by its identity (D261). */
+  readonly product?: string
+  /** The identities of the current settings, graph, registry and definition file, by path, from their texts: a record under a commit where they are the same declares as `declared` gives (D203). */
   readonly basis: ReadonlyMap<string, string>
 }
 
@@ -452,13 +482,15 @@ export const openWorkspace = (root: string, main: string, within: string, on?: s
       return decide(files.read(at(root, settings.value.definition)), (definition): Flow<Workspace | { readonly refused: readonly Reason[] }, Fault> => {
         const verdict = well_formed(graphText, registryText, placesNamedIn(definition ?? ""))
         const release = releaseNamedIn(definition ?? "")
+        const parsed = read(anything, definition ?? "")
+        const product = fieldOf(fieldOf("value" in parsed ? parsed.value : undefined, "product"), "definition_id")
         if ("no" in verdict) return end({ refused: verdict.no })
         const graph = verdict.yes
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
-            decide(each([[PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
+            decide(each([[PLACES.settings, settingsText], [PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
               decide(git.gitDirOf(root), (gitDir) =>
-                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }) })))))
+                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }), ...(typeof product === "string" ? { product } : {}) })))))
       })
     }))
 
@@ -520,31 +552,68 @@ export const watchedPlaces = (ws: Workspace): readonly string[] => {
 
 // ---- The board
 
-/** The tickets of one lane of the folder as it is, by name, each read for whether it is the simplest ticket. */
-const laneOf = (folder: string, lane: Lane): Flow<readonly TicketOnBoard[]> =>
-  using(Files, (files) =>
-    decide(files.list(at(folder, PLACES.lanes[lane])), (listed) =>
-      each(listed.filter((file) => file.endsWith(".md")).map((file) => file.slice(0, -".md".length)), (name) =>
-        decide(files.read(at(folder, ticketPath(lane, name))), (written): Flow<TicketOnBoard> =>
-          end(fieldsOf(written ?? "").get("simplest") === "yes" ? { name, simplest: true } : { name })))))
+export const ticketNames = (listed: readonly string[]) =>
+  listed.filter(file => file.endsWith(".md")).map(file => file.slice(0, -".md".length))
 
-/** The three ticket lanes as the folder has them now: on a ticket's branch, the branch's. */
-export const boardOf = (folder: string): Flow<Board> =>
-  decide(each(["backlog", "active", "done"] as const, (lane) => laneOf(folder, lane)), (lanes) => end({ backlog: lanes[0] ?? [], active: lanes[1] ?? [], done: lanes[2] ?? [] }))
+/** Recognise only the work owner's exact historical forwarder. The lane
+ * supplies state. Never read a target supplied by the link itself. */
+const forwarder = (name: string, link: string) => link === "../completed/" + name + ".md"
+const completed = (name: string, body: string | undefined) => {
+  const rows = (body ?? "").split("\n").slice(0, 24)
+  const field = (key: string, value: string) => {
+    const entries = rows.filter(s => s.startsWith("| " + key + " |"))
+    return entries.length === 1 && entries[0] === "| " + key + " | " + value + " |"
+  }
+  const id = /^(T-[0-9]+)(?:-|$)/.exec(name)?.[1]
+  return !!id && field("id", id) && field("status", "completed")
+}
 
-/**
- * The board, the three ticket lanes as main has them, read from git by the
- * commit `rev` names and the path, never from a folder (REQ-ALG-010,
- * REQ-FLOW-001; D239). A ticket of the backlog or the active lane is read for
- * whether it is the simplest ticket.
- */
+export const laneNames = (folder: string, lane: Lane): Flow<readonly string[], Fault> =>
+  using(Files, files => decide(files.listHere(at(folder, PLACES.lanes[lane])), listed =>
+    decide(each(ticketNames(listed), (name): Flow<string | undefined, Fault> => {
+      const path = at(folder, ticketPath(lane, name))
+      const bad = fault(new FileRefused(path, "Recover the local ticket or its completed record."))
+      return decide(files.link(path), link => {
+        if (link === undefined) return decide(files.fileHere(path), local => local ? end(name) : bad)
+        if (lane !== "active" || !forwarder(name, link)) return bad
+        const done = at(folder, ticketPath("done", name))
+        return decide(files.fileHere(done), local => !local ? bad :
+          decide(files.read(done), written => completed(name, written) ? end(undefined) : bad))
+      })
+    }), names => end(names.filter((n): n is string => n !== undefined)))))
+
+const onBoard = (name: string, body?: string): TicketOnBoard =>
+  fieldsOf(body ?? "").get("simplest") === "yes" ? { name, simplest: true } : { name }
+
+const laneOf = (folder: string, lane: Lane): Flow<readonly TicketOnBoard[], Fault> =>
+  using(Files, files => decide(laneNames(folder, lane), names =>
+    each(names, name => lane === "done" ? end(onBoard(name)) :
+      decide(files.read(at(folder, ticketPath(lane, name))), written => end(onBoard(name, written))))))
+
+const lanes = ["backlog", "active", "done"] as const
+const boardFrom = (rows: readonly (readonly TicketOnBoard[])[]): Board =>
+  ({ backlog: rows[0] ?? [], active: rows[1] ?? [], done: rows[2] ?? [] })
+
+export const boardOf = (folder: string): Flow<Board, Fault> =>
+  decide(each(lanes, lane => laneOf(folder, lane)), rows => end(boardFrom(rows)))
+
+/** Read the selected commit, including entry modes. Do not consult a
+ * checkout on a different branch to interpret a historical link. */
 export const boardAt = (root: string, rev: string): Flow<Board, Fault> =>
-  using(Git, (git) =>
-    decide(each(["backlog", "active", "done"] as const, (lane) =>
-      decide(git.namesAt(root, rev, PLACES.lanes[lane]), (names) =>
-        each(names.filter((n) => n.endsWith(".md")).map((n) => n.slice(0, -".md".length)), (name): Flow<TicketOnBoard> =>
-          lane === "done" ? end({ name }) : decide(git.textAt(root, rev, ticketPath(lane, name)), (written) => end(fieldsOf(written ?? "").get("simplest") === "yes" ? { name, simplest: true } : { name }))))), (lanes) =>
-      end({ backlog: lanes[0] ?? [], active: lanes[1] ?? [], done: lanes[2] ?? [] })))
+  using(Git, git => decide(each(lanes, lane => git.modesAt(root, rev, PLACES.lanes[lane])), modes =>
+    decide(each(lanes, (lane) => {
+      const entries = modes[lanes.indexOf(lane)]!
+      return decide(each(ticketNames([...entries.keys()]), (name): Flow<TicketOnBoard | undefined, Fault> => {
+        const file = ticketPath(lane, name)
+        const mode = entries.get(name + ".md")
+        if (mode?.startsWith("100")) return lane === "done" ? end(onBoard(name)) :
+          decide(git.textAt(root, rev, file), text => end(onBoard(name, text)))
+        const bad = fault(new FileRefused(file, "Recover the local ticket or its completed record."))
+        if (lane !== "active" || mode !== "120000" || !modes[2]?.get(name + ".md")?.startsWith("100")) return bad
+        return decide(git.textAt(root, rev, file), link => !forwarder(name, link ?? "") ? bad :
+          decide(git.textAt(root, rev, ticketPath("done", name)), body => completed(name, body) ? end(undefined) : bad))
+      }), rows => end(rows.filter((entry): entry is TicketOnBoard => entry !== undefined)))
+    }), rows => end(boardFrom(rows)))))
 
 /** The branch a ticket's text records it left, the last one where it records more; none where it records none (REQ-FLOW-004, D239). */
 export const leftIn = (written: string): string | undefined => {

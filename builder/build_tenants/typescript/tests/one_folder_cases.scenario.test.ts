@@ -28,7 +28,9 @@
  *   (REQ-FLOW-008).
  * - Inside a larger repository, git cannot take main into the ticket's branch
  *   for a file outside the folder; the user resolves it and stages it, and the
- *   next run completes that merge with both parents (REQ-FLOW-008).
+ *   next run completes that merge with both parents (REQ-FLOW-008); its first
+ *   words say so, and name the file from the repository's top, outside the
+ *   folder (REQ-FLOW-003 step 1).
  * - Inside a larger repository, a run starts while the user has a merge of
  *   their own under way, of a branch that changed a file outside the folder:
  *   on main with no ticket active, merged and not committed, or left unmerged;
@@ -429,6 +431,13 @@ describe("REQ-FLOW-008, REQ-FLOW-003 step 1: inside a larger repository, main ta
     expect(takenIn.merge.parents).toEqual([takenIn.tipStopped, takenIn.main])
     expect(takenIn.merge.subject).toBe("what the user changed by hand")
     expect(takenIn.merge.author).toBe("STDO Builder")
+  })
+  it("the run's first words say that its commit of the user's change by hand completes the merge in progress, on the ticket's branch, and name the file outside the folder by its path from the repository's top, saying it lies outside", () => {
+    const first = takenIn.ran.out.split("\n")[0] ?? ""
+    expect(first, takenIn.ran.out).toContain("as your change by hand")
+    expect(first).toContain(`stdo/${takenIn.ticket}`)
+    expect(first).toContain("completing the merge that was in progress")
+    expect(first).toContain("other/c.md (changed; from the repository's top, outside the workspace's folder)")
   })
   it("git's merge is no longer under way, and the ticket's branch holds the file as the user resolved it", () => {
     expect(takenIn.merging).toBe(false)

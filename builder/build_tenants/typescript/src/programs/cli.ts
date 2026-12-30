@@ -3,7 +3,7 @@
  * The command-line program (REQ-INTERFACE-001): it reads a command and its
  * inputs, passes them to the library, prints the words the library gives back
  * and exits with its exit code. It holds no check, no decision and no step of
- * a run. Its commands: set up, write a ticket, run, answer, show, list the
+ * a run. Its commands: set up, triage, write a ticket, run, answer, show, list the
  * registry, and record the release that builds the product (REQ-FLOW-010).
  * A command it does not know, or one not given what it needs, it ends with
  * the usage and the code 2.
@@ -30,13 +30,33 @@ const setup = Command.make("setup", {
   workspace,
   name: Flag.String("name").pipe(Flag.withDescription("A name for the product")),
   release: Flag.String("release").pipe(Flag.withDescription("The method release, by its URI"), Flag.withDefault(Library.RELEASE.uri)),
-  manifest: Flag.String("manifest").pipe(Flag.withDescription("The sha256 of the release's manifest"), Flag.withDefault(Library.RELEASE.manifest))
-}, (c) => say(() => Library.setup(c.workspace, { name: c.name, release: { uri: c.release, manifest: c.manifest } })))
+  manifest: Flag.String("manifest").pipe(Flag.withDescription("The sha256 of the release's manifest"), Flag.withDefault(Library.RELEASE.manifest)),
+  context: Flag.String("context").pipe(Flag.withDescription("A context binding, by its path"), Flag.withDefault(""))
+}, (c) => {
+  const context = given(c.context)
+  return say(() => Library.setup(c.workspace, { name: c.name, release: { uri: c.release, manifest: c.manifest }, ...(context === undefined ? {} : { context }) }))
+})
+
+const guide = Command.make("guide", {
+  workspace,
+  profile: Flag.String("profile").pipe(Flag.withDescription("sdlc, worldmodel or combined. Omit to list."), Flag.withDefault("")),
+  request: Flag.String("request").pipe(Flag.withDescription("Workspace JSON request for new, inspect or maintain"), Flag.withDefault("")),
+  at: Flag.String("at").pipe(Flag.withDescription("Authoritative time of this inspection"), Flag.withDefault("")),
+  reader: Flag.String("reader").pipe(Flag.withDescription("Assigned reader"), Flag.withDefault("")),
+  pin: Flag.String("pin").pipe(Flag.withDescription("Independent authority digest"), Flag.withDefault(""))
+}, c => say(() => Library.guide(c.workspace, c)))
+
+const triage = Command.make("triage", {
+  workspace,
+  find: Flag.String("find").pipe(Flag.withDescription("Find ticket references by path or text"), Flag.withDefault("")),
+  words: Argument.String("words").pipe(Argument.withDescription("The intended outcome"))
+}, c => say(() => Library.triage(c.workspace, c.words, c.find)))
 
 const ticket = Command.make("ticket", {
+  admission: Flag.String("admission").pipe(Flag.withDescription("The current decision from triage"), Flag.withDefault(undefined)),
   workspace,
   words: Argument.String("words").pipe(Argument.withDescription("What you want, in your words"))
-}, (c) => say(() => Library.ticket(c.workspace, c.words)))
+}, (c) => say(() => Library.ticket(c.workspace, c.words, c.admission)))
 
 const run = Command.make("run", {
   workspace,
@@ -65,7 +85,7 @@ const show = Command.make("show", { workspace }, (c) => say(() => Library.show(c
 const registry = Command.make("registry", { workspace }, (c) => say(() => Library.registry(c.workspace)))
 const recordRelease = Command.make("record-release", { workspace }, (c) => say(() => Library.recordRelease(c.workspace)))
 
-const program = Command.make("stdo-builder").pipe(Command.withSubcommands([setup, ticket, run, answer, show, registry, recordRelease]))
+const program = Command.make("stdo-builder").pipe(Command.withSubcommands([setup, guide, triage, ticket, run, answer, show, registry, recordRelease]))
 
 // A command that is not known, or is not given what it needs, has had the usage printed by the time it fails here; it ends with 2, the code the instructions give for it (REQ-INTERFACE-001, D251).
 Command.run(program, { version: "0.0.0" }).pipe(

@@ -7,11 +7,16 @@
  * the calls each reported and their sums. A cost is given with its unit, and
  * costs are summed only where they share one (D102). A cost that is a number,
  * and the sum, are given to the cent; the sum is of the costs as reported
- * (D195). Nothing is kept.
+ * (D195). A ticket whose ruling on what changed is owed while the branch it
+ * left holds its file outside the active lane is given as an active one, with
+ * where that branch holds its file, or that it holds it no longer, and that
+ * branch named as the branch it left; it is not withdrawn (D258). Nothing is
+ * kept.
  *
  * @uses C8 C10 C3 C5 C6 H1
  * @is REQ-ALG-012
  */
+import { reviewOf, type Review } from "./reviewed.js"
 import type { Step } from "../kit/append_only_log.js"
 import { firstMatch, type Rule } from "../kit/first_match.js"
 import { covered, pathsOf, type Vector, type Workflow } from "../graph/terms.js"
@@ -28,10 +33,18 @@ export type Waits =
   | { readonly on: "ruling"; readonly vector: string; readonly question: string; readonly from: "kept" }
   | { readonly on: "answer"; readonly vector: string; readonly asset: string; readonly question?: string; readonly from: "ticket"; readonly when?: string }
   | { readonly on: "induction"; readonly from: "ticket" }
-  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string; readonly from: "log"; readonly when?: string }
+  /** Held up: the checks that said no and where what they found is kept; or, where the last working session left what was refused as it was, where the evaluation's findings or the ticket with the user's reason, and what the session printed, are kept (D263). */
+  | { readonly on: "held up"; readonly vector: string; readonly checks: readonly string[]; readonly found?: string; readonly asWas?: AsWasSeen; readonly from: "log"; readonly when?: string }
   | { readonly on: "work"; readonly vector: string; readonly from: "log"; readonly when?: string }
   | { readonly on: "merge"; readonly from: "log"; readonly when?: string }
   | { readonly on: "unknown" }
+
+/** What the log says of a run that stopped because the last working session left what was refused as it was (REQ-ALG-012, D263). */
+export interface AsWasSeen {
+  readonly findings?: string
+  readonly reason?: string
+  readonly printed?: string
+}
 
 export interface SessionSeen {
   readonly vector: string
@@ -58,8 +71,18 @@ export interface TicketRuns {
   readonly calls?: number
 }
 
+/** The last question a run asked on a ticket's vector, by the commit its delivery names, and whether the working session of that step left the nodes as they were (D263). */
+export interface AskedSeen {
+  readonly vector: string
+  readonly commit?: string
+  readonly asWas: boolean
+}
+
 /** The running result of one fold of the log. The pass over the log is the event log's reader (C10). */
-export type LogFold = Map<string, { last?: { ending: string; why: string; at?: string }; step?: { vector: string; failing: string[] }; sessions: SessionSeen[]; attempts: Record<string, number> }>
+export type LogFold = Map<string, { last?: { ending: string; why: string; at?: string; asWas?: AsWasSeen }; asked?: AskedSeen; step?: { vector: string; failing: string[] }; sessions: SessionSeen[]; attempts: Record<string, number> }>
+
+/** The result a `run ended` entry gives where the last working session left what was refused as it was, and a `user asked` entry where the working session of the step left the nodes as they were (REQ-FLOW-007, D263). */
+export const AS_IT_WAS = "left as it was"
 
 export function startOfLog(): LogFold {
   return new Map()
@@ -72,7 +95,15 @@ export const logStep: Step<LogFold, LogEntry> = (fold, entry) => {
   const runs = fold.get(ticket) ?? { sessions: [], attempts: {} }
   fold.set(ticket, runs)
   if (entry.event === "run ended" && entry.ending !== undefined) {
-    runs.last = { ending: entry.ending, why: entry.why ?? "", ...(entry.at === undefined ? {} : { at: entry.at }) }
+    const asWas: AsWasSeen | undefined = entry.result !== AS_IT_WAS ? undefined : {
+      ...(entry.findings === undefined ? {} : { findings: entry.findings }),
+      ...(entry.path === undefined ? {} : { reason: entry.path }),
+      ...(entry.printed === undefined ? {} : { printed: entry.printed })
+    }
+    runs.last = { ending: entry.ending, why: entry.why ?? "", ...(entry.at === undefined ? {} : { at: entry.at }), ...(asWas === undefined ? {} : { asWas }) }
+  } else if (entry.event === "user asked" && entry.vector !== undefined && entry.named === undefined) {
+    // The question on a vector's delivery, not the one on what changed while a session worked.
+    runs.asked = { vector: entry.vector, ...(entry.commit === undefined ? {} : { commit: entry.commit }), asWas: entry.result === AS_IT_WAS }
   } else if ((entry.event === "check run" || entry.event === "check passed" || entry.event === "check did not pass") && entry.vector !== undefined && entry.check !== undefined) {
     // The last step's vector, and the checks that did not say yes in it.
     if (runs.step?.vector !== entry.vector) runs.step = { vector: entry.vector, failing: [] }
@@ -121,6 +152,12 @@ export interface TicketView {
   readonly changes: readonly { readonly path: string; readonly lines: number }[]
 }
 
+/** Where the branch a ticket left holds its file, where the ruling on what changed is owed on it and that branch holds the file outside the active lane: the branch, and the lane, or none where it holds the file no longer (REQ-ALG-012, D258). */
+export interface Moved {
+  readonly left: string
+  readonly lane?: "backlog" | "done"
+}
+
 export interface StandsInput {
   readonly graph: WellFormed
   readonly board: Board
@@ -131,15 +168,20 @@ export interface StandsInput {
   readonly log?: LogFold
   /** Where what the checks of a vector last found is kept. */
   readonly foundOf?: (vector: string) => string
+  /** Each ticket whose ruling on what changed is owed while the branch it left holds its file outside the active lane, by name (D258). */
+  readonly moved?: ReadonlyMap<string, Moved>
 }
 
 export interface TicketStands {
+  readonly reviewed?: Review
   readonly name: string
   readonly lane: "backlog" | "active" | "done"
   /** For an active ticket, what it waits on, as the ticket or the event log shows it. */
   readonly waits?: Waits
   readonly changed: readonly { readonly asset: string; readonly lines: number }[]
   readonly runs?: TicketRuns
+  /** For a ticket whose ruling on what changed is owed, where the branch it left holds its file outside the active lane, or that it holds it no longer (D258). */
+  readonly moved?: Moved
 }
 
 export interface Standing {
@@ -200,6 +242,7 @@ function waitsOf(shows: TicketShows | undefined, runs: LogFold extends Map<strin
   const last = runs?.last
   const when = last?.at === undefined ? {} : { when: last.at }
   if (!logFound || step === undefined) return { on: "unknown" }
+  if (last?.ending === "stopped" && last.asWas !== undefined) return { on: "held up", vector: step.vector, checks: [], asWas: last.asWas, from: "log", ...when }
   if (last?.ending === "stopped") return { on: "held up", vector: step.vector, checks: step.failing, ...(foundOf === undefined ? {} : { found: foundOf(step.vector) }), from: "log", ...when }
   if (last?.ending === "done") return { on: "merge", from: "log", ...when }
   return { on: "work", vector: step.vector, from: "log", ...when }
@@ -207,7 +250,11 @@ function waitsOf(shows: TicketShows | undefined, runs: LogFold extends Map<strin
 
 export function stands(input: StandsInput): Standing {
   const nodes = nodesOf(input.graph.graph, input.graph.registry)
-  const lanes = [["backlog", input.board.backlog], ["active", input.board.active], ["done", input.board.done]] as const
+  // A ticket whose ruling is owed is given in the active lane, wherever the board read holds it (D258).
+  const moved = input.moved ?? new Map<string, Moved>()
+  const others = (ts: Board["active"]): Board["active"] => ts.filter((t) => !moved.has(t.name))
+  const owedActive = [...moved.keys()].filter((n) => !input.board.active.some((t) => t.name === n)).map((name) => ({ name }))
+  const lanes = [["backlog", others(input.board.backlog)], ["active", [...input.board.active, ...owedActive]], ["done", others(input.board.done)]] as const
   const onBoard = new Set<string>()
   const tickets: TicketStands[] = []
   for (const [lane, list] of lanes) {
@@ -219,12 +266,15 @@ export function stands(input: StandsInput): Standing {
         return touched.length === 0 ? [] : [{ asset: node.name, lines: (view?.changes ?? []).filter((c) => touched.includes(c.path)).reduce((sum, c) => sum + c.lines, 0) }]
       })
       const runs = input.log?.get(t.name)
+      const reviewed = reviewOf(t.name)
       tickets.push({
+        ...(reviewed === undefined ? {} : { reviewed }),
         name: t.name,
         lane,
         ...(lane === "active" ? { waits: waitsOf(view?.ticket, input.log?.get(t.name), input.log !== undefined, input.foundOf) } : {}),
         changed,
-        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions.map(given), attempts: runs.attempts, ...spent(runs.sessions) } })
+        ...(runs === undefined ? {} : { runs: { ...(runs.last === undefined ? {} : { last: runs.last }), sessions: runs.sessions.map(given), attempts: runs.attempts, ...spent(runs.sessions) } }),
+        ...(lane === "active" && moved.has(t.name) ? { moved: moved.get(t.name) ?? { left: "" } } : {})
       })
     }
   }

@@ -114,7 +114,7 @@ describe("S12 the life of one ticket", () => {
     expect(said.get("accepted")?.code, said.get("accepted")?.out).toBe(0)
   })
 
-  it("after the edit on main, the ticket is taken as the user edited it, the user is asked to confirm it again, and the requirements are built again", () => {
+  it("after the edit on main, the ticket is taken as the user edited it, the user is asked to confirm it again, and then about the requirements as they stand, before any session works on them", () => {
     expect(said.get("edited")?.code, said.get("edited")?.out).toBe(0)
     expect(ws.git(["show", `stdo/${ticket}:.ai-workspace/tickets/active/${ticket}.md`])).toContain(EDITED)
     expect(sessionsAt.get("edited")).toEqual(["induct-ticket work"])
@@ -122,7 +122,7 @@ describe("S12 the life of one ticket", () => {
     expect(said.get("edited")?.out).toContain("The ticket changed after you confirmed it, and did not pass the induction's checks: ")
     expect(said.get("edited")?.out).toContain("the ticket's term composes (the ticket gives no term)")
     expect(said.get("reconfirmed")?.code, said.get("reconfirmed")?.out).toBe(0)
-    expect(sessionsAt.get("rebuilt")).toEqual(["write-requirements work"])
+    expect(sessionsAt.get("rebuilt")).toEqual([])
     expect(said.get("rebuilt")?.out).toContain("waits for your answer on write-requirements")
   })
 

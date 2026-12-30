@@ -64,12 +64,13 @@ the kit, and the rules of sections 3 and 6 hold for it as for an entry.
 | `passes` | C2, C3, C7 | Plain function. The check runner, a service, keeps check results by C4 in a map |
 | `open` | By `passes` | Plain function |
 | `next` | C3 | Plain function over `open` |
-| `brief` | C2 | Plain function |
+| `brief` | C2; C14, H1 and H4 for the start and the context (D261) | Plain functions. The step reads the start and runs the provider's public commands before it |
 | `trespass` | C1, C2 | Plain function over what differs between two identities of each folder, written as trees (D226) |
 | `progress` | The measure of C9 | Plain function |
 | `take_up` | C8 | Plain function |
 | `done` | C3 | Plain function over `passes` |
 | `stands` | C8, C10 | Plain function over one fold of the log |
+| `reviewed` | C1, C14, C15 | C14 decodes strict UTF-8 and checks the selected manifest form. C15 checks Git visibility and the bounded file reads. C1 compares the exact bytes with the supplied digests. |
 | `collides` (deferred) | C13 | git |
 | Set-up | C15, C14, C17 | A term of C17 over the file and git services |
 | A run | `next` repeated under C9, C11, C17 | A term of C17 whose four endings are its results |

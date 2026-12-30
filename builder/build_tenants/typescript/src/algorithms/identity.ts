@@ -22,6 +22,17 @@ export function identity(asset: Node, tree: IdentityMap): string | undefined {
   return there.length === 0 ? undefined : there.join("\n")
 }
 
+/**
+ * Historical content can witness a resolution only at the same binding
+ * (D297). A path newly selected by the graph might have existed all along.
+ */
+export function samePlace(now: Node, then: Node | undefined): boolean {
+  if (then === undefined || now.place !== then.place) return false
+  const left = pathsOf(now)
+  const right = pathsOf(then)
+  return left.length === right.length && left.every((p, i) => p === right[i])
+}
+
 /** The identity git gives the file or folder at each path of an asset, read back from the asset's identity: the inverse of `identity`. */
 export function byPath(asset: Node, id: string | undefined): IdentityMap {
   if (id === undefined) return new Map()
