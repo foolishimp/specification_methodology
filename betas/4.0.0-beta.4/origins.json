@@ -1,0 +1,162 @@
+{
+  "lake-manifest.json": {
+    "changes": [],
+    "input": "ac65ef297c4093ad2d4853747300268db25e1c69eeef1b24f501b68234be2322",
+    "shipped": "ac65ef297c4093ad2d4853747300268db25e1c69eeef1b24f501b68234be2322",
+    "source": "lake-manifest.json"
+  },
+  "lean-toolchain": {
+    "changes": [],
+    "input": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "shipped": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "source": "lean-toolchain"
+  },
+  "lean/STDO/Common.lean": {
+    "changes": [],
+    "input": "f5b75de0b271cfae82ff089e1de01ba5a0f789a294005ad059d63afd07d2ea87",
+    "shipped": "f5b75de0b271cfae82ff089e1de01ba5a0f789a294005ad059d63afd07d2ea87",
+    "source": "lean/STDO/Common.lean"
+  },
+  "lean/STDO/Computational.lean": {
+    "changes": [
+      [
+        "import Laws\n",
+        "import STDO.Laws\n"
+      ]
+    ],
+    "input": "ccfb2e23194716ca5e4e88c42eabe3afd9e2b177d87cd9fd071624effa9d4a5d",
+    "shipped": "b7de6f047a2935371be27b91a3374e3c7b31044a7a523f7088dddf1fe041c609",
+    "source": "lean/STDO/Computational.lean"
+  },
+  "lean/STDO/Foundations.lean": {
+    "changes": [],
+    "input": "77b2b4fbf1db3c67e1a99d93f72d5fd661fd930c300649fa7b379d06e0676622",
+    "shipped": "77b2b4fbf1db3c67e1a99d93f72d5fd661fd930c300649fa7b379d06e0676622",
+    "source": "lean/STDO/Foundations.lean"
+  },
+  "lean/STDO/Laws.lean": {
+    "changes": [
+      [
+        "import Policy\n",
+        "import STDO.Policy\n"
+      ]
+    ],
+    "input": "527a3c645d4fcc0b947f98b8d6725a77ec7d78c22eefde4e57e0767f82afd5c4",
+    "shipped": "9726a7653e8efabebe00a3c89f30a7cc3c1b89a26ce2ca6b588ddd76c486ace6",
+    "source": "assurance/t036/Laws.lean"
+  },
+  "lean/STDO/Moral.lean": {
+    "changes": [],
+    "input": "015db7a0970712971c79e825fad6e3c627836404bc7255ab8e864853003be960",
+    "shipped": "015db7a0970712971c79e825fad6e3c627836404bc7255ab8e864853003be960",
+    "source": "lean/STDO/Moral.lean"
+  },
+  "lean/STDO/Policy.lean": {
+    "changes": [],
+    "input": "97d4df2c83072875c39b1fbf0384dc5fd75f346df867a001bf26368e2a5b6e62",
+    "shipped": "97d4df2c83072875c39b1fbf0384dc5fd75f346df867a001bf26368e2a5b6e62",
+    "source": "assurance/t036/Policy.lean"
+  },
+  "lean/STDO/Primitives.lean": {
+    "changes": [],
+    "input": "4ccd7b746585b99cac89ea4cf4b1755ce04ef664ceb90f4f37af162043fbcb6f",
+    "shipped": "4ccd7b746585b99cac89ea4cf4b1755ce04ef664ceb90f4f37af162043fbcb6f",
+    "source": "lean/STDO/Primitives.lean"
+  },
+  "lean/STDO/Projection.lean": {
+    "changes": [],
+    "input": "da26d337bbd13916f55941efe4da3b8c827a565f0d4ebbca52b7a32af273f379",
+    "shipped": "da26d337bbd13916f55941efe4da3b8c827a565f0d4ebbca52b7a32af273f379",
+    "source": "lean/STDO/Projection.lean"
+  },
+  "lean/STDO/Reliance.lean": {
+    "changes": [],
+    "input": "eae450084d7e5a967c46b256873f92ae3166dfbfbe07d43b646b1c740a0ea2e5",
+    "shipped": "eae450084d7e5a967c46b256873f92ae3166dfbfbe07d43b646b1c740a0ea2e5",
+    "source": "lean/STDO/Reliance.lean"
+  },
+  "lean/WorldModel.lean": {
+    "changes": [],
+    "input": "900bb218ff2e7be8434622b1ff1c02271643472de9f6f4e2b1a4dcb8abdc656d",
+    "shipped": "900bb218ff2e7be8434622b1ff1c02271643472de9f6f4e2b1a4dcb8abdc656d",
+    "source": "lean/WorldModel.lean"
+  },
+  "lean/WorldModel/Algebra.lean": {
+    "changes": [],
+    "input": "d3e5a989614796b0dd69b8847dc2fafe9255fa9f2dd583a3a94a2470d3c4fd01",
+    "shipped": "d3e5a989614796b0dd69b8847dc2fafe9255fa9f2dd583a3a94a2470d3c4fd01",
+    "source": "lean/WorldModel/Algebra.lean"
+  },
+  "lean/WorldModel/Application.lean": {
+    "changes": [],
+    "input": "097586d9436ee59b4635a2f4bd4fb49c629490091cf46ada53cc23e20bbe24bf",
+    "shipped": "097586d9436ee59b4635a2f4bd4fb49c629490091cf46ada53cc23e20bbe24bf",
+    "source": "lean/WorldModel/Application.lean"
+  },
+  "lean/WorldModel/Basic.lean": {
+    "changes": [],
+    "input": "6943532659e566b31f2aa89ab78d6bd5fa346db03305aa15d93a5bede4e9ae76",
+    "shipped": "6943532659e566b31f2aa89ab78d6bd5fa346db03305aa15d93a5bede4e9ae76",
+    "source": "lean/WorldModel/Basic.lean"
+  },
+  "lean/WorldModel/Calculus.lean": {
+    "changes": [],
+    "input": "9d1a1f7d38d8c309216542781674b51f9d5e1c012cc58dac695350bfddd8f875",
+    "shipped": "9d1a1f7d38d8c309216542781674b51f9d5e1c012cc58dac695350bfddd8f875",
+    "source": "lean/WorldModel/Calculus.lean"
+  },
+  "lean/WorldModel/Calendar.lean": {
+    "changes": [],
+    "input": "9d9091d455ffd36f92014fb9a83f419bcfa0950703de413cb92893044c8221b0",
+    "shipped": "9d9091d455ffd36f92014fb9a83f419bcfa0950703de413cb92893044c8221b0",
+    "source": "lean/WorldModel/Calendar.lean"
+  },
+  "lean/WorldModel/Domain.lean": {
+    "changes": [],
+    "input": "4391cef547f221d4e8d7dbbbf96d21283474be2530d5e7e464d5138e828b1baa",
+    "shipped": "4391cef547f221d4e8d7dbbbf96d21283474be2530d5e7e464d5138e828b1baa",
+    "source": "lean/WorldModel/Domain.lean"
+  },
+  "lean/WorldModel/H1.lean": {
+    "changes": [],
+    "input": "226d049d7eba858d401888d83f5a46153bdf5fea56d131d2a6bd68e926deb916",
+    "shipped": "226d049d7eba858d401888d83f5a46153bdf5fea56d131d2a6bd68e926deb916",
+    "source": "lean/WorldModel/H1.lean"
+  },
+  "lean/WorldModel/ODD.lean": {
+    "changes": [],
+    "input": "a3862bc84d0166b0d3bd53c2348cc46e15e4c259655dee779b3bd51916c760cc",
+    "shipped": "a3862bc84d0166b0d3bd53c2348cc46e15e4c259655dee779b3bd51916c760cc",
+    "source": "lean/WorldModel/ODD.lean"
+  },
+  "lean/WorldModel/OODD.lean": {
+    "changes": [],
+    "input": "b3c29cdaf9161a73a2da9c25bd571633a845c4ea415cd54e692b25da8c6c1fb4",
+    "shipped": "b3c29cdaf9161a73a2da9c25bd571633a845c4ea415cd54e692b25da8c6c1fb4",
+    "source": "lean/WorldModel/OODD.lean"
+  },
+  "lean/WorldModel/Parallel.lean": {
+    "changes": [],
+    "input": "28dcfff5e2c6c719bea7a705ebd173a50e4c65a63c5b9b2ecd22739ebe8bc9e4",
+    "shipped": "28dcfff5e2c6c719bea7a705ebd173a50e4c65a63c5b9b2ecd22739ebe8bc9e4",
+    "source": "lean/WorldModel/Parallel.lean"
+  },
+  "lean/WorldModel/Realisation.lean": {
+    "changes": [],
+    "input": "1da68fa49082c21a293d2526778acc2ac3af647edaaf0a0bdf754889cb3a7bf8",
+    "shipped": "1da68fa49082c21a293d2526778acc2ac3af647edaaf0a0bdf754889cb3a7bf8",
+    "source": "lean/WorldModel/Realisation.lean"
+  },
+  "lean/WorldModel/Results.lean": {
+    "changes": [],
+    "input": "ab935ea00dec986dd30f439171aa833d7a06b453ebafc862cd4d2a7afb836ead",
+    "shipped": "ab935ea00dec986dd30f439171aa833d7a06b453ebafc862cd4d2a7afb836ead",
+    "source": "lean/WorldModel/Results.lean"
+  },
+  "lean/WorldModel/SpaceTime.lean": {
+    "changes": [],
+    "input": "374ccedfd2a815e410f00acf42dbe173260a2baed10356cd5ea42915e99f0427",
+    "shipped": "374ccedfd2a815e410f00acf42dbe173260a2baed10356cd5ea42915e99f0427",
+    "source": "lean/WorldModel/SpaceTime.lean"
+  }
+}

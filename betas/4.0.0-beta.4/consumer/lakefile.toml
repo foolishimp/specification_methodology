@@ -1,0 +1,10 @@
+name = "downstream"
+version = "0.1.0"
+defaultTargets = ["Back"]
+
+[[require]]
+name = "guided"
+path = ".."
+
+[[lean_lib]]
+name = "Back"

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+cd "$root"
+case "${1:-}" in
+  '') mode=--offline ;;
+  --online) mode=--prefer-offline ;;
+  *) echo 'Usage: bin/setup [--online]' >&2; exit 2 ;;
+esac
+python3 -IB verify.py --files
+node -e 'if (Number(process.versions.node.split(".")[0]) < 24) throw new Error("Use Node 24")'
+case "$(pnpm --version)" in
+  10.*) ;;
+  *) echo 'Use pnpm 10.' >&2; exit 2 ;;
+esac
+(cd builder && pnpm install "$mode" --prod --frozen-lockfile --ignore-scripts --ignore-workspace)
+python3 -IB verify.py --files
+bin/worldmodel "$root/example" >/dev/null
+echo 'Ready. Use bin/worldmodel DIRECTORY to read the procedure.'

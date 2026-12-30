@@ -1,0 +1,20 @@
+{
+  "product": "STDO",
+  "version": "4.0.0-beta.4",
+  "standing": "development beta",
+  "officialRelease": false,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "dependencies": {
+    "common": "4.0.0-rc.5",
+    "governance": "v4.0.0-rc.4",
+    "binding": "binding-1",
+    "exchange": "stdo.guided/2"
+  },
+  "inputs": {
+    "beta.1ArchiveSha256": "dfca136f3e7fa267a77ef7d9937098ce6de70ffdc2e5037ccfee4f50018ad860",
+    "trial15ManifestSha256": "9917050b1a8bbf904498f713ee3d8b6c54a4525f8bc60d5edd6a2c72b8a67b93",
+    "governanceManifestSha256": "0bfc99792da0266ccdbf7b46562c698aec678b9cfabae6ad011072ead3d4902b",
+    "builder": "builder/build_tenants/typescript",
+    "guide": "specification_methodology/v3/development/guided"
+  }
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Preserve the workspace and use the single installed guide path.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "$#" -lt 1 ] || [ "$1" = "--help" ]; then
+  printf '%s\n' 'Usage: bin/worldmodel WORKSPACE [--request FILE] [--at T --reader NAME] [--pin SHA256]' \
+    'Read the catalog without a request. A request file is relative to WORKSPACE.' \
+    'See README.md for creation, inspection and the synthetic example.'
+  exit 0
+fi
+workspace=$1
+shift
+case "$workspace" in
+  -*) echo 'Use a directory path such as ./-case.' >&2; exit 2 ;;
+esac
+exec "$root/bin/builder" guide "$workspace" --profile worldmodel "$@"

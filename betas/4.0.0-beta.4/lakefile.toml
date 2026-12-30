@@ -1,0 +1,16 @@
+name = "guided"
+version = "4.0.0-beta.4"
+defaultTargets = ["Procedures"]
+
+[[require]]
+name = "stdo"
+path = "stdo"
+
+[[lean_lib]]
+name = "Procedures"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Constitution"
+srcDir = "lean"
+roots = ["Duties", "Constitution", "Definitions", "DecisionSupport"]

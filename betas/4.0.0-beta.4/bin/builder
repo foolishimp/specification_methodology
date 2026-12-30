@@ -1,0 +1,20 @@
+#!/bin/sh
+# Use one installed CLI for all profiles.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ -n "${STDO_PREFIX:-}" ] && [ -x "$STDO_PREFIX/manager/bin/python3" ]; then
+  PATH="$STDO_PREFIX/manager/bin:$PATH"
+fi
+if [ -n "${STDO_BETA_PYTHON_BIN:-}" ]; then
+  PATH="$STDO_BETA_PYTHON_BIN:$PATH"
+fi
+export PATH
+if ! python3 -IB -c 'from jsonschema import Draft202012Validator' 2>/dev/null; then
+  echo 'Use the STDO manager environment or set STDO_BETA_PYTHON_BIN to the bin directory of a Python environment with jsonschema.' >&2
+  exit 2
+fi
+if [ ! -d "$root/builder/node_modules/effect" ]; then
+  echo 'Run bin/setup from the beta directory first.' >&2
+  exit 2
+fi
+exec node "$root/builder/dist/src/programs/cli.js" "$@"

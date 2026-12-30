@@ -1,0 +1,137 @@
+{
+  "format": "stdo.guided/2",
+  "payload": {
+    "assumptions": [],
+    "baseline": null,
+    "challenge": {
+      "without": "forward",
+      "affected": [
+        "first-count"
+      ],
+      "conclusion": "The count loses support. Effort stays unknown."
+    },
+    "changes": [],
+    "claims": [
+      {
+        "id": "first-count",
+        "kind": "observed",
+        "subject": "Back",
+        "statement": "The first Tab route took five presses.",
+        "evidence": [
+          "forward"
+        ],
+        "depends": [],
+        "contrary": [],
+        "alternative": "The restored focus may differ on another build.",
+        "reasoning": "Read the first value in the Tab-only row.",
+        "uncertainty": "No independent assessment of the source.",
+        "standing": "proposal",
+        "decider": "model-owner"
+      }
+    ],
+    "entities": [
+      {
+        "id": "Back",
+        "kind": "operation",
+        "boundary": "First visit after restoration",
+        "discrimination": "The existing button and a hypothetical shortcut differ.",
+        "state": "Restored focus",
+        "transition": "Tab until the Back button has focus.",
+        "surfaces": {
+          "identity": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "Back on fixture-r1"
+          },
+          "boundary": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "First visit after restoration"
+          },
+          "authority": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "No decision grant"
+          },
+          "state": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "Restored focus"
+          },
+          "evidence": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "The synthetic fixture records nine counts."
+          },
+          "treatment": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "Draft only. Withhold disclosure."
+          },
+          "covariance": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "A new build or focus state reopens the claim."
+          },
+          "ambiguity": {
+            "status": "unknown",
+            "entry": null,
+            "detail": "Effort and shortest path are unknown."
+          }
+        }
+      }
+    ],
+    "gaps": [
+      "No human effort measure or shortest path.",
+      "No mandate to disclose history.",
+      "The proposed shortcut is hypothetical. No independent assessment or grant."
+    ],
+    "ledger": [],
+    "links": [],
+    "maintenance": null,
+    "observations": [
+      {
+        "id": "forward",
+        "subject": "Back",
+        "source": "observation.json",
+        "revision": "351fca197555bc9cd72fd4c845a441dd11d041d168332dbaf68b52b66e0197f1",
+        "pointer": "/counts/0",
+        "value": 5,
+        "observer": "beta-constructor",
+        "asOf": 0,
+        "known": 0,
+        "authority": "Synthetic observation, read at step zero."
+      }
+    ],
+    "peers": [],
+    "reading": "instantiated",
+    "roots": [
+      "Back"
+    ],
+    "standing": "draft",
+    "weakest": "Correspondence between the recorded route and the next visit."
+  },
+  "profile": "worldmodel",
+  "purpose": {
+    "affected": [
+      "project-visitors"
+    ],
+    "beneficiary": "A person returning to the project",
+    "defeater": "A different recorded forward count on the same trace.",
+    "limits": [
+      "One scripted route and build. No user histories or publishing."
+    ],
+    "outcome": "Explain the first forward route from restored evidence.",
+    "question": "How many Tab presses reached Back?"
+  },
+  "returns": [],
+  "scope": {
+    "author": "beta-constructor",
+    "basis": "stdo://releases/v4.0.0-rc.4/",
+    "context": "restored-project",
+    "owner": "BetaExample",
+    "predecessor": null,
+    "revision": "fixture-r1",
+    "subject": "Back"
+  }
+}

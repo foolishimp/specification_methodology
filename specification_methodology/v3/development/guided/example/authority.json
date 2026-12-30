@@ -1,0 +1,227 @@
+{
+  "format": "stdo.authority/1",
+  "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+  "issuer": "demo-registry",
+  "parentRegister": null,
+  "start": 300,
+  "until": 500,
+  "assignments": [
+    {
+      "stage": "discover",
+      "id": "return-discover",
+      "producer": "author",
+      "controller": "delivery",
+      "predicate": "Whose question are we answering? Record scope, access, a possible disproof and any reserved choice.",
+      "mandate": "simulated-discover",
+      "start": 300,
+      "until": 500,
+      "independence": null,
+      "endorsement": "14b456cecce7c0b6717c8c2cebbab5946bf3100b9ae90bd3bd1add01541099b3"
+    },
+    {
+      "stage": "observe",
+      "id": "return-observe",
+      "producer": "author",
+      "controller": "delivery",
+      "predicate": "Trace one decision. Separate the rule, code and observed effect. Bind each source, revision, locator and gap.",
+      "mandate": "simulated-observe",
+      "start": 300,
+      "until": 500,
+      "independence": null,
+      "endorsement": "9da982f1492f47f56fa54304ed60db8de84bcf30b9d4e4cfcfb761b2405bc0a5"
+    },
+    {
+      "stage": "interpret",
+      "id": "return-interpret",
+      "producer": "author",
+      "controller": "delivery",
+      "predicate": "What could the observations mean? Give a rival explanation and the evidence that could distinguish them.",
+      "mandate": "simulated-interpret",
+      "start": 300,
+      "until": 500,
+      "independence": null,
+      "endorsement": "6a084943a2a91f6fc6b96bbc6c861e15a3af91409d398e68d064d535f5af93f3"
+    },
+    {
+      "stage": "construct",
+      "id": "return-construct",
+      "producer": "author",
+      "controller": "delivery",
+      "predicate": "Connect claims to qualified observations. Return the eight cut surfaces, typed links and unresolved questions.",
+      "mandate": "simulated-construct",
+      "start": 300,
+      "until": 500,
+      "independence": null,
+      "endorsement": "a904babf87a186ef386292f5916482b9264ed4ecbe60eac15842f01081845eb5"
+    },
+    {
+      "stage": "challenge",
+      "id": "return-challenge",
+      "producer": "author",
+      "controller": "delivery",
+      "predicate": "What survives a withheld observation or a different interpretation? Return the weakest assumption and open questions.",
+      "mandate": "simulated-challenge",
+      "start": 300,
+      "until": 500,
+      "independence": null,
+      "endorsement": "c4e8bcc9fbe95ddf0fb13261d83669f37f4e933c2afacc7f44c49f571f37e410"
+    },
+    {
+      "stage": "assure",
+      "id": "return-assure",
+      "producer": "reviewer",
+      "controller": "audit",
+      "predicate": "An independent reader must recover the answer or gap. Record limitations and any decision reserved to the owner.",
+      "mandate": "simulated-assure",
+      "start": 300,
+      "until": 500,
+      "independence": "Separate simulated controller",
+      "endorsement": "c0c17e9e249f39811b865658de94c7ec4c07c4ddfbcb070cf23f6fbc460703d2"
+    },
+    {
+      "stage": "maintain",
+      "id": "return-maintain",
+      "producer": "author",
+      "controller": "delivery",
+      "predicate": "Preserve prior readings. Identify changed inputs, affected claims and the question that should reopen.",
+      "mandate": "simulated-maintain",
+      "start": 300,
+      "until": 500,
+      "independence": null,
+      "endorsement": "3600973c632f4cce5e299e8599b9708f43fb27e1273c9840d6309995e261220a"
+    }
+  ],
+  "access": [
+    {
+      "observation": "08fb8fedc3fd65f78d1bcea2f9b15974abe8e047add442b0f4a8fd78ed8afc3f",
+      "reader": "reader",
+      "start": 300,
+      "until": 500
+    },
+    {
+      "observation": "317a81c223e47368ccadb6d4482b8571e120e352003829f45c1ad7c83d16b008",
+      "reader": "reader",
+      "start": 300,
+      "until": 500
+    },
+    {
+      "observation": "ecf0b95076323665fcbeb6f595ab1e9b02768256f05426085a36cd2b6ca3ea1a",
+      "reader": "reader",
+      "start": 300,
+      "until": 500
+    },
+    {
+      "observation": "9e2698a3ec5430aaf8b638560e250010288eda95146b7916f3089ed2c09d4286",
+      "reader": "reader",
+      "start": 300,
+      "until": 500
+    }
+  ],
+  "rechecked": [],
+  "ethics": {
+    "question": "May the demo owner impose a consequence on this decision?",
+    "act": "demo-consequence",
+    "proposer": "author",
+    "executor": "operator",
+    "objective": "satisfied",
+    "means": "satisfied",
+    "impacts": [
+      "claimant"
+    ],
+    "petitions": [],
+    "populationSource": "Independent simulated disclosure register",
+    "populationComplete": true,
+    "disclosures": [
+      {
+        "reader": "viewer",
+        "subject": "case",
+        "candidates": [
+          "tutor",
+          "student"
+        ],
+        "at": 300
+      },
+      {
+        "reader": "viewer",
+        "subject": "case",
+        "candidates": [
+          "student",
+          "guest"
+        ],
+        "at": 300
+      }
+    ],
+    "paths": [
+      {
+        "person": "claimant",
+        "examiner": "appeals",
+        "controller": "ombuds",
+        "evidence": "Inbox log",
+        "correction": "Stay and correct the record",
+        "finish": 315,
+        "deadline": 324,
+        "independence": "Separate from proposer, decider and operator"
+      },
+      {
+        "person": "student",
+        "examiner": "appeals",
+        "controller": "ombuds",
+        "evidence": "Inbox log",
+        "correction": "Stay and correct the record",
+        "finish": 315,
+        "deadline": 324,
+        "independence": "Separate from proposer, decider and operator"
+      }
+    ],
+    "searchComplete": true,
+    "mandates": [
+      {
+        "id": "decide",
+        "actor": "owner",
+        "action": "decide",
+        "act": "demo-consequence",
+        "origin": "Fictional demo charter",
+        "start": 300,
+        "until": 500
+      },
+      {
+        "id": "execute",
+        "actor": "operator",
+        "action": "execute",
+        "act": "demo-consequence",
+        "origin": "Fictional demo charter",
+        "start": 300,
+        "until": 500
+      }
+    ],
+    "decision": null,
+    "history": [
+      {
+        "id": "reply-claimant",
+        "person": "claimant",
+        "obligor": "office",
+        "trigger": 300,
+        "due": 324,
+        "basis": "Demo rule requiring response in 24 ticks"
+      },
+      {
+        "id": "reply-student",
+        "person": "student",
+        "obligor": "office",
+        "trigger": 300,
+        "due": 324,
+        "basis": "Demo rule requiring response in 24 ticks"
+      }
+    ],
+    "deliveries": [
+      {
+        "event": "reply-claimant",
+        "person": "claimant",
+        "basis": "Demo rule requiring response in 24 ticks",
+        "observed": 310,
+        "receipt": "signed-demo-claimant"
+      }
+    ],
+    "deliveryComplete": true
+  }
+}

@@ -1,0 +1,763 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent assignment and evidence register",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "stdo.authority/1"
+    },
+    "subjectDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "issuer": {
+      "type": "string",
+      "not": {
+        "pattern": "\\s"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+    },
+    "parentRegister": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "access": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "reader": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "until": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "observation",
+          "reader",
+          "start",
+          "until"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "producer": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "controller": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "stage": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "predicate": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "mandate": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "independence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endorsement": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "until": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "producer",
+          "controller",
+          "stage",
+          "predicate",
+          "mandate",
+          "independence",
+          "endorsement",
+          "start",
+          "until"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "rechecked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "assessor": {
+            "type": "string",
+            "not": {
+              "pattern": "\\s"
+            },
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "claim",
+          "assessor",
+          "reason",
+          "at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "ethics": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "disclosures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "reader": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "not": {
+                        "pattern": "\\s"
+                      },
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "at": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "reader",
+                  "subject",
+                  "candidates",
+                  "at"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "act": {
+              "type": "string",
+              "not": {
+                "pattern": "\\s"
+              },
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+            },
+            "proposer": {
+              "type": "string",
+              "not": {
+                "pattern": "\\s"
+              },
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+            },
+            "executor": {
+              "type": "string",
+              "not": {
+                "pattern": "\\s"
+              },
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+            },
+            "objective": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "satisfied",
+                    "falsified",
+                    "indeterminate",
+                    "out_of_frame",
+                    "invalid_basis"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "means": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "satisfied",
+                    "falsified",
+                    "indeterminate",
+                    "out_of_frame",
+                    "invalid_basis"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "impacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "not": {
+                  "pattern": "\\s"
+                },
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "petitions": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "person": {
+                        "type": "string",
+                        "not": {
+                          "pattern": "\\s"
+                        },
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                      },
+                      "event": {
+                        "type": "string",
+                        "not": {
+                          "pattern": "\\s"
+                        },
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                      },
+                      "obligor": {
+                        "type": "string",
+                        "not": {
+                          "pattern": "\\s"
+                        },
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                      },
+                      "at": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "person",
+                      "event",
+                      "obligor",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "populationSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "populationComplete": {
+              "type": "boolean"
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "person": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "examiner": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "controller": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "correction": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "finish": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "deadline": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "independence": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "person",
+                  "examiner",
+                  "controller",
+                  "evidence",
+                  "correction",
+                  "finish",
+                  "deadline",
+                  "independence"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "searchComplete": {
+              "type": "boolean"
+            },
+            "mandates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "action": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "act": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "origin": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "until": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "actor",
+                  "action",
+                  "act",
+                  "origin",
+                  "start",
+                  "until"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "event": {
+                      "type": "string",
+                      "not": {
+                        "pattern": "\\s"
+                      },
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                    },
+                    "actor": {
+                      "type": "string",
+                      "not": {
+                        "pattern": "\\s"
+                      },
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "human",
+                        "prediction",
+                        "machine"
+                      ]
+                    },
+                    "mandate": {
+                      "type": "string",
+                      "not": {
+                        "pattern": "\\s"
+                      },
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                    },
+                    "question": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "act": {
+                      "type": "string",
+                      "not": {
+                        "pattern": "\\s"
+                      },
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "subjectDigest": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "result": {
+                      "enum": [
+                        "satisfied",
+                        "falsified",
+                        "indeterminate",
+                        "out_of_frame",
+                        "invalid_basis"
+                      ]
+                    },
+                    "reasons": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "alternatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "consequences": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "event",
+                    "actor",
+                    "kind",
+                    "mandate",
+                    "question",
+                    "act",
+                    "at",
+                    "subjectDigest",
+                    "result",
+                    "reasons",
+                    "alternatives",
+                    "consequences"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "history": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "person": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "trigger": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "due": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "basis": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "obligor": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "person",
+                  "trigger",
+                  "due",
+                  "basis",
+                  "obligor"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "deliveries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "person": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "\\s"
+                    },
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "observed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "receipt": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "event",
+                  "person",
+                  "basis",
+                  "observed",
+                  "receipt"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "deliveryComplete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "question",
+            "disclosures",
+            "act",
+            "proposer",
+            "executor",
+            "objective",
+            "means",
+            "impacts",
+            "petitions",
+            "populationSource",
+            "populationComplete",
+            "paths",
+            "searchComplete",
+            "mandates",
+            "decision",
+            "history",
+            "deliveries",
+            "deliveryComplete"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "until": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "format",
+    "subjectDigest",
+    "issuer",
+    "parentRegister",
+    "access",
+    "assignments",
+    "rechecked",
+    "ethics",
+    "start",
+    "until"
+  ],
+  "additionalProperties": false
+}

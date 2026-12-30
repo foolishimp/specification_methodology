@@ -1,0 +1,411 @@
+{
+  "format": "stdo.guided/2",
+  "profile": "worldmodel",
+  "scope": {
+    "owner": "demo",
+    "context": "handover",
+    "subject": "receiver-close",
+    "revision": "r1",
+    "author": "author",
+    "predecessor": null,
+    "basis": "stdo://releases/v4.0.0-rc.4/"
+  },
+  "purpose": {
+    "question": "Could the receiver justify a hold at 300?",
+    "beneficiary": "receiver",
+    "affected": [
+      "claimant"
+    ],
+    "outcome": "Explain the decision as known at close.",
+    "limits": [
+      "One simulated inbox. No sanction."
+    ],
+    "defeater": "Missing coverage or a receipt visible at close."
+  },
+  "payload": {
+    "standing": "proposed",
+    "reading": "instantiated",
+    "baseline": null,
+    "assumptions": [],
+    "roots": [
+      "inbox"
+    ],
+    "entities": [
+      {
+        "id": "inbox",
+        "kind": "operation",
+        "boundary": "Receiver's inbox at the cut",
+        "discrimination": "An earlier sender action does not establish receipt.",
+        "state": "Held at 300",
+        "transition": "A later receipt opens a new question.",
+        "surfaces": {
+          "identity": {
+            "status": "value",
+            "entry": "entry-covered",
+            "detail": "Receiver inbox for the original case at close."
+          },
+          "boundary": {
+            "status": "value",
+            "entry": "entry-covered",
+            "detail": "Only the declared channel and interval."
+          },
+          "authority": {
+            "status": "value",
+            "entry": "entry-hold",
+            "detail": "Receiver may interpret this simulated hold. Consequences are reserved."
+          },
+          "state": {
+            "status": "value",
+            "entry": "entry-hold",
+            "detail": "No receipt visible at close. Later delivery is a separate observation."
+          },
+          "evidence": {
+            "status": "value",
+            "entry": "entry-hold",
+            "detail": "Null receipt, conditional on complete coverage at 300."
+          },
+          "treatment": {
+            "status": "value",
+            "entry": "entry-hold",
+            "detail": "Retain the earlier position when a receipt arrives later."
+          },
+          "covariance": {
+            "status": "value",
+            "entry": "entry-schedule",
+            "detail": "Change delivery timing separately from the scheduled position."
+          },
+          "ambiguity": {
+            "status": "value",
+            "entry": "entry-covered",
+            "detail": "Missing coverage changes absence to uncertainty."
+          }
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "coverage",
+        "subject": "inbox",
+        "source": "coverage.json",
+        "revision": "1c6c91228666cbca3e625c109f243bcd913b1e8c9532dfc3e41c1372d25e063d",
+        "pointer": "/complete",
+        "value": true,
+        "observer": "receiver",
+        "asOf": 300,
+        "known": 300,
+        "authority": "Simulated receiver trace under a local read grant"
+      },
+      {
+        "id": "receipt",
+        "subject": "inbox",
+        "source": "receipt.json",
+        "revision": "1460c11d459c35e9433491e3c6d67314ac632a32b4132e01a92694e9231f5cba",
+        "pointer": "/receipt",
+        "value": null,
+        "observer": "receiver",
+        "asOf": 300,
+        "known": 300,
+        "authority": "Simulated receiver trace under a local read grant"
+      },
+      {
+        "id": "service",
+        "subject": "inbox",
+        "source": "schedule.json",
+        "revision": "72085683d514e149d8ce430d9e815f0208bcab803277c185aa0e92692e14dfac",
+        "pointer": "/service",
+        "value": 360,
+        "observer": "receiver",
+        "asOf": 300,
+        "known": 300,
+        "authority": "Simulated receiver trace under a local read grant"
+      },
+      {
+        "id": "later",
+        "subject": "inbox",
+        "source": "late.json",
+        "revision": "2d2a51e6c1d1f37f4697e909d2f584ca6cd6719957a4247ec282d1417243bf6e",
+        "pointer": "/receipt",
+        "value": 360,
+        "observer": "receiver",
+        "asOf": 420,
+        "known": 420,
+        "authority": "Simulated receiver trace under a local read grant"
+      }
+    ],
+    "claims": [
+      {
+        "id": "covered",
+        "subject": "inbox",
+        "kind": "observed",
+        "statement": "The declared inbox is complete at 300.",
+        "evidence": [
+          "coverage"
+        ],
+        "depends": [],
+        "contrary": [],
+        "alternative": "The declaration may omit a channel.",
+        "reasoning": "The selected input asserts coverage.",
+        "uncertainty": "Limited to the simulated receiver",
+        "standing": "qualified",
+        "decider": "reviewer"
+      },
+      {
+        "id": "hold",
+        "subject": "inbox",
+        "kind": "inferred",
+        "statement": "Held at close under the simulated receipt rule.",
+        "evidence": [
+          "receipt"
+        ],
+        "depends": [
+          "covered"
+        ],
+        "contrary": [],
+        "alternative": "A receipt in an uncovered channel would leave the decision unknown.",
+        "reasoning": "Complete coverage and no visible receipt suffice for this rule.",
+        "uncertainty": "Limited to the simulated receiver",
+        "standing": "qualified",
+        "decider": "reviewer"
+      },
+      {
+        "id": "schedule",
+        "subject": "inbox",
+        "kind": "observed",
+        "statement": "Service is scheduled for 360.",
+        "evidence": [
+          "service"
+        ],
+        "depends": [],
+        "contrary": [],
+        "alternative": "Scheduled does not establish delivery.",
+        "reasoning": "The schedule records the service position.",
+        "uncertainty": "Limited to the simulated receiver",
+        "standing": "qualified",
+        "decider": "reviewer"
+      },
+      {
+        "id": "late",
+        "subject": "inbox",
+        "kind": "observed",
+        "statement": "At 420 the receiver sees a receipt dated 360.",
+        "evidence": [
+          "later"
+        ],
+        "depends": [],
+        "contrary": [],
+        "alternative": "The recording time may differ from the arrival time.",
+        "reasoning": "This reading entered the record after close.",
+        "uncertainty": "Limited to the simulated receiver",
+        "standing": "qualified",
+        "decider": "reviewer"
+      }
+    ],
+    "ledger": [
+      {
+        "id": "entry-covered",
+        "claim": "covered",
+        "assessor": "reviewer",
+        "surfaces": [
+          "identity",
+          "boundary",
+          "ambiguity"
+        ],
+        "assessment": "The selected input asserts coverage.",
+        "position": 300
+      },
+      {
+        "id": "entry-hold",
+        "claim": "hold",
+        "assessor": "reviewer",
+        "surfaces": [
+          "authority",
+          "state",
+          "evidence",
+          "treatment"
+        ],
+        "assessment": "Complete coverage and no visible receipt suffice for this rule.",
+        "position": 300
+      },
+      {
+        "id": "entry-schedule",
+        "claim": "schedule",
+        "assessor": "reviewer",
+        "surfaces": [
+          "covariance"
+        ],
+        "assessment": "The schedule records the service position.",
+        "position": 300
+      },
+      {
+        "id": "entry-late",
+        "claim": "late",
+        "assessor": "reviewer",
+        "surfaces": [],
+        "assessment": "This reading entered the record after close.",
+        "position": 420
+      }
+    ],
+    "links": [],
+    "peers": [],
+    "weakest": "The receiver's coverage declaration is accurate.",
+    "challenge": {
+      "without": "coverage",
+      "affected": [
+        "covered",
+        "hold"
+      ],
+      "conclusion": "Removing coverage defeats absence, even with a missing receipt."
+    },
+    "maintenance": {
+      "trigger": "A channel is added",
+      "revisit": "covered",
+      "retained": "Keep the time of the late receipt."
+    },
+    "gaps": [],
+    "changes": []
+  },
+  "returns": [
+    {
+      "stage": "discover",
+      "producer": "author",
+      "predicate": "Whose question are we answering? Record scope, access, a possible disproof and any reserved choice.",
+      "assignment": "return-discover",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/purpose/question"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the discover result must not assert complete coverage.",
+      "parents": {}
+    },
+    {
+      "stage": "observe",
+      "producer": "author",
+      "predicate": "Trace one decision. Separate the rule, code and observed effect. Bind each source, revision, locator and gap.",
+      "assignment": "return-observe",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/payload/observations"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the observe result must not assert complete coverage.",
+      "parents": {
+        "discover": "14b456cecce7c0b6717c8c2cebbab5946bf3100b9ae90bd3bd1add01541099b3"
+      }
+    },
+    {
+      "stage": "interpret",
+      "producer": "author",
+      "predicate": "What could the observations mean? Give a rival explanation and the evidence that could distinguish them.",
+      "assignment": "return-interpret",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/payload/claims"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the interpret result must not assert complete coverage.",
+      "parents": {
+        "discover": "14b456cecce7c0b6717c8c2cebbab5946bf3100b9ae90bd3bd1add01541099b3",
+        "observe": "9da982f1492f47f56fa54304ed60db8de84bcf30b9d4e4cfcfb761b2405bc0a5"
+      }
+    },
+    {
+      "stage": "construct",
+      "producer": "author",
+      "predicate": "Connect claims to qualified observations. Return the eight cut surfaces, typed links and unresolved questions.",
+      "assignment": "return-construct",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/payload/entities"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the construct result must not assert complete coverage.",
+      "parents": {
+        "observe": "9da982f1492f47f56fa54304ed60db8de84bcf30b9d4e4cfcfb761b2405bc0a5",
+        "interpret": "6a084943a2a91f6fc6b96bbc6c861e15a3af91409d398e68d064d535f5af93f3"
+      }
+    },
+    {
+      "stage": "challenge",
+      "producer": "author",
+      "predicate": "What survives a withheld observation or a different interpretation? Return the weakest assumption and open questions.",
+      "assignment": "return-challenge",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/payload/challenge"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the challenge result must not assert complete coverage.",
+      "parents": {
+        "discover": "14b456cecce7c0b6717c8c2cebbab5946bf3100b9ae90bd3bd1add01541099b3",
+        "observe": "9da982f1492f47f56fa54304ed60db8de84bcf30b9d4e4cfcfb761b2405bc0a5",
+        "construct": "a904babf87a186ef386292f5916482b9264ed4ecbe60eac15842f01081845eb5"
+      }
+    },
+    {
+      "stage": "assure",
+      "producer": "reviewer",
+      "predicate": "An independent reader must recover the answer or gap. Record limitations and any decision reserved to the owner.",
+      "assignment": "return-assure",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/payload/ledger"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the assure result must not assert complete coverage.",
+      "parents": {
+        "discover": "14b456cecce7c0b6717c8c2cebbab5946bf3100b9ae90bd3bd1add01541099b3",
+        "observe": "9da982f1492f47f56fa54304ed60db8de84bcf30b9d4e4cfcfb761b2405bc0a5",
+        "interpret": "6a084943a2a91f6fc6b96bbc6c861e15a3af91409d398e68d064d535f5af93f3",
+        "construct": "a904babf87a186ef386292f5916482b9264ed4ecbe60eac15842f01081845eb5",
+        "challenge": "c4e8bcc9fbe95ddf0fb13261d83669f37f4e933c2afacc7f44c49f571f37e410"
+      }
+    },
+    {
+      "stage": "maintain",
+      "producer": "author",
+      "predicate": "Preserve prior readings. Identify changed inputs, affected claims and the question that should reopen.",
+      "assignment": "return-maintain",
+      "subjectDigest": "ded0285653dce12fd6c1ba6c1058d5d70fbdb3e73ca4b0b411e09a88b440e173",
+      "result": "satisfied",
+      "artifact": "/payload",
+      "evidence": [
+        "/payload/maintenance"
+      ],
+      "limitations": [
+        "Illustrative simulation only."
+      ],
+      "counterexample": "If a channel is missing, the maintain result must not assert complete coverage.",
+      "parents": {
+        "observe": "9da982f1492f47f56fa54304ed60db8de84bcf30b9d4e4cfcfb761b2405bc0a5",
+        "construct": "a904babf87a186ef386292f5916482b9264ed4ecbe60eac15842f01081845eb5",
+        "challenge": "c4e8bcc9fbe95ddf0fb13261d83669f37f4e933c2afacc7f44c49f571f37e410",
+        "assure": "c0c17e9e249f39811b865658de94c7ec4c07c4ddfbcb070cf23f6fbc460703d2"
+      }
+    }
+  ]
+}
