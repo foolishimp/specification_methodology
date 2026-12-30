@@ -15,10 +15,6 @@ INFO = json.loads((HERE / "ORIGIN.json").read_bytes())
 NAME = "stdo-" + INFO["version"]
 TS = REPO / INFO["inputs"]["builder"]
 GUIDE = REPO / INFO["inputs"]["guide"]
-RUNTIME = ("builder.py", "guide.py", "maintenance.py", "members.json",
-           "exchange.schema.json", "authority.schema.json", "rules.json")
-PAGES = {"candidate/specification/requirements/README.md":
-         "bc0860681ef4c145f9c43133db08102784d408c052bb40c98ff57e5a45706226"}
 
 
 def digest(path):
@@ -63,15 +59,8 @@ def compose(root, online):
     subprocess.run(["pnpm", "build"], check=True, cwd=build)
     for name in ("package.json", "pnpm-lock.yaml", "dist"):
         copy(build / name, dest / name)
-    standards = dest / "dist/src/method/standards"
-    for name, expected in (json.loads((GUIDE / "members.json").read_bytes()) | PAGES).items():
-        source = (HERE / "governance/receiving.md.in" if name in PAGES else
-                  REPO / "specification_methodology/v3/build_tenants/common/standards" / name)
-        if digest(source) != expected:
-            raise ValueError(f"Governance input differs: {name}")
-        copy(source, standards / name)
-    for name in RUNTIME:
-        copy(GUIDE / name, standards / "candidate/development/guided" / name)
+    subprocess.run(["node", TS / "scripts/stage-guided.mjs", "--beta", HERE,
+                    dest / "dist/src/method/standards"], check=True)
     members = sorted(p for p in root.rglob("*") if p.is_file())
     manifest = "".join(f"{digest(p)}  {p.relative_to(root).as_posix()}\n" for p in members)
     (root / "SHA256SUMS").write_bytes(manifest.encode())

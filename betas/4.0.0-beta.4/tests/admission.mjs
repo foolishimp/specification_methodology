@@ -124,6 +124,13 @@ try {
     g('add','pending.txt')
     await refuse('clearedComparison')
     put(member,raw)
+    const other=backlog+'other.md'
+    put(other,'Another review.\n')
+    assert.equal((await decide(pin,'continue',other,'Another review.')).action,'continue')
+    put(member,'changed under another comparison\n')
+    await refuse('redirectedComparison')
+    rmSync(join(work,other))
+    put(member,raw)
     configure(replacement)
     await refuse('replacedSelection')
     configure(undefined)
