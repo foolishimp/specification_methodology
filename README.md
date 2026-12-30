@@ -1,4 +1,11 @@
-# STDO 3.3.6
+# STDO 4.0.0-beta.4
+
+[Download and try the development beta](betas/README.md) or start with
+the [Lean interface](betas/4.0.0-beta.4/INTERFACE.md). The beta builds
+from source and uses its own setup. The installation instructions below
+apply only to the stable release.
+
+## STDO 3.3.6
 
 [Download the release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology/v3.3.6) · [Install](releases/3.3.6/RELEASE.md#install-from-a-published-download) · [Try the greeting](releases/3.3.6/START.md#open-a-fresh-client-in-the-example-folder) · [Migrate a project](releases/3.3.6/MIGRATION.md)
 

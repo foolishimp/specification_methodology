@@ -9,7 +9,7 @@ These requirements cover how the user reaches the product and its workspace.
 ### REQ-INTERFACE-001 One library, instanced in four ways
 
 **Status**: Active for the library, the command-line program and an
-application of the user's own. The [4.0 intake assignment](../../.ai-workspace/tickets/active/T-053-C1-builder-intake.md)
+application of the user's own. The [4.0 ticket intake procedure](FLOWS.md#req-flow-004-a-ticket)
 selects the direct CLI over the library for comparison, creation and
 reconciliation. The development `guide` command uses the same library
 and supervised provider service for both selected procedures. Present
