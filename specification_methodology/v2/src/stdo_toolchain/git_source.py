@@ -13,6 +13,7 @@ from .errors import StdoError
 _CUT_RE = re.compile(
     r"^v(?!.*-rc\..*-rc\.)[0-9A-Za-z][0-9A-Za-z._+-]*-rc\.[1-9][0-9]*$"
 )
+_BETA_CUT_RE = re.compile(r"^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)-beta\.[1-9][0-9]*$")
 _STABLE_CUT_RE = re.compile(r"^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$")
 _VERSION_RE = re.compile(r"^(?!.*-rc\.)[0-9A-Za-z][0-9A-Za-z._+-]*$")
 STABLE_PROFILE = "stable-v1"
@@ -106,6 +107,12 @@ def _candidate_cut_refs(cut: str) -> tuple[str, str]:
 def _resolve_cut_ref(repository: str, cut: str) -> str:
     if is_stable_cut(cut):
         return _resolve_stable_ref(repository, cut)
+    if _BETA_CUT_RE.fullmatch(cut):
+        historical, qualified = _candidate_cut_refs(cut)
+        refs = _remote_tag_refs(repository, [historical, qualified])
+        if historical in refs or qualified not in refs or f"{qualified}^{{}}" not in refs:
+            raise StdoError("A beta needs one annotated, project-qualified tag")
+        return qualified
     candidates = _candidate_cut_refs(cut)
     refs = _remote_tag_refs(repository, list(candidates))
     present = [ref for ref in candidates if ref in refs]
@@ -150,9 +157,9 @@ def _resolve_stable_ref(repository: str, cut: str) -> str:
 
 def normalize_cut(cut: str) -> str:
     value = cut.removeprefix("refs/tags/")
-    if not (_CUT_RE.fullmatch(value) or is_stable_cut(value)):
+    if not (_CUT_RE.fullmatch(value) or _BETA_CUT_RE.fullmatch(value) or is_stable_cut(value)):
         raise StdoError(
-            "Immutable STDO cut must match v<version>-rc.<n> or the stable-v1 "
+            "Immutable STDO cut must match v<version>-rc.<n>, vMAJOR.MINOR.PATCH-beta.<n> or the stable-v1 "
             f"vMAJOR.MINOR.PATCH profile, got {cut!r}"
         )
     return value
@@ -166,10 +173,10 @@ def normalize_version_line(version_line: str) -> str:
 
 
 def cut_coordinates(cut: str) -> tuple[str, int | None]:
-    """Return a version and RC ordinal, or None for stable-v1 syntax."""
+    """Return a version and RC ordinal, or None for an exact beta or stable version."""
 
     normalized = normalize_cut(cut)
-    if is_stable_cut(normalized):
+    if is_stable_cut(normalized) or _BETA_CUT_RE.fullmatch(normalized):
         return normalized.removeprefix("v"), None
     version, ordinal = normalized.removeprefix("v").rsplit("-rc.", 1)
     return version, int(ordinal)
@@ -273,16 +280,19 @@ def resolve_channel(repository: str, version_line: str) -> ChannelResolution:
                 f"{historical_ref} and {qualified_ref}"
             )
 
+    beta = _BETA_CUT_RE.fullmatch(f"v{version}") is not None
+    if beta and (historical or qualified):
+        raise StdoError("An exact beta channel cannot also select RC tags")
     if not historical and not qualified:
-        if is_stable_cut(f"v{version}") and qualified_selector_ref in refs:
+        if (beta or is_stable_cut(f"v{version}")) and qualified_selector_ref in refs:
             # A bare tag is never classified by spelling or by RC absence alone.
-            # Fetch its annotated object and require the explicit stable marker.
+            # GitSnapshot verifies the selected profile, including the stable marker for stable cuts.
             with GitSnapshot(repository, f"v{version}") as snapshot:
                 if (
                     snapshot.tag_object != refs[qualified_selector_ref]
                     or snapshot.commit != refs.get(f"{qualified_selector_ref}^{{}}")
                 ):
-                    raise StdoError("Stable release identity changed during channel resolution")
+                    raise StdoError("Release identity changed during channel resolution")
                 return ChannelResolution(
                     version_line=version,
                     selector_ref=snapshot.ref,

@@ -84,6 +84,21 @@ try {
     g('add',settings,member)
     g('commit','-qm','Separate evidence changed for another ticket')
     put('local-edit.txt','ordinary change\n')
+    const stale = '261231-123456-aaaa--reviewed-'+replacement
+    for(const lane of ['active','backlog']){
+      const extra=board+lane+'/'+stale+'.md'
+      put(extra,'Stale review on another ticket.\n')
+      g('add',extra)
+      const pending=()=>[g('show-ref'),g('status','--porcelain=v1'),g('diff','--cached'),cat('local-edit.txt')]
+      const before=pending()
+      const held=await api.run(work,{ticket:stale,standIn})
+      assert.equal(held.exitCode,2,held.words)
+      assert.match(held.words,/original reviewed input selection/i)
+      assert.deepEqual(pending(),before)
+      g('restore','--staged',extra)
+      rmSync(join(work,extra))
+      out['named-'+lane]='pending changes preserved'
+    }
     const resumed=await api.run(work,{ticket:name,standIn})
     assert.equal(g('show','HEAD:local-edit.txt'),'ordinary change',resumed.words)
     out.independent='ordinary change retained despite unrelated stale review'

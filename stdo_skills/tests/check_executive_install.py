@@ -38,6 +38,8 @@ class HostInstallation(unittest.TestCase):
             cmd += ["--package", self.package, "--definition", args.definition,
                     "--method-root", args.method_root, "--stdo", args.stdo,
                     "--purpose-context", args.purpose_context]
+            if args.purpose_context_sha256:
+                cmd += ["--purpose-context-sha256", args.purpose_context_sha256]
         run = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
         self.assertEqual(run.returncode, 2 if refusal else 0, run.stderr or run.stdout)
         if refusal:
@@ -178,5 +180,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("package", "definition", "method-root", "stdo", "purpose-context"):
         parser.add_argument("--" + field, type=Path, required=True)
+    parser.add_argument("--purpose-context-sha256")
     args = parser.parse_args()
     unittest.main(argv=[sys.argv[0]], verbosity=2)

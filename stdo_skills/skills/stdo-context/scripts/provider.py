@@ -65,7 +65,7 @@ def configuration(path=None):
         path = binding.parent / read_json(binding)['configuration']
     path = Path(path).resolve(strict=True)
     value = read_json(path)
-    if value.get('kind') not in {'stdo-skills.source-dependencies/1', 'stdo-skills.development-runtime/1', 'stdo-skills.release-runtime/1'}:
+    if value.get('kind') not in {'stdo-skills.source-dependencies/1', 'stdo-skills.development-runtime/1', 'stdo-skills.release-runtime/1', 'stdo-skills.module-runtime/1'}:
         raise ValueError('Unsupported Skills dependency configuration')
     return path, value
 

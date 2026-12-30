@@ -14,12 +14,16 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--module', action='store_true',
+                        help='Build a reusable host adapter. Resolve dependencies at project setup.')
     parser.add_argument('--version')
     parser.add_argument('--method-root',type=Path)
     parser.add_argument('--method-manifest-sha256')
     parser.add_argument('--purpose-context',type=Path)
     args=parser.parse_args()
     release=None
+    if args.module and any((args.purpose_context, args.version, args.method_root, args.method_manifest_sha256)):
+        parser.error('Module packages select no installed Method or Purpose Context at build time')
     if args.purpose_context and not args.version:
         parser.error('An explicit distribution Purpose Context is selected in release mode')
     if any((args.version,args.method_root,args.method_manifest_sha256)):
@@ -46,6 +50,12 @@ def main():
     for p in sorted(paths):
         if p.is_symlink():raise ValueError('Package source must not be a symlink')
         bodies[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    if args.module:
+        name='specification/composition/DEPENDENCIES.json'
+        dep=json.loads(bodies[name])
+        spec=dep['components']['purpose_context']
+        del spec['root'], spec['manifest_sha256']
+        bodies[name]=(json.dumps(dep,indent=2)+'\n').encode()
     if args.purpose_context:
         context_root=args.purpose_context.resolve(strict=True)
         raw=(context_root/'PUBLIC_MANIFEST.json').read_bytes();public=json.loads(raw)
@@ -68,6 +78,9 @@ def main():
         parser.error('Expected only the Purpose Context component')
     files=[{'path':name,'sha256':hashlib.sha256(body).hexdigest(),'bytes':len(body)} for name,body in sorted(bodies.items())]
     manifest={'kind':'stdo-skills.development-package/1','product_definition_id':'urn:stdo:product-definition:stdo-skills','standing':'unversioned source development package; not a released cut','files':files}
+    if args.module:
+        manifest.update(kind='stdo-skills.module-package/1',
+                        standing='Reusable Skills adapter. Each installation verifies its selected components.')
     if release:
         manifest.update(kind='stdo-skills.release-package/1',release=release,
                         standing='Exact release-matched candidate package; publication and qualification are external records.')

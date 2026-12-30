@@ -61,6 +61,14 @@ with tempfile.TemporaryDirectory(prefix="cold receipt ") as tmp:
     receipt.write_bytes(original)
     altered = deepcopy(work)
     field = next(o for o in altered["payload"]["observations"] if o["id"] == "receipt")
+    # Directory and file names must survive a move to a case-sensitive host.
+    (root / "nested/receipt.json").write_bytes(original)
+    for source in ("Nested/receipt.json", "nested/Receipt.json"):
+        field["source"] = source
+        assert inspect(root, altered)["fields"]["receipt"] == "unavailable", source
+    field["source"] = "nested/receipt.json"
+    assert inspect(root, altered)["fields"]["receipt"] == "matched"
+    field["source"] = "receipt.json"
     field["pointer"] = "/missing"
     bad = inspect(root, altered)
     assert bad["fields"]["receipt"] == "unresolved" and "unresolved" in bad["guidance"]

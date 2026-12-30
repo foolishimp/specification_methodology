@@ -72,16 +72,20 @@ def pack(out, online):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / NAME
         compose(root, online)
-        with target.open("xb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as zipped:
-            with tarfile.open(fileobj=zipped, mode="w|", format=tarfile.GNU_FORMAT) as tar:
-                for p in sorted(root.rglob("*")):
-                    if not p.is_file():
-                        continue
-                    info = tarfile.TarInfo(p.relative_to(root.parent).as_posix())
-                    info.size = p.stat().st_size
-                    info.mode = 0o755 if p.parent.name == "bin" else 0o644
-                    with p.open("rb") as member:
-                        tar.addfile(info, member)
+        archive(root, target)
+
+
+def archive(root, target):
+    with target.open("xb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as zipped:
+        with tarfile.open(fileobj=zipped, mode="w|", format=tarfile.GNU_FORMAT) as tar:
+            for p in sorted(root.rglob("*")):
+                if not p.is_file():
+                    continue
+                info = tarfile.TarInfo(p.relative_to(root.parent).as_posix())
+                info.size = p.stat().st_size
+                info.mode = 0o755 if p.parent.name == "bin" else 0o644
+                with p.open("rb") as member:
+                    tar.addfile(info, member)
     checksum = f"{digest(target)}  {target.name}\n"
     target.with_suffix(".gz.sha256").write_bytes(checksum.encode())
     print(checksum, end="")

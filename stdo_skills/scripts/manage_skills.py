@@ -61,7 +61,7 @@ def provider(package):
 def validate_package(package):
     package = Path(package).resolve(strict=True)
     raw = read(package / 'INVENTORY.json'); manifest = json.loads(raw)
-    if manifest.get('kind') not in {'stdo-skills.development-package/1', 'stdo-skills.release-package/1'}:
+    if manifest.get('kind') not in {'stdo-skills.development-package/1', 'stdo-skills.release-package/1', 'stdo-skills.module-package/1'}:
         raise ValueError('Expected an explicitly inventoried Skills package')
     if manifest.get('product_definition_id') != 'urn:stdo:product-definition:stdo-skills':
         raise ValueError('Package Product identity differs')
@@ -153,6 +153,17 @@ def native_header(raw, name):
     return header + ('' if header.endswith('\n') else '\n')
 
 
+def direct_reader(method, native, interpreter):
+    """Recognise the verified reader interface independently of the release name."""
+    if 'scripts/read_basis.py' not in native:
+        return False
+    script = Path(method['native_root']) / 'scripts/read_basis.py'
+    help_text = subprocess.run([interpreter, '-IB', script, 'frame', '--help'],
+                               capture_output=True, text=True, timeout=30)
+    options = ('--direct', '--prototype', '--reuse', '--role', '--context-budget', '--section-budget')
+    return help_text.returncode == 0 and all(flag in help_text.stdout for flag in options)
+
+
 def prepared(args):
     package, manifest, package_sha = validate_package(args.package)
     if read(package / 'scripts/manage_skills.py') != Path(__file__).read_bytes():
@@ -161,22 +172,35 @@ def prepared(args):
     if set(dependency['components']) != {'purpose_context'}:
         raise ValueError('Expected only the Purpose Context component')
     spec = dependency['components']['purpose_context']
+    modular = manifest['kind'] == 'stdo-skills.module-package/1'
+    if modular:
+        pin = args.purpose_context_sha256 or ''
+        if not re.fullmatch('[0-9a-f]{64}', pin):
+            raise ValueError('Supply the selected Purpose Context manifest SHA-256')
+        spec = {**spec, 'manifest_sha256': pin}
     components = {'purpose_context': {**spec, 'root': str(args.purpose_context.resolve(strict=True))}}
     release = manifest.get('release') if manifest['kind'] == 'stdo-skills.release-package/1' else None
-    bundle = RELEASE_BUNDLE if release else BUNDLE
+    bundle = RELEASE_BUNDLE if release or modular else BUNDLE
     configuration = {'kind': 'stdo-skills.release-runtime/1' if release else 'stdo-skills.development-runtime/1', 'components': components,
                      'python': executable(args.python), 'host': args.host,
                      'standing': 'Exact installed binding; publication, semantic coverage and host behavior are separate evidence.' if release else 'development installation; no release or automatic host qualification'}
     if release:
         configuration['release'] = release
+    if modular:
+        configuration.update(kind='stdo-skills.module-runtime/1',
+                             standing='Verified project binding of independent components.')
     binding = provider(package)
-    binding.component(configuration, 'purpose_context', package / 'INVENTORY.json')
+    _, context = binding.component(configuration, 'purpose_context', package / 'INVENTORY.json')
     method, native = native_method(args.definition, args.method_root, args.stdo)
     if release and method['basis'] != release['native_method']:
         raise ValueError('Selected Product native basis differs from release package')
+    if modular and context.get('release', {}).get('native_method') != method['basis']:
+        raise ValueError('Select Purpose Context indexes for this Project basis')
     configuration['native_method'] = method
-    if method['basis']['uri'] == 'stdo://releases/v3.3.6/':
-        configuration['project_root'] = str((args.project_root or args.workspace).resolve())
+    direct = direct_reader(method, native, configuration['python']['invocation'])
+    if modular and not direct:
+        raise ValueError('Selected native reader lacks the direct frame interface')
+    configuration['project_root'] = str((args.project_root or args.workspace).resolve())
     files = {bundle + '/CONFIG.json': encode(configuration), bundle + '/manage_skills.py': read(package / 'scripts/manage_skills.py')}
     for guide in ['GETTING_STARTED.md', 'RELEASE.md', 'scripts/INSTALLATION.md']:
         files[bundle + '/' + guide] = read(package / guide)
@@ -193,7 +217,7 @@ def prepared(args):
         body += '\nFor this exact Skills package installation and purpose selection, use [Getting Started](../../' + bundle + '/GETTING_STARTED.md). Frozen native setup instructions retain their original release scope; the current guide locates the independently selected Products.\n'
         body += '\nFor ticketed work or resumption, bind the current ticket or sufficient admitted carrier and actual source/evidence under the selected native TICKETS and ACTIVATION laws. Construct only the next decision context, preserve its declared acquisition bounds, and reconcile invalidated support or unknown effects before dependent work. Record facts/results through the permitted native return route; only the granted Writer updates work state. Private context, a summary or an index is no rival authority and resets no completed work.\n'
         body += '\nUse the [host and role guide](../../' + bundle + '/GETTING_STARTED.md#how-to-use-stdo). Direct Skills use the native coding agent. The standalone Builder is optional and holds live model dispatch.\n'
-        if name in ('stdo-work', 'stdo-review') and method['basis']['uri'] == 'stdo://releases/v3.3.6/':
+        if name in ('stdo-work', 'stdo-review') and direct:
             reader = Path(method['native_root']) / 'scripts/read_basis.py'
             manager = Path(method['manager']['invocation']).absolute()
             host_root = '.agents' if args.host == 'codex' else '.claude'
@@ -283,7 +307,8 @@ def paths(workspace, host, released=False):
 
 def install(args):
     configuration, files, package_sha = prepared(args)
-    released = configuration['kind'] == 'stdo-skills.release-runtime/1'
+    modular = configuration['kind'] == 'stdo-skills.module-runtime/1'
+    released = modular or configuration['kind'] == 'stdo-skills.release-runtime/1'
     bundle = RELEASE_BUNDLE if released else BUNDLE
     base, receipt = paths(args.workspace, args.host, released)
     roots = [bundle] + sorted({'/'.join(x.split('/')[:2]) for x in files if x.startswith('skills/')})
@@ -298,7 +323,9 @@ def install(args):
             out.write(raw)
     record = {'kind': 'stdo-skills.release-installation/1' if released else 'stdo-skills.development-installation/1', 'host': args.host, 'package_sha256': package_sha,
               'roots': roots, 'files': {k: sha(v) for k, v in files.items()}}
-    if released:
+    if modular:
+        record['kind'] = 'stdo-skills.module-installation/1'
+    elif released:
         record['release'] = configuration['release']
     with receipt.open('xb') as out:
         out.write(encode(record))
@@ -312,12 +339,13 @@ def owned(args):
         raise ValueError('Receipt identity differs')
     path = matches[0]; raw = read(path)
     receipt = json.loads(raw)
-    released = receipt.get('kind') == 'stdo-skills.release-installation/1'
-    if receipt.get('kind') not in {'stdo-skills.development-installation/1', 'stdo-skills.release-installation/1'} or receipt.get('host') != args.host:
+    modular = receipt.get('kind') == 'stdo-skills.module-installation/1'
+    released = modular or receipt.get('kind') == 'stdo-skills.release-installation/1'
+    if receipt.get('kind') not in {'stdo-skills.development-installation/1', 'stdo-skills.release-installation/1', 'stdo-skills.module-installation/1'} or receipt.get('host') != args.host:
         raise ValueError('Not this Skills installation')
     if path.name != (RELEASE_RECEIPT if released else RECEIPT):
         raise ValueError('Receipt path and installation kind differ')
-    if released:
+    if released and not modular:
         release_identity(receipt['release'])
     bundle = RELEASE_BUNDLE if released else BUNDLE
     required = {bundle, 'skills/stdo-context', 'skills/stdo-executive', *('skills/' + n for n in CORE)}
@@ -336,9 +364,8 @@ def owned(args):
 
 def verify_configuration(path):
     value = json.loads(read(path)); method = value['native_method']
-    if method['basis']['uri'] == 'stdo://releases/v3.3.6/':
-        if str(Path(path).absolute().parents[2].resolve()) != value.get('project_root'):
-            raise ValueError('Project binding moved. Reinstall for the current project.')
+    if str(Path(path).absolute().parents[2].resolve()) != value.get('project_root'):
+        raise ValueError('Project binding moved. Reinstall for the current project.')
     if executable(method['manager']['invocation']) != method['manager'] or sha(read(method['definition'])) != method['definition_sha256']:
         raise ValueError('Selected native manager or Product changed')
     observed, _ = native_method(method['definition'], method['method_root'], method['manager']['invocation'])
@@ -351,7 +378,9 @@ def verify_configuration(path):
     module.python(value)
     if set(value['components']) != {'purpose_context'}:
         raise ValueError('Expected only the Purpose Context component')
-    module.component(value, 'purpose_context', path)
+    _, context = module.component(value, 'purpose_context', path)
+    if value.get('kind') == 'stdo-skills.module-runtime/1' and context.get('release', {}).get('native_method') != method['basis']:
+        raise ValueError('Runtime index basis differs from the selected Method')
     return value
 
 
@@ -362,6 +391,7 @@ def main():
         for field in ['package', 'workspace', 'definition', 'method-root', 'purpose-context']:
             p.add_argument('--' + field, type=Path, required=True)
         p.add_argument('--host', choices=['codex', 'claude'], required=True)
+        p.add_argument('--purpose-context-sha256')
         p.add_argument('--project-root', type=Path, help='Project used for a staged installation receipt')
         p.add_argument('--stdo', default=shutil.which('stdo'));p.add_argument('--python', default=sys.executable)
     for name in ['verify', 'remove']:
@@ -377,7 +407,7 @@ def main():
         else:
             base,path,receipt=owned(args)
             if args.command=='verify':
-                bundle = RELEASE_BUNDLE if receipt['kind'] == 'stdo-skills.release-installation/1' else BUNDLE
+                bundle = RELEASE_BUNDLE if receipt['kind'] != 'stdo-skills.development-installation/1' else BUNDLE
                 configuration = verify_configuration(base/bundle/'CONFIG.json')
                 if receipt.get('release') != configuration.get('release'):
                     raise ValueError('Receipt and runtime release identities differ')

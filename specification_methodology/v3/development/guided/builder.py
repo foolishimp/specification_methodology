@@ -185,6 +185,10 @@ def read_source(root, source):
             part not in ("", ".", "..") and "\\" not in part and "\0" not in part,
             "invalid source locator",
         )
+        # Match each actual directory entry even on case-insensitive hosts.
+        # The access and time checks in measure precede this lookup.
+        if not any(entry.name == part for entry in path.iterdir()):
+            raise FileNotFoundError(source)
         path = path / part
         require(not path.is_symlink(), "symbolic source")
     require(path.resolve().is_relative_to(root), "out-of-scope evidence")

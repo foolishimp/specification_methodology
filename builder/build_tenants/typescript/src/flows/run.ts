@@ -388,11 +388,19 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
           return decide(ws.settings.intake ? end(true) : permitsPlainIntake(root, ws.main), permitted => {
             if (!permitted) return end(built({ ending: "refused", why: "branch", fault: "Restore the committed intake before recording changes" }))
             const a = placed.active[0]
-            // Include pending board edits in selection, ahead of the first by-hand commit.
-            const admission = a ? beforeRecording(ws, a.name, "active") : decide(boardOf(root), board => {
-              const first = take_up({ board, held: [], graph: ws.graph, limit: LIMIT,
-                mainDone: true, ...(named === undefined ? {} : { named }) })
-              return first.take === "ticket" ? beforeRecording(ws, first.name, first.lane) : end(undefined)
+            // A named ticket may differ from the active branch. It can be
+            // part of a pending edit even when the lane limit stops a pull.
+            const admission = decide(a ? beforeRecording(ws, a.name, "active") : end(undefined), why => {
+              if (why !== undefined || (a && (named === undefined || named === a.name))) return end(why)
+              return decide(boardOf(root), board => {
+                if (named !== undefined) {
+                  if (board.active.some(t => t.name === named)) return beforeRecording(ws, named, "active")
+                  if (board.backlog.some(t => t.name === named)) return beforeRecording(ws, named, "backlog")
+                  return end(undefined)
+                }
+                const first = take_up({ board, held: [], graph: ws.graph, limit: LIMIT, mainDone: true })
+                return first.take === "ticket" ? beforeRecording(ws, first.name, first.lane) : end(undefined)
+              })
             })
             return decide(admission, (why): Flow<Built, Fault> => {
               if (why !== undefined) return end(built({ ending: "refused", why: "branch", fault: why }))

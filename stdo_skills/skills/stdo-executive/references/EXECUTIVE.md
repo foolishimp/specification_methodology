@@ -4,7 +4,7 @@ Use this procedure directly in either host when assigned to coordinate
 delivery. The selected Method, Product and work grant govern. The role
 adds no authority. Preserve direct Worker and Reviewer assignments.
 
-**Transition checks.** In the 3.3.6 software starter, a request
+**Transition checks.** In the software starter, a request
 to check input limits or permission to delegate (`token-fit`, `delegate`)
 uses only the Builder context. The location of `govern.mjs` under
 `stdo-executive` does not assign coordination. Skip Executive and Worker
@@ -37,7 +37,7 @@ Direct work needs no issuer. Bind the actual instruction, authority,
 scope, check and return. A sufficient existing human instruction can
 cover the exact bounded contract. Record that binding before acting.
 **Coordination.** Only an assigned Executive uses the following
-3.3.6 command from the project root. It resolves the current project's
+command from the project root. It resolves the current project's
 definition even after a copy. Read the complete return once. Reuse a
 current decision across the startup and Skill instructions.
 
