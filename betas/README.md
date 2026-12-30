@@ -1,12 +1,46 @@
 # STDO 4.0.0-beta.4
 
 **Development beta for evaluation.** The stable release remains 3.3.6.
-This branch leaves installed Method stores and consumer pins unchanged.
-It brings the Lean library, Builder computations, world model guide and
-moral calculus together in one kit. Start with the [user guide](4.0.0-beta.4/README.md)
-or the [Lean interface](4.0.0-beta.4/INTERFACE.md).
+The [modular installer](4.0.0-beta.4/installer/README.md) puts multiple
+Methods in one store. A Product selects an installed Method in its
+Product Definition. Installing changes no project pins. The standalone
+kit supplies Builder, the world model guide, moral calculus and the
+[Lean library](4.0.0-beta.4/INTERFACE.md).
 
-## Try the kit
+## Install the beta
+
+Download the [full installer](stdo-4.0.0-beta.4-installer.tar.gz) and its
+[SHA-256 checksum](stdo-4.0.0-beta.4-installer.tar.gz.sha256). Use Python
+3.13, Git, Node 24 and pnpm 10 on POSIX. Choose a new private prefix.
+
+~~~sh
+sha256sum -c stdo-4.0.0-beta.4-installer.tar.gz.sha256
+tar -xzf stdo-4.0.0-beta.4-installer.tar.gz
+prefix="$HOME/.local/share/stdo/beta4"
+python3.13 -IB stdo-4.0.0-beta.4-installer/install.py "$prefix"
+"$prefix/bin/stdo" list
+"$prefix/bin/stdo-worldmodel" .
+~~~
+
+To include 3.3.6 from an existing offline installation, append
+`--include-prefix "$STDO_PREFIX"` to the install command. See
+[setup and migration](4.0.0-beta.4/installer/README.md) for independent
+components, offline dependencies, host bindings and rollback.
+
+Use these commands to verify the selected project and preview a switch.
+
+~~~sh
+file=/absolute/path/to/stdo_project.json
+"$prefix/bin/stdo" status --definition "$file" --verify
+"$prefix/bin/stdo-migrate" plan "$file" --to v4.0.0-beta.4
+~~~
+
+The selector identifies a channel. The release URI and manifest digest
+in `constitution.stdo.basis` identify the installed Method. The generated
+`*.names.json` file belongs to reference checking. The manager never
+selects a newer installed Method merely because it is available.
+
+## Try the standalone kit
 
 Download the [archive](stdo-4.0.0-beta.4.tar.gz) and its
 [SHA-256 checksum](stdo-4.0.0-beta.4.tar.gz.sha256) into an empty directory.
@@ -53,8 +87,12 @@ From the repository root, use a clean checkout and an empty output directory.
 output=$(mktemp -d)
 python3.13 -IB betas/4.0.0-beta.4/pack.py "$output" --online
 cmp "$output/stdo-4.0.0-beta.4.tar.gz" betas/stdo-4.0.0-beta.4.tar.gz
+python3.13 -IB betas/4.0.0-beta.4/installer/build.py "$output/full"
+cmp "$output/full/stdo-4.0.0-beta.4-installer.tar.gz" betas/stdo-4.0.0-beta.4-installer.tar.gz
 ```
 
+The installer producer reads the checked-in standalone archive and needs
+the Python packages in [dependencies.txt](4.0.0-beta.4/installer/dependencies.txt).
 Omit `--online` with a populated pnpm store. For byte comparison use
 the same compiler, Python and compression library. [Input identities](4.0.0-beta.4/ORIGIN.json)
 distinguish the Common library, selected governance and Builder. The

@@ -1,9 +1,9 @@
 # STDO 4.0.0-beta.4
 
 [Download and try the development beta](betas/README.md) or start with
-the [Lean interface](betas/4.0.0-beta.4/INTERFACE.md). The beta builds
-from source and uses its own setup. The installation instructions below
-apply only to the stable release.
+the [Lean interface](betas/4.0.0-beta.4/INTERFACE.md). The [beta installer](betas/4.0.0-beta.4/installer/README.md)
+can keep 3.3.6 and beta.4 in one store. Each project selects its own
+Method. The installation instructions below apply to the stable release.
 
 ## STDO 3.3.6
 

@@ -1,10 +1,47 @@
 # Checks for STDO 4.0.0-beta.4
 
 This record covers the [development kit](README.md) built from source
-`08fb47b03c484d0a1e6ad97cab65784163345718`. The archive includes 165
+`c15f203b322eb0084e6da31c9df763e4c307235e`. The archive includes 165
 files plus their SHA-256 inventory. A second build from a fresh Git export
 of the inputs produced the same [archive checksum](stdo-4.0.0-beta.4.tar.gz.sha256).
 The build used Node 24.7.0, pnpm 10.16.1, Python 3.13.7 and zlib 1.2.12.
+
+## Installed projects
+
+The [installer](4.0.0-beta.4/installer/README.md) reproduced the same
+[checksum](stdo-4.0.0-beta.4-installer.tar.gz.sha256) from a clean Git
+export. The development Method was built from the standards and plugins,
+the beta requirements and conformance pages, and the numbered beta
+schema changes. The local transport bundle and store retained the exact
+manifest digest below.
+
+| Installed Method | SHA-256 of manifest.json |
+|---|---|
+| v3.3.6 | `1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba` |
+| v4.0.0-beta.4 | `60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5` |
+
+Two disposable copies of a Product selected different installed Methods
+through the same manager. Their Codex and Claude receipts recorded one
+Skills inventory, `b5c04be4d5a23f43e861590fc578c89dfa41828da5c537711b3924bf4a78944a`.
+Both resolved the matching Purpose Context indexes. Planning left the
+projects unchanged. Applying twice, refusing an absent cut or wrong
+digest, preserving a local edit and rolling back all passed. The
+topology, generated names and second project's files stayed intact.
+
+To repeat, supply a 3.3.6 Product Definition with both host targets and
+a prefix installed with `--include-prefix`. The [exercise](4.0.0-beta.4/installer/exercise.py)
+writes to temporary project copies and the prefix's migration state.
+
+~~~sh
+python3.13 -IB betas/4.0.0-beta.4/installer/exercise.py "$prefix" "$file"
+~~~
+
+A separate 3.3.6 installation with pre-existing release receipts migrated
+and rolled back with identical file contents. The manager suite passed 68
+cases, including rejection of ambiguous beta tags. The four Skills tests
+covered both hosts, missing files, retired components, receipt ownership,
+collisions and local edits. The installer also ran with separate Method,
+Skills, Context and Lean prefixes. Stable release artifacts were unchanged.
 
 ## What the checks establish
 
@@ -29,7 +66,10 @@ missing selection and a deleted binding were refused. The tests compare
 Git references, staged and unstaged edits, settings and ticket contents
 before and after refusal. Restoring the correct inputs allowed the pending
 edit to be recorded. An ordinary ticket could still record a separately
-authorised edit with stale evidence on another ticket.
+authorised edit with stale evidence on another ticket. Explicitly naming
+a second ticket with a stale review digest in either the backlog or active
+lane preserved staged and unstaged work. Evidence reads also rejected
+mis-cased directory and file names on a case-insensitive filesystem.
 
 ## Builder regression run
 
@@ -48,7 +88,10 @@ The automated results supply no measurement for it.
 
 ## Limits
 
-The finite comparisons exercise the declared examples. The host must still
+The standalone Builder guide retains its recorded RC.4 rules and the
+Common library retains its RC.5 origin. The selected project Method
+governs project work. A successful setup does not grant a role or select
+a delivery profile. The finite comparisons exercise the declared examples. The host must still
 authenticate decisions, control access and enforce grants at execution.
 The consumers retain their own pins and adoption decisions. The kit was
 checked on one host. No native Linux qualification, live agent performance
