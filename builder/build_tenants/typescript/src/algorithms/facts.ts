@@ -173,7 +173,7 @@ export const FRAMEWORK = "framework"
 
 export type TicketLine =
   /** The branch the folder was on when the ticket was pulled: main for the ticket until it is merged (REQ-FLOW-001, REQ-FLOW-004; D239). */
-  | { readonly line: "left"; readonly branch: string }
+  | { readonly line: "left"; readonly branch: string; readonly reviewed?: string }
   | { readonly line: "delivered"; readonly vector: string; readonly commit: string; readonly decision?: true; readonly when?: string }
   | { readonly line: "bound"; readonly vector: string; readonly enters: string; readonly ends: string; readonly commit: string }
   | { readonly line: "unbound"; readonly commit: string }
@@ -190,7 +190,7 @@ export const NOT_THE_USERS = "not the user's answer"
 export function lineText(l: TicketLine): string {
   switch (l.line) {
     case "left":
-      return `left ${l.branch}`
+      return `left ${l.branch}${l.reviewed === undefined ? "" : `; reviewed ${l.reviewed}`}`
     case "delivered":
       return `delivered ${l.vector}${l.decision === true ? ` ${DECISION}` : ""} at ${l.commit}${l.when === undefined ? "" : ` (${l.when})`}`
     case "bound":
@@ -227,7 +227,10 @@ export function readLine(words: string): TicketLine | undefined {
     const when = w[i + 2]
     return { line: "delivered", vector: w[1] ?? "", commit: w[i + 1] ?? "", ...(decision ? { decision: true as const } : {}), ...(when === undefined ? {} : { when: when.slice(1, -1) }) }
   }
-  if (w[0] === "left" && w.length === 2 && w[1] !== "") return { line: "left", branch: w[1] ?? "" }
+  if (w[0] === "left" && w.length === 2 && w[1] !== "") {
+    const reviewed = after("reviewed")
+    return { line: "left", branch: w[1] ?? "", ...(reviewed === undefined ? {} : { reviewed }) }
+  }
   if (w[0] === "bound" && w.length === 8) return { line: "bound", vector: w[1] ?? "", enters: w[3] ?? "", ends: w[5] ?? "", commit: w[7] ?? "" }
   if (w[0] === "unbound" && w.length === 3) return { line: "unbound", commit: w[2] ?? "" }
   if (w[0] === "resolved" && w.length === 7 && (w[1] === "evaluation" || w[1] === "user") && (w[2] === "yes" || w[2] === "no")) {

@@ -16,7 +16,7 @@ import { Git } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { writtenPath } from "./changed.js"
 import { elsewhere, mainOf, placedOf } from "./branch.js"
-import { at, open, openWorkspace, PLACES, SettingsShape, laneNames, ticketPath, ticketLines, userPart, withLines,
+import { at, open, openWorkspace, PLACES, SettingsShape, laneNames, reviewedIn, ticketPath, ticketLines, userPart, withLines,
   type Fault, type Opened, type Workspace } from "./workspace.js"
 
 export interface Comparison {
@@ -270,7 +270,7 @@ export const inspect = (folder: string, words: string, plain: boolean, find?: st
 /** A creation only admitted a backlog file. Its first pull needs a current
  * comparison on that file. Keep the user's existing right to add work by
  * hand. Only a command-named ticket has a command identity to check. */
-export const beforePull = (ws: Workspace, name: string): Flow<{ readonly admission?: string } | string, Fault> => {
+export const beforePull = (ws: Workspace, name: string): Flow<{ readonly admission?: string; readonly reviewed?: string } | string, Fault> => {
   const root = ws.root
   const carrier = ticketPath("backlog", name)
   return using(Files, files => decide(openWorkspace(root, ws.main, ws.within, ws.on), current => {
@@ -286,6 +286,9 @@ export const beforePull = (ws: Workspace, name: string): Flow<{ readonly admissi
       decide(files.fileHere(at(root, carrier)), present =>
         decide(present ? files.read(at(root, carrier)) : end(undefined), body => {
           if (!body) return end("Recover the current file " + carrier)
+          const retained = reviewedIn(body)
+          if (retained !== undefined && retained !== current.settings.intake?.reviewed)
+            return end("Restore the original reviewed input selection for " + carrier)
           const written = originalTicket(body, current.main)
           return using(Git, git => decide(git.identityOfText(root, written), id => {
             // Strip a writer terminator only when the whole file was not reviewed.
@@ -296,13 +299,14 @@ export const beforePull = (ws: Workspace, name: string): Flow<{ readonly admissi
                 return end("Obtain a current continuation decision for " + carrier + " before pulling it" +
                   (current.settings.intake?.reviewed && decision.action === "hold" ? ". " + decision.reason.replace(/\.$/, "") : ""))
               const allowed = decide(git.identityOfText(root, writeLine(anything,
-                [decision.context.subject, decision.context.request, review])), admission => end({ admission }))
+                [decision.context.subject, decision.context.request, review])), admission => end({ admission,
+                  ...(decision.context.reviewed && { reviewed: decision.context.reviewed.sha256 }) }))
               // A conflict overrides every name. Grammar only matters if no receipt survived.
               const expected = commandName(name) && (marked(name) || possibleSuffix(name))
               const receipt = at(root, writtenPath(name))
               return decide(files.fileHere(receipt), stored =>
                 !stored && !expected ? allowed :
-                decide(stored ? files.read(receipt) : end(undefined), (recorded): Flow<string | { admission: string }, Fault> =>
+                decide(stored ? files.read(receipt) : end(undefined), (recorded): Flow<string | { admission: string; reviewed?: string }, Fault> =>
                   recorded === id + "\n" ? allowed :
                     end("Reconcile the missing or conflicting receipt for " + carrier +
                       ". Use reconcile only for a missing receipt. Preserve conflicts and restore the original request before retrying." +
@@ -317,16 +321,28 @@ export const beforePull = (ws: Workspace, name: string): Flow<{ readonly admissi
  * separate check at pull, because the board can change in between. */
 export const beforeRecording = (ws: Workspace, name: string, lane: "active" | "backlog"): Flow<string | undefined, Fault> => {
   const selected = ws.settings.intake?.reviewed
-  if (mismatch(name, selected)) return end("Restore the original reviewed input selection for " + ticketPath(lane, name))
-  // Ordinary hand edits have their own mandate and staging rules.
-  if (selected === undefined) return end(undefined)
-  if (lane === "backlog")
-    return decide(beforePull(ws, name), result => end(typeof result === "string" ? result : undefined))
-  // The selection may belong to another ticket. For a handwritten ticket
-  // require its own explicit association, including the pre-pull path.
-  const carrier = ws.settings.intake?.review?.carrier
-  if (!reviewOf(name) && carrier !== ticketPath("active", name) && carrier !== ticketPath("backlog", name))
-    return end(undefined)
-  return validDigest(selected) ? reviewProblem(ws.root, referenceOf(selected))
-    : end("Select one lowercase SHA-256 for the reviewed inputs.")
+  const path = ticketPath(lane, name)
+  const restore = "Restore the original reviewed input selection and ticket binding for " + path
+  if (mismatch(name, selected)) return end(restore)
+  // A pending comparison can be consumed or replaced. Compare the actual
+  // ticket with its committed departure before trusting any local edits.
+  const refs = ws.main === "HEAD" ? ["HEAD"] : ["HEAD", ws.main]
+  return using(Git, git => decide(each(refs, ref => git.textAt(ws.root, ref, path)), committed =>
+    using(Files, files => decide(files.fileHere(at(ws.root, path)), present =>
+      decide(present ? files.read(at(ws.root, path)) : end(undefined), body => {
+        const bound = reviewedIn(body ?? "")
+        if (committed.some(text => {
+          const prior = reviewedIn(text ?? "")
+          return prior !== undefined && prior !== bound
+        }) || (bound !== undefined && bound !== selected)) return end(restore)
+        if (selected === undefined) return end(undefined)
+        if (lane === "backlog")
+          return decide(beforePull(ws, name), result => end(typeof result === "string" ? result : undefined))
+        // A selection for some other ticket cannot block ordinary hand edits.
+        const carrier = ws.settings.intake?.review?.carrier
+        if (!bound && !reviewOf(name) && carrier !== path && carrier !== ticketPath("backlog", name))
+          return end(undefined)
+        return validDigest(selected) ? reviewProblem(ws.root, referenceOf(selected))
+          : end("Select one lowercase SHA-256 for the reviewed inputs.")
+      })))))
 }

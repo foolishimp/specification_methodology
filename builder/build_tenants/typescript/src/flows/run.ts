@@ -271,7 +271,7 @@ const build = (ws: Workspace, ticket: string, lane: "active" | "backlog" | "simp
   })
   const inHold: Flow<Built, Fault> = lane !== "active"
     ? decide(lane === "simplest" ? pull(ws, ticket, run) : decide(beforePull(ws, ticket), result =>
-      typeof result === "string" ? end(result) : pull(ws, ticket, run, result.admission)), (refused): Flow<Built, Fault> => (refused !== undefined ? end(built({ ending: "refused", why: "branch", fault: refused })) : rounds))
+      typeof result === "string" ? end(result) : pull(ws, ticket, run, result.admission, result.reviewed)), (refused): Flow<Built, Fault> => (refused !== undefined ? end(built({ ending: "refused", why: "branch", fault: refused })) : rounds))
     : rounds
   // A hold left by a run whose process ended says that run was cut off, with any session it started that neither returned nor failed (REQ-FLOW-007). On an active ticket, `run'` has noted it and taken that hold already (D232); so this finds one the start of the run did not see.
   return using(Hold, (hold) =>

@@ -621,6 +621,12 @@ export const leftIn = (written: string): string | undefined => {
   return left?.line === "left" ? left.branch : undefined
 }
 
+/** The review first bound on departure stays with this ticket across later comparisons. */
+export const reviewedIn = (written: string): string | undefined => {
+  const left = ticketLines(written).find(l => l.line === "left" && l.reviewed !== undefined)
+  return left?.line === "left" ? left.reviewed : undefined
+}
+
 /** The lane a ticket lies in, or undefined. */
 export const laneOfTicket = (board: Board, ticket: string): Lane | undefined =>
   board.active.some((t) => t.name === ticket) ? "active" : board.backlog.some((t) => t.name === ticket) ? "backlog" : board.done.some((t) => t.name === ticket) ? "done" : undefined

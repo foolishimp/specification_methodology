@@ -40,7 +40,7 @@ import { owedIn } from "./changed.js"
 import { committed } from "./commit.js"
 import { note } from "./events.js"
 import { Files } from "../services/files.js"
-import { addLines, at, leftIn, LINES, lineOf, notesOf, ticketPath, type Fault, type Lane, type Workspace } from "./workspace.js"
+import { addLines, at, leftIn, reviewedIn, LINES, lineOf, notesOf, ticketPath, type Fault, type Lane, type Workspace } from "./workspace.js"
 
 /** An active ticket, as its branch and the branch it left show it. */
 export interface Active {
@@ -268,12 +268,16 @@ export const leave = (root: string, a: Active): Flow<string, Fault> =>
  * take-in reads no edit of the user's and the work goes on from the branch
  * (REQ-FLOW-004 "Put a ticket back", D258).
  */
-export const pull = (ws: Workspace, ticket: string, run: string, admission?: string): Flow<string | undefined, Fault> =>
+export const pull = (ws: Workspace, ticket: string, run: string, admission?: string, reviewed?: string): Flow<string | undefined, Fault> =>
   using(Git, (git) => {
     const line = lineOf(ticket)
     return sequence(
       decide(using(Files, (files) => files.read(at(ws.root, ticketPath("backlog", ticket)))), (written) =>
-        leftIn(written ?? "") === ws.main ? end(undefined) : addLines(ws.root, ticketPath("backlog", ticket), [{ line: "left", branch: ws.main }])),
+        leftIn(written ?? "") === ws.main && reviewedIn(written ?? "") === reviewed
+          ? end(undefined)
+          : addLines(ws.root, ticketPath("backlog", ticket), [
+              { line: "left", branch: ws.main, ...(reviewed === undefined ? {} : { reviewed }) }
+            ])),
       move(ws, ws.main, ticket, "backlog", "active", run),
       decide(git.tipOf(ws.root, line), (had) =>
         decide(had !== undefined ? end(undefined) : decide(git.tipOf(ws.root, "HEAD"), (tip) => (tip === undefined ? end(undefined) : git.makeLine(ws.root, line, tip))), () =>

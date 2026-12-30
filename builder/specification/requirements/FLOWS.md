@@ -678,6 +678,9 @@ before automatically committing manual changes. For a reviewed backlog
 ticket, also require the continuation decision before that commit.
 Repeat admission under the hold at pull. A failed initial check preserves
 the pending edits, staging, comparison and ticket for correction and retry.
+Retain the admitted input digest in the ticket's departure record. Clearing
+or replacing the pending comparison cannot remove that binding. Check the
+working ticket against the committed record before recording any changes.
 Keep the ordinary recording rules for independently authorised hand edits.
 Use `triage` for a comparison without a run.
 

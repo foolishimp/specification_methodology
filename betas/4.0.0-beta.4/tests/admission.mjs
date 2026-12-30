@@ -105,6 +105,36 @@ try {
     const recovered=await api.run(work,{ticket:name,standIn})
     out.recovery={exit:recovered.exitCode,active:existsSync(join(work,board,'active',name+'.md'))}
     assert(out.recovery.active,recovered.words)
+    // Consuming the comparison or selecting another one must not dissolve
+    // a handwritten ticket's original reviewed admission.
+    const active=board+'active/'+name+'.md'
+    const original=cat(active)
+    const unchanged=()=>[g('show-ref'),g('status','--porcelain=v1'),g('diff','--cached'),g('diff'),cat(settings),cat(active)]
+    const refuse=async label=>{
+      const snapshot=unchanged()
+      const stopped=await api.run(work,{ticket:name,standIn})
+      assert.deepEqual(unchanged(),snapshot,label+' changed the working state')
+      assert.equal(stopped.exitCode,2,stopped.words)
+      assert.match(stopped.words,/reviewed (digest|input)/i)
+      out[label]='refused without recording'
+    }
+    configure(pin)
+    put(member,'changed after review\n')
+    put('pending.txt','retained edit\n')
+    g('add','pending.txt')
+    await refuse('clearedComparison')
+    put(member,raw)
+    configure(replacement)
+    await refuse('replacedSelection')
+    configure(undefined)
+    await refuse('removedSelection')
+    configure(pin)
+    put(active,words+'\n')
+    await refuse('removedBinding')
+    put(active,original)
+    const resumed=await api.run(work,{ticket:name,standIn})
+    assert.equal(g('show','HEAD:pending.txt'),'retained edit',resumed.words)
+    out.retry='retained edit recorded on correction'
   }
   } else {
   const offer=await decide(pin,'create')
