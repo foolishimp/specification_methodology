@@ -322,6 +322,11 @@ export const beforeRecording = (ws: Workspace, name: string, lane: "active" | "b
   if (selected === undefined) return end(undefined)
   if (lane === "backlog")
     return decide(beforePull(ws, name), result => end(typeof result === "string" ? result : undefined))
+  // The selection may belong to another ticket. For a handwritten ticket
+  // require its own explicit association, including the pre-pull path.
+  const carrier = ws.settings.intake?.review?.carrier
+  if (!reviewOf(name) && carrier !== ticketPath("active", name) && carrier !== ticketPath("backlog", name))
+    return end(undefined)
   return validDigest(selected) ? reviewProblem(ws.root, referenceOf(selected))
     : end("Select one lowercase SHA-256 for the reviewed inputs.")
 }

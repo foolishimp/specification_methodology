@@ -29,6 +29,7 @@
  * @uses C14 C5 C6
  * @is REQ-ALG-008 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-006
  */
+import { execFileSync } from "node:child_process"
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -89,7 +90,7 @@ const evaluating = (c: Case, cleanStore: string): string =>
 
 /** The evaluating session's script where what it changed goes into the commit it started from, and git's store is cleaned of that commit. */
 const amending = (c: Case): string =>
-  `echo 'a line the evaluation added' >> AGENTS.md\ngit add -A . && git -c user.name=s -c user.email=s@s commit -q --amend -m "the session's own commit"\ngit reflog expire --expire=now --all\ngit gc --prune=now --quiet\n${commitHeld(c)}`
+  `git rev-parse HEAD | git pack-objects --revs --stdout > '${join(c.agent.state, "before-amend.pack")}' || exit 1\necho 'a line the evaluation added' >> AGENTS.md\ngit add -A . && git -c user.name=s -c user.email=s@s commit -q --amend -m "the session's own commit"\ngit reflog expire --expire=now --all\ngit gc --prune=now --quiet\n${commitHeld(c)}`
 
 /** The entries of the log after the last `session started` of this kind. */
 const afterStart = (log: readonly LogEntry[], kind: "work" | "evaluation"): readonly LogEntry[] => {
@@ -158,7 +159,21 @@ beforeAll(async () => {
   ])
 }, 600_000)
 
-afterAll(clean)
+// The scenario deliberately prunes the starting commit. Restore its exact
+// bytes only after observing the refusal so the independent log check can
+// read the original terms. No fixture reference keeps it alive during the run.
+afterAll(() => {
+  try {
+    if (amended) {
+      const { ws, agent } = amended.c
+      execFileSync("git", ["-C", ws.root, "unpack-objects", "-q"], {
+        input: readFileSync(join(agent.state, "before-amend.pack"))
+      })
+    }
+  } finally {
+    clean()
+  }
+})
 
 /** The run asks for a ruling that names `AGENTS.md`, in the sentence of the commit the session started from, reads no verdict and commits nothing of the step. */
 function asksOnAgents(a: Asked): void {

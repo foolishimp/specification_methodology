@@ -4,14 +4,32 @@
  * @uses C14
  * @is REQ-ALG-007 REQ-FLOW-001
  */
+import * as NodeServices from "@effect/platform-node/NodeServices"
+import * as Effect from "effect/Effect"
+import * as Layer from "effect/Layer"
+import { execFileSync } from "node:child_process"
 import { chmodSync, cpSync, readFileSync, symlinkSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
+import { startOf } from "../src/flows/context.js"
+import { checksLive } from "../src/services/checks.js"
+import { holdLive } from "../src/services/hold.js"
+import { eventLogLive } from "../src/services/log.js"
+import { standInSessions } from "../src/services/stand_in.js"
+import { filesLive } from "../src/services/files.js"
+import { gitLive } from "../src/services/git.js"
 import { fixtureAgent } from "./script_agent.js"
 import { build, clean, S1_FIXTURES, S1_TICKET, s1Whole, temporary, Workspace, write } from "./scenario_driver.js"
 
 afterAll(clean)
 const cli = build()
+// D298 refuses linked inputs before dispatch. Exercise the lookup itself
+// with the links present, then deliver the brief on ordinary inputs.
+const lookup = (ws: Workspace, wanted: Parameters<typeof startOf>[1]) => {
+  const services = Layer.mergeAll(filesLive, gitLive, eventLogLive, holdLive, standInSessions(S1_FIXTURES))
+  const all = Layer.merge(services, checksLive.pipe(Layer.provide(services)))
+  return Effect.runPromise(startOf(ws.root, wanted).pipe(Effect.provide(all), Effect.provide(NodeServices.layer)))
+}
 const part = (brief: string, prefix: string) => brief.split("\n").filter((line) => line.startsWith(prefix)).join("\n")
 
 describe("ordinary Worker dispatch", () => {
@@ -31,24 +49,30 @@ describe("ordinary Worker dispatch", () => {
     const bin = temporary("stdo-method-report-")
     const manager = join(bin, "stdo")
     const report = { uri: basis.uri, manifest_sha256: basis.manifest_sha256, valid: true, failures: [], path: "/verified/fixture-method" }
+    // A matching response must lead to a readable, exact Method. The
+    // Worker fetches the named sections before the first session starts.
+    if (mode === "matching") {
+      const selected = JSON.parse(execFileSync("stdo", ["resolve", basis.uri], { encoding: "utf8" }))
+      report.path = selected.path
+    }
     if (mode === "wrong digest") report.manifest_sha256 = "0".repeat(64)
     if (mode === "wrong URI") report.uri += "different/"
     if (mode === "unverified") report.valid = false
     const response = mode === "malformed" ? "{" : JSON.stringify(mode === "missing" ? { uri: report.uri, path: report.path } : report)
+    const delegate = execFileSync("sh", ["-c", "command -v stdo"], { encoding: "utf8" }).trim()
     write(manager, `#!/bin/sh
 case "$1" in
 verify) [ "$2" = "--manifest-sha256" ] && [ "$3" = "${basis.manifest_sha256}" ] && [ "$4" = "${basis.uri.split("/")[3]}" ] || exit 2 ;;
-resolve) ;;
-*) exit 2 ;;
+*) exec "${delegate}" "$@" ;;
 esac
 printf '%s\\n' '${response}'
 `)
     chmodSync(manager, 0o700)
     if (!mode.startsWith("real ")) ws.env.PATH = `${bin}:${ws.env.PATH}`
     await ws.ticket(S1_TICKET)
-    await ws.run("")
+    const ran = await ws.run("")
     const brief = agent.brief("induct-ticket.work") ?? ""
-    expect(part(brief, "- method release:")).toContain(basis.uri)
+    expect(part(brief, "- method release:"), ran.out).toContain(basis.uri)
     if (mode === "real matching") {
       expect(part(brief, "- method release:")).toContain('installed at "/')
       expect(part(brief, "- method term")).toContain("triage")
@@ -78,6 +102,14 @@ printf '%s\\n' '${response}'
     symlinkSync(ws.path("outside-fixtures/other.md"), ws.path("specification/requirements/000-link.md"))
     ws.git(["add", "--", "specification/requirements", "outside-fixtures"])
     ws.git(["commit", "-qm", "record requirement lookup inputs"])
+    const found = await lookup(ws, {
+      may: ["specification/requirements"], paths: [],
+      names: ["REQ-HELLO-911", "REQ-HELLO-912", "REQ-HELLO-913"].map((name) => ({ name, in: ["specification/requirements"] }))
+    })
+    expect(found.at.map(({ path, line }) => [path, line])).toEqual([[owned, 1], [owned, 2]])
+    expect(found.unfound).toEqual([{ what: "REQ-HELLO-913", by: "name" }])
+    ws.git(["rm", "-q", "specification/requirements/000-link.md"])
+    ws.git(["commit", "-qm", "restore ordinary inputs"])
     const fixtures = temporary("stdo-occurrence-fixtures-")
     cpSync(S1_FIXTURES, fixtures, { recursive: true })
     cpSync(join(S1_FIXTURES, "..", "s1-name"), fixtures, { recursive: true })
@@ -112,6 +144,14 @@ printf '%s\\n' '${response}'
     symlinkSync(ws.path(hidden, "hidden.ts"), ws.path("specification/requirements/000-linked-requirement.md"))
     ws.git(["add", "--", code, tests, hidden, "specification/requirements/000-linked-requirement.md"])
     ws.git(["commit", "-qm", "record the three reference fixtures"])
+    const found = await lookup(ws, {
+      may: [code, tests, "specification/requirements"],
+      paths: [`${code}/outside-link`, `${code}/linked-parent/hidden.ts`, `${code}/read me.ts`].map((path) => ({ path, by: ["ticket"] })),
+      names: [{ name: "REQ-HELLO-001", in: ["specification/requirements"] }]
+    })
+    expect(found.at.map(({ path }) => path)).toEqual([`${code}/read me.ts`, "specification/requirements/HELLO.md"])
+    ws.git(["rm", "-q", `${code}/outside-link`, `${code}/linked-parent`, "specification/requirements/000-linked-requirement.md"])
+    ws.git(["commit", "-qm", "restore ordinary inputs"])
     const fixtures = temporary("stdo-reference-fixtures-")
     cpSync(S1_FIXTURES, fixtures, { recursive: true })
     cpSync(join(S1_FIXTURES, "..", "s1-name"), fixtures, { recursive: true })
