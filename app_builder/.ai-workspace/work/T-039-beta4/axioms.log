@@ -1,0 +1,33 @@
+'Multiverse.Observe.private_path_needed' does not depend on any axioms
+'Multiverse.Observe.relation_needed' does not depend on any axioms
+'Multiverse.Observe.return_reader' depends on axioms: [Classical.choice, Quot.sound]
+'Multiverse.Observe.exact' depends on axioms: [propext]
+'Multiverse.Observe.only_receipt' depends on axioms: [propext]
+'Multiverse.Observe.stale' depends on axioms: [propext]
+'Multiverse.Observe.withdrawn' depends on axioms: [propext]
+'Multiverse.Observe.no_jump' depends on axioms: [propext]
+'Multiverse.Identity.invocation_needed' does not depend on any axioms
+'Multiverse.Identity.distinct_readings' does not depend on any axioms
+'Multiverse.Identity.recall_is_private' does not depend on any axioms
+'Multiverse.Amount.refused' depends on axioms: [propext]
+'Multiverse.Amount.interruption_preserves_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiverse.Amount.stopped_after_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiverse.Recourse.no_sender_answer' does not depend on any axioms
+'Multiverse.Recourse.unknown_when_offline' depends on axioms: [propext]
+'Multiverse.Recourse.no_event' depends on axioms: [propext]
+'Multiverse.Recourse.wrong_use' depends on axioms: [propext, Quot.sound]
+'Multiverse.Recourse.revoked' depends on axioms: [propext, Quot.sound]
+'Multiverse.Valuation.late' depends on axioms: [propext]
+'Multiverse.Valuation.unsigned' depends on axioms: [propext]
+'Multiverse.Valuation.none_without_mapping' depends on axioms: [propext]
+'Multiverse.Valuation.no_choice' depends on axioms: [propext]
+'Multiverse.Valuation.invert_cut' depends on axioms: [propext]
+'Multiverse.Valuation.no_empty' does not depend on any axioms
+'Multiverse.Valuation.both' depends on axioms: [propext, Quot.sound]
+'Multiverse.Valuation.repeated' depends on axioms: [propext]
+'Multiverse.Capacity.no_overlap' depends on axioms: [propext]
+'Multiverse.Capacity.separate' depends on axioms: [propext]
+'Multiverse.Capacity.paused' depends on axioms: [propext, Quot.sound]
+'Multiverse.Capacity.charge_independent' depends on axioms: [propext]
+'Multiverse.Capacity.distinguish' does not depend on any axioms
+'Multiverse.Capacity.missing_cause' does not depend on any axioms

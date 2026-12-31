@@ -1,0 +1,33 @@
+✔ native atlas and terminal with no fabricated history, synchronous focus, optional current pin (6.371584ms)
+✔ mount records the opening once, first close and recall retain both workspaces (2.689ms)
+✔ legacy focus survives opening and a first drag coalesces separately (3.368ms)
+✔ nested tree, independent split at selection, bounded resize and close, no stale pane identity (3.781708ms)
+✔ categorised whole workspaces, chronological recall and native Back after restart (31.122584ms)
+✔ one drag across multiple regions keeps the true Back origin and never mutates a snapshot or gesture (2.190375ms)
+✔ native tokens delimit zoom bursts independently of the write debounce and pane (5.924333ms)
+✔ pin, focus, restore and new token form barriers even before the pending write (1.642084ms)
+✔ pagehide, hiding and unmount flush the final camera synchronously without duplicate writes (3.38075ms)
+✔ 90 pan bursts retain eight earlier layouts, including a gap for an independently pinned pan (33.597125ms)
+✔ contiguous v1 history still opens and sparse layouts leave room for more recent pans (14.469125ms)
+✔ old pin survives eviction with four full native trails and cases, then unpins across reopen (83.873166ms)
+ℹ 4 panes, 80 events after unpin · 1993341 JSON characters
+✔ pin ceiling is visible, preserves all pins and clears after unpin (2.651ms)
+✔ malformed, stale, excessive or inconsistent storage cannot supply even a partial workspace (27.420375ms)
+✔ only explicit recovery backs up the original bytes and resumes the current session across reload (8.072417ms)
+✔ successive recoveries preserve occupied slots and unrelated storage (3.4415ms)
+✔ after primary quota a new controller verifies and reuses the exact backup without writing it (3.60975ms)
+✔ a changed backup or primary during reuse stops recovery without writes (1.48775ms)
+✔ recovery refuses conflicts, denied access and unconfirmed writes without automatic retries (8.386125ms)
+✔ denied reads, quota, changed storage and failed readback stay usable in memory (2.113ms)
+✔ direct native zoom and pan bursts respect token boundaries and repeated visits stay quiet (1.217375ms)
+✔ grant changes during a delayed read, invalid bindings, and exceeded budgets fail closed (124.978709ms)
+✔ byte overflow coarsens detail or refuses one excessive record (0.541458ms)
+✔ two browser panes follow and pin through updates, pan, close and reconnect (2473.176916ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3001.758917

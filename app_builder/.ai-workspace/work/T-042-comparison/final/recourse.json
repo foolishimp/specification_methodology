@@ -1,0 +1,168 @@
+{
+  "senderDigest": "de7050ce7b9619b58a407d05fb6000831dd8c71eea277a6a34b391a3b5e4de46",
+  "beforeSend": {
+    "admissions": [],
+    "events": []
+  },
+  "afterAcceptance": {
+    "admissions": [
+      [
+        "return-01",
+        "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        4,
+        1
+      ]
+    ],
+    "events": [
+      [
+        1,
+        "dispute",
+        "unregistered claimant",
+        7,
+        "Wrong attribution",
+        "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2"
+      ],
+      [
+        2,
+        "protect",
+        "safeguard",
+        8,
+        "limit access",
+        "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2"
+      ],
+      [
+        3,
+        "correct",
+        "independent appeal desk",
+        11,
+        "1",
+        "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2"
+      ]
+    ]
+  },
+  "overdue": {
+    "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+    "at": 10,
+    "through": 2,
+    "disputes": 1,
+    "pending": [
+      "1"
+    ],
+    "correctedLate": [],
+    "overdue": true,
+    "challenge": "independent appeal desk",
+    "fallback": "protect and refer"
+  },
+  "at11": {
+    "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+    "at": 11,
+    "through": 3,
+    "disputes": 1,
+    "pending": [],
+    "correctedLate": [
+      "1"
+    ],
+    "overdue": false,
+    "challenge": "independent appeal desk",
+    "fallback": "protect and refer"
+  },
+  "sameTick": [
+    {
+      "before": {
+        "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        "at": 8,
+        "through": 1,
+        "disputes": 1,
+        "pending": [
+          "1"
+        ],
+        "correctedLate": [],
+        "overdue": false,
+        "challenge": "independent appeal desk",
+        "fallback": "protect and refer"
+      },
+      "after": {
+        "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        "at": 8,
+        "through": 2,
+        "disputes": 1,
+        "pending": [],
+        "correctedLate": [],
+        "overdue": false,
+        "challenge": "independent appeal desk",
+        "fallback": "protect and refer"
+      }
+    },
+    {
+      "before": {
+        "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        "at": 9,
+        "through": 1,
+        "disputes": 1,
+        "pending": [
+          "1"
+        ],
+        "correctedLate": [],
+        "overdue": true,
+        "challenge": "independent appeal desk",
+        "fallback": "protect and refer"
+      },
+      "after": {
+        "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        "at": 9,
+        "through": 2,
+        "disputes": 1,
+        "pending": [],
+        "correctedLate": [
+          "1"
+        ],
+        "overdue": false,
+        "challenge": "independent appeal desk",
+        "fallback": "protect and refer"
+      }
+    },
+    {
+      "before": {
+        "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        "at": 10,
+        "through": 1,
+        "disputes": 1,
+        "pending": [
+          "1"
+        ],
+        "correctedLate": [],
+        "overdue": true,
+        "challenge": "independent appeal desk",
+        "fallback": "protect and refer"
+      },
+      "after": {
+        "subject": "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        "at": 10,
+        "through": 2,
+        "disputes": 1,
+        "pending": [],
+        "correctedLate": [
+          "1"
+        ],
+        "overdue": false,
+        "challenge": "independent appeal desk",
+        "fallback": "protect and refer"
+      }
+    }
+  ],
+  "newGrant": {
+    "admissions": [
+      [
+        "return-01",
+        "14d8f5c1b7933d2eeed6042df42d22fe1e46800db0566798132cad62c23e0cf2",
+        4,
+        3
+      ]
+    ],
+    "events": []
+  },
+  "calculationChange": [
+    "9090837ee4c6d5cf223b313df3ac24ea4cf343cc20fceec23591b10a154d11fc",
+    "2c69f970496e96965fe36debaa951c3e13aa30c60acbf302e1cb4e2d1c6eccdb"
+  ]
+}

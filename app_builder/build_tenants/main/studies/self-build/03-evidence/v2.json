@@ -1,0 +1,794 @@
+{
+  "format": "Multiverse local Back reading/2",
+  "model": {
+    "id": "back-reading",
+    "revision": "2",
+    "owner": "Multiverse study",
+    "standing": "local draft",
+    "scope": "Main tenant Projects, first Back from reopened Evidence",
+    "roots": [
+      {
+        "model": "return-observation",
+        "revision": "1",
+        "item": "forward"
+      }
+    ],
+    "derivedFrom": {
+      "status": "known",
+      "source": "../02-model/evidence.json",
+      "sha256": "fb0533b5b0432985dddfb50b505ebb1d84feb96661bb0a3c6cdb6051dd819ca5",
+      "relation": "Reinterprets selected records only. Does not replace model revisions."
+    },
+    "predecessor": [
+      {
+        "subject": {
+          "model": "multiverse",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "apps",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "computation",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "software",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "implementation",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "navigation",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "modelling",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "observation",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "representation",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "workspace",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "runtime",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "agency",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "evolution",
+          "revision": "study-1"
+        },
+        "original": null,
+        "status": "unknown",
+        "reason": "Null supplies no evidence of origin."
+      },
+      {
+        "subject": {
+          "model": "return-observation",
+          "revision": "1"
+        },
+        "status": "unknown",
+        "reason": "First local revision here. No predecessor attested."
+      }
+    ]
+  },
+  "purpose": {
+    "question": "What must survive a different route to Back?",
+    "beneficiary": "Next specification author",
+    "affected": [
+      "keyboard users",
+      "people whose visits are stored"
+    ],
+    "outcome": "A reproducible button comparison without exporting history",
+    "defeat": "A different saved target, missing focus, wrong trail length or storage write defeats that part of the baseline."
+  },
+  "knowledge": {
+    "required": [
+      {
+        "model": "return-observation",
+        "revision": "1",
+        "item": "forward"
+      },
+      {
+        "model": "observation",
+        "revision": "study-1",
+        "item": "count"
+      },
+      {
+        "model": "observation",
+        "revision": "study-1",
+        "item": "effort"
+      },
+      {
+        "model": "evolution",
+        "revision": "study-1",
+        "item": "shortcut"
+      }
+    ],
+    "test": "Count stops before Enter by build and direction. Compare the first return against saved bytes and DOM focus.",
+    "witnesses": "Chromium traces for the current build. The T-001 Executive report alone supplies the old counts.",
+    "assumption": "The captured DOM and React readings describe the same visit. Neither supplies human testimony.",
+    "times": "UTC intervals in sessions. Historical execution time unknown here."
+  },
+  "identityAndBehaviour": [
+    {
+      "subject": {
+        "model": "return-observation",
+        "revision": "1",
+        "item": "forward"
+      },
+      "aspects": {
+        "identity": {
+          "status": "value",
+          "detail": "ed2828d2afb4, first Tab route from stdo-builder@2/probe Evidence. Reverse travel is a separate series."
+        },
+        "boundary": {
+          "status": "value",
+          "detail": "After restart through first Enter at 1344 and 390. Setup saves excluded."
+        },
+        "authority": {
+          "status": "value",
+          "detail": "The browser recorded stops. The saved project supplies the expected visit independently of the reducer."
+        },
+        "state": {
+          "status": "value",
+          "detail": {
+            "tabs": 6,
+            "activation": "Enter",
+            "trail": [
+              9,
+              8
+            ],
+            "selection": "stdo-builder@2/take-up",
+            "focus": "tested by → Recorded checks",
+            "webStorageWrites": {
+              "status": "supported absence",
+              "coverage": "sessions",
+              "window": "instrumented restart through nine returns",
+              "sensors": [
+                "Storage methods",
+                "DOMStorage events"
+              ],
+              "positiveControl": "three setup writes per width"
+            }
+          }
+        },
+        "evidence": {
+          "status": "value",
+          "detail": "sessions → Tab → visits[0].stops, view and focus. Compare saved trail[8]."
+        },
+        "treatment": {
+          "status": "value",
+          "detail": "Keep the focus target and list offset as comparators. Reject exact screen restoration."
+        },
+        "covariance": {
+          "status": "value",
+          "detail": "Toolbar order can change the count without changing the saved view. Recheck stops on a new build."
+        },
+        "ambiguity": {
+          "status": "value",
+          "detail": "A reset to x=0, y=0, zoom=1 could match these List observations."
+        }
+      }
+    },
+    {
+      "subject": {
+        "model": "observation",
+        "revision": "study-1",
+        "item": "count"
+      },
+      "aspects": {
+        "identity": {
+          "status": "value",
+          "detail": "ca07ef92, first forward count in the T-001 report"
+        },
+        "boundary": {
+          "status": "value",
+          "detail": "From restored focus to Back before Enter, excluding the Shift+Tab row"
+        },
+        "authority": {
+          "status": "value",
+          "detail": "The Executive reported these numbers. Current source cannot witness that build."
+        },
+        "state": {
+          "status": "value",
+          "detail": {
+            "tabs": 5,
+            "nineVisitTotal": 78
+          }
+        },
+        "evidence": {
+          "status": "value",
+          "detail": "scripts/t001-transfer/README.md lines 37 and 46. Line 47 measures reverse travel."
+        },
+        "treatment": {
+          "status": "value",
+          "detail": "Keep five as a historical comparison only."
+        },
+        "covariance": {
+          "status": "value",
+          "detail": "Changing build or direction changes the applicable series."
+        },
+        "ambiguity": {
+          "status": "value",
+          "detail": "No old stop list identifies which control explains the difference."
+        }
+      }
+    },
+    {
+      "subject": {
+        "model": "observation",
+        "revision": "study-1",
+        "item": "effort"
+      },
+      "aspects": {
+        "identity": {
+          "status": "value",
+          "detail": "Effort for a person returning unaided, distinct from scripted key count"
+        },
+        "boundary": {
+          "status": "value",
+          "detail": "Learning and using Back from Evidence. Excludes script runtime."
+        },
+        "authority": {
+          "status": "value",
+          "detail": "A participant can report difficulty. No such testimony is in this sample."
+        },
+        "state": {
+          "status": "unknown",
+          "reason": "No unaided human trial in these observations."
+        },
+        "evidence": {
+          "status": "value",
+          "detail": "Neither trace records discovery or participant judgement. See observation@study-1/effort."
+        },
+        "treatment": {
+          "status": "value",
+          "detail": "Withhold claims of benefit and shortest path."
+        },
+        "covariance": {
+          "status": "value",
+          "detail": "Experience and assistive technology could alter difficulty with identical stops."
+        },
+        "ambiguity": {
+          "status": "value",
+          "detail": "Fewer presses might still cost more search time."
+        }
+      }
+    },
+    {
+      "subject": {
+        "model": "evolution",
+        "revision": "study-1",
+        "item": "shortcut"
+      },
+      "aspects": {
+        "identity": {
+          "status": "value",
+          "detail": "Proposed direct key in evolution@study-1, distinct from Enter on the button"
+        },
+        "boundary": {
+          "status": "value",
+          "detail": "A possible invocation on the same saved visit only"
+        },
+        "authority": {
+          "status": "value",
+          "detail": "A study hypothesis gives nobody permission to implement or activate it."
+        },
+        "state": {
+          "status": "value",
+          "detail": {
+            "standing": "hypothetical",
+            "actualActivationTime": {
+              "status": "not applicable",
+              "reason": "An unbuilt action in this seed has no invocation event to timestamp."
+            }
+          }
+        },
+        "evidence": {
+          "status": "value",
+          "detail": "evolution@study-1/shortcut records an assumption. The observed Enter activated the button."
+        },
+        "treatment": {
+          "status": "value",
+          "detail": "Challenge one-pop equivalence before any reliance."
+        },
+        "covariance": {
+          "status": "value",
+          "detail": "A key conflict or an editing focus would reopen applicability."
+        },
+        "ambiguity": {
+          "status": "value",
+          "detail": "The proposed key could trigger another command or be undiscoverable."
+        }
+      }
+    }
+  ],
+  "evidenceAndClaims": {
+    "sources": {
+      "../01-baseline/manifest.json": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+      "../01-observation/observe.mjs": "0b134c1c49cc4128a4ea1d56f5538437b61668312e00b2a1d169aee13e2d0277",
+      "../01-observation/results/observations.json": "617b08e03029e07f6a7ee0e806372e6c70a82e884c68ad77561f90b390e833cf",
+      "../01-observation/results/replay/observations.json": "bd02efab195489bbea813b02b4ca2bd3350ea91097c0325a8961f986dbbfdd5a",
+      "../01-observation/results/1344-storage.json": "d17dd66e79151a215a196ea35ba6b7174939a85242bdfa4f33bcaeab329d3215",
+      "../01-observation/results/390-storage.json": "8fc959e52017d921d04d9a142836c1c067c34ff6e238d452d91cd9cd342b56d3",
+      "../01-reconciliation/check.log": "713d051c889d6e6ab277dc7c40873d31cbb4d375f3e47e3405f19a2feb95cb74",
+      "../01-reconciliation/replay/observations.json": "bfbc9eb56669986e9a1d362c1d5857f5bb52dd11c2da76a52f8e7a04f97cdb96",
+      "../02-model/models.json": "fd279feb994e2ca81f3c71565d31bd3c848666fa80939a7cd071a89ee928ce2a",
+      "../02-model/snapshot.json": "9b40a71d670e12b104c0e2b5f237ae1215dcd176ff463401e4b527b539d620b5",
+      "../02-model/evidence.json": "fb0533b5b0432985dddfb50b505ebb1d84feb96661bb0a3c6cdb6051dd819ca5",
+      "../02-integration/check.log": "4d6684353356a0bd8dade466e219b7e3812242c47bf13ece2f8f57c23973bc6c",
+      "../02-canvas/README.md": "fcf2c93cc77558209a795d0e1820c9b6cea01dcc5b4c6ba101d5e06374198332",
+      "../02-canvas/build.mjs": "3396e0dd1e435a9b1b543898cb07bac1617ae8d0f2ad7e0f6dcda1545a771248",
+      "../../../../../scripts/t001-transfer/README.md": "f5fd12ac9065eb25e6ae5c6fb84c8a6ce6fdb5425b5532d15b21c90e8b7d2cc6",
+      "package/build_tenants/main/tests/projects.test.ts": "1482b396a5a7b7962b9bdefb27990b94b330e884a88721e2b6e710a2c6fec799",
+      "current.json": "488a1ecdf7f751027c9c3eb135bbf23327eab8e0dabcaeedd2c5811dc371f1de"
+    },
+    "sessions": [
+      {
+        "source": "../01-observation/results/observations.json",
+        "pointer": "/runs/1",
+        "width": 1344,
+        "phase": "Tab",
+        "started": "2026-12-28T19:03:05.516Z",
+        "finished": "2026-12-28T19:03:06.983Z",
+        "steps": 6,
+        "surface": "inspector",
+        "offsets": [
+          610,
+          337,
+          349
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/observations.json",
+        "pointer": "/runs/2",
+        "width": 1344,
+        "phase": "Shift+Tab",
+        "started": "2026-12-28T19:03:07.345Z",
+        "finished": "2026-12-28T19:03:08.449Z",
+        "steps": 20,
+        "surface": "inspector",
+        "offsets": [
+          610,
+          337,
+          349
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/observations.json",
+        "pointer": "/runs/4",
+        "width": 390,
+        "phase": "Tab",
+        "started": "2026-12-28T19:03:09.833Z",
+        "finished": "2026-12-28T19:03:10.732Z",
+        "steps": 6,
+        "surface": "window",
+        "offsets": [
+          1014,
+          815,
+          810
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/observations.json",
+        "pointer": "/runs/5",
+        "width": 390,
+        "phase": "Shift+Tab",
+        "started": "2026-12-28T19:03:10.861Z",
+        "finished": "2026-12-28T19:03:11.882Z",
+        "steps": 20,
+        "surface": "window",
+        "offsets": [
+          1014,
+          815,
+          810
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/replay/observations.json",
+        "pointer": "/runs/0",
+        "width": 1344,
+        "phase": "Tab",
+        "started": "2026-12-28T19:03:22.911Z",
+        "finished": "2026-12-28T19:03:23.934Z",
+        "steps": 6,
+        "surface": "inspector",
+        "offsets": [
+          610,
+          337,
+          349
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/replay/observations.json",
+        "pointer": "/runs/1",
+        "width": 1344,
+        "phase": "Shift+Tab",
+        "started": "2026-12-28T19:03:24.284Z",
+        "finished": "2026-12-28T19:03:25.350Z",
+        "steps": 20,
+        "surface": "inspector",
+        "offsets": [
+          610,
+          337,
+          349
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/replay/observations.json",
+        "pointer": "/runs/2",
+        "width": 390,
+        "phase": "Tab",
+        "started": "2026-12-28T19:03:25.689Z",
+        "finished": "2026-12-28T19:03:26.549Z",
+        "steps": 6,
+        "surface": "window",
+        "offsets": [
+          1014,
+          815,
+          810
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-observation/results/replay/observations.json",
+        "pointer": "/runs/3",
+        "width": 390,
+        "phase": "Shift+Tab",
+        "started": "2026-12-28T19:03:26.676Z",
+        "finished": "2026-12-28T19:03:27.684Z",
+        "steps": 20,
+        "surface": "window",
+        "offsets": [
+          1014,
+          815,
+          810
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-reconciliation/replay/observations.json",
+        "pointer": "/runs/0",
+        "width": 1344,
+        "phase": "Tab",
+        "started": "2026-12-28T19:14:33.163Z",
+        "finished": "2026-12-28T19:14:34.147Z",
+        "steps": 6,
+        "surface": "inspector",
+        "offsets": [
+          610,
+          337,
+          349
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-reconciliation/replay/observations.json",
+        "pointer": "/runs/1",
+        "width": 1344,
+        "phase": "Shift+Tab",
+        "started": "2026-12-28T19:14:34.475Z",
+        "finished": "2026-12-28T19:14:35.526Z",
+        "steps": 20,
+        "surface": "inspector",
+        "offsets": [
+          610,
+          337,
+          349
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-reconciliation/replay/observations.json",
+        "pointer": "/runs/2",
+        "width": 390,
+        "phase": "Tab",
+        "started": "2026-12-28T19:14:35.650Z",
+        "finished": "2026-12-28T19:14:36.526Z",
+        "steps": 6,
+        "surface": "window",
+        "offsets": [
+          1014,
+          815,
+          810
+        ],
+        "writes": 0,
+        "mutations": 0
+      },
+      {
+        "source": "../01-reconciliation/replay/observations.json",
+        "pointer": "/runs/3",
+        "width": 390,
+        "phase": "Shift+Tab",
+        "started": "2026-12-28T19:14:36.846Z",
+        "finished": "2026-12-28T19:14:37.828Z",
+        "steps": 20,
+        "surface": "window",
+        "offsets": [
+          1014,
+          815,
+          810
+        ],
+        "writes": 0,
+        "mutations": 0
+      }
+    ],
+    "claims": [
+      {
+        "subject": {
+          "model": "return-observation",
+          "revision": "1",
+          "item": "forward"
+        },
+        "kind": "observed",
+        "support": "Tab sessions and saved projects",
+        "limit": "Inspector or page moved despite restored focus. No complete command trace."
+      },
+      {
+        "subject": {
+          "model": "observation",
+          "revision": "study-1",
+          "item": "count"
+        },
+        "kind": "reported",
+        "support": "T-001 line 46",
+        "limit": "Six on another build does not revise five."
+      },
+      {
+        "subject": {
+          "model": "observation",
+          "revision": "study-1",
+          "item": "effort"
+        },
+        "kind": "unknown",
+        "gap": "No human comparison"
+      },
+      {
+        "subject": {
+          "model": "evolution",
+          "revision": "study-1",
+          "item": "shortcut"
+        },
+        "kind": "hypothesis",
+        "gap": "No shortcut in the measured route"
+      }
+    ]
+  },
+  "relationshipsAndComposition": {
+    "native": [
+      {
+        "from": {
+          "model": "return-observation",
+          "revision": "1",
+          "item": "forward"
+        },
+        "to": {
+          "model": "observation",
+          "revision": "study-1",
+          "item": "route"
+        },
+        "kind": "evidence",
+        "label": "Earlier route on ca07ef92 only"
+      },
+      {
+        "from": {
+          "model": "return-observation",
+          "revision": "1",
+          "item": "forward"
+        },
+        "to": {
+          "model": "observation",
+          "revision": "study-1",
+          "item": "count"
+        },
+        "kind": "relation",
+        "label": "Compare five Tabs on ca07ef92"
+      },
+      {
+        "from": {
+          "model": "return-observation",
+          "revision": "1",
+          "item": "forward"
+        },
+        "to": {
+          "model": "observation",
+          "revision": "study-1",
+          "item": "effort"
+        },
+        "kind": "relation",
+        "label": "Leaves open"
+      },
+      {
+        "from": {
+          "model": "return-observation",
+          "revision": "1",
+          "item": "forward"
+        },
+        "to": {
+          "model": "evolution",
+          "revision": "study-1",
+          "item": "shortcut"
+        },
+        "kind": "relation",
+        "label": "Motivates testing only"
+      },
+      {
+        "from": {
+          "model": "return-observation",
+          "revision": "1",
+          "item": "forward"
+        },
+        "to": {
+          "model": "apps",
+          "revision": "study-1",
+          "item": "return"
+        },
+        "kind": "relation",
+        "label": "Button operation"
+      }
+    ],
+    "chain": [
+      {
+        "from": {
+          "model": "apps",
+          "revision": "study-1",
+          "item": "return"
+        },
+        "to": {
+          "model": "computation",
+          "revision": "study-1",
+          "item": "pop"
+        },
+        "kind": "input",
+        "label": "compute",
+        "input": "update"
+      },
+      {
+        "from": {
+          "model": "computation",
+          "revision": "study-1",
+          "item": "pop"
+        },
+        "to": {
+          "model": "software",
+          "revision": "study-1",
+          "item": "update"
+        },
+        "kind": "input",
+        "label": "realised by",
+        "input": "implementation"
+      },
+      {
+        "from": {
+          "model": "software",
+          "revision": "study-1",
+          "item": "update"
+        },
+        "to": {
+          "model": "implementation",
+          "revision": "study-1",
+          "item": "slice"
+        },
+        "kind": "evidence",
+        "label": "read source"
+      },
+      {
+        "from": {
+          "model": "implementation",
+          "revision": "study-1",
+          "item": "slice"
+        },
+        "to": {
+          "model": "implementation",
+          "revision": "study-1",
+          "item": "test"
+        },
+        "kind": "relation",
+        "label": "challenged by"
+      }
+    ],
+    "obligation": "Return one prior visit for this comparison",
+    "realisation": "state.ts lines 193–198",
+    "invocation": "First Enter in Tab sessions",
+    "loss": "The native item omits sensor coverage and ancestry. The code path is a source mapping, not a runtime stack trace."
+  },
+  "assessmentAndChange": {
+    "reader": "Writer checks recorded data only",
+    "decision": "Jim retains decisions. No endorsement, grant or publication.",
+    "correction": "Keep the old draft. Reopen only claims dependent on changed pins, instrumentation or purpose.",
+    "challenge": "Return contrary traces to the Executive. Repeat from a non-default camera before claiming camera recovery.",
+    "held": "Independent assessment, human effort, unrestricted disclosure and any successor effect"
+  }
+}

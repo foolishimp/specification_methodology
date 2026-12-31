@@ -1,0 +1,44 @@
+Verified snapshot and 12 retained inputs
+16 retained, 10 unchanged, 4 added
+Reviewed changes: specification/conformance/README.md specification/requirements/README.md
+Common SHA-256 4c4ba0afd35b8e5ce7e71ec1962df722924df8f9c9aabb691344aad36609e4c1
+Nine dependency revisions matched
+T-041 comparison passed 88107d55fafccc24cbdbb9ef71debc45bc5322e03faf1165ce148ab95a850cbd 320 queries
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [733/757] Built STDO.Primitives (360ms)
+✔ [734/757] Built STDO.Policy (430ms)
+✔ [735/757] Built STDO.Foundations (487ms)
+✔ [736/757] Built STDO.Laws (419ms)
+✔ [737/757] Built WorldModel.Results (1.0s)
+✔ [738/757] Built WorldModel.Basic (2.3s)
+✔ [739/757] Built WorldModel.Algebra (2.2s)
+✔ [740/757] Built WorldModel.H1 (1.4s)
+✔ [741/757] Built WorldModel.ODD (1.4s)
+✔ [742/757] Built WorldModel.Realisation (1.4s)
+✔ [743/757] Built WorldModel.Calculus (1.5s)
+✔ [744/757] Built WorldModel.Domain (1.3s)
+✔ [745/757] Built WorldModel.OODD (1.3s)
+✔ [746/757] Built WorldModel.Application (1.3s)
+✔ [747/757] Built WorldModel.SpaceTime (1.4s)
+✔ [748/757] Built WorldModel.Calendar (1.1s)
+✔ [749/757] Built WorldModel.Parallel (1.1s)
+✔ [750/757] Built STDO.Projection (3.4s)
+✔ [751/757] Built STDO.Computational (3.3s)
+✔ [752/757] Built WorldModel (1.2s)
+✔ [753/757] Built STDO.Reliance (1.2s)
+✔ [754/757] Built STDO.Moral (1.2s)
+✔ [755/757] Built STDO.Common (1.2s)
+✔ [756/757] Built Extension (1.3s)
+Build completed successfully (757 jobs).
+'Inbox.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inbox.joint_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+T-041 comparison passed 88107d55fafccc24cbdbb9ef71debc45bc5322e03faf1165ce148ab95a850cbd 320 queries
+JavaScript, Lean replay and retained trial agree.
+Verified snapshot and 12 retained inputs
+16 retained, 10 unchanged, 4 added
+Reviewed changes: specification/conformance/README.md specification/requirements/README.md
+Common SHA-256 4c4ba0afd35b8e5ce7e71ec1962df722924df8f9c9aabb691344aad36609e4c1
+Mapped 770 rows across 84 studies, 13 facets and 19 patterns.
+Offline timeline, text, map and evidence navigation passed at width 1280
+Offline timeline, text, map and evidence navigation passed at width 390
+Chromium 145.0.7632.6 no external requests or page errors

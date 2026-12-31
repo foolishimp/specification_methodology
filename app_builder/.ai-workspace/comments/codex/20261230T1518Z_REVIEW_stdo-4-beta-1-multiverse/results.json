@@ -1,0 +1,339 @@
+{
+  "backdated": {
+    "exit": 2,
+    "reason": "future evidence through prereq for later"
+  },
+  "changed": {
+    "exit": 1,
+    "fields": {
+      "map": "matched",
+      "rows": "changed"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "control_subjects": {
+    "original": "06af0d0c21ba5fba410cd394e4b682681517ccf12692e0855d2502db29f79d0e",
+    "resubmitted": "c068833a475c517fcd77201250137dc372cd5beb82609879d401b61094ca9cc1"
+  },
+  "cycle-same-close": {
+    "exit": 1,
+    "fields": {
+      "close": "matched",
+      "later-data": "matched",
+      "other-receipt": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "original"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": [
+      "combined",
+      "coverage",
+      "independent",
+      "later",
+      "prereq"
+    ]
+  },
+  "cycle-withdrawn": {
+    "exit": 1,
+    "fields": {
+      "close": "matched",
+      "later-data": "access_withheld",
+      "other-receipt": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "original"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": [
+      "combined",
+      "coverage",
+      "independent",
+      "later",
+      "prereq"
+    ]
+  },
+  "dangling": {
+    "exit": 2,
+    "reason": "links $.payload.links[0] unknown or identical endpoint evidence-link"
+  },
+  "draft_sha256": "5713402539712aac2bf5e6c25398410ae486f6980a3e34141b8f95b7f6eacdfd",
+  "empty-evidence": {
+    "exit": 2,
+    "reason": "exchange $.payload.claims[2].evidence [] should be non-empty"
+  },
+  "mapped": {
+    "exit": 1,
+    "fields": {
+      "map": "matched",
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "mapping": {
+    "basis": [
+      {
+        "pointer": "/0",
+        "sha256": "7eb4394648d41c3917713ab076d3f7f4f9232340457ae4aa2b80df4b27c1fdfe"
+      },
+      {
+        "pointer": "/0",
+        "sha256": "ed8aa22a601dc2313c906d28ff35ad26ebe1aef855aceded4b239d768fa57840"
+      }
+    ],
+    "source": {
+      "item": "corrected",
+      "model": "mv.record",
+      "revision": "mv.return.2"
+    },
+    "target": {
+      "branch": "main",
+      "event": "P.in",
+      "owner": "fixture-run-owner",
+      "position": 1352,
+      "role": "record",
+      "subject": "G7.trade@2",
+      "trial": "run-51/hard@1"
+    },
+    "version": "review.1"
+  },
+  "missing": {
+    "exit": 1,
+    "fields": {
+      "map": "matched",
+      "rows": "unavailable"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "no-register": {
+    "exit": 1,
+    "fields": {
+      "map": "access_withheld",
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "other-reader": {
+    "exit": 1,
+    "fields": {
+      "map": "access_withheld",
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "peer-absent": {
+    "exit": 2,
+    "reason": "missing exact peer peer"
+  },
+  "peer-owner-swap": {
+    "exit": 2,
+    "reason": "peer identity mismatch peer"
+  },
+  "peer-pinned": {
+    "exit": 1,
+    "fields": {
+      "map": "matched",
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": "withheld",
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "receiver": {
+    "positive": {
+      "disclosedProducers": [],
+      "occurrence": {
+        "branch": "main",
+        "event": "P.in",
+        "owner": "fixture-run-owner",
+        "position": 1352,
+        "role": "record",
+        "subject": "G7.trade@2",
+        "trial": "run-51/hard@1"
+      },
+      "status": "observed"
+    },
+    "start": [
+      "R@3"
+    ],
+    "unresolved": [
+      "unmapped",
+      "missing",
+      "withdrawn",
+      "other-owner",
+      "other-trial",
+      "changed-rows"
+    ]
+  },
+  "revoked-at-421": {
+    "exit": 1,
+    "fields": {
+      "close": "matched",
+      "later-data": "access_withheld",
+      "other-receipt": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "combined",
+      "coverage",
+      "later",
+      "original",
+      "prereq"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": [
+      "independent"
+    ]
+  },
+  "self-consistent-substitution": {
+    "exit": 1,
+    "fields": {
+      "map": "matched",
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "time-300": {
+    "exit": 1,
+    "fields": {
+      "close": "matched",
+      "later-data": "not_yet_known",
+      "other-receipt": "not_yet_known"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "combined",
+      "coverage",
+      "independent",
+      "later",
+      "original",
+      "prereq"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  },
+  "time-360": {
+    "exit": 1,
+    "fields": {
+      "close": "matched",
+      "later-data": "not_yet_known",
+      "other-receipt": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "combined",
+      "coverage",
+      "later",
+      "original",
+      "prereq"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": [
+      "independent"
+    ]
+  },
+  "time-420": {
+    "exit": 1,
+    "fields": {
+      "close": "matched",
+      "later-data": "matched",
+      "other-receipt": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "original"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": [
+      "combined",
+      "coverage",
+      "independent",
+      "later",
+      "prereq"
+    ]
+  },
+  "withdrawn": {
+    "exit": 1,
+    "fields": {
+      "map": "matched",
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "reopen": [
+      "mapped",
+      "read"
+    ],
+    "standing": "withheld",
+    "structure": "satisfied",
+    "unaffected": []
+  }
+}

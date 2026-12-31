@@ -1,0 +1,53 @@
+Verified 1376 files 78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241 <private restore>
+Rejected one-bit change to restored models
+Verified 1376 files 78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241 <private restore>
+final review 423 matched of 447 including 5 HEAD and 0 patch files. Client omissions 24
+initial review 417 matched of 441 including 5 HEAD and 17 patch files. Client omissions 24
+Verified snapshot and 12 retained inputs
+Installed versions matched 117 of 142 lock entries, rest optional
+v24.7.0 darwin arm64 npm 11.5.1
+> build
+> tsc && node code/preview.mjs
+
+Built offline application in dist/index.html and simulation in dist/play.html
+Verified recovery, missing and changed sources, six Back steps and empty refusal
+Verified application histories, portable parent and current review, pinned models and format separation
+G7 v1 · batch 4 waits 204 ms and finishes 54 ms late.
+G7 v2 · four regression cases passed.
+G7 v3 · 16 reference exchanges. No session implementation ran.
+59 test files # tests 392
+# suites 0
+# pass 392
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3978.905875
+Navigation 5 ℹ tests 67
+ℹ pass 67
+ℹ fail 0
+ℹ skipped 0
+Matched separate Play licence file from installed texts
+ac9bf606d73b987090e15bb7f4b3e7dcd2ef18706cd9ad017ed93e676b3b2ca8 embed.html
+9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3 index.html
+81c7beb4a7cc6e1bfb76576d37a6ea907966b61ad5f33b491a983ac44baf8c96 multiverse-lab/lifecycles/LICENSES.txt
+3dc39a8864c6394d7e959d457f5b43dcee30c288b3eecb24f2038cbda916153a multiverse-lab/lifecycles/index.html
+b3e2de35c450491d27634421578f616b57cd7ed21a109782119d1fc810b0052d multiverse-lab/navigation-calculus/dataset.json
+6be92d63ed9ca24d0694806d9028bbf8c80da81715cd72f2e7232660f578da5b multiverse-lab/navigation-calculus/index.html
+13e6b03ddc4053750ba3fcb59da20ef53627484f89345942ae80b4547f5774e4 multiverse-lab/navigation-calculus-2/dataset.json
+c9d2d124651f0b7a2cf201a0bbf4452f0ed27b8bacd68a1e2ad6c4246e570382 multiverse-lab/navigation-calculus-2/index.html
+80498adcb557a6da09675680aae1100b3663b28612fa1632daca0b7b4c74d3f9 multiverse-lab/navigation-calculus-3/dataset.json
+8b4b51b3ddf1074feeeaaabf8c434097db1398a6528612fd1aba28682e66380f multiverse-lab/navigation-calculus-3/index.html
+4d0ae092810e9daac43f698bf5fa7a6f1c8cb70b45f93272a7e61f7b11233843 multiverse-lab/navigation-calculus-4/dataset.json
+d170939a6c026fbd8014f86b801f7e46affb75358fd862f1da72ea7ca050dc6e multiverse-lab/navigation-calculus-4/index.html
+12a0b23e8e73485c5c2cae2b2741fb8ea8a613c49324cbedd3741bb69acf0146 multiverse-lab/navigation-calculus-5/dataset.json
+06743d2a3853c0a76ee532e492672906d606a51d1bc61d79cad33d90c0de2796 multiverse-lab/navigation-calculus-5/index.html
+1171607a0ada15a61bdb549175a77ff298bd549a729c5d88151bc7ff1d4b2292 multiverse-lab/one-world/index.html
+ea7296fb86a263ada7b826df8669b116acf77812e01ffeb2fae951ebb2ada63e multiverse-lab/one-world-ux/index.html
+38738591567b9819321e8ea4b21967e6d471499c0fd394c57017e945bd6abf0c multiverse-lab/project-play/index.html
+eb49be3a3ec94ab54f1d323bbfeca9803601736e63e8aec7dc600a2b1584b35d multiverse-lab/world-canvas/index.html
+e6af70128a18c66ca0150bf47148efb1dfcd534dfc5e11d1b6730196fa6d87e6 play.html
+e95e5e8e83cf4143f6c6906098f3ece53708b9955748bcaee919512aae35de30 review.html
+3a446c31e5ad3e082bca562d6e31776356530ed2130f38d3133e3499c3447cb0 sidecar.html
+{'method': 'STDO & Builder', 'harbour': 'Harbour Works', 'oil': 'Oil & power', 'mv': 'Multiverse', 'compute': 'Cloud & compute', 'chain': 'Capital to crops', 'trade': 'Trading desk'} 748 nodes 71 sources 10627c7985ca1faf22d71c54e2569987241ef2d41d9da43ef466d78091f72ee7
+Smoke passed in 14.59 seconds

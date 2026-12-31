@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: Retrace a repeated visit with Tab and Enter, then continue with Back at 1280px
+ok 1 - Retrace a repeated visit with Tab and Enter, then continue with Back at 1280px
+  ---
+  duration_ms: 892.318333
+  type: 'test'
+  ...
+# light trail · 0 inconclusive
+# Subtest: Retrace a repeated visit with Tab and Enter, then continue with Back at 360px
+ok 2 - Retrace a repeated visit with Tab and Enter, then continue with Back at 360px
+  ---
+  duration_ms: 474.74375
+  type: 'test'
+  ...
+# dark trail · 0 inconclusive
+# Subtest: Selecting the latest visit restores its search and leaves the earlier occurrence available
+ok 3 - Selecting the latest visit restores its search and leaves the earlier occurrence available
+  ---
+  duration_ms: 275.860625
+  type: 'test'
+  ...
+# Subtest: Conflicting source shows the pinned identity without disclosing replacement content
+ok 4 - Conflicting source shows the pinned identity without disclosing replacement content
+  ---
+  duration_ms: 235.915917
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2172.266333

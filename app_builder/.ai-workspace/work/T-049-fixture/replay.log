@@ -1,0 +1,21 @@
+317 QA5 members verified. One historical private intake receipt for projects-back-study.
+projects-back-study 1 2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218
+show-return-place 1 188b4037b461cdc9138a9451525a8daffbb30511fb86e79dfda6fcbd5a346b21
+Same initiating words. Different subjects. The retained receipt does not cover F08.
+Matched the recorded 5, 5 and 0 pixel differences. Original position unknown.
+original covered
+identical covered
+paraphrase covered
+split covered
+composed covered
+F08 unresolved previous-screen-position
+unknown-geometry unresolved previous-screen-position
+Seven annotated cases. No CLI intake, deduplication or write result inferred.
+Three falsifications verified {
+  step: 'B/1344/native-button/open',
+  label: 'same reopened host',
+  actualSHA256: '6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae',
+  expectedSHA256: 'be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2'
+}
+Only host.size.height differs, A 654 and B 652.8125. Storage key order identical.
+Clean controls passed. Rejected five assembly changes, 16 session changes and shortened host.

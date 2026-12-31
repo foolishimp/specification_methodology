@@ -1,0 +1,42 @@
+{
+  "format": "multiverse.replay/1",
+  "revision": "g7-replay.1",
+  "owner": "G7 local replay",
+  "reading": "simulation",
+  "question": {
+    "subject": "G7.trade@2",
+    "trial": "run-51/hard@1",
+    "branch": "main",
+    "role": "record",
+    "position": 1352,
+    "effective": 1352,
+    "known": 1352
+  },
+  "confirmed": {
+    "through": 1352,
+    "complete": true
+  },
+  "projection": "23d906b70202fac225ae1652fe8dabdc7a15478a4320aefffe10c00a95aa84ea",
+  "rows": [
+    {
+      "id": "P.in",
+      "kind": "receipt",
+      "at": 1311,
+      "effective": 1311,
+      "clock": "inbox",
+      "source": "pnl@3",
+      "producers": []
+    },
+    {
+      "id": "start",
+      "kind": "start",
+      "at": 1320,
+      "effective": 1320,
+      "clock": "valuation",
+      "source": "risk@3",
+      "producers": [
+        "R@3"
+      ]
+    }
+  ]
+}

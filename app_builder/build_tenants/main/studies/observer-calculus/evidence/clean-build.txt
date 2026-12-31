@@ -1,0 +1,44 @@
+Verified snapshot and 12 retained inputs
+16 retained, 10 unchanged, 4 added
+Reviewed changes: specification/conformance/README.md specification/requirements/README.md
+Common SHA-256 4c4ba0afd35b8e5ce7e71ec1962df722924df8f9c9aabb691344aad36609e4c1
+Nine dependency revisions matched
+T-041 comparison passed 88107d55fafccc24cbdbb9ef71debc45bc5322e03faf1165ce148ab95a850cbd 320 queries
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [733/757] Built STDO.Primitives (2.0s)
+✔ [734/757] Built STDO.Policy (2.8s)
+✔ [735/757] Built STDO.Foundations (3.4s)
+✔ [736/757] Built STDO.Laws (3.2s)
+✔ [737/757] Built WorldModel.Results (8.8s)
+✔ [738/757] Built WorldModel.Algebra (10s)
+✔ [739/757] Built WorldModel.Basic (10s)
+✔ [740/757] Built WorldModel.H1 (7.6s)
+✔ [741/757] Built WorldModel.Realisation (7.5s)
+✔ [742/757] Built WorldModel.ODD (8.2s)
+✔ [743/757] Built WorldModel.Calculus (8.4s)
+✔ [744/757] Built WorldModel.Domain (8.2s)
+✔ [745/757] Built WorldModel.OODD (6.9s)
+✔ [746/757] Built WorldModel.Application (7.4s)
+✔ [747/757] Built WorldModel.SpaceTime (7.5s)
+✔ [748/757] Built WorldModel.Calendar (5.0s)
+✔ [749/757] Built WorldModel.Parallel (5.9s)
+✔ [750/757] Built STDO.Projection (12s)
+✔ [751/757] Built STDO.Computational (13s)
+✔ [752/757] Built WorldModel (6.9s)
+✔ [753/757] Built STDO.Reliance (7.2s)
+✔ [754/757] Built STDO.Moral (4.9s)
+✔ [755/757] Built STDO.Common (4.4s)
+✔ [756/757] Built Extension (4.6s)
+Build completed successfully (757 jobs).
+'Inbox.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inbox.joint_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+T-041 comparison passed 88107d55fafccc24cbdbb9ef71debc45bc5322e03faf1165ce148ab95a850cbd 320 queries
+JavaScript, Lean replay and retained trial agree.
+Verified snapshot and 12 retained inputs
+16 retained, 10 unchanged, 4 added
+Reviewed changes: specification/conformance/README.md specification/requirements/README.md
+Common SHA-256 4c4ba0afd35b8e5ce7e71ec1962df722924df8f9c9aabb691344aad36609e4c1
+Mapped 770 rows across 84 studies, 13 facets and 19 patterns.
+Offline timeline, text, map and evidence navigation passed at width 1280
+Offline timeline, text, map and evidence navigation passed at width 390
+Chromium 145.0.7632.6 no external requests or page errors

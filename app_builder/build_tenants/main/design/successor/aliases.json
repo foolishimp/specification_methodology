@@ -1,0 +1,22 @@
+{
+  "purpose": "Comparison questions for the Projects Back study. Proposed classifications only.",
+  "source": "T-039",
+  "proposedAgainst": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+  "scope": {"owner": "Multiverse", "context": "Projects", "revision": "1"},
+  "coverage": {
+    "button": ["visit", "trigger"],
+    "shortcut": ["visit", "trigger", "keyboard"],
+    "private-route": ["origin", "focus"],
+    "published-view": ["selection"]
+  },
+  "cases": [
+    {"name":"original","input":"04-spec/packet/proposal.txt","parts":[["visit","trigger","keyboard"]],"expected":"covered"},
+    {"name":"identical","input":"05-intake/proof/ticket.md","parts":[["visit","trigger","keyboard"]],"expected":"covered"},
+    {"name":"paraphrase","words":"Use keys for the same Back action after reopening the saved investigation.","parts":[["keyboard","trigger","visit"]],"expected":"covered"},
+    {"name":"split","words":"Recover the visit. Invoke Back from the keyboard.","parts":[["visit"],["keyboard","trigger"]],"expected":"covered"},
+    {"name":"composed","words":"Return by the private edge from this public selection and recover focus.","parts":[["selection"],["origin","focus"]],"expected":"covered"},
+    {"name":"cross-feature","words":"Require a single feature to provide both keyboard control and public selection.","parts":[["keyboard","selection"]],"expected":"unresolved","ungrouped":[0]},
+    {"name":"F08","input":"05-next/packet/proposal.txt","parts":[["origin","focus"],["previous-screen-position"]],"expected":"unresolved","missing":["previous-screen-position"]},
+    {"name":"unknown-geometry","words":"On a missing position, explain what cannot be recovered without moving focus.","parts":[["focus","previous-screen-position"]],"expected":"unresolved","missing":["previous-screen-position"]}
+  ]
+}

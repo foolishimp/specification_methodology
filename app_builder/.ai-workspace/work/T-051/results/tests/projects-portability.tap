@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: Two constructions, one simulation record and an unfamiliar import at 1280px
+ok 1 - Two constructions, one simulation record and an unfamiliar import at 1280px
+  ---
+  duration_ms: 2046.552375
+  type: 'test'
+  ...
+# The build chain passed
+# Oil and power passed
+# Shipment 42 passed
+# Museum archive passed
+# Subtest: Two constructions, one simulation record and an unfamiliar import at 390px
+ok 2 - Two constructions, one simulation record and an unfamiliar import at 390px
+  ---
+  duration_ms: 1647.774834
+  type: 'test'
+  ...
+# The build chain passed
+# Oil and power passed
+# Shipment 42 passed
+# Museum archive passed
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3935.278042

@@ -1,0 +1,736 @@
+{
+  "knowledge": [
+    {
+      "coverageAt": 300,
+      "time": 300,
+      "original": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 300,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": null,
+        "distinct": 0
+      },
+      "retrospective": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 300,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": null,
+        "distinct": 0
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": 300,
+      "time": 360,
+      "original": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 360,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": 30,
+        "distinct": 1
+      },
+      "retrospective": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 360,
+        "time": 360,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": 30,
+        "distinct": 1
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": 300,
+      "time": 420,
+      "original": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 420,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": 360,
+        "kWh": 30,
+        "regionalKWh": 60,
+        "distinct": 2
+      },
+      "retrospective": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 420,
+        "time": 420,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": 360,
+        "kWh": 30,
+        "regionalKWh": 60,
+        "distinct": 2
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": 420,
+      "time": 300,
+      "original": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 300,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": null,
+        "distinct": 0
+      },
+      "retrospective": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 300,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": null,
+        "distinct": 0
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": 420,
+      "time": 360,
+      "original": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 360,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": 30,
+        "distinct": 1
+      },
+      "retrospective": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 360,
+        "time": 360,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": 30,
+        "distinct": 1
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": 420,
+      "time": 420,
+      "original": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 420,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": 360,
+        "kWh": 30,
+        "regionalKWh": 60,
+        "distinct": 2
+      },
+      "retrospective": {
+        "status": "supported",
+        "decision": "held",
+        "subject": "terminal",
+        "focus": {
+          "decision": "held"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 420,
+        "time": 420,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": 360,
+        "kWh": 30,
+        "regionalKWh": 60,
+        "distinct": 2
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": null,
+      "time": 300,
+      "original": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 300,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": null,
+        "distinct": 0
+      },
+      "retrospective": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 300,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": null,
+        "distinct": 0
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": null,
+      "time": 360,
+      "original": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 360,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": 30,
+        "distinct": 1
+      },
+      "retrospective": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 360,
+        "time": 360,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": null,
+        "kWh": null,
+        "regionalKWh": 30,
+        "distinct": 1
+      },
+      "restricted": "unknown"
+    },
+    {
+      "coverageAt": null,
+      "time": 420,
+      "original": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "original",
+        "aboutClose": 300,
+        "assessedAt": 300,
+        "time": 420,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": 360,
+        "kWh": 30,
+        "regionalKWh": 60,
+        "distinct": 2
+      },
+      "retrospective": {
+        "status": "unknown",
+        "decision": "unknown",
+        "subject": "terminal",
+        "focus": {
+          "decision": "unknown"
+        },
+        "kind": "retrospective",
+        "aboutClose": 300,
+        "assessedAt": 420,
+        "time": 420,
+        "branch": "original",
+        "instanceId": "run-1",
+        "receipt": 360,
+        "kWh": 30,
+        "regionalKWh": 60,
+        "distinct": 2
+      },
+      "restricted": "unknown"
+    }
+  ],
+  "lateAlternative": {
+    "original": {
+      "status": "unknown",
+      "decision": "unknown",
+      "subject": "terminal",
+      "focus": {
+        "decision": "unknown"
+      },
+      "kind": "original",
+      "aboutClose": 300,
+      "assessedAt": 300,
+      "time": 420,
+      "branch": "fast",
+      "instanceId": "alternative-1",
+      "receipt": 120,
+      "kWh": 30,
+      "regionalKWh": 60,
+      "distinct": 2
+    },
+    "retrospective": {
+      "status": "supported",
+      "decision": "eligible",
+      "subject": "terminal",
+      "focus": {
+        "decision": "eligible"
+      },
+      "kind": "retrospective",
+      "aboutClose": 300,
+      "assessedAt": 420,
+      "time": 420,
+      "branch": "fast",
+      "instanceId": "alternative-1",
+      "receipt": 120,
+      "kWh": 30,
+      "regionalKWh": 60,
+      "distinct": 2
+    }
+  },
+  "comparison": {
+    "frames": [
+      {
+        "time": 300,
+        "original": {
+          "status": "supported",
+          "decision": "held",
+          "subject": "cost",
+          "focus": {
+            "chargeEligible": false
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 300,
+          "branch": "original",
+          "instanceId": "run-1",
+          "receipt": null,
+          "kWh": null,
+          "regionalKWh": null,
+          "distinct": 0
+        },
+        "alternative": {
+          "status": "supported",
+          "decision": "eligible",
+          "subject": "cost",
+          "focus": {
+            "chargeEligible": true
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 300,
+          "branch": "fast",
+          "instanceId": "alternative-1",
+          "receipt": 120,
+          "kWh": 30,
+          "regionalKWh": 30,
+          "distinct": 1
+        },
+        "independent": {
+          "status": "unknown",
+          "decision": "unknown",
+          "subject": "terminal",
+          "focus": {
+            "decision": "unknown"
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 300,
+          "branch": "original",
+          "instanceId": "run-1",
+          "receipt": null,
+          "kWh": null,
+          "regionalKWh": null,
+          "distinct": 0
+        }
+      },
+      {
+        "time": 360,
+        "original": {
+          "status": "supported",
+          "decision": "held",
+          "subject": "substation",
+          "focus": {
+            "readingKWh": null
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 300,
+          "branch": "original",
+          "instanceId": "run-1",
+          "receipt": null,
+          "kWh": null,
+          "regionalKWh": null,
+          "distinct": 0
+        },
+        "alternative": {
+          "status": "supported",
+          "decision": "eligible",
+          "subject": "substation",
+          "focus": {
+            "readingKWh": 30
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 360,
+          "branch": "fast",
+          "instanceId": "alternative-1",
+          "receipt": 120,
+          "kWh": 30,
+          "regionalKWh": 60,
+          "distinct": 2
+        },
+        "independent": {
+          "status": "unknown",
+          "decision": "unknown",
+          "subject": "terminal",
+          "focus": {
+            "decision": "unknown"
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 360,
+          "branch": "original",
+          "instanceId": "run-1",
+          "receipt": null,
+          "kWh": null,
+          "regionalKWh": 30,
+          "distinct": 1
+        }
+      },
+      {
+        "time": 420,
+        "original": {
+          "status": "supported",
+          "decision": "held",
+          "subject": "substation",
+          "focus": {
+            "readingKWh": null
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 300,
+          "branch": "original",
+          "instanceId": "run-1",
+          "receipt": null,
+          "kWh": null,
+          "regionalKWh": null,
+          "distinct": 0
+        },
+        "alternative": {
+          "status": "supported",
+          "decision": "eligible",
+          "subject": "substation",
+          "focus": {
+            "readingKWh": 30
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 420,
+          "branch": "fast",
+          "instanceId": "alternative-1",
+          "receipt": 120,
+          "kWh": 30,
+          "regionalKWh": 60,
+          "distinct": 2
+        },
+        "independent": {
+          "status": "unknown",
+          "decision": "unknown",
+          "subject": "terminal",
+          "focus": {
+            "decision": "unknown"
+          },
+          "kind": "original",
+          "aboutClose": 300,
+          "assessedAt": 300,
+          "time": 420,
+          "branch": "original",
+          "instanceId": "run-1",
+          "receipt": 360,
+          "kWh": 30,
+          "regionalKWh": 60,
+          "distinct": 2
+        }
+      }
+    ],
+    "original": {
+      "app": "handover@1",
+      "revision": "81c5c3825fb7908b3ef40b1aa5994fff8d580cceb4325aa9d8812e7a09060649",
+      "instanceId": "run-1",
+      "branch": "original",
+      "through": 420,
+      "events": [
+        {
+          "id": "close",
+          "at": 300,
+          "held": true
+        },
+        {
+          "id": "coverage",
+          "path": [
+            {
+              "label": "coverage",
+              "observed": 300,
+              "known": 300,
+              "recorded": 300
+            },
+            {
+              "label": "scan",
+              "observed": 300,
+              "known": 300,
+              "recorded": 300
+            }
+          ]
+        },
+        {
+          "id": "r7",
+          "path": [
+            {
+              "label": "receipt",
+              "observed": 360,
+              "known": 420,
+              "recorded": 420
+            }
+          ],
+          "kWh": 30
+        },
+        {
+          "id": "r9",
+          "path": [
+            {
+              "label": "schedule",
+              "observed": 360,
+              "known": 360,
+              "recorded": 360
+            }
+          ],
+          "kWh": 30
+        }
+      ],
+      "work": 3,
+      "charges": [
+        {
+          "at": 300,
+          "cents": 0
+        }
+      ]
+    },
+    "alternative": {
+      "app": "handover@1",
+      "revision": "81c5c3825fb7908b3ef40b1aa5994fff8d580cceb4325aa9d8812e7a09060649",
+      "instanceId": "alternative-1",
+      "branch": "fast",
+      "through": 420,
+      "events": [
+        {
+          "id": "close",
+          "at": 300,
+          "held": false
+        },
+        {
+          "id": "coverage",
+          "path": [
+            {
+              "label": "coverage",
+              "observed": 300,
+              "known": 300,
+              "recorded": 300
+            },
+            {
+              "label": "scan",
+              "observed": 300,
+              "known": 300,
+              "recorded": 300
+            }
+          ]
+        },
+        {
+          "id": "r7",
+          "path": [
+            {
+              "label": "receipt",
+              "observed": 120,
+              "known": 120,
+              "recorded": 120
+            }
+          ],
+          "kWh": 30
+        },
+        {
+          "id": "r9",
+          "path": [
+            {
+              "label": "schedule",
+              "observed": 360,
+              "known": 360,
+              "recorded": 360
+            }
+          ],
+          "kWh": 30
+        }
+      ],
+      "work": 3,
+      "charges": [
+        {
+          "at": 300,
+          "cents": 600
+        }
+      ]
+    },
+    "zeroReaderSHA256": "88107d55fafccc24cbdbb9ef71debc45bc5322e03faf1165ce148ab95a850cbd",
+    "observedSHA256": "88107d55fafccc24cbdbb9ef71debc45bc5322e03faf1165ce148ab95a850cbd",
+    "privatePinCounts": [
+      1,
+      1
+    ],
+    "restoredSplit": {
+      "axis": "x",
+      "ratio": 0.42,
+      "a": "B",
+      "b": "A"
+    },
+    "duties": [
+      {
+        "actor": "Ada",
+        "due": 430,
+        "opened": 420,
+        "receipt": 431,
+        "missed": true
+      }
+    ]
+  },
+  "policy": {
+    "queries": 320,
+    "queriesSHA256": "54bcb44fc35905fb436dd1959971f4c972d65464b036d36324c4d11467074acc",
+    "answersSHA256": "ceb37cade58934d73d3bb6758aec6fb9e1b32738a08e90ae7486948d2bf8aa25"
+  }
+}

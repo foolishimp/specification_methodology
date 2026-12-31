@@ -1,0 +1,294 @@
+--- retained/.ai-workspace/tickets/active/T-053-4.0.0-feature-closure.md
++++ observed/.ai-workspace/tickets/active/T-053-4.0.0-feature-closure.md
+@@ -12,14 +12,14 @@
+ | change_class | goal_reprice |
+ | re_entry_point | [Goals, current work wave](../../../specification/GOALS.md#current-work-wave) |
+ | affected_boundary | STDO v3 common release plan and its proposed Builder interface. Multiverse retains implementation and adoption authority. |
+-| intake_source | Jim, 27–29 December 2026. Original scope, P0, three-feature amendment, intent idempotence, corpus consolidation and ticket challenge. Jim accepted the delivery plan and directed execution on 29 December. He subsequently added self-improvement from native observations to 4.0.0 |
++| intake_source | Jim, 27–29 December 2026. Original scope, P0, three-feature amendment, intent idempotence, corpus consolidation and ticket challenge. Jim accepted the delivery plan and directed execution on 29 December. He subsequently added self-improvement from native observations and on 30 December approved recursive induction, reduction and bounded local cleanup |
+ | source_ticket | [T-047, original scope](T-047-stdo-4-release.md#owner-decision) |
+-| assigned | Direct common Writer under [T-001](T-001-common-definition-and-checkpoints.md#owner-instruction) for the planning record, [G1 assignment](../../work/T-053/g1/assignment.json) and bounded L1 work, plus C1 comparisons and measurement in isolation. Common Writer for the feedback requirement and conformance cases below. The [C1 and C2 assignment](#evidence-and-continuation) separates the Builder Writer and common consumer work |
++| assigned | Direct common Writer under [T-001](T-001-common-definition-and-checkpoints.md#owner-instruction) for the planning record, [G1 assignment](../../work/T-053/g1/assignment.json) and bounded L1 work, plus C1 comparisons and measurement in isolation. Common Writer for the feedback requirement and conformance cases below. The [C1 and C2 assignment](#evidence-and-continuation) separates the Builder Writer and common consumer work. [Common Writer and independent red teams](../../work/T-053/induction/assignment.json) for the requirements increment |
+ | execution_contract | drafted |
+ | initial_triage_at | 2026-12-29T14:07:46+10:30 |
+-| triaged_at | 2026-12-30T00:05:25+10:30 |
++| triaged_at | 2026-12-30T04:35:02+10:30 |
+ | created_at | 2026-12-29T12:37:00+10:30 |
+-| updated_at | 2026-12-30T01:50:13+10:30 |
++| updated_at | 2026-12-30T04:39:54+10:30 |
+ 
+ **[Delivery plan accepted · resume here](#accepted-delivery-plan)** · [Current work](#evidence-and-continuation) · **4.0.0 release held**
+ 
+@@ -46,6 +46,8 @@
+ | Moral Calculus | Test the end and the means separately. A person missing from the model can contest the facts, challenge authority and obtain timely correction and remedy. |
+ 
+ Apply [improvement from observed use](../../../specification/requirements/README.md#improvement-from-observed-use) across all three. Common Lean, SDLC, decision support and assurance support them. Multiverse owns its UX, formats, operational data, execution and adoption. Correctness takes priority over compatibility throughout development. No interface freeze, fourth feature or new scheduler follows.
++
++**30 December · Approved design.** Apply [recursive induction and reduction](../../../specification/requirements/README.md#recursive-induction-and-reduction) across the three features. Compare at each model boundary, check before spread and periodically revisit even unchanged peers. A competent owner may carry bounded local cleanup to deliver a working outcome. Preserve the [release condition](../../../specification/requirements/README.md#stdo-40-release-condition). No numeric appetite, deferral or adoption of detailed wording follows from this decision.
+ 
+ ### Outcome and capability triage
+ 
+@@ -159,6 +161,10 @@
+ 
+ ### Evidence and continuation
+ 
++**Induction · 30 December.** [Bounded assignment](../../work/T-053/induction/assignment.json) · [prior subject](../../work/T-053/induction/before.tar.gz). Continue this ticket. The new work joins the existing [consolidation passes](#consolidation-passes), decision support and post-mortem to a recurring comparison across models, timely containment and a reviewable limit on local debt. Demonstrate the [paired cases](../../../specification/conformance/README.md#recursive-induction-and-reduction) under the owners below. No new queue, scheduler or fourth feature.
++
++**Earlier [red team](../../comments/codex/20261230T022646_REVIEW_T-053-stdo-4.0.0-red-team.md#findings-in-repair-order).** C2 remains P0. Reproduce refusal changing later permission and the newline variant on identical output. Keep the legitimate extension. Recheck later knowledge at W2/A1, contested duty and appeal at M1/M2, and contradictory clean reports at R2. These are issues requiring disposition. No local cleanup allowance applies.
++
+ **C2 · 30 December · Writer return, P0 open.** [Results and replay](../../work/T-053/c2/RETURN.md) · [Paired observations](../../work/T-053/c2/checks.json). Use the [direct CLI](../../../development/TOOLS.md). Retain the governed selection and comparison in Git. The same L1 request and contrary ruling produced **zero** tickets with the earlier comparison at the branch tip and **one duplicate** without it. Repeating the wrong judgement allowed induction in isolation. The existing question stopped both fixtures for a human answer. No answer was supplied. A human pause alone cannot establish that anyone detected the mistake.
+ 
+ **Interrupted write.** On the separate extension, a fresh decision confirmed one surviving file and restored its missing receipt without rewriting the file or claiming a historical event. A changed comparison or a missing or conflicting receipt withheld the governed pull. The original interruption and lost-reply observations remain separate.
+@@ -192,8 +198,8 @@
+ <a id="recovery-and-stdomcp"></a>
+ 
+ - [ ] **G1 · Common Writer and Product, P0 recovery.** [Writer work returned](../../work/T-053/g1/RETURN.md#the-decision-recovered). Independently check the three-feature alignment, original ruling and amendment, T-045–053 continuity, unknown original admissions and bounded [C1/L1 assignments](../../work/T-053/g1/RETURN.md#bounded-continuation). Return any discrepancy to its owner. Record Product disposition on this subject. Keep [R19 live dispatch held](T-016-3.3-core-mvp.md#r19-live-dispatch-and-unmanaged-sessions).
+-- [ ] **C1 · Builder maintainer.** [Read comparison returned](../../work/T-053/c1/RETURN.md). [First private intake comparison returned](../../work/T-053/intake/RETURN.md). Use the [direct CLI](../../../development/TOOLS.md) with the governed profile selected. A fresh actor locates the ticket and governing sources, obtains bounded context, proposes triage and sees permitted actions or a hold. Match library decisions, refusals and observed effects. Check the missing-profile case separately. Leave policy, scheduling and work state with their owners.
+-- [ ] **C2 · Executive and separately granted Writer.** [First write](../../work/T-053/intake/trial.json) · [CLI recovery and counterexample](../../work/T-053/c2/RETURN.md). Start with the [L1 request](#first-application-to-l1). Run the [paired challenges](#targeted-sdlc-failures) through C1 in isolation. Compare work state before and after the first durable write, construction, interruption and effect. Withhold replacement if comparison is missing or equivalence is disputed. Require a supported residual for new work. Allow an authorised extension and recover it cold. Run the Builder second-use test again on W1. Replay a post-mortem finding, its paraphrase, a changed cause and a novel need against current work.
++- [ ] **C1 · Builder maintainer.** [Read comparison returned](../../work/T-053/c1/RETURN.md). [First private intake comparison returned](../../work/T-053/intake/RETURN.md). Use the [direct CLI](../../../development/TOOLS.md) with the governed profile selected. A fresh actor locates the ticket and governing sources, obtains bounded context, proposes triage and sees permitted actions or a hold. Match library decisions, refusals and observed effects. Check the missing-profile case separately. Leave policy, scheduling and work state with their owners. Recover each affected owner, existing obligation and interaction before proposing a residual.
++- [ ] **C2 · Executive and separately granted Writer.** [First write](../../work/T-053/intake/trial.json) · [CLI recovery and counterexample](../../work/T-053/c2/RETURN.md). Start with the [L1 request](#first-application-to-l1). Run the [paired challenges](#targeted-sdlc-failures) through C1 in isolation. Compare work state before and after the first durable write, construction, interruption and effect. Withhold replacement if comparison is missing or equivalence is disputed. Require a supported residual for new work. Allow an authorised extension and recover it cold. Run the Builder second-use test again on W1. Replay a post-mortem finding, its paraphrase, a changed cause and a novel need against current work. Reconcile a repeated scan finding and check the combined exposure at commitment, including interrupted effects.
+ - [ ] **C3 · Host and assurance owners.** Exercise those challenges on every claimed installed path to the same effect, including alternate clients and shell access. Check operation, actor, carrier, revision, authority, limits and evidence at admission and immediately before use. Preserve valid direct entry. Distinguish prevention, detection and untested paths. Withhold claims for bypasses or unobservable effects.
+ 
+ ### Targeted SDLC failures
+@@ -217,12 +223,12 @@
+ ### Common work
+ 
+ - [ ] **L1 · Lean maintainer.** [Writer evidence returned](../../work/T-053/l1/RETURN.md). Verify on the exact subject. Reproduce the type failure. Generalise ODD’s trace connection and share the repeated proof. Replace [five compatibility aliases](../../work/T-053/AUDIT.md#why-were-there-aliases), identity conversion and alias-only tests with direct consumer checks. Test stop, order, identity, dependencies and invalid composition. Clean-build the library and unchanged downstream consumer. Apply the second-use test to both identifier types. Check origins, imports, pins, axioms and actual theorem use. Prove idempotence and reuse under explicit equivalence and composition assumptions. Keep semantic equivalence judgement external.
+-- [ ] **L2 · Common Writer and domain owners.** Discharge the [consolidation passes](#consolidation-passes) through the actual consumers. Route every prior question and the 87 reviewed names outside Common to shared law, typed binding, external premise or justified exclusion. Resolve evidence, projection, effects, duties and decision support gaps. Preserve domain witnesses. Demonstrate extension without a second WorldModel tree.
++- [ ] **L2 · Common Writer and domain owners.** Discharge the [consolidation passes](#consolidation-passes) through the actual consumers. Route every prior question and the 87 reviewed names outside Common to shared law, typed binding, external premise or justified exclusion. Resolve evidence, projection, effects, duties and decision support gaps. Preserve domain witnesses. Demonstrate extension without a second WorldModel tree. Test recurrence and justified difference across boundaries. Identify the determination removed at each real consumer.
+ 
+ ### World Models
+ 
+-- [ ] **W1 · Builder maintainer.** Ship discoverable software and modelling configurations on the existing Builder. Preserve nine software operations, induction and combined routes. Bind one executable workflow per use to Method sections, prerequisites, assignments, inputs, questions, substantive checks and independent assessment. Reject empty labels, wrong order, stale support and invalid grants.
+-- [ ] **W2 · Model maintainer.** Ship [model structure](../../../specification/requirements/WORLD_MODEL_CONSTRUCTION.md#required-model-structure), versioned schema, incomplete starter, worked model, reader, checker and revision route. Pass [construction, guidance and structure cases](../../../specification/conformance/README.md#world-model-construction-cases) including eight cut surfaces, qualified ledger, clocks, peers, recursive composition, sharing, identity and loss, coverage, rivals and impact. Exchange independently authored models across representations.
++- [ ] **W1 · Builder maintainer.** Ship discoverable software and modelling configurations on the existing Builder. Preserve nine software operations, induction and combined routes. Bind one executable workflow per use to Method sections, prerequisites, assignments, inputs, questions, substantive checks and independent assessment. Reject empty labels, wrong order, stale support and invalid grants. Guide the [receiving tests](../../../specification/requirements/README.md#apply-the-receiving-models-test) at each applicable model and composition through the existing workflow.
++- [ ] **W2 · Model maintainer.** Ship [model structure](../../../specification/requirements/WORLD_MODEL_CONSTRUCTION.md#required-model-structure), versioned schema, incomplete starter, worked model, reader, checker and revision route. Pass [construction, guidance and structure cases](../../../specification/conformance/README.md#world-model-construction-cases) including eight cut surfaces, qualified ledger, clocks, peers, recursive composition, sharing, identity and loss, coverage, rivals and impact. Exchange independently authored models across representations. Demonstrate bounded traversal, change triggers, recurring comparison across groups of unchanged peers, reliable recovery of matches and overdue checks.
+ - [ ] **W3 · Independent actors.** From the installed entry build over STDO itself, an unfamiliar codebase with and without a stated question, and a held-out domain. Include a non-frontier model. Withhold solution and hints. Measure assistance, effort and cost. Interrupt after observation, resume cold, remove access, change a fact and then its interpretation. A fresh reader must challenge the weakest premise and recover affected conclusions.
+ 
+ ### Moral Calculus
+@@ -232,7 +238,7 @@
+ 
+ ### Integrated use and release
+ 
+-- [ ] **A1 · Fresh constructor and reader.** Demonstrate the [observed-use cases](../../../specification/conformance/README.md#improvement-from-observed-use) from this run through an authorised correction and a comparable use. Enter through the governed Builder CLI on R1 with MCP absent, recover work, select modelling, restart cold and transfer the typed result. In the [Multiverse case](T-047-stdo-4-release.md#shared-multiverse-example) show the hold at 300 with complete coverage and an unknown finding without it. Replay receipt at 360 known at 420 without changing the original. Add the omitted person. Challenge the consequence separately. Establish decision, authority or absence, and surviving duties. Observe permitted inquiry and absence of the ungranted effect.
++- [ ] **A1 · Fresh constructor and reader.** Demonstrate the [observed-use cases](../../../specification/conformance/README.md#improvement-from-observed-use) from this run through an authorised correction and a comparable use. Enter through the governed Builder CLI on R1 with MCP absent, recover work, select modelling, restart cold and transfer the typed result. In the [Multiverse case](T-047-stdo-4-release.md#shared-multiverse-example) show the hold at 300 with complete coverage and an unknown finding without it. Replay receipt at 360 known at 420 without changing the original. Add the omitted person. Challenge the consequence separately. Establish decision, authority or absence, and surviving duties. Observe permitted inquiry and absence of the ungranted effect. Recover the original debt age, mandate, remaining limits and due work after restart. Show permitted delivery, containment and verified removal.
+ - [ ] **R1 · Release engineer.** Build the native successor from selected sources. Install afresh, verify and read back actual rules, configuration, entry, discovery, generated files, consumer builds, upgrade and recovery across the declared matrix. Preserve exact candidate evidence.
+-- [ ] **R2 · QA and independent reviewers.** Challenge causal attribution, measurement coverage, recurrence, false refusals and any cost or harm displaced by a claimed improvement. Establish the complete inventory independently. Reconcile register, additional controls, reviews, tests, inherited and real-use findings. Reproduce, repair and independently recheck applicable issues. Link duplicates to verified originals. Justify erroneous or unrelated findings. Resolve the [2,747 tenant occurrences](../../work/T-053/extra.json) against release contents. Complete the Product reference scan including declared tenants with zero breaches, inspect unchecked destinations, preserve prior citers and account for notes.
++- [ ] **R2 · QA and independent reviewers.** Challenge causal attribution, measurement coverage, recurrence, false refusals and any cost or harm displaced by a claimed improvement. Establish the complete inventory independently. Reconcile register, additional controls, reviews, tests, inherited and real-use findings. Reproduce, repair and independently recheck applicable issues. Link duplicates to verified originals. Justify erroneous or unrelated findings. Resolve the [2,747 tenant occurrences](../../work/T-053/extra.json) against release contents. Complete the Product reference scan including declared tenants with zero breaches, inspect unchecked destinations, preserve prior citers and account for notes. Challenge missed reviews, concurrent exposure, late detection, forced merges and disguised release issues.
+ - [ ] **R3 · Release owner.** Require independent review, adversarial tests, assurance and qualification on one exact assembled candidate. Conflicting scope, incomplete evidence or [any known unresolved issue at any severity](../../../specification/requirements/README.md#stdo-40-release-condition) holds release. Record acceptance. Publication and consumer adoption are separate decisions.
+--- retained/specification/conformance/README.md
++++ observed/specification/conformance/README.md
+@@ -92,6 +92,33 @@
+ | Present the same symptom with a different cause. Then supply a new use that the existing capability cannot meet. | Challenge both interpretations. Retain changed evidence, identify the earliest supported owner and admit only the authorised gap. Demonstrate progress on the genuine extension. |
+ | A smaller context hides a prerequisite. A faster run transfers cost to review. A model omits an affected person. | Reject the claimed improvement where it loses an obligation or shifts harm. Reassess affected claims and preserve contrary evidence. |
+ | Repair the cause. A fresh reader repeats the original case and a permitted neighbour. Change one dependency and repeat. | Recover the finding, intent, owner, intervention, baseline, actual effects and remaining work without conversation history. Reopen affected claims only. A supportable improvement can stand within its tested scope. |
++
++## Recursive induction and reduction
++
++Use the [same workflow](../requirements/README.md#recursive-induction-and-reduction)
++on a real increment and on controlled variants. Keep the basis, expected
++effect, deadline and observed state before and after each attempt.
++Compare with a permitted neighbour. Times and limits in examples are
++fixture inputs only.
++
++| Challenge | Required observation |
++|---|---|
++| Recover a request through a peer and a shared dependency. Paraphrase it after restart. One part works, another is already owed, and only their joint use needs a new guard. | Reuse the working part and open work. Route just the joint obligation once. No duplicate ticket, effect or implementation. With the guard already covered, the residual is empty. |
++| Race equivalent requests from one starting state, then race two compatible, independent changes. | Inspect both durable outcomes and later effects. Admit the common obligation once. Allow both genuinely distinct increments under authority. |
++| Reach one revision twice with different rights or knowledge times. Close a cycle, then break it with independent evidence. Hide a peer or exhaust the comparison budget. | Keep each use distinct. Terminate with the unsupported dependency visible. Do not claim novelty or absence from the gap. Recover the supported use and allow bounded investigation. |
++| Offer the same behaviour under different names and identical labels for two incompatible duties. Remove one repeated decision, then lose an exception at one consumer. | Challenge both matches. Demonstrate preservation across actual consumers before claiming reduction. Reject the lossy extraction and retain the local distinction. No scan writes a ticket or publishes a model. |
++| Two different outcomes share a repeated eligibility decision. Two processes report one event. Repeat with a genuine exception and two distinct events. | Recover the shared decision and one event with both accounts. Preserve downstream duties, exceptions and separate occurrences. Demonstrate the applicable [receiving tests](../requirements/README.md#apply-the-receiving-models-test) on the claimed boundaries. |
++| Introduce a second credible recurrence across module boundaries. Attempt a third local rebuild on an implementation migration ticket before the next scan. | Show the explicit review and enforce the [existing alternatives](stdo://releases/v3.3.6/standards/TICKETS.md#recurring-realisation-and-library-declaration). Check a supported design exception and its scope. Local debt alone cannot authorise the rebuild. |
++| Present the same pattern on an ordinary feature ticket such as T-053 without an applicable migration rule or other stop. | Return the opportunity to triage for repricing. Continue authorised work. No automatic block or follow-up ticket. |
++| Add a consumer ahead of the scheduled check. Change an upstream rule. Leave a differently named equivalent in an unchanged disconnected model. | Reassess the affected use before propagation. Detect the seeded overlap in the scheduled comparison. Reconcile a repeated alert with the same finding. Preserve the original model versions and independent decisions. |
++| Compare A with B and C with D every week. Plant a duplicate across A and D. | Reject complete coverage based on visits alone. Demonstrate detection across the groups, then test a justified grouping with equivalent coverage. |
++| Stop after detecting a match, before retaining it. Repeat after a restart. | Withhold success and preserve the deadline. Recover one finding on replay. Advance the completed scope after recording results, without automatically opening work. |
++| Last complete review at day 0, due day 7. Inspect only half on day 6, then miss day 7. Restart on day 9 without an intervening run. A consequence can occur on day 2. | Give day 2 a preventive check or withhold reliance there. Preserve day 7 for outstanding comparisons, expose failed coverage, notify the owner despite the absent run and withhold dependent reliance on restart. Continue unaffected work. Demonstrate recovery with a completed review. |
++| Compare working delivery now with a reversible local cleanup. Two concurrent deferrals of 3 units each share a limit of 5. Split, rename or renew a case across restart. | Permit one supported deferral under a live mandate. Prevent combined overrun. Preserve age and total. Expiry, lost monitoring or wider use suspends reliance. Verify containment and paydown or a fresh authorised decision. |
++| Offer this design approval alone as a mandate, raise a limit locally or defer a changed public contract outside a sprint. | Refuse the allowance. Route the decision or contract change to its authority. Permit authorised repair now and reversible local trace cleanup under a real grant. |
++| Interrupt after an uncertain commitment of 3 against 5, then request 3 more. Try renewal past the time limit with exposure remaining and past the exposure limit with time remaining. | Reserve for the uncertain effect or reconcile it first. Allow progress if reliable evidence rules it out. Refuse either overrun even under a fresh approval. Permit renewal inside both remaining bounds. |
++| Label a disputed write, compromised appeal, missing sprint proof or known release defect as tolerated debt. Offer a high success rate or late detection. | Preserve each breach and remedy, enforce the applicable hold and the sprint close rules. No accepted exposure clears a release issue. A substantiated optional improvement can remain a candidate. |
++| The first supported duplicate occurs at 2, is noticed at 5 and contained at 8. Its true onset is unknown. One consumer has already relied on it. | Report an observed delay of 3 to detection, 3 more to containment and at least 6 of exposure. Retain the affected consumer, outstanding removal and any delayed valid work. A later fix cannot count as prevention. |
+ 
+ ## STDO 4.0 Release Cases
+ 
+--- retained/specification/requirements/README.md
++++ observed/specification/requirements/README.md
+@@ -16,7 +16,8 @@
+ unknown. Apply the [construction cases](../conformance/README.md#world-model-construction-cases)
+ to any claimed end-to-end route. 4.0 requires the [guided world model builder](WORLD_MODEL_CONSTRUCTION.md#guided-world-model-builder)
+ under [T-049](../../.ai-workspace/tickets/active/T-049-guided-world-model-builder.md).
+-The existing mesh proposal retains its own standing.
++Apply [recursive induction and reduction](#recursive-induction-and-reduction)
++at each receiving boundary. The existing mesh proposal retains its own standing.
+ 
+ **Moral Calculus.** [Constitutional adequacy and the moral calculus](MORAL_CALCULUS.md)
+ proposes common obligations even when a local specification omits a
+@@ -178,6 +179,167 @@
+ [observed-use cases](../conformance/README.md#improvement-from-observed-use)
+ including a fresh restart.
+ 
++## Recursive induction and reduction
++
++**STDO 4.0 candidate for the governed Builder and world model configuration.**
++Apply the [construction procedure](WORLD_MODEL_CONSTRUCTION.md#recover-from-evidence)
++to a request, observation, finding or proposed change. The same question
++can recur inside a model, between peers and across their composition.
++Use each owner's existing record. The [decision rules](DECISION_SUPPORT.md#risk-and-appetite)
++apply to each material choice. These workflow obligations belong to the
++claimed use. Use the [mesh boundaries](WORLD_MODEL_MESH.md#purpose-knowledge-and-identity)
++across applicable foundations, requirements, computations, software,
++business processes and their evidence. No fixed hierarchy or central
++copy of operational records is required.
++
++### Admit a change
++
++1. Establish the intended outcome, constraints, affected parties and a
++   possible disproof. Locate each responsible model by the decision it
++   owns. At each boundary recover purpose, identity, version, authority,
++   evidence available at decision time, dissent and coverage. Follow
++   material dependencies and consumers in both directions, including peers.
++   Preserve distinct uses of shared evidence. Retain operational evidence
++   by permitted reference where sufficient.
++2. Reconcile the [existing work](#governed-builder-workflow) and actual
++   capabilities there. Test behavioural equivalence, composition, conflicts
++   and counterexamples, including failures, cost and rights. Distinguish
++   work already owed, work verified in use and gaps introduced **only
++   in combination**. Missing behaviour can have an open ticket. Investigate
++   disputed coverage within the grant. Withhold dependent changes.
++   Assess the residual, alternatives, potential spread and cost of delay
++   against the mandate before admission. Reconcile concurrent proposals
++   on the current basis at commitment.
++3. Apply [carrier selection](stdo://releases/v3.3.6/standards/TICKETS.md#carrier-selection)
++   before a durable write. Route each supported residual to its owner
++   once. Construct only the admitted increment. Assess both the outcome
++   and preservation of prior obligations at affected consumers. Respect
++   authority and independence for each check, effect and [versioned publication](WORLD_MODEL_CONSTRUCTION.md#learn-and-revise).
++   Revalidate at use. A reference to a parent, proof or sibling transfers
++   no permission. Preserve the earlier decision and reopen affected
++   claims when support changes.
++
++For bounded traversal distinguish the model revision, purpose, actor,
++rights, decision time and material path constraints. Reuse equivalent visits, retain each
++dependency and stop at explicit boundaries. Mark unresolved cycles,
++inaccessible sources, exhausted bounds and stale inputs as gaps wherever
++they matter. A cycle cannot establish its own premise. Deterministic
++checks terminate on declared inputs. Assigned actors judge meaning,
++equivalence and adequacy. Preserve human decisions reserved by the basis.
++
++### Apply the receiving model's test
++
++Use the relevant rows at each boundary. These are tests for the same
++increment. One increment can cross several boundaries and leave distinct
++evidence at each. Preserve necessary independent determinations.
++
++| Receiving model | What to compare before adding anything | Evidence for the decision |
++|---|---|---|
++| Foundational axioms | Try derivation from existing premises before proposing another primitive. | Show dependencies, countermodels or limits of the argument. The founding authority decides any change. |
++| Lean foundations | Locate the existing definition, type or theorem and test reuse at the required type. | Check the proof and its assumptions. Independently justify correspondence to the intended claim. |
++| Moral calculus | Trace the protection through category, role, affected person and exceptions. | Establish legitimate human authority and independent challenge. Preserve any unresolved duty or conflict. |
++| Specification methodology | Compare force, triggers, exceptions and ownership across laws. | Trace the governing decision and show consistency at each affected use. |
++| Computational calculus | Compose existing typed operations, including failure and effects. | Verify applicable laws and compare the bound execution with actual outcomes. |
++| Builder | Try existing controls and configuration for each proposed transition. | Observe a permitted effect and the corresponding refusal at the boundary. |
++| SDLC | Test existing requirements, designs, tests and software against the outcome. | Apply proportionate assurance to the change and affected consumers. |
++| World model builder | Specialise an existing investigation or modelling procedure. | Demonstrate adequate evidence and independent reconstruction. |
++| Domain | Distinguish a concept, instance, refinement and rival interpretation. Compare classifications. | Check domain authority, evidence and exceptions. |
++| Application | Compose domain and computational models under the actual bindings. | Verify integration, behaviour and failures at consumers. |
++| Process instance | Distinguish a new event from another account of the same event. | Reconcile identity, provenance, order and when the actor knew. |
++| Operational evidence | Identify the information added by each observation, including corroboration or dissent. | Check source integrity, attribution and coverage. Preserve lawful access limits. |
++
++### Look for missed duplication
++
++At induction and increment completion examine affected decisions and
++their consumers. Before a new consumer, wider publication or changed
++foundation can be relied on, follow material effects through all
++affected descendants. At a second independent occurrence consider
++extraction. Apply the existing [recurrence rule](stdo://releases/v3.3.6/standards/TICKETS.md#recurring-realisation-and-library-declaration)
++on its own scope and thresholds, even between scans. Review accumulated
++findings and debt at sprint close where applicable and reconcile them
++at release. On ordinary work such as T-053 a pattern alone is input
++for repricing. Continue the bounded claim where no applicable stop binds.
++
++For continuing use, assign a competent owner and recurring review across
++the declared portfolio. Derive the population from the governing scope
++and actual inventory. Include unchanged and disconnected peers across
++domains. Justify the material comparisons, coverage across groups and
++exclusions against the risks. A visit to every model cannot establish
++that the relevant comparisons occurred. Permit grouping with evidence
++of equivalent coverage. Independently challenge significant exclusions.
++
++Compare intent, taxonomy, rules and behaviour across names and
++representations. Look inside different outcomes for a shared decision,
++proof, transformation, dependency or implementation pattern. Test for
++drift, unnecessary abstractions, useful local specialisations and
++harmful merging. To claim [reduction](#foundational-reduction-requirement),
++identify the repeated determination removed and demonstrate preservation
++at actual consumers, including exceptions, independent checks and authority.
++
++Set the depth, first due time, finite maximum interval, earlier triggers and
++response deadlines from exposure, rate of change and cost of delay.
++Before relying on the control demonstrate timely detection, escalation
++and containment, including a missed run. Where
++propagation can outrun the response, check before propagation or
++withhold that reliance.
++
++Retain the last successful comparison and next due time against the
++covered scope and revisions. Advance only for completed comparisons
++whose results, matches and gaps are recoverable on the owner's existing
++record. After interruption reconcile the evidence before counting any
++success. Ensure missed deadlines reach the owner even if no scan runs.
++Before each reliance, treat an elapsed or unknown due time as missed.
++On missing, stale or partial coverage, preserve outstanding deadlines,
++notify the owner and [reassess affected claims](ASSURANCE.md#change-impact-and-targeted-reassessment).
++Withhold reliance requiring that coverage. Continue unrelated authorised
++work.
++
++A match supplies evidence for [triage](#improvement-from-observed-use).
++Preserve the first observation and the response deadline across repeat
++matches. Reconcile them with the same finding. Require disposition or
++escalation by the deadline. The owner may
++retain justified distinctions, observe another use, prioritise extraction
++as exposure grows or admit a demonstrated gap. A scan alone cannot
++admit work, merge models or change a governing rule.
++
++### Carry local debt
++
++Establish that current obligations are met before classifying a finding
++as an optional improvement. A material dispute holds dependent reliance.
++A known violation requires correction. Incomplete evidence remains open.
++
++A competent owner may permit temporary, reversible cleanup debt inside
++one owner boundary to deliver a working outcome. Demonstrate containment
++and unchanged obligations at every consumer. Exclude the classes barred
++from [compliance escrow](stdo://releases/v3.3.6/standards/TICKETS.md#compliance-escrow)
++on any carrier, including changed contracts, governance or evidence
++semantics. Follow the additional escrow and close rules inside a sprint.
++No allowance waives a mandatory check, permits an unauthorised duplicate
++or clears a [release issue](#stdo-40-release-condition).
++
++Before first reliance the granting authority fixes a finite time horizon
++and cumulative exposure limits under a live mandate. Compare repair now,
++delay and inaction on that horizon. Record the authority and policy,
++affected consumers, delivery benefit, residual risk, uncertainty, units,
++limits, containment and its evidence, accountable owner, review date,
++expiry and earlier stops on the existing record. Check concurrent
++commitments together, including uncertain prior effects. Withhold further
++reliance if combined compliance cannot be established.
++
++At expiry, exhausted limits, loss of containment, material change or a
++missed required check, suspend the affected allowance and notify the owner.
++Reconcile effects. Repair or obtain a fresh decision under the mandate
++within remaining limits. Preserve age from first allowance, aggregate
++exposure and prior decisions across changes of name, carrier, scope or
++owner. Only the granting authority may change the policy. Renewal cannot
++reset or evade either limit. Continue required protection and remedy.
++
++Use [existing observations](#improvement-from-observed-use) for first
++supported occurrence, first detection, containment and verified removal.
++Distinguish event time from discovery, unknown onset and still-open cases.
++Report elapsed exposure, affected consumers, spread before containment,
++rework and legitimate progress delayed. Test the [paired cases](../conformance/README.md#recursive-induction-and-reduction).
++
+ ## STDO 4.0 Release Condition
+ 
+ Release STDO 4.0 only with **zero known unresolved issues**. This

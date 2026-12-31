@@ -37,7 +37,7 @@ print(json.dumps(dict(graph=s['LOCAL'][file],uri=s['METHOD'],method=s['METHOD_SH
   const frames=vectors.flatMap(v=>Object.entries(v.frames).map(([role,frame])=>({title:v.name,role,frame})))
   const {STDO_PREFIX,STDO_STORE,STDO_BUILDER_PREFIX}=process.env
   // The store also contains older examples. Use only the verified construction basis.
-  const match=/^stdo:\/\/releases\/(v\d+\.\d+\.\d+)\/$/.exec(pins.uri)
+  const match=/^stdo:\/\/releases\/(v\d+\.\d+\.\d+(?:-beta\.\d+)?)\/$/.exec(pins.uri)
   assert.ok(match,'Expected an exact installed Method release')
   const path=join(STDO_STORE,'releases',match[1])
   assert.equal(sha(readFileSync(join(path,'manifest.json'))),pins.method)

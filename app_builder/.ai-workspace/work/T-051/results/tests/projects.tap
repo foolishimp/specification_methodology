@@ -1,0 +1,141 @@
+TAP version 13
+# Subtest: World Builder opens the same Projects shelf, guards unsaved work and restores the launcher
+ok 1 - World Builder opens the same Projects shelf, guards unsaved work and restores the launcher
+  ---
+  duration_ms: 622.360167
+  type: 'test'
+  ...
+# Subtest: Keyboard journey follows the example to evidence and reopens the actual trail, kept item and focus
+ok 2 - Keyboard journey follows the example to evidence and reopens the actual trail, kept item and focus
+  ---
+  duration_ms: 809.293792
+  type: 'test'
+  ...
+# Subtest: Portable JSON preserves source identities and open location, with recovery by exact revision only
+ok 3 - Portable JSON preserves source identities and open location, with recovery by exact revision only
+  ---
+  duration_ms: 612.250083
+  type: 'test'
+  ...
+# Subtest: Refused imports and conflicting saves leave the confirmed project and the open copy distinct
+ok 4 - Refused imports and conflicting saves leave the confirmed project and the open copy distinct
+  ---
+  duration_ms: 451.720708
+  type: 'test'
+  ...
+# Subtest: Projects shelf, map and list fit at 1280px in light
+ok 5 - Projects shelf, map and list fit at 1280px in light
+  ---
+  duration_ms: 975.018916
+  type: 'test'
+  ...
+# shelf passes 23 inconclusive 0
+# map passes 24 inconclusive 1
+# list passes 22 inconclusive 0
+# Subtest: Projects shelf, map and list fit at 390px in dark
+ok 6 - Projects shelf, map and list fit at 390px in dark
+  ---
+  duration_ms: 938.440792
+  type: 'test'
+  ...
+# shelf passes 23 inconclusive 0
+# map passes 23 inconclusive 1
+# list passes 22 inconclusive 0
+# Subtest: Projects shelf, map and list fit at 320px in light
+ok 7 - Projects shelf, map and list fit at 320px in light
+  ---
+  duration_ms: 916.775459
+  type: 'test'
+  ...
+# shelf passes 23 inconclusive 0
+# map passes 23 inconclusive 1
+# list passes 22 inconclusive 0
+# Subtest: An empty source stays browsable and the map distinguishes two items with the same name
+ok 8 - An empty source stays browsable and the map distinguishes two items with the same name
+  ---
+  duration_ms: 295.913125
+  type: 'test'
+  ...
+# Subtest: A removed required mapping withholds a derived summary in both views and keeps independent claims
+ok 9 - A removed required mapping withholds a derived summary in both views and keeps independent claims
+  ---
+  duration_ms: 295.091166
+  type: 'test'
+  ...
+# Subtest: Portable restart through reordered data restores focus to the actual connection
+ok 10 - Portable restart through reordered data restores focus to the actual connection
+  ---
+  duration_ms: 556.05875
+  type: 'test'
+  ...
+# Subtest: Hash navigation respects the unsaved project and leaves the editor reachable
+ok 11 - Hash navigation respects the unsaved project and leaves the editor reachable
+  ---
+  duration_ms: 263.753083
+  type: 'test'
+  ...
+# Subtest: A missing source keeps evidence focus through save, export, overview and Back, then restores it on import
+ok 12 - A missing source keeps evidence focus through save, export, overview and Back, then restores it on import
+  ---
+  duration_ms: 587.594167
+  type: 'test'
+  ...
+# Subtest: A missing source keeps evidence focus through save, export, overview and Back, then restores it on refresh
+ok 13 - A missing source keeps evidence focus through save, export, overview and Back, then restores it on refresh
+  ---
+  duration_ms: 769.606625
+  type: 'test'
+  ...
+# Subtest: A conflicting occupied revision explains clean-profile recovery without presenting it as a missing file
+ok 14 - A conflicting occupied revision explains clean-profile recovery without presenting it as a missing file
+  ---
+  duration_ms: 525.280917
+  type: 'test'
+  ...
+# Subtest: Swapping named inputs changes the visible and accessible role for each supplier in both directions
+ok 15 - Swapping named inputs changes the visible and accessible role for each supplier in both directions
+  ---
+  duration_ms: 1109.876167
+  type: 'test'
+  ...
+# named inputs passes 23 inconclusive 0
+# named inputs passes 23 inconclusive 0
+# Subtest: A labelled branch lines up with its destination, leaving room for the arrowhead
+ok 16 - A labelled branch lines up with its destination, leaving room for the arrowhead
+  ---
+  duration_ms: 263.885584
+  type: 'test'
+  ...
+# Subtest: Vertical branches leave the text and arrowhead of all 3 named inputs visible
+ok 17 - Vertical branches leave the text and arrowhead of all 3 named inputs visible
+  ---
+  duration_ms: 301.581375
+  type: 'test'
+  ...
+# Subtest: Vertical branches leave the text and arrowhead of all 4 named inputs visible
+ok 18 - Vertical branches leave the text and arrowhead of all 4 named inputs visible
+  ---
+  duration_ms: 307.470792
+  type: 'test'
+  ...
+# Subtest: A pending shelf import protects Create and Open, then leaves the project name focused
+ok 19 - A pending shelf import protects Create and Open, then leaves the project name focused
+  ---
+  duration_ms: 230.302084
+  type: 'test'
+  ...
+# Subtest: Leaving the shelf cancels a pending file read without importing into a later visit
+ok 20 - Leaving the shelf cancels a pending file read without importing into a later visit
+  ---
+  duration_ms: 225.557875
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11303.314958

@@ -1,0 +1,103 @@
+{
+  "early": {
+    "cut": {
+      "effective": 960,
+      "known": 960,
+      "branch": "main"
+    },
+    "deskCut": {
+      "effective": 1050,
+      "known": 1050
+    },
+    "answers": {
+      "local": 425000,
+      "due": "2026-03-10",
+      "value": 637500,
+      "deadline": 1050,
+      "eligible": true
+    },
+    "support": {
+      "local": [
+        "trade office/delivery-1/FX-01",
+        "trade office/delivery-1/G7"
+      ],
+      "due": [
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "value": [
+        "conversion office/pair-3/trade-to-desk",
+        "trade office/delivery-1/FX-01",
+        "trade office/delivery-1/G7"
+      ],
+      "deadline": [
+        "conversion office/pair-3/trade-to-desk",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "eligible": [
+        "conversion office/pair-3/trade-to-desk",
+        "trade office/delivery-1/FX-01",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-5/review-limit"
+      ]
+    },
+    "charges": {
+      "trade": 4,
+      "desk": 2
+    }
+  },
+  "later": {
+    "cut": {
+      "effective": 970,
+      "known": 970,
+      "branch": "later-review"
+    },
+    "deskCut": {
+      "effective": 1060,
+      "known": 1060
+    },
+    "answers": {
+      "local": 450000,
+      "due": "2026-03-10",
+      "value": 675000,
+      "deadline": 1050,
+      "eligible": false
+    },
+    "support": {
+      "local": [
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7"
+      ],
+      "due": [
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "value": [
+        "conversion office/pair-3/trade-to-desk",
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7"
+      ],
+      "deadline": [
+        "conversion office/pair-3/trade-to-desk",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "eligible": [
+        "conversion office/pair-3/trade-to-desk",
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-5/review-limit"
+      ]
+    },
+    "charges": {
+      "trade": 4,
+      "desk": 2
+    }
+  },
+  "permissionSubsets": 64,
+  "withdrawn": "obsolete",
+  "scope": "Fixed simulation. Only the issued receipt set is trusted. Charges are ledger units."
+}

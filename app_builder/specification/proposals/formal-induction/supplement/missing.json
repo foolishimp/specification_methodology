@@ -1,0 +1,328 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.inspection",
+    "revision": "mv.return.2",
+    "title": "01 · Investigation",
+    "summary": "How does a Product promise constrain a particular move?",
+    "owner": "Multiverse · Phase 0 review",
+    "items": [
+      {
+        "id": "promise",
+        "title": "Can I return to my evidence?",
+        "kind": "Product proposal",
+        "summary": "Follow the source of a result and recover the investigation. Start with the requirement, then compare a wrong jump, a valid visit and a lost return.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Product proposal",
+            "source": "specification/proposals/formal-induction/PRODUCT-addition.md",
+            "detail": "Review candidate. The current Product remains in force."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "requirement",
+        "title": "Respect the selected occurrence",
+        "kind": "Requirement 03",
+        "summary": "Use the event I selected. Stay here when there is no producer. Resume must restore my place across project changes. If access or the location is lost, explain the gap and retain permitted references.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Requirement 03",
+            "source": "build_tenants/main/design/induction/requirements.md",
+            "detail": "Refines REQ-UX-001, REQ-UX-003 and REQ-BUILD-003. Project exit is still open."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "law",
+        "title": "Resolve one permitted move",
+        "kind": "Lean · Inspection",
+        "summary": "Require a current choice for this event. A live matching choice moves. A successful move has a producer witness. Back restores the origin. A refusal preserves the visit.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Inspection",
+            "source": "build_tenants/main/design/induction/Return.lean",
+            "detail": "Inspection.exact_source, refusal_stays and return_exact. Assumes a faithfully disclosed record and snapshot."
+          }
+        ],
+        "requires": [
+          "record",
+          "visit"
+        ]
+      },
+      {
+        "id": "binding",
+        "title": "Bind the decision to Play",
+        "kind": "Design and code",
+        "summary": "Filter producer edges by event, map to destinations, bind the menu to the current read and push the actual origin. The host supplies the roles and allowed data.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Design and code",
+            "source": "build_tenants/main/studies/project-play/visits.mjs",
+            "detail": "See also candidate/selection.ts. One producer at most per event in this example."
+          }
+        ],
+        "requires": []
+      }
+    ],
+    "links": [
+      {
+        "from": "promise",
+        "to": {
+          "model": "mv.inspection",
+          "revision": "mv.return.2",
+          "item": "requirement"
+        },
+        "kind": "relation",
+        "label": "Requires"
+      },
+      {
+        "from": "requirement",
+        "to": {
+          "model": "mv.inspection",
+          "revision": "mv.return.2",
+          "item": "law"
+        },
+        "kind": "relation",
+        "label": "Formalised locally by"
+      },
+      {
+        "from": "law",
+        "to": {
+          "model": "mv.record",
+          "revision": "mv.return.2",
+          "item": "witness"
+        },
+        "kind": "input",
+        "label": "Uses the disclosed record",
+        "input": "record"
+      },
+      {
+        "from": "law",
+        "to": {
+          "model": "mv.visits",
+          "revision": "mv.return.2",
+          "item": "address"
+        },
+        "kind": "input",
+        "label": "Uses a private stack",
+        "input": "visit"
+      },
+      {
+        "from": "law",
+        "to": {
+          "model": "mv.inspection",
+          "revision": "mv.return.2",
+          "item": "binding"
+        },
+        "kind": "relation",
+        "label": "Implemented by"
+      },
+      {
+        "from": "binding",
+        "to": {
+          "model": "mv.record",
+          "revision": "mv.return.2",
+          "item": "wrong"
+        },
+        "kind": "evidence",
+        "label": "Explains the earlier failure"
+      },
+      {
+        "from": "binding",
+        "to": {
+          "model": "mv.record",
+          "revision": "mv.return.2",
+          "item": "corrected"
+        },
+        "kind": "evidence",
+        "label": "Checks a refusal"
+      },
+      {
+        "from": "binding",
+        "to": {
+          "model": "mv.visits",
+          "revision": "mv.return.2",
+          "item": "success"
+        },
+        "kind": "evidence",
+        "label": "Checks a valid move"
+      },
+      {
+        "from": "requirement",
+        "to": {
+          "model": "mv.visits",
+          "revision": "mv.return.2",
+          "item": "loss"
+        },
+        "kind": "evidence",
+        "label": "Still fails on exit"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.record",
+    "revision": "mv.return.3",
+    "title": "02 · Record",
+    "summary": "Which producer belongs to the selected event in this disclosed record?",
+    "owner": "Multiverse · Phase 0 review",
+    "items": [
+      {
+        "id": "witness",
+        "title": "Prove the producer belongs here",
+        "kind": "Lean · Record",
+        "summary": "A displayed target must have a matching producer relation for this event in this record. A neighbouring event cannot supply it.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Record",
+            "source": "build_tenants/main/design/induction/Return.lean",
+            "detail": "Record.target_has_witness. This proof assumes the input belongs to the disclosed cut."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "wrong",
+        "title": "P&L went to the wrong producer",
+        "kind": "Historical counterexample",
+        "summary": "Select P.in at 17:32 as record inspector. The earlier version jumps to R@3. Back selects start. The receipt has no producer here.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Historical counterexample",
+            "source": "specification/proposals/formal-induction/evidence/cases.json",
+            "detail": "G7.trade@2 · run-51/hard@1 · record · 1352 · P.in. The historical run is preserved."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "corrected",
+        "title": "The receipt stays selected",
+        "kind": "Corrected implementation",
+        "summary": "The later version offers no producer for P.in. It preserves the receipt. Both versions received the same disclosed answer.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Corrected implementation",
+            "source": "specification/proposals/formal-induction/evidence/cases.json",
+            "detail": "The earlier behaviour diverged on 32 of 67 selections. The earlier fallback is visible in the source. Responsibility remains open."
+          }
+        ],
+        "requires": []
+      }
+    ],
+    "links": [
+      {
+        "from": "wrong",
+        "to": {
+          "model": "mv.record",
+          "revision": "mv.return.2",
+          "item": "corrected"
+        },
+        "kind": "relation",
+        "label": "Compare the same receipt"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.visits",
+    "revision": "mv.return.2",
+    "title": "03 · Visits",
+    "summary": "What can the modeller recover on the way back?",
+    "owner": "Multiverse · Phase 0 review",
+    "items": [
+      {
+        "id": "address",
+        "title": "Restore the original visit",
+        "kind": "Lean · Visits",
+        "summary": "Entering pushes the exact place onto a private stack. Back pops that place. A saved address carries no authority.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Visits",
+            "source": "build_tenants/main/design/induction/Return.lean",
+            "detail": "Visits.back_enter. Place contains a selection and an opaque snapshot. Browser fidelity is tested separately."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "success",
+        "title": "Valuation returns to its source",
+        "kind": "Positive control",
+        "summary": "Select Valuation begins. Follow producer opens Risk result. Back restores Valuation begins and keyboard focus. View B retains its reader and time.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Positive control",
+            "source": "specification/proposals/formal-induction/evidence/play.json",
+            "detail": "Verified inside Play at 1280 and 390 pixels. This does not establish cross-project return."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "loss",
+        "title": "Switching projects loses the visit",
+        "kind": "Open gap",
+        "summary": "Select P&L received. Open The build chain, then G7 trade. Only the setup returns. A new explicit run starts with one pane and no receipt selected.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Open gap",
+            "source": "specification/proposals/formal-induction/evidence/play.json",
+            "detail": "No return address or loss notice on this route. Compare Project Play app.jsx, leave()."
+          }
+        ],
+        "requires": []
+      },
+      {
+        "id": "decision",
+        "title": "Keep the investigation open",
+        "kind": "T-051",
+        "summary": "Preserve the local Back operation. Test the missing handoff with a copy, two placements and a changed permission before accepting continuity.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "T-051",
+            "source": ".ai-workspace/tickets/backlog/T-051-investigation-continuity.md",
+            "detail": "The Product owner decides the promise. No ticket closure, adoption or new grant."
+          }
+        ],
+        "requires": []
+      }
+    ],
+    "links": [
+      {
+        "from": "success",
+        "to": {
+          "model": "mv.visits",
+          "revision": "mv.return.2",
+          "item": "loss"
+        },
+        "kind": "relation",
+        "label": "Change the project"
+      },
+      {
+        "from": "loss",
+        "to": {
+          "model": "mv.visits",
+          "revision": "mv.return.2",
+          "item": "decision"
+        },
+        "kind": "relation",
+        "label": "Reopen the decision"
+      }
+    ]
+  }
+]

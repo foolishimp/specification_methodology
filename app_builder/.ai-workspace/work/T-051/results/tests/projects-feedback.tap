@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: Feedback travels with its original context from shelf to item and back until cleared
+ok 1 - Feedback travels with its original context from shelf to item and back until cleared
+  ---
+  duration_ms: 652.515292
+  type: 'test'
+  ...
+# Subtest: Keyboard and manual copy at 320px · deny
+ok 2 - Keyboard and manual copy at 320px · deny
+  ---
+  duration_ms: 428.114042
+  type: 'test'
+  ...
+# Subtest: Keyboard and manual copy at 390px · absent
+ok 3 - Keyboard and manual copy at 390px · absent
+  ---
+  duration_ms: 419.529667
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1740.238791

@@ -1,6 +1,8 @@
 """Bind a fresh Multiverse checkout using the installed STDO Skills manager.
 
-For a changed definition only, --refresh NEW_BACKUP keeps the previous
+The modular installer derives both host receipts from its verified inputs.
+The local receipt pin and --refresh belong to the 3.3.6 release adapter.
+For a changed legacy definition only, --refresh NEW_BACKUP keeps the previous
 receipt, pin and generated roots outside the checkout before replacement.
 Use a quiet checkout. On interruption retain the backup and partial state.
 Compare both with the receipt before reconciling any remaining path.
@@ -22,6 +24,9 @@ CONFIG = "stdo-skills/CONFIG.json"
 METHOD_SHA = "1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba"
 SKILLS_SHA = "a8a8cfcc25cc55206ce2bbfa64ba296c461d54fb0f01fc8248f27766976300fd"
 CONTEXT_SHA = "1965aee864e67d041d82ddef7d2eec17f6d52113230f63ab704c4f7fcfceda82"
+BETA_METHOD_SHA = "60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5"
+BETA_SKILLS_SHA = "b5c04be4d5a23f43e861590fc578c89dfa41828da5c537711b3924bf4a78944a"
+BETA_CONTEXT_SHA = "8db30bdddc525377105145b6fed439b49cddac4661c027ec53994eb42e86019e"
 BUILDER = {
     "version": "3.3.3-dev.w52b.g771c83dda8",
     "manifest_sha256": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
@@ -111,13 +116,22 @@ def installation(prefix):
     if profile != {"profile": "direct", "host": "codex", "definition": definition.name}:
         raise SystemExit("Expected the direct Multiverse profile.")
     method = json.loads(run(prefix / "bin/stdo", "status", "--definition", definition, "--verify"))
+    if method["cut"] == "v4.0.0-beta.4":
+        manifest, skills, context = BETA_METHOD_SHA, BETA_SKILLS_SHA, BETA_CONTEXT_SHA
+        provider = prefix / "contexts" / manifest / "purpose_context"
+    elif method["cut"] == "v3.3.6":
+        manifest, skills, context = METHOD_SHA, SKILLS_SHA, CONTEXT_SHA
+        provider = prefix / "products/purpose_context"
+    else:
+        raise SystemExit("This Multiverse checkout has no verified adapter for the selected Method.")
     if (not method["installed"] or not method["valid"] or method["failures"]
-            or method["manifest_sha256"] != METHOD_SHA
-            or method["basis"] != "stdo://releases/v3.3.6/"
-            or Path(method["path"]) != prefix / "store/releases/v3.3.6"
-            or sha(prefix / "products/stdo_skills/INVENTORY.json") != SKILLS_SHA
-            or sha(prefix / "products/purpose_context/PUBLIC_MANIFEST.json") != CONTEXT_SHA):
-        raise SystemExit("Expected the published STDO 3.3.6 installation and companions.")
+            or Path(method["definition"]) != definition
+            or method["manifest_sha256"] != manifest
+            or method["basis"] != f'stdo://releases/{method["cut"]}/'
+            or Path(method["path"]) != prefix / "store/releases" / method["cut"]
+            or sha(prefix / "products/stdo_skills/INVENTORY.json") != skills
+            or sha(provider / "PUBLIC_MANIFEST.json") != context):
+        raise SystemExit("Expected the project's selected Method and matching Skills and Purpose Context.")
     if os.environ.get("STDO_BUILDER_PREFIX"):
         inspect_builder(Path(os.environ["STDO_BUILDER_PREFIX"]).resolve(strict=True), prefix)
     return method
@@ -146,6 +160,22 @@ def inspect_builder(standalone, prefix):
 
 def verify_checkout(prefix):
     """Check the local receipt and derive the expected one from the release."""
+    definition = HERE / "stdo_app_builder.json"
+    basis = json.loads(definition.read_bytes())["constitution"]["stdo"]["basis"]
+    if basis["manifest_sha256"] == BETA_METHOD_SHA:
+        # A plan to install a missing host also exits successfully. Require
+        # both before comparing them to independently generated receipts.
+        receipts = {}
+        for host, folder in (("codex", ".agents"), ("claude", ".claude")):
+            path = HERE / folder / "stdo-skills.receipt.json"
+            if not path.is_file() or path.is_symlink():
+                raise SystemExit(f"Missing regular {host} receipt.")
+            record = json.loads(path.read_bytes())
+            if record["host"] != host or record["package_sha256"] != BETA_SKILLS_SHA:
+                raise SystemExit(f"{host} requires a verified modular installation.")
+            receipts[host] = sha(path)
+        run(prefix / "bin/setup-project", "plan", definition, "both")
+        return {"status": "verified", "manifest": BETA_METHOD_SHA, "receipts": receipts}
     receipt = HERE / RECEIPT
     digest = PIN.read_text().strip()
     snapshot(HERE, json.loads(receipt.read_text()), digest)
@@ -157,6 +187,13 @@ def bind(prefix, backup=None):
     method = installation(prefix)
     manager = prefix / "bin/stdo"
     definition = HERE / "stdo_app_builder.json"
+    if method["manifest_sha256"] == BETA_METHOD_SHA:
+        if backup is not None:
+            raise SystemExit("Use stdo-migrate for modular host changes. --refresh is release-only.")
+        if not (HERE / RECEIPT).exists() and not (HERE / ".claude/stdo-skills.receipt.json").exists():
+            run(prefix / "bin/setup-project", "install", definition, "both")
+        print(json.dumps(verify_checkout(prefix)))
+        return
     if PIN.exists() or PIN.is_symlink():
         if backup is None or json.loads((HERE / ".agents" / CONFIG).read_text())[
                 "native_method"]["definition_sha256"] == sha(definition):

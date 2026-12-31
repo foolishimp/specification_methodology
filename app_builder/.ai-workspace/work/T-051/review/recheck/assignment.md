@@ -1,0 +1,2 @@
+Independent Fable 5.2 focused STDO recheck. Text only, no tools or edits. Assess only the two statements the initial review required corrected, and the service owner clarifications. The aim is a partial T-051 report and draft for discussion. No interface decision, root cause, authority, routing, ticket closure or full implementation claimed. This time Play and replay and the clipboard are exercised inside the actual imported case. Is there still a blocker for this limited account? Distinguish follow-up. Under 170 words.
+

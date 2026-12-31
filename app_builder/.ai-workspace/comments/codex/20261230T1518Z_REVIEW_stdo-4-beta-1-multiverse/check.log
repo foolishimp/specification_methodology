@@ -1,0 +1,92 @@
+✔ [734/765] Built STDO.Primitives (342ms)
+✔ [735/765] Built STDO.Foundations (590ms)
+✔ [736/765] Built STDO.Policy (538ms)
+✔ [737/765] Built STDO.Laws (392ms)
+✔ [738/765] Built WorldModel.Algebra (1.8s)
+✔ [739/765] Built WorldModel.Results (1.6s)
+✔ [740/765] Built WorldModel.Basic (1.8s)
+✔ [741/765] Built WorldModel.H1 (1.5s)
+✔ [742/765] Built WorldModel.ODD (1.6s)
+✔ [743/765] Built WorldModel.Realisation (1.5s)
+✔ [744/765] Built WorldModel.Calculus (1.6s)
+✔ [745/765] Built WorldModel.Domain (1.5s)
+✔ [746/765] Built WorldModel.OODD (1.6s)
+✔ [747/765] Built WorldModel.Application (1.6s)
+✔ [748/765] Built WorldModel.SpaceTime (1.7s)
+✔ [749/765] Built WorldModel.Calendar (1.1s)
+✔ [750/765] Built WorldModel.Parallel (1.1s)
+✔ [751/765] Built STDO.Computational (2.8s)
+✔ [752/765] Built STDO.Projection (2.9s)
+✔ [753/765] Built WorldModel (1.4s)
+✔ [754/765] Built STDO.Reliance (1.6s)
+✔ [755/765] Built Procedures.Builder (1.6s)
+✔ [756/765] Built Procedures.Computations (1.8s)
+✔ [757/765] Built STDO.Moral (1.6s)
+✔ [758/765] Built Procedures.Workflow (1.6s)
+✔ [759/765] Built Procedures.Builder.SDLC (2.3s)
+✔ [760/765] Built STDO.Common (1.0s)
+✔ [761/765] Built Procedures.Builder.WorldModel (3.1s)
+✔ [762/765] Built Procedures.Binding (3.3s)
+✔ [763/765] Built Procedures (958ms)
+✔ [764/765] Built Back (5.3s)
+Build completed successfully (765 jobs).
+{
+  "modules": [
+    "STDO.Computational",
+    "STDO.Foundations",
+    "STDO.Laws",
+    "STDO.Moral",
+    "STDO.Policy",
+    "STDO.Primitives",
+    "STDO.Projection",
+    "STDO.Reliance",
+    "WorldModel.Algebra",
+    "WorldModel.Application",
+    "WorldModel.Basic",
+    "WorldModel.Calculus",
+    "WorldModel.Calendar",
+    "WorldModel.Domain",
+    "WorldModel.H1",
+    "WorldModel.ODD",
+    "WorldModel.OODD",
+    "WorldModel.Parallel",
+    "WorldModel.Realisation",
+    "WorldModel.Results",
+    "WorldModel.SpaceTime"
+  ],
+  "declarations": 952,
+  "theorems_including_generated": 342,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_direct_edges": 30,
+  "dependencies": 9
+}
+Common declarations 952 combined 1378 both profiles and tables matched
+{"all":1093,"match":127,"first":1096,"progress":1093,"flow":108,"ticket":2048}
+{
+  "stages": [
+    "discover",
+    "observe",
+    "interpret",
+    "construct",
+    "challenge",
+    "assure",
+    "maintain"
+  ],
+  "starter": "withheld",
+  "back": "withheld",
+  "omittedAspect": "exchange $.payload.entities[0].surfaces 'ambiguity' is a required property",
+  "brokenReference": "claims $.payload.claims[0].evidence[0] unbound evidence missing for first-count. Cite an observation of Back. A claim ID is not an observation.",
+  "incorrectPin": "unverified authority register",
+  "expired": "inactive register",
+  "changedReopens": [
+    "covered",
+    "hold"
+  ],
+  "demo": "assessed_handover",
+  "permission": false,
+  "mayLaunch": false
+}

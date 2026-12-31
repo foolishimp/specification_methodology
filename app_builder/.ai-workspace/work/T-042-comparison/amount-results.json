@@ -1,0 +1,842 @@
+[
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "history",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar ok",
+        "amount ok"
+      ],
+      "cents": 340,
+      "due": "Tue, 10 Mar",
+      "amount": 425000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "history",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": 340,
+      "due": null,
+      "amount": 425000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "missing",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "missing",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "barrel",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "barrel",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "unbound",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "unbound",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "cycle",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "A",
+    "price": "cycle",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "history",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "history",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "missing",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "missing",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "barrel",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "barrel",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "unbound",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "unbound",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "cycle",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:00",
+    "fixing": "B",
+    "price": "cycle",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "history",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar ok",
+        "amount ok"
+      ],
+      "cents": 360,
+      "due": "Tue, 10 Mar",
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "history",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": 360,
+      "due": null,
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "missing",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar ok",
+        "amount ok"
+      ],
+      "cents": 360,
+      "due": "Tue, 10 Mar",
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "missing",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": 360,
+      "due": null,
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "barrel",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "barrel",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "unbound",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "unbound",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "cycle",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "A",
+    "price": "cycle",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "history",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar ok",
+        "amount ok"
+      ],
+      "cents": 360,
+      "due": "Tue, 10 Mar",
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "history",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": 360,
+      "due": null,
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "missing",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar ok",
+        "amount ok"
+      ],
+      "cents": 360,
+      "due": "Tue, 10 Mar",
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "missing",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing ok",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": 360,
+      "due": null,
+      "amount": 450000,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "barrel",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "barrel",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "unbound",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "unbound",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "cycle",
+    "monday": "covered",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar ok",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": "Tue, 10 Mar",
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  },
+  {
+    "cutoff": "16:10",
+    "fixing": "B",
+    "price": "cycle",
+    "monday": "unknown",
+    "host": {
+      "trace": [
+        "delivery ok",
+        "fixing blocked",
+        "calendar blocked",
+        "amount blocked"
+      ],
+      "cents": null,
+      "due": null,
+      "amount": null,
+      "units": "USD cents",
+      "work": 4,
+      "stop": null,
+      "commands": []
+    }
+  }
+]

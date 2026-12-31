@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: Read the current step, pause for sources and seek to a closed disclosure at 1280px
+ok 1 - Read the current step, pause for sources and seek to a closed disclosure at 1280px
+  ---
+  duration_ms: 588.99
+  type: 'test'
+  ...
+# Subtest: Follow a different route, switch between endings and resume the project at 1280px
+ok 2 - Follow a different route, switch between endings and resume the project at 1280px
+  ---
+  duration_ms: 588.607541
+  type: 'test'
+  ...
+# light playback · 0 inconclusive
+# Subtest: Read the current step, pause for sources and seek to a closed disclosure at 320px
+ok 3 - Read the current step, pause for sources and seek to a closed disclosure at 320px
+  ---
+  duration_ms: 257.356458
+  type: 'test'
+  ...
+# Subtest: Follow a different route, switch between endings and resume the project at 320px
+ok 4 - Follow a different route, switch between endings and resume the project at 320px
+  ---
+  duration_ms: 584.962875
+  type: 'test'
+  ...
+# dark playback · 1 inconclusive
+# Subtest: Only a live tick advances playback. Pause, seek, visibility and close cancel it
+ok 5 - Only a live tick advances playback. Pause, seek, visibility and close cancel it
+  ---
+  duration_ms: 330.971291
+  type: 'test'
+  ...
+# Subtest: A project with missing sources never borrows the bundled titles or offers a working choice
+ok 6 - A project with missing sources never borrows the bundled titles or offers a working choice
+  ---
+  duration_ms: 232.553125
+  type: 'test'
+  ...
+# Subtest: A one-step route still offers a model. Long titles and repeated stops stay distinct
+ok 7 - A one-step route still offers a model. Long titles and repeated stops stay distinct
+  ---
+  duration_ms: 289.132167
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3157.871875

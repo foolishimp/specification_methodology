@@ -1,0 +1,82 @@
+--- dev.l1/stdo/lean/WorldModel/Algebra.lean
++++ dev.f1/stdo/lean/WorldModel/Algebra.lean
+@@ -27,7 +27,7 @@
+ 
+ section Algebra
+ 
+-variable (V : Type u₁) [Quiver.{v₁ + 1} V]
++variable (V : Type u₁) [Quiver.{v₁} V]
+ 
+ /-- The laws of an algebra: which composites of primitive processes are
+ declared equal. -/
+--- dev.l1/stdo/lean/WorldModel/ODD.lean
++++ dev.f1/stdo/lean/WorldModel/ODD.lean
+@@ -31,7 +31,7 @@
+ 
+ namespace WorldModel.ODD
+ 
+-universe u v
++universe u v w
+ 
+ /-- A vector over node names `N`: the upstream assets it requires and the
+ asset it produces. -/
+@@ -96,7 +96,7 @@
+ 
+ section Refinement
+ 
+-variable {I : Type u} [Quiver.{v + 1} I]
++variable {I : Type w} [Quiver.{v} I]
+ 
+ /-- A graph-function assignment gives each traversal step of the outer
+ graph an inner workflow. It extends to every traversal of the outer
+--- dev.l1/stdo/lean/WorldModel/Parallel.lean
++++ dev.f1/stdo/lean/WorldModel/Parallel.lean
+@@ -31,7 +31,7 @@
+ universe v u w w'
+ 
+ /-- A program from several inputs to several outputs. -/
+-inductive Prog (V : Type u) [Quiver.{v + 1} V] : List V → List V → Type (max u (v + 1))
++inductive Prog (V : Type u) [Quiver.{v} V] : List V → List V → Type (max u v)
+   | step {a b : V} (e : a ⟶ b) : Prog V [a] [b]
+   | idle (l : List V) : Prog V l l
+   | seq {a b c : List V} : Prog V a b → Prog V b c → Prog V a c
+@@ -39,7 +39,7 @@
+ 
+ namespace Prog
+ 
+-variable {V : Type u} [Quiver.{v + 1} V]
++variable {V : Type u} [Quiver.{v} V]
+ 
+ /-- A chain of steps is a program. -/
+ def ofPath {a : V} : {b : V} → Quiver.Path a b → Prog V [a] [b]
+--- dev.l1/stdo/lean/WorldModel/Realisation.lean
++++ dev.f1/stdo/lean/WorldModel/Realisation.lean
+@@ -29,7 +29,7 @@
+ 
+ namespace WorldModel
+ 
+-universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ w
++universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ w v₅ v₆ u₅ u₆
+ 
+ /-- Extending an assignment on primitives and then applying a functor is
+ extending the composed assignment. -/
+@@ -41,7 +41,7 @@
+ 
+ section Realisation
+ 
+-variable {V : Type u₁} [Quiver.{v₁ + 1} V] {K : Type u₂} [Quiver.{v₂ + 1} K]
++variable {V : Type u₁} [Quiver.{v₁} V] {K : Type u₂} [Quiver.{v₂} K]
+   {Env : Type u₃} [Category.{v₃} Env] {B : Type u₄} [Category.{v₄} B]
+ 
+ /-- A program: the calculus binding followed by the execution binding.
+@@ -65,8 +65,8 @@
+ differ only in what their environments measure. A mixed realisation, a
+ person for some primitives and a machine for others, is one more binding
+ and is covered by the same check. -/
+-theorem same_at_boundary {K' : Type u₂} [Quiver.{v₂ + 1} K'] {Env' : Type u₃}
+-    [Category.{v₃} Env']
++theorem same_at_boundary {K' : Type u₅} [Quiver.{v₅} K'] {Env' : Type u₆}
++    [Category.{v₆} Env']
+     (cb : V ⥤q Paths K) (eb : K ⥤q Env) (read : Env ⥤ B)
+     (cb' : V ⥤q Paths K') (eb' : K' ⥤q Env') (read' : Env' ⥤ B) (spec : V ⥤q B)
+     (h : cb ⋙q (Paths.lift eb ⋙ read).toPrefunctor = spec)

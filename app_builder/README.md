@@ -132,7 +132,8 @@ The [Product Definition](stdo_app_builder.json) selects the installed STDO basis
 
 From `app_builder/`, load the repository's development tools when present.
 In a separate checkout without that helper, set `STDO_PREFIX` to the
-private STDO 3.3.6 installation. The same Product pin applies to Codex
+private [STDO 4.0.0-beta.4 installation](https://github.com/foolishimp/specification_methodology/blob/05636ad79976871c72dd6fc279c7b616bf89dd98/betas/4.0.0-beta.4/installer/README.md).
+The same Product pin applies to Codex
 and Claude. Verify it before using either client.
 
 ```sh
@@ -147,9 +148,10 @@ setup-project plan stdo_app_builder.json both
 ```
 
 For a new checkout, review the plan, run `setup-project install stdo_app_builder.json both`
-and start a fresh client here. The checkout helper verifies and pins the direct
-Codex receipt locally. If `STDO_BUILDER_PREFIX` is set, the helper also checks
-the separately recorded standalone Builder and reads its registry.
+and start a fresh client here. Setup verifies the installed Method and derives
+both host receipts from the Skills package and matching Purpose Context.
+If `STDO_BUILDER_PREFIX` is set, the checkout checks also verify the separately
+recorded W52B Builder and read its registry.
 
 ```sh
 python3.13 -B scripts/bind.py "$STDO_PREFIX"
@@ -158,14 +160,19 @@ python3.13 -B scripts/check_frames.py "$STDO_PREFIX"
 ```
 
 For optional graph inspection with the pinned standalone Builder, use
-`stdo-builder registry .` and `stdo-builder show .`. Keep the protected Hello
+`"$STDO_BUILDER_PREFIX/bin/stdo-builder" registry .` and
+`"$STDO_BUILDER_PREFIX/bin/stdo-builder" show .`. Keep the protected Hello
 profile and the old bridge separate.
 
-If only the definition digest changed, `python3.13 -B scripts/bind.py "$STDO_PREFIX" --refresh /absolute/new/private-backup-dir`
-backs up and refreshes the Codex binding within the same installation.
-Choose a new directory outside Git under an existing parent. Verify both hosts
-again after a change. For a different installation, preserve the old receipts
-and use the [migration guide](https://github.com/foolishimp/specification_methodology/blob/stdo_skills/v3.3.6/releases/3.3.6/MIGRATION.md).
+For a checkout with existing 3.3.6 host receipts, use the beta installation's
+`bin/stdo-migrate` with `plan "$PWD/stdo_app_builder.json" --to v4.0.0-beta.4`.
+Review the scope, use `apply` with the same arguments and source the helper again.
+Keep the installation and its private `state/migrations` backup.
+The [migration record](.ai-workspace/work/T-039-beta4/README.md) describes
+verification, rollback and historical replay. The original `.stdo-sdlc.local`
+receipt pin belongs to the previous adapter. The published examples keep
+their own store, located by `MULTIVERSE_EXAMPLE_STORE` when it differs
+from the active one.
 
 Use a dedicated clean checkout of the parent repository for any separately authorised Builder run. Builder switches branches and records commits. Triage the independent QA reports before dispatch. The [pending owner decision](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) belongs to its original isolated checkout.
 

@@ -102,6 +102,8 @@ When the application being improved is [Multiverse itself](GOALS.md#towards-self
 
 ## Boundary
 
+Multiverse adopts the [STDO 4.0 working interfaces](requirements/STDO_4.md) for World Models and Moral Calculus. STDO supplies the common constraints and construction procedure. Multiverse applies them to its own successor first.
+
 Multiverse owns model and application authoring, revision history, experiments and build requests. This Product defines these terms within `urn:stdo-app-builder:bounded-context:main` under the [selected definition](../stdo_app_builder.json). Source owners retain authority over their publications. Policy owners decide which rules apply. The person authorised to commission a build may differ from the application author or a person authorised to act in the modelled process.
 
 STDO owns the general rules for world models, executable operations, composition, hierarchy and realisation. [The Method walkthrough](../STDO_ANSWERS.md) traces their application here. Multiverse owns how a person discovers the available contracts, makes choices, examines consequences and obtains evidence. When a required rule or binding is missing, the author can identify the gap and its owner.

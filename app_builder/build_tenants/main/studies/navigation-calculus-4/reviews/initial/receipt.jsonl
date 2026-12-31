@@ -1,0 +1,38 @@
+{"dispatch": "claude-fable-5-2", "id": "315b973b-1565-4613-8f73-741d3818cd08", "assignment": "d6d906c2d888b6673973fd73f2d54491d293414acfe50cf2d368d6a3eb8feb87", "at": "2026-12-28T17:08:04+10:30"}
+{"ready": "claude-fable-5-2", "cwd": "/private/tmp/MV-NAV-02-22pcG8gj/detailQA/app_builder", "id": "315b973b-1565-4613-8f73-741d3818cd08", "tools": ["Bash", "Glob", "Grep", "Read", "Write"], "at": "2026-12-28T17:08:07+10:30"}
+{"actual": "claude-fable-5-2", "at": "2026-12-28T17:08:09+10:30"}
+{"tool": "Read", "subject": ".claude/skills/stdo-review/SKILL.md", "number": 1, "at": "2026-12-28T17:08:09+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB .claude/stdo-skills/decision.py --manager", "number": 2, "at": "2026-12-28T17:08:10+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 review-inputs.sha256", "number": 3, "at": "2026-12-28T17:08:10+10:30"}
+{"tool": "Bash", "subject": "bin/stdo status --definition stdo_app_builder.json --verify", "number": 4, "at": "2026-12-28T17:08:12+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 -c review-inputs.sha256", "number": 5, "at": "2026-12-28T17:08:13+10:30"}
+{"tool": "Read", "subject": "store/releases/v3.3.6/plugins/spec/skills/stdo-review/SKILL.md", "number": 6, "at": "2026-12-28T17:08:14+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB store/releases/v3.3.6/plugins/spec/scripts/read_basis.py read --definition stdo_app_builder.json --stdo bin/stdo --member standards/EXECUTIVE_BASELINE.md --headi", "number": 7, "at": "2026-12-28T17:08:17+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB store/releases/v3.3.6/plugins/spec/scripts/read_basis.py read --definition stdo_app_builder.json --stdo bin/stdo --member standards/EVALUATION.md --heading 'Inde", "number": 8, "at": "2026-12-28T17:08:18+10:30"}
+{"tool": "Read", "subject": "CLAUDE.md", "number": 9, "at": "2026-12-28T17:08:22+10:30"}
+{"tool": "Read", "subject": "specification/REFERENCE_FRAME_BASIS.md", "number": 10, "at": "2026-12-28T17:08:22+10:30"}
+{"tool": "Read", "subject": "specification/GOALS.md", "number": 11, "at": "2026-12-28T17:08:23+10:30"}
+{"tool": "Read", "subject": "specification/INTENT.md", "number": 12, "at": "2026-12-28T17:08:23+10:30"}
+{"tool": "Read", "subject": "contracts/POC.md", "number": 13, "at": "2026-12-28T17:08:25+10:30"}
+{"tool": "Grep", "subject": "", "number": 14, "at": "2026-12-28T17:08:27+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md", "number": 15, "at": "2026-12-28T17:08:34+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/detail.mjs", "number": 16, "at": "2026-12-28T17:08:35+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/README.md", "number": 17, "at": "2026-12-28T17:08:36+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/Map.jsx", "number": 18, "at": "2026-12-28T17:08:40+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/app.jsx", "number": 19, "at": "2026-12-28T17:08:41+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/panels.jsx", "number": 20, "at": "2026-12-28T17:08:42+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/geometry.mjs", "number": 21, "at": "2026-12-28T17:09:32+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/navigation.mjs", "number": 22, "at": "2026-12-28T17:09:32+10:30"}
+{"tool": "Bash", "subject": "node --test build_tenants/main/studies/navigation-calculus-4/detail.test.mjs", "number": 23, "at": "2026-12-28T17:10:22+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs", "number": 24, "at": "2026-12-28T17:10:23+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/browser.mjs", "number": 25, "at": "2026-12-28T17:10:24+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe1.mjs", "number": 26, "at": "2026-12-28T17:11:31+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe1.mjs", "number": 27, "at": "2026-12-28T17:11:32+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe2.mjs", "number": 28, "at": "2026-12-28T17:13:07+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe2.mjs", "number": 29, "at": "2026-12-28T17:13:08+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe3.mjs", "number": 30, "at": "2026-12-28T17:14:08+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe3.mjs", "number": 31, "at": "2026-12-28T17:14:09+10:30"}
+{"tool": "Bash", "subject": "node --test build_tenants/main/studies/navigation-calculus-4/navigation.test.mjs", "number": 32, "at": "2026-12-28T17:14:40+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 review-inputs.sha256", "number": 33, "at": "2026-12-28T17:14:41+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 -c review-inputs.sha256", "number": 34, "at": "2026-12-28T17:14:42+10:30"}
+{"result": "success", "error": false, "models": ["claude-fable-5-2"], "turns": 35, "length": 10709, "denials": 0, "at": "2026-12-28T17:15:22+10:30"}

@@ -1,0 +1,68 @@
+// Copied into code/projects only for a nonempty program.
+import type {KeyboardEvent as ReactKey} from 'react'
+import type {Dispatch, Host} from './host.ts'
+import {findModel} from './model.ts'
+import {Project} from './state.ts'
+
+type Binding = {
+  key:'ArrowLeft'|'ArrowUp'|'ArrowRight'
+  alt:true, shift:true, ctrl:false, meta:false
+  message:{type:'navigate',msg:{type:'back'}}|{type:'focus',place:'search'}
+}
+
+declare const binding: Binding
+
+export function ready(s: Host) {
+  return !!s.project?.members?.length && !!s.project.trail?.length &&
+    !s.dialog && !s.pending && !s.reading && !s.uncertain && !s.drag
+}
+
+type Stroke = Pick<KeyboardEvent,'key'|'altKey'|'shiftKey'|'ctrlKey'|'metaKey'|
+  'cancelable'|'defaultPrevented'|'repeat'|'isComposing'|'isTrusted'|'keyCode'>
+
+// No dispatch, DOM or browser effects. Require valid stored references as well
+// as the button's nonempty trail. Ordinary Back remains available for recovery.
+export function match(e: Stroke, s: Host) {
+  if (!e.isTrusted || !e.cancelable || e.defaultPrevented || e.repeat || e.isComposing ||
+      e.keyCode === 229 || e.key !== binding.key || e.altKey !== binding.alt ||
+      e.shiftKey !== binding.shift || e.ctrlKey !== binding.ctrl || e.metaKey !== binding.meta ||
+      !ready(s)) return
+  const result = Project.safeParse(s.project)
+  if (!result.success) return
+  const {view, trail, kept, members} = result.data
+  const models = members.map(member => findModel(s.shelf.catalog, member))
+  if (models.some(m => !m)) return
+  const refs = [view.selection, ...trail.map(v => v.selection), ...kept]
+  if (refs.some(r => r && !models.some(m => m?.id === r.model && m.revision === r.revision &&
+    m.items.some(i => i.id === r.item)))) return
+  return binding.message
+}
+
+// React bubbles here after the focused control. Map owns its arrows.
+// All selectors are fixed and local to the pinned seed's surfaces.
+export function handle(event: ReactKey<HTMLElement>, s: Host, send: Dispatch) {
+  const e = event.nativeEvent
+  if (event.defaultPrevented || e.getModifierState('AltGraph')) return
+  const message = match(e, s)
+  if (!message) return
+  const area = event.currentTarget
+  const doc = area.ownerDocument
+  const target = doc.activeElement
+  if (!doc.hasFocus() || doc.hidden || doc.designMode === 'on' || !doc.getSelection()?.isCollapsed ||
+      !area.matches('.pv.pv-open > main.pv-work') || doc.querySelectorAll('.pv-open').length !== 1 ||
+      doc.querySelector('dialog[open],[aria-modal=true],[role=dialog],[role=alertdialog],[role=menu],.sc-strip,meta[name=mv-surface]') ||
+      (CSS.supports('selector(:popover-open)') && doc.querySelector(':popover-open')) ||
+      !(target instanceof HTMLElement) || target !== e.target || !area.contains(target) ||
+      !target.matches('[data-place]') || target.isContentEditable ||
+      target.closest('input,textarea,select,[contenteditable],[role=textbox],[role=combobox],[role=searchbox],#project-map,[inert],[hidden],[aria-hidden=true]')) return
+  event.preventDefault()
+  send(message)
+}
+
+export function backHint() {
+  if (binding.message.type !== 'navigate') return
+  const arrows = {ArrowLeft:'←', ArrowUp:'↑', ArrowRight:'→'}
+  const chord = [binding.alt && 'Alt', binding.shift && 'Shift', binding.key].filter(Boolean).join('+')
+  const label = [binding.alt && '⌥', binding.shift && '⇧', arrows[binding.key]].filter(Boolean).join('')
+  return {chord, label}
+}

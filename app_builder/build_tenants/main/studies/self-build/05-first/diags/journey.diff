@@ -1,0 +1,14 @@
+--- original/journey.mjs
++++ diagnostic/journey.mjs
+@@ -229,6 +229,11 @@
+         await projects(t)
+         const start = await open(t,project)
+         t.sample.reopened = summary(t,start)
++        if (phase==='native'){
++          const names=await t.p.evaluate(()=>Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)))
++          console.log(build.id,route,t.sample.reopened.state, start.state.shelf.catalog.map(m=>m.id).slice(-13).join(' '))
++          ;(await import('node:fs')).writeFileSync('/private/tmp/mv-mission.X4qYIFhW/diags/'+build.id+'-'+route+'.json',JSON.stringify({names,host:start.state}))
++        }
+         initial ??= start.state
+         check(start.state,initial,'same reopened host')
+         if (route==='key' && build.id==='A') return inert(t,'seed shortcut',{},async()=>{

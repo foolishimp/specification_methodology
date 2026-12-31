@@ -1,0 +1,158 @@
+{
+  "assembly": [
+    "2026-12-28T20:05:09.315Z",
+    "2026-12-28T20:05:41.207Z"
+  ],
+  "changed": [
+    "embed.html",
+    "index.html",
+    "review.html",
+    "sidecar.html"
+  ],
+  "commands": 36,
+  "rule": {
+    "key": "ArrowLeft",
+    "alt": true,
+    "shift": true,
+    "ctrl": false,
+    "meta": false,
+    "message": {
+      "type": "navigate",
+      "msg": {
+        "type": "back"
+      }
+    }
+  },
+  "builds": {
+    "A": {
+      "sha256": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+      "tag": "ed2828d2afb4"
+    },
+    "B": {
+      "sha256": "d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa",
+      "tag": "e5845170a37c"
+    }
+  },
+  "browser": [
+    "2026-12-28T20:05:41.540Z",
+    "2026-12-28T20:06:05.401Z"
+  ],
+  "sessions": 30,
+  "cases": 166,
+  "visits": [
+    {
+      "width": 1344,
+      "phase": "exact",
+      "trail": [
+        9,
+        8
+      ],
+      "camera": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "windows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 1344,
+      "phase": "camera",
+      "trail": [
+        9,
+        8
+      ],
+      "camera": [
+        41,
+        -7,
+        1.25,
+        0
+      ],
+      "windows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 390,
+      "phase": "exact",
+      "trail": [
+        9,
+        8
+      ],
+      "camera": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "windows": [
+        810,
+        810,
+        815
+      ]
+    },
+    {
+      "width": 390,
+      "phase": "camera",
+      "trail": [
+        9,
+        8
+      ],
+      "camera": [
+        41,
+        -7,
+        1.25,
+        0
+      ],
+      "windows": [
+        810,
+        810,
+        815
+      ]
+    },
+    {
+      "width": 1344,
+      "phase": "native",
+      "trail": [
+        4,
+        3
+      ],
+      "camera": [
+        -48,
+        -48,
+        1.25,
+        0
+      ],
+      "windows": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "diagnostic": [
+    "2026-12-28T20:05:43.758Z",
+    "2026-12-28T20:06:06.830Z"
+  ],
+  "nativeHost": "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+  "size": {
+    "width": 967.6875,
+    "height": 654
+  },
+  "layout": [
+    [
+      "2026-12-28T20:02:25.381Z",
+      "2026-12-28T20:02:25.483Z"
+    ],
+    [
+      "2026-12-28T20:05:16.227Z",
+      "2026-12-28T20:05:16.322Z"
+    ]
+  ]
+}

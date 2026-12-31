@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Multiverse builds Multiverse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#192e2c;font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.actions,.keyline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:21px 0}
+header strong{display:flex;align-items:center;gap:10px}
+small,footer,.note{font-size:15px;color:#465c57}
+.hero,.split{display:grid;grid-template-columns:1.15fr 1fr;gap:5%}
+.hero{align-items:center;padding:52px 0}
+section,footer,.hero{border-top:1px solid #bdcac1}
+section{padding:36px 0}
+h1,h2,h3,p{margin:0 0 14px}
+h1,h2{letter-spacing:-.046em;line-height:1.04}
+h1{font-size:clamp(46px,5.35vw,70px)}
+h2{font-size:clamp(30px,3.3vw,41px)}
+h3{font-size:20px;letter-spacing:-.025em}
+.lead{max-width:43ch;font-size:20px}
+.eyebrow,code{font:600 13px/1.5 ui-monospace,Menlo,monospace}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:#176352}
+a{color:#006253;text-underline-offset:4px;text-decoration-thickness:1.2px;font-weight:600}
+a:hover{text-decoration-thickness:3px;color:#913917}
+a:focus-visible{outline:3px solid #b03d13;outline-offset:4px}
+.actions{margin-top:26px;gap:10px}
+.actions a{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 17px;border-radius:10px;background:#125d50;color:white;text-decoration:none}
+.actions a:last-child{background:#923d20}
+.actions a:hover{background:#192e2c}
+.sketch{width:100%;border-radius:22px;background:radial-gradient(#bacdc4 1px,transparent 1.3px) center/16px 16px,#edf2ea}
+.keyline{margin:20px 0;gap:8px}
+kbd{font:inherit;font-weight:600;padding:5px 11px;background:white;border:1px solid #adbbb4;border-bottom-width:3px;border-radius:7px}
+ol{margin:0;padding-left:24px}
+li{padding-left:6px;margin-bottom:12px}
+li::marker{color:#923d20;font-weight:bold}
+p:last-child,li:last-child{margin-bottom:0}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:32px 6%;margin-top:28px}
+.files p{font-size:16px}
+.files + p{margin-top:18px}
+.files a{display:inline-block;padding:5px 0}
+code{color:#455852;overflow-wrap:anywhere}
+@media(max-width:960px){
+.hero,.split{grid-template-columns:1fr;gap:25px}
+.sketch{max-width:540px;justify-self:center}
+.hero{padding:32px 0}
+}
+@media(max-width:640px){
+body{font-size:16px}
+header{font-size:15px;gap:5px;padding:14px 0}
+small{font-size:13px}
+h1{font-size:clamp(36px,11vw,54px)}
+.lead{font-size:18px}
+.actions a{width:100%}
+.files{grid-template-columns:1fr}
+section{padding:28px 0}
+}
+</style>
+<header><strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M1 27 8 4 15 20 22 4 29 27" fill="none" stroke="#125d50" stroke-width="4"/><circle cx="15" cy="23" r="5" fill="#bf5327"/></svg>Multiverse</strong><small>Local study · T-039</small></header>
+<main>
+<div class="hero">
+<div>
+<h1>Multiverse builds Multiverse</h1>
+<p class="lead">Can a shortcut take you back to the same place as the Back button? Trace how Multiverse models its own controls, or try the change yourself.</p>
+<div class="actions">
+<a href="world/index.html">Open the self-model <span aria-hidden="true">↗</span></a>
+<a href="try-successor.html">Try the shortcut <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<svg class="sketch" viewBox="0 0 466 324" role="img" aria-label="Two inputs, Back and the proposed shortcut, point to one operation that removes the latest visit. Check whether the trail returns from Evidence at nine to Choose a task at eight.">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 6 4 1 7" fill="none" stroke="#295a50" stroke-width="1.4"/></marker></defs>
+<g stroke="#295a50" stroke-width="2.4" fill="none" stroke-linecap="round" marker-end="url(#arrow)">
+<path d="M108 87Q109 147 165 150"/><path d="M351 87Q351 146 301 150"/><path d="M231 185Q227 232 282 252"/>
+</g>
+<g font-size="20" font-weight="600" text-anchor="middle">
+<g transform="rotate(-3 108 58)"><rect x="38" y="32" width="140" height="54" fill="#fffef9" stroke="#295a50" stroke-width="2" rx="13"/><text x="108" y="66" fill="#193c35">← Back</text></g>
+<g transform="rotate(3 351 58)"><rect x="266" y="32" width="170" height="54" fill="#ffddbc" stroke="#923d20" stroke-width="2" rx="13"/><text x="351" y="67" fill="#782f17" font-size="25">⌥  ⇧  ←</text></g>
+<path d="M166 153C165 101 298 104 300 150S163 200 166 153Z" fill="#155c4f"/>
+<text x="233" y="159" fill="white">Go back</text>
+<path d="M35 218H193V296H35Z M283 218H441V296H283Z" fill="#fffef9" stroke="#91aca1" stroke-width="2"/>
+<text fill="#923d20" font-size="16"><tspan x="114" y="246">TRAIL · 9</tspan><tspan x="362">TRAIL · 8 ?</tspan></text>
+<text fill="#193c35" font-size="19"><tspan x="114" y="278">Evidence</tspan><tspan x="362">Choose a task</tspan></text>
+</g></svg>
+</div>
+<section class="split">
+<div>
+<p class="eyebrow">Keyboard trial · Mac</p>
+<h2>Watch the trail. 9 → 8?</h2>
+<div class="keyline"><kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd aria-label="Left arrow">←</kbd> or <strong>Back</strong></div>
+<p class="note">Use Chrome with a keyboard. Option is Alt on other keyboards. macOS or a browser shortcut may intercept the keys. Keyboard navigation settings can change where Tab stops.</p>
+<p>Try the shortcut in the successor’s Projects view with a visit to return to and keyboard focus on the <b>Evidence</b> or current location heading. Close dialogs first.</p>
+<p>Controls keep their keys. With focus on the map, the same keys pan it. In an editor they may move the caret or change the selection. Neither action sends Back.</p>
+</div>
+<ol>
+<li>Choose <b>Try the shortcut</b>. The rehearsal opens T039 automatically. In Projects, the keyboard equivalent is to Tab to the T039 project button (Open T039) and press Enter. Wait for <b>Trail · 9</b> and keyboard focus on the <b>Evidence</b> heading under <b>Recorded checks</b>.</li>
+<li>Without tabbing away, press the shortcut once. Look for <b>Trail · 8</b>, the <b>Choose a task</b> heading and focus on the <b>tested by → Recorded checks</b> connection.</li>
+<li>Choose <b>Restart</b>. This time Tab to the app’s <b>Back</b> button and press Enter. Compare the return. Back retraces one visit. The page or inspector can scroll to show the focused connection.</li>
+<li><a href="try-seed.html">Try the original seed</a> with the same practice trail. From the same heading, the shortcut should leave the seed’s trail unchanged. Tab to Back and press Enter to return one visit. Use <b>Study</b> to return here. No imports or saving needed.</li>
+</ol>
+</section>
+<section class="split">
+<div><p class="eyebrow">Seven worlds · One question</p>
+<h2>What should Back restore?</h2>
+<p>In the <a href="world/index.html">self-model</a>, follow <b>trace the button → compute → realised by → read source → challenged by</b>. Compare the rule for removing one visit with the code and its checks.</p></div>
+<div><h3>Read the count in context</h3>
+<p>The inspector’s <b>five Tabs</b> describe an earlier build. On the observed seed <code>ed2828d2afb4</code>, the first forward trip from reopened Evidence to Back took <b>six Tabs, then Enter</b>.</p>
+<p>These are scripted observations. They tell us nothing about human effort or which control people prefer.</p></div>
+</section>
+<section>
+<p class="eyebrow">Study files · Offline</p>
+<h2>Review the proposals and explore the models</h2>
+<div class="files">
+<div><h3>Standalone builds</h3>
+<p>Open Projects in a full local copy. These are separate from the disposable trials.</p>
+<a href="seed/index.html#projects">Seed · Projects</a> <code>{{seed}}</code><br>
+<a href="successor/index.html#projects">Successor · Projects</a> <code>{{successor}}</code></div>
+<div><h3>Reopen the model project</h3>
+<p>Download the models and their project below. In a fresh Projects workspace use <b>Import JSON</b> for models, then <b>Import JSON</b> again for the project. Open <b>How Multiverse works</b>.</p>
+<a download href="files/models.json">1. Models</a> · <a download href="files/project.json">2. Project (/1)</a></div>
+<div><h3>First application proposal</h3>
+<p><a href="review/index.html">Open the first review</a></p>
+<p><a href="files/specification.txt">Read the App Specification</a><br>
+<a href="files/proposal.txt">Read the original proposal</a><br>
+<a href="files/application.json">View the original review in JSON</a><br>
+<a download href="files/application.json">Download application.json</a></p></div>
+<div><h3>Follow-up proposal · Unexecuted</h3>
+<p><a href="next/index.html">Open both proposals</a></p>
+<p><a href="files/next-proposal.txt">Read the next proposal</a><br>
+<code>Review {{review}}…</code><br>
+<a download href="files/next.json">Download next.json</a></p></div>
+</div>
+<p class="note">Use the review links to read the application projects without importing anything. <b>application.json</b> and <b>next.json</b> are separate app project records (<code>multiverse.project/2</code>). Keep them out of Projects. Only the models and model project above belong in that import.</p>
+</section>
+<section class="split">
+<div><p class="eyebrow">Evidence and limits</p><h2>Compare the runs</h2>
+<p><a href="files/comparison.json">Browser comparison</a> · <a href="files/builds.json">Assembly record</a></p></div>
+<div><p>The study varies the key binding while keeping the starting investigation and Back operation fixed. Check the JSON records for differences, failures and gaps.</p>
+<p>The model records which keys should send Back. A separate compiler turns that binding into a key handler and a hint. A proposal is for private intake only. It authorises no build, approval or release.</p></div>
+</section>
+</main>
+<footer>Multiverse · Local study only</footer>
+</html>

@@ -1,0 +1,22 @@
+{
+  "route": [
+    "Step 1Project overviewWhy did I lose my place?",
+    "Step 2Can I return to my evidence?mv.inspection · Rev mv.return.2 · promise",
+    "Step 3Respect the selected occurrencemv.inspection · Rev mv.return.2 · requirement",
+    "Step 4Resolve one permitted movemv.inspection · Rev mv.return.2 · law",
+    "Step 5Bind the decision to Playmv.inspection · Rev mv.return.2 · binding",
+    "Step 6P&L went to the wrong producermv.record · Rev mv.return.2 · wrong",
+    "Step 7The receipt stays selectedmv.record · Rev mv.return.2 · corrected",
+    "Step 8Bind the decision to Playmv.inspection · Rev mv.return.2 · binding",
+    "Step 9The receipt stays selectedmv.record · Rev mv.return.2 · corrected"
+  ],
+  "alternatives": [
+    "Incoming relation · Implemented byResolve one permitted movemv.inspection · Rev mv.return.2 · law",
+    "Follow evidence · Explains the earlier failureNext in originalP&L went to the wrong producermv.record · Rev mv.return.2 · wrong",
+    "Follow evidence · Checks a refusalThe receipt stays selectedmv.record · Rev mv.return.2 · corrected",
+    "Follow evidence · Checks a valid moveValuation returns to its sourcemv.visits · Rev mv.return.2 · success"
+  ],
+  "result": "Play and replay\nWhy did I lose my place?\nPlay\nStep 6 of 6\nOriginal\nBranch\nMap · Step 6\nLatest step\nThe receipt stays selected\n\nmv.record · Rev mv.return.2 · corrected · observed\n\nThe later version offers no producer for P.in. It preserves the receipt. Both versions received the same disclosed answer.\n\nSources (1)\nFirst difference at step 6\n\nSteps 1–5 match.\n\nOriginal\nP&L went to the wrong producer\nmv.record · Rev mv.return.2 · wrong\nBranch\nThe receipt stays selected\nmv.record · Rev mv.return.2 · corrected\nMake a note about this step\nFeedback\nContinue your branch\nIncoming evidence · Checks a refusal\nBind the decision to Play\nmv.inspection · Rev mv.return.2 · binding\nIncoming relation · Compare the same receipt\nP&L went to the wrong producer\nmv.record · Rev mv.return.2 · wrong\nYour branch\nStep\n1\nProject overview\nWhy did I lose my place?\nStep\n2\nCan I return to my evidence?\nmv.inspection · Rev mv.return.2 · promise\nStep\n3\nRespect the selected occurrence\nmv.inspection · Rev mv.return.2 · requirement\nStep\n4\nResolve one permitted move\nmv.inspection · Rev mv.return.2 · law\nStep\n5\nBind the decision to Play\nmv.inspection · Rev mv.return.2 · binding\nBranch point\nStep\n6\nThe receipt stays selected\nmv.record · Rev mv.return.2 · corrected\n\nClosing Play discards the branch and leaves your project unchanged.",
+  "copyReceived": "Multiverse PoC · Build ed2828d2afb4 · Feedback 1\nProject \"mv-phase-zero\"\nReplay · Branch · step 6\nMap · Item\nModel \"mv.record\" · revision \"mv.return.2\"\nItem \"corrected\"\nFirst difference at step 6\nOriginal · Model \"mv.record\" · revision \"mv.return.2\" · Item \"wrong\"\nBranch · Model \"mv.record\" · revision \"mv.return.2\" · Item \"corrected\"\n\nprivate-t051-example",
+  "draftStillOpenableAfterExports": true
+}

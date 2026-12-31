@@ -1,0 +1,99 @@
+{
+  "review": {
+    "format": "multiverse.review/1",
+    "previous": null,
+    "brief": {
+      "id": "synthetic-swatch",
+      "revision": "fixture-1",
+      "title": "SYNTHETIC colour swatch",
+      "request": "SYNTHETIC only. Show an imaginary blue square.",
+      "interpretation": "A private offline test of backlog text.",
+      "outcome": "One unchanged UTF-8 record.",
+      "questions": [],
+      "constraints": [
+        "No implementation or dispatch."
+      ],
+      "checks": [
+        "Preserve spaces, the final newline and the snowman ☃."
+      ],
+      "steps": [],
+      "proposal": "SYNTHETIC  blue square. Do nothing."
+    },
+    "models": [
+      {
+        "format": "multiverse.model/1",
+        "id": "proposal/synthetic-swatch",
+        "revision": "fixture-1",
+        "title": "SYNTHETIC colour swatch",
+        "summary": "A private offline test of backlog text.",
+        "owner": "Executive proposal",
+        "items": [
+          {
+            "id": "outcome",
+            "title": "Intended outcome",
+            "kind": "Proposal",
+            "summary": "One unchanged UTF-8 record.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Original request",
+                "source": "Conversation",
+                "detail": "SYNTHETIC only. Show an imaginary blue square."
+              },
+              {
+                "title": "Proposed change",
+                "source": "Executive interpretation",
+                "detail": "SYNTHETIC  blue square. Do nothing."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "No implementation or dispatch."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "Preserve spaces, the final newline and the snowman ☃."
+              }
+            ]
+          }
+        ],
+        "links": []
+      }
+    ],
+    "project": {
+      "format": "multiverse.project/1",
+      "id": "[\"proposal/synthetic-swatch\",\"fixture-1\"]",
+      "name": "SYNTHETIC colour swatch",
+      "members": [
+        {
+          "model": "proposal/synthetic-swatch",
+          "revision": "fixture-1",
+          "stamp": "6bb5eb22f4a5730f"
+        }
+      ],
+      "kept": [],
+      "view": {
+        "query": "",
+        "layer": "map",
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "scrollY": 0,
+        "focus": "location",
+        "active": {
+          "model": "proposal/synthetic-swatch",
+          "revision": "fixture-1"
+        },
+        "selection": {
+          "model": "proposal/synthetic-swatch",
+          "revision": "fixture-1",
+          "item": "outcome"
+        }
+      },
+      "trail": []
+    },
+    "id": "ac6579740b2f58b71c5cfc02c0df48b29f8338b5948056fc3fb609725592b154"
+  },
+  "previous": null
+}

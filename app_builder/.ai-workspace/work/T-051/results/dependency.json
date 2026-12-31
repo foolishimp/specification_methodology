@@ -1,0 +1,202 @@
+{
+  "comparedAtUTC": "2026-12-30T03:29:44.948162+00:00",
+  "methodForWork": "3.3.6",
+  "upstreamGovernanceOnly": "0bfc99792da0266ccdbf7b46562c698aec678b9cfabae6ad011072ead3d4902b",
+  "prior": "4c4ba0afd35b8e5ce7e71ec1962df722924df8f9c9aabb691344aad36609e4c1",
+  "underReview": "a9fe2900f3c1483b9d346b0447637165c330dc183d51321d71ef09aad272ef11",
+  "memberDigestsInOrder": [
+    "4c4ba0afd35b8e5ce7e71ec1962df722924df8f9c9aabb691344aad36609e4c1",
+    "a9fe2900f3c1483b9d346b0447637165c330dc183d51321d71ef09aad272ef11"
+  ],
+  "members": {
+    "Audit.lean": [
+      "2024d5d293031cd9d0b65f2cb13e8f68c3f8dda7bc1f000c9c8a1e65de0163b6",
+      "2024d5d293031cd9d0b65f2cb13e8f68c3f8dda7bc1f000c9c8a1e65de0163b6"
+    ],
+    "README.md": [
+      "9765f5f2e699605e89bddcc53544841c4370b4ab980003e132cf227ace2ca26f",
+      "da8565972a7e4234be68c9187d3b8e47044d0fd6ac3886ee572dd1bfb7cfd8b0"
+    ],
+    "SHA256SUMS": [
+      "e118f32ebf20214b2807b506596e66ced9c42c4b55e493c9aacbb26a90be0de3",
+      "b20cb83ec465aaf21b264661c6726f9ebcebe5ff034d08bbb4dc6b6d9a315f30"
+    ],
+    "consumer/Composition.lean": [
+      null,
+      "4cecaf67d2055f704a79cd0697878c1f0094645cd8d503bb4041d8cfec925e1a"
+    ],
+    "consumer/Extension.lean": [
+      "e8254cb6f11410e5f0bd9ca414e87d3f1fd0e7a7587cf39b59e8153ce6df32be",
+      "e8254cb6f11410e5f0bd9ca414e87d3f1fd0e7a7587cf39b59e8153ce6df32be"
+    ],
+    "consumer/Joins.lean": [
+      null,
+      "1b8ad808bcb55d4f4fb8c5c860098f2c2325f7532eb09725346b11b273df8ef3"
+    ],
+    "consumer/Transfer.lean": [
+      "5ab849c2a6e5000a158ea82ce8ae00ddb8674e3cd3a0333d419bcfeb45f1ad14",
+      "5ab849c2a6e5000a158ea82ce8ae00ddb8674e3cd3a0333d419bcfeb45f1ad14"
+    ],
+    "consumer/Typed.lean": [
+      "dce3037517381fe45ce1670fe7cba8fe98fc5722c52606aa1a288b622e36eecd",
+      "dce3037517381fe45ce1670fe7cba8fe98fc5722c52606aa1a288b622e36eecd"
+    ],
+    "consumer/lake-manifest.json": [
+      "0b0af42474454f7317121b4854b00c425343a7f943e9ea5050af32959bea7585",
+      "0b0af42474454f7317121b4854b00c425343a7f943e9ea5050af32959bea7585"
+    ],
+    "consumer/lakefile.toml": [
+      "2875bf66292570558dd0c1b020b85ad0bc4ff155e27bfefbc6134f00a5157bec",
+      "2875bf66292570558dd0c1b020b85ad0bc4ff155e27bfefbc6134f00a5157bec"
+    ],
+    "consumer/lean-toolchain": [
+      "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    ],
+    "graph.jsonl": [
+      "3e4dcd5141cbfee358f27b078b700548185f474d898719761410920c9b58c471",
+      "3e4dcd5141cbfee358f27b078b700548185f474d898719761410920c9b58c471"
+    ],
+    "inspection.json": [
+      "17c8a7badb71a725abaaec56dba738889501ed8dccbeb974906db2585bd44f5a",
+      "17c8a7badb71a725abaaec56dba738889501ed8dccbeb974906db2585bd44f5a"
+    ],
+    "origins.json": [
+      "ef46d7b2b5a8edbac899412923bc5434169af13322724751533648b1b899ca88",
+      "24b1290b305122afb0cea7b1208f111668461fbe2df65aa1e947c90bd8ec39c7"
+    ],
+    "stdo/lake-manifest.json": [
+      "ac65ef297c4093ad2d4853747300268db25e1c69eeef1b24f501b68234be2322",
+      "ac65ef297c4093ad2d4853747300268db25e1c69eeef1b24f501b68234be2322"
+    ],
+    "stdo/lakefile.toml": [
+      "99da7a19a4156f0728e0a27f1d2af62fc79fdcad64327b7498a92ad8f1912281",
+      "445489a8df80258d60e93408f7d442786fffe7b6b87636092afe5bd90fd01abe"
+    ],
+    "stdo/lean-toolchain": [
+      "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    ],
+    "stdo/lean/STDO/Common.lean": [
+      "f5b75de0b271cfae82ff089e1de01ba5a0f789a294005ad059d63afd07d2ea87",
+      "f5b75de0b271cfae82ff089e1de01ba5a0f789a294005ad059d63afd07d2ea87"
+    ],
+    "stdo/lean/STDO/Computational.lean": [
+      "b7de6f047a2935371be27b91a3374e3c7b31044a7a523f7088dddf1fe041c609",
+      "b7de6f047a2935371be27b91a3374e3c7b31044a7a523f7088dddf1fe041c609"
+    ],
+    "stdo/lean/STDO/Foundations.lean": [
+      "77b2b4fbf1db3c67e1a99d93f72d5fd661fd930c300649fa7b379d06e0676622",
+      "77b2b4fbf1db3c67e1a99d93f72d5fd661fd930c300649fa7b379d06e0676622"
+    ],
+    "stdo/lean/STDO/Laws.lean": [
+      "9726a7653e8efabebe00a3c89f30a7cc3c1b89a26ce2ca6b588ddd76c486ace6",
+      "9726a7653e8efabebe00a3c89f30a7cc3c1b89a26ce2ca6b588ddd76c486ace6"
+    ],
+    "stdo/lean/STDO/Moral.lean": [
+      "015db7a0970712971c79e825fad6e3c627836404bc7255ab8e864853003be960",
+      "015db7a0970712971c79e825fad6e3c627836404bc7255ab8e864853003be960"
+    ],
+    "stdo/lean/STDO/Policy.lean": [
+      "97d4df2c83072875c39b1fbf0384dc5fd75f346df867a001bf26368e2a5b6e62",
+      "97d4df2c83072875c39b1fbf0384dc5fd75f346df867a001bf26368e2a5b6e62"
+    ],
+    "stdo/lean/STDO/Primitives.lean": [
+      "4ccd7b746585b99cac89ea4cf4b1755ce04ef664ceb90f4f37af162043fbcb6f",
+      "4ccd7b746585b99cac89ea4cf4b1755ce04ef664ceb90f4f37af162043fbcb6f"
+    ],
+    "stdo/lean/STDO/Projection.lean": [
+      "4452bed6abee02cecb192d92a2896ae4e49bb5a66468dbb60636508189a2f5c9",
+      "4452bed6abee02cecb192d92a2896ae4e49bb5a66468dbb60636508189a2f5c9"
+    ],
+    "stdo/lean/STDO/Reliance.lean": [
+      "eae450084d7e5a967c46b256873f92ae3166dfbfbe07d43b646b1c740a0ea2e5",
+      "eae450084d7e5a967c46b256873f92ae3166dfbfbe07d43b646b1c740a0ea2e5"
+    ],
+    "stdo/lean/WorldModel.lean": [
+      "900bb218ff2e7be8434622b1ff1c02271643472de9f6f4e2b1a4dcb8abdc656d",
+      "900bb218ff2e7be8434622b1ff1c02271643472de9f6f4e2b1a4dcb8abdc656d"
+    ],
+    "stdo/lean/WorldModel/Algebra.lean": [
+      "dbc1b3f797d760e696fec3673e698d03512c9f35748cc8a9df71cdaddab82611",
+      "d3e5a989614796b0dd69b8847dc2fafe9255fa9f2dd583a3a94a2470d3c4fd01"
+    ],
+    "stdo/lean/WorldModel/Application.lean": [
+      "097586d9436ee59b4635a2f4bd4fb49c629490091cf46ada53cc23e20bbe24bf",
+      "097586d9436ee59b4635a2f4bd4fb49c629490091cf46ada53cc23e20bbe24bf"
+    ],
+    "stdo/lean/WorldModel/Basic.lean": [
+      "6943532659e566b31f2aa89ab78d6bd5fa346db03305aa15d93a5bede4e9ae76",
+      "6943532659e566b31f2aa89ab78d6bd5fa346db03305aa15d93a5bede4e9ae76"
+    ],
+    "stdo/lean/WorldModel/Calculus.lean": [
+      "9d1a1f7d38d8c309216542781674b51f9d5e1c012cc58dac695350bfddd8f875",
+      "9d1a1f7d38d8c309216542781674b51f9d5e1c012cc58dac695350bfddd8f875"
+    ],
+    "stdo/lean/WorldModel/Calendar.lean": [
+      "9d9091d455ffd36f92014fb9a83f419bcfa0950703de413cb92893044c8221b0",
+      "9d9091d455ffd36f92014fb9a83f419bcfa0950703de413cb92893044c8221b0"
+    ],
+    "stdo/lean/WorldModel/Domain.lean": [
+      "8db1d110fdc837b6fdc94e01395e653c1707e99ce4d19ccb6d15002f12057677",
+      "8db1d110fdc837b6fdc94e01395e653c1707e99ce4d19ccb6d15002f12057677"
+    ],
+    "stdo/lean/WorldModel/H1.lean": [
+      "226d049d7eba858d401888d83f5a46153bdf5fea56d131d2a6bd68e926deb916",
+      "226d049d7eba858d401888d83f5a46153bdf5fea56d131d2a6bd68e926deb916"
+    ],
+    "stdo/lean/WorldModel/ODD.lean": [
+      "5c0a3d3ab83c2143ec9de9f9d5f46753ea589f2e3b45c8247e6b671c55c57181",
+      "a3862bc84d0166b0d3bd53c2348cc46e15e4c259655dee779b3bd51916c760cc"
+    ],
+    "stdo/lean/WorldModel/OODD.lean": [
+      "b3c29cdaf9161a73a2da9c25bd571633a845c4ea415cd54e692b25da8c6c1fb4",
+      "b3c29cdaf9161a73a2da9c25bd571633a845c4ea415cd54e692b25da8c6c1fb4"
+    ],
+    "stdo/lean/WorldModel/Parallel.lean": [
+      "e03e94e0c72ae99c879f8bb3cb2308ff5eb1251400e942536eec68528dc8bcf3",
+      "28dcfff5e2c6c719bea7a705ebd173a50e4c65a63c5b9b2ecd22739ebe8bc9e4"
+    ],
+    "stdo/lean/WorldModel/Realisation.lean": [
+      "35447bcbfa8331b155af8340f8dcab1c97064415e59cf3e8faa935037fc9f0f2",
+      "1da68fa49082c21a293d2526778acc2ac3af647edaaf0a0bdf754889cb3a7bf8"
+    ],
+    "stdo/lean/WorldModel/Results.lean": [
+      "ab935ea00dec986dd30f439171aa833d7a06b453ebafc862cd4d2a7afb836ead",
+      "ab935ea00dec986dd30f439171aa833d7a06b453ebafc862cd4d2a7afb836ead"
+    ],
+    "stdo/lean/WorldModel/SpaceTime.lean": [
+      "374ccedfd2a815e410f00acf42dbe173260a2baed10356cd5ea42915e99f0427",
+      "374ccedfd2a815e410f00acf42dbe173260a2baed10356cd5ea42915e99f0427"
+    ],
+    "verify.py": [
+      "fb31306d8e0be66a9d6a3123dde0a61469822dac01ce54cd33c642cfcf7667e1",
+      "fb31306d8e0be66a9d6a3123dde0a61469822dac01ce54cd33c642cfcf7667e1"
+    ]
+  },
+  "changedOrAdded": [
+    "README.md",
+    "SHA256SUMS",
+    "consumer/Composition.lean",
+    "consumer/Joins.lean",
+    "origins.json",
+    "stdo/lakefile.toml",
+    "stdo/lean/WorldModel/Algebra.lean",
+    "stdo/lean/WorldModel/ODD.lean",
+    "stdo/lean/WorldModel/Parallel.lean",
+    "stdo/lean/WorldModel/Realisation.lean"
+  ],
+  "upstreamTextReviews": {
+    "qa-1-final.md": "a1fcfa106e8fa3be39e4a22812da11e9304afeddfd2f8389f92b6476f60b646b",
+    "qa-1-recheck.md": "b985df3e4b37439161f17857afa0ebd0e2c0e94de24905e62d6b3c8082b08429",
+    "qa-1-red.md": "47e1e40e82f158c965744bdfecb2869693b9edb0acf168fea148c7d29bad7d04",
+    "qa-1.md": "09e758e621ed5e281bd710d42ae25fadc36a0bdccc5c66ac7bfdbbae12613eb9",
+    "qa-2-recheck.md": "1c2d4082d9a4a2c22788f903c790ad1a835c3bd200874fa359144f5dd6200f93",
+    "qa-2-red.md": "9b62d7f59170e7266695f6ce6de6e90b105d488658ba676404b4d5aa94bc8807",
+    "qa-2.md": "b0063414c7f8b340ab1df00e2537a2fa124ecdcefc746487b5f7209f18b891b5",
+    "qa-3-red.md": "b78943c6ebc3482d7ed2068bd0f7c0df053658a67fedbac44cb7b43525ccf532",
+    "qa-3.md": "b4cf236a200b4c2f7344201c00b5bd7bc5dcca183ad0ceb0b6ebcc3d0803de0e",
+    "qa-4-red.md": "d54979eedb59fca730b0563645d7a6a59946ee20834557c90fb67c6f01e27911",
+    "qa-4.md": "6032ac04c2dedc9da0ae94f8ec4437fc932ba1cf4cbca18db41c918b3e700f46"
+  }
+}

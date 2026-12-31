@@ -1,0 +1,2217 @@
+{
+  "review": {
+    "format": "multiverse.review/1",
+    "previous": null,
+    "brief": {
+      "id": "projects-back-study",
+      "revision": "1",
+      "title": "Projects Back from reopened evidence",
+      "request": "the goal is to formalise our current tool set as foundational building blocks",
+      "interpretation": "Study Writer interpretation for T-039. Test one reusable operation in a synthetic investigation. Jim has not requested or chosen this shortcut.",
+      "outcome": "A falsifiable comparison with the real Projects Back button. Human benefit remains unknown.",
+      "assumptions": [
+        "The mapping pair is study data. The seed treats the mapping as evidence text. A separately reviewed local reader must validate and interpret it."
+      ],
+      "questions": [
+        "Does this help a modeller in use?",
+        "Which conflicts remain on real devices and assistive technology?",
+        "Should the owner retain anything?"
+      ],
+      "constraints": [
+        "APP_SPECIFICATION.md SHA-256 e49c64a9eddf0d57dcb7b6d70c7ebcafe3de09c9a794cf05b57e3c11d9571dfc",
+        "Use the frozen ed2828d2afb4 seed. Keep all saved originals intact. No disclosure, ticket, live handoff, publication or execution authority follows.",
+        "Only the focused non-editable Projects work area with a trail may handle the chord. Exclude conflicts, text selections, overlays, composition, repeats and handled keys.",
+        "Keep the accessible button. Derive its hint and aria-keyshortcuts from the binding. No browser navigation or automatic save."
+      ],
+      "checks": [
+        "Compare 1, 2, 2, 1 within revisions first. Reject drift, missing pins, hard-coded selection and unexplained differences.",
+        "From both saved widths compare nine visits to eight, the last view, focus and ordered commands. Also vary the map camera.",
+        "On empty or conflicting input expect no shortcut command. On success expect one focus and a dirty project. Reopen the untouched save after rollback."
+      ],
+      "steps": [
+        {
+          "id": "observe",
+          "title": "Recover the observation",
+          "kind": "mixed",
+          "owner": "Study Writer",
+          "action": "Read the current six-Tab route and the older five-Tab comparator separately. Neither measures effort.",
+          "sources": [
+            {
+              "model": "return-observation",
+              "revision": "1",
+              "item": "forward"
+            },
+            {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "count"
+            }
+          ]
+        },
+        {
+          "id": "trace",
+          "title": "Locate the actual operation",
+          "kind": "program",
+          "owner": "Projects",
+          "action": "Follow the visit through the toolbar, pop, host, focus and test. Save is a separate action.",
+          "sources": [
+            {
+              "model": "multiverse",
+              "revision": "study-1",
+              "item": "back"
+            },
+            {
+              "model": "navigation",
+              "revision": "study-1",
+              "item": "visit"
+            },
+            {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "return"
+            },
+            {
+              "model": "computation",
+              "revision": "study-1",
+              "item": "pop"
+            },
+            {
+              "model": "software",
+              "revision": "study-1",
+              "item": "update"
+            },
+            {
+              "model": "implementation",
+              "revision": "study-1",
+              "item": "slice"
+            },
+            {
+              "model": "implementation",
+              "revision": "study-1",
+              "item": "test"
+            },
+            {
+              "model": "software",
+              "revision": "study-1",
+              "item": "host"
+            },
+            {
+              "model": "software",
+              "revision": "study-1",
+              "item": "focus"
+            },
+            {
+              "model": "software",
+              "revision": "study-1",
+              "item": "save"
+            }
+          ]
+        },
+        {
+          "id": "inspect",
+          "title": "Challenge both alternatives",
+          "kind": "human",
+          "owner": "Independent reviewer",
+          "action": "Inspect the frozen mapping and recipe before connection. Refuse a revision switch that supplies the shortcut.",
+          "sources": [
+            {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "shortcut"
+            },
+            {
+              "model": "project-keys",
+              "revision": "1",
+              "item": "bindings"
+            },
+            {
+              "model": "project-keys",
+              "revision": "2",
+              "item": "bindings"
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "title": "Compare private copies after review",
+          "kind": "mixed",
+          "owner": "Separately assigned comparison Writer",
+          "action": "Trace the selected data to keyboard handling and presentation. Keep the camera, occurrence and saved copy distinct.",
+          "sources": [
+            {
+              "model": "multiverse",
+              "revision": "study-1",
+              "item": "build"
+            },
+            {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "pin"
+            },
+            {
+              "model": "representation",
+              "revision": "study-1",
+              "item": "camera"
+            },
+            {
+              "model": "workspace",
+              "revision": "study-1",
+              "item": "private"
+            },
+            {
+              "model": "runtime",
+              "revision": "study-1",
+              "item": "replay"
+            },
+            {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "compare"
+            }
+          ]
+        },
+        {
+          "id": "return",
+          "title": "Return the evidence",
+          "kind": "human",
+          "owner": "Executive",
+          "action": "Keep adverse results and gaps. Return any retention decision to Jim. Do not infer permission to share.",
+          "sources": [
+            {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "owner"
+            },
+            {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "hold"
+            }
+          ]
+        }
+      ],
+      "proposal": "After independent inspection, vary only the selected mapping revision in isolated copies. Test whether Option+Shift+Left sends the same one Back message, restores the same visit and starts no other work."
+    },
+    "models": [
+      {
+        "format": "multiverse.model/1",
+        "id": "proposal/projects-back-study",
+        "revision": "1",
+        "title": "Projects Back from reopened evidence",
+        "summary": "Study Writer interpretation for T-039. Test one reusable operation in a synthetic investigation. Jim has not requested or chosen this shortcut.",
+        "owner": "Executive proposal",
+        "items": [
+          {
+            "id": "observe",
+            "title": "Recover the observation",
+            "kind": "mixed",
+            "summary": "Study Writer · Read the current six-Tab route and the older five-Tab comparator separately. Neither measures effort.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Study Writer"
+              }
+            ]
+          },
+          {
+            "id": "trace",
+            "title": "Locate the actual operation",
+            "kind": "program",
+            "summary": "Projects · Follow the visit through the toolbar, pop, host, focus and test. Save is a separate action.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Projects"
+              }
+            ]
+          },
+          {
+            "id": "inspect",
+            "title": "Challenge both alternatives",
+            "kind": "human",
+            "summary": "Independent reviewer · Inspect the frozen mapping and recipe before connection. Refuse a revision switch that supplies the shortcut.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Independent reviewer"
+              }
+            ]
+          },
+          {
+            "id": "compare",
+            "title": "Compare private copies after review",
+            "kind": "mixed",
+            "summary": "Separately assigned comparison Writer · Trace the selected data to keyboard handling and presentation. Keep the camera, occurrence and saved copy distinct.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Separately assigned comparison Writer"
+              }
+            ]
+          },
+          {
+            "id": "return",
+            "title": "Return the evidence",
+            "kind": "human",
+            "summary": "Executive · Keep adverse results and gaps. Return any retention decision to Jim. Do not infer permission to share.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Executive"
+              }
+            ]
+          },
+          {
+            "id": "outcome",
+            "title": "Intended outcome",
+            "kind": "Proposal",
+            "summary": "A falsifiable comparison with the real Projects Back button. Human benefit remains unknown.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Original request",
+                "source": "Conversation",
+                "detail": "the goal is to formalise our current tool set as foundational building blocks"
+              },
+              {
+                "title": "Proposed change",
+                "source": "Executive interpretation",
+                "detail": "After independent inspection, vary only the selected mapping revision in isolated copies. Test whether Option+Shift+Left sends the same one Back message, restores the same visit and starts no other work."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "APP_SPECIFICATION.md SHA-256 e49c64a9eddf0d57dcb7b6d70c7ebcafe3de09c9a794cf05b57e3c11d9571dfc"
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "Use the frozen ed2828d2afb4 seed. Keep all saved originals intact. No disclosure, ticket, live handoff, publication or execution authority follows."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "Only the focused non-editable Projects work area with a trail may handle the chord. Exclude conflicts, text selections, overlays, composition, repeats and handled keys."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "Keep the accessible button. Derive its hint and aria-keyshortcuts from the binding. No browser navigation or automatic save."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "Compare 1, 2, 2, 1 within revisions first. Reject drift, missing pins, hard-coded selection and unexplained differences."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "From both saved widths compare nine visits to eight, the last view, focus and ordered commands. Also vary the map camera."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "On empty or conflicting input expect no shortcut command. On success expect one focus and a dirty project. Reopen the untouched save after rollback."
+              },
+              {
+                "title": "Open question",
+                "source": "Proposed brief",
+                "detail": "Does this help a modeller in use?"
+              },
+              {
+                "title": "Open question",
+                "source": "Proposed brief",
+                "detail": "Which conflicts remain on real devices and assistive technology?"
+              },
+              {
+                "title": "Open question",
+                "source": "Proposed brief",
+                "detail": "Should the owner retain anything?"
+              },
+              {
+                "title": "Assumption",
+                "source": "Proposed brief",
+                "detail": "The mapping pair is study data. The seed treats the mapping as evidence text. A separately reviewed local reader must validate and interpret it."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "observe",
+            "to": {
+              "model": "proposal/projects-back-study",
+              "revision": "1",
+              "item": "trace"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "observe",
+            "to": {
+              "model": "return-observation",
+              "revision": "1",
+              "item": "forward"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "observe",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "count"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "proposal/projects-back-study",
+              "revision": "1",
+              "item": "inspect"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "multiverse",
+              "revision": "study-1",
+              "item": "back"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "navigation",
+              "revision": "study-1",
+              "item": "visit"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "return"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "computation",
+              "revision": "study-1",
+              "item": "pop"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "update"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "implementation",
+              "revision": "study-1",
+              "item": "slice"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "implementation",
+              "revision": "study-1",
+              "item": "test"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "host"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "focus"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "trace",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "save"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "inspect",
+            "to": {
+              "model": "proposal/projects-back-study",
+              "revision": "1",
+              "item": "compare"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "inspect",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "shortcut"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "inspect",
+            "to": {
+              "model": "project-keys",
+              "revision": "1",
+              "item": "bindings"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "inspect",
+            "to": {
+              "model": "project-keys",
+              "revision": "2",
+              "item": "bindings"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "proposal/projects-back-study",
+              "revision": "1",
+              "item": "return"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "multiverse",
+              "revision": "study-1",
+              "item": "build"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "pin"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "representation",
+              "revision": "study-1",
+              "item": "camera"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "workspace",
+              "revision": "study-1",
+              "item": "private"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "runtime",
+              "revision": "study-1",
+              "item": "replay"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "compare"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "proposal/projects-back-study",
+              "revision": "1",
+              "item": "outcome"
+            },
+            "kind": "relation",
+            "label": "intended result"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "owner"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "hold"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "agency",
+        "revision": "study-1",
+        "title": "Agency",
+        "summary": "Who can decide and who can challenge?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "owner",
+            "title": "Who decides?",
+            "kind": "Decision rights",
+            "summary": "Source owners control meaning. The app author maps inputs. Jim retains the decision on the proposed change.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Decision rights · PRODUCT.md",
+                "source": "specification/PRODUCT.md#L107",
+                "detail": "A reviewer or a successful check cannot commission delivery."
+              }
+            ]
+          },
+          {
+            "id": "hold",
+            "title": "Hold private disclosure",
+            "kind": "Unmet duty",
+            "summary": "Sharing a trail may reveal someone else’s activity. Independent examination, remedy and a deadline are missing.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Unmet duty · STDO_4.md",
+                "source": "specification/requirements/STDO_4.md#L51",
+                "detail": "Preserve challenges from omitted people. The adopting owner owes a safe route."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "owner",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "hold"
+            },
+            "kind": "relation",
+            "label": "retain recourse"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "apps",
+        "revision": "study-1",
+        "title": "Applications",
+        "summary": "Which operation fulfils a return request?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "return",
+            "title": "Return in Projects",
+            "kind": "Application operation",
+            "summary": "A reader chooses Back. The button sends one navigation message when the trail has a visit.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Application operation · Projects.tsx",
+                "source": "build_tenants/main/code/projects/Projects.tsx#L190",
+                "detail": "An empty trail disables the button."
+              }
+            ],
+            "requires": [
+              "update"
+            ]
+          },
+          {
+            "id": "review",
+            "title": "Review a correction",
+            "kind": "Authoring tool",
+            "summary": "A review binds the brief, its models and a project. A correction names the previous review.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Authoring tool · review.ts",
+                "source": "build_tenants/main/code/executive/review.ts#L105",
+                "detail": "A mismatched predecessor fails the revision check."
+              }
+            ]
+          },
+          {
+            "id": "history",
+            "title": "Keep the application history",
+            "kind": "Separate format",
+            "summary": "A version 2 application project carries histories. Projects opens the version 1 investigation here.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Separate format · project.ts",
+                "source": "build_tenants/main/code/executive/project.ts#L9",
+                "detail": "This lens omits review bodies and pending feedback."
+              }
+            ]
+          },
+          {
+            "id": "feedback",
+            "title": "Challenge before implementation",
+            "kind": "Recorded feedback",
+            "summary": "Revision 5 asks for a challenge before implementation. Open its parent to see the earlier interaction proposal.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Recorded feedback · challenge-project.json",
+                "source": "examples/self-evolution/challenge-project.json#L18298",
+                "detail": "The application history preserves the request. This is no delivery decision."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "return",
+            "to": {
+              "model": "computation",
+              "revision": "study-1",
+              "item": "pop"
+            },
+            "kind": "input",
+            "label": "compute",
+            "input": "update"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "navigation",
+              "revision": "study-1",
+              "item": "visit"
+            },
+            "kind": "relation",
+            "label": "must respect"
+          },
+          {
+            "from": "history",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "feedback"
+            },
+            "kind": "relation",
+            "label": "example"
+          },
+          {
+            "from": "review",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "history"
+            },
+            "kind": "relation",
+            "label": "kept in"
+          },
+          {
+            "from": "review",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "compare"
+            },
+            "kind": "relation",
+            "label": "changes"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "computation",
+        "revision": "study-1",
+        "title": "Computation",
+        "summary": "Which values and effects should one message produce?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "pop",
+            "title": "Pop one visit",
+            "kind": "Return · Update",
+            "summary": "Given a project and Back, restore the last view and shorten the trail by one. Refuse if empty.",
+            "basis": "derived",
+            "evidence": [
+              {
+                "title": "Return · Update · COMPUTATIONAL_PATTERNS.md",
+                "source": "specification/requirements/COMPUTATIONAL_PATTERNS.md#L43",
+                "detail": "Undo edits a draft. Rewind moves playback time. Neither is Back."
+              }
+            ],
+            "requires": [
+              "implementation"
+            ]
+          },
+          {
+            "id": "resolve",
+            "title": "Resolve a destination",
+            "kind": "Choice",
+            "summary": "Check membership, matching revision and item. A missing model and a conflicting copy need different remedies.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Choice · state.ts",
+                "source": "build_tenants/main/code/projects/state.ts#L38",
+                "detail": "A present member with a missing item leaves a mapping gap."
+              }
+            ],
+            "requires": [
+              "target"
+            ]
+          },
+          {
+            "id": "sequence",
+            "title": "Restore after lookup",
+            "kind": "Sequence",
+            "summary": "Read the project, resolve the selected item, then focus the saved place or explain the gap.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Sequence · host.ts",
+                "source": "build_tenants/main/code/projects/host.ts#L71",
+                "detail": "A fallback must leave the original target recoverable."
+              }
+            ],
+            "requires": [
+              "lookup"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "pop",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "update"
+            },
+            "kind": "input",
+            "label": "realised by",
+            "input": "implementation"
+          },
+          {
+            "from": "pop",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "host"
+            },
+            "kind": "relation",
+            "label": "requests focus via"
+          },
+          {
+            "from": "resolve",
+            "to": {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "pin"
+            },
+            "kind": "input",
+            "label": "uses",
+            "input": "target"
+          },
+          {
+            "from": "sequence",
+            "to": {
+              "model": "computation",
+              "revision": "study-1",
+              "item": "resolve"
+            },
+            "kind": "input",
+            "label": "checks",
+            "input": "lookup"
+          },
+          {
+            "from": "sequence",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "focus"
+            },
+            "kind": "relation",
+            "label": "sends"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "evolution",
+        "revision": "study-1",
+        "title": "Evolution",
+        "summary": "What would count as a change built from this model?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "shortcut",
+            "title": "A shortcut for Back",
+            "kind": "Hypothesis",
+            "summary": "Try a direct key from Evidence. It might reduce effort. It must restore one visit and start no work.",
+            "basis": "assumed",
+            "evidence": [
+              {
+                "title": "Hypothesis · ROADMAP.md",
+                "source": "specification/ROADMAP.md#L28",
+                "detail": "No key binding or authorisation follows from this proposal."
+              }
+            ]
+          },
+          {
+            "id": "compare",
+            "title": "Change only the rule",
+            "kind": "Proposed experiment",
+            "summary": "Reopen the same project. Compare the button in both builds and the shortcut only in the candidate. Revert and repeat.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed experiment · ROADMAP.md",
+                "source": "specification/ROADMAP.md#L36",
+                "detail": "Preserve the seed, mappings, failures and manual steps."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "shortcut",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "count"
+            },
+            "kind": "relation",
+            "label": "motivation"
+          },
+          {
+            "from": "shortcut",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "effort"
+            },
+            "kind": "relation",
+            "label": "needs a trial"
+          },
+          {
+            "from": "shortcut",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "return"
+            },
+            "kind": "relation",
+            "label": "would reuse"
+          },
+          {
+            "from": "shortcut",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "compare"
+            },
+            "kind": "relation",
+            "label": "test with"
+          },
+          {
+            "from": "compare",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "owner"
+            },
+            "kind": "relation",
+            "label": "decision stays with"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "implementation",
+        "revision": "study-1",
+        "title": "Code and checks",
+        "summary": "What would show a wrong return?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "slice",
+            "title": "The line that restores the view",
+            "kind": "Source evidence",
+            "summary": "state.ts takes trail[at] as the view and keeps trail.slice(0, at). The previous visit leaves the stack.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Source evidence · state.ts",
+                "source": "build_tenants/main/code/projects/state.ts#L198",
+                "detail": "For Back, at is the trail length minus one. A negative index returns an error first."
+              }
+            ]
+          },
+          {
+            "id": "test",
+            "title": "Compare each prior view",
+            "kind": "Test definition",
+            "summary": "A replay checks the restored view and the remaining trail after each step.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Test definition · projects.test.ts",
+                "source": "build_tenants/main/tests/projects.test.ts#L172",
+                "detail": "A test definition alone supplies no browser result."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "slice",
+            "to": {
+              "model": "implementation",
+              "revision": "study-1",
+              "item": "test"
+            },
+            "kind": "relation",
+            "label": "challenged by"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "modelling",
+        "revision": "study-1",
+        "title": "Modelling",
+        "summary": "Which copy owns the item I see?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "pin",
+            "title": "Match the exact revision",
+            "kind": "Identity",
+            "summary": "The model and revision identify the source. An item ID locates a record inside it. A saved stamp detects drift.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Identity · model.ts",
+                "source": "build_tenants/main/code/projects/model.ts#L70",
+                "detail": "The stamp does not authenticate an author."
+              }
+            ]
+          },
+          {
+            "id": "collision",
+            "title": "Same pin, changed story",
+            "kind": "Conflict",
+            "summary": "Import refuses a different copy under the same identity. Keep the original and inspect the other in a clean profile.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Conflict · storage.ts",
+                "source": "build_tenants/main/code/projects/storage.ts#L156",
+                "detail": "A successor needs a distinct revision and an explicit mapping."
+              }
+            ]
+          },
+          {
+            "id": "gap",
+            "title": "No evidence in this profile",
+            "kind": "Recovery case",
+            "summary": "A project alone can point to an absent model. Import the matching file to restore support.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Recovery case · models.json",
+                "source": "examples/project-recovery/models.json#L101",
+                "detail": "Try Project recovery separately. A missing observation proves no absence of behaviour."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "pin",
+            "to": {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "collision"
+            },
+            "kind": "relation",
+            "label": "challenge"
+          },
+          {
+            "from": "pin",
+            "to": {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "gap"
+            },
+            "kind": "relation",
+            "label": "remove the source"
+          },
+          {
+            "from": "gap",
+            "to": {
+              "model": "computation",
+              "revision": "study-1",
+              "item": "sequence"
+            },
+            "kind": "relation",
+            "label": "recover through"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "multiverse",
+        "revision": "study-1",
+        "title": "Multiverse",
+        "summary": "How can this version help build its successor?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "whole",
+            "title": "From a question to a build",
+            "kind": "Product aim",
+            "summary": "Model a world, assemble an app and try a change in Play. A build needs a separate decision.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Product aim · PRODUCT.md",
+                "source": "specification/PRODUCT.md#L12",
+                "detail": "World Builder also works without an app."
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "title": "What should Back restore?",
+            "kind": "Investigation",
+            "summary": "Start at reopened evidence. Trace the button into code, or ask why a shortcut was proposed.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Investigation · UX.md",
+                "source": "specification/requirements/UX.md#L16",
+                "detail": "Compare selection, camera, trail and focus. Watch for extra work."
+              }
+            ]
+          },
+          {
+            "id": "build",
+            "title": "Build the next Multiverse",
+            "kind": "Intended transition",
+            "summary": "Freeze the seed. Review one change, build separately if authorised, then reopen this project in both.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Intended transition · GOALS.md",
+                "source": "specification/GOALS.md#L39",
+                "detail": "A proposal alone cannot show that the model changed the build."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "whole",
+            "to": {
+              "model": "multiverse",
+              "revision": "study-1",
+              "item": "back"
+            },
+            "kind": "relation",
+            "label": "investigate"
+          },
+          {
+            "from": "whole",
+            "to": {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "pin"
+            },
+            "kind": "relation",
+            "label": "model"
+          },
+          {
+            "from": "whole",
+            "to": {
+              "model": "runtime",
+              "revision": "study-1",
+              "item": "replay"
+            },
+            "kind": "relation",
+            "label": "try"
+          },
+          {
+            "from": "whole",
+            "to": {
+              "model": "multiverse",
+              "revision": "study-1",
+              "item": "build"
+            },
+            "kind": "relation",
+            "label": "evolve"
+          },
+          {
+            "from": "back",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "return"
+            },
+            "kind": "relation",
+            "label": "trace the button"
+          },
+          {
+            "from": "back",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "count"
+            },
+            "kind": "relation",
+            "label": "read the count"
+          },
+          {
+            "from": "back",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "shortcut"
+            },
+            "kind": "relation",
+            "label": "challenge"
+          },
+          {
+            "from": "back",
+            "to": {
+              "model": "navigation",
+              "revision": "study-1",
+              "item": "visit"
+            },
+            "kind": "relation",
+            "label": "check the return"
+          },
+          {
+            "from": "build",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "compare"
+            },
+            "kind": "relation",
+            "label": "vary one rule"
+          },
+          {
+            "from": "build",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "owner"
+            },
+            "kind": "relation",
+            "label": "reserve approval"
+          },
+          {
+            "from": "build",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "review"
+            },
+            "kind": "relation",
+            "label": "inspect the review"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "navigation",
+        "revision": "study-1",
+        "title": "Navigation",
+        "summary": "Is the previous visit the same thing as the parent?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "visit",
+            "title": "The incoming path",
+            "kind": "Visit rule",
+            "summary": "Follow pushes the origin, including focus. Back should restore that visit even when the same item appears twice.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Visit rule · DESIGN.md",
+                "source": "build_tenants/main/design/DESIGN.md#L66",
+                "detail": "Keeping an item changes the retained set without adding a visit."
+              }
+            ]
+          },
+          {
+            "id": "follow",
+            "title": "Follow a connection",
+            "kind": "Interaction",
+            "summary": "Only a link from the current selection in its actual model can be followed.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Interaction · state.ts",
+                "source": "build_tenants/main/code/projects/state.ts#L190",
+                "detail": "A stale or invented link leaves the visit unchanged."
+              }
+            ],
+            "requires": [
+              "destination"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "visit",
+            "to": {
+              "model": "navigation",
+              "revision": "study-1",
+              "item": "follow"
+            },
+            "kind": "relation",
+            "label": "arrive by"
+          },
+          {
+            "from": "visit",
+            "to": {
+              "model": "representation",
+              "revision": "study-1",
+              "item": "camera"
+            },
+            "kind": "relation",
+            "label": "restore"
+          },
+          {
+            "from": "visit",
+            "to": {
+              "model": "workspace",
+              "revision": "study-1",
+              "item": "private"
+            },
+            "kind": "relation",
+            "label": "remember"
+          },
+          {
+            "from": "follow",
+            "to": {
+              "model": "computation",
+              "revision": "study-1",
+              "item": "resolve"
+            },
+            "kind": "input",
+            "label": "resolve",
+            "input": "destination"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "observation",
+        "revision": "study-1",
+        "title": "Observation",
+        "summary": "What did the keyboard script measure?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "count",
+            "title": "Five Tabs to reach Back",
+            "kind": "Recorded count",
+            "summary": "On ca07ef92 the first forward route took five Tab presses to focus Back. Enter came next.",
+            "basis": "derived",
+            "evidence": [
+              {
+                "title": "Recorded count · README.md",
+                "source": "scripts/t001-transfer/README.md#L46",
+                "detail": "This is a scripted observation on one build."
+              }
+            ],
+            "requires": [
+              "journey"
+            ]
+          },
+          {
+            "id": "route",
+            "title": "The reopened journey",
+            "kind": "Recorded event",
+            "summary": "Chromium reopened storage at Evidence. The script counted nine visits at each of two widths.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Recorded event · README.md",
+                "source": "scripts/t001-transfer/README.md#L42",
+                "detail": "Light theme, reduced motion, keyboard only. The widths were 390 and 1344 pixels."
+              }
+            ]
+          },
+          {
+            "id": "reverse",
+            "title": "The other direction",
+            "kind": "Counterexample",
+            "summary": "The first reverse route took 19 Shift+Tab presses. Five cannot describe every way back.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Counterexample · README.md",
+                "source": "scripts/t001-transfer/README.md#L47",
+                "detail": "Direction changes the count even on the same build."
+              }
+            ]
+          },
+          {
+            "id": "effort",
+            "title": "Was it hard for a person?",
+            "kind": "Open question",
+            "summary": "The shortest path and human effort are unknown. Observe an unaided reader with permission.",
+            "basis": "unknown",
+            "evidence": [
+              {
+                "title": "Open question · README.md",
+                "source": "scripts/t001-transfer/README.md#L49",
+                "detail": "A script cannot settle whether the shortcut helps."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "count",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "route"
+            },
+            "kind": "input",
+            "label": "measured on",
+            "input": "journey"
+          },
+          {
+            "from": "count",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "reverse"
+            },
+            "kind": "relation",
+            "label": "compare"
+          },
+          {
+            "from": "count",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "effort"
+            },
+            "kind": "relation",
+            "label": "leaves open"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "project-keys",
+        "revision": "1",
+        "title": "Projects keyboard mapping",
+        "summary": "A proposed local comparison input for Projects Back.",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "bindings",
+            "title": "Projects Back bindings",
+            "kind": "Keyboard mapping",
+            "summary": "Study hypothesis only. Read the complete evidence value under the pinned specification.",
+            "basis": "assumed",
+            "evidence": [
+              {
+                "title": "Mapping",
+                "source": "multiverse.keys/1",
+                "detail": "{\"format\":\"multiverse.keys/1\",\"bindings\":[]}"
+              }
+            ]
+          }
+        ],
+        "links": []
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "project-keys",
+        "revision": "2",
+        "title": "Projects keyboard mapping",
+        "summary": "A proposed local comparison input for Projects Back.",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "bindings",
+            "title": "Projects Back bindings",
+            "kind": "Keyboard mapping",
+            "summary": "Study hypothesis only. Read the complete evidence value under the pinned specification.",
+            "basis": "assumed",
+            "evidence": [
+              {
+                "title": "Mapping",
+                "source": "multiverse.keys/1",
+                "detail": "{\"format\":\"multiverse.keys/1\",\"bindings\":[{\"key\":\"ArrowLeft\",\"alt\":true,\"shift\":true,\"ctrl\":false,\"meta\":false,\"message\":{\"type\":\"navigate\",\"msg\":{\"type\":\"back\"}}}]}"
+              }
+            ]
+          }
+        ],
+        "links": []
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "representation",
+        "revision": "study-1",
+        "title": "Representation",
+        "summary": "What changes when the same item moves on screen?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "camera",
+            "title": "Move the camera",
+            "kind": "Movement",
+            "summary": "Pan shifts the map. Zoom is bounded from half to twice the base setting. The selected reference stays fixed.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Movement · Map.tsx",
+                "source": "build_tenants/main/code/projects/Map.tsx#L242",
+                "detail": "The fitted scene scale also affects the rendered size."
+              }
+            ]
+          },
+          {
+            "id": "space",
+            "title": "Place an appearance",
+            "kind": "Spatial layout",
+            "summary": "The map lays out cards and connections. Positions are display choices.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Spatial layout · Map.tsx",
+                "source": "build_tenants/main/code/projects/Map.tsx#L120",
+                "detail": "The same item can be read in List."
+              }
+            ]
+          },
+          {
+            "id": "list",
+            "title": "Read the same claim",
+            "kind": "Projection",
+            "summary": "List and Inspector withhold a derived conclusion if its support has gaps.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Projection · Inspector.tsx",
+                "source": "build_tenants/main/code/projects/Inspector.tsx#L10",
+                "detail": "The visible evidence text cannot enforce the source revision or permission."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "camera",
+            "to": {
+              "model": "representation",
+              "revision": "study-1",
+              "item": "space"
+            },
+            "kind": "relation",
+            "label": "moves"
+          },
+          {
+            "from": "space",
+            "to": {
+              "model": "representation",
+              "revision": "study-1",
+              "item": "list"
+            },
+            "kind": "relation",
+            "label": "compare"
+          },
+          {
+            "from": "list",
+            "to": {
+              "model": "modelling",
+              "revision": "study-1",
+              "item": "pin"
+            },
+            "kind": "relation",
+            "label": "checks"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "return-observation",
+        "revision": "1",
+        "title": "Back from reopened Evidence",
+        "summary": "A local measurement of the existing Projects button on ed2828d2afb4.",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "forward",
+            "title": "Six Tabs to focus Back",
+            "kind": "Recorded keyboard journey",
+            "summary": "From Evidence on Recorded checks, six Tabs focused Back. Enter returned to Choose a task and focused tested by → Recorded checks. The trail fell from nine to eight. Shift+Tab took twenty steps on a separate route. Human effort remains unknown.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "First visit at 1344 and 390 CSS pixels",
+                "source": "build_tenants/main/studies/self-build/01-observation/results/observations.json#/runs/1/visits/0",
+                "detail": "Also /runs/4/visits/0. The list offset matched. The link moved down on screen. Only default camera values were exercised."
+              },
+              {
+                "title": "Replay from a restored seed",
+                "source": "build_tenants/main/studies/self-build/01-reconciliation/replay/observations.json#/runs/0/visits/0",
+                "detail": "Also /runs/2/visits/0. Compare stops with the original and returned view with the saved last visit. No Web Storage writes were observed during instrumented post-restart runs."
+              },
+              {
+                "title": "Separate checks on saved inputs and images",
+                "source": "build_tenants/main/studies/self-build/01-reconciliation/check.log#L4",
+                "detail": "Lines 4–9 compare both storage files and four screenshots. The replay used supplied storage. This checks repeatability, not independent human use."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "forward",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "route"
+            },
+            "kind": "evidence",
+            "label": "Earlier route on ca07ef92 only"
+          },
+          {
+            "from": "forward",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "count"
+            },
+            "kind": "relation",
+            "label": "Compare five Tabs on ca07ef92"
+          },
+          {
+            "from": "forward",
+            "to": {
+              "model": "observation",
+              "revision": "study-1",
+              "item": "effort"
+            },
+            "kind": "relation",
+            "label": "Leaves open"
+          },
+          {
+            "from": "forward",
+            "to": {
+              "model": "evolution",
+              "revision": "study-1",
+              "item": "shortcut"
+            },
+            "kind": "relation",
+            "label": "Motivates testing only"
+          },
+          {
+            "from": "forward",
+            "to": {
+              "model": "apps",
+              "revision": "study-1",
+              "item": "return"
+            },
+            "kind": "relation",
+            "label": "Button operation"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "runtime",
+        "revision": "study-1",
+        "title": "Runtime and Play",
+        "summary": "Can a trial change the real world?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "replay",
+            "title": "Replay the trail",
+            "kind": "Play operation",
+            "summary": "Play steps through visits. A tick from an earlier generation cannot advance a restarted replay.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Play operation · route.ts",
+                "source": "build_tenants/main/code/projects/play/route.ts#L121",
+                "detail": "Branch choices use the available connections and keep the original."
+              }
+            ]
+          },
+          {
+            "id": "trial",
+            "title": "Try a different input",
+            "kind": "Scenario runner",
+            "summary": "An installed example can take temporary decimal edits. A blank input becomes unknown.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Scenario runner · scenario-run.ts",
+                "source": "build_tenants/main/code/projects/play/scenario-run.ts#L4",
+                "detail": "An unlisted sample returns null. This project does not install a scenario."
+              }
+            ]
+          },
+          {
+            "id": "boundary",
+            "title": "Where Play stops",
+            "kind": "Product constraint",
+            "summary": "A trial can test a choice. It cannot authorise an effect on a live system.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Product constraint · PRODUCT.md",
+                "source": "specification/PRODUCT.md#L14",
+                "detail": "A simulation result stays separate from a delivery receipt."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "replay",
+            "to": {
+              "model": "navigation",
+              "revision": "study-1",
+              "item": "visit"
+            },
+            "kind": "relation",
+            "label": "reads"
+          },
+          {
+            "from": "replay",
+            "to": {
+              "model": "runtime",
+              "revision": "study-1",
+              "item": "trial"
+            },
+            "kind": "relation",
+            "label": "separate calculation"
+          },
+          {
+            "from": "trial",
+            "to": {
+              "model": "runtime",
+              "revision": "study-1",
+              "item": "boundary"
+            },
+            "kind": "relation",
+            "label": "bounded by"
+          },
+          {
+            "from": "boundary",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "owner"
+            },
+            "kind": "relation",
+            "label": "ask who decides"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "software",
+        "revision": "study-1",
+        "title": "Software realisation",
+        "summary": "Where does a message become a browser effect?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "update",
+            "title": "Run the visit update",
+            "kind": "Pure function",
+            "summary": "Projects validates the message. Back and Retrace share a branch with different step counts.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Pure function · state.ts",
+                "source": "build_tenants/main/code/projects/state.ts#L161",
+                "detail": "The result holds a project and an optional error."
+              }
+            ]
+          },
+          {
+            "id": "host",
+            "title": "Schedule focus",
+            "kind": "Host transition",
+            "summary": "The host passes navigation to update and resumes the returned project. Save has its own command.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Host transition · host.ts",
+                "source": "build_tenants/main/code/projects/host.ts#L88",
+                "detail": "The command order matters when restoring a place."
+              }
+            ]
+          },
+          {
+            "id": "focus",
+            "title": "Focus a mounted target",
+            "kind": "Browser effect",
+            "summary": "Find the requested data-place, fall back to location, restore list scroll and focus the element.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Browser effect · runtime.tsx",
+                "source": "build_tenants/main/code/projects/runtime.tsx#L23",
+                "detail": "Scrolling a focused element into view can change what is visible."
+              }
+            ]
+          },
+          {
+            "id": "save",
+            "title": "Check the write",
+            "kind": "Storage boundary",
+            "summary": "Compare the prior record, write and read back. An uncertain receipt calls for inspection before retry.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Storage boundary · storage.ts",
+                "source": "build_tenants/main/code/projects/storage.ts#L85",
+                "detail": "A changed record blocks the proposed save."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "update",
+            "to": {
+              "model": "implementation",
+              "revision": "study-1",
+              "item": "slice"
+            },
+            "kind": "evidence",
+            "label": "read source"
+          },
+          {
+            "from": "host",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "focus"
+            },
+            "kind": "relation",
+            "label": "interpreted by"
+          },
+          {
+            "from": "host",
+            "to": {
+              "model": "software",
+              "revision": "study-1",
+              "item": "save"
+            },
+            "kind": "relation",
+            "label": "separate effect"
+          },
+          {
+            "from": "save",
+            "to": {
+              "model": "workspace",
+              "revision": "study-1",
+              "item": "private"
+            },
+            "kind": "relation",
+            "label": "preserves"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "workspace",
+        "revision": "study-1",
+        "title": "Personal workspace",
+        "summary": "What leaves my browser when I export?",
+        "owner": "Multiverse study",
+        "items": [
+          {
+            "id": "private",
+            "title": "My saved place",
+            "kind": "Private state",
+            "summary": "The project holds kept items, a view and a trail. This sample contains a constructed journey.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Private state · state.ts",
+                "source": "build_tenants/main/code/projects/state.ts#L15",
+                "detail": "Keep a real private copy under the reader’s control."
+              }
+            ]
+          },
+          {
+            "id": "shared",
+            "title": "A named view",
+            "kind": "Portable projection",
+            "summary": "A named view keeps a selection, layer and camera. The portable project omits personal history.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Portable projection · views.ts",
+                "source": "build_tenants/main/code/projects/views.ts#L9",
+                "detail": "A portable import starts at overview."
+              }
+            ]
+          },
+          {
+            "id": "hud",
+            "title": "Arrange a personal HUD",
+            "kind": "Separate experiment",
+            "summary": "The fifth navigation study lets a reader change layouts and keep a trial in view.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Separate experiment · README.md",
+                "source": "build_tenants/main/studies/navigation-calculus-5/README.md#L10",
+                "detail": "The study is separate from this Projects inspector."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "private",
+            "to": {
+              "model": "workspace",
+              "revision": "study-1",
+              "item": "shared"
+            },
+            "kind": "relation",
+            "label": "compare"
+          },
+          {
+            "from": "private",
+            "to": {
+              "model": "workspace",
+              "revision": "study-1",
+              "item": "hud"
+            },
+            "kind": "relation",
+            "label": "try elsewhere"
+          },
+          {
+            "from": "private",
+            "to": {
+              "model": "agency",
+              "revision": "study-1",
+              "item": "hold"
+            },
+            "kind": "relation",
+            "label": "disclosure limit"
+          },
+          {
+            "from": "shared",
+            "to": {
+              "model": "representation",
+              "revision": "study-1",
+              "item": "camera"
+            },
+            "kind": "relation",
+            "label": "uses"
+          }
+        ]
+      }
+    ],
+    "project": {
+      "format": "multiverse.project/1",
+      "id": "[\"proposal/projects-back-study\",\"1\"]",
+      "name": "Projects Back from reopened evidence",
+      "members": [
+        {
+          "model": "proposal/projects-back-study",
+          "revision": "1",
+          "stamp": "2863f7faf4217a33"
+        },
+        {
+          "model": "agency",
+          "revision": "study-1",
+          "stamp": "190aeacb168b8bd6"
+        },
+        {
+          "model": "apps",
+          "revision": "study-1",
+          "stamp": "4fb3df14d3d073fb"
+        },
+        {
+          "model": "computation",
+          "revision": "study-1",
+          "stamp": "ffa56c500f2ca926"
+        },
+        {
+          "model": "evolution",
+          "revision": "study-1",
+          "stamp": "bcf563b3119c369c"
+        },
+        {
+          "model": "implementation",
+          "revision": "study-1",
+          "stamp": "d32e9298608bd5df"
+        },
+        {
+          "model": "modelling",
+          "revision": "study-1",
+          "stamp": "7d77be10a511b3e6"
+        },
+        {
+          "model": "multiverse",
+          "revision": "study-1",
+          "stamp": "e55b41e75ee7d68c"
+        },
+        {
+          "model": "navigation",
+          "revision": "study-1",
+          "stamp": "e19e0898840870b8"
+        },
+        {
+          "model": "observation",
+          "revision": "study-1",
+          "stamp": "c32b15e9a30a0791"
+        },
+        {
+          "model": "project-keys",
+          "revision": "1",
+          "stamp": "66f678fce4bf73ca"
+        },
+        {
+          "model": "project-keys",
+          "revision": "2",
+          "stamp": "320fd9d86fe26891"
+        },
+        {
+          "model": "representation",
+          "revision": "study-1",
+          "stamp": "9c5861cddc84f1cf"
+        },
+        {
+          "model": "return-observation",
+          "revision": "1",
+          "stamp": "787462e0a08eaaac"
+        },
+        {
+          "model": "runtime",
+          "revision": "study-1",
+          "stamp": "6b893e6896ea2956"
+        },
+        {
+          "model": "software",
+          "revision": "study-1",
+          "stamp": "4eb12145818e4234"
+        },
+        {
+          "model": "workspace",
+          "revision": "study-1",
+          "stamp": "14d9b53d8b9732a1"
+        }
+      ],
+      "kept": [],
+      "view": {
+        "query": "",
+        "layer": "map",
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "scrollY": 0,
+        "focus": "location",
+        "active": {
+          "model": "proposal/projects-back-study",
+          "revision": "1"
+        },
+        "selection": {
+          "model": "proposal/projects-back-study",
+          "revision": "1",
+          "item": "outcome"
+        }
+      },
+      "trail": [
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/projects-back-study",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/projects-back-study",
+            "revision": "1",
+            "item": "observe"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/projects-back-study",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/projects-back-study",
+            "revision": "1",
+            "item": "trace"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/projects-back-study",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/projects-back-study",
+            "revision": "1",
+            "item": "inspect"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/projects-back-study",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/projects-back-study",
+            "revision": "1",
+            "item": "compare"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/projects-back-study",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/projects-back-study",
+            "revision": "1",
+            "item": "return"
+          }
+        }
+      ]
+    },
+    "id": "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+  },
+  "previous": null
+}

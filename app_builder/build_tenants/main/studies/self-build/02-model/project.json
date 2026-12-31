@@ -1,0 +1,157 @@
+{
+  "format": "multiverse.project/1",
+  "id": "mv-self-study-1",
+  "name": "How Multiverse works",
+  "members": [
+    {
+      "model": "multiverse",
+      "revision": "study-1",
+      "stamp": "e55b41e75ee7d68c"
+    },
+    {
+      "model": "apps",
+      "revision": "study-1",
+      "stamp": "4fb3df14d3d073fb"
+    },
+    {
+      "model": "computation",
+      "revision": "study-1",
+      "stamp": "ffa56c500f2ca926"
+    },
+    {
+      "model": "software",
+      "revision": "study-1",
+      "stamp": "4eb12145818e4234"
+    },
+    {
+      "model": "implementation",
+      "revision": "study-1",
+      "stamp": "d32e9298608bd5df"
+    },
+    {
+      "model": "navigation",
+      "revision": "study-1",
+      "stamp": "e19e0898840870b8"
+    },
+    {
+      "model": "modelling",
+      "revision": "study-1",
+      "stamp": "7d77be10a511b3e6"
+    },
+    {
+      "model": "observation",
+      "revision": "study-1",
+      "stamp": "c32b15e9a30a0791"
+    },
+    {
+      "model": "representation",
+      "revision": "study-1",
+      "stamp": "9c5861cddc84f1cf"
+    },
+    {
+      "model": "workspace",
+      "revision": "study-1",
+      "stamp": "14d9b53d8b9732a1"
+    },
+    {
+      "model": "runtime",
+      "revision": "study-1",
+      "stamp": "6b893e6896ea2956"
+    },
+    {
+      "model": "agency",
+      "revision": "study-1",
+      "stamp": "190aeacb168b8bd6"
+    },
+    {
+      "model": "evolution",
+      "revision": "study-1",
+      "stamp": "bcf563b3119c369c"
+    }
+  ],
+  "kept": [
+    {
+      "model": "multiverse",
+      "revision": "study-1",
+      "item": "whole"
+    },
+    {
+      "model": "observation",
+      "revision": "study-1",
+      "item": "count"
+    },
+    {
+      "model": "evolution",
+      "revision": "study-1",
+      "item": "shortcut"
+    },
+    {
+      "model": "multiverse",
+      "revision": "study-1",
+      "item": "build"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "multiverse",
+      "revision": "study-1"
+    },
+    "selection": {
+      "model": "multiverse",
+      "revision": "study-1",
+      "item": "back"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"multiverse\",\"study-1\"]",
+      "active": null,
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"multiverse\",\"study-1\",\"whole\"]",
+      "active": {
+        "model": "multiverse",
+        "revision": "study-1"
+      },
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"multiverse\",\"study-1\",\"back\"]-out-[\"whole\",\"relation\",null,\"investigate\",\"[\\\"multiverse\\\",\\\"study-1\\\",\\\"back\\\"]\"]",
+      "active": {
+        "model": "multiverse",
+        "revision": "study-1"
+      },
+      "selection": {
+        "model": "multiverse",
+        "revision": "study-1",
+        "item": "whole"
+      }
+    }
+  ]
+}

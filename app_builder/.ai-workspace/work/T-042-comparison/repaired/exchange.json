@@ -1,0 +1,181 @@
+{
+  "changed": {
+    "exit": 1,
+    "fields": {
+      "rows": "changed"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "9b43d9e8b61ba74d3ce4b305113c8aae4bb76dc07070524fca6fca1cb73dddb9",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "exact-peer": {
+    "exit": 1,
+    "fields": {
+      "map": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": "withheld",
+    "permission": null,
+    "register": "e588af290269caee7220f0e6a1a39cd5d05fb9d50a6cee366d2e080b2744f398",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "missing": {
+    "exit": 1,
+    "fields": {
+      "rows": "unavailable"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "9b43d9e8b61ba74d3ce4b305113c8aae4bb76dc07070524fca6fca1cb73dddb9",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "missing-claim": {
+    "exit": 2,
+    "reason": "links $.payload.links[0] ungrounded link occurrence needs a claim about either endpoint",
+    "register": "d84b461c40192585f5d7086f132d2abdef820df7a79864e6559c286230b8f3c8"
+  },
+  "missing-peer": {
+    "exit": 2,
+    "reason": "missing exact peer external",
+    "register": "e588af290269caee7220f0e6a1a39cd5d05fb9d50a6cee366d2e080b2744f398"
+  },
+  "multiverse": {
+    "exit": 1,
+    "fields": {
+      "map": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "8ff17882210d81244505445b1c77b1dfa27d27365e0c2480b3b98a0205304859",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "multiverse-no-grant": {
+    "exit": 1,
+    "fields": {
+      "map": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "multiverse-stale-register": {
+    "exit": 2,
+    "reason": "unverified authority register",
+    "register": "e817e4f80a7443151aed4b160aa769e38142be1097b8856f8102ae50655a128a"
+  },
+  "multiverse-withdrawn": {
+    "exit": 1,
+    "fields": {
+      "map": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "e817e4f80a7443151aed4b160aa769e38142be1097b8856f8102ae50655a128a",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "other-source-intact": {
+    "exit": 1,
+    "fields": {
+      "map": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "8ff17882210d81244505445b1c77b1dfa27d27365e0c2480b3b98a0205304859",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "owner-substitution": {
+    "exit": 2,
+    "reason": "peer identity mismatch external",
+    "register": "4cc9bce58c75710eacb8214a9d3e7cc8728064c71e527827eaae69f9ce3b588a"
+  },
+  "revision-only": {
+    "exit": 1,
+    "fields": {
+      "rows": "revision_changed"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "9b43d9e8b61ba74d3ce4b305113c8aae4bb76dc07070524fca6fca1cb73dddb9",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "self-consistent-false-label": {
+    "exit": 1,
+    "fields": {
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "pinnedReading": false,
+    "register": "ee4a929d7092ccfd6a4c6c4aa83ce700e3ece7d356bc43caff5ba4da7291c07d",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "trading": {
+    "exit": 1,
+    "fields": {
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "pinnedReading": true,
+    "register": "9b43d9e8b61ba74d3ce4b305113c8aae4bb76dc07070524fca6fca1cb73dddb9",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "trading-draft": {
+    "exit": 2,
+    "reason": "draft peer external",
+    "register": "4cace56b46ffe5a45d739a98e2c3ebaf18a12ba35813250b2161534b2f84a5b3"
+  },
+  "trading-no-grant": {
+    "exit": 1,
+    "fields": {
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "trading-stale-register": {
+    "exit": 2,
+    "reason": "unverified authority register",
+    "register": "5de0a6e69f95014029146ec8b4c907e433dc79a5020534e929ab630b862b7d13"
+  },
+  "trading-withdrawn": {
+    "exit": 1,
+    "fields": {
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "register": "5de0a6e69f95014029146ec8b4c907e433dc79a5020534e929ab630b862b7d13",
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "unqualified-peer": {
+    "exit": 2,
+    "reason": "empty handover",
+    "register": "27846e99367668a5c82521ce8ccce50c54b7a3cd7f740bce5961c83e5c862cf5"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "multiverse.project/1",
+  "id": "mv-phase-zero",
+  "name": "Why did I lose my place?",
+  "members": [
+    {
+      "model": "mv.inspection",
+      "revision": "mv.return.2",
+      "stamp": "bc5e1d0202aa942a"
+    },
+    {
+      "model": "mv.record",
+      "revision": "mv.return.2",
+      "stamp": "0d62704ad700ad28"
+    },
+    {
+      "model": "mv.visits",
+      "revision": "mv.return.2",
+      "stamp": "618b5bca0708790d"
+    }
+  ],
+  "kept": [],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "mv.inspection",
+      "revision": "mv.return.2"
+    },
+    "selection": {
+      "model": "mv.inspection",
+      "revision": "mv.return.2",
+      "item": "promise"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": null,
+      "selection": null
+    }
+  ]
+}

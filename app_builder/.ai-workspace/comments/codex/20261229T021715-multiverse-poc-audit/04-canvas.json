@@ -1,0 +1,2049 @@
+{
+  "studies": [
+    {
+      "id": "D01",
+      "name": "Harbour Works authoring and replay",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can a modeller assemble independent applications and explain the effect of a connection in three views?",
+      "lineage": "T-037 follows linked Play views. It reuses the World Builder evaluator and adds local composition, placement and application history.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:10",
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+        "build_tenants/main/studies/world-canvas/README.md:19",
+        "build_tenants/main/dist/multiverse-lab/world-canvas/index.html:1",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:24",
+        "build_tenants/main/design/COVERAGE.md:50"
+      ],
+      "limits": "Synthetic example with 64 operations per app. The timeline orders computation steps. Business time, execution between apps and unaided explanation remain open.",
+      "features": [
+        {
+          "name": "Merge repeated models by raw ID",
+          "status": "refuted",
+          "proof": "Naive expansion collided on duplicate identities and failed validation.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:92",
+            "build_tenants/main/studies/world-canvas/comparison.json:21"
+          ],
+          "models": [
+            "M02",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Distinguish instances from shared outputs",
+          "status": "observed",
+          "proof": "Two named instances ran independently. Two references to one supplied result required one source evaluation.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:92",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:14",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:28"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P02",
+            "P04"
+          ]
+        },
+        {
+          "name": "Build from an empty world",
+          "status": "observed",
+          "proof": "Keyboard placement put Electrical energy in the centre. A pointer placed Oil P&L and the inspector bound Power cost to the other building.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/browser.mjs:75"
+          ],
+          "models": [
+            "M08",
+            "M03"
+          ],
+          "patterns": [
+            "P12",
+            "P02"
+          ]
+        },
+        {
+          "name": "Separate proximity from supply",
+          "status": "observed",
+          "proof": "Shipment 42 retained $15,897 with a disconnected neighbour. Binding the 10 kW meter for three hours gave $15,894.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/README.md:47",
+            "build_tenants/main/studies/world-canvas/README.md:48",
+            "build_tenants/main/studies/world-canvas/README.md:49"
+          ],
+          "models": [
+            "M03",
+            "M13"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Disconnect a supply",
+          "status": "observed",
+          "proof": "Unwiring one of two supplied oil instances restored its $15,897 internal result in the machine test.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:36",
+            "build_tenants/main/studies/world-canvas/README.md:31"
+          ],
+          "models": [
+            "M03"
+          ],
+          "patterns": [
+            "P02"
+          ]
+        },
+        {
+          "name": "Check substitutions and failures",
+          "status": "observed",
+          "proof": "Passing cases covered port compatibility, ownership, negative input failure, invalid saved bindings, wrong operations and unreachable outputs.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:40",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:63",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:109"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Carry one selected step",
+          "status": "observed",
+          "proof": "The browser selected Electrical energy at step 3 on the Timeline and switched perspectives. World, Systems and Timeline shared the run position.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/browser.mjs:43",
+            "build_tenants/main/studies/world-canvas/README.md:25"
+          ],
+          "models": [
+            "M09",
+            "M04",
+            "M07"
+          ],
+          "patterns": [
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "name": "Expand the bound graph",
+          "status": "observed",
+          "proof": "Systems exposed Power cost and its cross-model energy input. Expansion followed bound dependencies and could collapse to buildings.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/browser.mjs:48",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:83"
+          ],
+          "models": [
+            "M09",
+            "M03"
+          ],
+          "patterns": [
+            "P03",
+            "P13"
+          ]
+        },
+        {
+          "name": "Navigate the scene",
+          "status": "observed",
+          "proof": "Camera tests preserved the cursor anchor without a fixed edge. Browser journeys used keyboard pan, zoom, Fit all and top down.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:70",
+            "build_tenants/main/studies/world-canvas/browser.mjs:32",
+            "build_tenants/main/studies/world-canvas/browser.mjs:58"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Duplicate and revise an app",
+          "status": "observed",
+          "proof": "The copy acquired independent identities. Editing its wind to 15 kW gave $15,891 while the original kept its own run. A new revision started without a result.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/workspace.test.mjs:24",
+            "build_tenants/main/studies/world-canvas/README.md:50"
+          ],
+          "models": [
+            "M04",
+            "M01"
+          ],
+          "patterns": [
+            "P10",
+            "P08"
+          ]
+        },
+        {
+          "name": "Undo a draft and keep runs",
+          "status": "observed",
+          "proof": "Undo removed placements independently of navigation and the other application. Run history survived draft undo and repeated placement.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/workspace.test.mjs:56",
+            "build_tenants/main/studies/world-canvas/workspace.test.mjs:69"
+          ],
+          "models": [
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P08",
+            "P14"
+          ]
+        },
+        {
+          "name": "Play a saved trace",
+          "status": "implemented",
+          "proof": "Playback steps through recorded results without requesting another evaluation. Playback position stays local to the session.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/README.md:25",
+            "build_tenants/main/studies/world-canvas/README.md:39"
+          ],
+          "models": [
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P08"
+          ]
+        },
+        {
+          "name": "Reuse an application as one block",
+          "status": "observed",
+          "proof": "The browser saved a local model, placed it in another app and ran it for $15,897. Machine checks covered alias isolation.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/browser.mjs:82",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:50"
+          ],
+          "models": [
+            "M03",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P16"
+          ]
+        },
+        {
+          "name": "Author measures and calculations",
+          "status": "observed",
+          "proof": "The browser created a pieces measure with a purpose and unit. The stock addition test combined an input of eight with one to yield nine pieces.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/browser.mjs:91",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:95",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:102"
+          ],
+          "models": [
+            "M03",
+            "M13"
+          ],
+          "patterns": [
+            "P02"
+          ]
+        },
+        {
+          "name": "Reopen project data paused",
+          "status": "observed",
+          "proof": "A round trip restored both apps, a local model and run evidence. A ghost step failed decoding. Saved traces still lack verification.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/workspace.test.mjs:42",
+            "build_tenants/main/studies/world-canvas/README.md:39"
+          ],
+          "models": [
+            "M01",
+            "M04"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Resume in the browser",
+          "status": "observed",
+          "proof": "The offline journey reloaded saved Harbour Works and inspected Oil P&L. Checks included dark mode, a narrow canvas and six automated accessibility scans.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/browser.mjs:98",
+            "build_tenants/main/studies/world-canvas/browser.mjs:101"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P16",
+            "P13"
+          ]
+        },
+        {
+          "name": "Reject circular supply",
+          "status": "observed",
+          "proof": "The machine refused direct self-supply and a reverse wire that would close a cycle through a second addition block.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:103",
+            "build_tenants/main/studies/world-canvas/machine.test.mjs:106"
+          ],
+          "models": [
+            "M03",
+            "M02"
+          ],
+          "patterns": [
+            "P19",
+            "P02"
+          ]
+        },
+        {
+          "name": "Move without revising",
+          "status": "observed",
+          "proof": "Moving a unit to negative x and positive y kept its app revision, run record and single run count.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:94",
+            "build_tenants/main/studies/world-canvas/workspace.test.mjs:18"
+          ],
+          "models": [
+            "M08",
+            "M04"
+          ],
+          "patterns": [
+            "P12",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Authoring canvas growth probe",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Does the authoring renderer limit work to the visible scene?",
+      "lineage": "A static follow-up to the working editor varied distance and overlap while retaining the calculation.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:100",
+        "build_tenants/main/studies/world-canvas/ARCHITECTURE.md:130"
+      ],
+      "limits": "Rendered control counts measure enumeration. No interactive frame rate or server capacity follows.",
+      "features": [
+        {
+          "name": "Cull distant buildings",
+          "status": "refuted",
+          "proof": "Adding distant copies increased building controls from 4 to 24 to 204.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:100"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Summarise overlapping apps",
+          "status": "refuted",
+          "proof": "Stacking 100 copies in one location still produced 204 controls.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:100"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Hold evaluation fixed",
+          "status": "observed",
+          "proof": "Each growth case retained the same 36 timeline cells and 18-step trace despite the extra controls.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:100",
+            "build_tenants/main/studies/world-canvas/ARCHITECTURE.md:134"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "SQLite rectangle probe",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can a local index find visible buildings and signal overflow?",
+      "lineage": "An isolated in-memory R*Tree probe followed whole-scene rendering. The later schedule trial uses a cell grid.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:104",
+        "build_tenants/main/studies/world-canvas/ARCHITECTURE.md:85"
+      ],
+      "limits": "Experimental Node binding. No editor integration, load test or density representation here.",
+      "features": [
+        {
+          "name": "Exclude distant rectangles",
+          "status": "observed",
+          "proof": "The initial Harbour camera returned the four original identities after 100,000 off-screen additions.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/ARCHITECTURE.md:85"
+          ],
+          "models": [
+            "M08",
+            "M13"
+          ],
+          "patterns": [
+            "P04"
+          ]
+        },
+        {
+          "name": "Signal detail overflow",
+          "status": "observed",
+          "proof": "Another 100,000 in view gave 100,004 matches. Fetching one beyond 32 signalled the need for a summary.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/ARCHITECTURE.md:85"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P04",
+            "P13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Static Builder viewport",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can independent browser panes and an MCP client inspect two fixed reading lists without regenerating them?",
+      "lineage": "The viewport uses W52B methodOf and verified STDO sources. Counts below describe the 3.3.5 record. Six checks passed again on 3.3.6.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:108",
+        "build_tenants/main/studies/world-canvas/viewport/README.md:34",
+        "build_tenants/main/studies/world-canvas/viewport/README.md:47",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:24"
+      ],
+      "limits": "A reference says what a frame requested. It cannot prove reading, review or build completion. The wider UX source comparison remained unresolved.",
+      "features": [
+        {
+          "name": "Verify reading-list inputs",
+          "status": "observed",
+          "proof": "The scoped check covered 67 Builder source members. Thirteen frames requested 26 headings in five standards through 176 references checked both ways.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:47",
+            "build_tenants/main/studies/world-canvas/viewport/README.md:48",
+            "build_tenants/main/studies/world-canvas/viewport/README.md:20"
+          ],
+          "models": [
+            "M05",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Omit Effect membrane in a copy",
+          "status": "observed",
+          "proof": "Only write-code work fell from 18 to 17 sections. Evaluation stayed at 18 and the copy total fell to 175.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:49",
+            "build_tenants/main/studies/world-canvas/viewport/README.md:17"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P10",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compare index with full scan",
+          "status": "observed",
+          "proof": "All 21 windows agreed. The 13-item result stayed at 1,712 bytes with 100,000 distant placements. Dense additions produced explicit project summaries. Only the rectangle index saw those additions. All six tests also passed with a full scan. A browser window showing 34 of 3,900 placements received totals for all 3,900. Agreement left bounded reads unproven.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:50",
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:114",
+            ".ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md:268",
+            ".ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md:340",
+            ".ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md:467"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P04",
+            "P13"
+          ]
+        },
+        {
+          "name": "Read the same answer over HTTP and MCP",
+          "status": "observed",
+          "proof": "Both clients received identical overview, window and changed-page JSON for each observation. The original overview used 937 bytes and the full window reply 2,076.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:51",
+            "build_tenants/main/studies/world-canvas/viewport/README.md:24"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Split cameras and views",
+          "status": "observed",
+          "proof": "The browser exercised split, Trace in one pane, World and isometric switching. The server held both observations independently of these choices.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:52",
+            "build_tenants/main/studies/world-canvas/viewport/transport.test.mjs:74",
+            "build_tenants/main/studies/world-canvas/viewport/transport.test.mjs:79"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P15",
+            "P12"
+          ]
+        },
+        {
+          "name": "Follow a reading list",
+          "status": "observed",
+          "proof": "Comparison opened the omission. The journey located a selection, went Back and searched for write code to reach evaluation.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:52",
+            "build_tenants/main/studies/world-canvas/viewport/transport.test.mjs:85",
+            "build_tenants/main/studies/world-canvas/viewport/transport.test.mjs:95",
+            "build_tenants/main/studies/world-canvas/viewport/transport.test.mjs:102"
+          ],
+          "models": [
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Keep projection count fixed",
+          "status": "observed",
+          "proof": "There were 26 projections before and after delayed replies, comparison, reopening and MCP reads. Three automated Chromium accessibility scans passed. All 26 projections finished before the service listened. The earlier process comparison used precomputed histories. Neither test established execution independence.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:52",
+            "build_tenants/main/studies/world-canvas/viewport/transport.test.mjs:10",
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:114",
+            ".ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md:191"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Limit individual replies",
+          "status": "implemented",
+          "proof": "The service caps detail at 16 buildings, groups at six, lists at five per page and JSON at 12 KiB. Search scans the small catalogue.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/viewport/README.md:56"
+          ],
+          "models": [
+            "M06",
+            "M08"
+          ],
+          "patterns": [
+            "P04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Harbour Works scheduled readers",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can an owner commit a schedule independently of delayed, concurrent and hostile readers?",
+      "lineage": "The read-only pane borrows canvas artwork and the original transitions and evaluator. Controls 1–5 exercise the live schedule. The original and 3.3.6 runs differ in timing and read count.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+        "build_tenants/main/studies/world-canvas/trial/README.md:44",
+        "build_tenants/main/studies/world-canvas/trial/README.md:70",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:47"
+      ],
+      "limits": "Six commands and seven retained positions in one local grant. Each Run is synchronous. No growing-history bound, user-specific permissions or continuous clock was established.",
+      "features": [
+        {
+          "name": "Compare original, revision and copy",
+          "status": "observed",
+          "proof": "At commands 1, 3 and 6 the 10, 15 and 5 kW supplies gave charges of $6, $9 and $3. The last run used East terminal.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:25",
+            "build_tenants/main/studies/world-canvas/trial/README.md:26",
+            "build_tenants/main/studies/world-canvas/trial/README.md:27"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P06",
+            "P08"
+          ]
+        },
+        {
+          "name": "Start without a viewer",
+          "status": "observed",
+          "proof": "Six commands produced three evaluator calls and 54 steps with zero reads. The wait-for-reader control committed nothing.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:56",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:48"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P07",
+            "P06"
+          ]
+        },
+        {
+          "name": "Vary the reader population",
+          "status": "observed",
+          "proof": "The 3.3.5 Writer report records byte-identical histories for zero, one and three readers. The 3.3.6 record shows matching digests and three evaluations each. Running on first read raised the faulty total to four calls and 72 steps. Independent recheck remains open.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:57",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:90",
+            "build_tenants/main/studies/world-canvas/trial/README.md:50",
+            "build_tenants/main/studies/world-canvas/trial/README.md:80"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P11"
+          ]
+        },
+        {
+          "name": "Coalesce stalled notifications",
+          "status": "observed",
+          "proof": "One outstanding delivery and five coalesced notices allowed all six commits. Waiting for acknowledgement stopped the control at one.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:58",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:136",
+            "build_tenants/main/studies/world-canvas/trial/owner.mjs:29"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P07"
+          ]
+        },
+        {
+          "name": "Protect retained results from readers",
+          "status": "observed",
+          "proof": "A frozen row initially stopped the probe. With copies the reader changed six replies and subsequent reads stayed intact. Sharing the last result corrupted history.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+            "build_tenants/main/studies/world-canvas/trial/README.md:59",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:152"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Replay each answer at its named position",
+          "status": "observed",
+          "proof": "Replay matched 180 original and 338 later answers at positions 0–6. Mixing in earlier status failed at position 1.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:60",
+            "build_tenants/main/studies/world-canvas/trial/README.md:44",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:166"
+          ],
+          "models": [
+            "M04",
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P09"
+          ]
+        },
+        {
+          "name": "Ignore crossed replies and pan privately",
+          "status": "observed",
+          "proof": "The ticket reports a browser test pass. The test asserts that B stays at command 3 after delayed command 2 and that panning A hides its wind site while B retains its own. Both panes share one local grant.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:89",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:102",
+            "build_tenants/main/studies/world-canvas/trial/README.md:78"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P15",
+            "P19"
+          ]
+        },
+        {
+          "name": "Close every page and reconnect",
+          "status": "observed",
+          "proof": "The browser test reported as passing advances three ticks without a page, then checks A at 6 and B at 1 with $15,897 on the copy and $15,894 on the original. B also starts at 1, so this cannot distinguish pin recovery from the default. The ticket separately describes a connected preview advancing from 3 to 6 with a second pane inspecting 3.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:104",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:113",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:83",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:116",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:117"
+          ],
+          "models": [
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P15",
+            "P14"
+          ]
+        },
+        {
+          "name": "Check narrow dark presentation",
+          "status": "observed",
+          "proof": "Desktop and 390-pixel dark layouts passed automated accessibility and horizontal fit checks.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:118"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Invalidate delayed or unauthorised reads",
+          "status": "observed",
+          "proof": "Withdrawal and restoration invalidated a pending reply. Foreign caller, command, position and budget probes failed without commits.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:21",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:29"
+          ],
+          "models": [
+            "M11",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Coarsen or refuse oversized detail",
+          "status": "observed",
+          "proof": "A 1,024-byte budget produced a six-item summary. An excessive individual record was refused.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:122",
+            "build_tenants/main/studies/world-canvas/trial/boundary.test.mjs:42"
+          ],
+          "models": [
+            "M09",
+            "M06"
+          ],
+          "patterns": [
+            "P13",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Builder grid and fault controls",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can a browser window bound actual work and payload while preserving identity under catalogue change?",
+      "lineage": "Controls 6–9 use static Builder placements and synthetic growth in the scheduled reader’s pane. They test a whole-cell grid after the earlier rectangle experiment.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:118",
+        "build_tenants/main/studies/world-canvas/trial/README.md:74",
+        "build_tenants/main/studies/world-canvas/trial/README.md:44",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:194"
+      ],
+      "limits": "Only permitted centres in up to eight by eight whole cells count. Each position needs its own index. Construction and storage grow with project size.",
+      "features": [
+        {
+          "name": "Measure reads behind identical controls",
+          "status": "observed",
+          "proof": "From 39 to 100,039 placements the window probed 16 cells and visited 13 rows. The full scan produced the same controls while visiting every row.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:61",
+            "build_tenants/main/studies/world-canvas/trial/README.md:44",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:194"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        },
+        {
+          "name": "Measure complete HTTP body",
+          "status": "observed",
+          "proof": "All four sizes returned 3,941 bytes with only revision differences. Leaking project totals changed the control body.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:62",
+            "build_tenants/main/studies/world-canvas/trial/README.md:44",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:260"
+          ],
+          "models": [
+            "M06",
+            "M08"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Summarise only visible centres",
+          "status": "observed",
+          "proof": "Two and 2,000 groups both yielded 4,009 centres in four regions, 695 bytes and zero detail rows. The faulty total reached 4,122 and then exceeded budget.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:63",
+            "build_tenants/main/studies/world-canvas/trial/README.md:74",
+            "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:280"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P13",
+            "P04"
+          ]
+        },
+        {
+          "name": "Refuse a removed address",
+          "status": "observed",
+          "proof": "Removing Types refused its saved lookup. Constitutional chain kept its name and position. The faulty lookup silently selected Change classes.",
+          "refs": [
+            "build_tenants/main/studies/world-canvas/trial/README.md:64",
+            "build_tenants/main/studies/world-canvas/trial/README.md:74"
+          ],
+          "models": [
+            "M01",
+            "M08"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Bounded reads in the authoring editor",
+      "tickets": [
+        "T-038"
+      ],
+      "question": "Can the full editor keep authoring responsive while independently reading a running project?",
+      "lineage": "T-038 records the gap after T-037. The earlier editor enumerates the whole scene and the separate read-only pane supplied the measurements. Navigation v1 explicitly excludes this integration.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:9",
+        ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:24",
+        "build_tenants/main/studies/navigation-calculus/README.md:43"
+      ],
+      "limits": "No integrated return in this ticket. Placement ownership, summary meaning and any shared read extension await decisions.",
+      "features": [
+        {
+          "name": "Edit against bounded reads",
+          "status": "proposal",
+          "proof": "Repeat place, connect, duplicate and wind edit in the integrated editor. Keep the selected step across all three views and preserve original runs.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:30"
+          ],
+          "models": [
+            "M03",
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P02",
+            "P14"
+          ]
+        },
+        {
+          "name": "Exercise independent editor panes",
+          "status": "proposal",
+          "proof": "Compare pinned and following panes to zero readers through pan, close, reconnect, keyboard and ordered text, permission change and stale delivery.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:31"
+          ],
+          "models": [
+            "M10",
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P15",
+            "P19"
+          ]
+        },
+        {
+          "name": "Repeat nine regressions in the editor",
+          "status": "proposal",
+          "proof": "Measure visited records, bytes and controls under distance and overlap. Include full scans and wrong revisions.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:32"
+          ],
+          "models": [
+            "M08",
+            "M09",
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Decide what each observer may read",
+          "status": "proposal",
+          "proof": "The architecture proposes separate effective and knowledge times, standpoint and confirmed branch position per pane. Shared scope and placement policy remain undecided.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:26",
+            "build_tenants/main/studies/world-canvas/ARCHITECTURE.md:45"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Navigation calculus 1 · seven-world reader",
+      "tickets": [
+        "T-038"
+      ],
+      "question": "Can one reader follow placements, computations and evidence across worlds and return to the exact visit?",
+      "lineage": "MV-NAV-01 has no numbered ticket here. T-038 supplies context only. The reader imports earlier examples and evaluates two Harbour apps at build time. It does not integrate bounded authoring.",
+      "evidence": [
+        ".ai-workspace/comments/codex/20261228T045609_REVIEW_one-canvas-many-worlds-navigation-calculus.md:113",
+        "build_tenants/main/studies/navigation-calculus/README.md:35",
+        "build_tenants/main/studies/navigation-calculus/evidence.json:86",
+        ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:5",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:25"
+      ],
+      "limits": "The broad claim failed independent review. Only 18 of 740 subjects carried the meter clock. Most domains are browsable records. Map advantage and per-user access remain untested.",
+      "features": [
+        {
+          "name": "Compile a reachable atlas",
+          "status": "observed",
+          "proof": "Seven worlds contained 740 subjects, 745 placements, 144 surfaces and 931 relationships. All subjects were reachable.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:87",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:102",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:103"
+          ],
+          "models": [
+            "M02",
+            "M08"
+          ],
+          "patterns": [
+            "P02",
+            "P03"
+          ]
+        },
+        {
+          "name": "Browse Multiverse construction",
+          "status": "observed",
+          "proof": "The dataset brings recovery, roadmap, sidecar, seven canvas journeys, briefs, five application histories and the reader itself together.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:242",
+            "build_tenants/main/studies/navigation-calculus/README.md:27",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:102"
+          ],
+          "models": [
+            "M12",
+            "M13"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Inspect STDO and Builder",
+          "status": "observed",
+          "proof": "Authority, capacity, build chain and earlier revisions retain historical 3.3.5 material alongside the study’s 3.3.6 basis.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:49",
+            "build_tenants/main/studies/navigation-calculus/README.md:28",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:6"
+          ],
+          "models": [
+            "M01",
+            "M13"
+          ],
+          "patterns": [
+            "P01",
+            "P03"
+          ]
+        },
+        {
+          "name": "Trace Harbour calculations",
+          "status": "observed",
+          "proof": "The two compiled traces had 18 and 11 steps. Power cost followed the external energy wire to 30 kWh and $6. Industrial park used G7 and manufacturing throughput.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:108",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:95",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:104",
+            "build_tenants/main/studies/navigation-calculus/README.md:18"
+          ],
+          "models": [
+            "M03",
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P02",
+            "P03"
+          ]
+        },
+        {
+          "name": "Follow oil and power evidence",
+          "status": "observed",
+          "proof": "The catalogue covers the application, service log, transfer cutoffs and seven Shipment 42 decisions through ledger. Review checked the cutoff and shipment example.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:185",
+            "build_tenants/main/studies/navigation-calculus/README.md:30",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:89"
+          ],
+          "models": [
+            "M13",
+            "M05"
+          ],
+          "patterns": [
+            "P03"
+          ]
+        },
+        {
+          "name": "Inspect trading cases",
+          "status": "observed",
+          "proof": "G7, staffing, stock, handover, delayed evidence, futures, liquidity and FX are examples. Review checked selected case facts. G7 had no active branch control.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:437",
+            "build_tenants/main/studies/navigation-calculus/README.md:31",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:89",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:53"
+          ],
+          "models": [
+            "M13",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Walk capital to crops",
+          "status": "observed",
+          "proof": "Nine authored stages link financing, gas, fertiliser, harvest, sale and reinvestment.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:378",
+            "build_tenants/main/studies/navigation-calculus/README.md:32"
+          ],
+          "models": [
+            "M13",
+            "M02"
+          ],
+          "patterns": [
+            "P03"
+          ]
+        },
+        {
+          "name": "Inspect cloud and compute limits",
+          "status": "observed",
+          "proof": "The synthetic platform exposes a data queue and partial Monte Carlo distribution. No terabyte job ran.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/navigation-calculus/dataset.json:343",
+            "build_tenants/main/studies/navigation-calculus/README.md:33"
+          ],
+          "models": [
+            "M13",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Follow and return by route",
+          "status": "observed",
+          "proof": "All 931 links returned to their precise origin. Two revision paths reached one ledger batch even after reopen. Up follows containment and Back restores the caller.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:85",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:105",
+            "build_tenants/main/studies/navigation-calculus/README.md:11"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Move one appearance",
+          "status": "observed",
+          "proof": "A subject-only key lost a placement. Two R7 appearances moved independently while two substation entrances retained one interior.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:87",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:106"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Switch spatial and ordered views",
+          "status": "observed",
+          "proof": "Pointer and keyboard journeys ran at 1440 and 390 pixels. Checks covered overview, meter, ordered and self views. Moving dots indicate direction only.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:123",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:124",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:128",
+            "build_tenants/main/studies/navigation-calculus/browser.mjs:118",
+            "build_tenants/main/studies/navigation-calculus/README.md:39"
+          ],
+          "models": [
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P13",
+            "P12"
+          ]
+        },
+        {
+          "name": "Seek receipt evidence",
+          "status": "observed",
+          "proof": "The receiver lacked a receipt at 12:05 and saw it by 12:07. Incomplete inbox evidence preserved the hold but left its reason unresolved. Reviewer matched Receiver.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:107",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:88",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:124",
+            "build_tenants/main/studies/navigation-calculus/navigation.test.mjs:89",
+            "build_tenants/main/studies/navigation-calculus/navigation.test.mjs:100"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compare Faster and Queued",
+          "status": "observed",
+          "proof": "Two minutes of service made $6 eligible. Four minutes of waiting removed the gain. Back twice restored the unchanged original hold.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:107",
+            "build_tenants/main/studies/navigation-calculus/navigation.test.mjs:103",
+            "build_tenants/main/studies/navigation-calculus/README.md:20"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P10",
+            "P06"
+          ]
+        },
+        {
+          "name": "Count distinct readings",
+          "status": "observed",
+          "proof": "After both receipts the region totalled 60 kWh. Repeated R7 counted once, an independent equal reading counted separately and a namesake and later revision were excluded.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:108",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:88"
+          ],
+          "models": [
+            "M02",
+            "M06"
+          ],
+          "patterns": [
+            "P04",
+            "P01"
+          ]
+        },
+        {
+          "name": "Inspect the reader",
+          "status": "observed",
+          "proof": "Inspection retained map settings without recursive rendering. Keyboard traversal from Canvas renderer returned to the originating link.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:109",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:86"
+          ],
+          "models": [
+            "M07",
+            "M09"
+          ],
+          "patterns": [
+            "P14",
+            "P03"
+          ]
+        },
+        {
+          "name": "Resume a private place",
+          "status": "observed",
+          "proof": "Browser journeys exercised resume and export. Unknown links, wrong revisions, invalid modes and deleted placements could not silently retarget. History is capped at 128 prior visits.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:110",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:123",
+            "build_tenants/main/studies/navigation-calculus/README.md:41"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Repeat the offline build",
+          "status": "observed",
+          "proof": "Consecutive builds matched and source readback agreed. Eight automated accessibility checkpoints recorded no violations.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:136",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:125"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Preserve hypothetical standing away from the case",
+          "status": "refuted",
+          "proof": "Faster yielded an unmarked $6 or Approval open on the overview and list. Resume retained the misleading badge.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:31",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:35"
+          ],
+          "models": [
+            "M06",
+            "M09"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Capture a full standpoint",
+          "status": "refuted",
+          "proof": "Three different visits produced identical self cards. Capture dropped the clock, role, branch, inbox completeness and route.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:46"
+          ],
+          "models": [
+            "M06",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Transfer meter logic to unfamiliar subjects",
+          "status": "refuted",
+          "proof": "G7 refused seek and branch. A five-subject substitute accepted clock changes but computing answers threw on regional.children and Inspect failed.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:53",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:57",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:58"
+          ],
+          "models": [
+            "M06",
+            "M12"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Follow equivalent pins across collections",
+          "status": "refuted",
+          "proof": "The history ledger batch had an unlinked Oil & power twin. Conflict checking covered only the history bundle.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:67",
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:69"
+          ],
+          "models": [
+            "M01",
+            "M02"
+          ],
+          "patterns": [
+            "P01",
+            "P03"
+          ]
+        },
+        {
+          "name": "Keep a specific appearance",
+          "status": "refuted",
+          "proof": "Keeping one appearance also marked the other. Revisit landed at West meter instead of Regional energy.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:76"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Validate imported display details",
+          "status": "partial",
+          "proof": "Structural checks passed while an invented route label and altered self snapshot were accepted in trusted private files.",
+          "refs": [
+            ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:126",
+            "build_tenants/main/studies/navigation-calculus/evidence.json:110"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P01"
+          ]
+        },
+        {
+          "name": "Arrange and reset a site",
+          "status": "observed",
+          "proof": "The browser moved STDO & Builder with an arrow key and reset the selected position. It also moved the audit appearance of R7 before inspecting the zoomed view.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus/evidence.json:123",
+            "build_tenants/main/studies/navigation-calculus/browser.mjs:56",
+            "build_tenants/main/studies/navigation-calculus/browser.mjs:61",
+            "build_tenants/main/studies/navigation-calculus/browser.mjs:94"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "Navigation calculus 2 · independent machines and recovery",
+      "tickets": [
+        "T-038"
+      ],
+      "question": "Can a shared reader preserve evidence, exact visits and common revisions across distinct machines and inspect its own recovery decisions?",
+      "lineage": "MV-NAV-02 has no numbered ticket here. T-038 is context only. Stages 1–4 repair v1, separate Harbour and G7, link pins and run local recovery. Stage 5 varies the domain in memory. The same seven worlds remain installed.",
+      "evidence": [
+        "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:3",
+        "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:17",
+        "build_tenants/main/studies/navigation-calculus-2/evidence.json:126",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-2/dataset.json:2",
+        "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:63"
+      ],
+      "limits": "Five bounded technical items closed. Offline trusted modules, fixed questions, one roll-up per surface and exact-dataset personal files limit transfer. Multiple authenticated users, independent HUD policy and acceptance remain open.",
+      "features": [
+        {
+          "name": "Extend the original graph",
+          "status": "observed",
+          "proof": "The seven worlds grew to 748 subjects, 753 placements, 145 surfaces and 1,132 relationships including eight runtime subjects and 17 runtime links. The original 931 link addresses survived.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:127",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:148",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:160"
+          ],
+          "models": [
+            "M02",
+            "M12"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Recheck inherited navigation",
+          "status": "observed",
+          "proof": "The retained suite again traced the bound Harbour input, both ledger paths and independent private placements. Host journeys repeated keyboard, pointer, resume and export.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:163",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:164",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:165",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:66"
+          ],
+          "models": [
+            "M03",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Carry standing through renderers",
+          "status": "observed",
+          "proof": "Evidence, Cost and Risk carried branch status through overview, resume and return. React checks rendered 18 overview variants, selections and a partial total.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:170",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:171",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:202"
+          ],
+          "models": [
+            "M06",
+            "M09"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Treat synthetic Original timing as observed",
+          "status": "refuted",
+          "proof": "The first v2 tests endorsed a wrong label. A retained run and missing values also inherited observed standing. M2 inherited an unrelated terminal hold.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:53",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:17"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Repair provenance and missing answers",
+          "status": "observed",
+          "proof": "The recheck distinguished simulated timing from gaps and scoped settlement to contributing subjects. Tests covered 3,888 clocked projections and R9 arriving before R7.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:175",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:176",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:63",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:17"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Capture an inspection recursively",
+          "status": "observed",
+          "proof": "The full origin, incoming link, cutoff and standpoint survived the self cycle. The lab retains up to eight captures.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:172",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:69",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:29"
+          ],
+          "models": [
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Keep separate visits to one subject",
+          "status": "observed",
+          "proof": "Kept aliases restored their own times and caller histories. Two entrances into one interior and distinct incoming links remained distinguishable.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:173",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:174",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:66"
+          ],
+          "models": [
+            "M10",
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Separate case settings",
+          "status": "observed",
+          "proof": "Harbour retained three standpoints, four times, three branches and inbox completeness. Common navigation crossed into G7 while computations and settings stayed independent.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:90",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:156",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:166",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:18"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P09"
+          ]
+        },
+        {
+          "name": "Dispatch declared controls only",
+          "status": "observed",
+          "proof": "A machine with familiar labels could navigate alone. Invalid control values, wrong intent, foreign state and unsupported cases were refused.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:157",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:158",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:89"
+          ],
+          "models": [
+            "M11",
+            "M12"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate visibility from eligibility",
+          "status": "observed",
+          "proof": "The correction became visible at 16:05 UTC. The 16:00 decision cutoff retained the 15:55 publication. Tests crossed 42 time and alternative pairs with eight subjects and five overlays.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:153",
+            "build_tenants/main/studies/navigation-calculus-2/README.md:22",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:98"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P01"
+          ]
+        },
+        {
+          "name": "Reprice a cutoff copy",
+          "status": "observed",
+          "proof": "At 16:10 the original still used USD 3.40 for USD 4,250. The later cutoff copy used USD 3.60 for USD 4,500 without carrying approval.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:154",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:90",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:11"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P10",
+            "P04"
+          ]
+        },
+        {
+          "name": "Fail amount and date separately",
+          "status": "observed",
+          "proof": "Latest only blocked the amount. Missing calendar coverage blocked only the date. A calendar B copy moved Tuesday 10 March to Monday 9 March.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:155",
+            "build_tenants/main/studies/navigation-calculus-2/README.md:22",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:90"
+          ],
+          "models": [
+            "M13",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep settlement reads passive",
+          "status": "observed",
+          "proof": "Settlement states remained invariant across views. Reading or resuming issued no action. Missing evidence stayed missing and disturbed pins failed closed.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:159",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:154"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Index shared revision content",
+          "status": "observed",
+          "proof": "The 76 records resolved to 61 pins, 14 shared. The dataset retained 151 appearances and 180 identity links without merging project copies.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:134",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:148",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:19"
+          ],
+          "models": [
+            "M01",
+            "M02"
+          ],
+          "patterns": [
+            "P01",
+            "P02"
+          ]
+        },
+        {
+          "name": "Visit a counterpart and return",
+          "status": "observed",
+          "proof": "Equal-pin records and items had their own counterparts. Ledger twins, project appearances, revision boundaries, independent Keep, resume and Back passed.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:149",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:64",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:67"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reject same-pin drift",
+          "status": "observed",
+          "proof": "Object key and presentation order could vary. Evidence order mattered. Missing items could not borrow namesakes and incomplete standing stayed local. Conflicts can leave an older page on disk.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:150",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:151",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:152",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:121"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Replay Product messages",
+          "status": "observed",
+          "proof": "Following uses and reads from Missing evidence reached the rule at trail 7 and the place at 8. Product Back returned to the rule at 7.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:177",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:178",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:179",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:150"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P08"
+          ]
+        },
+        {
+          "name": "Separate missing and conflicting revisions",
+          "status": "observed",
+          "proof": "Omission and only transfer@2 both required import. Editing transfer@1 produced conflict. Failed Follow stayed on the rule. All 12 combinations matched direct Product calls.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:180",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:183",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:186",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:190"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Build a navigable execution result",
+          "status": "observed",
+          "proof": "Each result fed a seven-item generated Model bound to dataset, library and action. A fresh Product Project reconstructed one hop. Invented hops failed.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:151",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:191",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:20"
+          ],
+          "models": [
+            "M12",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P17"
+          ]
+        },
+        {
+          "name": "Challenge the actual replay inputs",
+          "status": "observed",
+          "proof": "Changing the fixture trail, kept items and links changed computation. Stale or missing supplied inputs were refused.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:192",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:169"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reopen an inspection of an inspection",
+          "status": "observed",
+          "proof": "Nested return recovered the routed execution independently of G7 and Harbour. Lab history spans visits while Product Back acts on the replayed project.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:193",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:65",
+            "build_tenants/main/studies/navigation-calculus-2/README.md:12",
+            "build_tenants/main/studies/navigation-calculus-2/README.md:17"
+          ],
+          "models": [
+            "M07",
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Inspect implementation evidence",
+          "status": "partial",
+          "proof": "The reader rendered messages, excerpts and a navigable trace. Returned state always showed the Back excerpt even after Follow. These pointers cannot attest the executed lines.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:202",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:27"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P03"
+          ]
+        },
+        {
+          "name": "Distinguish Node and browser evidence",
+          "status": "observed",
+          "proof": "The Writer record says Node only. Final host verification passed 34 tests, React checks, offline Chromium at 1440 and 390, 24 automated accessibility checks, double builds and source readback.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:33",
+            "build_tenants/main/studies/navigation-calculus-2/evidence.json:203",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:63",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/verify5.log:70"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P17"
+          ]
+        },
+        {
+          "name": "Transfer to clinic cold-chain records",
+          "status": "partial",
+          "proof": "An in-memory clinic case with a partial fridge log, a session register and three alternatives passed 14 reducer, seven Product and 12 browser checks. Prior sight of the handoff limited independence. This case is absent from the shipped page.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:45",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:35",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:38",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:21"
+          ],
+          "models": [
+            "M12",
+            "M13"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Detect an untrue claim from a trusted module",
+          "status": "refuted",
+          "proof": "A deliberately false observed label passed through. The reader relies on the author for standing.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:190",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:84"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Surface independent cases together",
+          "status": "partial",
+          "proof": "The selected clinic still showed a Harbour roll-up. An open G7 copy left no overview indication. The added world required List on a phone.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:86",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:190"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Transfer blindly to seed lending",
+          "status": "observed",
+          "proof": "The reviewer’s separate in-memory seed case passed 13 Node checks and 24 browser steps. Following the input behind 43 of 50 sprouted returned exactly. Browser probes omitted the embedded font.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:21",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:23",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5b/REVIEW.md:63"
+          ],
+          "models": [
+            "M13",
+            "M12"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Block an incomplete seed decision",
+          "status": "observed",
+          "proof": "Day 5 showed 74% provisional and blocked Follow without changing the visit. Removing the day-7 page made the count unknown. Invalid controls and unavailable machines refused.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5b/REVIEW.md:64",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5b/REVIEW.md:68",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5b/REVIEW.md:70"
+          ],
+          "models": [
+            "M06",
+            "M13",
+            "M11"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Isolate a hypothetical retest",
+          "status": "observed",
+          "proof": "The seed decision moved from 86% Lend to 75% Hold. Back restored 86% and G7 stayed unchanged. Save and resume for this variant were checked in Node only.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5b/REVIEW.md:65",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5b/REVIEW.md:66",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:23"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P10",
+            "P14"
+          ]
+        },
+        {
+          "name": "Bound private history and portability",
+          "status": "partial",
+          "proof": "After 141 pushes, 13 visits had dropped. The trail holds 128 prior visits. Adding a case changed the dataset revision and stranded previous saves.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:88",
+            "build_tenants/main/studies/navigation-calculus-2/DELIVERY.md:188",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/RESULTS.md:29"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Ask an extra case question",
+          "status": "refuted",
+          "proof": "The clinic module supplied Authority but no control could reach it. Owner showed the catalogue owner even where the register named a different actor. Structure also bypassed the machine.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:82",
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:83"
+          ],
+          "models": [
+            "M06",
+            "M09"
+          ],
+          "patterns": [
+            "P05",
+            "P13"
+          ]
+        },
+        {
+          "name": "Refuse a different recovery project",
+          "status": "observed",
+          "proof": "The adapter returned Unexpected recovery origin for another project. Only the supplied fixture supports this path.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:85"
+          ],
+          "models": [
+            "M12",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Encode clinic evidence in Product models",
+          "status": "partial",
+          "proof": "The reviewer could express the hypothetical entry only as assumed. Closing the gap required revising the procedure as well as the register.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-2/reviews/stage5/REVIEW.md:87"
+          ],
+          "models": [
+            "M05",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        }
+      ]
+    }
+  ]
+}

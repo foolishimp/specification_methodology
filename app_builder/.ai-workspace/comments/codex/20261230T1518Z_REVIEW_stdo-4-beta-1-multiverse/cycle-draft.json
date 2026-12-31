@@ -1,0 +1,302 @@
+{
+  "format": "stdo.guided/2",
+  "payload": {
+    "assumptions": [],
+    "baseline": null,
+    "challenge": {
+      "affected": [
+        "prereq",
+        "coverage",
+        "later",
+        "combined"
+      ],
+      "conclusion": "Without the prerequisite there is no support for the later assessment.",
+      "without": "later-data"
+    },
+    "changes": [],
+    "claims": [
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [],
+        "evidence": [
+          "close"
+        ],
+        "id": "original",
+        "kind": "observed",
+        "reasoning": "Use the declared synthetic inputs and dependency path.",
+        "standing": "proposal",
+        "statement": "At 300 the prerequisite was not established.",
+        "subject": "inbox",
+        "uncertainty": "No external attestation."
+      },
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [],
+        "evidence": [
+          "other-receipt"
+        ],
+        "id": "independent",
+        "kind": "observed",
+        "reasoning": "Use the declared synthetic inputs and dependency path.",
+        "standing": "qualified",
+        "statement": "An unrelated receipt arrived at 360.",
+        "subject": "inbox",
+        "uncertainty": "No external attestation."
+      },
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [
+          "coverage"
+        ],
+        "evidence": [
+          "close"
+        ],
+        "id": "prereq",
+        "kind": "inferred",
+        "reasoning": "Use the declared synthetic inputs and dependency path.",
+        "standing": "qualified",
+        "statement": "A receipt effective at 120 was first known at 420.",
+        "subject": "inbox",
+        "uncertainty": "No external attestation."
+      },
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [
+          "prereq"
+        ],
+        "evidence": [
+          "close"
+        ],
+        "id": "coverage",
+        "kind": "inferred",
+        "reasoning": "Use the declared synthetic inputs and dependency path.",
+        "standing": "qualified",
+        "statement": "The later assessment has the prerequisite.",
+        "subject": "inbox",
+        "uncertainty": "No external attestation."
+      },
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [
+          "coverage"
+        ],
+        "evidence": [
+          "close"
+        ],
+        "id": "later",
+        "kind": "inferred",
+        "reasoning": "Use the declared synthetic inputs and dependency path.",
+        "standing": "qualified",
+        "statement": "The receipt was timely under the later assessment.",
+        "subject": "inbox",
+        "uncertainty": "No external attestation."
+      },
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [
+          "later",
+          "independent"
+        ],
+        "evidence": [
+          "close"
+        ],
+        "id": "combined",
+        "kind": "inferred",
+        "reasoning": "Use the declared synthetic inputs and dependency path.",
+        "standing": "qualified",
+        "statement": "Both the later assessment and independent receipt are supported.",
+        "subject": "inbox",
+        "uncertainty": "No external attestation."
+      }
+    ],
+    "entities": [
+      {
+        "boundary": "One simulated inbox",
+        "discrimination": "Keep decision and later reassessment distinct.",
+        "id": "inbox",
+        "kind": "entity",
+        "state": "Controlled clock",
+        "surfaces": {
+          "ambiguity": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "authority": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "boundary": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "covariance": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "evidence": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "identity": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "state": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "treatment": {
+            "detail": "Test only. No reliance on this surface.",
+            "entry": null,
+            "status": "unknown"
+          }
+        },
+        "transition": "Read only"
+      }
+    ],
+    "gaps": [
+      "Independent publication, provenance, rights and semantic validation are outstanding."
+    ],
+    "ledger": [
+      {
+        "assessment": "Stipulated for the timing control only.",
+        "assessor": "fixture-reviewer",
+        "claim": "independent",
+        "id": "entry-independent",
+        "position": 360,
+        "surfaces": [
+          "evidence"
+        ]
+      },
+      {
+        "assessment": "Stipulated for the timing control only.",
+        "assessor": "fixture-reviewer",
+        "claim": "prereq",
+        "id": "entry-prereq",
+        "position": 420,
+        "surfaces": [
+          "evidence"
+        ]
+      },
+      {
+        "assessment": "Stipulated for the timing control only.",
+        "assessor": "fixture-reviewer",
+        "claim": "coverage",
+        "id": "entry-coverage",
+        "position": 420,
+        "surfaces": [
+          "evidence"
+        ]
+      },
+      {
+        "assessment": "Stipulated for the timing control only.",
+        "assessor": "fixture-reviewer",
+        "claim": "later",
+        "id": "entry-later",
+        "position": 420,
+        "surfaces": [
+          "evidence"
+        ]
+      },
+      {
+        "assessment": "Stipulated for the timing control only.",
+        "assessor": "fixture-reviewer",
+        "claim": "combined",
+        "id": "entry-combined",
+        "position": 420,
+        "surfaces": [
+          "evidence"
+        ]
+      }
+    ],
+    "links": [],
+    "maintenance": null,
+    "observations": [
+      {
+        "asOf": 300,
+        "authority": "Synthetic receiver at a single clock.",
+        "id": "close",
+        "known": 300,
+        "observer": "fixture-reader",
+        "pointer": "/v",
+        "revision": "3c03d9413483a629d6af630ad08f84c6cb1eb7a22fa53178f11edb15269598fd",
+        "source": "close.json",
+        "subject": "inbox",
+        "value": null
+      },
+      {
+        "asOf": 360,
+        "authority": "Synthetic receiver at a single clock.",
+        "id": "other-receipt",
+        "known": 360,
+        "observer": "fixture-reader",
+        "pointer": "/v",
+        "revision": "ba333e0ec638de80e1cfde804b55e80b6423f9d7d80aea4fbffa3cf71dfc27b1",
+        "source": "other-receipt.json",
+        "subject": "inbox",
+        "value": 360
+      },
+      {
+        "asOf": 120,
+        "authority": "Synthetic receiver at a single clock.",
+        "id": "later-data",
+        "known": 420,
+        "observer": "fixture-reader",
+        "pointer": "/v",
+        "revision": "1e252ad905f37948e4a87169ef39ffa8b386ca19de1e99fbff37b592682e821c",
+        "source": "later-data.json",
+        "subject": "inbox",
+        "value": 120
+      }
+    ],
+    "peers": [],
+    "reading": "instantiated",
+    "roots": [
+      "inbox"
+    ],
+    "standing": "draft",
+    "weakest": "The synthetic clock and authority are stipulated."
+  },
+  "profile": "worldmodel",
+  "purpose": {
+    "affected": [
+      "observer"
+    ],
+    "beneficiary": "A modeller revisiting a finding",
+    "defeater": "Earlier reliance on future evidence or revoked access.",
+    "limits": [
+      "One pinned fixture. No operating-system authorisation."
+    ],
+    "outcome": "Preserve the original unknown and any independent receipt.",
+    "question": "Which conclusions survive a late prerequisite?"
+  },
+  "returns": [],
+  "scope": {
+    "author": "fixture-author",
+    "basis": "stdo://releases/v4.0.0-rc.4/",
+    "context": "timing-control",
+    "owner": "Multiverse",
+    "predecessor": null,
+    "revision": "review.1",
+    "subject": "inbox"
+  }
+}

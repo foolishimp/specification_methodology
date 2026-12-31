@@ -1,0 +1,315 @@
+{
+  "format": "stdo.guided/2",
+  "payload": {
+    "assumptions": [],
+    "baseline": null,
+    "challenge": {
+      "affected": [
+        "mapped"
+      ],
+      "conclusion": "No resolution without the link.",
+      "without": "map"
+    },
+    "changes": [],
+    "claims": [
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [],
+        "evidence": [
+          "map"
+        ],
+        "id": "mapped",
+        "kind": "observed",
+        "reasoning": "Compare the recorded projection.",
+        "standing": "proposal",
+        "statement": "Finding at the selected revision",
+        "subject": "finding",
+        "uncertainty": "No external attestation."
+      },
+      {
+        "alternative": "Wrong owner or trial.",
+        "contrary": [],
+        "decider": "fixture-reviewer",
+        "depends": [],
+        "evidence": [
+          "rows"
+        ],
+        "id": "read",
+        "kind": "observed",
+        "reasoning": "Compare the recorded projection.",
+        "standing": "proposal",
+        "statement": "Disclosed source event and relations",
+        "subject": "native-event",
+        "uncertainty": "No external attestation."
+      }
+    ],
+    "entities": [
+      {
+        "boundary": "Finding at the selected revision",
+        "discrimination": "Preserve source and owner.",
+        "id": "finding",
+        "kind": "entity",
+        "state": "Pinned fixture",
+        "surfaces": {
+          "ambiguity": {
+            "detail": "Finding at the selected revision pending ambiguity check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "authority": {
+            "detail": "Finding at the selected revision pending authority check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "boundary": {
+            "detail": "Finding at the selected revision pending boundary check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "covariance": {
+            "detail": "Finding at the selected revision pending covariance check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "evidence": {
+            "detail": "Finding at the selected revision pending evidence check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "identity": {
+            "detail": "Finding at the selected revision pending identity check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "state": {
+            "detail": "Finding at the selected revision pending state check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "treatment": {
+            "detail": "Finding at the selected revision pending treatment check.",
+            "entry": null,
+            "status": "unknown"
+          }
+        },
+        "transition": "Read only"
+      },
+      {
+        "boundary": "Disclosed source event and relations",
+        "discrimination": "Preserve source and owner.",
+        "id": "native-event",
+        "kind": "event",
+        "state": "Pinned fixture",
+        "surfaces": {
+          "ambiguity": {
+            "detail": "Disclosed source event and relations pending ambiguity check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "authority": {
+            "detail": "Disclosed source event and relations pending authority check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "boundary": {
+            "detail": "Disclosed source event and relations pending boundary check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "covariance": {
+            "detail": "Disclosed source event and relations pending covariance check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "evidence": {
+            "detail": "Disclosed source event and relations pending evidence check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "identity": {
+            "detail": "Disclosed source event and relations pending identity check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "state": {
+            "detail": "Disclosed source event and relations pending state check.",
+            "entry": null,
+            "status": "unknown"
+          },
+          "treatment": {
+            "detail": "Disclosed source event and relations pending treatment check.",
+            "entry": null,
+            "status": "unknown"
+          }
+        },
+        "transition": "Read only"
+      }
+    ],
+    "gaps": [
+      "Independent publication, provenance, rights and semantic validation are outstanding."
+    ],
+    "ledger": [],
+    "links": [
+      {
+        "grounds": "mapped",
+        "id": "evidence-link",
+        "kind": "reference",
+        "loss": "No assertion of peer authority or private route.",
+        "origin": "finding",
+        "target": "native-event"
+      }
+    ],
+    "maintenance": null,
+    "observations": [
+      {
+        "asOf": 1352,
+        "authority": "Synthetic replay only",
+        "id": "map",
+        "known": 1352,
+        "observer": "fixture-reader",
+        "pointer": "/value",
+        "revision": "e019f82cf28174f349480a89f02b2a9de581b36e95bf9860542b786a1d1d1e63",
+        "source": "link.json",
+        "subject": "finding",
+        "value": {
+          "basis": [
+            {
+              "pointer": "/0",
+              "sha256": "7eb4394648d41c3917713ab076d3f7f4f9232340457ae4aa2b80df4b27c1fdfe"
+            },
+            {
+              "pointer": "/0",
+              "sha256": "ed8aa22a601dc2313c906d28ff35ad26ebe1aef855aceded4b239d768fa57840"
+            }
+          ],
+          "source": {
+            "item": "corrected",
+            "model": "mv.record",
+            "revision": "mv.return.2"
+          },
+          "target": {
+            "branch": "main",
+            "event": "P.in",
+            "owner": "fixture-run-owner",
+            "position": 1352,
+            "role": "record",
+            "subject": "G7.trade@2",
+            "trial": "run-51/hard@1"
+          },
+          "version": "review.1"
+        }
+      },
+      {
+        "asOf": 1352,
+        "authority": "Synthetic replay only",
+        "id": "rows",
+        "known": 1352,
+        "observer": "fixture-reader",
+        "pointer": "/value",
+        "revision": "8d42d0303006162e5d8df4bd15ff17be039ed5352a3523c419e37f2a0eb9993a",
+        "source": "native.json",
+        "subject": "native-event",
+        "value": {
+          "occurrence": {
+            "branch": "main",
+            "event": "P.in",
+            "owner": "fixture-run-owner",
+            "position": 1352,
+            "role": "record",
+            "subject": "G7.trade@2",
+            "trial": "run-51/hard@1"
+          },
+          "rows": [
+            {
+              "event": "P.in",
+              "kind": "owner",
+              "producer": "D@1"
+            },
+            {
+              "event": "admit-P",
+              "kind": "owner",
+              "producer": "D@1"
+            },
+            {
+              "event": "start",
+              "kind": "owner",
+              "producer": "valuation@3"
+            },
+            {
+              "event": "seal",
+              "kind": "owner",
+              "producer": "D@1"
+            },
+            {
+              "event": "close",
+              "kind": "owner",
+              "producer": "D@1"
+            },
+            {
+              "event": "calculated",
+              "kind": "owner",
+              "producer": "valuation@3"
+            },
+            {
+              "event": "recorded",
+              "kind": "owner",
+              "producer": "entry@1"
+            },
+            {
+              "event": "desk",
+              "kind": "owner",
+              "producer": "valuation@3"
+            },
+            {
+              "event": "R.in",
+              "kind": "owner",
+              "producer": "D@1"
+            },
+            {
+              "event": "start",
+              "kind": "part",
+              "producer": "valuation@3"
+            },
+            {
+              "event": "start",
+              "kind": "producer",
+              "producer": "R@3"
+            }
+          ]
+        }
+      }
+    ],
+    "peers": [],
+    "reading": "instantiated",
+    "roots": [
+      "finding"
+    ],
+    "standing": "draft",
+    "weakest": "The link is assigned in a test fixture only."
+  },
+  "profile": "worldmodel",
+  "purpose": {
+    "affected": [
+      "observer"
+    ],
+    "beneficiary": "A modeller revisiting a finding",
+    "defeater": "A substituted trial or a private trail appears in the answer.",
+    "limits": [
+      "One pinned fixture. No operating-system authorisation."
+    ],
+    "outcome": "Identify the cited observation or return an explicit gap.",
+    "question": "Which occurrence is cited?"
+  },
+  "returns": [],
+  "scope": {
+    "author": "fixture-author",
+    "basis": "stdo://releases/v4.0.0-rc.4/",
+    "context": "receiving-review",
+    "owner": "Multiverse",
+    "predecessor": null,
+    "revision": "review.1",
+    "subject": "finding"
+  }
+}

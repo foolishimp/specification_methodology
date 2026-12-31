@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: A matching prefix stops at the shorter end until the next visit is made
+ok 1 - A matching prefix stops at the shorter end until the next visit is made
+  ---
+  duration_ms: 602.151666
+  type: 'test'
+  ...
+# Subtest: An unavailable destination blocks comparison and no bundled title or difference leaks into a note
+ok 2 - An unavailable destination blocks comparison and no bundled title or difference leaks into a note
+  ---
+  duration_ms: 238.017292
+  type: 'test'
+  ...
+# Subtest: First different visit and pinned feedback at 1280px
+ok 3 - First different visit and pinned feedback at 1280px
+  ---
+  duration_ms: 507.464333
+  type: 'test'
+  ...
+# Subtest: First different visit and pinned feedback at 320px
+ok 4 - First different visit and pinned feedback at 320px
+  ---
+  duration_ms: 498.418166
+  type: 'test'
+  ...
+# Subtest: Opening a note pauses playback. Close restores focus without resuming or replacing the draft
+ok 5 - Opening a note pauses playback. Close restores focus without resuming or replacing the draft
+  ---
+  duration_ms: 251.655208
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2337.041292

@@ -20,6 +20,8 @@ The [Product owner](PRODUCT.md#reference-frame-authority) selects the governing 
 
 ## Project configuration
 
+For authoring, implementation and review, apply the [STDO 4.0 working contract](requirements/STDO_4.md) and [check its source pins](requirements/STDO_4.md#check-the-baseline) before relying on it. Record the applicable inputs, results and gaps with the work. The installed Method and existing grants still govern execution.
+
 The main tenant holds the [working design](../build_tenants/main/design/DESIGN.md), [code](../build_tenants/main/code/README.md) and [tests](../build_tenants/main/tests/README.md). These are candidates for the declared checks. The [coverage map](../build_tenants/main/design/COVERAGE.md) identifies open obligations. The existing evaluation and decision steps still govern their use.
 
 For authorised, bounded research, follow the [PoC sprint guide](../contracts/POC.md). The [Product Definition](../stdo_app_builder.json) locates the sprint records. SPEC_METHOD, Sprint execution boundary and TICKETS, Sprint rules govern the batch. Apply UX, UX sprint compliance escrow to UI work. A disposable variant cannot change the adopted design or supply a delivery decision.

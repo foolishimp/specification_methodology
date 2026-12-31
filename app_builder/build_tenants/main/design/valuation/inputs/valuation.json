@@ -1,0 +1,12 @@
+{
+  "owner": "valuation office",
+  "revision": "valuation-6",
+  "clock": "desk ticks",
+  "currency": "AUD cents",
+  "settlement": {"id":"desk-close","effective":1930,"received":1931,"tick":2010},
+  "rule": {"id":"review-limit","effective":2000,"received":2010,"limit":650000},
+  "valuations": [
+    {"id":"desk-1","quote":"FX-01","branch":"main","effective":2000,"received":2007,"cents":637500},
+    {"id":"desk-2","quote":"FX-02","branch":"later-review","effective":2020,"received":2029,"cents":675000}
+  ]
+}

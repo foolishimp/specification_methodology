@@ -1,0 +1,948 @@
+{
+  "format": "T-039/assembly/1",
+  "start": "2026-12-28T20:05:09.315Z",
+  "inputs": {
+    "proof": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/05-intake/proof",
+    "out": "/private/tmp/mv-mission.X4qYIFhW/finalPair",
+    "receipt": "60e03fc154e7d2a78ec8c2f5b39ada8a67c2c80449101f2c7f43fbe24d84eaf4",
+    "review": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218"
+  },
+  "runs": [
+    {
+      "ordinal": 1,
+      "revision": "1",
+      "start": "2026-12-28T20:05:10.061Z",
+      "before": "490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88",
+      "trace": {
+        "manifest": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+        "packet": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "review": "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503",
+        "source": {
+          "model": "project-keys",
+          "revision": "1",
+          "item": "bindings"
+        },
+        "citedBy": [
+          "inspect"
+        ],
+        "detail": "430200aa8161f5cc1b975243296410938a31ad1fbef5bf079e4b25429ce64118",
+        "bindings": []
+      },
+      "changes": [],
+      "distAbsent": true,
+      "output": {
+        "build": "ed2828d2afb4",
+        "manifest": "dc80ed0cf7c789c27c72a11319e8dc391cc8bc1b9d1369bcf29dc887d49787ab",
+        "page": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+        "pages": {
+          "embed.html": "ac9bf606d73b987090e15bb7f4b3e7dcd2ef18706cd9ad017ed93e676b3b2ca8",
+          "index.html": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+          "play.html": "e6af70128a18c66ca0150bf47148efb1dfcd534dfc5e11d1b6730196fa6d87e6",
+          "review.html": "e95e5e8e83cf4143f6c6906098f3ece53708b9955748bcaee919512aae35de30",
+          "sidecar.html": "3a446c31e5ad3e082bca562d6e31776356530ed2130f38d3133e3499c3447cb0"
+        },
+        "source": "490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88",
+        "delta": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "end": "2026-12-28T20:05:17.418Z"
+    },
+    {
+      "ordinal": 2,
+      "revision": "2",
+      "start": "2026-12-28T20:05:17.418Z",
+      "before": "490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88",
+      "trace": {
+        "manifest": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+        "packet": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "review": "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503",
+        "source": {
+          "model": "project-keys",
+          "revision": "2",
+          "item": "bindings"
+        },
+        "citedBy": [
+          "inspect"
+        ],
+        "detail": "71fc4c98e3a32cb871b1515e970c63c6730c16e47236dea4348e5a33acb496b8",
+        "bindings": [
+          {
+            "key": "ArrowLeft",
+            "alt": true,
+            "shift": true,
+            "ctrl": false,
+            "meta": false,
+            "message": {
+              "type": "navigate",
+              "msg": {
+                "type": "back"
+              }
+            }
+          }
+        ]
+      },
+      "changes": [
+        {
+          "file": "code/projects/keys.ts",
+          "before": null,
+          "after": "4f30845b7f5ea5edf1f0dee4c248328aa87e90c9dfb3997921018280606f375b"
+        },
+        {
+          "file": "code/projects/Projects.tsx",
+          "before": "01705301dcc4c040722d3dd0174cd1bea54a04ff11abd6c973e67596dcbc7988",
+          "after": "1e6e33394096a2ee2d1a054b458407e57f0a0ee1d621961483fa0452f5d4c60f"
+        },
+        {
+          "file": "code/projects/projects.css",
+          "before": "84706cbbc4c8db5ddfbd869be7b07ac301b08d9fbdf0a1b881ee3ae339e136b3",
+          "after": "8d579c102d7521d9bab49490536ea96b3abd32d0772d07c4af4a9fed47a8409d"
+        }
+      ],
+      "distAbsent": true,
+      "output": {
+        "build": "e5845170a37c",
+        "manifest": "ec608b9829fbf2ded234a125aff1dd11588f3171069245264ae6152327ffd1cd",
+        "page": "d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa",
+        "pages": {
+          "embed.html": "8d2b10b952e541bb8f930879ca2340b95e9c330f09c58e2188537f7221116dc8",
+          "index.html": "d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa",
+          "play.html": "e6af70128a18c66ca0150bf47148efb1dfcd534dfc5e11d1b6730196fa6d87e6",
+          "review.html": "4f83599642aaa4b316a67507f68ac15e1c419fae163caee9a1586202e1cc5e00",
+          "sidecar.html": "b282bd3c557fcc4e01af8cd7202fb8948ed49104d721ccc3592037710234f195"
+        },
+        "source": "0ed6c4a468e3735b1cd774a37a8a4186a35b5e39da9512cc1f1a5f86c3a48997",
+        "delta": "b400e0442ecb3569710d419ada244d5389743aff8864a804e5b5aaaea1d5c3f8"
+      },
+      "end": "2026-12-28T20:05:24.803Z"
+    },
+    {
+      "ordinal": 3,
+      "revision": "2",
+      "start": "2026-12-28T20:05:24.803Z",
+      "before": "490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88",
+      "trace": {
+        "manifest": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+        "packet": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "review": "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503",
+        "source": {
+          "model": "project-keys",
+          "revision": "2",
+          "item": "bindings"
+        },
+        "citedBy": [
+          "inspect"
+        ],
+        "detail": "71fc4c98e3a32cb871b1515e970c63c6730c16e47236dea4348e5a33acb496b8",
+        "bindings": [
+          {
+            "key": "ArrowLeft",
+            "alt": true,
+            "shift": true,
+            "ctrl": false,
+            "meta": false,
+            "message": {
+              "type": "navigate",
+              "msg": {
+                "type": "back"
+              }
+            }
+          }
+        ]
+      },
+      "changes": [
+        {
+          "file": "code/projects/keys.ts",
+          "before": null,
+          "after": "4f30845b7f5ea5edf1f0dee4c248328aa87e90c9dfb3997921018280606f375b"
+        },
+        {
+          "file": "code/projects/Projects.tsx",
+          "before": "01705301dcc4c040722d3dd0174cd1bea54a04ff11abd6c973e67596dcbc7988",
+          "after": "1e6e33394096a2ee2d1a054b458407e57f0a0ee1d621961483fa0452f5d4c60f"
+        },
+        {
+          "file": "code/projects/projects.css",
+          "before": "84706cbbc4c8db5ddfbd869be7b07ac301b08d9fbdf0a1b881ee3ae339e136b3",
+          "after": "8d579c102d7521d9bab49490536ea96b3abd32d0772d07c4af4a9fed47a8409d"
+        }
+      ],
+      "distAbsent": true,
+      "output": {
+        "build": "e5845170a37c",
+        "manifest": "ec608b9829fbf2ded234a125aff1dd11588f3171069245264ae6152327ffd1cd",
+        "page": "d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa",
+        "pages": {
+          "embed.html": "8d2b10b952e541bb8f930879ca2340b95e9c330f09c58e2188537f7221116dc8",
+          "index.html": "d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa",
+          "play.html": "e6af70128a18c66ca0150bf47148efb1dfcd534dfc5e11d1b6730196fa6d87e6",
+          "review.html": "4f83599642aaa4b316a67507f68ac15e1c419fae163caee9a1586202e1cc5e00",
+          "sidecar.html": "b282bd3c557fcc4e01af8cd7202fb8948ed49104d721ccc3592037710234f195"
+        },
+        "source": "0ed6c4a468e3735b1cd774a37a8a4186a35b5e39da9512cc1f1a5f86c3a48997",
+        "delta": "b400e0442ecb3569710d419ada244d5389743aff8864a804e5b5aaaea1d5c3f8"
+      },
+      "end": "2026-12-28T20:05:32.073Z"
+    },
+    {
+      "ordinal": 4,
+      "revision": "1",
+      "start": "2026-12-28T20:05:32.073Z",
+      "before": "490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88",
+      "trace": {
+        "manifest": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+        "packet": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "review": "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503",
+        "source": {
+          "model": "project-keys",
+          "revision": "1",
+          "item": "bindings"
+        },
+        "citedBy": [
+          "inspect"
+        ],
+        "detail": "430200aa8161f5cc1b975243296410938a31ad1fbef5bf079e4b25429ce64118",
+        "bindings": []
+      },
+      "changes": [],
+      "distAbsent": true,
+      "output": {
+        "build": "ed2828d2afb4",
+        "manifest": "dc80ed0cf7c789c27c72a11319e8dc391cc8bc1b9d1369bcf29dc887d49787ab",
+        "page": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+        "pages": {
+          "embed.html": "ac9bf606d73b987090e15bb7f4b3e7dcd2ef18706cd9ad017ed93e676b3b2ca8",
+          "index.html": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+          "play.html": "e6af70128a18c66ca0150bf47148efb1dfcd534dfc5e11d1b6730196fa6d87e6",
+          "review.html": "e95e5e8e83cf4143f6c6906098f3ece53708b9955748bcaee919512aae35de30",
+          "sidecar.html": "3a446c31e5ad3e082bca562d6e31776356530ed2130f38d3133e3499c3447cb0"
+        },
+        "source": "490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88",
+        "delta": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "end": "2026-12-28T20:05:39.218Z"
+    }
+  ],
+  "commands": [
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "code/executive/builder.mjs",
+        "preview",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json"
+      ],
+      "ms": 124,
+      "exit": 0,
+      "stdout": "c8b78e814d280bfc483a53472be466e83b9de6f81d8213333b50bdb19f2a803b"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-intake/verify.mjs",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "380ec7c5721349e1be9d8917ad52d5482a4d0ef8e8d319e75713f49b72437f20",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/05-intake/proof",
+        "60e03fc154e7d2a78ec8c2f5b39ada8a67c2c80449101f2c7f43fbe24d84eaf4"
+      ],
+      "ms": 107,
+      "exit": 0,
+      "stdout": "0d4c42ea6bdfe6c5aa4d0fc9e20f2531e9187838c7562d9e8bb9884904522b19"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/npm",
+        "--version"
+      ],
+      "ms": 69,
+      "exit": 0,
+      "stdout": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+      "output": "11.5.1\n"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/bin/python3.13",
+        "--version"
+      ],
+      "ms": 9,
+      "exit": 0,
+      "stdout": "01623849c8d1730b6d859e0d292d5459342aeee8145d1eeb2813bd6cd516419a",
+      "output": "Python 3.13.7\n"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/bin/python3.13",
+        "-IB",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/01-baseline/baseline.py",
+        "restore",
+        "/private/tmp/mv-assembly-JTY3b8/restore-1"
+      ],
+      "ms": 571,
+      "exit": 0,
+      "stdout": "91e445a5e032de48c86fb1de20261b19b5e3d5f9022e7d0ab469740b02b9c517",
+      "output": "Verified 1376 files 78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241 /private/tmp/mv-assembly-JTY3b8/restore-1\n"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-recipe/apply.mjs",
+        "--main",
+        "/private/tmp/mv-assembly-JTY3b8/restore-1/app_builder/build_tenants/main",
+        "--review",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expected",
+        "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "--revision",
+        "1"
+      ],
+      "ms": 161,
+      "exit": 0,
+      "stdout": "e2133dbf0c776d475d8fa09cad3a475e8e2bc31fec0ddd76232413916fcbc114"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-1/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/npm",
+        "run",
+        "build"
+      ],
+      "ms": 3308,
+      "exit": 0,
+      "stdout": "067ccedb61bd656354bc5ca0648f4f35abc210acc06ea2e8ba4a2491b8d7fb63",
+      "output": "\n> build\n> tsc && node code/preview.mjs\n\nBuilt offline application in dist/index.html and simulation in dist/play.html\n"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-1/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "code/executive/proxy.mjs",
+        "pack",
+        "--out",
+        "/private/tmp/mv-mission.X4qYIFhW/finalPair/seed"
+      ],
+      "ms": 200,
+      "exit": 0,
+      "stdout": "432c06019aa3ea32fc51a0f12726e221b2f39356aaa1a2e4061735ae5f2dc928"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/seed",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 80,
+      "exit": 0,
+      "stdout": "d1b5557a9be14ee21475cce2e5a571251eb7e79e300a1cf3ac4ccf050f612323"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/seed",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 76,
+      "exit": 0,
+      "stdout": "6fdcdd1658ee240d3092fc1c99f7c25850d118f125f50ec2d21cb1ae9180ed94"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/seed",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 79,
+      "exit": 0,
+      "stdout": "7b9c9553b6f988f02a8b484133516f995993fced71ced27318da98cce56ee2dc"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/seed",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 79,
+      "exit": 0,
+      "stdout": "9f786b35196b20856aa845e144826107095228a87cbe67359d26a742681705a8"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/bin/python3.13",
+        "-IB",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/01-baseline/baseline.py",
+        "restore",
+        "/private/tmp/mv-assembly-JTY3b8/restore-2"
+      ],
+      "ms": 582,
+      "exit": 0,
+      "stdout": "0e5f831f587034773051d3ac957a77583ef12a21e2122ea7d1d40bc39c8076a2",
+      "output": "Verified 1376 files 78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241 /private/tmp/mv-assembly-JTY3b8/restore-2\n"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-recipe/apply.mjs",
+        "--main",
+        "/private/tmp/mv-assembly-JTY3b8/restore-2/app_builder/build_tenants/main",
+        "--review",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expected",
+        "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "--revision",
+        "2"
+      ],
+      "ms": 156,
+      "exit": 0,
+      "stdout": "de988406e476bb3be8c0bf2048ba96bb8168114cf85acd20d961b86c1a5e47da"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-2/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/npm",
+        "run",
+        "build"
+      ],
+      "ms": 3300,
+      "exit": 0,
+      "stdout": "067ccedb61bd656354bc5ca0648f4f35abc210acc06ea2e8ba4a2491b8d7fb63",
+      "output": "\n> build\n> tsc && node code/preview.mjs\n\nBuilt offline application in dist/index.html and simulation in dist/play.html\n"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-2/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "code/executive/proxy.mjs",
+        "pack",
+        "--out",
+        "/private/tmp/mv-mission.X4qYIFhW/finalPair/successor"
+      ],
+      "ms": 199,
+      "exit": 0,
+      "stdout": "d66eecebd0620fcc6f19500d3f31a17cfa252390937393d415d469a563239cc8"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/successor",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 78,
+      "exit": 0,
+      "stdout": "d1b5557a9be14ee21475cce2e5a571251eb7e79e300a1cf3ac4ccf050f612323"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/successor",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 79,
+      "exit": 0,
+      "stdout": "6fdcdd1658ee240d3092fc1c99f7c25850d118f125f50ec2d21cb1ae9180ed94"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/successor",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 80,
+      "exit": 0,
+      "stdout": "7b9c9553b6f988f02a8b484133516f995993fced71ced27318da98cce56ee2dc"
+    },
+    {
+      "cwd": "/private/tmp/mv-mission.X4qYIFhW/finalPair/successor",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 78,
+      "exit": 0,
+      "stdout": "9f786b35196b20856aa845e144826107095228a87cbe67359d26a742681705a8"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/bin/python3.13",
+        "-IB",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/01-baseline/baseline.py",
+        "restore",
+        "/private/tmp/mv-assembly-JTY3b8/restore-3"
+      ],
+      "ms": 604,
+      "exit": 0,
+      "stdout": "b3c4b410a921192dc3401666830676050964b93433deffb77326f6d3fe2175d2",
+      "output": "Verified 1376 files 78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241 /private/tmp/mv-assembly-JTY3b8/restore-3\n"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-recipe/apply.mjs",
+        "--main",
+        "/private/tmp/mv-assembly-JTY3b8/restore-3/app_builder/build_tenants/main",
+        "--review",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expected",
+        "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "--revision",
+        "2"
+      ],
+      "ms": 157,
+      "exit": 0,
+      "stdout": "de988406e476bb3be8c0bf2048ba96bb8168114cf85acd20d961b86c1a5e47da"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-3/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/npm",
+        "run",
+        "build"
+      ],
+      "ms": 3221,
+      "exit": 0,
+      "stdout": "067ccedb61bd656354bc5ca0648f4f35abc210acc06ea2e8ba4a2491b8d7fb63",
+      "output": "\n> build\n> tsc && node code/preview.mjs\n\nBuilt offline application in dist/index.html and simulation in dist/play.html\n"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-3/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "code/executive/proxy.mjs",
+        "pack",
+        "--out",
+        "/private/tmp/mv-assembly-JTY3b8/kit-3"
+      ],
+      "ms": 198,
+      "exit": 0,
+      "stdout": "ae58be2b5a02115115d88c2f8445b794bc2ae87fd7d809cdf3944bd51d66825b"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-3",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 78,
+      "exit": 0,
+      "stdout": "d1b5557a9be14ee21475cce2e5a571251eb7e79e300a1cf3ac4ccf050f612323"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-3",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 77,
+      "exit": 0,
+      "stdout": "6fdcdd1658ee240d3092fc1c99f7c25850d118f125f50ec2d21cb1ae9180ed94"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-3",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 79,
+      "exit": 0,
+      "stdout": "7b9c9553b6f988f02a8b484133516f995993fced71ced27318da98cce56ee2dc"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-3",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 78,
+      "exit": 0,
+      "stdout": "9f786b35196b20856aa845e144826107095228a87cbe67359d26a742681705a8"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/bin/python3.13",
+        "-IB",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/01-baseline/baseline.py",
+        "restore",
+        "/private/tmp/mv-assembly-JTY3b8/restore-4"
+      ],
+      "ms": 572,
+      "exit": 0,
+      "stdout": "ee2efce6d3453ba641686caf07a97125c125bfba1c47ae2b1e9cd3889847db73",
+      "output": "Verified 1376 files 78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241 /private/tmp/mv-assembly-JTY3b8/restore-4\n"
+    },
+    {
+      "cwd": "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-assembly",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04s-recipe/apply.mjs",
+        "--main",
+        "/private/tmp/mv-assembly-JTY3b8/restore-4/app_builder/build_tenants/main",
+        "--review",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expected",
+        "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+        "--revision",
+        "1"
+      ],
+      "ms": 157,
+      "exit": 0,
+      "stdout": "e2133dbf0c776d475d8fa09cad3a475e8e2bc31fec0ddd76232413916fcbc114"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-4/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/npm",
+        "run",
+        "build"
+      ],
+      "ms": 3255,
+      "exit": 0,
+      "stdout": "067ccedb61bd656354bc5ca0648f4f35abc210acc06ea2e8ba4a2491b8d7fb63",
+      "output": "\n> build\n> tsc && node code/preview.mjs\n\nBuilt offline application in dist/index.html and simulation in dist/play.html\n"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/restore-4/app_builder/build_tenants/main",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "code/executive/proxy.mjs",
+        "pack",
+        "--out",
+        "/private/tmp/mv-assembly-JTY3b8/kit-4"
+      ],
+      "ms": 193,
+      "exit": 0,
+      "stdout": "5b098b3a3e8938faaa3235652483350f0f40e02cdf4ed1346d829067847736ad"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-4",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 81,
+      "exit": 0,
+      "stdout": "d1b5557a9be14ee21475cce2e5a571251eb7e79e300a1cf3ac4ccf050f612323"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-4",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--packet",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/packet/review.json",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 79,
+      "exit": 0,
+      "stdout": "6fdcdd1658ee240d3092fc1c99f7c25850d118f125f50ec2d21cb1ae9180ed94"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-4",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "verify",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 78,
+      "exit": 0,
+      "stdout": "7b9c9553b6f988f02a8b484133516f995993fced71ced27318da98cce56ee2dc"
+    },
+    {
+      "cwd": "/private/tmp/mv-assembly-JTY3b8/kit-4",
+      "argv": [
+        "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "proxy.mjs",
+        "resume",
+        "--project",
+        "/Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04-spec/project.json",
+        "--expect-project",
+        "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+        "--app",
+        "projects-back-study",
+        "--expect",
+        "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503"
+      ],
+      "ms": 78,
+      "exit": 0,
+      "stdout": "9f786b35196b20856aa845e144826107095228a87cbe67359d26a742681705a8"
+    }
+  ],
+  "scope": "Local comparison only. Historical evidence cannot authorise work.",
+  "before": {
+    "inputs": {
+      "../04s-recipe/apply.mjs": "50ecd3d241cc535f72b7b62175718ba230f25420bd62ffdc0ebba9a47d8d7886",
+      "../04s-recipe/compile.mjs": "680e284acaaa5a8aee766251472fbf3be26e830345e0abd25b1fdf68cca19055",
+      "../04s-recipe/mapping.mjs": "42931d58511ab89ae3857ba04aaaa178964685cffe75a2ed6fed2ac41fa911ba",
+      "../04s-recipe/keys.ts.in": "c1a53388c17603b6f26dfba56cdf8deed25ed53c20301e7d9ea8032c2355a47e",
+      "../04-intake/verify.mjs": "eee1b63e5f87df35f04375b102ed5da190b968630e53424b5bad7d80cf18888b",
+      "../04-intake/synthetic.mjs": "f1e0868fea94e45d687b6e838292f830d177271ce90d6c22fb5d6897c54ab8f0",
+      "../04-intake/intake.py": "091328192a4e9ef6a31a7e1b16d9f82baf0e0df45b64501e79ba25c1a05763f0",
+      "../02-model/models.json": "fd279feb994e2ca81f3c71565d31bd3c848666fa80939a7cd071a89ee928ce2a",
+      "../03-evidence/current.json": "488a1ecdf7f751027c9c3eb135bbf23327eab8e0dabcaeedd2c5811dc371f1de"
+    },
+    "assembly": {
+      "build.mjs": "91933600d40e5d69ab87a42dd6fd9288bc6c71387e04cad6dc6f5c842b9f4bee",
+      "files.mjs": "4546832d215e699d7145ddc85b85f49126bf4b202bb66b03b114acadf40501f2",
+      "fixed.sha256": "7b2b2f3bb1ef32f7f7d63c9c06763973ed2d2573fbc3fef2f4a70ed75e18350e"
+    },
+    "baseline": {
+      "baseline.py": "ba2af29bccb81027245433c9aa7432f19a9dd95fafbcf9d3a067ab1c29a8ee4e",
+      "manifest.json": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+      "BASELINE.tar.gz": "78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241"
+    },
+    "code": "2c354023d786673d733ab6e77b9fedd241cd4d677f390e24d3ab19be15c1dc41",
+    "deps": {
+      "lock": "ccfc2e0d0fcd2bae1ff708a78400206b2a7e71f71073c4b25ebaa95fd586cf92",
+      "installed": 117,
+      "entries": 8297,
+      "digest": "784176d49b1f3ea1d3ab02e4156b1f0d8887598b38d4f52b1b2cd36fce140ef0"
+    },
+    "app": {
+      "APP_SPECIFICATION.md": "e49c64a9eddf0d57dcb7b6d70c7ebcafe3de09c9a794cf05b57e3c11d9571dfc",
+      "project.json": "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+      "packet/history.json": "20e7162f0ccfb4efc4299a1c61c05803a8c62fe2a0e69b0f19fa2209cab511fd",
+      "packet/review.json": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+      "packet/proposal.txt": "380ec7c5721349e1be9d8917ad52d5482a4d0ef8e8d319e75713f49b72437f20",
+      "packet/proposal.sha256": "e16a0e51e308158028a358b23db03018e507f44914185b4a74274c96656d07e9"
+    },
+    "proof": {
+      "preview.json": "c8b78e814d280bfc483a53472be466e83b9de6f81d8213333b50bdb19f2a803b",
+      "receipt.json": "60e03fc154e7d2a78ec8c2f5b39ada8a67c2c80449101f2c7f43fbe24d84eaf4",
+      "ticket.md": "380ec7c5721349e1be9d8917ad52d5482a4d0ef8e8d319e75713f49b72437f20",
+      "ticket.sha256": "14bbe3ee552da1ab82dd04b72595aafe00945b0e70015644f12ed6b2f03a8055"
+    },
+    "tools": {
+      "node": {
+        "file": "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "digest": "fe1c0128a4c0163b034ec06b8b290494830ccb49922b5ce9ca4edf497a083e5f"
+      },
+      "npm": {
+        "file": "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "digest": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      },
+      "python": {
+        "file": "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+        "digest": "a708f6e9f4803b806b29146c4e0feecfd9bf2d9eb60f3e15b850cd7cb56f200b"
+      }
+    }
+  },
+  "subject": {
+    "id": "38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503",
+    "proposal": "380ec7c5721349e1be9d8917ad52d5482a4d0ef8e8d319e75713f49b72437f20",
+    "ticket": "261229-062351-066f-proposal-projects-back-from",
+    "reply": "acknowledged",
+    "observed": 1798487633,
+    "pair": [
+      {
+        "ref": {
+          "model": "project-keys",
+          "revision": "1",
+          "item": "bindings"
+        },
+        "citedBy": [
+          "inspect"
+        ],
+        "detail": "{\"format\":\"multiverse.keys/1\",\"bindings\":[]}",
+        "bindings": []
+      },
+      {
+        "ref": {
+          "model": "project-keys",
+          "revision": "2",
+          "item": "bindings"
+        },
+        "citedBy": [
+          "inspect"
+        ],
+        "detail": "{\"format\":\"multiverse.keys/1\",\"bindings\":[{\"key\":\"ArrowLeft\",\"alt\":true,\"shift\":true,\"ctrl\":false,\"meta\":false,\"message\":{\"type\":\"navigate\",\"msg\":{\"type\":\"back\"}}}]}",
+        "bindings": [
+          {
+            "key": "ArrowLeft",
+            "alt": true,
+            "shift": true,
+            "ctrl": false,
+            "meta": false,
+            "message": {
+              "type": "navigate",
+              "msg": {
+                "type": "back"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "versions": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.7.0",
+    "npm": "11.5.1",
+    "python": "Python 3.13.7"
+  },
+  "candidate": "/private/tmp/mv-mission.X4qYIFhW/finalPair/candidate/app_builder/build_tenants/main",
+  "after": {
+    "inputs": {
+      "../04s-recipe/apply.mjs": "50ecd3d241cc535f72b7b62175718ba230f25420bd62ffdc0ebba9a47d8d7886",
+      "../04s-recipe/compile.mjs": "680e284acaaa5a8aee766251472fbf3be26e830345e0abd25b1fdf68cca19055",
+      "../04s-recipe/mapping.mjs": "42931d58511ab89ae3857ba04aaaa178964685cffe75a2ed6fed2ac41fa911ba",
+      "../04s-recipe/keys.ts.in": "c1a53388c17603b6f26dfba56cdf8deed25ed53c20301e7d9ea8032c2355a47e",
+      "../04-intake/verify.mjs": "eee1b63e5f87df35f04375b102ed5da190b968630e53424b5bad7d80cf18888b",
+      "../04-intake/synthetic.mjs": "f1e0868fea94e45d687b6e838292f830d177271ce90d6c22fb5d6897c54ab8f0",
+      "../04-intake/intake.py": "091328192a4e9ef6a31a7e1b16d9f82baf0e0df45b64501e79ba25c1a05763f0",
+      "../02-model/models.json": "fd279feb994e2ca81f3c71565d31bd3c848666fa80939a7cd071a89ee928ce2a",
+      "../03-evidence/current.json": "488a1ecdf7f751027c9c3eb135bbf23327eab8e0dabcaeedd2c5811dc371f1de"
+    },
+    "assembly": {
+      "build.mjs": "91933600d40e5d69ab87a42dd6fd9288bc6c71387e04cad6dc6f5c842b9f4bee",
+      "files.mjs": "4546832d215e699d7145ddc85b85f49126bf4b202bb66b03b114acadf40501f2",
+      "fixed.sha256": "7b2b2f3bb1ef32f7f7d63c9c06763973ed2d2573fbc3fef2f4a70ed75e18350e"
+    },
+    "baseline": {
+      "baseline.py": "ba2af29bccb81027245433c9aa7432f19a9dd95fafbcf9d3a067ab1c29a8ee4e",
+      "manifest.json": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+      "BASELINE.tar.gz": "78b86c2baf8506acca287ee1cd7c3a8041f335dc595d01812f3ac106f9a28241"
+    },
+    "code": "2c354023d786673d733ab6e77b9fedd241cd4d677f390e24d3ab19be15c1dc41",
+    "deps": {
+      "lock": "ccfc2e0d0fcd2bae1ff708a78400206b2a7e71f71073c4b25ebaa95fd586cf92",
+      "installed": 117,
+      "entries": 8297,
+      "digest": "784176d49b1f3ea1d3ab02e4156b1f0d8887598b38d4f52b1b2cd36fce140ef0"
+    },
+    "app": {
+      "APP_SPECIFICATION.md": "e49c64a9eddf0d57dcb7b6d70c7ebcafe3de09c9a794cf05b57e3c11d9571dfc",
+      "project.json": "1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4",
+      "packet/history.json": "20e7162f0ccfb4efc4299a1c61c05803a8c62fe2a0e69b0f19fa2209cab511fd",
+      "packet/review.json": "2e116fe954e271ce2e24d0c5265eb9a265dc3840b6072f436986036470f49218",
+      "packet/proposal.txt": "380ec7c5721349e1be9d8917ad52d5482a4d0ef8e8d319e75713f49b72437f20",
+      "packet/proposal.sha256": "e16a0e51e308158028a358b23db03018e507f44914185b4a74274c96656d07e9"
+    },
+    "proof": {
+      "preview.json": "c8b78e814d280bfc483a53472be466e83b9de6f81d8213333b50bdb19f2a803b",
+      "receipt.json": "60e03fc154e7d2a78ec8c2f5b39ada8a67c2c80449101f2c7f43fbe24d84eaf4",
+      "ticket.md": "380ec7c5721349e1be9d8917ad52d5482a4d0ef8e8d319e75713f49b72437f20",
+      "ticket.sha256": "14bbe3ee552da1ab82dd04b72595aafe00945b0e70015644f12ed6b2f03a8055"
+    },
+    "tools": {
+      "node": {
+        "file": "/opt/homebrew/Cellar/node/24.7.0/bin/node",
+        "digest": "fe1c0128a4c0163b034ec06b8b290494830ccb49922b5ce9ca4edf497a083e5f"
+      },
+      "npm": {
+        "file": "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "digest": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      },
+      "python": {
+        "file": "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+        "digest": "a708f6e9f4803b806b29146c4e0feecfd9bf2d9eb60f3e15b850cd7cb56f200b"
+      }
+    }
+  },
+  "status": "compared",
+  "end": "2026-12-28T20:05:41.207Z"
+}

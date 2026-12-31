@@ -1,0 +1,25 @@
+# T-037 · Bounded observation before editing
+
+[Restart](../../tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) · [B-009](../../tickets/backlog/B-009-independent-qa-review-9.md) · [T-038](../../tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md) · [Current trial](../../../build_tenants/main/studies/world-canvas/trial/README.md) · [Local replay](../B-010/trial-replay.log)
+
+The original B-009 subject was the static viewport. The first nine-control trial belongs to 6d2feaa0c and 3.3.5. The restart points to the commit adding the 3.3.6 results, 26f86e6c2e510811a04b2e603507971c92eb53d8. The beta.4 trial adds its own evidence and changes the Builder adapter. The older readings and their labels remain separate. The Writer's beta.4 replay matched the recorded sources and outcomes allowing for poll timing.
+
+The [source comparison request](review/request.md) separates the earlier criteria, frozen Git subject and local beta delta. The independent reader has no ticket writes or execution tools. This source challenge cannot supply an independent run or close the original ticket.
+
+Jim retains placement ownership, the meaning of each summary and inclusion of the window and budget in the shared read. The trial uses saved project placements and counts permitted centres in whole cells. Its local adapter has one record scope. F6 and F7 concern editing and the shared contract. T-038 must repeat the controls in the authoring journey before claiming that integration.
+
+## The same window stops working as the history grows
+
+The [independent source review](review/review.md) found a credible failure on the live path. [Review receipt](review/receipt.json) · [Five new controls](challenge.mjs) · [Recorded results](challenge.json). The review covered the frozen original and the separately supplied beta.4 changes. The following runs are the Writer's local recheck on beta.4. They preserve the original trial and add two changes in memory in separate child processes.
+
+| Finding | Recheck | Consequence for the next build |
+|---|---|---|
+| F2 · Live answer size | Add 54 alternating wind inputs to the six-command schedule. Keep the original window, three evaluations and four nearby placements. At 52 commands the response occupies 12,091 bytes. At 53 the reader returns one summary instead of four details. At 55 it uses 12,217 bytes. At 56 through 60 it refuses the latest request. A read of position 6 still succeeds. | **The current response includes the complete event prefix.** A small spatial window cannot bound history. The original six-command preview cannot reach this failure. The actual threshold depends on record sizes, request and budget. |
+| F5 · Work meter | Substitute an implementation that checks every placement, then uses the measured table for hits. The original checks 6 and 7 pass at all four sizes. The outside count reaches 100,039. The meter still reports 13 rows and 16 cells. | This is a false negative in the test. The unmodified index uses cells. A comparison must observe all input paths or give the reader access only to bounded lookups. Keep the old failure control too. |
+| F3 · Crowding | A 1 × 1 window over 17 co-located centres gives one count of 17. A known target opens. A request nine cells across is refused. | Zoom by itself cannot enumerate the overlap. Support a permitted way to discover and page through that cell, subject to the summary decision. |
+| F4 · Placement | Open Method sections through the real pane. Remove a preceding heading from the supplied graph in memory. The same surviving identifier moves from (8, 0) to (7, 0) on fresh placement. Passing prior placements keeps (8, 0). | Preserving identity and preserving geometry are distinct. Test both across a real editor restart. No installed Method section was edited. |
+| F1 · Owner progress | In this sample the same six-command history finished at 1,507.7 ms with no readers and 1,501.0 ms with one reader making 5,354 sequential requests. | Both histories matched. One timed pair cannot establish scheduling bounds or simultaneous progress during a synchronous evaluation. |
+
+Run `node .ai-workspace/work/B-009-comparison/challenge.mjs` from Multiverse after sourcing the checkout environment. The script verifies all 34 retained input hashes before and after. The timing and number of reads vary. An extended schedule and a purposely inefficient implementation are test inputs. The checks use loopback only and leave the six-command preview intact.
+
+**Recommendation for T-038.** Compare position 6 and latest in one project after a long history. Treat status at a named position, the visible placements and an explicitly requested page of evidence as three separate quantities. Tie each to the same revision, position and current access. The result should say which part is incomplete and retain a usable return path. Challenge this approach at each author's command, on a dense overlap and with the alternative scan. The findings are still open for disposition.

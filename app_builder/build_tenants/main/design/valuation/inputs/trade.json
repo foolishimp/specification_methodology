@@ -1,0 +1,14 @@
+{
+  "owner": "trade office",
+  "revision": "delivery-1",
+  "subject": "G7",
+  "clock": "trade minutes",
+  "currency": "USD cents",
+  "delivery": {"id": "G7", "unit": "MMBtu", "quantity": 1250, "effective": 900, "received": 905},
+  "calendar": {"id": "calendar-A", "effective": 901, "received": 906, "due": "2026-03-10", "minute": 960},
+  "quotes": [
+    {"id": "FX-01", "branch": "main", "price": 340, "per": "MMBtu", "effective": 955, "received": 956},
+    {"id": "FX-02", "branch": "later-review", "price": 360, "per": "MMBtu", "effective": 965, "received": 967}
+  ],
+  "charge": 4
+}

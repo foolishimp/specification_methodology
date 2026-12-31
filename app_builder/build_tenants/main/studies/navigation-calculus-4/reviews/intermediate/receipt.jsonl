@@ -1,0 +1,33 @@
+{"dispatch": "claude-fable-5-2", "id": "315b973b-1565-4613-8f73-741d3818cd08", "assignment": "1b27e2387c23755a890eef9513dc680f31343b7b24adc80c55375ffc1d2cbcd1", "at": "2026-12-28T17:15:29+10:30"}
+{"ready": "claude-fable-5-2", "cwd": "/private/tmp/MV-NAV-02-22pcG8gj/detailQAb/app_builder", "id": "315b973b-1565-4613-8f73-741d3818cd08", "tools": ["Bash", "Glob", "Grep", "Read", "Write"], "at": "2026-12-28T17:15:31+10:30"}
+{"actual": "claude-fable-5-2", "at": "2026-12-28T17:15:34+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 review-inputs.sha256", "number": 1, "at": "2026-12-28T17:15:34+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB .claude/stdo-skills/decision.py --manager", "number": 2, "at": "2026-12-28T17:15:35+10:30"}
+{"tool": "Bash", "subject": "bin/stdo status --definition stdo_app_builder.json --verify", "number": 3, "at": "2026-12-28T17:15:37+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 -c review-inputs.sha256", "number": 4, "at": "2026-12-28T17:15:37+10:30"}
+{"tool": "Read", "subject": ".claude/skills/stdo-review/SKILL.md", "number": 5, "at": "2026-12-28T17:15:38+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB store/releases/v3.3.6/plugins/spec/scripts/read_basis.py read --definition stdo_app_builder.json --stdo bin/stdo --member standards/EXECUTIVE_BASELINE.md --headi", "number": 6, "at": "2026-12-28T17:15:41+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB store/releases/v3.3.6/plugins/spec/scripts/read_basis.py read --definition stdo_app_builder.json --stdo bin/stdo --member standards/EVALUATION.md --heading 'Inde", "number": 7, "at": "2026-12-28T17:15:43+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md", "number": 8, "at": "2026-12-28T17:15:50+10:30"}
+{"tool": "Read", "subject": "build_tenants/main/studies/navigation-calculus-4/Map.jsx", "number": 9, "at": "2026-12-28T17:15:51+10:30"}
+{"tool": "Grep", "subject": "", "number": 10, "at": "2026-12-28T17:15:52+10:30"}
+{"tool": "Grep", "subject": "", "number": 11, "at": "2026-12-28T17:16:17+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe1.mjs", "number": 12, "at": "2026-12-28T17:16:18+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe4.mjs", "number": 13, "at": "2026-12-28T17:17:24+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe4.mjs", "number": 14, "at": "2026-12-28T17:17:25+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe5.mjs", "number": 15, "at": "2026-12-28T17:18:25+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe5.mjs", "number": 16, "at": "2026-12-28T17:18:26+10:30"}
+{"tool_failure": 16, "at": "2026-12-28T17:18:55+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe6.mjs", "number": 17, "at": "2026-12-28T17:19:26+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe6.mjs", "number": 18, "at": "2026-12-28T17:19:27+10:30"}
+{"tool_failure": 18, "at": "2026-12-28T17:19:34+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe7.mjs", "number": 19, "at": "2026-12-28T17:19:58+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe7.mjs", "number": 20, "at": "2026-12-28T17:19:59+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe8.mjs", "number": 21, "at": "2026-12-28T17:20:32+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe8.mjs", "number": 22, "at": "2026-12-28T17:20:33+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe2.mjs", "number": 23, "at": "2026-12-28T17:20:34+10:30"}
+{"tool_failure": 23, "at": "2026-12-28T17:20:40+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe3.mjs", "number": 24, "at": "2026-12-28T17:21:31+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 review-inputs.sha256", "number": 25, "at": "2026-12-28T17:21:32+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 -c review-inputs.sha256", "number": 26, "at": "2026-12-28T17:21:51+10:30"}
+{"result": "success", "error": false, "models": ["claude-fable-5-2"], "turns": 27, "length": 10309, "denials": 0, "at": "2026-12-28T17:22:27+10:30"}

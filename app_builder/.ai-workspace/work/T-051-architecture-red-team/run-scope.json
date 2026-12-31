@@ -1,0 +1,36 @@
+{
+  "retained": {
+    "moved": true,
+    "returned": "start",
+    "selected": "R@3",
+    "targets": [
+      "R@3"
+    ]
+  },
+  "differentTrial": {
+    "moved": false,
+    "returned": "start",
+    "selected": "start",
+    "targets": []
+  },
+  "differentTrialAndSyntheticRow": {
+    "moved": false,
+    "returned": "start",
+    "selected": "start",
+    "targets": []
+  },
+  "sameScopeAndSyntheticRow": {
+    "moved": true,
+    "returned": "start",
+    "selected": "second-source",
+    "targets": [
+      "second-source"
+    ]
+  },
+  "receiptWithNoProducer": {
+    "moved": false,
+    "returned": "P.in",
+    "selected": "P.in",
+    "targets": []
+  }
+}

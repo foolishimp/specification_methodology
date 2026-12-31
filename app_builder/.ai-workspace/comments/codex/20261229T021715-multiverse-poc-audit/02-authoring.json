@@ -1,0 +1,2396 @@
+{
+  "studies": [
+    {
+      "id": "B01",
+      "name": "Frozen seed and private intake",
+      "tickets": [
+        "T-012",
+        "T-013"
+      ],
+      "question": "Could the Executive turn a request into a reproducible proposal and inspect intake?",
+      "lineage": "Adds human interpretation to supplied construction examples. The seed proposes embedding its own review.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:67",
+        "examples/embedding/SOURCES.md:5",
+        "build_tenants/main/dist/multiverse-lab/request/review.json:1"
+      ],
+      "limits": "The original board was temporary. Saved copies cannot authenticate intake or establish current status.",
+      "features": [
+        {
+          "name": "Prepare a successor brief",
+          "status": "observed",
+          "proof": "The Executive interpreted Jim’s words. The seed constructed revision 1 and its ticket text.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:73",
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:68"
+          ],
+          "models": [
+            "M12",
+            "M11"
+          ],
+          "patterns": [
+            "P17",
+            "P02"
+          ]
+        },
+        {
+          "name": "Recover review without chat",
+          "status": "observed",
+          "proof": "A fresh session recovered five steps, eight references, checks and the unresolved host choice. Submission stayed unknown without the receipt.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:49"
+          ],
+          "models": [
+            "M05",
+            "M03"
+          ],
+          "patterns": [
+            "P01",
+            "P14"
+          ]
+        },
+        {
+          "name": "Copy a scoped seed correction",
+          "status": "observed",
+          "proof": "Chromium and WebKit displayed the same digest and five steps. Copied feedback named its step. Altered input left the review unchanged and no writes were recorded.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:49"
+          ],
+          "models": [
+            "M11",
+            "M03"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Preview reviewed bytes",
+          "status": "observed",
+          "proof": "The disconnected adapter suite covered hashing the proposal and checking both sides of a correction.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:63",
+            "build_tenants/main/tests/executive-builder.test.ts:67"
+          ],
+          "models": [
+            "M05",
+            "M03"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Guard rehearsal targets",
+          "status": "observed",
+          "proof": "Adapter cases cover stale digests, dirty, linked or remote workspaces and the real checkout. A missing write or changed review cannot establish success.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:63",
+            "build_tenants/main/tests/executive-builder.test.ts:127",
+            "build_tenants/main/tests/executive-builder.test.ts:138"
+          ],
+          "models": [
+            "M11",
+            "M01"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Read back one private ticket",
+          "status": "observed",
+          "proof": "The rehearsal recorded one backlog item. A new process read an identical receipt from the original board. No work started.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:73",
+            "build_tenants/main/dist/multiverse-lab/evidence/receipt.json:3"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P07",
+            "P11"
+          ]
+        },
+        {
+          "name": "Recover without another write",
+          "status": "observed",
+          "proof": "Adapter checks substituted Git and Builder operations for lost replies. This was a disconnected exercise.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:63"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Check retained records",
+          "status": "observed",
+          "proof": "An offline rebuild matched the pair and refused an altered ticket or missing receipt.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:51",
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:75"
+          ],
+          "models": [
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Infer submission from copies",
+          "status": "refuted",
+          "proof": "Matching saved files establish consistency only. They cannot identify who made the entry.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:75",
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:104"
+          ],
+          "models": [
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Embedded review and host fallback",
+      "tickets": [
+        "T-013",
+        "T-012"
+      ],
+      "question": "Could the same proposal work inside a host and on its own?",
+      "lineage": "The successor adds a view and five local MCP tools to the frozen review.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:57",
+        "examples/embedding/SOURCES.md:46"
+      ],
+      "limits": "Local SDK hosts only. Keeping edits after disconnect required export.",
+      "features": [
+        {
+          "name": "Compare seed and successor",
+          "status": "observed",
+          "proof": "The build added embedding while preserving the standalone proposal and exact ticket text.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:57"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P17",
+            "P11"
+          ]
+        },
+        {
+          "name": "Read with or without Apps",
+          "status": "observed",
+          "proof": "A stdio client read the packet and eight references without a view and retrieved the display resource with Apps.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:61"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P02",
+            "P05"
+          ]
+        },
+        {
+          "name": "Hand back a correction",
+          "status": "observed",
+          "proof": "AppBridge produced revision 2 from selected feedback. Hosts lacking handback offered copying. Three modes agreed on a fresh library case too.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:63"
+          ],
+          "models": [
+            "M11",
+            "M03"
+          ],
+          "patterns": [
+            "P05",
+            "P07"
+          ]
+        },
+        {
+          "name": "Reject stale revision reuse",
+          "status": "observed",
+          "proof": "An early build reused revision 1 after reopening 2. The fix refused reuse and allowed 3. Only 1 recovered its receipt.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:61",
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:63"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep review local",
+          "status": "observed",
+          "proof": "Keyboard and host checks saw no site writes or external requests. Both GET and POST to the old handoff returned 404.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:65"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Fit the host selector",
+          "status": "observed",
+          "proof": "WebKit initially expanded narrow pages to 377 px. After repair the selector retained focus without page scrolling across the width checks.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:69"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "name": "Rebuild disconnected",
+          "status": "observed",
+          "proof": "A missing cached dependency stopped the first attempt. With the cache populated all 16 files matched.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md:67"
+          ],
+          "models": [
+            "M12"
+          ],
+          "patterns": [
+            "P17",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Portable correction history",
+      "tickets": [
+        "T-014"
+      ],
+      "question": "Could someone reopen competing edits after a restart?",
+      "lineage": "The previous host kept an immediate predecessor. Its own restart request became the input for portable branching.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:29",
+        "examples/continuation/SOURCES.md:5",
+        ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:65"
+      ],
+      "limits": "One proposal per history. No external account or new submission.",
+      "features": [
+        {
+          "name": "Rely on an open session for continuity",
+          "status": "refuted",
+          "proof": "The predecessor confirmed seven references via CLI and MCP but lost the shared step note on reload in both browsers. No history export existed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:29"
+          ],
+          "models": [
+            "M10",
+            "M03"
+          ],
+          "patterns": [
+            "P16",
+            "P11"
+          ]
+        },
+        {
+          "name": "Carry a pending correction",
+          "status": "observed",
+          "proof": "WebKit exported the pending note and the CLI reopened it. Chromium passed the resulting history to a fresh process.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:49"
+          ],
+          "models": [
+            "M10",
+            "M03"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Fork by feedback scope",
+          "status": "observed",
+          "proof": "The SDK client made a step edit and a whole proposal alternative. Neither acquired the original receipt.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:49"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P10",
+            "P19"
+          ]
+        },
+        {
+          "name": "Retain parent chains",
+          "status": "observed",
+          "proof": "Ten edits on each of five subjects including a museum loan and an empty flow preserved eleven revisions apiece and passed duplicate checks.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:47"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P16",
+            "P01"
+          ]
+        },
+        {
+          "name": "Protect current edits",
+          "status": "observed",
+          "proof": "Failed input and a late response left current work intact.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:47"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P19",
+            "P05"
+          ]
+        },
+        {
+          "name": "Resume disputed oil delivery",
+          "status": "observed",
+          "proof": "Open restored B at adjust. A held the batch and B isolated one delivery. A fresh assistant recovered both options and the open policy question.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:55",
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:57"
+          ],
+          "models": [
+            "M13",
+            "M07",
+            "M03"
+          ],
+          "patterns": [
+            "P14",
+            "P10"
+          ]
+        },
+        {
+          "name": "Exclude unshared drafts",
+          "status": "observed",
+          "proof": "The packaged clients retained pending shared words and both alternatives in both directions. Private text stayed out and only the original could display the matching receipt.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:53"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P04",
+            "P16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "Review map and return",
+      "tickets": [
+        "T-015"
+      ],
+      "question": "Can a modeller inspect a source without redirecting feedback?",
+      "lineage": "Adds a temporary investigation to the selected proposal and its existing history.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:38",
+        ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:42"
+      ],
+      "limits": "No external host assessment or manual accessibility verdict.",
+      "features": [
+        {
+          "name": "Restore keyboard focus",
+          "status": "observed",
+          "proof": "WebKit lost focus on pointer close. Releasing the modal first restored Open map at four widths. Back recovered the connection.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:38"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Distinguish duplicate names",
+          "status": "observed",
+          "proof": "Both browsers retraced two museum links despite two Permission labels. Missing evidence stayed unavailable and a zero step proposal opened.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:40"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P01"
+          ]
+        },
+        {
+          "name": "Keep feedback on its step",
+          "status": "observed",
+          "proof": "Feedback kept the original selection. Private text stayed out of download and a shared note produced one revision.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:40",
+            ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:42"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P04",
+            "P05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "Several applications in one project",
+      "tickets": [
+        "T-016"
+      ],
+      "question": "Can histories share sources and still change independently?",
+      "lineage": "Composes earlier review and oil histories with further applications in one portable file.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:65",
+        "examples/one-project/SOURCES.md:11",
+        ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:77"
+      ],
+      "limits": "The CLI index needed further reads to locate exact uses. Legacy member identity remained untested.",
+      "features": [
+        {
+          "name": "Disambiguate applications",
+          "status": "observed",
+          "proof": "Earlier identical titles obscured identity. IDs distinguished matching cards, picker entries and citations in both browsers.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:53"
+          ],
+          "models": [
+            "M01",
+            "M10"
+          ],
+          "patterns": [
+            "P01",
+            "P13"
+          ]
+        },
+        {
+          "name": "Alternate edits across apps",
+          "status": "observed",
+          "proof": "Twenty four edits across four applications retained earlier reviews and unaffected histories.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:55"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P16"
+          ]
+        },
+        {
+          "name": "Check inactive content",
+          "status": "observed",
+          "proof": "Verification rejected 144 damaged inputs including edits to inactive applications.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:55"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Transfer selected work",
+          "status": "observed",
+          "proof": "Both browser directions via CLI and MCP kept the unfinished shared note, other step and oil B. The private oil note stayed out.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:63"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P04"
+          ]
+        },
+        {
+          "name": "Play a portable project",
+          "status": "observed",
+          "proof": "The standalone page reopened Compare both versions, played the flow and preserved oil alternatives.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:61",
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:63"
+          ],
+          "models": [
+            "M03",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P06"
+          ]
+        },
+        {
+          "name": "Find another consumer",
+          "status": "observed",
+          "proof": "A fresh session traced the proof item to embed-review step return using scoped reads beyond the model index.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:65"
+          ],
+          "models": [
+            "M02",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P04"
+          ]
+        },
+        {
+          "name": "Recheck contrast in view",
+          "status": "observed",
+          "proof": "All 19 uncertain results passed on retest in the sampled light and dark views.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:67"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P11",
+            "P13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "Requirement to proposed flow",
+      "tickets": [
+        "T-017",
+        "T-016"
+      ],
+      "question": "Can an empty request acquire reviewable steps without losing its questions?",
+      "lineage": "Uses the fourth application in the shared project to compare upgrade proposals.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:38",
+        "examples/one-project/SOURCES.md:50",
+        "build_tenants/main/dist/multiverse-lab/parallel-upgrades.json:1"
+      ],
+      "limits": "The flow describes work. Upgrade and execution remain undecided.",
+      "features": [
+        {
+          "name": "Add five steps",
+          "status": "observed",
+          "proof": "Two MCP clients reproduced the move from zero steps to five with the adoption question, other histories and separate model intact.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:38"
+          ],
+          "models": [
+            "M03",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P17"
+          ]
+        },
+        {
+          "name": "Compare responsibility and order",
+          "status": "observed",
+          "proof": "Two steps moved and one changed owner. Sources and earlier checks stayed visible. Comparison initially omitted rows before passing narrow and wide checks.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:40"
+          ],
+          "models": [
+            "M03",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P13"
+          ]
+        },
+        {
+          "name": "Reject invalid revisions",
+          "status": "observed",
+          "proof": "Wrong identity, edited request, missing question, repeated revision and bad citation each failed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:40"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Match CLI and MCP selection",
+          "status": "observed",
+          "proof": "Create and revise agreed across clients. Selecting replay matched export and both browsers showed all cited sources.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:42"
+          ],
+          "models": [
+            "M03",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "Multiverse models its next change",
+      "tickets": [
+        "T-012",
+        "T-017",
+        "T-016",
+        "T-015"
+      ],
+      "question": "Could the kit develop and challenge its own proposed upgrade?",
+      "lineage": "A fifth application grows through event, assurance and interaction revisions, then adds a challenge model.",
+      "evidence": [
+        "examples/self-evolution/SOURCES.md:19",
+        "examples/self-evolution/SOURCES.md:52",
+        "examples/self-evolution/SOURCES.md:74",
+        "examples/self-evolution/SOURCES.md:110"
+      ],
+      "limits": "The proposal preserved open choices. Ten inherited descriptive links still led outside revision 5.",
+      "features": [
+        {
+          "name": "Revise from Jim’s own words",
+          "status": "observed",
+          "proof": "The first four reviews grew from zero to six, eight and nine steps. Parent IDs, earlier questions and separate interpretation survived.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:46",
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:55",
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:51",
+            ".ai-workspace/tickets/backlog/T-017-develop-a-requirement-into-a-flow.md:52"
+          ],
+          "models": [
+            "M12",
+            "M03"
+          ],
+          "patterns": [
+            "P17",
+            "P06"
+          ]
+        },
+        {
+          "name": "Resume revision four",
+          "status": "observed",
+          "proof": "Five apps, eleven reviews and sixteen source revisions reproduced. The export selected interaction and preserved earlier histories.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md:71"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P16"
+          ]
+        },
+        {
+          "name": "Inspect candidate and adjustment",
+          "status": "observed",
+          "proof": "Both routes led to What must match? Both browsers inspected a stale target, returned and played nine proposal and four oil steps.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:46"
+          ],
+          "models": [
+            "M07",
+            "M03"
+          ],
+          "patterns": [
+            "P03",
+            "P06"
+          ]
+        },
+        {
+          "name": "Compare selection routes",
+          "status": "observed",
+          "proof": "Pointer, Enter and MCP exports matched within each starting case. The comparison step exposed three sources and the oil review exposed two.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md:48"
+          ],
+          "models": [
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P05",
+            "P11"
+          ]
+        },
+        {
+          "name": "Audit challenge links",
+          "status": "partial",
+          "proof": "The fifth review preserved all eleven predecessors. All 126 direct references and 20 new links resolved. Ten inherited descriptive links remained outside the project.",
+          "refs": [
+            "examples/self-evolution/SOURCES.md:110"
+          ],
+          "models": [
+            "M05",
+            "M02"
+          ],
+          "patterns": [
+            "P01",
+            "P03"
+          ]
+        },
+        {
+          "name": "Preserve an unsent preview",
+          "status": "observed",
+          "proof": "Both Map and List returned focus and retained the original step and revision 5 in feedback. Downloads matched before and after.",
+          "refs": [
+            "examples/self-evolution/SOURCES.md:86"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "The way back",
+      "tickets": [
+        "T-018",
+        "T-015"
+      ],
+      "question": "Can a destination identify which route to restore?",
+      "lineage": "Compares a direct list and layered canvas using the existing viewer and a separate paper layout.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md:39",
+        ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md:41"
+      ],
+      "limits": "The paused event and unaided route comparison were proposed only.",
+      "features": [
+        {
+          "name": "Use one return address per source",
+          "status": "refuted",
+          "proof": "Oil A and B reached the same rule from the same step ID with different instructions. A destination key loses the origin.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md:39",
+            "examples/self-evolution/SOURCES.md:84"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P14",
+            "P11"
+          ]
+        },
+        {
+          "name": "Retrace four origins",
+          "status": "observed",
+          "proof": "Eight keyboard returns restored focus across Map and List with reduced motion. Close discarded the trail. MCP refused the wrong application and absent step.",
+          "refs": [
+            "examples/self-evolution/SOURCES.md:84",
+            ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md:39"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P03"
+          ]
+        },
+        {
+          "name": "Fit the layered sketch",
+          "status": "observed",
+          "proof": "Ten Chromium widths and six WebKit widths showed no clipping, label overlap or horizontal overflow.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md:41"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Compare pauses on both routes",
+          "status": "proposal",
+          "proof": "The proposed human trial would check drift in time, selection and focus and ask when to save a place.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md:41"
+          ],
+          "models": [
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P14",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "Replay and recovery counterexamples",
+      "tickets": [
+        "T-019"
+      ],
+      "question": "What state must a replay preserve to distinguish two histories?",
+      "lineage": "Combines an ordinary imported visit with three paper challenges. Later Trace covers inspection alone.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:37",
+        ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:39",
+        ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:41"
+      ],
+      "limits": "No executed shipment fork, faulty shortcut or service reconciliation here.",
+      "features": [
+        {
+          "name": "Walk saved history",
+          "status": "observed",
+          "proof": "After importing two models and a visit both browsers went from 7 through 6 to 5 with saved focus. Storage stayed unchanged with no further requests.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:37"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Detect a skipped visit",
+          "status": "proposal",
+          "proof": "A paper shortcut goes straight to 5 instead of 6. A second comparison needs equal visits with different Kept sets.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:39",
+            "examples/self-evolution/replay-study.md:24",
+            ".ai-workspace/tickets/backlog/T-012-conversation-to-next-multiverse.md:121"
+          ],
+          "models": [
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P11"
+          ]
+        },
+        {
+          "name": "Append a correction",
+          "status": "proposal",
+          "proof": "The proposed second claim cites the first. Reading through each cutoff should distinguish the initial report from the correction.",
+          "refs": [
+            "examples/self-evolution/replay-study.md:25",
+            ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:39"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P09"
+          ]
+        },
+        {
+          "name": "Fork Shipment 42",
+          "status": "proposal",
+          "proof": "On paper three hours at 5 versus 4 kW gives 15 versus 12 kWh. Throughput stays unknown and later approval must stay outside the fork.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:30",
+            ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:39",
+            "examples/self-evolution/replay-study.md:38"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P04"
+          ]
+        },
+        {
+          "name": "Reconcile a missing Q7 reply",
+          "status": "proposal",
+          "proof": "Require isolation before restoration and matching owner evidence before resolving Q7. Even confirmed absence of effect requires a new retry decision.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-019-rebuild-and-branch-from-events.md:39",
+            "examples/self-evolution/replay-study.md:56"
+          ],
+          "models": [
+            "M11",
+            "M05",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "Executable inspection policy",
+      "tickets": [
+        "T-020",
+        "T-022"
+      ],
+      "question": "Which part of a no dispatch claim can a rule establish?",
+      "lineage": "A paper challenge led to four Lean claims and a generated Trace decision table.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:39",
+        ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:47",
+        "build_tenants/main/code/executive/trace/Policy.lean:18"
+      ],
+      "limits": "Requires correct inputs, prior isolation and an empty live queue. No proof of external handlers, history authenticity or general service recovery.",
+      "features": [
+        {
+          "name": "Infer safety from handler silence",
+          "status": "refuted",
+          "proof": "A paper counterexample leaves a retry in the live queue while a disconnected handler receives zero calls.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:37"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Challenge history and permission",
+          "status": "proposal",
+          "proof": "The proposed checks seek independent evidence for a consistent false approval and fresh permission before a direct effect after withdrawal.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:30",
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:31"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P07"
+          ]
+        },
+        {
+          "name": "Exclude live operations at each prefix",
+          "status": "observed",
+          "proof": "Lean 4.24.0 checked four claims with no reported axiom dependencies. The rule admits isolated inspection and excludes live requests and retries.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:45",
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:47",
+            "build_tenants/main/code/executive/trace/Policy.lean:41"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P08"
+          ]
+        },
+        {
+          "name": "Inspect an unanswered request",
+          "status": "observed",
+          "proof": "The checked restart case allows inspection without settling the outcome or allowing a retry.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:47",
+            "build_tenants/main/code/executive/trace/Policy.lean:57",
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:45"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Regenerate the decision table",
+          "status": "observed",
+          "proof": "Generated TypeScript matched byte for byte. The input matrix covers 192 cases with 28 allowed and 164 refused.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-020-check-executable-world-rules.md:47",
+            "build_tenants/main/code/executive/trace/Policy.lean:87",
+            "build_tenants/main/tests/trace-policy.test.ts:6"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P17",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "Contextual Select and Inspect",
+      "tickets": [
+        "T-021",
+        "T-015"
+      ],
+      "question": "Would pointer, keyboard and conversation act on the same choice?",
+      "lineage": "Six paper paths use upgrade and oil. Viewer checks separately exercised selection and return.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:39",
+        ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:41",
+        ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:43",
+        "examples/self-evolution/interaction-study.md:18"
+      ],
+      "limits": "The earlier viewer had no proposed queue. T-022 later binds inspection links only.",
+      "features": [
+        {
+          "name": "Detect a missing Select",
+          "status": "refuted",
+          "proof": "Both files already selected the desired step. Seeing the correct evidence could pass even if Select did nothing.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:39",
+            "examples/self-evolution/SOURCES.md:88"
+          ],
+          "models": [
+            "M05",
+            "M07"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Start from another step",
+          "status": "observed",
+          "proof": "Across revisions 4 and 5 pointer and Enter changed only the step. Fresh MCP exports agreed and Back restored the source link.",
+          "refs": [
+            "examples/self-evolution/SOURCES.md:88"
+          ],
+          "models": [
+            "M07",
+            "M03"
+          ],
+          "patterns": [
+            "P05",
+            "P11"
+          ]
+        },
+        {
+          "name": "Preview and recheck a plan",
+          "status": "proposal",
+          "proof": "Paper routes bind Select, Inspect and Compare. Move focus or withdraw access between cards and stop on ambiguity or changed permission.",
+          "refs": [
+            "examples/self-evolution/interaction-study.md:27",
+            ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:39",
+            ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:41"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "Trace an inspection",
+      "tickets": [
+        "T-022",
+        "T-018",
+        "T-019",
+        "T-021"
+      ],
+      "question": "Can a reader plan, replay and branch a visit without issuing work?",
+      "lineage": "Converts selected paper cases into a temporary viewer and portable place scoped to a review and step.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:40",
+        ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:48",
+        "build_tenants/main/design/COVERAGE.md:143"
+      ],
+      "limits": "Finite local inspection only. The project travels separately. Domain replay and human evaluation remain open.",
+      "features": [
+        {
+          "name": "Admit or refuse transitions",
+          "status": "observed",
+          "proof": "Across twelve reviews the reducer admitted 634 of 840 actions and refused 206 without changing inspected state.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:42"
+          ],
+          "models": [
+            "M04",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Traverse pinned sources",
+          "status": "observed",
+          "proof": "Checks covered 56 steps, 126 citations and returns, including two empty reviews. Both incoming routes survived.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:56",
+            "build_tenants/main/tests/executive-trace.test.ts:62"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Queue inspections",
+          "status": "observed",
+          "proof": "The Executive checked 56 queues. Both browsers compared oil sources and restored their queue.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:56",
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:58",
+            "build_tenants/main/tests/executive-trace.test.ts:187"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P14"
+          ]
+        },
+        {
+          "name": "Cancel and revalidate choices",
+          "status": "observed",
+          "proof": "The candidate suite covered keeping completed moves on cancel and rejecting substituted origins, targets or relations.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:48",
+            "build_tenants/main/tests/executive-trace.test.ts:104",
+            ".ai-workspace/tickets/backlog/T-021-compose-contextual-actions.md:43"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Stop cinematic motion",
+          "status": "observed",
+          "proof": "The browser suite covered cancelling motion before a delayed visit could land.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:48",
+            "build_tenants/main/tests/executive-trace.mjs:233"
+          ],
+          "models": [
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep targets after focus moves",
+          "status": "observed",
+          "proof": "The queue case advanced one item then cancelled, leaving the remaining targets unvisited.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:48",
+            "build_tenants/main/tests/executive-trace.mjs:166"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Fork with independent Kept items",
+          "status": "observed",
+          "proof": "The browsers exercised kept records and a restored branch. The reducer case separates Kept from the visit trail.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:56",
+            "build_tenants/main/tests/executive-trace.test.ts:81"
+          ],
+          "models": [
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P14"
+          ]
+        },
+        {
+          "name": "Transfer a place",
+          "status": "observed",
+          "proof": "The reducer made 120 save and restore trips. Both browsers exchanged places with MCP in both directions and exercised pan and zoom.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:56",
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:42"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P16"
+          ]
+        },
+        {
+          "name": "Reject a mismatched restoration",
+          "status": "observed",
+          "proof": "Switching revisions blocked restoration. Twelve retries were refused, exports stayed unchanged and monitors saw no extra requests or storage writes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:56",
+            "build_tenants/main/tests/executive-trace.test.ts:142"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reserve room for cancellation",
+          "status": "implemented",
+          "proof": "The test fills a 128 event history, refuses further movement and checks seeking to the beginning after restore.",
+          "refs": [
+            "build_tenants/main/tests/executive-trace.test.ts:157"
+          ],
+          "models": [
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "name": "Share a navigation log",
+      "tickets": [
+        "T-023",
+        "T-022"
+      ],
+      "question": "Can a reader show where a visit went wrong after leaving Trace?",
+      "lineage": "Adds an optional journal alongside the existing place and manual feedback routes.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:40",
+        ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:54",
+        "build_tenants/main/design/COVERAGE.md:145"
+      ],
+      "limits": "Controlled clipboards and local browsers only. Titles and IDs can disclose details. Recipient comprehension remains open.",
+      "features": [
+        {
+          "name": "Retain failed attempts",
+          "status": "observed",
+          "proof": "Back and refused restore remained visible. Journal checks tracked the queue target, cursor, branch and stop after close.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:42",
+            "build_tenants/main/tests/navigation-log.test.ts:42"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P08",
+            "P14"
+          ]
+        },
+        {
+          "name": "Record interrupted movement",
+          "status": "observed",
+          "proof": "Wide and phone previews covered motion stop, queue, branch, Map and place refusal from the wrong step.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:52"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Bound the preview",
+          "status": "observed",
+          "proof": "The log retained 48 of 57 actions and reported nine omissions. Journal checks group camera changes within an 8 KiB preview.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:52",
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:40",
+            "build_tenants/main/tests/navigation-log.test.ts:99"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P04",
+            "P08"
+          ]
+        },
+        {
+          "name": "Filter before copying",
+          "status": "observed",
+          "proof": "Standalone and embedded checks excluded private drafts and pasted input with controlled clipboards.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:42",
+            "build_tenants/main/tests/navigation-log.test.ts:78"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P04",
+            "P07"
+          ]
+        },
+        {
+          "name": "Clear without moving",
+          "status": "observed",
+          "proof": "Clear preserved selection and camera and invalidated a late copy notice.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:52",
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:42"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep project export stable",
+          "status": "observed",
+          "proof": "The packaged MCP regression checked nine pins and three queues with unchanged project export.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:50"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P11",
+            "P06"
+          ]
+        },
+        {
+          "name": "Recover from denied clipboard access",
+          "status": "observed",
+          "proof": "The embedded browser check kept exact text selectable after a blocked copy. Clearing preserved the visit.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:42",
+            "build_tenants/main/tests/executive-navigation-log.mjs:137"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Clear a route on revision change",
+          "status": "observed",
+          "proof": "The browser checks covered dropping the old route on a switch between revisions with identical titles.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-023-share-a-navigation-log.md:42",
+            "build_tenants/main/tests/executive-navigation-log.mjs:166"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "name": "Paired evidence beside a conversation",
+      "tickets": [
+        "T-024",
+        "T-022"
+      ],
+      "question": "Can a delayed citation still refer to A while the modeller explores B?",
+      "lineage": "Adds a paired session to manual Trace transfer. Scripted SDK calls stood in for the assistant.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:139",
+        ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:152",
+        "build_tenants/main/design/COVERAGE.md:147"
+      ],
+      "limits": "Uncoached recognition, actual conversational consent and what a live host says after withdrawal remain unknown.",
+      "features": [
+        {
+          "name": "Limit a paired grant",
+          "status": "observed",
+          "proof": "The scripted suite exercised one use permissions, superseded messages, changed revision, disconnect and fresh pairing.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:139",
+            "build_tenants/main/tests/executive-sidecar.mjs:85",
+            "build_tenants/main/tests/executive-sidecar.mjs:274"
+          ],
+          "models": [
+            "M11",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Identify the incoming ledger link",
+          "status": "observed",
+          "proof": "The notice named Follow the layers over Go straight there at the same record. One Back recovered the direct route, pan, 120% zoom, scroll and canvas focus.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:143"
+          ],
+          "models": [
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Follow the credit citation",
+          "status": "observed",
+          "proof": "The notice retained Agree a credit while Ledger proposal stayed selected. Follow showed the commercial decision. Back restored the ledger, camera, scroll and keyboard focus.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:144"
+          ],
+          "models": [
+            "M06",
+            "M13",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Withhold a stale answer",
+          "status": "observed",
+          "proof": "Loss originally produced an obsolete acknowledgement. Per request checks withheld replies on loss and withdrawal during a request.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:146"
+          ],
+          "models": [
+            "M11",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Reverify a fresh link",
+          "status": "observed",
+          "proof": "Reusing a tab first stranded the disconnected page. New links restarted verification. Corrected pointer probes checked the focused element on both journeys.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:146"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "name": "Workspace in browser and panel",
+      "tickets": [
+        "T-024"
+      ],
+      "question": "Can both surfaces start from Projects and exchange a selected item?",
+      "lineage": "Extends the paired application trial to standalone opening and model investigations in a sandboxed AppBridge host.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:121",
+        ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:59",
+        ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:61"
+      ],
+      "limits": "Native picker responses were controlled. Real folder retention after restart remains unknown.",
+      "features": [
+        {
+          "name": "Open the example locally",
+          "status": "observed",
+          "proof": "The original page failed direct opening. Packaged checks subsequently covered the example offline. Limiting Escape to the evidence dialog kept Trace open.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:121",
+            "build_tenants/main/tests/executive-sidecar.mjs:316"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P01",
+            "P14"
+          ]
+        },
+        {
+          "name": "Replace a project deliberately",
+          "status": "observed",
+          "proof": "The packaged cases covered a wrong project, pin retry, cancellation, switching and forgetting.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:121",
+            "build_tenants/main/tests/executive-sidecar.mjs:335"
+          ],
+          "models": [
+            "M01",
+            "M10"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Remember a verified folder",
+          "status": "partial",
+          "proof": "Controlled picker cases covered cancellation, changed bytes and lost access. Jim initially saw Downloads. Actual restart behaviour remains open.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:121",
+            "build_tenants/main/tests/executive-sidecar.mjs:398"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Start on the project shelf",
+          "status": "observed",
+          "proof": "The old service landed on a review. Rechecks covered the neutral shelf, creation and visible evidence after narrow scrolling hid the notice.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:61"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P13",
+            "P05"
+          ]
+        },
+        {
+          "name": "Browse during a model answer",
+          "status": "observed",
+          "proof": "The delayed citation left both model investigations at visit two. Back recovered that visit after following.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:59"
+          ],
+          "models": [
+            "M06",
+            "M07"
+          ],
+          "patterns": [
+            "P07",
+            "P14"
+          ]
+        },
+        {
+          "name": "Revalidate a model share",
+          "status": "observed",
+          "proof": "Save retained pairing. Changing the model set revoked the share. Host fallback kept a browser invitation available.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:59"
+          ],
+          "models": [
+            "M11",
+            "M01"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Work without host storage",
+          "status": "observed",
+          "proof": "The sandbox blocked saving at first. Session fallback checks passed and the panel saved a world revision and reran a draft without interchange traffic.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:59",
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:61"
+          ],
+          "models": [
+            "M03",
+            "M10"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "name": "Sidecar calculus comparison",
+      "tickets": [
+        "T-024"
+      ],
+      "question": "Which message sequences share a form across five subjects?",
+      "lineage": "Revision 2 compares the earlier interaction cases with existing build chain patterns using controlled time.",
+      "evidence": [
+        "examples/sidecar-calculus/README.md:3",
+        "examples/sidecar-calculus/README.md:7",
+        "examples/sidecar-calculus/README.md:25",
+        "examples/sidecar-calculus/README.md:27"
+      ],
+      "limits": "Only finite recordings were compared. Transient IDs were omitted from the retained comparison. Application permission and expiry remain local.",
+      "features": [
+        {
+          "name": "Factor repeated transitions",
+          "status": "observed",
+          "proof": "Twenty five trials yielded 245 transitions in five forms. The in memory recording took 231236 bytes versus 37583 for expressions and arguments.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:63",
+            "examples/sidecar-calculus/README.md:11",
+            "examples/sidecar-calculus/comparison.json:11"
+          ],
+          "models": [
+            "M04",
+            "M12"
+          ],
+          "patterns": [
+            "P04",
+            "P08"
+          ]
+        },
+        {
+          "name": "Compare ordered expansions",
+          "status": "observed",
+          "proof": "The comparison marked pure update, command routing, replay, ordered traversal and decision after reading as matches for these cases.",
+          "refs": [
+            "examples/sidecar-calculus/comparison.json:15",
+            "examples/sidecar-calculus/README.md:9"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P05",
+            "P08",
+            "P11"
+          ]
+        },
+        {
+          "name": "Distinguish local and guided moves",
+          "status": "observed",
+          "proof": "Host guidance used three acknowledgements. Local Follow used two and a separate action. Both returned without another command.",
+          "refs": [
+            "examples/sidecar-calculus/README.md:23",
+            ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:63"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P07",
+            "P14"
+          ]
+        },
+        {
+          "name": "Keep ignored inputs in replay",
+          "status": "observed",
+          "proof": "Trials included withdrawal, loss and rejected receipts. A late Show after loss produced no visit.",
+          "refs": [
+            "examples/sidecar-calculus/README.md:7",
+            "examples/sidecar-calculus/README.md:19",
+            "examples/sidecar-calculus/comparison.json:11"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P08"
+          ]
+        },
+        {
+          "name": "Bound outstanding work",
+          "status": "implemented",
+          "proof": "The documented service allows one pending request, 128 KiB messages, two minute invitations, a 30 second lease and four second confirmation.",
+          "refs": [
+            "examples/sidecar-calculus/README.md:25",
+            "examples/sidecar-calculus/comparison.json:4"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "name": "Private Trace after restart",
+      "tickets": [
+        "T-025",
+        "T-024"
+      ],
+      "question": "Can two observers resume distinct places over identical project bytes?",
+      "lineage": "Extends independent place values to separate local browser profiles with a clean third profile.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:117",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:45",
+        ".ai-workspace/tickets/backlog/T-024-multiverse-sidecar.md:44"
+      ],
+      "limits": "The dedicated origin supports local persistence. File and restricted panel places are temporary. No concurrent HUD or account isolation claim.",
+      "features": [
+        {
+          "name": "Restore independent ledger views",
+          "status": "observed",
+          "proof": "One profile recovered Layers with Sources at 120%. The other recovered the direct path with Path at 80%. Back reached different origins.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:103",
+            "build_tenants/main/dist/multiverse-lab/t024-t025-recovery/evidence/chromium/recovery/ledger-one.json:5",
+            "build_tenants/main/dist/multiverse-lab/t024-t025-recovery/evidence/chromium/recovery/ledger-two.json:5"
+          ],
+          "models": [
+            "M10",
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Restore independent oil selections",
+          "status": "observed",
+          "proof": "Credit and ledger each returned to Review adjustments. Focus, scroll, pan, kept count and review ID matched.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:103",
+            "build_tenants/main/dist/multiverse-lab/t024-t025-recovery/evidence/chromium/recovery/oil-one.json:6",
+            "build_tenants/main/dist/multiverse-lab/t024-t025-recovery/evidence/chromium/recovery/oil-two.json:6"
+          ],
+          "models": [
+            "M10",
+            "M13",
+            "M07"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Restart with fresh disclosure",
+          "status": "observed",
+          "proof": "Logs contained only opening events. Old requests failed. Only a fresh share disclosed a point.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:103"
+          ],
+          "models": [
+            "M06",
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep a draft behind another revision",
+          "status": "observed",
+          "proof": "Opening an earlier review preserved feedback on the review behind it.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:103",
+            "build_tenants/main/tests/sidecar-recovery.mjs:250"
+          ],
+          "models": [
+            "M10",
+            "M03"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Resolve a moved project",
+          "status": "observed",
+          "proof": "A moved copy resumed. Changed bytes failed and a different project with the same name started clean.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:105"
+          ],
+          "models": [
+            "M01",
+            "M10"
+          ],
+          "patterns": [
+            "P01",
+            "P16"
+          ]
+        },
+        {
+          "name": "Separate removal from shortcuts",
+          "status": "observed",
+          "proof": "Cancellation and removing a shortcut retained the place. A stale tab could not recreate it. Confirmed removal cleared a damaged place and saving worked again.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:105"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P19",
+            "P16"
+          ]
+        },
+        {
+          "name": "Identify a resumed record",
+          "status": "observed",
+          "proof": "Narrow captures exposed low contrast on the ID and a save control without visible fill. Both checks passed after styling changed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:107"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Detect denied storage",
+          "status": "observed",
+          "proof": "Retrying an unchanged value hid failure. Moving the camera before denial made the readback distinguishable.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:107",
+            "build_tenants/main/tests/sidecar-recovery.mjs:210"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "name": "Named views in model projects",
+      "tickets": [
+        "T-025"
+      ],
+      "question": "What can a second observer receive without the first person’s private state?",
+      "lineage": "Adds confirmed views to model project export. Model data and the older personal copy travel separately.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:83",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:91"
+      ],
+      "limits": "A downloaded copy remains with its reader. No remote withdrawal follows from editing future exports.",
+      "features": [
+        {
+          "name": "Distinguish project formats",
+          "status": "observed",
+          "proof": "Model and application readers rejected one another’s format even with matching IDs. The first browser build needed replacement.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:83",
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:87"
+          ],
+          "models": [
+            "M01",
+            "M10"
+          ],
+          "patterns": [
+            "P01",
+            "P16"
+          ]
+        },
+        {
+          "name": "Confirm a view for export",
+          "status": "observed",
+          "proof": "Cancellation left export unchanged. Private movement and search after confirmation also preserved the file.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:85"
+          ],
+          "models": [
+            "M10",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P16"
+          ]
+        },
+        {
+          "name": "Visit from another client",
+          "status": "observed",
+          "proof": "Build chain and oil files crossed from browser to sandboxed App. Back restored the private copy and saved status. Neither connection shared a selection and both requests failed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:85"
+          ],
+          "models": [
+            "M10",
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Return to overview after reload",
+          "status": "observed",
+          "proof": "A new STDO investigation retained the chosen view across reload and returned to overview on Back.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:85"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reject unsupported edits",
+          "status": "observed",
+          "proof": "Replay rejected stale edits, changed stamps and unsupported evidence. Another project ID led back to the shelf without writing.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:87"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reconcile a model save",
+          "status": "observed",
+          "proof": "Failed writing retained the previous record. Lost replies required reading the private place and names together.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:87"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P16"
+          ]
+        },
+        {
+          "name": "Check source substitutions",
+          "status": "observed",
+          "proof": "The source check passed 22 inputs, eight frames, 15 publication files and 22 reader responses. Copies with older host or storage failed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:87"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "name": "Application Trace view exchange",
+      "tickets": [
+        "T-025"
+      ],
+      "question": "Can a recipient visit one named perspective while retaining their own route?",
+      "lineage": "Application views use a separate companion file with a name, selection and camera alongside the verified project.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:53",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:59",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:45"
+      ],
+      "limits": "Scripted profiles needed separate grants. No remote revocation, migration or transfer of simulation runs was shown.",
+      "features": [
+        {
+          "name": "Transfer one named view",
+          "status": "observed",
+          "proof": "Two packaged transfer observations matched companion digests. Outside polling each party sent only a pairing request.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:59",
+            "build_tenants/main/dist/multiverse-lab/t025-application-views-evidence/chromium/ledger-view.json:4"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P16"
+          ]
+        },
+        {
+          "name": "Validate companion scope",
+          "status": "observed",
+          "proof": "Extra fields, missing evidence, stale scope and a removed model failed. A wrong application could neither open nor replace a confirmed view.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:55"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate profile grants",
+          "status": "observed",
+          "proof": "An active connection blocked the initial attempt. A fresh MCP process between profiles separated the grants.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:55"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Return through the recipient’s path",
+          "status": "observed",
+          "proof": "After correcting a hidden duplicate in the probe both cases restored the visible 80% view. Another Back recovered the direct or adjustment origin. A clean profile used its opening.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:55"
+          ],
+          "models": [
+            "M07",
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Hold a share across a visit",
+          "status": "observed",
+          "proof": "Browser and panel retained the ledger share while visiting credit. Only Follow used the original citation.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:55"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P07",
+            "P14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "name": "Private bookmarks and appearance",
+      "tickets": [
+        "T-025"
+      ],
+      "question": "Can an observer separately forget a resume point, a bookmark and a display choice?",
+      "lineage": "Builds local preferences and multiple routes on the earlier single place and companion tests.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:67",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:73",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:125"
+      ],
+      "limits": "Two browser engines and a restricted test panel only. Real client accessibility and independent evaluation remain open.",
+      "features": [
+        {
+          "name": "Keep distinct private routes",
+          "status": "observed",
+          "proof": "Dedicated profiles restored different routes. Changed files and stale access were rejected.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:67",
+            "build_tenants/main/tests/sidecar-recovery.mjs:427"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Remove only the chosen memory",
+          "status": "observed",
+          "proof": "The packaged cases cover cancelling removal, deleting one bookmark and forgetting Resume while retaining Private direct and plain appearance.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:73",
+            "build_tenants/main/tests/sidecar-recovery.mjs:494",
+            "build_tenants/main/tests/sidecar-recovery.mjs:508"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reset display independently",
+          "status": "observed",
+          "proof": "The reset case removes plain appearance while retaining bookmark storage and leaving the other profile unchanged.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:73",
+            "build_tenants/main/tests/sidecar-recovery.mjs:519"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P05",
+            "P16"
+          ]
+        },
+        {
+          "name": "Recover uncertain bookmark operations",
+          "status": "observed",
+          "proof": "Denied removal preserved the good record. Lost readback recovered without a second write.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:67"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Exclude private markers",
+          "status": "observed",
+          "proof": "Temporary clients kept a local marker out of both the companion and the MCP share.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:67",
+            "build_tenants/main/dist/multiverse-lab/t025-private-places-evidence/chromium/oil-view.json:4"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P04"
+          ]
+        },
+        {
+          "name": "Read results on a narrow panel",
+          "status": "observed",
+          "proof": "Light text on white and a clipped result prompted colour and visibility checks in both engines.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:67"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Name items in a restricted panel",
+          "status": "observed",
+          "proof": "Bookmark and preview failures reproduced independently. A local control passed under unchanged scripts only permissions without sending a selection.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:125"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P05"
+          ]
+        },
+        {
+          "name": "Measure the board before keyboard use",
+          "status": "observed",
+          "proof": "With the first resize notice withheld both starting dimensions were wrong. Immediate measurement passed both keyboard checks and 40 further starts.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:125"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P11"
+          ]
+        }
+      ]
+    }
+  ]
+}

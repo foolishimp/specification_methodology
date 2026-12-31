@@ -1,0 +1,6 @@
+@@ -9 +9 @@
+-const build = html.toString().match(/name="multiverse-build" content="([^"]+)"/)[1]
++const build = 'ca07ef92d546bf9c2c76353e531dc815828bdfb8'
+@@ -195 +195 @@
+-  assert.equal(before.current,'row-["stdo-builder","2","probe"]')
++  assert.equal(before.current,'row-["stdo-builder","1","probe"]')

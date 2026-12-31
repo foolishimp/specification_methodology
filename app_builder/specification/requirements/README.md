@@ -1,5 +1,7 @@
 # Interaction requirements
 
+The [STDO 4.0 working contract](STDO_4.md) applies now across the requirements below. The proposal status below concerns the interaction requirements.
+
 These requirements decompose the [Product](../PRODUCT.md) under the [intent](../INTENT.md). They are proposed for owner review. Active identifies an obligation in the proposal. The [goals](../GOALS.md) bound the first demonstration. Design, implementation and acceptance each need their own evidence.
 
 Start with the [seven canvas user flows](CANVAS_FLOWS.md) to identify what people need from the canvas and navigation before specifying the details.

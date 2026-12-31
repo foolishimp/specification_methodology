@@ -8,8 +8,18 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = "stdo://releases/v3.3.6/"
-METHOD_SHA = "1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba"
+# A receipt is for one complete definition and one exact Method. Both the
+# migrated and the former receipts can be replayed. Never mix their inputs.
+DEFINITIONS = {
+    "stdo://releases/v3.3.6/": (
+        "279a115da25c545040d70fc4103a9de528863f849a2372c2598e0724ed51723f",
+        "1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba"),
+    "stdo://releases/v4.0.0-beta.4/": (
+        "00f33454c0b8a598c3b56ad959ac0e1077afe3aa11bf4424897a741dbd46ce81",
+        "60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5"),
+}
+METHOD = json.loads((ROOT / "stdo_app_builder.json").read_bytes())["constitution"]["stdo"]["basis"]["uri"]
+DEFINITION_SHA, METHOD_SHA = DEFINITIONS.get(METHOD, (None, None))
 EXAMPLE_METHOD = "stdo://releases/v3.3.5/"
 EXAMPLE_SHA = "7cf6d4c240011a70b9f9efe65c291e4d6626bc7517ba757eb436d662463b7ad4"
 BUILDER = "3.3.3-dev.w52b.g771c83dda8"
@@ -95,7 +105,7 @@ def definition():
     basis = json.loads(data)["constitution"]["stdo"]["basis"]
     check(basis == {"uri": METHOD, "manifest_sha256": METHOD_SHA},
           f"Method binding differs, expected {METHOD} with the observed manifest")
-    check(sha256(data).hexdigest() == "279a115da25c545040d70fc4103a9de528863f849a2372c2598e0724ed51723f",
+    check(sha256(data).hexdigest() == DEFINITION_SHA,
           "Product Definition differs from the observed working copy")
     return "observed Method binding"
 
@@ -109,25 +119,36 @@ def settings():
     return "observed Builder binding and required reading"
 
 
-def project():
-    has_views = (ROOT / "build_tenants/main/code/projects/views.ts").exists()
-    sources = {**LOCAL, **SHARED_VIEWS} if has_views else LOCAL
-    snapshot = "T-025 named views" if has_views else "73f969125"
+# Explicit complete cohorts. Never infer the earlier contract from a missing file.
+NAMED_VIEWS = {**LOCAL, **SHARED_VIEWS}
+LINKED = {
+    **NAMED_VIEWS,
+    "specification/requirements/UX.md": "b85d684382d1ff2d29778630f9b22d71293e9e2503ba7f7cc9d42e8d8e55211b",
+    "build_tenants/main/code/projects/state.ts": "233e6168e28eb8c38ee2239e7293340e66f156c1959bd3bfb1fd24d070d69455",
+    "build_tenants/main/code/projects/model.ts": "74c6bc0a3ce756f1fc9a91366b5d4166ce7d3274461506f2a49b3d4a7798d3f5",
+    "build_tenants/main/tests/projects-chain.mjs": "7f597cabc47f9074428c8023ebd8837cd14f6099f572f49172625238a5b61a3a",
+}
+
+
+def project(root=ROOT, *, snapshot="current linked-pane requirements"):
+    sources = {"73f969125": LOCAL, "T-025 named views": NAMED_VIEWS,
+               "current linked-pane requirements": LINKED}[snapshot]
     for name, digest in sources.items():
-        exact(ROOT, name, digest)
-    graph = json.loads((ROOT / ".stdo-builder/graph.json").read_bytes())
+        exact(root, name, digest)
+    graph = json.loads((root / ".stdo-builder/graph.json").read_bytes())
     vectors = {v["name"]: v for v in graph["vectors"]}
     for asset in ("design", "build", "tests", "code"):
         for role in ("work", "evaluation"):
             frame = vectors["write-" + asset]["frames"][role]
             ux = [m["section"] for m in frame["method"] if m["file"] == "standards/UX.md"]
             check(len(ux) == 13 and SECTIONS.issubset(ux), f"unexpected UX routes for {asset} {role}")
-    return f"{len(sources)} Multiverse source files ({snapshot}) and 8 declared frames"
+    return f"{len(sources)} Multiverse source files ({snapshot}) and 8 declared frames, provenance only"
 
 
 def example():
     # The published examples retain the release used to collect their evidence.
-    exact(configured("STDO_STORE") / "releases/v3.3.5", "manifest.json", EXAMPLE_SHA)
+    store = configured("MULTIVERSE_EXAMPLE_STORE" if os.environ.get("MULTIVERSE_EXAMPLE_STORE") else "STDO_STORE")
+    exact(store / "releases/v3.3.5", "manifest.json", EXAMPLE_SHA)
     for name, digest in PUBLICATIONS.items():
         exact(ROOT, name, digest)
     # Keep a construction pin from a different checkout from qualifying
@@ -142,7 +163,9 @@ def example():
 
 
 def method():
-    root = configured("STDO_STORE") / "releases/v3.3.6"
+    definition()
+    cut = METHOD.rstrip("/").split("/")[-1]
+    root = configured("STDO_STORE") / "releases" / cut
     manifest = json.loads(exact(root, "manifest.json", METHOD_SHA))
     headings = {
         "UX.md": SECTIONS | {"Product truth and admitted carriers", "Msg-replay proof",
@@ -163,7 +186,7 @@ def method():
     plugin = manifest["auxiliary"]["plugin"]
     reader, = [m for m in plugin["members"] if m["path"] == "scripts/read_basis.py"]
     exact(root / plugin["installed_root"], reader["path"], reader["sha256"])
-    return "Method 3.3.6 manifest, UX, TICKETS, ACTIVATION, both templates, 15 cited headings and installed reader"
+    return f"Method {cut} manifest, UX, TICKETS, ACTIVATION, both templates, 15 cited headings and installed reader"
 
 
 def builder():

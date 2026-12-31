@@ -1,0 +1,351 @@
+{
+  "node": "v24.7.0",
+  "inputs": {
+    "boundary.test.mjs": "a81c0ac6c055a836d77f3d930494077b2089fb26a4760ac19bed58d67a608550",
+    "catalogue.mjs": "34b74bea6cc748841102de9ff0e388e594972ac873b5fbc84a9a8d626e7cfb86",
+    "check.mjs": "1507f389b3f2f1cbe49af46499fc455f311ba52e50482c9812e7f982d8cb6e41",
+    "exercise.mjs": "ce0126602f6ea55e48eec48f3dd5c12cf32d70b7e31465e5c10ab12508109fdd",
+    "grid.mjs": "a0be73597f551b358460d5956f6c2b3703ad5bff7ebc7abae31a66dc46a1ea09",
+    "live.test.mjs": "d937bd88eaeb37170b1ca2e8c88429db731e9e082bb2b2d44e12eaeaa75360f2",
+    "mutate.mjs": "16fdb4ab017b308afa6282c59f0c4ba5e5117032318e2a3c314ff480af4424c0",
+    "owner.mjs": "53061b93f47a242d86641947e332bd65dbe45132a7bb35005825a7fbacb78eb9",
+    "pane.css": "70395b63cc0bfe74190dce81e87f64be836cbf373b20be829b62341e71be0750",
+    "pane.jsx": "a468baf9cde9b9f0cc77299a0b0d537f0db3f68ee8c1e1eb8b6372b12ead51c8",
+    "preview.mjs": "0bac20ff4672aa63e2c5597616906230eac76385c663aaa049172d019a97fd30",
+    "probe-owner.mjs": "d071fed99f5a40278988c7d31aa87d239d6a9e85961bb705e74fed9d19b7ccc9",
+    "read.mjs": "76c2214b9d4a159c0eac9a6f5f9905912e0d788ab7528f200593ad1932cbf66a",
+    "server.mjs": "a680c98e4314d1ad3d9f08b78b0c083449c1ee361f27eacf5f7053da0b5a0f0c",
+    "spatial.test.mjs": "a01572c974af23c7877e6edc414faabb63845889f1d5a68bbfebf9dcfa65b7a0",
+    "verdict.mjs": "d2d3f5b98917e89b9a32cb8caf4b905ef40028bb2c9035d976cb955d14b9cc0b",
+    "../style.css": "7501b39fbe21473ec0939b8a94359917bbc7098bbcab4f1e961ee000bb9be05e",
+    "../art.jsx": "d25dbbd809d04d316a6cc005359ca103eaf845117a921b6442fd98ab0eb1b8ae",
+    "../viewport/builder.mjs": "ee65a2e8f997088b794923ab31def3cb72ec9e87a3c3614f0b1e7eade8074867",
+    "../comparison.json": "d675f679e67edaec4d1c06fa6d16fb10877fccf1286171d6db51cebfcda5ee0f",
+    "../../one-world/stage.mjs": "d4ca6a1a7fa04828ce899d4dd02e4eadf43590cc12ec16cba10f7ae1b06a984c",
+    "../../one-world/inputs.json": "317ab79c8057d50843d85362c82cc43fc389ac8d8efc9103fa7295c057c22010",
+    "../../../package-lock.json": "ccfc2e0d0fcd2bae1ff708a78400206b2a7e71f71073c4b25ebaa95fd586cf92",
+    "../candidate/machine.ts": "b88525975bee1afbeadc6034323705c7cc437a601fe6ea372861924aa852abab",
+    "../candidate/camera.ts": "036dea1a153a5e207dfac177298a87dc6bc246761deff6d72ebb1f2ca4ef43db",
+    "../candidate/expand.ts": "4ba8ad84ec645a571d50bc572470d369ff80f61af7b5fdffc2e902af8167dfaf",
+    "../workspace.mjs": "eefbeadef13095eb9c42b0fe383b8668165c30d3dd126ee0c908aecc4a28182f",
+    "../../../code/world-core.ts": "778df2aa1e08e862e0a75dda5e226fde30d492e945e1bfaa5d78141036d45a05",
+    "../../../code/world.ts": "292a4d373c0050efe6b6f3e70aa85c9681c446ea994fb45f7cbde167cd4d1d21",
+    "../../../code/world-models/index.ts": "3dff9b47f6714e40e88aee132df0d9a532b063b05e649f99158f27abcb1f6be5",
+    "../../../code/world-models/measures.ts": "7ade7f215184b6f698be72af564540d6b594ca48aeda36bf0fd75e9ecfc8cc9d",
+    "../../../code/world-models/production.ts": "d431710fa992090b79cec99aeb5d8613decec0e387976a44ce454ffde2c2e2fc",
+    "../../../code/world-models/oil.ts": "066de5881e06321b4247a42accf3377f13e1deeacfdcf5ff158e7a71c6afc1fe",
+    "../../../code/world-models/settlement.ts": "578b2977fea8678f09daf0d9dde4c6d037200c9b457da7062e96167b43f02ff8"
+  },
+  "builder": {
+    "graph": "7294cead6ed8117b6ee6a8aaf493eaafd2d46cb8e1165497377c134559d419c2",
+    "uri": "stdo://releases/v4.0.0-beta.4/",
+    "method": "60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5",
+    "builder": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
+    "version": "3.3.3-dev.w52b.g771c83dda8"
+  },
+  "observation": "3dfb884403d6afb2ba1ba1576f451ad2917de740cceb495531811b01c94f4753",
+  "checks": {
+    "1": {
+      "passed": {
+        "commands": 6,
+        "evaluations": 3,
+        "operations": 54,
+        "digest": "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796",
+        "runs": [
+          {
+            "app": "terminal",
+            "revision": 5,
+            "charge": "$6.00",
+            "pnl": "$15,894.00",
+            "wind": "10 kW"
+          },
+          {
+            "app": "terminal",
+            "revision": 6,
+            "charge": "$9.00",
+            "pnl": "$15,891.00",
+            "wind": "15 kW"
+          },
+          {
+            "app": "east",
+            "revision": 2,
+            "charge": "$3.00",
+            "pnl": "$15,897.00",
+            "wind": "5 kW"
+          }
+        ],
+        "reads": 0,
+        "pulses": 9
+      },
+      "rejected": {
+        "commands": 0,
+        "evaluations": 0,
+        "operations": 0,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "runs": [],
+        "reads": 0,
+        "pulses": 9
+      }
+    },
+    "2": {
+      "passed": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796",
+          "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796",
+          "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796"
+        ],
+        "evaluations": [
+          3,
+          3,
+          3
+        ],
+        "operations": [
+          54,
+          54,
+          54
+        ]
+      },
+      "rejected": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796",
+          "5cf0ccc5e76bbf59bbef95d9c0295728a0450a8ced62c6b8debde040ebaf47a4",
+          "5cf0ccc5e76bbf59bbef95d9c0295728a0450a8ced62c6b8debde040ebaf47a4"
+        ],
+        "evaluations": [
+          3,
+          4,
+          4
+        ],
+        "operations": [
+          54,
+          72,
+          72
+        ]
+      }
+    },
+    "3": {
+      "passed": {
+        "pulses": 9,
+        "commits": 6,
+        "pending": 1,
+        "coalesced": 5,
+        "evaluations": 3
+      },
+      "rejected": {
+        "pulses": 9,
+        "commits": 1,
+        "pending": 1,
+        "coalesced": 0,
+        "evaluations": 1
+      }
+    },
+    "4": {
+      "passed": {
+        "attempts": 6,
+        "intact": 6,
+        "digest": "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796",
+        "expected": "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796"
+      },
+      "rejected": {
+        "attempts": 6,
+        "intact": 0,
+        "digest": "7e61478c2800bffe1d4dc1eda5191c9b69204674fa7fd2b429afa76ec2a45ccb",
+        "expected": "d00e7393d1e4dcfc0e87345903ea9a7d0caad392a042ab1f7361db41f0f18796"
+      }
+    },
+    "5": {
+      "passed": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 504,
+        "firstMismatch": null
+      },
+      "rejected": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 498,
+        "firstMismatch": 1
+      }
+    },
+    "6": {
+      "passed": {
+        "work": [
+          {
+            "size": 39,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      },
+      "rejected": {
+        "work": [
+          {
+            "size": 39,
+            "rows": 39,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "rows": 390,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "rows": 3900,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "rows": 100039,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      }
+    },
+    "7": {
+      "passed": {
+        "bytes": [
+          3941,
+          3941,
+          3941,
+          3941
+        ],
+        "compared": "full HTTP body except revision"
+      },
+      "rejected": {
+        "bytes": [
+          3952,
+          3953,
+          3954,
+          3956
+        ],
+        "compared": "full HTTP body except revision"
+      }
+    },
+    "8": {
+      "passed": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          }
+        ]
+      },
+      "rejected": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 893,
+            "regions": 9,
+            "rows": 4122,
+            "cells": 9,
+            "valid": false
+          },
+          {
+            "groups": 2000,
+            "status": 400,
+            "expected": 4009,
+            "count": 0,
+            "bytes": 23,
+            "regions": 0,
+            "rows": 4122,
+            "cells": 9,
+            "valid": false
+          }
+        ]
+      }
+    },
+    "9": {
+      "passed": {
+        "removed": "Types",
+        "reopened": null,
+        "survivor": "Constitutional chain",
+        "actual": "Constitutional chain",
+        "stale": 400
+      },
+      "rejected": {
+        "removed": "Types",
+        "reopened": "Change classes",
+        "survivor": "Constitutional chain",
+        "actual": "Specification surface rule",
+        "stale": 400
+      }
+    }
+  }
+}

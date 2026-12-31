@@ -1,0 +1,45 @@
+{
+  "restored": {
+    "query": "",
+    "layer": "list",
+    "x": 0,
+    "y": 0,
+    "zoom": 1.5,
+    "scrollY": 0,
+    "focus": "evidence",
+    "active": {
+      "model": "mv.record",
+      "revision": "mv.return.2"
+    },
+    "selection": {
+      "model": "mv.record",
+      "revision": "mv.return.2",
+      "item": "corrected"
+    }
+  },
+  "returns": [
+    {
+      "item": "binding",
+      "focus": "edge-[\"mv.record\",\"mv.return.2\",\"corrected\"]-out-[\"binding\",\"evidence\",null,\"Checks a refusal\",\"[\\\"mv.record\\\",\\\"mv.return.2\\\",\\\"corrected\\\"]\"]",
+      "zoom": "100%"
+    },
+    {
+      "item": "corrected",
+      "focus": "edge-[\"mv.inspection\",\"mv.return.2\",\"binding\"]-in-[\"binding\",\"evidence\",null,\"Checks a refusal\",\"[\\\"mv.record\\\",\\\"mv.return.2\\\",\\\"corrected\\\"]\"]",
+      "zoom": "125%"
+    },
+    {
+      "item": "wrong",
+      "focus": "edge-[\"mv.record\",\"mv.return.2\",\"corrected\"]-out-[\"wrong\",\"relation\",null,\"Compare the same receipt\",\"[\\\"mv.record\\\",\\\"mv.return.2\\\",\\\"corrected\\\"]\"]",
+      "zoom": "100%"
+    }
+  ],
+  "kept": [
+    {
+      "model": "mv.record",
+      "revision": "mv.return.2",
+      "item": "corrected"
+    }
+  ],
+  "noteWasInPreviewBeforeRestart": true
+}

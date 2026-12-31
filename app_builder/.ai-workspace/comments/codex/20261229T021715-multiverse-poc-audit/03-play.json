@@ -1,0 +1,3857 @@
+{
+  "studies": [
+    {
+      "id": "C01",
+      "name": "Builder queue and cameras",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "What frees B and what survives a camera change?",
+      "lineage": "The first isometric trial used the inducted Builder example. The second added a top-down camera.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:99",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:107",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:111"
+      ],
+      "limits": "One active and one waiting item. Oil had only a headless witness here.",
+      "features": [
+        {
+          "name": "Reproduce the decision",
+          "status": "observed",
+          "proof": "Fresh extraction and retained bindings produced identical saved comparisons.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:99"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01"
+          ]
+        },
+        {
+          "name": "Fork at the request",
+          "status": "observed",
+          "proof": "After the tick 2 request, withholding and accepting diverged at tick 3. Completion, release and eligibility followed at ticks 4 through 6.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:99"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P10",
+            "P06"
+          ]
+        },
+        {
+          "name": "Check saved history",
+          "status": "observed",
+          "proof": "Altered records and unavailable implementations were rejected.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:99"
+          ],
+          "models": [
+            "M05",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P08"
+          ]
+        },
+        {
+          "name": "Swap runner and display",
+          "status": "observed",
+          "proof": "Diagnostics and spare capacity varied across four pairs. The trace and eligibility held and restoring the old runner recovered the original.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:105"
+          ],
+          "models": [
+            "M12",
+            "M04"
+          ],
+          "patterns": [
+            "P11",
+            "P17"
+          ]
+        },
+        {
+          "name": "Switch cameras in place",
+          "status": "observed",
+          "proof": "After a collapsed canvas was repaired, paused, timed and restart checks passed with identical exported history.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:115"
+          ],
+          "models": [
+            "M08",
+            "M04"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Rewind without leaking the future",
+          "status": "observed",
+          "proof": "The later T-027 suite checked JSON restore, ignored stale timers, rejected invented parents and protected the shared prefix. Rewind hid later choices and evidence.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:288",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:289",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:291"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P08",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Shipment and G7 recovery",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "Can a player distinguish delayed evidence from a stopped handover?",
+      "lineage": "The lab added oil to both cameras. Handover then added a scheduler and a recorded decision.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:123",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:135",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:139"
+      ],
+      "limits": "The handover uses one non-preemptive lane. An unaided explanation of the stops remained open.",
+      "features": [
+        {
+          "name": "Hide a late entry",
+          "status": "observed",
+          "proof": "The oil reviewer could not see the later entry at cutoff.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:123"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09"
+          ]
+        },
+        {
+          "name": "Change a runner in a copy",
+          "status": "observed",
+          "proof": "Both runners reproduced both timelines. Changing units to starts per hour was refused with consumer paths.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:123"
+          ],
+          "models": [
+            "M12",
+            "M03"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Check early acceptance",
+          "status": "observed",
+          "proof": "The later T-027 regression run confirmed the three-minute window, reviewer availability and permission, paused restore and rejection of inconsistent history.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:21",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:22",
+            "build_tenants/main/tests/delivery-play.test.ts:63"
+          ],
+          "models": [
+            "M11",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P16"
+          ]
+        },
+        {
+          "name": "Change the handover lock",
+          "status": "observed",
+          "proof": "The later T-027 suite distinguished worker loss before review from circular dependency. Releasing the lock enabled fresh review.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:88",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:89",
+            "build_tenants/main/tests/handover.test.ts:36"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P10"
+          ]
+        },
+        {
+          "name": "Distinguish timeout from deadlock",
+          "status": "observed",
+          "proof": "The later T-027 controls separated the cycle from feeders and ready work. Human delay supplied neither a cycle nor consent.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:90",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:267",
+            "build_tenants/main/tests/schedule.test.ts:13"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Recover the G7 decision",
+          "status": "observed",
+          "proof": "Restart used the record made at decision time. A wrong or inaccessible record required escalation.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:135"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P08",
+            "P19"
+          ]
+        },
+        {
+          "name": "Exercise scheduler paths",
+          "status": "observed",
+          "proof": "Graph checks covered 625 reply patterns on four tasks. Both choices ran across 48 plans with restoration after every new branch event.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:137"
+          ],
+          "models": [
+            "M04"
+          ],
+          "patterns": [
+            "P06",
+            "P11"
+          ]
+        },
+        {
+          "name": "Enter from the shelf",
+          "status": "observed",
+          "proof": "The private examples entry opened from the sidecar and extracted examples and MCP checks passed in two engines.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:135",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:137"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P07"
+          ]
+        },
+        {
+          "name": "Avoid repeating a decision",
+          "status": "observed",
+          "proof": "The later T-027 suite verified the saved cursor, fork and events. Recovery required the exact case, revision, reviewer and outcome without another decision.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:91",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:93",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:94"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Trace B and change the setup",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "Can a player follow the cause, change an assumption and return?",
+      "lineage": "Trace extended the queue. The event cue covered the floor and setup started fresh copies.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:147",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:155",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:173"
+      ],
+      "limits": "Slot experiments are local. Some contrast checks stayed inconclusive.",
+      "features": [
+        {
+          "name": "Inspect the source path",
+          "status": "observed",
+          "proof": "Trace B opened eleven items separating Method controls, Builder observations and assumptions. Missing and ambiguous references failed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:147",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:149"
+          ],
+          "models": [
+            "M05",
+            "M02"
+          ],
+          "patterns": [
+            "P03",
+            "P01"
+          ]
+        },
+        {
+          "name": "Resume the paused branch",
+          "status": "observed",
+          "proof": "Keyboard return restored camera, zoom, station, inspection queue, focus and saved bytes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:149"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Track a visible event",
+          "status": "observed",
+          "proof": "Both cameras showed a marker. Narrow and magnified layouts also showed the route below the floor.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:155"
+          ],
+          "models": [
+            "M09",
+            "M08"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Keep inspector focus",
+          "status": "observed",
+          "proof": "A late close stole a new selection in both inspectors. Three repeats passed after repair. An overlapping Trace run timed out before the solo pass.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:157"
+          ],
+          "models": [
+            "M07"
+          ],
+          "patterns": [
+            "P19",
+            "P14"
+          ]
+        },
+        {
+          "name": "Start via form in restricted host",
+          "status": "refuted",
+          "proof": "The standalone examples worked but script-only embedding silently left the original active.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:169"
+          ],
+          "models": [
+            "M11"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Set slots and event budget",
+          "status": "observed",
+          "proof": "Across 256 setups missing capacity withheld computation. Two slots made B eligible immediately and three events stopped before release. Corrected examples and offline return passed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:173",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:181"
+          ],
+          "models": [
+            "M04",
+            "M03"
+          ],
+          "patterns": [
+            "P10",
+            "P18"
+          ]
+        },
+        {
+          "name": "Offer only available destinations",
+          "status": "observed",
+          "proof": "Both engines checked the shelf and conditional project review across 16 widths with no automatic request, opener or referrer.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:181"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Standalone Play capabilities",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "Can replay and presentation change independently of scheduling?",
+      "lineage": "Extracted composition, replay, two queues and two views from the Builder exercise.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:195",
+        "build_tenants/main/dist/multiverse-lab/play-capabilities/README.md:17"
+      ],
+      "limits": "Headless module checks cover a trusted local example. They establish no player assessment.",
+      "features": [
+        {
+          "name": "Replay without queue code",
+          "status": "observed",
+          "proof": "The recorded example passed alone. A first event numbered two was refused.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:193",
+            "build_tenants/main/dist/multiverse-lab/play-capabilities/README.md:18"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate rule checks",
+          "status": "observed",
+          "proof": "Early imports pulled in both queues. Later oil and handover checks ran without them and changing oil broke only its own check.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:191",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:193"
+          ],
+          "models": [
+            "M12",
+            "M13"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Rebuild and roll back a view",
+          "status": "observed",
+          "proof": "Partial trees reproduced six outputs. Display two rolled back alone. All four pairs retained divergence at three and eligibility at six.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:193",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:195"
+          ],
+          "models": [
+            "M12",
+            "M09"
+          ],
+          "patterns": [
+            "P17",
+            "P11"
+          ]
+        },
+        {
+          "name": "Bound composition",
+          "status": "observed",
+          "proof": "The exported setup contract allows one or two slots and an event bound from one to 64. The later T-027 suite checked empty starts at every allowed bound on both runners.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/play-capabilities/README.md:17",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:239"
+          ],
+          "models": [
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P01"
+          ]
+        },
+        {
+          "name": "Guard each append",
+          "status": "observed",
+          "proof": "In the later T-027 suite, out-of-order and unrelated events failed before advancement. Ambiguous or exhausted runners could emit nothing.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:248",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:249",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:250"
+          ],
+          "models": [
+            "M04",
+            "M12"
+          ],
+          "patterns": [
+            "P19",
+            "P08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Private player and narrow panel",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "Can repeated visits and small layouts preserve the trial?",
+      "lineage": "The player consolidated earlier cases and added a narrow board. Its saved-run pilot failed before repair.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:199",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:225",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:256"
+      ],
+      "limits": "Scripted sidecar evidence leaves actual host use and manual assessment open.",
+      "features": [
+        {
+          "name": "Reopen in the same turn",
+          "status": "refuted",
+          "proof": "A second opening timed out. Both the frozen package and current source lost it.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:199"
+          ],
+          "models": [
+            "M07"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Identify each dialog visit",
+          "status": "observed",
+          "proof": "An opening identity isolated delayed closes. The later frozen suite passed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:201",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:209"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P14"
+          ]
+        },
+        {
+          "name": "Read small station controls",
+          "status": "observed",
+          "proof": "The 320 pixel check exposed absent buttons. Both camera layouts gained role-filtered controls and the repaired board passed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:219",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:235"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P05"
+          ]
+        },
+        {
+          "name": "Restore the pilot floor",
+          "status": "refuted",
+          "proof": "Three saved-run checks failed and reopening produced a two-pixel canvas despite matching builds.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:221"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P16"
+          ]
+        },
+        {
+          "name": "Measure the reopened board",
+          "status": "observed",
+          "proof": "Direct measurement and resize observation passed all three restarts and the later packaged checks.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:223",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:225",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:235"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P16"
+          ]
+        },
+        {
+          "name": "Check packaged isolation",
+          "status": "observed",
+          "proof": "Both engines passed 50 sidecar checks each and the induction remained byte-identical.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:256"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Visibility prediction",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "When can a reviewer prove a prediction wrong?",
+      "lineage": "A separate comparison module received only visible shipment events and the clock. The player added rewind and reopen.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:233",
+        "build_tenants/main/dist/multiverse-lab/visibility-1/README.md:19",
+        "build_tenants/main/dist/multiverse-lab/visibility-1/README.md:30"
+      ],
+      "limits": "One observer, one event and service record on one local day. The caller scopes the reports.",
+      "features": [
+        {
+          "name": "Classify a prediction",
+          "status": "observed",
+          "proof": "The isolated checker returned agreement, difference, missing evidence and conflict.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:233",
+            "build_tenants/main/dist/multiverse-lab/visibility-1/README.md:25"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Reject invalid reports",
+          "status": "observed",
+          "proof": "Forged fields, future knowledge and unsupported clocks failed without echoing the payload.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:233"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate divergence from discovery",
+          "status": "observed",
+          "proof": "At cutoff judgement was withheld. The 17:55 divergence became provable at 18:07 or at 17:57 in the earlier-entry copy.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:237"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P10"
+          ]
+        },
+        {
+          "name": "Rewind private knowledge",
+          "status": "observed",
+          "proof": "Rewind hid later evidence. Reopen cleared the prediction without changing saved bytes. Both local MCP cases stayed private.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:237"
+          ],
+          "models": [
+            "M06",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P09"
+          ]
+        },
+        {
+          "name": "Reorder reports safely",
+          "status": "observed",
+          "proof": "Later T-027 controls preserved conflicting accounts and earliest usable support regardless of order. Role and time changes revealed no later entry.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:332",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:334",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:335"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P04",
+            "P09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "G7 stack comparison",
+      "tickets": [
+        "T-027"
+      ],
+      "question": "How do resource limits and weights affect the same batch?",
+      "lineage": "Adds alternative realisations to Play with a separate measured sample and an estimated cloud configuration.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:84",
+        ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:92",
+        "build_tenants/main/design/COVERAGE.md:28",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:285"
+      ],
+      "limits": "One ordered synthetic batch. The warm pool provides neither isolated space nor cost. Independent review and preference identity remained open.",
+      "features": [
+        {
+          "name": "Bind and run two stacks",
+          "status": "observed",
+          "proof": "A.1 finished at 850 ms and B.1 at 950 ms. Separately built capacity, execution and weighting modules reproduced the comparison.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:84"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Substitute a compatible stack",
+          "status": "observed",
+          "proof": "The same runner accepted compatible substitutions and refused invalid units, scope or missing fields. EC2 checks kept per-instance limits explicit.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:295",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:298"
+          ],
+          "models": [
+            "M03",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Rank feasible alternatives",
+          "status": "observed",
+          "proof": "Reweighting reversed 0.60 and 0.40. Equal weights tied at 0.50. Reweighting preserved both traces without rerunning them. Raw durations retained differences lost to rounding.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:84",
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:293"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        },
+        {
+          "name": "Remove a worker",
+          "status": "observed",
+          "proof": "The A.1 copy stopped at 1,102 ms. The original remained available.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:84"
+          ],
+          "models": [
+            "M04",
+            "M03"
+          ],
+          "patterns": [
+            "P10",
+            "P11"
+          ]
+        },
+        {
+          "name": "Measure four Node workers",
+          "status": "partial",
+          "proof": "All outputs matched G7 for 1,000 repeated confirmations in 58.45 ms on one warm pool. Memory and price stayed unknown.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:76",
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:86"
+          ],
+          "models": [
+            "M05",
+            "M13"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Apply an EC2 estimate",
+          "status": "observed",
+          "proof": "A local button worked in both engines after restricted forms failed. Missing cost withheld a ranking when cost mattered.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:86"
+          ],
+          "models": [
+            "M03",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P05"
+          ]
+        },
+        {
+          "name": "Follow a source and return",
+          "status": "observed",
+          "proof": "A nested close initially lost the outer trial. After repair the application routes restored event, camera, zoom, station and keyboard focus.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:78",
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:84",
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:88"
+          ],
+          "models": [
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Identify weight and location semantics",
+          "status": "refuted",
+          "proof": "One preference name covered different weights. No rule read location. The recorded scores cannot establish either capability.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/B-007-independent-qa-review-7.md:466",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:285"
+          ],
+          "models": [
+            "M03",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Protect a saved trial",
+          "status": "observed",
+          "proof": "The retained offline run covered paused reload, stale timers and forged history, revision, settings and branch.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-stacks-evidence/offline.log:297",
+            "build_tenants/main/tests/stacks.test.ts:93"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Open saved comparisons privately",
+          "status": "observed",
+          "proof": "Both engines opened four examples and passed five packaged interchange and isolation probes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:88"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Failed worker map",
+      "tickets": [
+        "T-027"
+      ],
+      "question": "Can the player diagnose a missed deadline on the floor?",
+      "lineage": "A separate map opened a paused failure from the frozen stack comparison with both options visible.",
+      "evidence": [
+        "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/Study.md:3",
+        "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/Study.md:7"
+      ],
+      "limits": "Labels and shortcuts remained hypotheses for an unaided trial.",
+      "features": [
+        {
+          "name": "Focus the failed station",
+          "status": "observed",
+          "proof": "Scripted inspection exposed the 102 ms overrun. Focus, zoom and eight widths passed.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/last:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:599",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-chromium:1"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P12",
+            "P13"
+          ]
+        },
+        {
+          "name": "Queue inspections and recover",
+          "status": "observed",
+          "proof": "The check covered queue, priority, original and source path with no outgoing requests. Preference switched between B.1 and A.1.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/last:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:571"
+          ],
+          "models": [
+            "M03",
+            "M07"
+          ],
+          "patterns": [
+            "P06",
+            "P11"
+          ]
+        },
+        {
+          "name": "Inspect privately in MCP",
+          "status": "observed",
+          "proof": "The two engines passed inspection and return. The scripted path checked WM-05, Workers at event five and zero share or follow messages.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-chromium:2",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-webkit:2",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:606",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:615"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Return from a rule to the same camera",
+          "status": "observed",
+          "proof": "Workers showed 334 × 3 ms. Zoom exposed WM-05 and Back retained Top down at event five. Right-clicking Limits also exposed WM-05.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/last:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:550",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:554",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:557",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:564"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P12"
+          ]
+        },
+        {
+          "name": "Inspect stations in order",
+          "status": "observed",
+          "proof": "Shift-clicks queued Batch then Review. Next selected Batch and Clear removed Next. The MCP route separately queued Workers before visiting Limits.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/last:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:558",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:563",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-chromium:2",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-webkit:2",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:603"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P06",
+            "P03"
+          ]
+        },
+        {
+          "name": "Keep station comparisons",
+          "status": "implemented",
+          "proof": "Ctrl or Command toggles station pins. Shift-Enter adds an inspection and duplicate queue entries are suppressed. The scripted queue result does not establish pin behavior.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:242",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:291",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:311"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P12",
+            "P13"
+          ]
+        },
+        {
+          "name": "Reset local inspection state",
+          "status": "implemented",
+          "proof": "Replay seeks zero and starts playback. Transport, stack card changes and switching to the worker-loss branch clear zoom, pins and pending inspections. Escape requests focus return outside an open proof.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:216",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:225",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:251",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:285",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:330"
+          ],
+          "models": [
+            "M10",
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P14",
+            "P08"
+          ]
+        },
+        {
+          "name": "Test priority against a hard deadline",
+          "status": "observed",
+          "proof": "Favour cost left the 102 ms miss in view. Returning to four workers kept event five and showed B.1 preferred. Favour speed switched preference to A.1.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/last:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:567",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:573"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Find the first divergence",
+          "status": "observed",
+          "proof": "First difference moved to event three. Step advanced to four.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/last:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:574"
+          ],
+          "models": [
+            "M04",
+            "M07"
+          ],
+          "patterns": [
+            "P08",
+            "P03"
+          ]
+        },
+        {
+          "name": "Read both options as evidence arrives",
+          "status": "implemented",
+          "proof": "Cards expose elapsed time from event three and peak memory from four, distinguish unknown cost and defer scoring. A slider and equal weights supplement the two tested presets.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:329",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:333",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:336",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:339"
+          ],
+          "models": [
+            "M09",
+            "M05",
+            "M03"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Rebind the original setup",
+          "status": "implemented",
+          "proof": "The map retains stack selectors and an EC2 model editor. Duplicate choices are disabled and setup edits are disabled on the copy. The map checks do not establish a fresh EC2 trial.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:342",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:345",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:348",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:350"
+          ],
+          "models": [
+            "M03",
+            "M11"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep project selection private",
+          "status": "observed",
+          "proof": "Browser and embedded checks found no file input in Play and rejected the selection query after returning to Projects.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-chromium:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/ux-webkit:1",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:600",
+            "build_tenants/main/dist/multiverse-lab/t027-map-study-notes/study.patch:616"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Trade lifecycles and category time",
+      "tickets": [
+        "T-026",
+        "T-028"
+      ],
+      "question": "What held up a close and what was knowable then?",
+      "lineage": "The initial read-only timeline and Systems pivot gained a receipt policy switch before the parallel round.",
+      "evidence": [
+        "build_tenants/main/studies/lifecycles/README.md:46",
+        "build_tenants/main/studies/lifecycles/README.md:48",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:289",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:22"
+      ],
+      "limits": "Single subject and UTC day with synthetic timings. No book aggregation or trader walkthrough.",
+      "features": [
+        {
+          "name": "Trust the initial dependency diagram",
+          "status": "refuted",
+          "proof": "Drawn dependencies did not control the first close and a missing result appeared ready. The later category-time repair changed the decision logic.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/B-007-independent-qa-review-7.md:417"
+          ],
+          "models": [
+            "M04",
+            "M02"
+          ],
+          "patterns": [
+            "P02"
+          ]
+        },
+        {
+          "name": "Compare three closes",
+          "status": "observed",
+          "proof": "G7 waited for risk, N4 for P&L and W2 had both by 17:00. G7 receipt came at 17:32 and ledger output at 18:28.",
+          "refs": [
+            "build_tenants/main/studies/lifecycles/README.md:44"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P06",
+            "P11"
+          ]
+        },
+        {
+          "name": "Pivot to producer and back",
+          "status": "observed",
+          "proof": "The journey followed work and output between lanes and Systems. Dashed dependencies distinguished missing inputs and Back recovered the cycle.",
+          "refs": [
+            "build_tenants/main/studies/lifecycles/README.md:44",
+            "build_tenants/main/studies/lifecycles/README.md:48"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Move the time window",
+          "status": "observed",
+          "proof": "Both engines exercised cutoff, rewind, date, zoom, selection, case switching and playback. A clock edge was rerouted around calculators.",
+          "refs": [
+            "build_tenants/main/studies/lifecycles/README.md:48",
+            "build_tenants/main/studies/lifecycles/README.md:9"
+          ],
+          "models": [
+            "M06",
+            "M08"
+          ],
+          "patterns": [
+            "P09",
+            "P12"
+          ]
+        },
+        {
+          "name": "Switch the close rule",
+          "status": "observed",
+          "proof": "Waiting opened the packet at 17:32. Receipt by 17:00 excluded the late result. Both engines passed the policy switch.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:282",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:289",
+            "build_tenants/main/studies/lifecycles/model.test.mjs:77"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P09",
+            "P04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Shared examples and adapter checks",
+      "tickets": [
+        "T-026",
+        "T-028",
+        "T-032"
+      ],
+      "question": "Could independent implementations pass without doing the work?",
+      "lineage": "The category-time rehearsal revised the original comparison before v3 added typed decisions and permissions.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/B-007-independent-qa-review-7.md:38",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:280",
+        ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:103",
+        ".ai-workspace/comments/codex/20261227T004943_HANDOFF_t028-independent-recheck.md:7"
+      ],
+      "limits": "Shared checks and copy rehearsals support handoff only. The concurrent browser suite remained unreliable.",
+      "features": [
+        {
+          "name": "Trust the first joint result",
+          "status": "refuted",
+          "proof": "The example lacked causes, a second time and rule provenance. Six adapters computing nothing passed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/B-007-independent-qa-review-7.md:78",
+            ".ai-workspace/tickets/backlog/B-007-independent-qa-review-7.md:278"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Reject constants in version two",
+          "status": "observed",
+          "proof": "All six constant adapters failed once causes, source identities, role timing and changed inputs were represented. A missing mapping stayed unresolved.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:280"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Preserve a return across shared changes",
+          "status": "observed",
+          "proof": "A watched ticket edit had blocked returns. Revised checkpoints tracked 407 inputs and 15 controls separately, allowing original-copy returns while refusing stale joins.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/B-007-independent-qa-review-7.md:320",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:281"
+          ],
+          "models": [
+            "M01",
+            "M12"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Check the platform copy",
+          "status": "observed",
+          "proof": "The original private base could not run. A later coordinator rerun passed 17 checks on the T-032 copy after CLI loopback failed. Desktop behaviour remains unknown.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/B-008-independent-qa-review-8.md:278",
+            ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:283",
+            "build_tenants/main/studies/one-world-review/README.md:81"
+          ],
+          "models": [
+            "M12",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Challenge the reference checker",
+          "status": "observed",
+          "proof": "Constant outputs, a false delivery cause, calendar offset errors and an unmapped receipt triggered distinct refusals.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:86",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:88",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:90"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Require actual adapters",
+          "status": "observed",
+          "proof": "A blank copy refused the headless command and identified all four missing implementations.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:92"
+          ],
+          "models": [
+            "M12"
+          ],
+          "patterns": [
+            "P19"
+          ]
+        },
+        {
+          "name": "Recheck concurrent timeouts",
+          "status": "partial",
+          "proof": "253 of 265 passed together. All twelve failures passed serially but a different page timed out and passed alone.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:103",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:160"
+          ],
+          "models": [
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "One-world v3 contract",
+      "tickets": [
+        "T-028",
+        "T-034"
+      ],
+      "question": "Do the checks distinguish recorded decisions from guesses?",
+      "lineage": "Initial controls and a first repair still admitted shortcuts. A further independent recheck passed the kit for handoff.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:145",
+        ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:154",
+        ".ai-workspace/comments/codex/20261227T004943_HANDOFF_t028-independent-recheck.md:7"
+      ],
+      "limits": "Two-input trade mechanism only. Three other catalogues lacked equivalent typed relationships.",
+      "features": [
+        {
+          "name": "Vary navigation independently",
+          "status": "observed",
+          "proof": "A rule-based two-answer stub passed 13 checks. Varying camera, perspective and pin rejected it and a command-driven substitute passed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:125",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:131"
+          ],
+          "models": [
+            "M07",
+            "M09"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Validate actual history",
+          "status": "observed",
+          "proof": "False parents, changed revisions and manufactured packets passed early checks. Revised controls tested path, chronology, audience and consumption.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:126",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:127",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:131"
+          ],
+          "models": [
+            "M01",
+            "M04"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reject relabelled evidence",
+          "status": "observed",
+          "proof": "Later facts under earlier headers and regressing confirmations exposed gaps. The revised missing-receipt case returned unresolved.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:128",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:129",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:131"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Infer admission from start or name",
+          "status": "refuted",
+          "proof": "Both guesses passed the earlier 13 pairs and failed new late and within-cutoff cases.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:151"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Read the declared policy",
+          "status": "observed",
+          "proof": "A scratch simulator passed 17 pairs per seed. Changed operations, audiences and a P-only policy exercised declarations.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:151",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:153",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:160"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Test responsibility separately",
+          "status": "observed",
+          "proof": "The old test rewarded a repeated timeline. The revised check accepted grouped responsibility and rejected that unchanged timeline.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:152",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:160"
+          ],
+          "models": [
+            "M09",
+            "M02"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Provider and calculation bindings",
+      "tickets": [
+        "T-029"
+      ],
+      "question": "Can users inspect a provider without a consumer and count real work?",
+      "lineage": "The models lane returned 26 tests and 17 comparator pairs. Its private results preceded integration.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:70",
+        ".ai-workspace/tickets/backlog/T-029-compile-models-and-bindings.md:23"
+      ],
+      "limits": "Catalogue inspection preserves unresolved links. Trade execution semantics do not automatically transfer.",
+      "features": [
+        {
+          "name": "Inspect publications alone",
+          "status": "observed",
+          "proof": "Standalone inspection retained typed paths without a consumer or forecast. Four catalogues preserved unresolved references.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:16",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:17",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:41"
+          ],
+          "models": [
+            "M01",
+            "M02"
+          ],
+          "patterns": [
+            "P01",
+            "P03"
+          ]
+        },
+        {
+          "name": "Distinguish reference from performance",
+          "status": "observed",
+          "proof": "Two references cost once and separate calls cost twice. Weights and a new perspective left work and provider intact.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:18",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:19",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:7"
+          ],
+          "models": [
+            "M03",
+            "M02"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Bind declared actors",
+          "status": "observed",
+          "proof": "New policy, operation and actor came from declarations. Ambiguous owners and unmapped audiences failed.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:20",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:38",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:39"
+          ],
+          "models": [
+            "M02",
+            "M11"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep display outside the provider",
+          "status": "observed",
+          "proof": "Camera, consumer dependency and stale mark were refused without mutation.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:21",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:22",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:23"
+          ],
+          "models": [
+            "M01",
+            "M08"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Validate operands and clocks",
+          "status": "observed",
+          "proof": "Ambiguous input, incompatible units and incorrect timezone offset failed without mutation.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:25",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:27",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:30"
+          ],
+          "models": [
+            "M03",
+            "M06"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Validate scheduled work",
+          "status": "observed",
+          "proof": "Duplicate performance, unavailable starting input and negative duration failed.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:33",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:36",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:37"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "Branch owner and replay",
+      "tickets": [
+        "T-030"
+      ],
+      "question": "Which facts survive restart, corrections and forks?",
+      "lineage": "The simulation lane passed 18 private checks. Tied receipt ordering needed an integration repair.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:71",
+        ".ai-workspace/tickets/backlog/T-030-record-and-replay-one-branch.md:23",
+        "build_tenants/main/studies/one-world/FINDINGS.md:10"
+      ],
+      "limits": "These are simulated inbox decisions. Imported events retain their own clocks and carry no execution grant.",
+      "features": [
+        {
+          "name": "Decide from receipts",
+          "status": "observed",
+          "proof": "Late delivery left hard close blocked. Waiting distinguished withheld from delayed work. Optional P could remain unused.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:67",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:68",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:70"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P06",
+            "P09"
+          ]
+        },
+        {
+          "name": "Rebuild from JSON",
+          "status": "observed",
+          "proof": "Minute steps matched full runs. Restored prefixes reproduced the block without future evidence and fresh processes needed no caches.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:71",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:72",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:84"
+          ],
+          "models": [
+            "M04"
+          ],
+          "patterns": [
+            "P08",
+            "P16"
+          ]
+        },
+        {
+          "name": "Refuse unsupported history",
+          "status": "observed",
+          "proof": "A missing seal left absence unproved. Broken causes or edited past schedules failed even when references looked valid.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:73",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:79",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:80"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P08"
+          ]
+        },
+        {
+          "name": "Append corrections",
+          "status": "observed",
+          "proof": "A correction preserved the earlier effective time and existing packet.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:75"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P08"
+          ]
+        },
+        {
+          "name": "Fork before delivery",
+          "status": "observed",
+          "proof": "The prefix survived while dependent delivery moved. Concealed plan changes were refused.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:76",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:82"
+          ],
+          "models": [
+            "M04",
+            "M01"
+          ],
+          "patterns": [
+            "P10",
+            "P19"
+          ]
+        },
+        {
+          "name": "Read observed history",
+          "status": "observed",
+          "proof": "Five oil stops were retained without simulation or guessed clock conversion.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:78",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:83"
+          ],
+          "models": [
+            "M13",
+            "M06"
+          ],
+          "patterns": [
+            "P08",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "name": "Delay diagnosis",
+      "tickets": [
+        "T-031"
+      ],
+      "question": "How far can an explanation follow permitted evidence?",
+      "lineage": "The analysis lane compared trials before the integration check separated effective time from knowledge.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:72",
+        ".ai-workspace/tickets/backlog/T-031-explain-a-delay-from-evidence.md:23",
+        "build_tenants/main/studies/one-world/evidence/unmodified-private.log:15"
+      ],
+      "limits": "An incomplete chain can support an early difference without supporting total duration.",
+      "features": [
+        {
+          "name": "Separate participant and record",
+          "status": "observed",
+          "proof": "Equal arrivals supported different explanations only during record inspection. Invisible forecasts left participant diagnosis unchanged.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:1",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:2",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:13"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P09",
+            "P11"
+          ]
+        },
+        {
+          "name": "Stop at the first gap",
+          "status": "observed",
+          "proof": "Later records could not bridge a missing middle link. A supported decision survived incomplete delivery evidence.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:4",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:5",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:9"
+          ],
+          "models": [
+            "M05",
+            "M04"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Distinguish incomplete evidence",
+          "status": "observed",
+          "proof": "Withheld delivery, missing proof, unmapped time and conflict differed. Neither exclusion without seal nor readiness without accessible cause was certified.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:6",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:7",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:8"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P09"
+          ]
+        },
+        {
+          "name": "Compare compatible revisions",
+          "status": "observed",
+          "proof": "Incompatible bindings failed. Partial receipts did not establish equality or full durations.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:11",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:12",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:15"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "name": "Independent readers",
+      "tickets": [
+        "T-032"
+      ],
+      "question": "Can a reader lose contact or change authority without changing history?",
+      "lineage": "The platform lane exercised actual local and separate process reads. Later joint checks exposed further prefix and visibility defects.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:73",
+        ".ai-workspace/tickets/backlog/T-032-serve-independent-readers.md:23",
+        ".ai-workspace/tickets/backlog/B-008-independent-qa-review-8.md:138"
+      ],
+      "limits": "These private platform checks preceded joint repairs. Synthetic grants and bounded histories only. Per-user persistence after a project revision remains unproved.",
+      "features": [
+        {
+          "name": "Validate before applying",
+          "status": "observed",
+          "proof": "Bad authority, broken causes and crossed time, trial, branch or grant were refused atomically.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:42",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:43",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:45"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Expire quietly",
+          "status": "observed",
+          "proof": "Lease expiry and recovery passed. Latest confirmation could not regress after failure or pinning.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:44",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:57"
+          ],
+          "models": [
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Delay real replies",
+          "status": "observed",
+          "proof": "Local and process reads exercised loss, delay, failure and authority changes, including trial and branch crossings.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:50",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:55",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:63"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Restrict imports and payloads",
+          "status": "observed",
+          "proof": "Undeclared downgrade fields and nonpublic nested values failed. Effective filtering omitted a cause without synthesising it.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:64",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:65",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:66"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "name": "Linked visit state",
+      "tickets": [
+        "T-033"
+      ],
+      "question": "Which coordinates follow another visit and which stay local?",
+      "lineage": "The interaction lane had 19 operator tests. These retained joined checks exercise the staged visit candidate.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:74",
+        ".ai-workspace/tickets/backlog/T-033-link-and-pin-visits.md:23",
+        "build_tenants/main/studies/one-world-play/prior-RETURN.md:23"
+      ],
+      "limits": "The original static Builder response needed a further repair in Play. No multi-user HUD service was tested.",
+      "features": [
+        {
+          "name": "Link time and subject separately",
+          "status": "observed",
+          "proof": "Split linked both coordinates. Pins and cameras remained independent. Local mode stopped propagation and linked movement preserved local focus and Back.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:26",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:36"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P15"
+          ]
+        },
+        {
+          "name": "Retrace the chosen edge",
+          "status": "observed",
+          "proof": "Pointer and keyboard produced identical states. Paths kept initiating focus and camera changes added no Back stops or commands.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:27",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:28",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:42"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Detach, rejoin and close",
+          "status": "observed",
+          "proof": "Detached movement stayed local. Rejoin was explicit. Invalid peer combinations failed and duplicate identities could not revive a pane.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:29",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:37"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P15",
+            "P19"
+          ]
+        },
+        {
+          "name": "Restore personal context",
+          "status": "observed",
+          "proof": "Panel, layer, kept items and scroll returned with the opener. Restore stripped grants, replies and pending work. Malformed layouts could not replace the current one.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:30",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:38",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:43"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reject obsolete answers",
+          "status": "observed",
+          "proof": "Only the pending pane accepted an answer. Changing projection or leaving and returning invalidated delayed responses before any field changed.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:31",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:32",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:33"
+          ],
+          "models": [
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "name": "Views of one subject",
+      "tickets": [
+        "T-034"
+      ],
+      "question": "Can several renderings retain the same authorised meaning?",
+      "lineage": "The visualisation lane had 15 operator tests. Staged checks compared scenes and hidden alternatives.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:75",
+        ".ai-workspace/tickets/backlog/T-034-show-one-subject-in-several-views.md:27",
+        "build_tenants/main/studies/one-world-play/evidence/checks-0.log:50"
+      ],
+      "limits": "Typed trade relationships support drill-down. Catalogue labels alone supplied no edges.",
+      "features": [
+        {
+          "name": "Draw ordered business lanes",
+          "status": "observed",
+          "proof": "Streaming and batch order, dates, actual seal and supported dependencies survived rendering.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:44",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:48"
+          ],
+          "models": [
+            "M09",
+            "M04"
+          ],
+          "patterns": [
+            "P13",
+            "P06"
+          ]
+        },
+        {
+          "name": "Group by responsibility",
+          "status": "observed",
+          "proof": "Ownership links drove grouping. Two owner nodes for one actor grouped together. Ambiguity stayed explicit.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:45",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:46",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:53"
+          ],
+          "models": [
+            "M09",
+            "M02"
+          ],
+          "patterns": [
+            "P04",
+            "P13"
+          ]
+        },
+        {
+          "name": "Inspect nested systems",
+          "status": "observed",
+          "proof": "Cameras preserved claims and text. Parts kept selection and cycles or missing revisions produced no invented edges.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:47",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:49",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:55"
+          ],
+          "models": [
+            "M08",
+            "M02"
+          ],
+          "patterns": [
+            "P12",
+            "P03"
+          ]
+        },
+        {
+          "name": "Show knowledge state",
+          "status": "observed",
+          "proof": "Confirmed waiting, historical pin, unmapped time and unknown freshness differed. Crossed diagnoses and duplicate facts failed.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:51",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:52"
+          ],
+          "models": [
+            "M09",
+            "M06"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Suppress indirect disclosure",
+          "status": "observed",
+          "proof": "Restricted success and block produced identical bytes and counts. No private labels or empty lanes appeared. Mutating a scene left other renderings intact.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:54",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:56",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:58"
+          ],
+          "models": [
+            "M09",
+            "M06"
+          ],
+          "patterns": [
+            "P13",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "name": "One-world headless integration",
+      "tickets": [
+        "T-029",
+        "T-030",
+        "T-031",
+        "T-032",
+        "T-035"
+      ],
+      "question": "Can multiple readers explain the same decisions without changing the owner log?",
+      "lineage": "Four real adapters joined. The six lane suites were separate. R1 through R6 repaired integration defects before the proof itself went to QA.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:77",
+        "build_tenants/main/studies/one-world/RETURN.md:19",
+        "build_tenants/main/studies/one-world/RETURN.md:20",
+        "build_tenants/main/studies/one-world-review/README.md:55"
+      ],
+      "limits": "The corrected candidate passed 72 private and 20 integration checks. Independent review later challenged the strength of its negative controls.",
+      "features": [
+        {
+          "name": "Treat private passes as joint proof",
+          "status": "refuted",
+          "proof": "Reconstructing pristine returns passed all 72 private tests but failed six joint regressions.",
+          "refs": [
+            "build_tenants/main/studies/one-world/RETURN.md:22",
+            "build_tenants/main/studies/one-world/FINDINGS.md:7",
+            "build_tenants/main/studies/one-world/FINDINGS.md:12"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Restore before future pins",
+          "status": "observed",
+          "proof": "R1 stopped requiring future pins for early prefixes. Every restored prefix could be read.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:17",
+            "build_tenants/main/studies/one-world/FINDINGS.md:7"
+          ],
+          "models": [
+            "M04",
+            "M01"
+          ],
+          "patterns": [
+            "P08",
+            "P01"
+          ]
+        },
+        {
+          "name": "Retain optional admissions",
+          "status": "observed",
+          "proof": "R2 preserved ordered optional receipt evidence even when consumption required fewer roles.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:18",
+            "build_tenants/main/studies/one-world/FINDINGS.md:8"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P06"
+          ]
+        },
+        {
+          "name": "Map clocks explicitly",
+          "status": "observed",
+          "proof": "R3 required an actual common coordinate for observed cross-clock causes.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:19",
+            "build_tenants/main/studies/one-world/FINDINGS.md:9"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Order tied receipts",
+          "status": "observed",
+          "proof": "R4 put tied receipts before admissions and seal across policy, cutoff and restart cases.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:20",
+            "build_tenants/main/studies/one-world/FINDINGS.md:10"
+          ],
+          "models": [
+            "M04"
+          ],
+          "patterns": [
+            "P06",
+            "P08"
+          ]
+        },
+        {
+          "name": "Hide paths before start",
+          "status": "observed",
+          "proof": "R5 omitted a path until start was visible and followed the declared terminal receipt, including X.in.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:15",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:21",
+            "build_tenants/main/studies/one-world/FINDINGS.md:11"
+          ],
+          "models": [
+            "M06",
+            "M02"
+          ],
+          "patterns": [
+            "P09",
+            "P02"
+          ]
+        },
+        {
+          "name": "Separate effective and known time",
+          "status": "observed",
+          "proof": "R6 allowed independent effective bounds and retained future-fact refusal.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:22",
+            "build_tenants/main/studies/one-world/FINDINGS.md:12"
+          ],
+          "models": [
+            "M06"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Compare independent readers",
+          "status": "observed",
+          "proof": "Zero, one and multiple process readers preserved every case history. Hidden success and block yielded identical observer bytes.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:3",
+            "build_tenants/main/studies/one-world/proof.test.mjs:28",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:11"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P11",
+            "P09"
+          ]
+        },
+        {
+          "name": "Replay decisions and resource assumptions",
+          "status": "observed",
+          "proof": "Sixteen decisions passed checks of commands, cost and recorded evidence. Causal prefixes and active minutes restarted without future disclosure.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:4",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:5",
+            "build_tenants/main/studies/one-world/proof.test.mjs:20"
+          ],
+          "models": [
+            "M04",
+            "M03"
+          ],
+          "patterns": [
+            "P08",
+            "P09",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compare delay mechanisms",
+          "status": "observed",
+          "proof": "Baseline desk knowledge at 17:08 preceded controller receipt at 17:32. Slow calculation reached the same receipt with 25, 7 and 0 minutes instead of 1, 7 and 24.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/README.md:47",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:6",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:51"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P11"
+          ]
+        },
+        {
+          "name": "Test interventions",
+          "status": "observed",
+          "proof": "The integrated candidate admitted the 16:28 start at 17:00 before seal and stayed waiting when delivery was withheld. The contract expected immediate delivery to miss close and earlier recovery of an unrelated worker to leave the path unchanged. Only the private lane reported those two checks separately.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:1",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:6",
+            "build_tenants/main/studies/one-world/proof.test.mjs:83",
+            "build_tenants/main/studies/one-world/proof.test.mjs:84",
+            "build_tenants/main/studies/one-world/proof.test.mjs:120",
+            "build_tenants/main/studies/one-world/evidence/unmodified-private.log:3",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:53",
+            ".ai-workspace/tickets/backlog/T-028-one-world-contract.md:54"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P10",
+            "P06"
+          ]
+        },
+        {
+          "name": "Lose the last notice",
+          "status": "observed",
+          "proof": "Process checks covered silent loss, failed refresh, duplicate recovery, crossed requests and grant changes. Unconfirmed latest became unknown without another owner event.",
+          "refs": [
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:1",
+            "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:2",
+            "build_tenants/main/studies/one-world-review/README.md:47"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Compare the corrected outputs",
+          "status": "observed",
+          "proof": "The Writer comparator covered 17 pairs, six extra histories and 28 read and diagnosis windows. The operator grid was separate support evidence.",
+          "refs": [
+            "build_tenants/main/studies/one-world/RETURN.md:21",
+            "build_tenants/main/studies/one-world-review/README.md:93"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "name": "Independent QA and supplemental controls",
+      "tickets": [
+        "T-035"
+      ],
+      "question": "Did the proof actually challenge each adapter and the consumer?",
+      "lineage": "The 207-file review returned revise. Eleven supplemental files retained those implementations. The combined 218-file recheck passed with qualifications.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-review/README.md:37",
+        "build_tenants/main/studies/one-world-review/README.md:38",
+        "build_tenants/main/studies/one-world-review/README.md:41",
+        "build_tenants/main/studies/one-world-review/README.md:57"
+      ],
+      "limits": "The result covers G7 and permitted transfers. Diagnosis alone does not authenticate arbitrary answers. The public schema stayed unchanged.",
+      "features": [
+        {
+          "name": "Credit the original fault injections",
+          "status": "refuted",
+          "proof": "Analysis ran against fresh data after an unrelated mutation. Compiler and platform controls edited outputs after the call.",
+          "refs": [
+            "build_tenants/main/studies/one-world-verification/RETURN.md:7",
+            "build_tenants/main/studies/one-world-review/README.md:55"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Count a malformed append probe",
+          "status": "refuted",
+          "proof": "The first dash append set an array property. The corrected disconnected append left diagnosis unchanged and moving only receipt removed durations.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/README.md:62"
+          ],
+          "models": [
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Replace compile and simulate",
+          "status": "observed",
+          "proof": "The same consumer rejected an incorrect work cost and invalid causes through actual substituted functions.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/combined.txt:22",
+            "build_tenants/main/studies/one-world-review/combined.txt:23",
+            "build_tenants/main/studies/one-world-review/combined.txt:37"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Check reader provenance",
+          "status": "observed",
+          "proof": "The consumer caught a future fact and a plausible forgery by comparison with the owner projection.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/combined.txt:24",
+            "build_tenants/main/studies/one-world-review/combined.txt:25",
+            "build_tenants/main/studies/one-world-review/README.md:57"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Challenge diagnosis",
+          "status": "observed",
+          "proof": "Wrong identity, an unpermitted citation and mutation of the detached input failed separately.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/combined.txt:26",
+            "build_tenants/main/studies/one-world-review/combined.txt:27",
+            "build_tenants/main/studies/one-world-review/combined.txt:28"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Count eight substantive failures",
+          "status": "refuted",
+          "proof": "QA credited seven. The append attempt called a denial stub. Input mutation supplied the substantive reader effect check.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/README.md:56",
+            "build_tenants/main/studies/one-world-review/combined.txt:29"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Substitute one analyser",
+          "status": "observed",
+          "proof": "A forward support table agreed on 33 calls including a partial prefix. The consumer retained the original evidence inspector.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/README.md:58",
+            "build_tenants/main/studies/one-world-review/combined.txt:31",
+            "build_tenants/main/studies/one-world-verification/RETURN.md:9"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P17",
+            "P11"
+          ]
+        },
+        {
+          "name": "Transfer static inspection",
+          "status": "observed",
+          "proof": "STDO, Builder and Multiverse references used the existing perspective helper. Sixteen transfer reads overall supported no general inbox diagnosis beyond G7.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/README.md:59",
+            "build_tenants/main/studies/one-world-verification/RETURN.md:11",
+            "build_tenants/main/studies/one-world-review/combined.txt:39"
+          ],
+          "models": [
+            "M02",
+            "M06"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Read imported shipment and queue events",
+          "status": "observed",
+          "proof": "The operator saw the 17:55 transfer by 18:00 and the reviewer only at 18:07. Both restored Builder histories preserved three ticks without inventing inbox execution.",
+          "refs": [
+            "build_tenants/main/studies/one-world-verification/RETURN.md:11",
+            "build_tenants/main/studies/one-world-review/combined.txt:32"
+          ],
+          "models": [
+            "M13",
+            "M06"
+          ],
+          "patterns": [
+            "P09",
+            "P08"
+          ]
+        },
+        {
+          "name": "Explain incomplete mechanisms",
+          "status": "observed",
+          "proof": "Four joined evidence records showed support and first gaps. Moving receipt produced conflict and no duration. Withholding left owner unknown. Missing calculation left only start supported.",
+          "refs": [
+            "build_tenants/main/studies/one-world-verification/RETURN.md:13",
+            "build_tenants/main/studies/one-world-review/combined.txt:40",
+            "build_tenants/main/studies/one-world-review/README.md:60"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "name": "One-world Play and A/B visits",
+      "tickets": [
+        "T-033",
+        "T-034",
+        "T-036"
+      ],
+      "question": "Can a player hold the original decision while investigating another perspective or trial?",
+      "lineage": "Play staged the corrected headless candidate and the two view returns. It repaired static reads, then geometry and the browser harness. The final operator used play-6f94fb0420d5fde3.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-play/prior-RETURN.md:21",
+        "build_tenants/main/studies/one-world-review/play/README.md:5",
+        "build_tenants/main/studies/one-world-review/play/README.md:18",
+        "build_tenants/main/studies/one-world-review/play/README.md:26",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:23"
+      ],
+      "limits": "One run supports different roles and times. Alternative trials use other runs. Offline operator automation supplies no independent player verdict or durable per-user service.",
+      "features": [
+        {
+          "name": "Accept a real static answer unchanged",
+          "status": "refuted",
+          "proof": "The initial join failed when Builder returned null confirmation.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/static-red.log:1",
+            "build_tenants/main/studies/one-world-play/prior-RETURN.md:23"
+          ],
+          "models": [
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P19"
+          ]
+        },
+        {
+          "name": "Visit the Builder catalogue",
+          "status": "observed",
+          "proof": "After the repair static answers needed no invented time. Following and returning kept the other visit and original trial.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:24",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:15",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:80"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Scrub recorded trials",
+          "status": "observed",
+          "proof": "Six standard trials under both policies and 162 cursor observations covered pre-start and empty prefixes without future disclosure.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/prior-RETURN.md:40",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:3",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:17"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P08",
+            "P09"
+          ]
+        },
+        {
+          "name": "Predict before investigating",
+          "status": "observed",
+          "proof": "The neutral rule disclosed neither arrivals nor outcome. The operator verified prediction before clocks and navigation. No unsupported cost was supplied.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:16",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:54",
+            "build_tenants/main/studies/one-world-play/RETURN.md:9"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P05"
+          ]
+        },
+        {
+          "name": "Hold A while moving B",
+          "status": "observed",
+          "proof": "Independent inspection of the 17:32 record preserved controller evidence at 17:00. Time and subject pins protected different coordinates.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:55",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:72",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:73"
+          ],
+          "models": [
+            "M10",
+            "M06"
+          ],
+          "patterns": [
+            "P15",
+            "P09"
+          ]
+        },
+        {
+          "name": "Compare another run",
+          "status": "observed",
+          "proof": "Earlier start and faster delivery had distinguishable evidence. The original remained available while inspecting the alternative.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:56",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:4",
+            "build_tenants/main/studies/one-world-review/play/README.md:26"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P10",
+            "P11"
+          ]
+        },
+        {
+          "name": "Return to the initiating mark",
+          "status": "observed",
+          "proof": "The operator followed a producer into isometric detail. Keyboard Back restored focus and replay checks retained selection and camera. Later Project Play found a selection counterexample.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:57",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:74",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:7"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Preserve evidence across scenes",
+          "status": "observed",
+          "proof": "Hidden alternatives had identical observer text and geometry. Responsibility and camera changes preserved permitted evidence.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:5",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:6",
+            "build_tenants/main/studies/one-world-play/prior-RETURN.md:40"
+          ],
+          "models": [
+            "M09",
+            "M06"
+          ],
+          "patterns": [
+            "P13",
+            "P09"
+          ]
+        },
+        {
+          "name": "Bind worker responses",
+          "status": "observed",
+          "proof": "The projection thread received only an authorised answer. A new grant rejected even identical bytes from an old pane session.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:19",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:20",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:23"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Detach and recover",
+          "status": "observed",
+          "proof": "An offline worker supplied the pane projection. Failed refresh visibly qualified the last confirmation and lost notice expired the latest claim.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:77",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:78",
+            "build_tenants/main/studies/one-world-play/evidence/checks-0.log:12"
+          ],
+          "models": [
+            "M10",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate notes from restored state",
+          "status": "observed",
+          "proof": "Export identified task, prediction, build and note without grants or cached answers. Reload stayed blind and reopened paused pending fresh access.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:58",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:59",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:79"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Break pane isolation deliberately",
+          "status": "observed",
+          "proof": "Controls rejected copied focus, pin bypass, crossed projection and the old static refusal.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/prior-RETURN.md:33",
+            "build_tenants/main/studies/one-world-review/play/README.md:12"
+          ],
+          "models": [
+            "M05",
+            "M07"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Rely on early browser evidence",
+          "status": "refuted",
+          "proof": "Launch was blocked for the Writer. The parent then found an undefined box in the test and clipped nodes covering labels in detail.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/prior-RETURN.md:38",
+            "build_tenants/main/studies/one-world-play/RETURN.md:5",
+            "build_tenants/main/studies/one-world-play/RETURN.md:7"
+          ],
+          "models": [
+            "M08",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Fit Systems and narrow panes",
+          "status": "observed",
+          "proof": "Forty geometry combinations checked separation. The later operator passed twelve browser checks including stacked panes at 1024 and 390 pixels.",
+          "refs": [
+            "build_tenants/main/studies/one-world-play/RETURN.md:11",
+            "build_tenants/main/studies/one-world-review/play/README.md:14",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:81"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P12",
+            "P13"
+          ]
+        },
+        {
+          "name": "Provide an alternative to motion",
+          "status": "observed",
+          "proof": "Distinct laptop panes, text equivalent, reduced motion, visible focus and sampled axe checks passed.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:75",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:76",
+            "build_tenants/main/studies/one-world-review/play/play-inventory.json:82"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P15"
+          ]
+        },
+        {
+          "name": "Run the blind player trial",
+          "status": "proposal",
+          "proof": "The handoff requests a prediction or explicit skip, recovery, assistance and experience decision. No unaided result is recorded.",
+          "refs": [
+            "build_tenants/main/studies/one-world-review/play/README.md:24",
+            ".ai-workspace/comments/codex/20261227T054845_HANDOFF_one-world-morning.md:9",
+            "build_tenants/main/studies/one-world-review/play/README.md:28"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "name": "Play UX consistency",
+      "tickets": [
+        "T-036"
+      ],
+      "question": "Did the revised controls and themes preserve the original evidence?",
+      "lineage": "Build ux-149f46d8cf1c7aff kept the frozen Play study available as the comparison subject.",
+      "evidence": [
+        "build_tenants/main/studies/one-world-ux/README.md:38",
+        "build_tenants/main/studies/one-world-ux/README.md:47",
+        ".ai-workspace/tickets/backlog/T-036-compare-linked-views-in-play.md:50"
+      ],
+      "limits": "Writer checks in Chromium. Host acceptance, other engines and unaided usability remain open.",
+      "features": [
+        {
+          "name": "Compare before and after",
+          "status": "observed",
+          "proof": "147 matches covered ordered records, outcomes, event labels and relationship actions across reader and time combinations, two Builder positions and a prior export.",
+          "refs": [
+            "build_tenants/main/studies/one-world-ux/README.md:42"
+          ],
+          "models": [
+            "M09",
+            "M06"
+          ],
+          "patterns": [
+            "P11",
+            "P09"
+          ]
+        },
+        {
+          "name": "Target the active visit",
+          "status": "observed",
+          "proof": "Both themes passed playback, linking, pinning, comparison, camera changes, zoom and keyboard return.",
+          "refs": [
+            "build_tenants/main/studies/one-world-ux/README.md:20",
+            "build_tenants/main/studies/one-world-ux/README.md:43"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P15"
+          ]
+        },
+        {
+          "name": "Recover a detached view",
+          "status": "observed",
+          "proof": "Both themes passed isolated projection, lease expiry, failed refresh, recovery and refusal checks.",
+          "refs": [
+            "build_tenants/main/studies/one-world-ux/README.md:23",
+            "build_tenants/main/studies/one-world-ux/README.md:43"
+          ],
+          "models": [
+            "M06",
+            "M10"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Handle denied storage",
+          "status": "observed",
+          "proof": "Private export and paused restore passed. Storage denial limited theme to the tab and arrangement to the page.",
+          "refs": [
+            "build_tenants/main/studies/one-world-ux/README.md:15",
+            "build_tenants/main/studies/one-world-ux/README.md:43"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Fit the controls with the chart",
+          "status": "observed",
+          "proof": "Chart and inputs fit at 1280 by 800. Widths from 320 to 1920, reduced motion and sampled axe checks ran offline without network requests.",
+          "refs": [
+            "build_tenants/main/studies/one-world-ux/README.md:44"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "name": "Project Play and selected-event return",
+      "tickets": [
+        "T-036"
+      ],
+      "question": "Can the same selection rule follow a permitted event or catalogue reference and return exactly?",
+      "lineage": "Project Play starts with a project picker and leaves prediction in the blind study. It compares a typed choice against the earlier fallback.",
+      "evidence": [
+        "build_tenants/main/studies/project-play/README.md:21",
+        "build_tenants/main/studies/project-play/README.md:45",
+        ".ai-workspace/tickets/backlog/T-036-compare-linked-views-in-play.md:62"
+      ],
+      "limits": "Two packaged examples, two independent views and one G7 configuration. Changing project drops visits. No arbitrary import, arrangement persistence or stack switch.",
+      "features": [
+        {
+          "name": "Use a nearby producer",
+          "status": "refuted",
+          "proof": "Selecting P.in at 17:32 jumped to R@3 through start. Back landed on start instead of the selected receipt.",
+          "refs": [
+            "build_tenants/main/studies/project-play/DESIGN.md:7",
+            "build_tenants/main/studies/project-play/README.md:45",
+            "build_tenants/main/studies/project-play/journey.test.mjs:19"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P03"
+          ]
+        },
+        {
+          "name": "Share a run across reads",
+          "status": "observed",
+          "proof": "One comparator checked record, controller, desk and observer roles at five times each. Each of the 20 answers matched its counterpart in the earlier adapter. The project simulated once and navigation issued no simulation commands.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:34",
+            "build_tenants/main/studies/project-play/README.md:38",
+            "build_tenants/main/studies/project-play/README.md:41",
+            "build_tenants/main/studies/project-play/comparison.json:18",
+            "build_tenants/main/studies/project-play/comparison.json:19",
+            "build_tenants/main/studies/project-play/compare.mjs:14",
+            "build_tenants/main/studies/project-play/compare.mjs:16",
+            "build_tenants/main/studies/project-play/compare.mjs:23"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P09",
+            "P08"
+          ]
+        },
+        {
+          "name": "Follow only a selected link",
+          "status": "observed",
+          "proof": "Of 67 selections the rule prevented 32 incorrect jumps, preserved five valid follows and left 30 unavailable. A receipt with no producer stayed put.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:39",
+            "build_tenants/main/studies/project-play/comparison.json:9",
+            "build_tenants/main/studies/project-play/journey.test.mjs:33"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P04",
+            "P03"
+          ]
+        },
+        {
+          "name": "Require an explicit choice",
+          "status": "observed",
+          "proof": "Tests included 341 finite ordered inputs. Two permitted roots required a choice even with an orphan first.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:42",
+            "build_tenants/main/studies/project-play/journey.test.mjs:141",
+            ".ai-workspace/tickets/backlog/T-036-compare-linked-views-in-play.md:58"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P04"
+          ]
+        },
+        {
+          "name": "Return through nested visits",
+          "status": "observed",
+          "proof": "A producer path unwound one step at a time. Closing and reopening B invalidated its links without moving A.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:42",
+            "build_tenants/main/studies/project-play/journey.test.mjs:48",
+            "build_tenants/main/studies/project-play/journey.test.mjs:154"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P15"
+          ]
+        },
+        {
+          "name": "Expire old choices",
+          "status": "observed",
+          "proof": "Later reads, restart and revocation invalidated old choices. An edited view could not insert a producer or change session selection.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:42",
+            "build_tenants/main/studies/project-play/journey.test.mjs:96",
+            "build_tenants/main/studies/project-play/journey.test.mjs:129"
+          ],
+          "models": [
+            "M06",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Traverse the build chain",
+          "status": "observed",
+          "proof": "Seven pinned models exposed 40 items. All 54 outgoing references were inspected and returned without turning descriptive links into actions.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:40",
+            "build_tenants/main/studies/project-play/README.md:19",
+            "build_tenants/main/studies/project-play/comparison.json:14"
+          ],
+          "models": [
+            "M02",
+            "M01"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Operate both views offline",
+          "status": "observed",
+          "proof": "Pointer, keyboard, split, close, reopen, colour change and return passed in Chromium with light and dark layouts. Loopback matched the generated page.",
+          "refs": [
+            "build_tenants/main/studies/project-play/README.md:43",
+            ".ai-workspace/tickets/backlog/T-036-compare-linked-views-in-play.md:60"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "name": "Induct STDO Builder as an application",
+      "tickets": [
+        "T-026"
+      ],
+      "question": "Can a reader trace why a ticket waits from a proposed application to exact model evidence?",
+      "lineage": "T-026 supplies historical context for Builder Play only. This independent 23 December induction drew on T-017 and T-024/T-025 interchange. It distinguished the Builder definition at 8d64b113b, its recorded 3.1.0-rc.2 basis, the separate preview, Multiverse 3.3.5 and the W52B library.",
+      "evidence": [
+        "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/basis.json:12",
+        "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/basis.json:20",
+        "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:26",
+        "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:3",
+        "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:2"
+      ],
+      "limits": "Local self-check with synthetic data and test hosts. No independent assessment, real build, agent dispatch, owner decision, concurrent execution or user trial. The scenario descriptions and application steps are separate sets of fourteen.",
+      "features": [
+        {
+          "name": "Check the historical basis",
+          "status": "observed",
+          "proof": "The installed projection checked successfully. The method query refused family applicability and recorded no coverage. The author used the local frame and installed Method directly.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/basis.json:8",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/basis.json:15",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/basis.json:19"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Assemble a shared source catalogue",
+          "status": "observed",
+          "proof": "Seven induced models covered contract, flows, decisions, graph, operations, scenarios and observations alongside revision 2 of Method and Builder. Readback counted nine models and 88 items.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:28",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:98",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:389",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:759",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:1101",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:1321",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:1551",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:1771",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/models.json:2399"
+          ],
+          "models": [
+            "M01",
+            "M02",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P01"
+          ]
+        },
+        {
+          "name": "Trace specification coverage",
+          "status": "observed",
+          "proof": "Readback reached all 46 requirement headings, classified as 40 active, four deferred and two split. It also reached 14 scenario descriptions. Coverage here measures links.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:28",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:100",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/interchange.mjs:130"
+          ],
+          "models": [
+            "M05",
+            "M03"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compare recorded function outputs",
+          "status": "observed",
+          "proof": "The recorded W52B function inputs and outputs cover nine selection cases, five answer checks and four progress checks. All 18 actual values match their expected values. No lane changed.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:3",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:15",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:17",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:277",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:425",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:12"
+          ],
+          "models": [
+            "M05",
+            "M13"
+          ],
+          "patterns": [
+            "P11",
+            "P04"
+          ]
+        },
+        {
+          "name": "Hold or release one slot",
+          "status": "observed",
+          "proof": "With A held, naming B returned no selection because of the limit. With the active list empty B was selected from backlog. Naming held A returned held. The one-slot assumption comes from REQ-PARAM-001.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:17",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:50",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:140",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:30"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P18",
+            "P19"
+          ]
+        },
+        {
+          "name": "Resume or prioritise work",
+          "status": "observed",
+          "proof": "Unheld active A preceded backlog B. An owed ruling selected Z as active. With backlog ordered Z then B the result was B.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:79",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:111",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:169"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P06",
+            "P18"
+          ]
+        },
+        {
+          "name": "Handle empty boards",
+          "status": "observed",
+          "proof": "With main work unfinished the empty board returned simplest. With main work complete it returned nothing to take.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:200",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:220"
+          ],
+          "models": [
+            "M13"
+          ],
+          "patterns": [
+            "P06"
+          ]
+        },
+        {
+          "name": "Vary capacity",
+          "status": "observed",
+          "proof": "At limit two, held A no longer blocked selecting B. This tested selection alone.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:242",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:30"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P18"
+          ]
+        },
+        {
+          "name": "Retain an applicable answer",
+          "status": "observed",
+          "proof": "Unchanged inputs and an extra code-only change both preserved yes with no listed changes.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:277",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:366"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Invalidate a stale answer",
+          "status": "observed",
+          "proof": "Changing requirements, the upstream Product or the declaration separately cleared the standing answer and named the changed input.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:304",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:335",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:394"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate progress from success",
+          "status": "observed",
+          "proof": "The first all-failing attempt and reducing failures from three to two both counted as progress. Two failures remained open in the latter example.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:425",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:439",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:9"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P04"
+          ]
+        },
+        {
+          "name": "Reject false progress",
+          "status": "observed",
+          "proof": "An unchanged pair of failures and replacing a failure with an unavailable check both returned false.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:457",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/observations.json:473"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Revise and reopen a portable project",
+          "status": "observed",
+          "proof": "Local stdio MCP retained the request across two reviews, refused a stale parent and returned an equal export after reopening. Builder intake remained unavailable.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:5",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:8",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:10",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/interchange.mjs:85",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/interchange.mjs:132"
+          ],
+          "models": [
+            "M01",
+            "M03",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Reject unsupported evidence",
+          "status": "observed",
+          "proof": "The selection step refused the earlier take-up claim because its limit was unknown. Merge refused a claim about real build success. Rejected revisions left one review before the valid revision.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:31",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:40",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/interchange.mjs:59"
+          ],
+          "models": [
+            "M05",
+            "M03"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Expose four blocked items",
+          "status": "observed",
+          "proof": "The old limit and dependent take-up stayed blocked alongside completion without a reply and the unknown real build result. The separate one-slot example did not fill these gaps.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:48",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:61",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:76",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:87",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:30"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Follow sources and return",
+          "status": "observed",
+          "proof": "The 14 step reads and 104 trace calls produced 84 recorded target visits. Three recorded returns reached select, agree and evaluate.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:20",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:97",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:100",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:190",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:344",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/interchange.json:471"
+          ],
+          "models": [
+            "M07",
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Download the embedded project",
+          "status": "observed",
+          "proof": "Chromium and WebKit opened the offline application at widths 1320 and 390. Parsed downloads matched the project including its current review.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium.log:2",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit.log:2",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:30",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:38"
+          ],
+          "models": [
+            "M01",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P11"
+          ]
+        },
+        {
+          "name": "Inspect recorded cases offline",
+          "status": "observed",
+          "proof": "Both engines checked 18 comparisons, exact values and the application link at widths 1220 and 360. The viewer displays saved results.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium-cases.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium-cases.log:2",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit-cases.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit-cases.log:2",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:12"
+          ],
+          "models": [
+            "M09",
+            "M05"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Transfer a pinned selection",
+          "status": "observed",
+          "proof": "Both sidecar checks verified the project digest, followed capacity from Can ticket B start?, showed the cited detail and returned to Why B waits. Withdrawal blocked selection and receipt reuse before Back restored the step.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium.log:3",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit.log:3",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:62",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:71",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:75",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:78",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-view.mjs:81"
+          ],
+          "models": [
+            "M11",
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Restrict embedded disclosure",
+          "status": "observed",
+          "proof": "The embedded MCP App tests passed in Chromium and WebKit. Their assertions checked that selection failed before sharing, the wire recorded one share and omitted the tested request phrase, and the withdrawn receipt failed.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium-panel.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit-panel.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:91",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:110",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:112",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:115"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Limit host access",
+          "status": "observed",
+          "proof": "The panel checks found app-only exchange visibility, an empty connection allowlist and no URL fragment secret in the resource text.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/chromium-panel.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/evidence/webkit-panel.log:1",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:63",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:67",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/check-panel.mjs:68"
+          ],
+          "models": [
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Interpret a possible ticket route",
+          "status": "proposal",
+          "proof": "Revision two proposes setup, selection, decisions, work, interruption recovery and integration with pauses at unmet conditions. Neither the flow nor the fourteen expected scenarios demonstrate delivery.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/inputs/flow.json:6",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:10",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:28",
+            "build_tenants/main/dist/multiverse-lab/stdo-builder-induction/README.md:32"
+          ],
+          "models": [
+            "M03",
+            "M12",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "name": "World model layers and two-desk close",
+      "tickets": [
+        "T-027"
+      ],
+      "question": "Which dependencies and time rules explain a settlement or a late close?",
+      "lineage": "T-027 gives historical context for the G7 stack only. This separate discussion page embeds revision A contracts and extends the lifecycle example with two illustrative desks.",
+      "evidence": [
+        "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:10",
+        "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:309",
+        "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:310"
+      ],
+      "limits": "Source inspection only. No interaction log established a pass. No live calendars, pairing, project writes, implemented multi-user HUDs or demonstrated simultaneous machine instances.",
+      "features": [
+        {
+          "name": "Switch catalogues and link views",
+          "status": "implemented",
+          "proof": "The page switches between the proposed layers, G7 snapshot and desk comparison. The first two offer diagram and direct-link table views. Selecting a table entry opens its tile.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:289",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:530",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:611",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:633"
+          ],
+          "models": [
+            "M09",
+            "M02"
+          ],
+          "patterns": [
+            "P13",
+            "P03"
+          ]
+        },
+        {
+          "name": "Trace inputs and consumers",
+          "status": "implemented",
+          "proof": "The page derives reverse links, recursively follows either direction and offers an indirect-link toggle. The inspector lists direct dependencies, consumers, source and example.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:519",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:521",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:551",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:558",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:560",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:650"
+          ],
+          "models": [
+            "M02",
+            "M09",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P13"
+          ]
+        },
+        {
+          "name": "Retrace selections separately",
+          "status": "implemented",
+          "proof": "Layers and G7 each keep a selection trail. Back pops the active trail and Return centres the selected tile. These are local page controls.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:512",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:632",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:646",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:648"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Read on narrow screens or print",
+          "status": "implemented",
+          "proof": "The page moves focus to the detail on narrow displays, announces selection changes and invokes browser printing.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:617",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:621",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:647"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P07"
+          ]
+        },
+        {
+          "name": "Inspect G7 rules and failure cases",
+          "status": "implemented",
+          "proof": "The detail shows a failure and expandable operation rule. The calendar example separates the Tuesday settlement date from the amount. Missing Monday status leaves the date unresolved. These are embedded explanations.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:309",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:563",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:568"
+          ],
+          "models": [
+            "M13",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Relabel one receipt sequence",
+          "status": "implemented",
+          "proof": "New York, Sydney and UTC labels use the same P&L receipt 11 minutes before close, valuation boundary and risk receipt 32 minutes later. Changing the axis preserves the offsets.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:574",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:586",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:595",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:644"
+          ],
+          "models": [
+            "M06",
+            "M09",
+            "M13"
+          ],
+          "patterns": [
+            "P04",
+            "P13"
+          ]
+        },
+        {
+          "name": "Switch illustrative admission rules",
+          "status": "implemented",
+          "proof": "A selector displays one of three authored verdicts for fixed facts. Receipt by close is late, waiting yields readiness 32 minutes later and a missing rule leaves eligibility unresolved. No posting or approval occurs.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:579",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:580",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:581",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:645"
+          ],
+          "models": [
+            "M06",
+            "M11",
+            "M13"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate model contracts from layout",
+          "status": "proposal",
+          "proof": "The proposed grouping gives models purpose, evidence, ontology and behaviour. Named dependencies govern use. Row order grants no authority and consumers choose whether to adopt revisions.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:307",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:500"
+          ],
+          "models": [
+            "M02",
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P02",
+            "P01"
+          ]
+        },
+        {
+          "name": "Specify computational patterns",
+          "status": "proposal",
+          "proof": "Typed operations would declare effects, order, failure and resource bounds. Applying a calculation across a finite batch requires an explicit boundary for an open stream.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:497"
+          ],
+          "models": [
+            "M03",
+            "M04"
+          ],
+          "patterns": [
+            "P04",
+            "P07"
+          ]
+        },
+        {
+          "name": "Bind people and machine work",
+          "status": "proposal",
+          "proof": "The proposed process would refine human and machine procedures separately, bind people and equipment, and apply operating windows, scoped rules and weighted limits.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:473",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:475",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:476",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:479",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:480"
+          ],
+          "models": [
+            "M03",
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P02",
+            "P06"
+          ]
+        },
+        {
+          "name": "Keep time mappings explicit",
+          "status": "proposal",
+          "proof": "Shared space and time would support local category meanings, places and mappings. Calendar owners would define windows and late admission separately from clock display.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:488",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:490",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:493",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:494",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:570"
+          ],
+          "models": [
+            "M06",
+            "M02",
+            "M13"
+          ],
+          "patterns": [
+            "P02"
+          ]
+        },
+        {
+          "name": "Project several views from one event",
+          "status": "proposal",
+          "proof": "A bounded run would retain event history for timeline, systems and stack views. A reader could pivot to producers, blocked consumers and evidence while retaining event identity. Independent observers remain untested here.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:465",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:466",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:467",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:470",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:471",
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:570"
+          ],
+          "models": [
+            "M04",
+            "M06",
+            "M10"
+          ],
+          "patterns": [
+            "P08",
+            "P03"
+          ]
+        },
+        {
+          "name": "Give interaction a common meaning",
+          "status": "proposal",
+          "proof": "Keyboard, pointer and conversation would express the same selection or navigation. Return would restore event and selection. Moving a camera alone would advance no work.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/world-model-layers/index.html:468"
+          ],
+          "models": [
+            "M07",
+            "M08",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P14",
+            "P19"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+✔ Preview hashes the exact reviewed bytes and verifies both sides of a correction (7.548542ms)
+✔ A host launching through a path alias gets the same offline preview (92.196459ms)
+✔ One literal proposal, a separately observed backlog line and exact file survive restart (18.215625ms)
+✔ A lost reply survives separately from readback. Never retry a possible write (14.7365ms)
+✔ A missing write, changed checkout or changed review cannot be treated as success (12.331875ms)
+✔ A stale digest, a dirty, remote or linked workspace and the real checkout all fail before intake (7.854042ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277.727959

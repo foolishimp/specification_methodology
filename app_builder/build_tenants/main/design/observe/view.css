@@ -1,0 +1,23 @@
+:root{font:16px/1.55 system-ui,sans-serif;color:#173637;background:#f1f4ef;--brand:#005b50;--line:#c5d2cb}
+*{box-sizing:border-box}
+body{margin:0}header{display:flex;align-items:center;gap:2rem;padding:1rem max(5vw,1rem);background:#103c38;color:white}header small{margin-left:auto;color:#bdeedb}header span{font-size:.88rem}
+main{width:min(1120px,90%);margin:clamp(2rem,5vw,4rem) auto}
+.kicker,.trail{color:var(--brand);text-transform:uppercase;letter-spacing:.1em;font:600 .79rem/1.5 ui-monospace,monospace}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(2.1rem,5vw,4.1rem)/1.1 Georgia,serif;margin:.5rem 0 .85rem;letter-spacing:-.04em}
+.intro{max-width:67ch;font-size:1.1rem}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:2rem 0}
+section{display:flex;flex-direction:column;padding:1.3rem;background:white;border:1px solid var(--line);border-radius:1rem;box-shadow:0 3px 10px #16372f08}
+.top,.controls{display:flex;align-items:center;gap:.75rem;justify-content:space-between;flex-wrap:wrap}
+.top{border-bottom:1px solid var(--line);padding-bottom:.9rem}.trail{padding-top:1.2rem}
+h2{font-size:1.06rem}h3{font-size:1.32rem;line-height:1.3;margin:.65rem 0}
+.result{overflow-wrap:anywhere;flex:1;min-height:8.5rem;padding-bottom:1.3rem}
+.result p{margin-top:.45rem}.result p:last-child:not(:nth-child(2)){font-family:ui-monospace,monospace;font-size:.83rem}
+button{color:var(--brand);background:#fff;border:1px solid #879d93;border-radius:.55rem;font:600 .92rem/1.3 system-ui;padding:.65rem .9rem;min-height:44px;cursor:pointer}
+button.primary{color:white;background:var(--brand);border-color:var(--brand)}
+button:disabled{cursor:default;color:#586660;background:#f1f4ef}
+button:focus-visible{outline:3px solid #7040aa;outline-offset:3px}
+button:hover:enabled{box-shadow:0 0 0 2px #79a699}
+.grant{border:none;background:#e8f4ee;font-size:.82rem}
+[data-state=withheld] .grant{background:#fff0da;color:#794209}
+aside{max-width:76ch;padding-left:1rem;border-left:3px solid #81a392}aside p{margin-top:.5rem}
+.storage{color:#794209}
+@media(max-width:760px){.pair{grid-template-columns:1fr}header span{display:none}section{padding:1rem}.controls button{flex:1}.top{gap:.4rem}}

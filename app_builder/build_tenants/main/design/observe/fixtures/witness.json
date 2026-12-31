@@ -1,0 +1,32 @@
+{
+  "format": "multiverse.witness/1",
+  "revision": "receipt-return.1",
+  "publisher": "Multiverse · Phase 0 review",
+  "selection": {
+    "model": "mv.record",
+    "revision": "mv.return.2",
+    "item": "corrected"
+  },
+  "stamp": "0d62704ad700ad28",
+  "modelsDigest": "918bfc20dc90a83d83bd06ffb59012df4c7fa2ef54cb54a43e26d8efe6a18881",
+  "grounds": {
+    "source": "specification/proposals/formal-induction/evidence/cases.json",
+    "digest": "7eb4394648d41c3917713ab076d3f7f4f9232340457ae4aa2b80df4b27c1fdfe",
+    "index": 0,
+    "readings": "ed8aa22a601dc2313c906d28ff35ad26ebe1aef855aceded4b239d768fa57840",
+    "publicView": "83f367571283b87e86c92f97b05e2063550ea5f11ad386c0b1cb2d50bcc88b15"
+  },
+  "owner": "G7 local replay",
+  "reading": "simulation",
+  "question": {
+    "subject": "G7.trade@2",
+    "trial": "run-51/hard@1",
+    "branch": "main",
+    "role": "record",
+    "position": 1352,
+    "effective": 1352,
+    "known": 1352
+  },
+  "event": "P.in",
+  "claim": "No producer is disclosed for the selected receipt."
+}

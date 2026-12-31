@@ -1,0 +1,33 @@
+id	owner	common	remaining
+M01	Each publisher and the consuming composition	STDO.Ref	Resolve owner, context, revision and local ID to retained bytes. Declare ancestry and mapping loss per composition.
+M02	World model publisher	WorldModel.Domain WorldModel.abstracts	Name entities and typed relationships. Supply the observations that identify equivalence at this boundary.
+M03	Application and composition owners	WorldModel.Application WorldModel.realise	Choose ports, implementations, execution environment and a witness for each preserved obligation.
+M04	Machine owner	WorldModel.Fact.visible	Assign instance, branch, producer, position and work. Keep execution separate from viewing.
+M05	Evidence producer and independent assessor	STDO.Reliance.Observation STDO.Reliance.judge	Bind receipts, adverse evidence and coverage. Establish authenticity and publication rights separately.
+M06	Observer host and evidence custodian	WorldModel.Question WorldModel.Fact.visible STDO.Reliance.Observation	Bind principal, standpoint, question, clocks and grant at delivery. Challenge late dependencies.
+M07	Multiverse navigation		Keep occurrence, trail, return address and refusal on a lost reference local to the visit.
+M08	Multiverse renderer		Bind placement, camera, coordinates and detail level. A move of the camera has no execution semantics.
+M09	Multiverse renderer	STDO.PreservesAnswers	Choose marks, layers and motion. Show which answers survive the change and expose losses.
+M10	Personal HUD		Own the layout, pane IDs, history and pins in the authorised profile. Restore addresses only.
+M11	Authority issuer and executing application	STDO.Moral.mayUse STDO.Calculation.requires_grant	Justify the goal, means, ongoing duties and current right to act. Never recover authority from a layout.
+M12	Product and change owner	STDO.Intake.residual STDO.disjointImpact	Compare immutable instances, test a proposed change and admit only supported changes under the owner's decision.
+M13	Domain owner	WorldModel.Domain	Keep energy rates, valuation rules and trade semantics in their source models. Expose explicit ports and units.
+P01	Composition	STDO.Ref	Match each pin to one publication and stop on loss or conflict. A reference supplies no rights.
+P02	Application binding	WorldModel.ODD.GraphVector WorldModel.realise	Bind declared prerequisites and target in order. Require a mapping witness at each join.
+P03	Navigation and composition	WorldModel.ODD.Env	Carry the origin only on a successful move. Visiting a peer does not imply a computation.
+P04	Application library		Preserve order, identity and failure behaviour when factoring folds. Deduplicate before aggregating R7.
+P05	Multiverse application		Keep update pure. Separate returned state, view and ordered commands from actual effects.
+P06	Composition and host	WorldModel.ODD.run_comp WorldModel.ODD.run_stop	Keep the completed prefix and stop on refusal. Queue fairness needs a separate test.
+P07	Application host	STDO.Calculation.requires_grant	Bind the live session, action and receipt. Keep replay free of dispatch. No host enforcement follows from the theorem.
+P08	History owner	STDO.observed_comp	Keep domain events, observations and view history separate. A Lean traversal trace alone cannot reconstruct a machine run.
+P09	Evidence custodian and observer host	WorldModel.Fact.visible STDO.Reliance.Observation STDO.Reliance.judge WorldModel.ODD.run_stop	Recheck current authority and each earlier dependency. An unknown answer differs from a withheld response.
+P10	Simulation owner		Use a separately named alternative with an explicit change of premise. Preserve the original prefix and costs.
+P11	Assessor	STDO.Core STDO.Reliance.judge	Compare like questions under declared premises. Missing support leaves an open result.
+P12	Multiverse renderer		Apply gestures in the local frame and reject invalid transforms. Never move the source entity by moving the camera.
+P13	Multiverse renderer	STDO.PreservesAnswers	Filter before aggregation, then deduplicate by domain identity. Compare text and diagram at one permitted cut.
+P14	Personal HUD		Restore the address, camera and trail. Obtain permission and current evidence again.
+P15	Personal HUD and observer host		Local split and subject links must preserve each other pane's time, trail, camera and grant boundary.
+P16	Storage custodian	STDO.Ref	Validate schema and pins on recovery. Account for failed writes and changed grants.
+P17	Product owner	STDO.Intake.residual STDO.disjointImpact	Compare a proposed successor on frozen evidence. Supply justified dependency edges and review the interpretation.
+P18	Scheduler owner	WorldModel.Prog WorldModel.Extent	Parallel extent gives a cost model. Test waiting and contention for a finite worker separately.
+P19	Effect and recovery host	WorldModel.ODD.run_stop WorldModel.Calculus.stop_propagates	Stop the affected path, preserve unrelated work, reconcile an unknown receipt before retry.

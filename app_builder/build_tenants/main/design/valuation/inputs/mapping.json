@@ -1,0 +1,11 @@
+{
+  "owner": "conversion office",
+  "revision": "pair-4",
+  "contract": {
+    "id": "trade-to-desk", "from": "trade minutes", "to": "desk ticks",
+    "fromUnit": "USD cents", "toUnit": "AUD cents",
+    "tradeRevision": "delivery-1", "valuationRevision": "valuation-6",
+    "scale": 2, "offset": 90, "numerator": 3, "denominator": 2,
+    "effective": 930, "until": 990, "received": 932
+  }
+}

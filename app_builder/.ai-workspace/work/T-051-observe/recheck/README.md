@@ -1,0 +1,12 @@
+# Observe after the first challenge
+
+The [findings](../review/review.md) concern the original packet. The files above this folder remain the earlier returns. The [new checks](observe.log) come from the Observe portion of `bash build_tenants/main/design/verify-beta4.sh FRESH_DIRECTORY`. The terminal records match before and after repair. [Axiom report](axioms.log) · [source excerpt](archive.json) from case and request 0. The excerpt is for review only.
+
+| Finding | Action and criterion | Limit |
+|---|---|---|
+| 1 · restart | Start the owner without either grant. Test both addresses on the same origin after replacing the server. Both withhold until the operator acts. | Two readers under one operator. Page reopen can reuse a surviving server's grants. No persistent credential. |
+| 2 · substitution | Keep the pinned reader, then exercise the inner comparison without the byte guard. Test nine substitutions and allow unrelated appends to the case and request arrays. A change to the cited row conflicts. | Capturing a new snapshot still compares the complete archives. The public view and model catalogue are exact inputs. |
+| 3 · earlier visit | Replay Back twice, then align the camera with the Projects view action. Assert that the action preserves the trail, and check origin focus and camera against visits 5 and 7. Missing local origin falls back to overview. | A reconstruction from one retained history and two positions. Only a one-hop private return from the finding. |
+| 4 · replay | Verify the fixture digests and check the question, offered event, and both producer lists against the retained request. Keep the earlier wrong jump as a control. | The original full answer and unique execution receipt were never supplied. The replay cannot identify the historical invocation. |
+| 5 · Lean | Restrict the paths, citation and answer. A valid start event cannot answer for P.in. Compare eight actual read outcomes and 33 model controls. Audit eight Observe theorems. | The host supplies the facts, projection and trust choices. The proof concerns the finite question and two histories. No proof of the browser, simulator or interoperability. |
+| 6 · browser | Check Tab order, grant after restart, an in-flight withdrawal, a stale request, missing and changed evidence, independent return routes, narrow and wide views, reduced motion and automated accessibility. | Chromium. The explicit stale message uses a controlled 409 in addition to the actual withdrawal race. |

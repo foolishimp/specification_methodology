@@ -1,0 +1,37 @@
+Build completed successfully (757 jobs).
+'Inbox.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inbox.joint_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+{
+  "modules": [
+    "STDO.Computational",
+    "STDO.Foundations",
+    "STDO.Laws",
+    "STDO.Moral",
+    "STDO.Policy",
+    "STDO.Primitives",
+    "STDO.Projection",
+    "STDO.Reliance",
+    "WorldModel.Algebra",
+    "WorldModel.Application",
+    "WorldModel.Basic",
+    "WorldModel.Calculus",
+    "WorldModel.Calendar",
+    "WorldModel.Domain",
+    "WorldModel.H1",
+    "WorldModel.ODD",
+    "WorldModel.OODD",
+    "WorldModel.Parallel",
+    "WorldModel.Realisation",
+    "WorldModel.Results",
+    "WorldModel.SpaceTime"
+  ],
+  "declarations": 942,
+  "theorems_including_generated": 332,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_direct_edges": 30,
+  "dependencies": 9
+}

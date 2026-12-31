@@ -1,0 +1,207 @@
+{
+  "early": {
+    "cut": {
+      "effective": 960,
+      "known": 960,
+      "branch": "main"
+    },
+    "deskCut": {
+      "effective": 2010,
+      "known": 2010
+    },
+    "answers": {
+      "local": 425000,
+      "due": "2026-03-10",
+      "value": 637500,
+      "deadline": 2010,
+      "eligible": true
+    },
+    "support": {
+      "local": [
+        "trade office/delivery-1/FX-01",
+        "trade office/delivery-1/G7"
+      ],
+      "due": [
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "value": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/FX-01",
+        "trade office/delivery-1/G7",
+        "valuation office/valuation-6/desk-1"
+      ],
+      "deadline": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-6/desk-close"
+      ],
+      "eligible": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/FX-01",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-6/desk-1",
+        "valuation office/valuation-6/desk-close",
+        "valuation office/valuation-6/review-limit"
+      ]
+    }
+  },
+  "waiting": {
+    "cut": {
+      "effective": 969,
+      "known": 969,
+      "branch": "later-review"
+    },
+    "deskCut": {
+      "effective": 2028,
+      "known": 2028
+    },
+    "answers": {
+      "local": 450000,
+      "due": "2026-03-10",
+      "value": null,
+      "deadline": 2010,
+      "eligible": null
+    },
+    "support": {
+      "local": [
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7"
+      ],
+      "due": [
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "value": [],
+      "deadline": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-6/desk-close"
+      ],
+      "eligible": []
+    }
+  },
+  "later": {
+    "cut": {
+      "effective": 970,
+      "known": 970,
+      "branch": "later-review"
+    },
+    "deskCut": {
+      "effective": 2030,
+      "known": 2030
+    },
+    "answers": {
+      "local": 450000,
+      "due": "2026-03-10",
+      "value": 675000,
+      "deadline": 2010,
+      "eligible": false
+    },
+    "support": {
+      "local": [
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7"
+      ],
+      "due": [
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A"
+      ],
+      "value": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7",
+        "valuation office/valuation-6/desk-2"
+      ],
+      "deadline": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-6/desk-close"
+      ],
+      "eligible": [
+        "conversion office/pair-4/trade-to-desk",
+        "trade office/delivery-1/FX-02",
+        "trade office/delivery-1/G7",
+        "trade office/delivery-1/calendar-A",
+        "valuation office/valuation-6/desk-2",
+        "valuation office/valuation-6/desk-close",
+        "valuation office/valuation-6/review-limit"
+      ]
+    }
+  },
+  "ledger": [
+    {
+      "owner": "trade office",
+      "revision": "delivery-1",
+      "clock": "trade minutes",
+      "events": [
+        {
+          "tick": 905,
+          "id": "G7",
+          "ordinal": 1,
+          "units": 1
+        },
+        {
+          "tick": 906,
+          "id": "calendar-A",
+          "ordinal": 2,
+          "units": 1
+        },
+        {
+          "tick": 956,
+          "id": "FX-01",
+          "ordinal": 3,
+          "units": 1
+        },
+        {
+          "tick": 967,
+          "id": "FX-02",
+          "ordinal": 4,
+          "units": 1
+        }
+      ],
+      "spent": 4
+    },
+    {
+      "owner": "valuation office",
+      "revision": "valuation-6",
+      "clock": "desk ticks",
+      "events": [
+        {
+          "tick": 1931,
+          "id": "desk-close",
+          "ordinal": 1,
+          "units": 1
+        },
+        {
+          "tick": 2007,
+          "id": "desk-1",
+          "ordinal": 2,
+          "units": 1
+        },
+        {
+          "tick": 2010,
+          "id": "review-limit",
+          "ordinal": 3,
+          "units": 1
+        },
+        {
+          "tick": 2029,
+          "id": "desk-2",
+          "ordinal": 4,
+          "units": 1
+        }
+      ],
+      "spent": 4
+    }
+  ],
+  "permissionSubsets": 256,
+  "leanChecks": 1536,
+  "withdrawn": "obsolete",
+  "invalidatedMapping": "obsolete",
+  "scope": "Two fixed synthetic ledgers, one logical unit per emitted event."
+}

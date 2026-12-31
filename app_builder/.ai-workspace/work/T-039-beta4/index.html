@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Multiverse · Beta 4 task board</title>
+<style>
+:root{--ink:#142f32;--quiet:#496361;--paper:#f5f6ef;--line:#ced8d1;--green:#00624e;--leaf:#d5f1df;--amber:#774307;--oat:#f8ebcc;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul{margin:0}main,header>div,footer>div{width:min(1140px,90%);margin:auto}
+header{background:#113936;color:#effcf7}header>div,footer>div,.toolbar,.metrics{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}header>div{min-height:4.5rem;padding:.9rem 0}
+header span{color:#bee7d8}header strong{display:flex;align-items:center;gap:.7rem;letter-spacing:.01em;font-size:1.05rem}
+svg{flex:none}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.035em}
+h1{text-wrap:balance;font-size:clamp(2.55rem,5.3vw,4.2rem);margin:.6rem 0 1rem}h2{font-size:clamp(2rem,4vw,2.7rem)}h3{font-size:1.14rem;line-height:1.28;margin:0 0 .55rem}
+meta,small,.eyebrow,.tag,.value,header span{font-family:ui-monospace,monospace}.eyebrow,small,.tag{font-size:.79rem;letter-spacing:.04em}.eyebrow{color:var(--green);text-transform:uppercase;font-weight:650}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #7b4095;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.42fr 1fr;gap:clamp(1.1rem,5vw,5rem);align-items:center;padding:clamp(2.2rem,5vw,4rem) 0}
+.lede{max-width:59ch;font-size:1.1rem}.links{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.8rem;margin-top:1.2rem}
+aside{background:#e0ede3;padding:1.4rem 1.55rem;border-radius:.8rem}aside h2{margin:.62rem 0 .55rem;font:650 1.16rem/1.24 system-ui,sans-serif;letter-spacing:normal}aside p{font-size:.97rem}
+.metrics{margin-top:1.2rem;border-top:1px solid #b4cab9;padding-top:.9rem;gap:.7rem}.metrics strong{display:block;font-size:1.5rem;font-weight:570;line-height:1.15}.metrics span{font-size:.78rem;color:var(--quiet)}
+.toolbar{align-items:flex-end}.filters{display:flex;flex-wrap:wrap;gap:.35rem}button,select{font:inherit;color:var(--ink);background:white;padding:.55rem .88rem;border:1px solid #a9bcb3;border-radius:.55rem;cursor:pointer;min-height:44px;max-width:100%}button{font-size:.91rem}button[aria-pressed=true]{background:#154d44;border-color:#154d44;color:white}
+.rows{padding:0;margin-top:1.25rem;border-top:1px solid #96aba0}.row{list-style:none;display:grid;grid-template-columns:12.2rem minmax(11rem,1fr) minmax(12rem,1.5fr) 6.5rem;align-items:center;gap:1rem;padding:1.05rem .25rem;border-bottom:1px solid var(--line)}
+.row[hidden]{display:none}.row span:nth-child(3){color:var(--quiet);font-size:.94rem}.row a{justify-self:end;font-size:.9rem;font-weight:570}
+.tag{display:inline-block;justify-self:start;font-size:.78rem;letter-spacing:0;color:#074f40;background:var(--leaf);padding:.32rem .52rem;border-radius:.34rem}
+[data-state=waiting] .tag{color:var(--amber);background:var(--oat)}
+#scope{color:var(--quiet);font-size:.91rem;margin:.85rem 0}
+.work{margin:3.6rem 0 2.8rem}.work>p{margin:.75rem 0 1.3rem;color:var(--quiet)}
+.experiments{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}article{border-radius:1rem;background:white;border:1px solid var(--line);padding:1.4rem;min-width:0}
+#history{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;gap:1rem 2.1rem;align-items:center}
+#history p{max-width:54ch;margin-bottom:.7rem}
+#history output{min-height:0;font-size:.94rem}
+#history label{display:block;margin:0;font-weight:600;color:var(--ink)}
+#history .axis{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem;flex-wrap:wrap;margin-bottom:.5rem}
+#history .axis small{color:var(--amber);letter-spacing:0}
+#bars{display:flex;gap:2px;height:5.8rem;border-top:1px dashed #83531a;align-items:end;background:#f6f7f3}
+#bars span{flex:1;background:#6c9e90}
+#bars .blocked{background:repeating-linear-gradient(45deg,#f9e5bf 0 3px,#b66d2d 3px 5px)}
+#bars span.selected{background:#143c38;outline:1px solid #143c38}
+#history input{margin:0;width:100%;height:2rem;cursor:pointer;accent-color:var(--green)}
+#history input:focus-visible{outline:3px solid #7b4095;outline-offset:3px}
+@media(max-width:740px){#history{grid-template-columns:1fr}#bars{gap:1px}}
+article label{display:grid;gap:.45rem;margin:1.15rem 0 .7rem;color:var(--quiet);font-size:.93rem}article select{width:100%}
+article output{display:block;min-height:10rem}article p,article a{font-size:.94rem}.values{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1.2rem 0}
+.value{display:block;line-height:1.26;font-size:clamp(1.12rem,2.15vw,1.54rem);letter-spacing:-.05em;margin-top:.3rem}
+small{color:var(--quiet)}.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin-bottom:1rem}
+.strip span{font-size:.75rem;text-align:center;border-radius:.25rem;padding:.48rem 0;background:#ebefeb}
+.strip .a{background:#c5eade}.strip .b{background:#f6deaf}
+.demo{margin:2rem 0 3.2rem;padding:1.8rem;display:grid;grid-template-columns:1.05fr 1fr;gap:2.2rem;align-items:center;background:#e1ebe5;border-radius:1rem}
+.demo img{display:block;width:100%;border-radius:.5rem;border:1px solid #b5c8ba}.demo p{margin-top:.7rem}
+code{display:block;overflow-wrap:anywhere;background:#123b38;color:white;margin-top:1.1rem;padding:.95rem 1rem;border-radius:.45rem;font-size:.88rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.7rem;color:var(--quiet);font-size:.88rem}
+@media(max-width:900px){.hero,.demo{grid-template-columns:1fr}.row{grid-template-columns:10.5rem 1fr auto}.row span:nth-child(3){grid-column:2/4}.row a{grid-column:3;grid-row:1}.hero{gap:1.5rem}}
+@media(max-width:680px){.experiments{grid-template-columns:1fr}.row{grid-template-columns:1fr auto;gap:.52rem}.row a{grid-column:2;grid-row:1}.row strong,.row span:nth-child(3){grid-column:1/3}.demo{padding:1rem;gap:1.1rem}.filters{gap:.4rem}button{padding:.48rem .6rem}header>div{gap:.5rem}header span{font-size:.86rem}article{padding:1rem}.metrics{justify-content:start;gap:1.3rem}.work{margin:2.7rem 0 1.6rem}.toolbar{gap:.9rem}.value{font-size:1.13rem}.row a{padding:.45rem 0}}
+@media print{.row[hidden]{display:grid}.filters{display:none}.demo,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g stroke="#b6ead6" stroke-width="1.6" fill="none"><path d="M2 10 15 3l13 7-13 7z"/><path d="m2 15 13 7 13-7M2 20l13 7 13-7"/></g></svg>Multiverse</strong>
+<span>STDO 4.0.0-beta.4</span>
+</div></header>
+<main>
+<div class="hero">
+<div>
+<p class="eyebrow">31 December 2026 &nbsp; / &nbsp; T-039</p>
+<h1>What can we build on?</h1>
+<p class="lede">Two simulated observers can inspect the same finding and return by different routes. The next step is to carry that evidence into an editable copy without losing its identity.</p>
+<div class="links"><a href="#preview">Try the two views</a><a href="DELIVERY.md">Read the working return</a><a href="../../../BACKLOG.md">Full backlog</a></div>
+</div>
+<aside>
+<p class="eyebrow">Next decision · T-038</p>
+<h2>Who owns a placement?</h2>
+<p>Decide what stays with the project and what belongs to each observer. Agree what a summary counts at each scale and whether the shared reader owns the window and work limit.</p>
+<div class="metrics"><div><strong>664</strong><span>offline tests</span></div><div><strong>33</strong><span>Lean theorems</span></div><div><strong>5</strong><span>identical pages</span></div></div>
+</aside>
+</div>
+<section aria-labelledby="worklist">
+<div class="toolbar"><h2 id="worklist">Task list</h2>
+<div class="filters" role="group" aria-label="Filter tasks"><button data-filter="all" aria-pressed="true">All</button><button data-filter="tested" aria-pressed="false">Local checks</button><button data-filter="waiting" aria-pressed="false">Open decisions</button></div></div>
+<ul class="rows">
+<li class="row" data-state="tested"><span class="tag">T-039 · B-010</span><strong>Verify the workspace</strong><span>Beta pin and saved recovery checked. Linked-pane evidence tracked separately.</span><a href="../B-010/README.md">Evidence</a></li>
+<li class="row" data-state="tested"><span class="tag">T-051</span><strong>Trace a finding</strong><span>Private Back routes and source refusals survived restart. The original execution remains unknown.</span><a href="../T-051-observe/README.md">Observe</a></li>
+<li class="row" data-state="waiting"><span class="tag">T-037 · T-038</span><strong>Keep long runs readable</strong><span>The original nine checks passed. The extended run lost the latest view at command 56. The work meter also missed a full scan.</span><a href="#history">Explore</a></li>
+<li class="row" data-state="tested"><span class="tag">T-042</span><strong>Exchange two drafts</strong><span>Both open locally. A matching field can still have a false label. Peer reliance stays withheld.</span><a href="../T-042-comparison/repaired/exchange.json">Results</a></li>
+<li class="row" data-state="tested"><span class="tag">T-043</span><strong>Check ordered work</strong><span>40 distinct amount cases and 280 controls for interrupted or invalid steps.</span><a href="../T-042-comparison/repaired/amount-results.json">Compare</a></li>
+<li class="row" data-state="tested"><span class="tag">T-050</span><strong>Recover a lost reply</strong><span>Only a permitted receiver check can establish acceptance. A missed deadline survives correction and rollback.</span><a href="../T-042-comparison/final/recourse.json">Trace</a></li>
+<li class="row" data-state="tested"><span class="tag">T-044 · T-045</span><strong>Follow a late correction</strong><span>Two clocks, 256 permission subsets and a valuation that has yet to arrive.</span><a href="#clocks">Explore</a></li>
+<li class="row" data-state="tested"><span class="tag">T-046</span><strong>Reopen private layouts</strong><span>Two synthetic profiles. Ada recovers three readings. Ben’s two views have no current grant.</span><a href="../T-042-comparison/README.md">Results</a></li>
+<li class="row" data-state="waiting"><span class="tag">T-047</span><strong>Keep controls across splits</strong><span>Compare the earlier HUD with split panes. Editor parity and physical Mac gestures remain open.</span><a href="../T-047-baseline/README.md">Baseline</a></li>
+<li class="row" data-state="tested"><span class="tag">T-048</span><strong>Explain a missed deadline</strong><span>Removing Cargo distinguishes shared capacity from a private worker outage.</span><a href="#capacity">Explore</a></li>
+<li class="row" data-state="waiting"><span class="tag">T-049</span><strong>Reconcile a successor</strong><span>Eight test cases prepared. Governed intake still requires the approved tool and current authority.</span><a href="../T-049-fixture/README.md">Fixture</a></li>
+</ul>
+<p id="scope" aria-live="polite">11 work groups · Local checks leave ticket acceptance and release open.</p>
+</section>
+<section class="work" aria-labelledby="look">
+<h2 id="look">Read the recorded experiments</h2>
+<p>Change the selected record to see what each observation can support. These examples are synthetic and offline.</p>
+<div class="experiments">
+<article id="history">
+<div><h3>Why does the same window stop opening?</h3>
+<p>Harbour Works keeps four placements in view. Each reply also includes every command so far. The trial has a 12,288-byte limit. Move through the longer run to see when it loses detail and when the read fails.</p>
+<a href="../B-009-comparison/README.md">Read all five canvas checks</a></div>
+<div><div class="axis"><label for="command">Command <span id="commandNumber">56</span> of 60</label><small>12,288 bytes</small></div>
+<div id="bars" aria-hidden="true"></div>
+<input id="command" type="range" min="1" max="60" step="1" value="56">
+<output id="size" for="command"></output></div>
+</article>
+<article id="clocks">
+<h3>When did the desk know?</h3>
+<label for="cut">Trade time and branch
+<select id="cut"><option value="early">960 · Original close</option><option value="waiting" selected>969 · Review in progress</option><option value="later">970 · Later review</option></select></label>
+<output for="cut"><span class="values"><span><small>Trading</small><span class="value" id="usd"></span></span><span><small>Valuation</small><span class="value" id="aud"></span></span></span><span id="explain"></span></output>
+<a href="../T-042-comparison/repaired/valuation.json">Inspect both ledgers</a>
+</article>
+<article id="capacity">
+<h3>What delayed Fees?</h3>
+<label for="pool">Worker arrangement
+<select id="pool"><option value="shared">Shared worker</option><option value="privateOutage">Private worker with outage</option><option value="extra">Two available workers</option></select></label>
+<output for="pool"><span class="values"><span><small>Fees finishes</small><span class="value" id="release"></span></span><span><small>Without Cargo</small><span class="value" id="without"></span></span></span>
+<span class="strip" id="ticks" aria-label="Worker occupancy from tick zero"></span><span id="reason"></span></output>
+<div class="links"><a href="../T-048-capacity/README.md">See the hand calculation</a></div>
+</article>
+</div>
+</section>
+<section class="demo" id="preview" aria-labelledby="observe"><div>
+<h2 id="observe">Try the two views</h2>
+<p>From the Multiverse directory, run the local preview. Allow access in both panes and inspect the finding. Withdraw one grant and reload. Use Back twice in each pane.</p>
+<code>node build_tenants/main/design/observe/server.mjs</code>
+<div class="links"><a href="http://127.0.0.1:4186/">Open running preview</a><a href="../T-051-observe/README.md">Instructions</a></div>
+</div>
+<a href="../T-051-observe/recheck/observe-1260.png"><img src="../T-051-observe/recheck/observe-1260.png" alt="Enlarge the captured preview of two independent reading panes"></a>
+</section>
+</main>
+<footer><div><span>Multiverse · Local study</span><a href="final-suite.log">Run log</a><a href="TRACE.md">Requirements and proofs</a><a href="axioms.log">Lean audit</a><a href="../B-010/tenant-complete.log">Application tests</a><a href="../T-051/index.html">103 actions</a></div></footer>
+<script>
+const el=id=>document.getElementById(id)
+// Zero marks a refusal. No body size is imputed for the withheld answer.
+const sizes=[1411,1621,1829,2035,2241,2440,2646,2852,3058,3271,3481,3691,3901,4111,4321,4531,4741,4951,5161,5371,5581,5791,6001,6211,6421,6631,6841,7051,7261,7471,7681,7891,8101,8311,8521,8731,8941,9151,9361,9571,9781,9991,10201,10411,10621,10831,11041,11251,11461,11671,11881,12091,11797,12007,12217,0,0,0,0,0]
+const bars=sizes.map(size=>{
+ const bar=document.createElement('span')
+ bar.style.height=(size?size/12288*100:100)+'%'
+ if(!size)bar.className='blocked'
+ el('bars').append(bar)
+ return bar
+})
+function readHistory(){
+ const n=el('command').valueAsNumber
+ const bytes=sizes[n-1]
+ bars.forEach((bar,i)=>bar.classList.toggle('selected',i+1===n))
+ el('commandNumber').textContent=n
+ el('size').textContent=bytes?bytes.toLocaleString('en-US')+' bytes · '+(n<53?'Four placements shown.':'One summary replaces four placements.'):'Read refused · The latest answer exceeds the limit. Position 6 still opens.'
+}
+el('command').oninput=readHistory
+readHistory()
+for(const btn of document.querySelectorAll('button[data-filter]')){
+  btn.onclick=()=>{
+    for(const other of document.querySelectorAll('[data-filter]'))other.setAttribute('aria-pressed',String(other===btn))
+    let count=0
+    for(const row of document.querySelectorAll('.row')){
+      row.hidden=btn.dataset.filter!=='all'&&row.dataset.state!==btn.dataset.filter
+      if(!row.hidden)count++
+    }
+    el('scope').textContent=count+' work groups · Local checks leave ticket acceptance and release open.'
+  }
+}
+const cuts={
+ early:['USD 4,250','AUD 6,375','At desk tick 2010, the original value was below the AUD 6,500 limit.'],
+ waiting:['USD 4,500','Pending','The price correction is known. The desk is at tick 2028. Its own valuation arrives at tick 2029.'],
+ later:['USD 4,500','AUD 6,750','The desk now has the corrected value. It exceeds the limit. The original close still stands.']}
+function readCut(){
+ const [local,value,note]=cuts[el('cut').value]
+ el('usd').textContent=local;el('aud').textContent=value;el('explain').textContent=note
+}
+const pools={
+ shared:[5,3,['Cargo','Cargo','Cargo','Fees','Fees'],'Cargo holds the only worker until tick 3. Fees misses the tick 4 deadline.'],
+ privateOutage:[5,5,['Idle','Offline','Offline','Fees','Fees'],'Fees still misses the deadline without Cargo. Its own worker is unavailable at ticks 1 and 2.'],
+ extra:[3,3,['Idle','Fees','Fees','Idle','Idle'],'A second worker starts Fees at tick 1. The two jobs still consume ten work credits.']}
+function readPool(){
+ const [end,solo,cells,note]=pools[el('pool').value]
+ el('release').textContent='Tick '+end;el('without').textContent='Tick '+solo;el('reason').textContent=note
+ el('ticks').replaceChildren(...cells.map((name,i)=>{
+   const s=document.createElement('span')
+   s.textContent=name;s.title='Tick '+i;s.className=name==='Cargo'?'a':name==='Fees'?'b':''
+   return s
+ }))
+}
+el('cut').onchange=readCut;el('pool').onchange=readPool
+readCut();readPool()
+</script></body></html>

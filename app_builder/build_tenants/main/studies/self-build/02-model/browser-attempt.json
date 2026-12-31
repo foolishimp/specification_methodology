@@ -1,0 +1,21 @@
+{
+  "started": "2026-12-28T19:10:43.962Z",
+  "node": "v24.7.0",
+  "playwright": "1.58.2",
+  "html": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+  "inputs": {
+    "models.json": "fd279feb994e2ca81f3c71565d31bd3c848666fa80939a7cd071a89ee928ce2a",
+    "project.json": "d23c6e3f7ce55363202657ba018f99e64aa74213c1ec9dae17ef16f1a6136317",
+    "browser.mjs": "57ca12124bff82eefa9039da2bda7fca7819c739ce34091a463e70e4ed96b64e",
+    "io.mjs": "acb29e10ecf16e9b5878c38609d68069999b5f932769541dbdd6ef6994a13019"
+  },
+  "errors": [],
+  "unexpectedRequests": [],
+  "steps": [],
+  "outcome": "indeterminate",
+  "finished": "2026-12-28T19:10:44.409Z",
+  "failure": [
+    "browserType.launchPersistentContext: Target page, context or browser has been closed",
+    "[pid=98303][err] [1229/054044.201976:FATAL:base/apple/mach_port_rendezvous_mac.cc:155] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.98303: Permission denied (1100)"
+  ]
+}

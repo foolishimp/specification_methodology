@@ -1,0 +1,1753 @@
+{
+  "format": "multiverse.history/1",
+  "reviews": [
+    {
+      "format": "multiverse.review/1",
+      "previous": null,
+      "brief": {
+        "id": "show-return-place",
+        "revision": "1",
+        "title": "What did Back restore?",
+        "request": "the goal is to formalise our current tool set as foundational building blocks",
+        "interpretation": "My reading as the study Writer is that a reusable Back action should tell us which parts of a visit it can recover. Jim has made no choice about this idea.",
+        "outcome": "A modeller can check whether the same link came back into focus and whether it appeared in the same place.",
+        "assumptions": [
+          "This is a proposal for a private trial. A small shift might make no difference to a reader.",
+          "The saved list offset cannot tell us how far the window or inspector scrolled. The paired run compares two returns. It lacks a matching measurement just before the original link was followed."
+        ],
+        "questions": [
+          "Would seeing the difference help anyone find their place, or add noise?",
+          "Which part of the shift comes from reaching the button, browser scrolling or layout?",
+          "What happens with real operating system shortcuts, magnification and assistive technology?"
+        ],
+        "constraints": [
+          "Keep the comparison in memory for this visit only. Clear it on leaving the project. Never add it to a save, export or shared view.",
+          "Keep Back usable by button and keyboard. Reporting must never repeat Back, scroll the page, move focus automatically or start work.",
+          "A changed layout, missing target or different incoming link makes the old position unreliable. Explain the gap and keep the original reference."
+        ],
+        "checks": [
+          "Repeat both routes from the same save at both widths. Hold the starting scroll fixed, then vary it alone. Compare the reported shift with a separate measurement of the link before Follow and after Back.",
+          "Scroll the same layout by five pixels. Expect a five-pixel change even with the same focus. With no movement expect zero. Remove the earlier reading and expect unknown.",
+          "Remove the browser evidence and withhold the measured claim. Reject a changed source at the same revision. Neither a verified file nor a key count establishes human need.",
+          "Try two links to the same item, resize the window and reopen an old save. Reject a borrowed position. With an empty trail expect no return report.",
+          "Compare with the option absent. Reject any extra visit, changed selection, lost focus, storage write or disclosure. Check keyboard access and screen reader output separately."
+        ],
+        "steps": [
+          {
+            "id": "read",
+            "title": "Read the paired result",
+            "kind": "mixed",
+            "owner": "Study Writer",
+            "action": "In the successor at 390 pixels wide, the window ended 810 pixels from the top with Back (six Tabs and Enter) and 815 with Alt+Shift+Left. Both focused the same link and took the trail from nine visits to eight. See finalBrowser/report.json, sessions 20 and 21, counted from zero.",
+            "sources": [
+              {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "pair"
+              },
+              {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "narrow"
+              },
+              {
+                "model": "return-observation",
+                "revision": "1",
+                "item": "forward"
+              }
+            ]
+          },
+          {
+            "id": "compare",
+            "title": "Check the other cases",
+            "kind": "human",
+            "owner": "Independent reviewer",
+            "action": "At 1344 pixels wide both routes ended at zero with the inspector at 349. At 390 the five-pixel difference persisted after a camera change. Just before activation at 390, window scroll was already different (0 versus 815). The cause is open.",
+            "sources": [
+              {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "wide"
+              },
+              {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "camera"
+              },
+              {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "camera"
+              }
+            ]
+          },
+          {
+            "id": "remember",
+            "title": "Mark the starting place",
+            "kind": "program",
+            "owner": "Projects",
+            "action": "Just before Follow, remember the visit, revision, link, window and inspector scroll, and the top of the link relative to the screen. Keep separate visits to the same item distinct.",
+            "sources": [
+              {
+                "model": "navigation",
+                "revision": "study-1",
+                "item": "visit"
+              },
+              {
+                "model": "workspace",
+                "revision": "study-1",
+                "item": "private"
+              }
+            ]
+          },
+          {
+            "id": "report",
+            "title": "Measure after focus settles",
+            "kind": "program",
+            "owner": "Projects",
+            "action": "After one Back, check the focused link against that visit. Compare its top edge only at the same layout. Show the direction and distance in pixels, or explain what could not be checked.",
+            "sources": [
+              {
+                "model": "apps",
+                "revision": "study-1",
+                "item": "return"
+              },
+              {
+                "model": "software",
+                "revision": "study-1",
+                "item": "focus"
+              },
+              {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "list"
+              }
+            ]
+          },
+          {
+            "id": "decide",
+            "title": "Return the limits to Jim",
+            "kind": "human",
+            "owner": "Study Writer",
+            "action": "A visible focus ring cannot tell us whether anyone lost their place. Keep the question open for a separately authorised trial. This proposal gives no permission to build or share.",
+            "sources": [
+              {
+                "model": "agency",
+                "revision": "study-1",
+                "item": "owner"
+              },
+              {
+                "model": "agency",
+                "revision": "study-1",
+                "item": "hold"
+              }
+            ]
+          }
+        ],
+        "proposal": "Try a “What came back?” option in Projects. On request, show the previous link, whether it has focus and how far it moved on screen. If the earlier position is missing, say “Earlier position unknown”. Leave the page where it is."
+      },
+      "models": [
+        {
+          "format": "multiverse.model/1",
+          "id": "proposal/show-return-place",
+          "revision": "1",
+          "title": "What did Back restore?",
+          "summary": "My reading as the study Writer is that a reusable Back action should tell us which parts of a visit it can recover. Jim has made no choice about this idea.",
+          "owner": "Executive proposal",
+          "items": [
+            {
+              "id": "read",
+              "title": "Read the paired result",
+              "kind": "mixed",
+              "summary": "Study Writer · In the successor at 390 pixels wide, the window ended 810 pixels from the top with Back (six Tabs and Enter) and 815 with Alt+Shift+Left. Both focused the same link and took the trail from nine visits to eight. See finalBrowser/report.json, sessions 20 and 21, counted from zero.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proposed responsibility",
+                  "source": "Executive interpretation",
+                  "detail": "Study Writer"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "title": "Check the other cases",
+              "kind": "human",
+              "summary": "Independent reviewer · At 1344 pixels wide both routes ended at zero with the inspector at 349. At 390 the five-pixel difference persisted after a camera change. Just before activation at 390, window scroll was already different (0 versus 815). The cause is open.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proposed responsibility",
+                  "source": "Executive interpretation",
+                  "detail": "Independent reviewer"
+                }
+              ]
+            },
+            {
+              "id": "remember",
+              "title": "Mark the starting place",
+              "kind": "program",
+              "summary": "Projects · Just before Follow, remember the visit, revision, link, window and inspector scroll, and the top of the link relative to the screen. Keep separate visits to the same item distinct.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proposed responsibility",
+                  "source": "Executive interpretation",
+                  "detail": "Projects"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "title": "Measure after focus settles",
+              "kind": "program",
+              "summary": "Projects · After one Back, check the focused link against that visit. Compare its top edge only at the same layout. Show the direction and distance in pixels, or explain what could not be checked.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proposed responsibility",
+                  "source": "Executive interpretation",
+                  "detail": "Projects"
+                }
+              ]
+            },
+            {
+              "id": "decide",
+              "title": "Return the limits to Jim",
+              "kind": "human",
+              "summary": "Study Writer · A visible focus ring cannot tell us whether anyone lost their place. Keep the question open for a separately authorised trial. This proposal gives no permission to build or share.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Proposed responsibility",
+                  "source": "Executive interpretation",
+                  "detail": "Study Writer"
+                }
+              ]
+            },
+            {
+              "id": "outcome",
+              "title": "Intended outcome",
+              "kind": "Proposal",
+              "summary": "A modeller can check whether the same link came back into focus and whether it appeared in the same place.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Original request",
+                  "source": "Conversation",
+                  "detail": "the goal is to formalise our current tool set as foundational building blocks"
+                },
+                {
+                  "title": "Proposed change",
+                  "source": "Executive interpretation",
+                  "detail": "Try a “What came back?” option in Projects. On request, show the previous link, whether it has focus and how far it moved on screen. If the earlier position is missing, say “Earlier position unknown”. Leave the page where it is."
+                },
+                {
+                  "title": "Constraint",
+                  "source": "Proposed brief",
+                  "detail": "Keep the comparison in memory for this visit only. Clear it on leaving the project. Never add it to a save, export or shared view."
+                },
+                {
+                  "title": "Constraint",
+                  "source": "Proposed brief",
+                  "detail": "Keep Back usable by button and keyboard. Reporting must never repeat Back, scroll the page, move focus automatically or start work."
+                },
+                {
+                  "title": "Constraint",
+                  "source": "Proposed brief",
+                  "detail": "A changed layout, missing target or different incoming link makes the old position unreliable. Explain the gap and keep the original reference."
+                },
+                {
+                  "title": "Check to run",
+                  "source": "Proposed brief",
+                  "detail": "Repeat both routes from the same save at both widths. Hold the starting scroll fixed, then vary it alone. Compare the reported shift with a separate measurement of the link before Follow and after Back."
+                },
+                {
+                  "title": "Check to run",
+                  "source": "Proposed brief",
+                  "detail": "Scroll the same layout by five pixels. Expect a five-pixel change even with the same focus. With no movement expect zero. Remove the earlier reading and expect unknown."
+                },
+                {
+                  "title": "Check to run",
+                  "source": "Proposed brief",
+                  "detail": "Remove the browser evidence and withhold the measured claim. Reject a changed source at the same revision. Neither a verified file nor a key count establishes human need."
+                },
+                {
+                  "title": "Check to run",
+                  "source": "Proposed brief",
+                  "detail": "Try two links to the same item, resize the window and reopen an old save. Reject a borrowed position. With an empty trail expect no return report."
+                },
+                {
+                  "title": "Check to run",
+                  "source": "Proposed brief",
+                  "detail": "Compare with the option absent. Reject any extra visit, changed selection, lost focus, storage write or disclosure. Check keyboard access and screen reader output separately."
+                },
+                {
+                  "title": "Open question",
+                  "source": "Proposed brief",
+                  "detail": "Would seeing the difference help anyone find their place, or add noise?"
+                },
+                {
+                  "title": "Open question",
+                  "source": "Proposed brief",
+                  "detail": "Which part of the shift comes from reaching the button, browser scrolling or layout?"
+                },
+                {
+                  "title": "Open question",
+                  "source": "Proposed brief",
+                  "detail": "What happens with real operating system shortcuts, magnification and assistive technology?"
+                },
+                {
+                  "title": "Assumption",
+                  "source": "Proposed brief",
+                  "detail": "This is a proposal for a private trial. A small shift might make no difference to a reader."
+                },
+                {
+                  "title": "Assumption",
+                  "source": "Proposed brief",
+                  "detail": "The saved list offset cannot tell us how far the window or inspector scrolled. The paired run compares two returns. It lacks a matching measurement just before the original link was followed."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "read",
+              "to": {
+                "model": "proposal/show-return-place",
+                "revision": "1",
+                "item": "compare"
+              },
+              "kind": "relation",
+              "label": "next"
+            },
+            {
+              "from": "read",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "pair"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "read",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "narrow"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "read",
+              "to": {
+                "model": "return-observation",
+                "revision": "1",
+                "item": "forward"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "compare",
+              "to": {
+                "model": "proposal/show-return-place",
+                "revision": "1",
+                "item": "remember"
+              },
+              "kind": "relation",
+              "label": "next"
+            },
+            {
+              "from": "compare",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "wide"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "compare",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "camera"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "compare",
+              "to": {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "camera"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "remember",
+              "to": {
+                "model": "proposal/show-return-place",
+                "revision": "1",
+                "item": "report"
+              },
+              "kind": "relation",
+              "label": "next"
+            },
+            {
+              "from": "remember",
+              "to": {
+                "model": "navigation",
+                "revision": "study-1",
+                "item": "visit"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "remember",
+              "to": {
+                "model": "workspace",
+                "revision": "study-1",
+                "item": "private"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "report",
+              "to": {
+                "model": "proposal/show-return-place",
+                "revision": "1",
+                "item": "decide"
+              },
+              "kind": "relation",
+              "label": "next"
+            },
+            {
+              "from": "report",
+              "to": {
+                "model": "apps",
+                "revision": "study-1",
+                "item": "return"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "report",
+              "to": {
+                "model": "software",
+                "revision": "study-1",
+                "item": "focus"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "report",
+              "to": {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "list"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "decide",
+              "to": {
+                "model": "proposal/show-return-place",
+                "revision": "1",
+                "item": "outcome"
+              },
+              "kind": "relation",
+              "label": "intended result"
+            },
+            {
+              "from": "decide",
+              "to": {
+                "model": "agency",
+                "revision": "study-1",
+                "item": "owner"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            },
+            {
+              "from": "decide",
+              "to": {
+                "model": "agency",
+                "revision": "study-1",
+                "item": "hold"
+              },
+              "kind": "evidence",
+              "label": "informed by"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "agency",
+          "revision": "study-1",
+          "title": "Agency",
+          "summary": "Who can decide and who can challenge?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "owner",
+              "title": "Who decides?",
+              "kind": "Decision rights",
+              "summary": "Source owners control meaning. The app author maps inputs. Jim retains the decision on the proposed change.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Decision rights · PRODUCT.md",
+                  "source": "specification/PRODUCT.md#L107",
+                  "detail": "A reviewer or a successful check cannot commission delivery."
+                }
+              ]
+            },
+            {
+              "id": "hold",
+              "title": "Hold private disclosure",
+              "kind": "Unmet duty",
+              "summary": "Sharing a trail may reveal someone else’s activity. Independent examination, remedy and a deadline are missing.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Unmet duty · STDO_4.md",
+                  "source": "specification/requirements/STDO_4.md#L51",
+                  "detail": "Preserve challenges from omitted people. The adopting owner owes a safe route."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "owner",
+              "to": {
+                "model": "agency",
+                "revision": "study-1",
+                "item": "hold"
+              },
+              "kind": "relation",
+              "label": "retain recourse"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "apps",
+          "revision": "study-1",
+          "title": "Applications",
+          "summary": "Which operation fulfils a return request?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "return",
+              "title": "Return in Projects",
+              "kind": "Application operation",
+              "summary": "A reader chooses Back. The button sends one navigation message when the trail has a visit.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Application operation · Projects.tsx",
+                  "source": "build_tenants/main/code/projects/Projects.tsx#L190",
+                  "detail": "An empty trail disables the button."
+                }
+              ],
+              "requires": [
+                "update"
+              ]
+            },
+            {
+              "id": "review",
+              "title": "Review a correction",
+              "kind": "Authoring tool",
+              "summary": "A review binds the brief, its models and a project. A correction names the previous review.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Authoring tool · review.ts",
+                  "source": "build_tenants/main/code/executive/review.ts#L105",
+                  "detail": "A mismatched predecessor fails the revision check."
+                }
+              ]
+            },
+            {
+              "id": "history",
+              "title": "Keep the application history",
+              "kind": "Separate format",
+              "summary": "A version 2 application project carries histories. Projects opens the version 1 investigation here.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Separate format · project.ts",
+                  "source": "build_tenants/main/code/executive/project.ts#L9",
+                  "detail": "This lens omits review bodies and pending feedback."
+                }
+              ]
+            },
+            {
+              "id": "feedback",
+              "title": "Challenge before implementation",
+              "kind": "Recorded feedback",
+              "summary": "Revision 5 asks for a challenge before implementation. Open its parent to see the earlier interaction proposal.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Recorded feedback · challenge-project.json",
+                  "source": "examples/self-evolution/challenge-project.json#L18298",
+                  "detail": "The application history preserves the request. This is no delivery decision."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "return",
+              "to": {
+                "model": "computation",
+                "revision": "study-1",
+                "item": "pop"
+              },
+              "kind": "input",
+              "label": "compute",
+              "input": "update"
+            },
+            {
+              "from": "return",
+              "to": {
+                "model": "navigation",
+                "revision": "study-1",
+                "item": "visit"
+              },
+              "kind": "relation",
+              "label": "must respect"
+            },
+            {
+              "from": "history",
+              "to": {
+                "model": "apps",
+                "revision": "study-1",
+                "item": "feedback"
+              },
+              "kind": "relation",
+              "label": "example"
+            },
+            {
+              "from": "review",
+              "to": {
+                "model": "apps",
+                "revision": "study-1",
+                "item": "history"
+              },
+              "kind": "relation",
+              "label": "kept in"
+            },
+            {
+              "from": "review",
+              "to": {
+                "model": "evolution",
+                "revision": "study-1",
+                "item": "compare"
+              },
+              "kind": "relation",
+              "label": "changes"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "back-screen",
+          "revision": "1",
+          "title": "Where Back left the screen",
+          "summary": "One paired Chromium run. Does a matching visit imply a matching screen position?",
+          "owner": "Multiverse study Writer",
+          "items": [
+            {
+              "id": "pair",
+              "title": "Which builds ran?",
+              "kind": "Scripted observation",
+              "summary": "Final comparison after the layout revision. The original proposal stays separate.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Assembly",
+                  "source": "finalPair/report.json#/runs",
+                  "detail": "SHA-256 1062bc5fa72a9dc02b98905ec69c41661c85bad64eb9acfe8e99faf9d2af37c6. Original review 38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503. Original project SHA-256 1df0803973900f4a263353aac758acd4a5af208cdefa800381302da4efb2ebb4. Revisions 1, 2, 2, 1."
+                },
+                {
+                  "title": "seed",
+                  "source": "finalPair/report.json#/runs/0/output",
+                  "detail": "ed2828d2afb4 · source 490b8c067449a792d656ac70f503e95837e12a8269960576ce3ed6b1be582b88 · manifest dc80ed0cf7c789c27c72a11319e8dc391cc8bc1b9d1369bcf29dc887d49787ab · index.html 9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3"
+                },
+                {
+                  "title": "successor",
+                  "source": "finalPair/report.json#/runs/1/output",
+                  "detail": "e5845170a37c · source 0ed6c4a468e3735b1cd774a37a8a4186a35b5e39da9512cc1f1a5f86c3a48997 · manifest ec608b9829fbf2ded234a125aff1dd11588f3171069245264ae6152327ffd1cd · index.html d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa"
+                },
+                {
+                  "title": "Chromium via Playwright 1.58.2",
+                  "source": "finalBrowser/report.json#/builds",
+                  "detail": "SHA-256 46ec2b2188a911785d73816a2d704c76f909feea3aad78b02e5531e73e02eae7 · 2026-12-28T20:05:41.540Z to 2026-12-28T20:06:05.401Z · A seed and B successor. Zero-based session numbers."
+                }
+              ]
+            },
+            {
+              "id": "narrow",
+              "title": "Same focus, different window scroll",
+              "kind": "Scripted observation",
+              "summary": "At 390 CSS pixels the successor stopped five pixels apart. The seed button matched the successor button. The seed chord left the visit unchanged.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "A · 390 · exact-button",
+                  "source": "finalBrowser/report.json#/sessions/18",
+                  "detail": "2026-12-28T20:05:58.332Z to 2026-12-28T20:05:59.006Z · 145.0.7632.6 · ed2828d2afb4. Window Y on reopen, before activation and after in CSS pixels: 815 → 0 → 810. After: inspector 0, focus top 726.40625, bottom 815.59375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [0,0,1,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 644c8886cf7731aae81b222bcc8e3c3fceac419193885ef1fedfee883985c15a. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                },
+                {
+                  "title": "A · 390 · exact-key",
+                  "source": "finalBrowser/report.json#/sessions/19",
+                  "detail": "2026-12-28T20:05:59.006Z to 2026-12-28T20:05:59.884Z · 145.0.7632.6 · ed2828d2afb4. Window Y on reopen, before activation and after in CSS pixels: 815 → 815 → 815. After: inspector 0, focus top 276.953125, bottom 319.140625, centre visible true, focus ring true. Trail 9 → 9. Camera and list offset [0,0,1,0]. Messages [], focus calls 0, observed writes 0. State 89f195e8b78f88179147482f884d203a86535f804fbff0df3d50ccdcd60c44c8. Focus edecec53ab11f560816e75a17681eb83886beace01d7fb927d99707d3d031aac."
+                },
+                {
+                  "title": "B · 390 · exact-button",
+                  "source": "finalBrowser/report.json#/sessions/20",
+                  "detail": "2026-12-28T20:05:59.884Z to 2026-12-28T20:06:00.330Z · 145.0.7632.6 · e5845170a37c. Window Y on reopen, before activation and after in CSS pixels: 815 → 0 → 810. After: inspector 0, focus top 726.40625, bottom 815.59375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [0,0,1,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 644c8886cf7731aae81b222bcc8e3c3fceac419193885ef1fedfee883985c15a. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                },
+                {
+                  "title": "B · 390 · exact-key",
+                  "source": "finalBrowser/report.json#/sessions/21",
+                  "detail": "2026-12-28T20:06:00.330Z to 2026-12-28T20:06:01.003Z · 145.0.7632.6 · e5845170a37c. Window Y on reopen, before activation and after in CSS pixels: 815 → 815 → 815. After: inspector 0, focus top 721.40625, bottom 810.59375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [0,0,1,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 644c8886cf7731aae81b222bcc8e3c3fceac419193885ef1fedfee883985c15a. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                }
+              ]
+            },
+            {
+              "id": "camera",
+              "title": "Change the camera",
+              "kind": "Scripted observation",
+              "summary": "The 390 px successor difference was also present with a translated map at 125% zoom.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "B · 390 · camera-button",
+                  "source": "finalBrowser/report.json#/sessions/24",
+                  "detail": "2026-12-28T20:06:02.173Z to 2026-12-28T20:06:02.856Z · 145.0.7632.6 · e5845170a37c. Window Y on reopen, before activation and after in CSS pixels: 815 → 0 → 810. After: inspector 0, focus top 726.40625, bottom 815.59375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [41,-7,1.25,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 8ce3031337a8b74d9ea8c1511eed5e63ae6b6742cee1439b04768c6b1d27c7a2. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                },
+                {
+                  "title": "B · 390 · camera-key",
+                  "source": "finalBrowser/report.json#/sessions/25",
+                  "detail": "2026-12-28T20:06:02.856Z to 2026-12-28T20:06:03.287Z · 145.0.7632.6 · e5845170a37c. Window Y on reopen, before activation and after in CSS pixels: 815 → 815 → 815. After: inspector 0, focus top 721.40625, bottom 810.59375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [41,-7,1.25,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 8ce3031337a8b74d9ea8c1511eed5e63ae6b6742cee1439b04768c6b1d27c7a2. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                }
+              ]
+            },
+            {
+              "id": "wide",
+              "title": "Wider window",
+              "kind": "Scripted observation",
+              "summary": "At 1344 CSS pixels both successor routes ended with the same window and inspector offsets and focus rectangle.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "B · 1344 · exact-button",
+                  "source": "finalBrowser/report.json#/sessions/8",
+                  "detail": "2026-12-28T20:05:49.146Z to 2026-12-28T20:05:49.657Z · 145.0.7632.6 · e5845170a37c. Window Y on reopen, before activation and after in CSS pixels: 0 → 0 → 0. After: inspector 349, focus top 715.046875, bottom 804.234375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [0,0,1,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 01dfc4750b19b88b440501bddeda69bb9728fff828c32d7157ebfe9d3b666c78. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                },
+                {
+                  "title": "B · 1344 · exact-key",
+                  "source": "finalBrowser/report.json#/sessions/9",
+                  "detail": "2026-12-28T20:05:49.657Z to 2026-12-28T20:05:50.625Z · 145.0.7632.6 · e5845170a37c. Window Y on reopen, before activation and after in CSS pixels: 0 → 0 → 0. After: inspector 349, focus top 715.046875, bottom 804.234375, centre visible true, focus ring true. Trail 9 → 8. Camera and list offset [0,0,1,0]. Messages [navigate/back], focus calls 1, observed writes 0. State 01dfc4750b19b88b440501bddeda69bb9728fff828c32d7157ebfe9d3b666c78. Focus 3d59851ecfd7f6c0e5b39638672a7536d043fe387ae510a3f531d08eb3e64ae6."
+                }
+              ]
+            },
+            {
+              "id": "need",
+              "title": "Does it matter to a reader?",
+              "kind": "Open question",
+              "summary": "No human trial here. Cause, preference and effort remain open.",
+              "basis": "unknown",
+              "evidence": []
+            }
+          ],
+          "links": [
+            {
+              "from": "narrow",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "pair"
+              },
+              "kind": "evidence",
+              "label": "Measured in"
+            },
+            {
+              "from": "wide",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "pair"
+              },
+              "kind": "evidence",
+              "label": "Measured in"
+            },
+            {
+              "from": "camera",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "pair"
+              },
+              "kind": "evidence",
+              "label": "Measured in"
+            },
+            {
+              "from": "narrow",
+              "to": {
+                "model": "return-observation",
+                "revision": "1",
+                "item": "forward"
+              },
+              "kind": "relation",
+              "label": "Compare the earlier button journey"
+            },
+            {
+              "from": "narrow",
+              "to": {
+                "model": "apps",
+                "revision": "study-1",
+                "item": "return"
+              },
+              "kind": "relation",
+              "label": "Return operation"
+            },
+            {
+              "from": "narrow",
+              "to": {
+                "model": "back-screen",
+                "revision": "1",
+                "item": "need"
+              },
+              "kind": "relation",
+              "label": "Leaves open"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "computation",
+          "revision": "study-1",
+          "title": "Computation",
+          "summary": "Which values and effects should one message produce?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "pop",
+              "title": "Pop one visit",
+              "kind": "Return · Update",
+              "summary": "Given a project and Back, restore the last view and shorten the trail by one. Refuse if empty.",
+              "basis": "derived",
+              "evidence": [
+                {
+                  "title": "Return · Update · COMPUTATIONAL_PATTERNS.md",
+                  "source": "specification/requirements/COMPUTATIONAL_PATTERNS.md#L43",
+                  "detail": "Undo edits a draft. Rewind moves playback time. Neither is Back."
+                }
+              ],
+              "requires": [
+                "implementation"
+              ]
+            },
+            {
+              "id": "resolve",
+              "title": "Resolve a destination",
+              "kind": "Choice",
+              "summary": "Check membership, matching revision and item. A missing model and a conflicting copy need different remedies.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Choice · state.ts",
+                  "source": "build_tenants/main/code/projects/state.ts#L38",
+                  "detail": "A present member with a missing item leaves a mapping gap."
+                }
+              ],
+              "requires": [
+                "target"
+              ]
+            },
+            {
+              "id": "sequence",
+              "title": "Restore after lookup",
+              "kind": "Sequence",
+              "summary": "Read the project, resolve the selected item, then focus the saved place or explain the gap.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Sequence · host.ts",
+                  "source": "build_tenants/main/code/projects/host.ts#L71",
+                  "detail": "A fallback must leave the original target recoverable."
+                }
+              ],
+              "requires": [
+                "lookup"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "pop",
+              "to": {
+                "model": "software",
+                "revision": "study-1",
+                "item": "update"
+              },
+              "kind": "input",
+              "label": "realised by",
+              "input": "implementation"
+            },
+            {
+              "from": "pop",
+              "to": {
+                "model": "software",
+                "revision": "study-1",
+                "item": "host"
+              },
+              "kind": "relation",
+              "label": "requests focus via"
+            },
+            {
+              "from": "resolve",
+              "to": {
+                "model": "modelling",
+                "revision": "study-1",
+                "item": "pin"
+              },
+              "kind": "input",
+              "label": "uses",
+              "input": "target"
+            },
+            {
+              "from": "sequence",
+              "to": {
+                "model": "computation",
+                "revision": "study-1",
+                "item": "resolve"
+              },
+              "kind": "input",
+              "label": "checks",
+              "input": "lookup"
+            },
+            {
+              "from": "sequence",
+              "to": {
+                "model": "software",
+                "revision": "study-1",
+                "item": "focus"
+              },
+              "kind": "relation",
+              "label": "sends"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "implementation",
+          "revision": "study-1",
+          "title": "Code and checks",
+          "summary": "What would show a wrong return?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "slice",
+              "title": "The line that restores the view",
+              "kind": "Source evidence",
+              "summary": "state.ts takes trail[at] as the view and keeps trail.slice(0, at). The previous visit leaves the stack.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Source evidence · state.ts",
+                  "source": "build_tenants/main/code/projects/state.ts#L198",
+                  "detail": "For Back, at is the trail length minus one. A negative index returns an error first."
+                }
+              ]
+            },
+            {
+              "id": "test",
+              "title": "Compare each prior view",
+              "kind": "Test definition",
+              "summary": "A replay checks the restored view and the remaining trail after each step.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Test definition · projects.test.ts",
+                  "source": "build_tenants/main/tests/projects.test.ts#L172",
+                  "detail": "A test definition alone supplies no browser result."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "slice",
+              "to": {
+                "model": "implementation",
+                "revision": "study-1",
+                "item": "test"
+              },
+              "kind": "relation",
+              "label": "challenged by"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "navigation",
+          "revision": "study-1",
+          "title": "Navigation",
+          "summary": "Is the previous visit the same thing as the parent?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "visit",
+              "title": "The incoming path",
+              "kind": "Visit rule",
+              "summary": "Follow pushes the origin, including focus. Back should restore that visit even when the same item appears twice.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Visit rule · DESIGN.md",
+                  "source": "build_tenants/main/design/DESIGN.md#L66",
+                  "detail": "Keeping an item changes the retained set without adding a visit."
+                }
+              ]
+            },
+            {
+              "id": "follow",
+              "title": "Follow a connection",
+              "kind": "Interaction",
+              "summary": "Only a link from the current selection in its actual model can be followed.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Interaction · state.ts",
+                  "source": "build_tenants/main/code/projects/state.ts#L190",
+                  "detail": "A stale or invented link leaves the visit unchanged."
+                }
+              ],
+              "requires": [
+                "destination"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "visit",
+              "to": {
+                "model": "navigation",
+                "revision": "study-1",
+                "item": "follow"
+              },
+              "kind": "relation",
+              "label": "arrive by"
+            },
+            {
+              "from": "visit",
+              "to": {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "camera"
+              },
+              "kind": "relation",
+              "label": "restore"
+            },
+            {
+              "from": "visit",
+              "to": {
+                "model": "workspace",
+                "revision": "study-1",
+                "item": "private"
+              },
+              "kind": "relation",
+              "label": "remember"
+            },
+            {
+              "from": "follow",
+              "to": {
+                "model": "computation",
+                "revision": "study-1",
+                "item": "resolve"
+              },
+              "kind": "input",
+              "label": "resolve",
+              "input": "destination"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "observation",
+          "revision": "study-1",
+          "title": "Observation",
+          "summary": "What did the keyboard script measure?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "count",
+              "title": "Five Tabs to reach Back",
+              "kind": "Recorded count",
+              "summary": "On ca07ef92 the first forward route took five Tab presses to focus Back. Enter came next.",
+              "basis": "derived",
+              "evidence": [
+                {
+                  "title": "Recorded count · README.md",
+                  "source": "scripts/t001-transfer/README.md#L46",
+                  "detail": "This is a scripted observation on one build."
+                }
+              ],
+              "requires": [
+                "journey"
+              ]
+            },
+            {
+              "id": "route",
+              "title": "The reopened journey",
+              "kind": "Recorded event",
+              "summary": "Chromium reopened storage at Evidence. The script counted nine visits at each of two widths.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Recorded event · README.md",
+                  "source": "scripts/t001-transfer/README.md#L42",
+                  "detail": "Light theme, reduced motion, keyboard only. The widths were 390 and 1344 pixels."
+                }
+              ]
+            },
+            {
+              "id": "reverse",
+              "title": "The other direction",
+              "kind": "Counterexample",
+              "summary": "The first reverse route took 19 Shift+Tab presses. Five cannot describe every way back.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Counterexample · README.md",
+                  "source": "scripts/t001-transfer/README.md#L47",
+                  "detail": "Direction changes the count even on the same build."
+                }
+              ]
+            },
+            {
+              "id": "effort",
+              "title": "Was it hard for a person?",
+              "kind": "Open question",
+              "summary": "The shortest path and human effort are unknown. Observe an unaided reader with permission.",
+              "basis": "unknown",
+              "evidence": [
+                {
+                  "title": "Open question · README.md",
+                  "source": "scripts/t001-transfer/README.md#L49",
+                  "detail": "A script cannot settle whether the shortcut helps."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "count",
+              "to": {
+                "model": "observation",
+                "revision": "study-1",
+                "item": "route"
+              },
+              "kind": "input",
+              "label": "measured on",
+              "input": "journey"
+            },
+            {
+              "from": "count",
+              "to": {
+                "model": "observation",
+                "revision": "study-1",
+                "item": "reverse"
+              },
+              "kind": "relation",
+              "label": "compare"
+            },
+            {
+              "from": "count",
+              "to": {
+                "model": "observation",
+                "revision": "study-1",
+                "item": "effort"
+              },
+              "kind": "relation",
+              "label": "leaves open"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "representation",
+          "revision": "study-1",
+          "title": "Representation",
+          "summary": "What changes when the same item moves on screen?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "camera",
+              "title": "Move the camera",
+              "kind": "Movement",
+              "summary": "Pan shifts the map. Zoom is bounded from half to twice the base setting. The selected reference stays fixed.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Movement · Map.tsx",
+                  "source": "build_tenants/main/code/projects/Map.tsx#L242",
+                  "detail": "The fitted scene scale also affects the rendered size."
+                }
+              ]
+            },
+            {
+              "id": "space",
+              "title": "Place an appearance",
+              "kind": "Spatial layout",
+              "summary": "The map lays out cards and connections. Positions are display choices.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Spatial layout · Map.tsx",
+                  "source": "build_tenants/main/code/projects/Map.tsx#L120",
+                  "detail": "The same item can be read in List."
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "title": "Read the same claim",
+              "kind": "Projection",
+              "summary": "List and Inspector withhold a derived conclusion if its support has gaps.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Projection · Inspector.tsx",
+                  "source": "build_tenants/main/code/projects/Inspector.tsx#L10",
+                  "detail": "The visible evidence text cannot enforce the source revision or permission."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "camera",
+              "to": {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "space"
+              },
+              "kind": "relation",
+              "label": "moves"
+            },
+            {
+              "from": "space",
+              "to": {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "list"
+              },
+              "kind": "relation",
+              "label": "compare"
+            },
+            {
+              "from": "list",
+              "to": {
+                "model": "modelling",
+                "revision": "study-1",
+                "item": "pin"
+              },
+              "kind": "relation",
+              "label": "checks"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "return-observation",
+          "revision": "1",
+          "title": "Back from reopened Evidence",
+          "summary": "A local measurement of the existing Projects button on ed2828d2afb4.",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "forward",
+              "title": "Six Tabs to focus Back",
+              "kind": "Recorded keyboard journey",
+              "summary": "From Evidence on Recorded checks, six Tabs focused Back. Enter returned to Choose a task and focused tested by → Recorded checks. The trail fell from nine to eight. Shift+Tab took twenty steps on a separate route. Human effort remains unknown.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "First visit at 1344 and 390 CSS pixels",
+                  "source": "build_tenants/main/studies/self-build/01-observation/results/observations.json#/runs/1/visits/0",
+                  "detail": "Also /runs/4/visits/0. The list offset matched. The link moved down on screen. Only default camera values were exercised."
+                },
+                {
+                  "title": "Replay from a restored seed",
+                  "source": "build_tenants/main/studies/self-build/01-reconciliation/replay/observations.json#/runs/0/visits/0",
+                  "detail": "Also /runs/2/visits/0. Compare stops with the original and returned view with the saved last visit. No Web Storage writes were observed during instrumented post-restart runs."
+                },
+                {
+                  "title": "Separate checks on saved inputs and images",
+                  "source": "build_tenants/main/studies/self-build/01-reconciliation/check.log#L4",
+                  "detail": "Lines 4–9 compare both storage files and four screenshots. The replay used supplied storage. This checks repeatability, not independent human use."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "forward",
+              "to": {
+                "model": "observation",
+                "revision": "study-1",
+                "item": "route"
+              },
+              "kind": "evidence",
+              "label": "Earlier route on ca07ef92 only"
+            },
+            {
+              "from": "forward",
+              "to": {
+                "model": "observation",
+                "revision": "study-1",
+                "item": "count"
+              },
+              "kind": "relation",
+              "label": "Compare five Tabs on ca07ef92"
+            },
+            {
+              "from": "forward",
+              "to": {
+                "model": "observation",
+                "revision": "study-1",
+                "item": "effort"
+              },
+              "kind": "relation",
+              "label": "Leaves open"
+            },
+            {
+              "from": "forward",
+              "to": {
+                "model": "evolution",
+                "revision": "study-1",
+                "item": "shortcut"
+              },
+              "kind": "relation",
+              "label": "Motivates testing only"
+            },
+            {
+              "from": "forward",
+              "to": {
+                "model": "apps",
+                "revision": "study-1",
+                "item": "return"
+              },
+              "kind": "relation",
+              "label": "Button operation"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "software",
+          "revision": "study-1",
+          "title": "Software realisation",
+          "summary": "Where does a message become a browser effect?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "update",
+              "title": "Run the visit update",
+              "kind": "Pure function",
+              "summary": "Projects validates the message. Back and Retrace share a branch with different step counts.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Pure function · state.ts",
+                  "source": "build_tenants/main/code/projects/state.ts#L161",
+                  "detail": "The result holds a project and an optional error."
+                }
+              ]
+            },
+            {
+              "id": "host",
+              "title": "Schedule focus",
+              "kind": "Host transition",
+              "summary": "The host passes navigation to update and resumes the returned project. Save has its own command.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Host transition · host.ts",
+                  "source": "build_tenants/main/code/projects/host.ts#L88",
+                  "detail": "The command order matters when restoring a place."
+                }
+              ]
+            },
+            {
+              "id": "focus",
+              "title": "Focus a mounted target",
+              "kind": "Browser effect",
+              "summary": "Find the requested data-place, fall back to location, restore list scroll and focus the element.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Browser effect · runtime.tsx",
+                  "source": "build_tenants/main/code/projects/runtime.tsx#L23",
+                  "detail": "Scrolling a focused element into view can change what is visible."
+                }
+              ]
+            },
+            {
+              "id": "save",
+              "title": "Check the write",
+              "kind": "Storage boundary",
+              "summary": "Compare the prior record, write and read back. An uncertain receipt calls for inspection before retry.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Storage boundary · storage.ts",
+                  "source": "build_tenants/main/code/projects/storage.ts#L85",
+                  "detail": "A changed record blocks the proposed save."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "update",
+              "to": {
+                "model": "implementation",
+                "revision": "study-1",
+                "item": "slice"
+              },
+              "kind": "evidence",
+              "label": "read source"
+            },
+            {
+              "from": "host",
+              "to": {
+                "model": "software",
+                "revision": "study-1",
+                "item": "focus"
+              },
+              "kind": "relation",
+              "label": "interpreted by"
+            },
+            {
+              "from": "host",
+              "to": {
+                "model": "software",
+                "revision": "study-1",
+                "item": "save"
+              },
+              "kind": "relation",
+              "label": "separate effect"
+            },
+            {
+              "from": "save",
+              "to": {
+                "model": "workspace",
+                "revision": "study-1",
+                "item": "private"
+              },
+              "kind": "relation",
+              "label": "preserves"
+            }
+          ]
+        },
+        {
+          "format": "multiverse.model/1",
+          "id": "workspace",
+          "revision": "study-1",
+          "title": "Personal workspace",
+          "summary": "What leaves my browser when I export?",
+          "owner": "Multiverse study",
+          "items": [
+            {
+              "id": "private",
+              "title": "My saved place",
+              "kind": "Private state",
+              "summary": "The project holds kept items, a view and a trail. This sample contains a constructed journey.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Private state · state.ts",
+                  "source": "build_tenants/main/code/projects/state.ts#L15",
+                  "detail": "Keep a real private copy under the reader’s control."
+                }
+              ]
+            },
+            {
+              "id": "shared",
+              "title": "A named view",
+              "kind": "Portable projection",
+              "summary": "A named view keeps a selection, layer and camera. The portable project omits personal history.",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "title": "Portable projection · views.ts",
+                  "source": "build_tenants/main/code/projects/views.ts#L9",
+                  "detail": "A portable import starts at overview."
+                }
+              ]
+            },
+            {
+              "id": "hud",
+              "title": "Arrange a personal HUD",
+              "kind": "Separate experiment",
+              "summary": "The fifth navigation study lets a reader change layouts and keep a trial in view.",
+              "basis": "interpreted",
+              "evidence": [
+                {
+                  "title": "Separate experiment · README.md",
+                  "source": "build_tenants/main/studies/navigation-calculus-5/README.md#L10",
+                  "detail": "The study is separate from this Projects inspector."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": "private",
+              "to": {
+                "model": "workspace",
+                "revision": "study-1",
+                "item": "shared"
+              },
+              "kind": "relation",
+              "label": "compare"
+            },
+            {
+              "from": "private",
+              "to": {
+                "model": "workspace",
+                "revision": "study-1",
+                "item": "hud"
+              },
+              "kind": "relation",
+              "label": "try elsewhere"
+            },
+            {
+              "from": "private",
+              "to": {
+                "model": "agency",
+                "revision": "study-1",
+                "item": "hold"
+              },
+              "kind": "relation",
+              "label": "disclosure limit"
+            },
+            {
+              "from": "shared",
+              "to": {
+                "model": "representation",
+                "revision": "study-1",
+                "item": "camera"
+              },
+              "kind": "relation",
+              "label": "uses"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "format": "multiverse.project/1",
+        "id": "[\"proposal/show-return-place\",\"1\"]",
+        "name": "What did Back restore?",
+        "members": [
+          {
+            "model": "proposal/show-return-place",
+            "revision": "1",
+            "stamp": "13eea861fb201cfa"
+          },
+          {
+            "model": "agency",
+            "revision": "study-1",
+            "stamp": "190aeacb168b8bd6"
+          },
+          {
+            "model": "apps",
+            "revision": "study-1",
+            "stamp": "4fb3df14d3d073fb"
+          },
+          {
+            "model": "back-screen",
+            "revision": "1",
+            "stamp": "940b71fe6686c421"
+          },
+          {
+            "model": "computation",
+            "revision": "study-1",
+            "stamp": "ffa56c500f2ca926"
+          },
+          {
+            "model": "implementation",
+            "revision": "study-1",
+            "stamp": "d32e9298608bd5df"
+          },
+          {
+            "model": "navigation",
+            "revision": "study-1",
+            "stamp": "e19e0898840870b8"
+          },
+          {
+            "model": "observation",
+            "revision": "study-1",
+            "stamp": "c32b15e9a30a0791"
+          },
+          {
+            "model": "representation",
+            "revision": "study-1",
+            "stamp": "9c5861cddc84f1cf"
+          },
+          {
+            "model": "return-observation",
+            "revision": "1",
+            "stamp": "787462e0a08eaaac"
+          },
+          {
+            "model": "software",
+            "revision": "study-1",
+            "stamp": "4eb12145818e4234"
+          },
+          {
+            "model": "workspace",
+            "revision": "study-1",
+            "stamp": "14d9b53d8b9732a1"
+          }
+        ],
+        "kept": [],
+        "view": {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/show-return-place",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/show-return-place",
+            "revision": "1",
+            "item": "outcome"
+          }
+        },
+        "trail": [
+          {
+            "query": "",
+            "layer": "map",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "proposal/show-return-place",
+              "revision": "1"
+            },
+            "selection": {
+              "model": "proposal/show-return-place",
+              "revision": "1",
+              "item": "read"
+            }
+          },
+          {
+            "query": "",
+            "layer": "map",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "proposal/show-return-place",
+              "revision": "1"
+            },
+            "selection": {
+              "model": "proposal/show-return-place",
+              "revision": "1",
+              "item": "compare"
+            }
+          },
+          {
+            "query": "",
+            "layer": "map",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "proposal/show-return-place",
+              "revision": "1"
+            },
+            "selection": {
+              "model": "proposal/show-return-place",
+              "revision": "1",
+              "item": "remember"
+            }
+          },
+          {
+            "query": "",
+            "layer": "map",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "proposal/show-return-place",
+              "revision": "1"
+            },
+            "selection": {
+              "model": "proposal/show-return-place",
+              "revision": "1",
+              "item": "report"
+            }
+          },
+          {
+            "query": "",
+            "layer": "map",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "proposal/show-return-place",
+              "revision": "1"
+            },
+            "selection": {
+              "model": "proposal/show-return-place",
+              "revision": "1",
+              "item": "decide"
+            }
+          }
+        ]
+      },
+      "id": "84d4c45aea440c1e37f36e9b09f7f8d5598c134c63ae4334e34c429bc01dcb8c"
+    }
+  ],
+  "current": "84d4c45aea440c1e37f36e9b09f7f8d5598c134c63ae4334e34c429bc01dcb8c",
+  "step": null,
+  "pending": null
+}

@@ -1,0 +1,4725 @@
+{
+  "started": "2026-12-28T19:03:03.355Z",
+  "build": "ed2828d2afb4",
+  "htmlSHA256": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+  "url": "http://127.0.0.1:4184/",
+  "runs": [
+    {
+      "started": "2026-12-28T19:03:03.583Z",
+      "width": 1344,
+      "chromium": "145.0.7632.6",
+      "requests": [
+        "GET http://127.0.0.1:4184/"
+      ],
+      "errors": [],
+      "mutations": [
+        {
+          "event": "ItemAdded",
+          "key": "multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1"
+        },
+        {
+          "event": "ItemUpdated",
+          "key": "multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1"
+        },
+        {
+          "event": "ItemUpdated",
+          "key": "multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1"
+        }
+      ],
+      "phase": "prepare",
+      "prior": {
+        "heading": "Choose a task",
+        "current": "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 8,
+        "disabled": false,
+        "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+        "text": "Evidence · to\ntested by  Recorded checks\nSTDO Builder · Rev 2 · probe",
+        "focusBox": {
+          "top": 454.046875,
+          "bottom": 543.234375,
+          "left": 992.6875,
+          "right": 1320
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 0,
+          "inspector": 610,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "5d3d2c18-5d47-4c52-a353-f384f65961b1",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+          "commands": []
+        }
+      },
+      "saved": {
+        "heading": "Recorded checks",
+        "current": "row-[\"stdo-builder\",\"2\",\"probe\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 9,
+        "disabled": false,
+        "focus": "evidence",
+        "text": "Evidence\n3",
+        "focusBox": {
+          "top": 261.046875,
+          "bottom": 303.234375,
+          "left": 992.6875,
+          "right": 1320
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 0,
+          "inspector": 337,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "5d3d2c18-5d47-4c52-a353-f384f65961b1",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "evidence",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "evidence",
+          "commands": [
+            {
+              "kind": "focus",
+              "place": "evidence"
+            }
+          ]
+        }
+      },
+      "writes": [
+        {
+          "store": "local",
+          "method": "setItem",
+          "key": "multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1"
+        },
+        {
+          "store": "local",
+          "method": "setItem",
+          "key": "multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1"
+        },
+        {
+          "store": "local",
+          "method": "setItem",
+          "key": "multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1"
+        }
+      ],
+      "finished": "2026-12-28T19:03:04.870Z"
+    },
+    {
+      "started": "2026-12-28T19:03:05.516Z",
+      "width": 1344,
+      "chromium": "145.0.7632.6",
+      "requests": [
+        "GET http://127.0.0.1:4184/"
+      ],
+      "errors": [],
+      "mutations": [],
+      "phase": "Tab",
+      "reopened": {
+        "heading": "Recorded checks",
+        "current": "row-[\"stdo-builder\",\"2\",\"probe\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 9,
+        "disabled": false,
+        "focus": "evidence",
+        "text": "Evidence\n3",
+        "focusBox": {
+          "top": 261.046875,
+          "bottom": 303.234375,
+          "left": 992.6875,
+          "right": 1320
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 0,
+          "inspector": 337,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "5d3d2c18-5d47-4c52-a353-f384f65961b1",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "evidence",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "evidence",
+          "commands": [
+            {
+              "kind": "focus",
+              "place": "evidence",
+              "scrollY": 0
+            }
+          ]
+        }
+      },
+      "visits": [
+        {
+          "count": 6,
+          "stops": [
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 9,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Choose a task",
+          "current": "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 8,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+          "text": "Evidence · to\ntested by  Recorded checks\nSTDO Builder · Rev 2 · probe",
+          "focusBox": {
+            "top": 715.046875,
+            "bottom": 804.234375,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 349,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            }
+          }
+        },
+        {
+          "count": 7,
+          "stops": [
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 8,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work selection",
+          "current": "row-[\"stdo-builder\",\"2\",\"selection\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 7,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+          "text": "Relationship · to\nuses  Choose a task\nSTDO Builder · Rev 2 · take-up",
+          "focusBox": {
+            "top": 585.046875,
+            "bottom": 674.234375,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            }
+          }
+        },
+        {
+          "count": 7,
+          "stops": [
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 7,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Owner decision",
+          "current": "row-[\"stdo-method\",\"2\",\"owner\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 6,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+          "text": "Relationship · to\ninforms  Work selection\nSTDO Builder · Rev 2 · selection",
+          "focusBox": {
+            "top": 563.5,
+            "bottom": 652.6875,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"assessment\"]-out-[\"owner\",\"relation\",null,\"assessed in\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"assessment\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 6,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": "row-[\"stdo-method\",\"2\",\"intake\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 5,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+          "text": "Relationship · to\nasks for  Owner decision\nSTDO Method · Rev 2 · owner",
+          "focusBox": {
+            "top": 585.046875,
+            "bottom": 674.234375,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"lane\"]-out-[\"intake\",\"relation\",null,\"reads\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"lane\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 5,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 4,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 485.859375,
+            "bottom": 575.046875,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"coordination\"]-out-[\"work-authority\",\"relation\",null,\"coordinates through\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"coordination\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 4,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": null,
+          "layer": "List",
+          "query": "Authority to start",
+          "trail": 3,
+          "disabled": false,
+          "focus": "search",
+          "text": "",
+          "focusBox": {
+            "top": 86.640625,
+            "bottom": 107.359375,
+            "left": 756.578125,
+            "right": 970.25
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": null,
+            "results": 0
+          },
+          "focusEvent": {
+            "place": "search",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "search",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "Authority to start",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "search",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 19,
+          "stops": [
+            "Clear search",
+            "map",
+            "list",
+            "Add models",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "result-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "keep",
+            "jump-evidence",
+            "edge-[\"stdo-method\",\"2\",\"work-authority\"]-in-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "edge-[\"stdo-method\",\"2\",\"lane\"]-out-[\"intake\",\"relation\",null,\"reads\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"lane\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 3,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 2,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 485.859375,
+            "bottom": 575.046875,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"coordination\"]-out-[\"work-authority\",\"relation\",null,\"coordinates through\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"coordination\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 2,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "STDO Method",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 1,
+          "disabled": false,
+          "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "text": "Obligation · observed\nAuthority to start\nBefore work begins, establish who authorised the run, what it covers and how that decision was made.\nstdo-method · Rev 2 · work-authority",
+          "focusBox": {
+            "top": 250.25,
+            "bottom": 375.421875,
+            "left": 32.25,
+            "right": 935.4375
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": null
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "inspect-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "inspect-[\"stdo-method\",\"2\",\"intake\"]",
+            "inspect-[\"stdo-method\",\"2\",\"owner\"]",
+            "inspect-[\"stdo-method\",\"2\",\"coordination\"]",
+            "inspect-[\"stdo-method\",\"2\",\"lane\"]",
+            "inspect-[\"stdo-method\",\"2\",\"assessment\"]",
+            "inspect-[\"stdo-method\",\"2\",\"completion\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 1,
+            "selection": null,
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Project overview",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 0,
+          "disabled": true,
+          "focus": "list-[\"stdo-method\",\"2\"]",
+          "text": "STDO Method\nstdo-method · Rev 2\nSTDO 3.3.5 · Who can start work, and what evidence would show it is complete?",
+          "focusBox": {
+            "top": 250.25,
+            "bottom": 353.625,
+            "left": 32.25,
+            "right": 935.4375
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "list-[\"stdo-method\",\"2\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "list-[\"stdo-method\",\"2\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "list-[\"stdo-method\",\"2\"]",
+            "active": null,
+            "selection": null
+          }
+        }
+      ],
+      "writes": [],
+      "finished": "2026-12-28T19:03:06.983Z",
+      "counts": [
+        6,
+        7,
+        7,
+        8,
+        8,
+        8,
+        19,
+        8,
+        20
+      ],
+      "total": 91
+    },
+    {
+      "started": "2026-12-28T19:03:07.345Z",
+      "width": 1344,
+      "chromium": "145.0.7632.6",
+      "requests": [
+        "GET http://127.0.0.1:4184/"
+      ],
+      "errors": [],
+      "mutations": [],
+      "phase": "Shift+Tab",
+      "reopened": {
+        "heading": "Recorded checks",
+        "current": "row-[\"stdo-builder\",\"2\",\"probe\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 9,
+        "disabled": false,
+        "focus": "evidence",
+        "text": "Evidence\n3",
+        "focusBox": {
+          "top": 261.046875,
+          "bottom": 303.234375,
+          "left": 992.6875,
+          "right": 1320
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 0,
+          "inspector": 337,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "5d3d2c18-5d47-4c52-a353-f384f65961b1",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "evidence",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "evidence",
+          "commands": [
+            {
+              "kind": "focus",
+              "place": "evidence",
+              "scrollY": 0
+            }
+          ]
+        }
+      },
+      "visits": [
+        {
+          "count": 20,
+          "stops": [
+            "edge-[\"stdo-builder\",\"2\",\"take-up\"]-in-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-builder\",\"2\",\"probe\"]",
+            "row-[\"stdo-builder\",\"2\",\"by-name\"]",
+            "row-[\"stdo-builder\",\"2\",\"priority\"]",
+            "row-[\"stdo-builder\",\"2\",\"limit\"]",
+            "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+            "row-[\"stdo-builder\",\"2\",\"selection\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 9,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Choose a task",
+          "current": "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 8,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+          "text": "Evidence · to\ntested by  Recorded checks\nSTDO Builder · Rev 2 · probe",
+          "focusBox": {
+            "top": 715.046875,
+            "bottom": 804.234375,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 349,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            }
+          }
+        },
+        {
+          "count": 24,
+          "stops": [
+            "edge-[\"stdo-builder\",\"2\",\"by-name\"]-out-[\"take-up\",\"relation\",null,\"compares names with\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"by-name\\\"]\"]",
+            "edge-[\"stdo-builder\",\"2\",\"priority\"]-out-[\"take-up\",\"relation\",null,\"checks rules with\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"priority\\\"]\"]",
+            "edge-[\"stdo-method\",\"2\",\"lane\"]-out-[\"take-up\",\"relation\",null,\"compares terms with\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"lane\\\"]\"]",
+            "edge-[\"stdo-builder\",\"2\",\"limit\"]-out-[\"take-up\",\"input\",\"active-limit\",\"needs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"limit\\\"]\"]",
+            "edge-[\"stdo-builder\",\"2\",\"selection\"]-in-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-builder\",\"2\",\"probe\"]",
+            "row-[\"stdo-builder\",\"2\",\"by-name\"]",
+            "row-[\"stdo-builder\",\"2\",\"priority\"]",
+            "row-[\"stdo-builder\",\"2\",\"limit\"]",
+            "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+            "row-[\"stdo-builder\",\"2\",\"selection\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 8,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work selection",
+          "current": "row-[\"stdo-builder\",\"2\",\"selection\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 7,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+          "text": "Relationship · to\nuses  Choose a task\nSTDO Builder · Rev 2 · take-up",
+          "focusBox": {
+            "top": 585.046875,
+            "bottom": 674.234375,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            }
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"owner\"]-in-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-builder\",\"2\",\"probe\"]",
+            "row-[\"stdo-builder\",\"2\",\"by-name\"]",
+            "row-[\"stdo-builder\",\"2\",\"priority\"]",
+            "row-[\"stdo-builder\",\"2\",\"limit\"]",
+            "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+            "row-[\"stdo-builder\",\"2\",\"selection\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 7,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Owner decision",
+          "current": "row-[\"stdo-method\",\"2\",\"owner\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 6,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+          "text": "Relationship · to\ninforms  Work selection\nSTDO Builder · Rev 2 · selection",
+          "focusBox": {
+            "top": 563.5,
+            "bottom": 652.6875,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            }
+          }
+        },
+        {
+          "count": 21,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"intake\"]-in-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 6,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": "row-[\"stdo-method\",\"2\",\"intake\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 5,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+          "text": "Relationship · to\nasks for  Owner decision\nSTDO Method · Rev 2 · owner",
+          "focusBox": {
+            "top": 585.046875,
+            "bottom": 674.234375,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 21,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"work-authority\"]-in-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 5,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 4,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 485.859375,
+            "bottom": 575.046875,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 4,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": null,
+          "layer": "List",
+          "query": "Authority to start",
+          "trail": 3,
+          "disabled": false,
+          "focus": "search",
+          "text": "",
+          "focusBox": {
+            "top": 86.640625,
+            "bottom": 107.359375,
+            "left": 756.578125,
+            "right": 970.25
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": null,
+            "results": 0
+          },
+          "focusEvent": {
+            "place": "search",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "search",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "Authority to start",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "search",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 5,
+          "stops": [
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 3,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 2,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 485.859375,
+            "bottom": 575.046875,
+            "left": 992.6875,
+            "right": 1320
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 2,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "STDO Method",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 1,
+          "disabled": false,
+          "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "text": "Obligation · observed\nAuthority to start\nBefore work begins, establish who authorised the run, what it covers and how that decision was made.\nstdo-method · Rev 2 · work-authority",
+          "focusBox": {
+            "top": 250.25,
+            "bottom": 375.421875,
+            "left": 32.25,
+            "right": 935.4375
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": null
+          }
+        },
+        {
+          "count": 11,
+          "stops": [
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 1,
+            "selection": null,
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Project overview",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 0,
+          "disabled": true,
+          "focus": "list-[\"stdo-method\",\"2\"]",
+          "text": "STDO Method\nstdo-method · Rev 2\nSTDO 3.3.5 · Who can start work, and what evidence would show it is complete?",
+          "focusBox": {
+            "top": 250.25,
+            "bottom": 353.625,
+            "left": 32.25,
+            "right": 935.4375
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "list-[\"stdo-method\",\"2\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "list-[\"stdo-method\",\"2\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "list-[\"stdo-method\",\"2\"]",
+            "active": null,
+            "selection": null
+          }
+        }
+      ],
+      "writes": [],
+      "finished": "2026-12-28T19:03:08.449Z",
+      "counts": [
+        20,
+        24,
+        20,
+        21,
+        21,
+        20,
+        5,
+        20,
+        11
+      ],
+      "total": 162
+    },
+    {
+      "started": "2026-12-28T19:03:08.562Z",
+      "width": 390,
+      "chromium": "145.0.7632.6",
+      "requests": [
+        "GET http://127.0.0.1:4184/"
+      ],
+      "errors": [],
+      "mutations": [
+        {
+          "event": "ItemAdded",
+          "key": "multiverse.v1.project.42594c79-2642-41c8-8559-d548cc726973"
+        },
+        {
+          "event": "ItemUpdated",
+          "key": "multiverse.v1.project.42594c79-2642-41c8-8559-d548cc726973"
+        },
+        {
+          "event": "ItemUpdated",
+          "key": "multiverse.v1.project.42594c79-2642-41c8-8559-d548cc726973"
+        }
+      ],
+      "phase": "prepare",
+      "prior": {
+        "heading": "Choose a task",
+        "current": "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 8,
+        "disabled": false,
+        "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+        "text": "Evidence · to\ntested by  Recorded checks\nSTDO Builder · Rev 2 · probe",
+        "focusBox": {
+          "top": 522.40625,
+          "bottom": 611.59375,
+          "left": 17,
+          "right": 373
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 1014,
+          "inspector": 0,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "42594c79-2642-41c8-8559-d548cc726973",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "location",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+          "commands": []
+        }
+      },
+      "saved": {
+        "heading": "Recorded checks",
+        "current": "row-[\"stdo-builder\",\"2\",\"probe\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 9,
+        "disabled": false,
+        "focus": "evidence",
+        "text": "Evidence\n3",
+        "focusBox": {
+          "top": 276.953125,
+          "bottom": 319.140625,
+          "left": 17,
+          "right": 373
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 815,
+          "inspector": 0,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "42594c79-2642-41c8-8559-d548cc726973",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "evidence",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "evidence",
+          "commands": [
+            {
+              "kind": "focus",
+              "place": "evidence"
+            }
+          ]
+        }
+      },
+      "writes": [
+        {
+          "store": "local",
+          "method": "setItem",
+          "key": "multiverse.v1.project.42594c79-2642-41c8-8559-d548cc726973"
+        },
+        {
+          "store": "local",
+          "method": "setItem",
+          "key": "multiverse.v1.project.42594c79-2642-41c8-8559-d548cc726973"
+        },
+        {
+          "store": "local",
+          "method": "setItem",
+          "key": "multiverse.v1.project.42594c79-2642-41c8-8559-d548cc726973"
+        }
+      ],
+      "finished": "2026-12-28T19:03:09.700Z"
+    },
+    {
+      "started": "2026-12-28T19:03:09.833Z",
+      "width": 390,
+      "chromium": "145.0.7632.6",
+      "requests": [
+        "GET http://127.0.0.1:4184/"
+      ],
+      "errors": [],
+      "mutations": [],
+      "phase": "Tab",
+      "reopened": {
+        "heading": "Recorded checks",
+        "current": "row-[\"stdo-builder\",\"2\",\"probe\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 9,
+        "disabled": false,
+        "focus": "evidence",
+        "text": "Evidence\n3",
+        "focusBox": {
+          "top": 276.953125,
+          "bottom": 319.140625,
+          "left": 17,
+          "right": 373
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 815,
+          "inspector": 0,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "42594c79-2642-41c8-8559-d548cc726973",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "evidence",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "evidence",
+          "commands": [
+            {
+              "kind": "focus",
+              "place": "evidence",
+              "scrollY": 0
+            }
+          ]
+        }
+      },
+      "visits": [
+        {
+          "count": 6,
+          "stops": [
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 9,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Choose a task",
+          "current": "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 8,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+          "text": "Evidence · to\ntested by  Recorded checks\nSTDO Builder · Rev 2 · probe",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 810,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            }
+          }
+        },
+        {
+          "count": 7,
+          "stops": [
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 8,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work selection",
+          "current": "row-[\"stdo-builder\",\"2\",\"selection\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 7,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+          "text": "Relationship · to\nuses  Choose a task\nSTDO Builder · Rev 2 · take-up",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 331,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            }
+          }
+        },
+        {
+          "count": 7,
+          "stops": [
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 7,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Owner decision",
+          "current": "row-[\"stdo-method\",\"2\",\"owner\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 6,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+          "text": "Relationship · to\ninforms  Work selection\nSTDO Builder · Rev 2 · selection",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 331,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"assessment\"]-out-[\"owner\",\"relation\",null,\"assessed in\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"assessment\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 6,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": "row-[\"stdo-method\",\"2\",\"intake\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 5,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+          "text": "Relationship · to\nasks for  Owner decision\nSTDO Method · Rev 2 · owner",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 331,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"lane\"]-out-[\"intake\",\"relation\",null,\"reads\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"lane\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 5,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 4,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 727.21875,
+            "bottom": 816.40625,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 231,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"coordination\"]-out-[\"work-authority\",\"relation\",null,\"coordinates through\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"coordination\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 4,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": null,
+          "layer": "List",
+          "query": "Authority to start",
+          "trail": 3,
+          "disabled": false,
+          "focus": "search",
+          "text": "",
+          "focusBox": {
+            "top": 151.53125,
+            "bottom": 172.25,
+            "left": 20,
+            "right": 196.140625
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": null,
+            "results": 0
+          },
+          "focusEvent": {
+            "place": "search",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "search",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "Authority to start",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "search",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 19,
+          "stops": [
+            "Clear search",
+            "map",
+            "list",
+            "Add models",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "result-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "keep",
+            "jump-evidence",
+            "edge-[\"stdo-method\",\"2\",\"work-authority\"]-in-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "edge-[\"stdo-method\",\"2\",\"lane\"]-out-[\"intake\",\"relation\",null,\"reads\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"lane\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 3,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 2,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 727.21875,
+            "bottom": 816.40625,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 231,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 8,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"coordination\"]-out-[\"work-authority\",\"relation\",null,\"coordinates through\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"coordination\\\"]\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 2,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "STDO Method",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 1,
+          "disabled": false,
+          "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "text": "Obligation · observed\nAuthority to start\nBefore work begins, establish who authorised the run, what it covers and how that decision was made.\nstdo-method · Rev 2 · work-authority",
+          "focusBox": {
+            "top": 299.390625,
+            "bottom": 450.9375,
+            "left": 16,
+            "right": 374
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": null
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "inspect-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "inspect-[\"stdo-method\",\"2\",\"intake\"]",
+            "inspect-[\"stdo-method\",\"2\",\"owner\"]",
+            "inspect-[\"stdo-method\",\"2\",\"coordination\"]",
+            "inspect-[\"stdo-method\",\"2\",\"lane\"]",
+            "inspect-[\"stdo-method\",\"2\",\"assessment\"]",
+            "inspect-[\"stdo-method\",\"2\",\"completion\"]",
+            "BODY",
+            "Projects",
+            "Feedback",
+            "Files",
+            "Save",
+            "Dark mode",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 1,
+            "selection": null,
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Project overview",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 0,
+          "disabled": true,
+          "focus": "list-[\"stdo-method\",\"2\"]",
+          "text": "STDO Method\nstdo-method · Rev 2\nSTDO 3.3.5 · Who can start work, and what evidence would show it is complete?",
+          "focusBox": {
+            "top": 299.390625,
+            "bottom": 410.953125,
+            "left": 16,
+            "right": 374
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "list-[\"stdo-method\",\"2\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "list-[\"stdo-method\",\"2\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "list-[\"stdo-method\",\"2\"]",
+            "active": null,
+            "selection": null
+          }
+        }
+      ],
+      "writes": [],
+      "finished": "2026-12-28T19:03:10.732Z",
+      "counts": [
+        6,
+        7,
+        7,
+        8,
+        8,
+        8,
+        19,
+        8,
+        20
+      ],
+      "total": 91
+    },
+    {
+      "started": "2026-12-28T19:03:10.861Z",
+      "width": 390,
+      "chromium": "145.0.7632.6",
+      "requests": [
+        "GET http://127.0.0.1:4184/"
+      ],
+      "errors": [],
+      "mutations": [],
+      "phase": "Shift+Tab",
+      "reopened": {
+        "heading": "Recorded checks",
+        "current": "row-[\"stdo-builder\",\"2\",\"probe\"]",
+        "layer": "List",
+        "query": "",
+        "trail": 9,
+        "disabled": false,
+        "focus": "evidence",
+        "text": "Evidence\n3",
+        "focusBox": {
+          "top": 276.953125,
+          "bottom": 319.140625,
+          "left": 17,
+          "right": 373
+        },
+        "centerVisible": true,
+        "scroll": {
+          "window": 815,
+          "inspector": 0,
+          "list": 0,
+          "results": null
+        },
+        "project": {
+          "format": "multiverse.project/1",
+          "id": "42594c79-2642-41c8-8559-d548cc726973",
+          "name": "T039",
+          "members": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "stamp": "f597c9ab15b66bbe"
+            },
+            {
+              "model": "stdo-builder",
+              "revision": "2",
+              "stamp": "17afacf88fc1ef18"
+            }
+          ],
+          "kept": [
+            {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          ],
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "evidence",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            }
+          },
+          "trail": [
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "list-[\"stdo-method\",\"2\"]",
+              "active": null,
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": null
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "Authority to start",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "search",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "work-authority"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "intake"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+              "active": {
+                "model": "stdo-method",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-method",
+                "revision": "2",
+                "item": "owner"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "selection"
+              }
+            },
+            {
+              "query": "",
+              "layer": "list",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+              "active": {
+                "model": "stdo-builder",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "stdo-builder",
+                "revision": "2",
+                "item": "take-up"
+              }
+            }
+          ]
+        },
+        "focusEvent": {
+          "place": "evidence",
+          "commands": [
+            {
+              "kind": "focus",
+              "place": "evidence",
+              "scrollY": 0
+            }
+          ]
+        }
+      },
+      "visits": [
+        {
+          "count": 20,
+          "stops": [
+            "edge-[\"stdo-builder\",\"2\",\"take-up\"]-in-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-builder\",\"2\",\"probe\"]",
+            "row-[\"stdo-builder\",\"2\",\"by-name\"]",
+            "row-[\"stdo-builder\",\"2\",\"priority\"]",
+            "row-[\"stdo-builder\",\"2\",\"limit\"]",
+            "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+            "row-[\"stdo-builder\",\"2\",\"selection\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 9,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "probe"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Choose a task",
+          "current": "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 8,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+          "text": "Evidence · to\ntested by  Recorded checks\nSTDO Builder · Rev 2 · probe",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 810,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            }
+          }
+        },
+        {
+          "count": 24,
+          "stops": [
+            "edge-[\"stdo-builder\",\"2\",\"by-name\"]-out-[\"take-up\",\"relation\",null,\"compares names with\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"by-name\\\"]\"]",
+            "edge-[\"stdo-builder\",\"2\",\"priority\"]-out-[\"take-up\",\"relation\",null,\"checks rules with\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"priority\\\"]\"]",
+            "edge-[\"stdo-method\",\"2\",\"lane\"]-out-[\"take-up\",\"relation\",null,\"compares terms with\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"lane\\\"]\"]",
+            "edge-[\"stdo-builder\",\"2\",\"limit\"]-out-[\"take-up\",\"input\",\"active-limit\",\"needs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"limit\\\"]\"]",
+            "edge-[\"stdo-builder\",\"2\",\"selection\"]-in-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-builder\",\"2\",\"probe\"]",
+            "row-[\"stdo-builder\",\"2\",\"by-name\"]",
+            "row-[\"stdo-builder\",\"2\",\"priority\"]",
+            "row-[\"stdo-builder\",\"2\",\"limit\"]",
+            "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+            "row-[\"stdo-builder\",\"2\",\"selection\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 8,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "take-up"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work selection",
+          "current": "row-[\"stdo-builder\",\"2\",\"selection\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 7,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+          "text": "Relationship · to\nuses  Choose a task\nSTDO Builder · Rev 2 · take-up",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 331,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"take-up\"]-out-[\"selection\",\"relation\",null,\"uses\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"take-up\\\"]\"]",
+            "active": {
+              "model": "stdo-builder",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            }
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"owner\"]-in-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-builder\",\"2\",\"probe\"]",
+            "row-[\"stdo-builder\",\"2\",\"by-name\"]",
+            "row-[\"stdo-builder\",\"2\",\"priority\"]",
+            "row-[\"stdo-builder\",\"2\",\"limit\"]",
+            "row-[\"stdo-builder\",\"2\",\"take-up\"]",
+            "row-[\"stdo-builder\",\"2\",\"selection\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 7,
+            "selection": {
+              "model": "stdo-builder",
+              "revision": "2",
+              "item": "selection"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Owner decision",
+          "current": "row-[\"stdo-method\",\"2\",\"owner\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 6,
+          "disabled": false,
+          "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+          "text": "Relationship · to\ninforms  Work selection\nSTDO Builder · Rev 2 · selection",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 331,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-builder\",\"2\",\"selection\"]-out-[\"owner\",\"relation\",null,\"informs\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"selection\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            }
+          }
+        },
+        {
+          "count": 21,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"intake\"]-in-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 6,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "owner"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": "row-[\"stdo-method\",\"2\",\"intake\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 5,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+          "text": "Relationship · to\nasks for  Owner decision\nSTDO Method · Rev 2 · owner",
+          "focusBox": {
+            "top": 726.40625,
+            "bottom": 815.59375,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 331,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"owner\"]-out-[\"intake\",\"relation\",null,\"asks for\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"owner\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 21,
+          "stops": [
+            "edge-[\"stdo-method\",\"2\",\"work-authority\"]-in-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 5,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 4,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 727.21875,
+            "bottom": 816.40625,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 231,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 4,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Work intake",
+          "current": null,
+          "layer": "List",
+          "query": "Authority to start",
+          "trail": 3,
+          "disabled": false,
+          "focus": "search",
+          "text": "",
+          "focusBox": {
+            "top": 151.53125,
+            "bottom": 172.25,
+            "left": 20,
+            "right": 196.140625
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": null,
+            "results": 0
+          },
+          "focusEvent": {
+            "place": "search",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "search",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "Authority to start",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "search",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            }
+          }
+        },
+        {
+          "count": 5,
+          "stops": [
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 3,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "intake"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Authority to start",
+          "current": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "layer": "List",
+          "query": "",
+          "trail": 2,
+          "disabled": false,
+          "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+          "text": "Relationship · to\napplies to  Work intake\nSTDO Method · Rev 2 · intake",
+          "focusBox": {
+            "top": 727.21875,
+            "bottom": 816.40625,
+            "left": 17,
+            "right": 373
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 231,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "edge-[\"stdo-method\",\"2\",\"intake\"]-out-[\"work-authority\",\"relation\",null,\"applies to\",\"[\\\"stdo-method\\\",\\\"2\\\",\\\"intake\\\"]\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            }
+          }
+        },
+        {
+          "count": 20,
+          "stops": [
+            "jump-evidence",
+            "keep",
+            "row-[\"stdo-method\",\"2\",\"completion\"]",
+            "row-[\"stdo-method\",\"2\",\"assessment\"]",
+            "row-[\"stdo-method\",\"2\",\"lane\"]",
+            "row-[\"stdo-method\",\"2\",\"coordination\"]",
+            "row-[\"stdo-method\",\"2\",\"owner\"]",
+            "row-[\"stdo-method\",\"2\",\"intake\"]",
+            "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 2,
+            "selection": {
+              "model": "stdo-method",
+              "revision": "2",
+              "item": "work-authority"
+            },
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "STDO Method",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 1,
+          "disabled": false,
+          "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+          "text": "Obligation · observed\nAuthority to start\nBefore work begins, establish who authorised the run, what it covers and how that decision was made.\nstdo-method · Rev 2 · work-authority",
+          "focusBox": {
+            "top": 299.390625,
+            "bottom": 450.9375,
+            "left": 16,
+            "right": 374
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "row-[\"stdo-method\",\"2\",\"work-authority\"]",
+            "active": {
+              "model": "stdo-method",
+              "revision": "2"
+            },
+            "selection": null
+          }
+        },
+        {
+          "count": 11,
+          "stops": [
+            "remove-[\"stdo-method\",\"2\",\"intake\"]",
+            "kept-[\"stdo-method\",\"2\",\"intake\"]",
+            "Add models",
+            "list",
+            "map",
+            "search",
+            "Play",
+            "Show trail",
+            "active",
+            "overview",
+            "Back"
+          ],
+          "atButton": {
+            "trail": 1,
+            "selection": null,
+            "place": "Back"
+          },
+          "activation": "Enter",
+          "heading": "Project overview",
+          "current": null,
+          "layer": "List",
+          "query": "",
+          "trail": 0,
+          "disabled": true,
+          "focus": "list-[\"stdo-method\",\"2\"]",
+          "text": "STDO Method\nstdo-method · Rev 2\nSTDO 3.3.5 · Who can start work, and what evidence would show it is complete?",
+          "focusBox": {
+            "top": 299.390625,
+            "bottom": 410.953125,
+            "left": 16,
+            "right": 374
+          },
+          "centerVisible": true,
+          "scroll": {
+            "window": 0,
+            "inspector": 0,
+            "list": 0,
+            "results": null
+          },
+          "focusEvent": {
+            "place": "list-[\"stdo-method\",\"2\"]",
+            "commands": [
+              {
+                "kind": "focus",
+                "place": "list-[\"stdo-method\",\"2\"]",
+                "scrollY": 0
+              }
+            ]
+          },
+          "view": {
+            "query": "",
+            "layer": "list",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "scrollY": 0,
+            "focus": "list-[\"stdo-method\",\"2\"]",
+            "active": null,
+            "selection": null
+          }
+        }
+      ],
+      "writes": [],
+      "finished": "2026-12-28T19:03:11.882Z",
+      "counts": [
+        20,
+        24,
+        20,
+        21,
+        21,
+        20,
+        5,
+        20,
+        11
+      ],
+      "total": 162
+    }
+  ],
+  "finished": "2026-12-28T19:03:11.896Z"
+}

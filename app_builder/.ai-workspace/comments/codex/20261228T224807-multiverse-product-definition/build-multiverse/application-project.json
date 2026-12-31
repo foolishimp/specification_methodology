@@ -1,0 +1,1684 @@
+{
+  "format": "multiverse.project/2",
+  "id": "multiverse-bootstrap-proposal",
+  "name": "Build Multiverse",
+  "applications": [
+    {
+      "format": "multiverse.history/1",
+      "reviews": [
+        {
+          "format": "multiverse.review/1",
+          "previous": null,
+          "brief": {
+            "id": "multiverse-bootstrap-cycle",
+            "revision": "1",
+            "title": "Hand over an investigation",
+            "request": "ok i need to consolidate our thinking, capture everthing we just discussed this round, this will be the proposal for the product definition of multiverse including the aspirational eventual product, but with a practical usable product now",
+            "interpretation": "Editorial reconstruction by Codex of the analyst-first reading of the strategy post at 0cefb74b58a952f540835b7231d0c2faf11eff12a3c4cd1467164443641f65a2. Created for comparison today. Jim made no such priority decision.",
+            "outcome": "An analyst shares a named view that a colleague can check independently.",
+            "questions": [
+              "Which evidence would justify changing the current workflow?"
+            ],
+            "constraints": [
+              "Keep private visits separate from shared views. No operating authority."
+            ],
+            "checks": [
+              "A missing revision stays visible until the matching source returns."
+            ],
+            "steps": [
+              {
+                "id": "inspect",
+                "title": "Recover the evidence",
+                "kind": "mixed",
+                "owner": "Analyst",
+                "action": "Open the project without its models. Restore the exact inputs and follow the claim to its test.",
+                "sources": [
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "gap"
+                  },
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  }
+                ]
+              },
+              {
+                "id": "transfer",
+                "title": "Check a named view",
+                "kind": "human",
+                "owner": "Second reader",
+                "action": "Import the sources and project separately. Explain the gap and return to the same evidence.",
+                "sources": [
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "fresh"
+                  }
+                ]
+              }
+            ],
+            "proposal": "Test a local evidence handover as the first product. This reconstructs an earlier interpretation only."
+          },
+          "models": [
+            {
+              "format": "multiverse.model/1",
+              "id": "proposal/multiverse-bootstrap-cycle",
+              "revision": "1",
+              "title": "Hand over an investigation",
+              "summary": "Editorial reconstruction by Codex of the analyst-first reading of the strategy post at 0cefb74b58a952f540835b7231d0c2faf11eff12a3c4cd1467164443641f65a2. Created for comparison today. Jim made no such priority decision.",
+              "owner": "Executive proposal",
+              "items": [
+                {
+                  "id": "inspect",
+                  "title": "Recover the evidence",
+                  "kind": "mixed",
+                  "summary": "Analyst · Open the project without its models. Restore the exact inputs and follow the claim to its test.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Analyst"
+                    }
+                  ]
+                },
+                {
+                  "id": "transfer",
+                  "title": "Check a named view",
+                  "kind": "human",
+                  "summary": "Second reader · Import the sources and project separately. Explain the gap and return to the same evidence.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Second reader"
+                    }
+                  ]
+                },
+                {
+                  "id": "outcome",
+                  "title": "Intended outcome",
+                  "kind": "Proposal",
+                  "summary": "An analyst shares a named view that a colleague can check independently.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Original request",
+                      "source": "Conversation",
+                      "detail": "ok i need to consolidate our thinking, capture everthing we just discussed this round, this will be the proposal for the product definition of multiverse including the aspirational eventual product, but with a practical usable product now"
+                    },
+                    {
+                      "title": "Proposed change",
+                      "source": "Executive interpretation",
+                      "detail": "Test a local evidence handover as the first product. This reconstructs an earlier interpretation only."
+                    },
+                    {
+                      "title": "Constraint",
+                      "source": "Proposed brief",
+                      "detail": "Keep private visits separate from shared views. No operating authority."
+                    },
+                    {
+                      "title": "Check to run",
+                      "source": "Proposed brief",
+                      "detail": "A missing revision stays visible until the matching source returns."
+                    },
+                    {
+                      "title": "Open question",
+                      "source": "Proposed brief",
+                      "detail": "Which evidence would justify changing the current workflow?"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "1",
+                    "item": "transfer"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "gap"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "transfer",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "1",
+                    "item": "outcome"
+                  },
+                  "kind": "relation",
+                  "label": "intended result"
+                },
+                {
+                  "from": "transfer",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "transfer",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "fresh"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                }
+              ]
+            },
+            {
+              "format": "multiverse.model/1",
+              "id": "recovery",
+              "revision": "1",
+              "title": "Source checks",
+              "summary": "How does Multiverse find the right source, and what happens if it is missing?",
+              "owner": "Multiverse",
+              "items": [
+                {
+                  "id": "open",
+                  "title": "Open the project",
+                  "kind": "Application step",
+                  "summary": "Projects reads the saved destination. If the item is unavailable, it keeps the trail and moves focus to the explanation.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Where focus goes",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/host.ts · resume",
+                      "detail": "The saved focus stays in the project while the inspector explains the gap."
+                    }
+                  ]
+                },
+                {
+                  "id": "gap",
+                  "title": "Missing evidence",
+                  "kind": "Conclusion",
+                  "summary": "In this example, the project file kept the place and trail. The new browser lacks the imported model that holds the evidence. Importing its exact revision from models.json restores the evidence.",
+                  "basis": "derived",
+                  "evidence": [
+                    {
+                      "title": "Why the trail survives",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.test.ts · lines 221–245",
+                      "detail": "The test reopens the saved project and uses Back while one revision is missing. Supplying the original clears the gap."
+                    }
+                  ],
+                  "requires": [
+                    "library",
+                    "rule"
+                  ]
+                },
+                {
+                  "id": "fresh",
+                  "title": "A fresh browser",
+                  "kind": "Starting condition",
+                  "summary": "The new browser has never imported the model behind the saved item. No other copy occupies that ID and revision.",
+                  "basis": "assumed",
+                  "evidence": [
+                    {
+                      "title": "When an import can help",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · classify",
+                      "detail": "A different copy at the same ID and revision is a conflict. That case needs a separate, clean browser profile."
+                    }
+                  ]
+                },
+                {
+                  "id": "match",
+                  "title": "Match the revision",
+                  "kind": "Computation",
+                  "summary": "Find the model by ID and revision. Compare its checksum with the saved one, then find the item by ID. A newer revision cannot substitute.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Check for a changed copy",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/model.ts · content, stamp and findModel",
+                      "detail": "The checksum accounts for the model’s content. Reordering its items or links leaves the checksum unchanged."
+                    }
+                  ],
+                  "requires": [
+                    "target"
+                  ]
+                },
+                {
+                  "id": "test",
+                  "title": "Letter in Box b",
+                  "kind": "Browser test",
+                  "summary": "A request points to one of two letters with the same title. With only a newer revision available, Box b stays hidden. The original brings it back.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "What the test checks",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 185–241",
+                      "detail": "The second browser still shows the request. After importing the original register, following “needs proof” reaches Box b again."
+                    }
+                  ]
+                },
+                {
+                  "id": "restore",
+                  "title": "Bring the model",
+                  "kind": "Recovery action",
+                  "summary": "In the original browser, open the project and choose Files → Export models. In the new browser, choose Import JSON and select models.json.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Return to the same evidence",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 393–430",
+                      "detail": "When the original source returns, the test checks that keyboard focus returns to Evidence and the saved location stays intact."
+                    }
+                  ]
+                },
+                {
+                  "id": "author",
+                  "title": "Who sent the file?",
+                  "kind": "Open question",
+                  "summary": "The file names an owner. A matching checksum cannot establish who supplied the file or wrote the evidence.",
+                  "basis": "unknown",
+                  "evidence": [
+                    {
+                      "title": "Limit of the check",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/design/DESIGN.md · Projects in World Builder, Changed sources",
+                      "detail": "The local check detects changes. Authorship needs evidence from the source owner."
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "open",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "gap"
+                  },
+                  "kind": "relation",
+                  "label": "can reveal"
+                },
+                {
+                  "from": "gap",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "restore"
+                  },
+                  "kind": "relation",
+                  "label": "next step"
+                },
+                {
+                  "from": "gap",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  "kind": "input",
+                  "label": "uses",
+                  "input": "rule"
+                },
+                {
+                  "from": "gap",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "fresh"
+                  },
+                  "kind": "input",
+                  "label": "assumes",
+                  "input": "library"
+                },
+                {
+                  "from": "match",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "input",
+                  "label": "reads",
+                  "input": "target"
+                },
+                {
+                  "from": "match",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  "kind": "evidence",
+                  "label": "tested by"
+                },
+                {
+                  "from": "restore",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "author"
+                  },
+                  "kind": "relation",
+                  "label": "leaves open"
+                }
+              ]
+            },
+            {
+              "format": "multiverse.model/1",
+              "id": "transfer",
+              "revision": "1",
+              "title": "Moving a project",
+              "summary": "What should I take to another browser to pick up where I left off?",
+              "owner": "Multiverse",
+              "items": [
+                {
+                  "id": "resume",
+                  "title": "Find my evidence",
+                  "kind": "Requirement",
+                  "summary": "Reopen the same item and retrace the route. If a model is unavailable, identify the missing revision.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Keep the route back",
+                      "source": "ca07ef92 · app_builder/specification/requirements/UX.md · REQ-UX-001",
+                      "detail": "Restore the view and trail on reopening. Explain an unavailable location and offer the project overview."
+                    }
+                  ]
+                },
+                {
+                  "id": "move",
+                  "title": "Switching browsers",
+                  "kind": "Process",
+                  "summary": "Save at the evidence. Open Files to export. In the other browser, open Projects and choose Import JSON for each file.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Two downloads",
+                      "source": "ca07ef92 · app_builder/README.md · Explore a project",
+                      "detail": "Save keeps work in this browser profile and origin. Export project and Export models create separate files."
+                    }
+                  ]
+                },
+                {
+                  "id": "choose",
+                  "title": "Project file only",
+                  "kind": "Modeller’s decision",
+                  "summary": "Suppose the modeller takes project.json and leaves models.json behind. What can the second browser show?",
+                  "basis": "assumed",
+                  "evidence": [
+                    {
+                      "title": "The choice under Files",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/Projects.tsx · lines 156–163",
+                      "detail": "The dialog offers both exports. Taking just one is the premise of this example."
+                    }
+                  ]
+                },
+                {
+                  "id": "place",
+                  "title": "The saved place",
+                  "kind": "Project record",
+                  "summary": "The project keeps the selected item, view, trail and kept items. Each model reference carries an ID, revision and checksum.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "What travels in project.json",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · Member, View and Project",
+                      "detail": "The project records where to look. The item’s evidence text belongs to the model."
+                    }
+                  ]
+                },
+                {
+                  "id": "shortcut",
+                  "title": "A shortcut for Back",
+                  "kind": "Unrealised requirement",
+                  "summary": "Would one keyboard shortcut help? The proposal would let a modeller go back one step from Evidence, restoring the previous view and focus without starting work.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "A reason to test the proposal",
+                      "source": "app_builder/scripts/t001-transfer/README.md · Keyboard observations on ca07ef92",
+                      "detail": "A script reopened “Recorded checks” in List. Five forward Tab presses took it from Evidence to Back. Two runs each at 390 and 1344 px agreed. The shortest route and human effort remain unknown."
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "resume",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "move"
+                  },
+                  "kind": "relation",
+                  "label": "when"
+                },
+                {
+                  "from": "move",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "choose"
+                  },
+                  "kind": "relation",
+                  "label": "one choice"
+                },
+                {
+                  "from": "choose",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "relation",
+                  "label": "preserves"
+                },
+                {
+                  "from": "choose",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "open"
+                  },
+                  "kind": "relation",
+                  "label": "then"
+                },
+                {
+                  "from": "place",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  },
+                  "kind": "relation",
+                  "label": "proposal"
+                }
+              ]
+            }
+          ],
+          "project": {
+            "format": "multiverse.project/1",
+            "id": "[\"proposal/multiverse-bootstrap-cycle\",\"1\"]",
+            "name": "Hand over an investigation",
+            "members": [
+              {
+                "model": "proposal/multiverse-bootstrap-cycle",
+                "revision": "1",
+                "stamp": "38469af70c1f99bc"
+              },
+              {
+                "model": "recovery",
+                "revision": "1",
+                "stamp": "fcd973998b0b846e"
+              },
+              {
+                "model": "transfer",
+                "revision": "1",
+                "stamp": "741e178b08d2f519"
+              }
+            ],
+            "kept": [],
+            "view": {
+              "query": "",
+              "layer": "map",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "location",
+              "active": {
+                "model": "proposal/multiverse-bootstrap-cycle",
+                "revision": "1"
+              },
+              "selection": {
+                "model": "proposal/multiverse-bootstrap-cycle",
+                "revision": "1",
+                "item": "outcome"
+              }
+            },
+            "trail": [
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "1"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "1",
+                  "item": "inspect"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "1"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "1",
+                  "item": "transfer"
+                }
+              }
+            ]
+          },
+          "id": "3bc488798c38db1a957a4b52bd2386e8aa4dca779604791e854fc403eb8047dc"
+        },
+        {
+          "format": "multiverse.review/1",
+          "previous": "3bc488798c38db1a957a4b52bd2386e8aa4dca779604791e854fc403eb8047dc",
+          "brief": {
+            "id": "multiverse-bootstrap-cycle",
+            "revision": "2",
+            "title": "Use Multiverse to build Multiverse",
+            "request": "ok i need to consolidate our thinking, capture everthing we just discussed this round, this will be the proposal for the product definition of multiverse including the aspirational eventual product, but with a practical usable product now",
+            "interpretation": "Codex proposes that our team use the working seed to define and compose its own successor. Jim decides the scope. The analyst handover tests transfer.",
+            "outcome": "Reopen our model of Multiverse in both builds, trace one measured difference to a selected rule and use the successor to propose the next change.",
+            "assumptions": [
+              "The current tools can carry the proposal. Translating a composition into a build remains unproved.",
+              "Direct Back is a conditional example from specification/ROADMAP.md steps 1 and 2. Jim has not selected it."
+            ],
+            "questions": [
+              "Which evidence would justify changing the current workflow?",
+              "Does unaided discovery support direct Back or a different need?",
+              "Which operations can we reuse unchanged and which mappings still need a human?",
+              "Would Jim retain the seed, revise the design or authorise a separate build review?"
+            ],
+            "constraints": [
+              "Open proposal only. No intake, build, deployment or delegation.",
+              "Preserve both reviews, original sources, saved work and outstanding obligations. Apply STDO 3.3.6 under the Multiverse project frame."
+            ],
+            "checks": [
+              "A missing revision stays visible until the matching source returns.",
+              "Compare identical saved work and typed inputs. Only the candidate recognises the new shortcut. Both buttons retain their behaviour.",
+              "Reject a different target, duplicate return, lost focus, altered source or extra domain command.",
+              "Fail the construction claim if the build ignores the selected rule or the successor cannot propose a further revision."
+            ],
+            "steps": [
+              {
+                "id": "inspect",
+                "title": "Freeze the working seed",
+                "kind": "mixed",
+                "owner": "Multiverse team",
+                "action": "Follow specification/GOALS.md and T-012. Pin the actual build, source bytes, tools, model revisions and examples/project-recovery/project.json. Reopen Letter in Box b and record the incoming path and focus. Record missing inputs separately.",
+                "sources": [
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "gap"
+                  },
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  }
+                ]
+              },
+              {
+                "id": "model",
+                "title": "Model our working tools",
+                "kind": "mixed",
+                "owner": "Modeller and builder",
+                "action": "Trace the saved visit to A shortcut for Back. Model selection, return, observation, computation and storage with their owners, inputs and limits. Compare the actual functions with specification/requirements/COMPUTATIONAL_PATTERNS.md. Keep UI choices separate from domain work.",
+                "sources": [
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  }
+                ]
+              },
+              {
+                "id": "challenge",
+                "title": "Try to break the model",
+                "kind": "mixed",
+                "owner": "Independent reviewer and users",
+                "action": "Challenge closed models against successful, refused and interrupted recordings. Compare every state and ordered command. In studies/navigation-calculus-5 the first drawings exposed 10, 9 and 0 keyboard targets at one camera. Recheck identities after changing artwork. Test unaided return separately.",
+                "sources": [
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  }
+                ]
+              },
+              {
+                "id": "specify",
+                "title": "Specify one supported change",
+                "kind": "human",
+                "owner": "Jim and application author",
+                "action": "After challenge, select one need or stop. If Back qualifies, specify a shortcut that sends the existing Back message. Restore one prior visit and its focus. An empty trail leaves the visit unchanged. Review pins, exceptions, risks and proof in the App Specification.",
+                "sources": [
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  },
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  }
+                ]
+              },
+              {
+                "id": "build",
+                "title": "Trace one rule into a copy",
+                "kind": "program",
+                "owner": "Authorised builder",
+                "action": "Only after separate authorisation and delivery checks would STDO Builder consume the frozen reviewed output for one successor. Record the exact input, implementation mapping and manual work. Hold all other rules fixed.",
+                "sources": [
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  }
+                ]
+              },
+              {
+                "id": "compare",
+                "title": "Reopen and propose again",
+                "kind": "mixed",
+                "owner": "Team and Jim",
+                "action": "Compare the saved route, focus, camera and effects in both builds. Propose a further improvement with the candidate. Keep the old build usable and take the measured difference and gaps to Jim.",
+                "sources": [
+                  {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  }
+                ]
+              },
+              {
+                "id": "transfer",
+                "title": "Check transfer elsewhere",
+                "kind": "human",
+                "owner": "Independent reader",
+                "action": "Repeat the evidence journey on an unfamiliar project. A successful handover alone leaves the successor claim open.",
+                "sources": [
+                  {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "fresh"
+                  }
+                ]
+              }
+            ],
+            "proposal": "Use this review to challenge our model of Multiverse before specifying one improvement. Any construction requires a later owner decision.",
+            "feedback": "youre missing the practival use case which is to build multiverse"
+          },
+          "models": [
+            {
+              "format": "multiverse.model/1",
+              "id": "proposal/multiverse-bootstrap-cycle",
+              "revision": "2",
+              "title": "Use Multiverse to build Multiverse",
+              "summary": "Codex proposes that our team use the working seed to define and compose its own successor. Jim decides the scope. The analyst handover tests transfer.",
+              "owner": "Executive proposal",
+              "items": [
+                {
+                  "id": "inspect",
+                  "title": "Freeze the working seed",
+                  "kind": "mixed",
+                  "summary": "Multiverse team · Follow specification/GOALS.md and T-012. Pin the actual build, source bytes, tools, model revisions and examples/project-recovery/project.json. Reopen Letter in Box b and record the incoming path and focus. Record missing inputs separately.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Multiverse team"
+                    }
+                  ]
+                },
+                {
+                  "id": "model",
+                  "title": "Model our working tools",
+                  "kind": "mixed",
+                  "summary": "Modeller and builder · Trace the saved visit to A shortcut for Back. Model selection, return, observation, computation and storage with their owners, inputs and limits. Compare the actual functions with specification/requirements/COMPUTATIONAL_PATTERNS.md. Keep UI choices separate from domain work.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Modeller and builder"
+                    }
+                  ]
+                },
+                {
+                  "id": "challenge",
+                  "title": "Try to break the model",
+                  "kind": "mixed",
+                  "summary": "Independent reviewer and users · Challenge closed models against successful, refused and interrupted recordings. Compare every state and ordered command. In studies/navigation-calculus-5 the first drawings exposed 10, 9 and 0 keyboard targets at one camera. Recheck identities after changing artwork. Test unaided return separately.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Independent reviewer and users"
+                    }
+                  ]
+                },
+                {
+                  "id": "specify",
+                  "title": "Specify one supported change",
+                  "kind": "human",
+                  "summary": "Jim and application author · After challenge, select one need or stop. If Back qualifies, specify a shortcut that sends the existing Back message. Restore one prior visit and its focus. An empty trail leaves the visit unchanged. Review pins, exceptions, risks and proof in the App Specification.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Jim and application author"
+                    }
+                  ]
+                },
+                {
+                  "id": "build",
+                  "title": "Trace one rule into a copy",
+                  "kind": "program",
+                  "summary": "Authorised builder · Only after separate authorisation and delivery checks would STDO Builder consume the frozen reviewed output for one successor. Record the exact input, implementation mapping and manual work. Hold all other rules fixed.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Authorised builder"
+                    }
+                  ]
+                },
+                {
+                  "id": "compare",
+                  "title": "Reopen and propose again",
+                  "kind": "mixed",
+                  "summary": "Team and Jim · Compare the saved route, focus, camera and effects in both builds. Propose a further improvement with the candidate. Keep the old build usable and take the measured difference and gaps to Jim.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Team and Jim"
+                    }
+                  ]
+                },
+                {
+                  "id": "transfer",
+                  "title": "Check transfer elsewhere",
+                  "kind": "human",
+                  "summary": "Independent reader · Repeat the evidence journey on an unfamiliar project. A successful handover alone leaves the successor claim open.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Proposed responsibility",
+                      "source": "Executive interpretation",
+                      "detail": "Independent reader"
+                    }
+                  ]
+                },
+                {
+                  "id": "outcome",
+                  "title": "Intended outcome",
+                  "kind": "Proposal",
+                  "summary": "Reopen our model of Multiverse in both builds, trace one measured difference to a selected rule and use the successor to propose the next change.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Original request",
+                      "source": "Conversation",
+                      "detail": "ok i need to consolidate our thinking, capture everthing we just discussed this round, this will be the proposal for the product definition of multiverse including the aspirational eventual product, but with a practical usable product now"
+                    },
+                    {
+                      "title": "Proposed change",
+                      "source": "Executive interpretation",
+                      "detail": "Use this review to challenge our model of Multiverse before specifying one improvement. Any construction requires a later owner decision."
+                    },
+                    {
+                      "title": "Constraint",
+                      "source": "Proposed brief",
+                      "detail": "Open proposal only. No intake, build, deployment or delegation."
+                    },
+                    {
+                      "title": "Constraint",
+                      "source": "Proposed brief",
+                      "detail": "Preserve both reviews, original sources, saved work and outstanding obligations. Apply STDO 3.3.6 under the Multiverse project frame."
+                    },
+                    {
+                      "title": "Check to run",
+                      "source": "Proposed brief",
+                      "detail": "A missing revision stays visible until the matching source returns."
+                    },
+                    {
+                      "title": "Check to run",
+                      "source": "Proposed brief",
+                      "detail": "Compare identical saved work and typed inputs. Only the candidate recognises the new shortcut. Both buttons retain their behaviour."
+                    },
+                    {
+                      "title": "Check to run",
+                      "source": "Proposed brief",
+                      "detail": "Reject a different target, duplicate return, lost focus, altered source or extra domain command."
+                    },
+                    {
+                      "title": "Check to run",
+                      "source": "Proposed brief",
+                      "detail": "Fail the construction claim if the build ignores the selected rule or the successor cannot propose a further revision."
+                    },
+                    {
+                      "title": "Open question",
+                      "source": "Proposed brief",
+                      "detail": "Which evidence would justify changing the current workflow?"
+                    },
+                    {
+                      "title": "Open question",
+                      "source": "Proposed brief",
+                      "detail": "Does unaided discovery support direct Back or a different need?"
+                    },
+                    {
+                      "title": "Open question",
+                      "source": "Proposed brief",
+                      "detail": "Which operations can we reuse unchanged and which mappings still need a human?"
+                    },
+                    {
+                      "title": "Open question",
+                      "source": "Proposed brief",
+                      "detail": "Would Jim retain the seed, revise the design or authorise a separate build review?"
+                    },
+                    {
+                      "title": "Assumption",
+                      "source": "Proposed brief",
+                      "detail": "The current tools can carry the proposal. Translating a composition into a build remains unproved."
+                    },
+                    {
+                      "title": "Assumption",
+                      "source": "Proposed brief",
+                      "detail": "Direct Back is a conditional example from specification/ROADMAP.md steps 1 and 2. Jim has not selected it."
+                    },
+                    {
+                      "title": "Revision feedback",
+                      "source": "Conversation",
+                      "detail": "youre missing the practival use case which is to build multiverse"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "model"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "gap"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "inspect",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "model",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "challenge"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "model",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "model",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "challenge",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "specify"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "challenge",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "challenge",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "specify",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "build"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "specify",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "specify",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "build",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "compare"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "build",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "compare",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "transfer"
+                  },
+                  "kind": "relation",
+                  "label": "next"
+                },
+                {
+                  "from": "compare",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "compare",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                },
+                {
+                  "from": "transfer",
+                  "to": {
+                    "model": "proposal/multiverse-bootstrap-cycle",
+                    "revision": "2",
+                    "item": "outcome"
+                  },
+                  "kind": "relation",
+                  "label": "intended result"
+                },
+                {
+                  "from": "transfer",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "fresh"
+                  },
+                  "kind": "evidence",
+                  "label": "informed by"
+                }
+              ]
+            },
+            {
+              "format": "multiverse.model/1",
+              "id": "recovery",
+              "revision": "1",
+              "title": "Source checks",
+              "summary": "How does Multiverse find the right source, and what happens if it is missing?",
+              "owner": "Multiverse",
+              "items": [
+                {
+                  "id": "open",
+                  "title": "Open the project",
+                  "kind": "Application step",
+                  "summary": "Projects reads the saved destination. If the item is unavailable, it keeps the trail and moves focus to the explanation.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Where focus goes",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/host.ts · resume",
+                      "detail": "The saved focus stays in the project while the inspector explains the gap."
+                    }
+                  ]
+                },
+                {
+                  "id": "gap",
+                  "title": "Missing evidence",
+                  "kind": "Conclusion",
+                  "summary": "In this example, the project file kept the place and trail. The new browser lacks the imported model that holds the evidence. Importing its exact revision from models.json restores the evidence.",
+                  "basis": "derived",
+                  "evidence": [
+                    {
+                      "title": "Why the trail survives",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.test.ts · lines 221–245",
+                      "detail": "The test reopens the saved project and uses Back while one revision is missing. Supplying the original clears the gap."
+                    }
+                  ],
+                  "requires": [
+                    "library",
+                    "rule"
+                  ]
+                },
+                {
+                  "id": "fresh",
+                  "title": "A fresh browser",
+                  "kind": "Starting condition",
+                  "summary": "The new browser has never imported the model behind the saved item. No other copy occupies that ID and revision.",
+                  "basis": "assumed",
+                  "evidence": [
+                    {
+                      "title": "When an import can help",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · classify",
+                      "detail": "A different copy at the same ID and revision is a conflict. That case needs a separate, clean browser profile."
+                    }
+                  ]
+                },
+                {
+                  "id": "match",
+                  "title": "Match the revision",
+                  "kind": "Computation",
+                  "summary": "Find the model by ID and revision. Compare its checksum with the saved one, then find the item by ID. A newer revision cannot substitute.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Check for a changed copy",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/model.ts · content, stamp and findModel",
+                      "detail": "The checksum accounts for the model’s content. Reordering its items or links leaves the checksum unchanged."
+                    }
+                  ],
+                  "requires": [
+                    "target"
+                  ]
+                },
+                {
+                  "id": "test",
+                  "title": "Letter in Box b",
+                  "kind": "Browser test",
+                  "summary": "A request points to one of two letters with the same title. With only a newer revision available, Box b stays hidden. The original brings it back.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "What the test checks",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 185–241",
+                      "detail": "The second browser still shows the request. After importing the original register, following “needs proof” reaches Box b again."
+                    }
+                  ]
+                },
+                {
+                  "id": "restore",
+                  "title": "Bring the model",
+                  "kind": "Recovery action",
+                  "summary": "In the original browser, open the project and choose Files → Export models. In the new browser, choose Import JSON and select models.json.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Return to the same evidence",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 393–430",
+                      "detail": "When the original source returns, the test checks that keyboard focus returns to Evidence and the saved location stays intact."
+                    }
+                  ]
+                },
+                {
+                  "id": "author",
+                  "title": "Who sent the file?",
+                  "kind": "Open question",
+                  "summary": "The file names an owner. A matching checksum cannot establish who supplied the file or wrote the evidence.",
+                  "basis": "unknown",
+                  "evidence": [
+                    {
+                      "title": "Limit of the check",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/design/DESIGN.md · Projects in World Builder, Changed sources",
+                      "detail": "The local check detects changes. Authorship needs evidence from the source owner."
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "open",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "gap"
+                  },
+                  "kind": "relation",
+                  "label": "can reveal"
+                },
+                {
+                  "from": "gap",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "restore"
+                  },
+                  "kind": "relation",
+                  "label": "next step"
+                },
+                {
+                  "from": "gap",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "match"
+                  },
+                  "kind": "input",
+                  "label": "uses",
+                  "input": "rule"
+                },
+                {
+                  "from": "gap",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "fresh"
+                  },
+                  "kind": "input",
+                  "label": "assumes",
+                  "input": "library"
+                },
+                {
+                  "from": "match",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "input",
+                  "label": "reads",
+                  "input": "target"
+                },
+                {
+                  "from": "match",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "test"
+                  },
+                  "kind": "evidence",
+                  "label": "tested by"
+                },
+                {
+                  "from": "restore",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "author"
+                  },
+                  "kind": "relation",
+                  "label": "leaves open"
+                }
+              ]
+            },
+            {
+              "format": "multiverse.model/1",
+              "id": "transfer",
+              "revision": "1",
+              "title": "Moving a project",
+              "summary": "What should I take to another browser to pick up where I left off?",
+              "owner": "Multiverse",
+              "items": [
+                {
+                  "id": "resume",
+                  "title": "Find my evidence",
+                  "kind": "Requirement",
+                  "summary": "Reopen the same item and retrace the route. If a model is unavailable, identify the missing revision.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "Keep the route back",
+                      "source": "ca07ef92 · app_builder/specification/requirements/UX.md · REQ-UX-001",
+                      "detail": "Restore the view and trail on reopening. Explain an unavailable location and offer the project overview."
+                    }
+                  ]
+                },
+                {
+                  "id": "move",
+                  "title": "Switching browsers",
+                  "kind": "Process",
+                  "summary": "Save at the evidence. Open Files to export. In the other browser, open Projects and choose Import JSON for each file.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "Two downloads",
+                      "source": "ca07ef92 · app_builder/README.md · Explore a project",
+                      "detail": "Save keeps work in this browser profile and origin. Export project and Export models create separate files."
+                    }
+                  ]
+                },
+                {
+                  "id": "choose",
+                  "title": "Project file only",
+                  "kind": "Modeller’s decision",
+                  "summary": "Suppose the modeller takes project.json and leaves models.json behind. What can the second browser show?",
+                  "basis": "assumed",
+                  "evidence": [
+                    {
+                      "title": "The choice under Files",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/Projects.tsx · lines 156–163",
+                      "detail": "The dialog offers both exports. Taking just one is the premise of this example."
+                    }
+                  ]
+                },
+                {
+                  "id": "place",
+                  "title": "The saved place",
+                  "kind": "Project record",
+                  "summary": "The project keeps the selected item, view, trail and kept items. Each model reference carries an ID, revision and checksum.",
+                  "basis": "observed",
+                  "evidence": [
+                    {
+                      "title": "What travels in project.json",
+                      "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · Member, View and Project",
+                      "detail": "The project records where to look. The item’s evidence text belongs to the model."
+                    }
+                  ]
+                },
+                {
+                  "id": "shortcut",
+                  "title": "A shortcut for Back",
+                  "kind": "Unrealised requirement",
+                  "summary": "Would one keyboard shortcut help? The proposal would let a modeller go back one step from Evidence, restoring the previous view and focus without starting work.",
+                  "basis": "interpreted",
+                  "evidence": [
+                    {
+                      "title": "A reason to test the proposal",
+                      "source": "app_builder/scripts/t001-transfer/README.md · Keyboard observations on ca07ef92",
+                      "detail": "A script reopened “Recorded checks” in List. Five forward Tab presses took it from Evidence to Back. Two runs each at 390 and 1344 px agreed. The shortest route and human effort remain unknown."
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "resume",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "move"
+                  },
+                  "kind": "relation",
+                  "label": "when"
+                },
+                {
+                  "from": "move",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "choose"
+                  },
+                  "kind": "relation",
+                  "label": "one choice"
+                },
+                {
+                  "from": "choose",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "place"
+                  },
+                  "kind": "relation",
+                  "label": "preserves"
+                },
+                {
+                  "from": "choose",
+                  "to": {
+                    "model": "recovery",
+                    "revision": "1",
+                    "item": "open"
+                  },
+                  "kind": "relation",
+                  "label": "then"
+                },
+                {
+                  "from": "place",
+                  "to": {
+                    "model": "transfer",
+                    "revision": "1",
+                    "item": "shortcut"
+                  },
+                  "kind": "relation",
+                  "label": "proposal"
+                }
+              ]
+            }
+          ],
+          "project": {
+            "format": "multiverse.project/1",
+            "id": "[\"proposal/multiverse-bootstrap-cycle\",\"2\"]",
+            "name": "Use Multiverse to build Multiverse",
+            "members": [
+              {
+                "model": "proposal/multiverse-bootstrap-cycle",
+                "revision": "2",
+                "stamp": "e92aa858f69a5bb7"
+              },
+              {
+                "model": "recovery",
+                "revision": "1",
+                "stamp": "fcd973998b0b846e"
+              },
+              {
+                "model": "transfer",
+                "revision": "1",
+                "stamp": "741e178b08d2f519"
+              }
+            ],
+            "kept": [],
+            "view": {
+              "query": "",
+              "layer": "map",
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "scrollY": 0,
+              "focus": "location",
+              "active": {
+                "model": "proposal/multiverse-bootstrap-cycle",
+                "revision": "2"
+              },
+              "selection": {
+                "model": "proposal/multiverse-bootstrap-cycle",
+                "revision": "2",
+                "item": "outcome"
+              }
+            },
+            "trail": [
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "inspect"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "model"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "challenge"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "specify"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "build"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "compare"
+                }
+              },
+              {
+                "query": "",
+                "layer": "map",
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "scrollY": 0,
+                "focus": "location",
+                "active": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2"
+                },
+                "selection": {
+                  "model": "proposal/multiverse-bootstrap-cycle",
+                  "revision": "2",
+                  "item": "transfer"
+                }
+              }
+            ]
+          },
+          "id": "d7fdb041d6cfd3dc7d81d383e117487e0aa0ae5e5021e159694d419bd974e27e"
+        }
+      ],
+      "current": "d7fdb041d6cfd3dc7d81d383e117487e0aa0ae5e5021e159694d419bd974e27e",
+      "step": null,
+      "pending": null
+    }
+  ],
+  "models": [],
+  "active": "multiverse-bootstrap-cycle"
+}

@@ -1,0 +1,67 @@
+{
+  "probes": [
+    {
+      "input": "chosen",
+      "format": "multiverse.model-project/1",
+      "collection": false,
+      "keys": [
+        "format",
+        "id",
+        "name",
+        "members",
+        "views"
+      ],
+      "rejection": "Cannot open this canvas. Check its format, model revisions and connections."
+    },
+    {
+      "input": "privateCopy",
+      "format": "multiverse.project/1",
+      "collection": false,
+      "keys": [
+        "format",
+        "id",
+        "name",
+        "members",
+        "kept",
+        "view",
+        "trail"
+      ],
+      "rejection": "Cannot open this canvas. Check its format, model revisions and connections."
+    },
+    {
+      "input": "catalogue",
+      "format": "multiverse.model/1",
+      "collection": true,
+      "keys": [
+        "format",
+        "id",
+        "revision",
+        "title",
+        "summary",
+        "owner",
+        "items",
+        "links"
+      ],
+      "rejection": "Cannot open this canvas. Check its format, model revisions and connections."
+    }
+  ],
+  "originalProfilePreserved": true,
+  "playPicker": "Multiverse\nProjects\nChoose a project\n\nOpen a working model or explore the evidence behind it.\n\nSimulation\nG7 trade\nTrack P&L and risk from valuation to the New York close.\nModel library\nThe build chain\nFollow a requirement through STDO, Builder and Multiverse.",
+  "separateControl": {
+    "format": "multiverse.canvas-study/1",
+    "keys": [
+      "format",
+      "name",
+      "apps",
+      "library",
+      "runs"
+    ],
+    "timelineToSystemsStep": 3,
+    "original": "$15,894.00",
+    "copy": "$15,891.00",
+    "appCount": 3,
+    "runCount": 3,
+    "originalAppsAndFirstRunUnchanged": true,
+    "reopenedExactDownload": true
+  }
+}

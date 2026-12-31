@@ -1,0 +1,237 @@
+[
+  {
+    "run": "operator",
+    "result": "falsified",
+    "started": "2026-12-28T19:57:47.643Z",
+    "finished": "2026-12-28T19:58:10.534Z",
+    "ms": 22891,
+    "sessions": 29,
+    "cases": 164,
+    "sha256": "c2c025a4ce2ca3e9b8d4f37a35ea8760a3c3348c3ffb762c4a2ade0e25a01a86",
+    "reopened": [
+      "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+      "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+      "6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae"
+    ],
+    "failures": [
+      {
+        "step": "B/1344/native-button/open",
+        "label": "same reopened host",
+        "actualSHA256": "6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae",
+        "expectedSHA256": "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2"
+      }
+    ]
+  },
+  {
+    "run": "native",
+    "result": "falsified",
+    "started": "2026-12-28T19:59:48.609Z",
+    "finished": "2026-12-28T20:00:18.065Z",
+    "ms": 29456,
+    "sessions": 29,
+    "cases": 164,
+    "sha256": "c4960da57bf8433faf11f46e36675e3b75bd9545161f351d1f11a27638c17a7e",
+    "reopened": [
+      "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+      "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+      "6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae"
+    ],
+    "failures": [
+      {
+        "step": "B/1344/native-button/open",
+        "label": "same reopened host",
+        "actualSHA256": "6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae",
+        "expectedSHA256": "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2"
+      }
+    ]
+  },
+  {
+    "run": "observe-1344",
+    "result": "falsified",
+    "started": "2026-12-28T20:02:22.406Z",
+    "finished": "2026-12-28T20:02:50.288Z",
+    "ms": 27882,
+    "sessions": 29,
+    "cases": 164,
+    "sha256": "346ae7654aa04fdca1ebd3aebb3682142fd565bd2197488eea1e96935690be4c",
+    "reopened": [
+      "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+      "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2",
+      "6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae"
+    ],
+    "failures": [
+      {
+        "step": "B/1344/native-button/open",
+        "label": "same reopened host",
+        "actualSHA256": "6c4d4ff66eb7073903703b936d8d0fbf19b8f3cdc51d67d0af10b8495e1313ae",
+        "expectedSHA256": "be89ad993665d988924b6d48b03148e03e17dd50200218b3d01e77907d8183d2"
+      }
+    ]
+  },
+  {
+    "run": "observe-1051",
+    "result": "falsified",
+    "started": "2026-12-28T20:03:20.490Z",
+    "finished": "2026-12-28T20:03:48.494Z",
+    "ms": 28004,
+    "sessions": 29,
+    "cases": 164,
+    "sha256": "09f2258c401449a3aedb75a00160989263795686eba11d434e4e9e2e2b703419",
+    "reopened": [
+      "ea738c2f483cae880210a24273f68a46ade623999e9fd0bd63237bb88be227e8",
+      "ea738c2f483cae880210a24273f68a46ade623999e9fd0bd63237bb88be227e8",
+      "badb848835320f3408e58ef41dd6580edeb43e9e53f589eb5bcfe20048bf29cb"
+    ],
+    "failures": [
+      {
+        "step": "B/1051/native-button/open",
+        "label": "same reopened host",
+        "actualSHA256": "badb848835320f3408e58ef41dd6580edeb43e9e53f589eb5bcfe20048bf29cb",
+        "expectedSHA256": "ea738c2f483cae880210a24273f68a46ade623999e9fd0bd63237bb88be227e8"
+      }
+    ]
+  },
+  {
+    "run": "observe-1050",
+    "result": "satisfied",
+    "started": "2026-12-28T20:02:50.578Z",
+    "finished": "2026-12-28T20:03:20.209Z",
+    "ms": 29631,
+    "sessions": 30,
+    "cases": 166,
+    "sha256": "e0aa8306b6618b508ffb54a860139bce146418f4864f28413d8aa51492fb2f59",
+    "reopened": [
+      "33eba6a2f98b98b28ca46891e3d3034fe929c5f68897b4336960fd0c3a965c34",
+      "33eba6a2f98b98b28ca46891e3d3034fe929c5f68897b4336960fd0c3a965c34",
+      "33eba6a2f98b98b28ca46891e3d3034fe929c5f68897b4336960fd0c3a965c34",
+      "33eba6a2f98b98b28ca46891e3d3034fe929c5f68897b4336960fd0c3a965c34"
+    ],
+    "failures": []
+  },
+  {
+    "run": "forward-1344",
+    "result": "falsified",
+    "started": "2026-12-28T20:04:03.475Z",
+    "finished": "2026-12-28T20:04:32.077Z",
+    "ms": 28602,
+    "sessions": 29,
+    "cases": 164,
+    "sha256": "b1d68abedca2c46f3032f805b3c126bc959982d8560d33506a6765df497d1385",
+    "reopened": [
+      "905db808427773e7771730b24fc9117f7456bc10ffdeb1836d84f17b3e01f2e1",
+      "905db808427773e7771730b24fc9117f7456bc10ffdeb1836d84f17b3e01f2e1",
+      "92b22a5b17b439f753b41a401dfdc95614e4772d21e5624f4f8e253b8279bd88"
+    ],
+    "failures": [
+      {
+        "step": "B/1344/native-button/open",
+        "label": "same reopened host",
+        "actualSHA256": "92b22a5b17b439f753b41a401dfdc95614e4772d21e5624f4f8e253b8279bd88",
+        "expectedSHA256": "905db808427773e7771730b24fc9117f7456bc10ffdeb1836d84f17b3e01f2e1"
+      }
+    ]
+  },
+  {
+    "run": "reverse-1344",
+    "result": "falsified",
+    "started": "2026-12-28T20:04:32.363Z",
+    "finished": "2026-12-28T20:05:00.611Z",
+    "ms": 28248,
+    "sessions": 29,
+    "cases": 164,
+    "sha256": "32f047d4593233d2037469dac430b94e2fe0a9e47a55836fd57a8365701e107d",
+    "reopened": [
+      "847fc0363e51893768ac081f907394bcc838f82a21c7bddb74a572ef80720e92",
+      "847fc0363e51893768ac081f907394bcc838f82a21c7bddb74a572ef80720e92",
+      "4c44f07e5184c11610e92214dfb1d50401464fa1a4f48bf546093a5904f2196c"
+    ],
+    "failures": [
+      {
+        "step": "B/1344/native-button/open",
+        "label": "same reopened host",
+        "actualSHA256": "4c44f07e5184c11610e92214dfb1d50401464fa1a4f48bf546093a5904f2196c",
+        "expectedSHA256": "847fc0363e51893768ac081f907394bcc838f82a21c7bddb74a572ef80720e92"
+      }
+    ]
+  },
+  {
+    "run": "forward-1050",
+    "result": "satisfied",
+    "started": "2026-12-28T20:03:03.650Z",
+    "finished": "2026-12-28T20:03:33.656Z",
+    "ms": 30006,
+    "sessions": 30,
+    "cases": 166,
+    "sha256": "b3eb4ce53213dcaa530f1c61b033999942c4c5c0013756a5e7aa2e5cda072b8c",
+    "reopened": [
+      "5b177651474b01c2cc9d86c5494f23e25d52740a9d5f3836577d5e9f9d195a32",
+      "5b177651474b01c2cc9d86c5494f23e25d52740a9d5f3836577d5e9f9d195a32",
+      "5b177651474b01c2cc9d86c5494f23e25d52740a9d5f3836577d5e9f9d195a32",
+      "5b177651474b01c2cc9d86c5494f23e25d52740a9d5f3836577d5e9f9d195a32"
+    ],
+    "failures": []
+  },
+  {
+    "run": "reverse-1050",
+    "result": "satisfied",
+    "started": "2026-12-28T20:03:33.944Z",
+    "finished": "2026-12-28T20:04:03.197Z",
+    "ms": 29253,
+    "sessions": 30,
+    "cases": 166,
+    "sha256": "60e89a32cdfa2120ed440f088a8defbf199c6593e7262f457e4d8187abb34975",
+    "reopened": [
+      "dd57287d8cd61ccfbd15d2144850797e0f89c6be936a03bd68d9d7688f474b0f",
+      "dd57287d8cd61ccfbd15d2144850797e0f89c6be936a03bd68d9d7688f474b0f",
+      "dd57287d8cd61ccfbd15d2144850797e0f89c6be936a03bd68d9d7688f474b0f",
+      "dd57287d8cd61ccfbd15d2144850797e0f89c6be936a03bd68d9d7688f474b0f"
+    ],
+    "failures": []
+  },
+  {
+    "run": "split-1344",
+    "result": "falsified",
+    "started": "2026-12-28T20:02:35.998Z",
+    "finished": "2026-12-28T20:03:03.362Z",
+    "ms": 27364,
+    "sessions": 28,
+    "cases": 163,
+    "sha256": "5572bf2811deb5581e762532cd195a11accf6e199884d4a0858622265fe91f09",
+    "reopened": [
+      "905db808427773e7771730b24fc9117f7456bc10ffdeb1836d84f17b3e01f2e1",
+      "847fc0363e51893768ac081f907394bcc838f82a21c7bddb74a572ef80720e92"
+    ],
+    "failures": [
+      {
+        "step": "B/1344/exact-key/key",
+        "label": "one navigate/back and one focus command",
+        "actualSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expectedSHA256": "db46f72ed66860bf6aff7d9bcc4e9b74325e37c8f34d9464ddbba4eff85b3d3a"
+      },
+      {
+        "step": "B/1344/camera-key/key",
+        "label": "one navigate/back and one focus command",
+        "actualSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expectedSHA256": "db46f72ed66860bf6aff7d9bcc4e9b74325e37c8f34d9464ddbba4eff85b3d3a"
+      },
+      {
+        "step": "B/390/exact-key/key",
+        "label": "one navigate/back and one focus command",
+        "actualSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expectedSHA256": "db46f72ed66860bf6aff7d9bcc4e9b74325e37c8f34d9464ddbba4eff85b3d3a"
+      },
+      {
+        "step": "B/390/camera-key/key",
+        "label": "one navigate/back and one focus command",
+        "actualSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "expectedSHA256": "db46f72ed66860bf6aff7d9bcc4e9b74325e37c8f34d9464ddbba4eff85b3d3a"
+      },
+      {
+        "step": "A/1344/native-key/open",
+        "label": "same reopened host",
+        "actualSHA256": "847fc0363e51893768ac081f907394bcc838f82a21c7bddb74a572ef80720e92",
+        "expectedSHA256": "905db808427773e7771730b24fc9117f7456bc10ffdeb1836d84f17b3e01f2e1"
+      }
+    ]
+  }
+]

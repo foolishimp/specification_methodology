@@ -1,0 +1,19 @@
+{
+  "started": "2026-12-29T17:34:23.941Z",
+  "node": "v24.7.0",
+  "args": [],
+  "study": "$SCRATCH/four/index.html",
+  "offline": true,
+  "reducedMotion": "reduce",
+  "viewport": {
+    "width": 1680,
+    "height": 1050
+  },
+  "sessions": [],
+  "unexpected": [],
+  "steps": [],
+  "result": "failed",
+  "error": "Error: ENOENT: no such file or directory, open '$SCRATCH/app_builder/build_tenants/main/dist/multiverse-lab/self-build/world/index.html'\n    at async open (node:internal/fs/promises:642:25)\n    at async readFile (node:internal/fs/promises:1279:14)\n    at async hashFile (file://$SCRATCH/app_builder/build_tenants/main/studies/viewport-history/browser.mjs:25:36)\n    at async inputs (file://$SCRATCH/app_builder/build_tenants/main/studies/viewport-history/browser.mjs:34:17)\n    at async file://$SCRATCH/app_builder/build_tenants/main/studies/viewport-history/browser.mjs:652:19",
+  "profilesRemoved": true,
+  "finished": "2026-12-29T17:34:23.945Z"
+}

@@ -1,0 +1,661 @@
+{
+  "revision": "10627c7985ca1faf22d71c54e2569987241ef2d41d9da43ef466d78091f72ee7",
+  "sources": 71,
+  "subjects": 748,
+  "traces": 55,
+  "steps": 244,
+  "cases": {
+    "button": {
+      "recipe": {
+        "version": 1,
+        "receiver": "projects",
+        "cut": "2c96e735529018c3e9bb72f7e377169873eb7560bc7e67039245d1364d035c5a",
+        "actor": "reader",
+        "session": "offline-1",
+        "sequence": [
+          {
+            "op": "back"
+          }
+        ]
+      },
+      "end": "complete",
+      "steps": 1,
+      "readings": [],
+      "effects": [
+        "focus"
+      ],
+      "sha256": "c9715652db909b4eb335f05fe6dc70fb7c39dfff79c60a04fac4cbd1e02ad721"
+    },
+    "empty": {
+      "end": "empty trail",
+      "steps": 1,
+      "readings": [],
+      "effects": [],
+      "sha256": "c7674c508a54329f800e0c4caa75f01e91b133f397875a765fc1f8eaeb1fd14e"
+    },
+    "changed visit": {
+      "end": "complete",
+      "steps": 1,
+      "readings": [],
+      "effects": [
+        "focus"
+      ],
+      "sha256": "f7e3753861e06509e9ed118629aac68ffd406b73a4321fcc863c0bf7245c394f"
+    },
+    "completed": {
+      "end": "complete",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "focus",
+        "save",
+        "load"
+      ],
+      "sha256": "25d2852916a3642c73a3e877bcca94349fb6d75dc4e58343eaf155fdee8e0bd2"
+    },
+    "completion_unknown": {
+      "recipe": {
+        "version": 1,
+        "receiver": "projects",
+        "cut": "2c96e735529018c3e9bb72f7e377169873eb7560bc7e67039245d1364d035c5a",
+        "actor": "reader",
+        "session": "offline-1",
+        "sequence": [
+          {
+            "op": "back"
+          },
+          {
+            "op": "save"
+          },
+          {
+            "op": "save"
+          }
+        ]
+      },
+      "end": "completion_unknown",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "focus",
+        "save"
+      ],
+      "sha256": "a29305a20bf2d486053a9901dbdfe400295d3fa26077b61313ef731082da13b0"
+    },
+    "wrong receipt": {
+      "end": "unmatched outcome",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "focus",
+        "save"
+      ],
+      "sha256": "03000162d9752ed1c0e0ff2b1470d05b49fda8994866e610af0f35cf63aedc20"
+    },
+    "failed save": {
+      "end": "not_effected",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "focus",
+        "save"
+      ],
+      "sha256": "a2849d20a10992c71d6838c3cb33ea9385de2178799972fcf438c6af4916ae2e"
+    },
+    "revoked save": {
+      "recipe": {
+        "version": 1,
+        "receiver": "projects",
+        "cut": "2c96e735529018c3e9bb72f7e377169873eb7560bc7e67039245d1364d035c5a",
+        "actor": "reader",
+        "session": "offline-1",
+        "sequence": [
+          {
+            "op": "back"
+          },
+          {
+            "op": "save"
+          }
+        ]
+      },
+      "end": "revoked",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "focus"
+      ],
+      "sha256": "1838c2e3a15fa1747439f694524c27c7ce33e0d92fd36494e18eaa75ef92bd9f"
+    },
+    "no consent": {
+      "end": "no consent",
+      "steps": 1,
+      "readings": [],
+      "effects": [],
+      "sha256": "ee6c614aae1e1f135bc1a72313d633ee3af1492d758e0ded4fd7ee8bac2ab575"
+    },
+    "denied citation": {
+      "end": "ungranted citation",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "share"
+      ],
+      "sha256": "52001c6ffee29a0d122f16287e6e10cfd175bc20b9c54f6a950fd83c0a70d626"
+    },
+    "revoked proxy": {
+      "end": "revoked",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "share"
+      ],
+      "sha256": "a9c030d16f41abecb91ee1ee7664e8b5538e7619206fd665c0322f8a9f838f5b"
+    },
+    "route changed": {
+      "end": "stale consent",
+      "steps": 2,
+      "readings": [],
+      "effects": [
+        "focus"
+      ],
+      "sha256": "8b30a21a9ef22fea2fd486d4b89c3761c87babca9761cf50a38fd3362799240d"
+    },
+    "explicit citation": {
+      "end": "inactive share",
+      "steps": 4,
+      "readings": [],
+      "effects": [
+        "share"
+      ],
+      "sha256": "c9ee858b475071a998f316bb2d2dd196424db91539507371d31cc521e2419e13"
+    },
+    "withdraw": {
+      "end": "inactive share",
+      "steps": 3,
+      "readings": [],
+      "effects": [
+        "share",
+        "withdraw"
+      ],
+      "sha256": "1a43e9b12d36e6095e15007d1371bfa740d5c058c1a0c4eb14a470fabc0590d4"
+    },
+    "submission": {
+      "end": "no domain authority",
+      "steps": 3,
+      "readings": [],
+      "effects": [
+        "share"
+      ],
+      "sha256": "a38edf1bdb10b39702ca8bd73e713babdf860dd6fd2d74cd7dfa6de1b66fa00d"
+    },
+    "recovery": {
+      "recipe": {
+        "version": 1,
+        "receiver": "lab",
+        "cut": "10627c7985ca1faf22d71c54e2569987241ef2d41d9da43ef466d78091f72ee7",
+        "actor": "reader",
+        "session": "offline-1",
+        "sequence": [
+          {
+            "op": "inspect",
+            "id": "replay/result",
+            "revision": "1",
+            "question": "Evidence"
+          },
+          {
+            "op": "branch",
+            "changes": {
+              "library": "missing"
+            }
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "back"
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "Trail 7 → 8 · transfer@1/place",
+        "Trail 7 → 7 · recovery@1/match",
+        "Trail 7 → 8 · transfer@1/place"
+      ],
+      "effects": [],
+      "sha256": "fa8bdaa00ef6c2bff037a895bf1ee3a27b48e53261b79b756f5c44828267a64b"
+    },
+    "handover": {
+      "recipe": {
+        "version": 1,
+        "receiver": "lab",
+        "cut": "10627c7985ca1faf22d71c54e2569987241ef2d41d9da43ef466d78091f72ee7",
+        "actor": "reader",
+        "session": "offline-1",
+        "sequence": [
+          {
+            "op": "inspect",
+            "id": "terminal",
+            "revision": "1",
+            "question": "Evidence"
+          },
+          {
+            "op": "branch",
+            "changes": {
+              "scenario": "fast"
+            }
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "back"
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "Held at close",
+        "Eligible · $6.00",
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "2190c3c9281c89a896a7d1db8572ee906ebe8b2ff550c8c687dd6ad24f936715"
+    },
+    "settlement": {
+      "recipe": {
+        "version": 1,
+        "receiver": "lab",
+        "cut": "10627c7985ca1faf22d71c54e2569987241ef2d41d9da43ef466d78091f72ee7",
+        "actor": "reader",
+        "session": "offline-1",
+        "sequence": [
+          {
+            "op": "inspect",
+            "id": "payable",
+            "revision": "A",
+            "question": "Evidence"
+          },
+          {
+            "op": "branch",
+            "changes": {
+              "scenario": "later"
+            }
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "back"
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "USD 4,250.00 · due Tuesday 10 March 2026",
+        "USD 4,500.00 · due Tuesday 10 March 2026",
+        "USD 4,250.00 · due Tuesday 10 March 2026"
+      ],
+      "effects": [],
+      "sha256": "4aae25b2f8bc9c7d9042bb3d4ca2387dec052290a7ac0071b56745de4d8f1e5b"
+    },
+    "guarded edge": {
+      "end": "complete",
+      "steps": 5,
+      "readings": [
+        "Follow “reads” → transfer@1/place",
+        "Trail 7 → 8 · transfer@1/place"
+      ],
+      "effects": [],
+      "sha256": "9e42e27e13449c6de3b2c8287c8db7a18c39046585cac35b82324aabd3054941"
+    },
+    "crossed edge": {
+      "end": "invalid mapping",
+      "steps": 4,
+      "readings": [
+        "Follow “reads” → transfer@1/place"
+      ],
+      "effects": [],
+      "sha256": "2c6662ca75480041ec52bae056c25a632f1d66b96e339124f268f866294f54e2"
+    },
+    "stale target": {
+      "end": "stale target",
+      "steps": 1,
+      "readings": [],
+      "effects": [],
+      "sha256": "d40da59e5992b7110deb07a340cd1e7c5203bba07469ac6a0b16805e5072cc45"
+    },
+    "inbox": {
+      "end": "complete",
+      "steps": 12,
+      "readings": [
+        "Held at close",
+        "Decision unknown",
+        "Held at close",
+        "Decision unknown",
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "0a85c7e0fae77c9985b42515907fa4e4b309492bc24efabbb3a29359e538e2af"
+    },
+    "knowledge time": {
+      "end": "complete",
+      "steps": 13,
+      "readings": [
+        "USD 4,250.00 · due Tuesday 10 March 2026",
+        "Payable blocked",
+        "USD 4,250.00 · due Tuesday 10 March 2026",
+        "Payable blocked",
+        "Payable blocked",
+        "Payable blocked"
+      ],
+      "effects": [],
+      "sha256": "d4b42ca8d939155a1de25610164f1311a1abf3e7bb8067828f6c39394983d316"
+    },
+    "wrong clock": {
+      "end": "Unsupported machine action",
+      "steps": 4,
+      "readings": [
+        "USD 4,250.00 · due Tuesday 10 March 2026"
+      ],
+      "effects": [],
+      "sha256": "ef8cbcf339d1dbf60c130d81b8d7df4c6eaa83d454c366da060d932af4736412"
+    },
+    "wrong branch": {
+      "end": "Unsupported machine action",
+      "steps": 4,
+      "readings": [
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "69b724c15631df03e3bb84625e8071181b4411703160135459211b0a143ab214"
+    },
+    "unsupported fact": {
+      "end": "unsupported claim",
+      "steps": 4,
+      "readings": [
+        "Held at close",
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "bd174be3f5a88b5d0786e81fa8a69ebcd58e39bbbd585a044f9a677ee0d4c97c"
+    },
+    "revoked mid inspect": {
+      "end": "revoked",
+      "steps": 3,
+      "readings": [],
+      "effects": [],
+      "sha256": "4dac5350c71bc989464657f4c6ddbadda72a946e0689cf28837661d5efc78e92"
+    },
+    "expired": {
+      "end": "outside grant interval",
+      "steps": 2,
+      "readings": [],
+      "effects": [],
+      "sha256": "89642859829a33a88f746e16789c04cc960865a3e30d7862120753edaeb7eb71"
+    },
+    "different actor": {
+      "end": "wrong grant",
+      "steps": 1,
+      "readings": [],
+      "effects": [],
+      "sha256": "7cd2870ba56a7debc93601a23b1ed2e8b64b6de35ebec1596edeb47116c47841"
+    },
+    "no view": {
+      "end": "no access",
+      "steps": 1,
+      "readings": [],
+      "effects": [],
+      "sha256": "4206697ccd35341c7821e5a8ca42527a80a21e6ffe40da038a98eb9693114184"
+    },
+    "choose one": {
+      "end": "choose one",
+      "steps": 2,
+      "readings": [],
+      "effects": [],
+      "sha256": "549c7600863ab2a5aafa5f27dfdd524b4d582de7fdbc9894553dcb343fa02d12"
+    },
+    "cancelled": {
+      "end": "cancelled",
+      "steps": 2,
+      "readings": [],
+      "effects": [],
+      "sha256": "1b8f5c981a6ca3438df6eac2ec1309727ed7bd37908ec582d877ea31ccda052b"
+    },
+    "private move": {
+      "end": "complete",
+      "steps": 5,
+      "readings": [
+        "Observation"
+      ],
+      "effects": [],
+      "sha256": "ce18fa79ba8c3547e23c6aa6ba83a31bd232f33a0a3dd0b00e7df6fb8642cd66"
+    },
+    "no private write": {
+      "end": "private access required",
+      "steps": 3,
+      "readings": [],
+      "effects": [],
+      "sha256": "bb62b003308b09883a6bad829db99eb15d4526d3876560777d5139034068bab8"
+    },
+    "pin and return": {
+      "end": "complete",
+      "steps": 15,
+      "readings": [
+        "Value unknown",
+        "30 kWh",
+        "USD 4,250.00 · due Tuesday 10 March 2026",
+        "Value unknown",
+        "USD 4,250.00 · due Tuesday 10 March 2026"
+      ],
+      "effects": [],
+      "sha256": "f86ecd31b1a33a91b42cebec6a1a902418a5fc4598999b4b7a976d8379e467af"
+    },
+    "drawings": {
+      "end": "complete",
+      "steps": 14,
+      "readings": [
+        "Held at close",
+        "Held at close",
+        "Held at close",
+        "Held at close",
+        "Surface"
+      ],
+      "effects": [],
+      "sha256": "c3d1dc319b1b33cd74a6bf5124b0b62dc381d1afecc9fec39a3f2222e37e185f"
+    },
+    "method": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "2 sources"
+      ],
+      "effects": [],
+      "sha256": "49fbb96b4ae7ae0e46e5c79979faf712598bda98691165818c116d5ccd010539"
+    },
+    "oil": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "1 source"
+      ],
+      "effects": [],
+      "sha256": "9557d6a246d0bb23b45946d85384eca1fb87fc17424e3e9a375909ee7669ac2e"
+    },
+    "compute": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "No attached evidence"
+      ],
+      "effects": [],
+      "sha256": "231049e34d1d6bef2f905a29053f67fa2ade222f5e7084f649965546c62afa99"
+    },
+    "chain": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "1 source"
+      ],
+      "effects": [],
+      "sha256": "0c82362be80a99b9242e42c116160c2454869f069ab31c859079a66c4c2650d4"
+    },
+    "removed": {
+      "end": "unknown target",
+      "steps": 1,
+      "readings": [],
+      "effects": [],
+      "sha256": "142c052acb6d9649983e0320a5079b08727f7fb3cd80e373ecf56e2edbc90eb2"
+    },
+    "without compute recovery": {
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "Trail 7 → 8 · transfer@1/place",
+        "Trail 7 → 7 · recovery@1/match",
+        "Trail 7 → 8 · transfer@1/place"
+      ],
+      "effects": [],
+      "sha256": "c5cce2f1228796d928ddfbc8c872169bc591ad607432d51a53b084a74944a3a2"
+    },
+    "without compute handover": {
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "Held at close",
+        "Eligible · $6.00",
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "9e2c94c8906218b9aa69f88fd71138e7e2358847e215cd6499bd75bb31fa0fef"
+    },
+    "without compute settlement": {
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "USD 4,250.00 · due Tuesday 10 March 2026",
+        "USD 4,500.00 · due Tuesday 10 March 2026",
+        "USD 4,250.00 · due Tuesday 10 March 2026"
+      ],
+      "effects": [],
+      "sha256": "a3b0822c21c010eddae8035ca7bd2f7387cf64f0014ce497acd22cca4f07c8bd"
+    },
+    "without compute method": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "2 sources"
+      ],
+      "effects": [],
+      "sha256": "ed164c887c3fa6d790250881ec6354159deb7c230e998d7ca0710e1c8f90f9c7"
+    },
+    "without compute oil": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "1 source"
+      ],
+      "effects": [],
+      "sha256": "fef24dc89ce47bb1d7e12830ccbb451dac6fc1476ee75dc80abb12febab22c2b"
+    },
+    "without compute chain": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "1 source"
+      ],
+      "effects": [],
+      "sha256": "e5373fcee6a3d284e18fae492354f0ec3899599d6c878629b2e1fada84d4bec0"
+    },
+    "orchard": {
+      "end": "complete",
+      "steps": 4,
+      "readings": [
+        "17 crates"
+      ],
+      "effects": [],
+      "sha256": "9057bdf195e56ce6f030ddb534fb21b43a88203b172e415e5d9aa0efdc83441e"
+    },
+    "reordered": {
+      "end": "complete",
+      "steps": 15,
+      "readings": [
+        "Value unknown",
+        "30 kWh",
+        "USD 57.80 · due Tuesday 10 March 2026",
+        "Value unknown",
+        "USD 57.80 · due Tuesday 10 March 2026"
+      ],
+      "effects": [],
+      "sha256": "639314a7125d356bd508f0d565d0e299a3407b789d41702c588d549e46c901d3"
+    },
+    "missing adapter": {
+      "end": "Unsupported machine action",
+      "steps": 4,
+      "readings": [
+        "Machine unavailable"
+      ],
+      "effects": [],
+      "sha256": "a797b8902b0832e985c16a9da35895478c43ab7594d02d6e2a734e732f13dcef"
+    },
+    "read then seek": {
+      "end": "complete",
+      "steps": 5,
+      "readings": [
+        "Held at close",
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "8054cd8b1d63227b74992ea2df3b27a845b20bdbc9b72af8cd1ef6de946ba7ae"
+    },
+    "seek then read": {
+      "end": "complete",
+      "steps": 5,
+      "readings": [
+        "Held at close",
+        "Decision unknown"
+      ],
+      "effects": [],
+      "sha256": "437d078e7c2af41402e6b7cd39379dc15f6b0fd03186326f608d437cd0730549"
+    },
+    "undo": {
+      "end": "no domain authority",
+      "steps": 4,
+      "readings": [
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "f0a68eabf38a32c8d2f9966ec2a3b3685ceb58b1831e39b59e4b9ef0951c501f"
+    },
+    "compensate": {
+      "end": "no domain authority",
+      "steps": 4,
+      "readings": [
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "265a25ec1fe12c35dce30805d53975643f574edeb97b5f28690bf286560e1605"
+    },
+    "branch and rewind": {
+      "end": "complete",
+      "steps": 7,
+      "readings": [
+        "Held at close",
+        "Held at close"
+      ],
+      "effects": [],
+      "sha256": "b6349a447d6fdc2b6e3ef6f22e01f0355f6b29b50b61e582707d83d150484428"
+    }
+  }
+}

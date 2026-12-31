@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One run, two observers · Multiverse</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132c34;--muted:#4a636e;--edge:#cedbdc;--paper:#f4f7f6;--teal:#006d62;--mint:#85f2cc;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:var(--paper)}
+main,header{max-width:1160px;margin:auto;padding:0 32px 40px}header,.bar,nav,.mark,.row{display:flex;align-items:center;gap:12px}
+header{padding-block:22px;justify-content:space-between;border-bottom:1px solid var(--edge)}
+.mark{font-weight:750;letter-spacing:-.55px;font-size:20px}
+.mark svg{width:31px;fill:none;stroke:var(--teal);stroke-width:2}
+button,input,select{font:inherit;background:white;border:1px solid var(--edge);border-radius:8px;color:inherit;padding:9px 14px;max-width:100%}
+button,select{cursor:pointer}button:hover{background:#e3efec}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c36212;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.048em;line-height:1.1;margin:8px 0 12px}
+h2{font-size:24px;letter-spacing:-.035em;line-height:1.3}h3{font-size:18px;letter-spacing:-.02em}
+p{max-width:80ch;color:var(--muted)}small,.hint{font-size:14px;color:var(--muted)}
+.eyebrow, .label{font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--teal)}
+.intro{margin:34px 0 26px}.bar{justify-content:space-between;flex-wrap:wrap;margin:22px 0 14px}
+.bar label{color:var(--muted);font-size:14px}label select{margin-left:6px;color:var(--ink)}
+.row{flex-wrap:wrap;gap:6px}
+.dark{background:#102e37;color:white;padding:22px 26px 12px;border-radius:16px}
+.dark .label{color:var(--mint)}.dark svg{display:block;width:100%;height:auto;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+article,aside,.panel{border:1px solid var(--edge);border-radius:13px;background:white;padding:20px}
+article strong{display:block;font-size:26px;letter-spacing:-.04em;margin:6px 0;font-variant-numeric:tabular-nums}
+article p{font-size:14px} .unknown{color:#985406}
+summary{cursor:pointer;font-weight:600}details{margin:9px 0;padding:9px 0}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{padding:10px 6px;border-bottom:1px solid var(--edge);vertical-align:top}th{font-weight:600}
+.scroll{overflow:auto} code{color:#086d62;overflow-wrap:anywhere;font-size:13px}
+#summary{margin-top:15px} .panel p,.panel h3{margin-top:9px}
+.map{display:grid;grid-template-columns:minmax(235px,30%) minmax(0,1fr);gap:20px;align-items:start}
+aside{position:sticky;top:12px;padding:12px}#list{max-height:56vh;overflow:auto;display:grid;gap:4px}
+aside button{text-align:left;background:transparent;border:0;font-size:14px;padding:10px}
+input{width:100%;margin-bottom:8px}.panel{min-width:0;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--edge);margin:24px 0}.chip{font-size:13px;padding:6px 10px}
+#items details{border-top:1px solid var(--edge);font-size:15px}
+#items small{font-size:12px}#items code{white-space:pre-wrap}#items p{margin-bottom:10px}
+[hidden]{display:none!important}
+@media(max-width:760px){header,main{padding-inline:16px}header{flex-wrap:wrap;gap:16px}.map,.grid{grid-template-columns:1fr}
+.grid{gap:8px}.grid article{padding:13px 16px}.grid strong{font-size:23px}aside{position:static}#list{max-height:185px}
+.dark{padding:18px 14px 6px}.dark svg{width:680px}nav{gap:6px}button{font-size:14px}
+.bar label{display:grid;gap:4px}label select{margin:0}.panel{padding:16px}}
+</style></head><body>
+<header><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 9 16 2 30 9 16 16Z M2 16 16 23 30 16 M2 23 16 30 30 23"/></svg>Multiverse</div>
+<nav aria-label="Experiment"><button id="runTab" aria-pressed="true">Run replay</button><button id="mapTab" aria-pressed="false">Calculus map</button></nav></header>
+<main>
+<section id="run">
+<div class="intro"><div class="eyebrow">T-041 &nbsp; / &nbsp; Harbour &nbsp; / &nbsp; Simulation replay</div>
+<h1>One run, two observers</h1>
+<p>Can later evidence justify an earlier decision? Move the clock or change when the receiver learned the inbox was complete. The decision stays at 12:05.</p></div>
+<div class="bar"><div class="row" id="times" role="group" aria-label="Knowledge time in UTC">
+<button data-t="300">12:05</button><button data-t="360">12:06</button><button data-t="420">12:07</button></div>
+<label>Inbox coverage <select id="coverage"><option value="300">Known at close</option><option value="420" selected>Known at 12:07</option><option value="none">Unavailable</option></select></label></div>
+<div class="dark"><div class="label">Receiver’s record &nbsp; / &nbsp; UTC</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Decision, evidence and regional total over time"><svg id="line" viewBox="0 0 900 173" role="img"></svg></div></div>
+<div class="grid" aria-live="polite" id="cards"></div>
+<details class="panel"><summary>Read the same observations as text</summary><div class="scroll"><table><thead><tr><th>Viewed at</th><th>At close</th><th>Reassessment</th><th>R7</th><th>Region</th></tr></thead><tbody id="textRows"></tbody></table></div>
+<p class="hint">The original R7 receipt occurs at 12:06 and becomes known at 12:07. R9 is known at 12:06. Two references to R7 count once. Unknown energy is never counted as zero.</p></details>
+<hr>
+<h2>Ada’s split view and Ben’s view</h2>
+<p>In this separate trial Ada has complete coverage at close. Ben can read receipts but lacks coverage. The clock advances Ben and Ada’s alternative. Ada pins the original at 12:05. A supported hold can coexist with an unknown R7 reading.</p>
+<div id="panes" class="grid"></div>
+<div class="panel"><h3>What changed on the machine?</h3><p id="control"></p>
+<details><summary>Inspect the run comparison</summary><p class="hint">SHA-256 of original events, work, charges and identifiers</p><div id="hashes"></div>
+<p>Revoking Ada’s grant blocked a delayed reply, a pending Show and access from her restored views. Ben’s projection was unchanged. The custodian recorded withdrawal at 431, one second late. The missed deadline remains visible.</p></details></div>
+<p id="summary" class="hint">Offline comparison of synthetic observations, visible to the experimenter. This report runs no machine and grants no access. The trials use separate in-memory profiles.</p>
+</section>
+<section id="map" hidden>
+<div class="intro"><div class="eyebrow">T-041 &nbsp; / &nbsp; Common 4.0.0-dev.l1</div>
+<h1>Who owns each calculation?</h1><p>Explore the 770 feature rows from 84 studies. Each row can inform several patterns or models. A name in the library establishes availability. The proposed use still needs evidence.</p></div>
+<div class="map"><aside>
+<div class="row"><button id="patterns" aria-pressed="true">19 patterns</button><button id="models" aria-pressed="false">13 models</button></div>
+<label for="search" class="hint">Filter by name, owner or declaration</label><input id="search" type="search" placeholder="Try P09 or HUD">
+<div id="list" aria-label="Matching entries"></div></aside>
+<div id="entry" class="panel" aria-live="polite"></div></div></section>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {items,rows,trial} = JSON.parse($('data').textContent)
+const node = (tag,text,cls='') => {const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+const flip=(a,b,on)=>{a.setAttribute('aria-pressed',String(on));b.setAttribute('aria-pressed',String(!on))}
+const clock=t=>'12:0'+t/60
+const unit=v=>v===null?'Unknown':v+' kWh'
+const title=s=>s[0].toUpperCase()+s.slice(1)
+function card(k,v,note) {
+  const c=node('article','')
+  c.append(node('div',k,'label'),node('strong',v,v==='Unknown'?'unknown':''),node('p',note))
+  return c
+}
+let time=420
+function replay() {
+  const at=$('coverage').value==='none'?null:Number($('coverage').value)
+  const readings=trial.knowledge.filter(r=>r.coverageAt===at)
+  const r=readings.find(r=>r.time===time),a=r.original
+  for(const b of $('times').children)b.setAttribute('aria-pressed',String(Number(b.dataset.t)===time))
+  const values=r=>[clock(r.time),title(r.original.decision),title(r.retrospective.decision),unit(r.original.kWh),unit(r.original.regionalKWh)]
+  const svg=$('line')
+  svg.replaceChildren()
+  function shape(type,attrs,text='') {
+    const el=document.createElementNS('http://www.w3.org/2000/svg',type)
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v)
+    el.textContent=text
+    svg.append(el)
+  }
+  svg.setAttribute('aria-label',readings.map(r=>values(r).join(', ')).join('. '))
+  const text=(x,y,label,fill,anchor='start',weight=450)=>shape('text',{x,y,fill,'text-anchor':anchor,'font-size':15,'font-weight':weight},label)
+  shape('rect',{x:232+236*readings.indexOf(r),y:2,width:178,height:164,rx:10,fill:'#1c4751'})
+  shape('path',{d:'M 320 42 H 792',stroke:'#67828a','stroke-width':2})
+  ;['Original finding','Reassessment','R7 visible','Regional total'].forEach((v,i)=>text(0,72+i*27,v,'#c5dadd'))
+  $('textRows').replaceChildren()
+  readings.forEach((record,i)=>{
+    const x=320+i*236, active=record.time===time, cells=values(record)
+    shape('circle',{cx:x,cy:42,r:active?7:4,fill:active?'#85f2cc':'#92aaaf'})
+    cells.forEach((v,j)=>text(x,j?45+j*27:25,v,v==='Unknown'?'#f8d18c':active?'#85f2cc':'white','middle',active?670:450))
+    const tr=node('tr','')
+    tr.append(...cells.map(v=>node('td',v)))
+    $('textRows').append(tr)
+  })
+  $('cards').replaceChildren(
+    card('Decision at 12:05',title(a.decision),a.decision==='held'?'Complete inbox and no timely R7 receipt.':'Coverage was missing when the decision was made.'),
+    card('Reassessed at '+clock(time),title(r.retrospective.decision),r.retrospective.decision!==a.decision?'Later evidence supports a separate finding.':'This assessment uses evidence known by the selected time.'),
+    card('Known energy',unit(a.regionalKWh),a.distinct===0?'No source confirmed yet.':a.distinct===1?'R9 is known. R7 is still unavailable.':'R7 and R9 each contribute 30 kWh.'))
+  const f=trial.comparison.frames.find(f=>f.time===time)
+  const pane=(label,v)=>card(label+' · close finding',title(v.decision),
+    clock(v.time)+' · R7 reading '+unit(v.kWh)+' · '+v.instanceId)
+  $('panes').replaceChildren(pane('Ada / original',f.original),pane('Ada / faster',f.alternative),pane('Ben / original',f.independent))
+  const c=trial.comparison
+  $('control').textContent=(c.observedSHA256===c.zeroReaderSHA256?'Identical original histories':'Original histories differ')+
+    ' with zero and two observers. Both have '+c.original.work+' owner steps and a $0 charge. Only the explicit Faster simulation produced a $6 alternative.'
+  $('hashes').replaceChildren(...[c.zeroReaderSHA256,c.observedSHA256].map((h,i)=>node('code',(i?'Two readers · ':'No readers · ')+h+' ')))
+}
+for (const b of $('times').children)b.onclick=()=>{time=Number(b.dataset.t);replay()}
+$('coverage').onchange=replay
+let group='P',selected='P09'
+function navigate(id) {
+  group=id[0];selected=id;$('search').value='';listing()
+}
+function listing(){
+  flip($('patterns'),$('models'),group==='P')
+  const visible=Object.entries(items).filter(([key,e])=>key.startsWith(group)&&
+    [key,e.name,e.owner,...Object.keys(e.common)].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()))
+  if (!visible.some(([key])=>key===selected)) selected=visible[0]?.[0]
+  $('list').replaceChildren(...visible.map(([k,e])=>{
+    const b=node('button',k+'  '+e.name); b.setAttribute('aria-pressed',String(k===selected))
+    b.onclick=()=>{selected=k;for(const n of $('list').children)n.setAttribute('aria-pressed',String(n===b));detail()}
+    return b
+  }))
+  detail()
+}
+function detail(){
+  const d=$('entry'),e=items[selected]
+  if (!e) {d.replaceChildren(node('p','No matching entries. Clear the filter to see the full map.'));return}
+  const features=e.features.map(id=>[id,rows[id]])
+  d.replaceChildren(node('div',e.id+' / '+(e.standing||'model facet'),'eyebrow'),node('h2',e.name),
+    node('p',e.contract||e.owns),node('h3','Proposed owner'),node('p',e.owner),
+    node('p',e.remaining),node('h3','Relevant Common declarations'))
+  const entries=Object.entries(e.common)
+  if (!entries.length)d.append(node('p','No direct Common binding proposed. Keep the current local implementation.'))
+  for (const [k,v] of entries) {const p=node('p','');p.append(node('code',k),node('small',' · '+v));d.append(p)}
+  d.append(node('h3','Law to challenge'),node('p',e.law),node('p',e.probe))
+  const peer=group==='P'?'models':'patterns', links=node('div','','row')
+  d.append(node('h3','Related '+peer),links)
+  for (const k of [...new Set(features.flatMap(([,r])=>r[peer]))].sort()){
+    const b=node('button',k,'chip');b.title=items[k].name;b.setAttribute('aria-label',k+' '+b.title)
+    b.onclick=()=>navigate(k);links.append(b)
+  }
+  d.append(node('hr',''))
+  const filter=node('select',''), list=node('div',''), count=node('h3','')
+  filter.setAttribute('aria-label','Evidence status')
+  for(const s of ['All',...new Set(features.map(([,f])=>f.status))])filter.append(new Option(s,s))
+  const bar=node('div','','bar');bar.append(count,filter);list.id='items';d.append(bar,list)
+  filter.onchange=()=>{
+    const hits=features.filter(([,f])=>filter.value==='All'||f.status===filter.value)
+    count.textContent=hits.length+' of '+features.length+' feature rows'
+    list.replaceChildren(...hits.map(([id,f])=>{
+      const item=node('details','')
+      item.append(node('summary',id+' · '+f.feature+' · '+f.status),
+        node('small',f.study_name),node('p',f.proof),node('p',f.limits,'hint'),node('code',f.refs))
+      return item
+    }))
+  }
+  filter.onchange()
+}
+$('patterns').onclick=()=>navigate('P09')
+$('models').onclick=()=>navigate('M06')
+$('search').oninput=listing
+function screen(run){flip($('runTab'),$('mapTab'),run);$('map').hidden=run;$('run').hidden=!run}
+$('runTab').onclick=()=>screen(true)
+$('mapTab').onclick=()=>screen(false)
+replay();listing()
+</script></body></html>

@@ -1,0 +1,23 @@
+render choices [ 'Terrain', 'Process', 'Operations' ]
+Entrance ["atlas","mv",[],"Structure","Automatic",0,{}]
+Overview [
+  { mode: undefined, svg: 16, front: 'site' },
+  { mode: undefined, svg: 8, front: 'site' },
+  { mode: undefined, svg: 17, front: 'site' }
+]
+World harbour ["harbour",null,["harbour"],"Structure","Automatic",1,{}]
+World trade ["trade",null,["trade"],"Structure","Automatic",1,{}]
+World oil ["oil",null,["oil"],"Structure","Automatic",1,{}]
+World method ["method",null,["method"],"Structure","Automatic",1,{}]
+World chain ["chain",null,["chain"],"Structure","Automatic",1,{}]
+World compute ["compute",null,["compute"],"Structure","Automatic",1,{}]
+World mv ["mv",null,["mv"],"Structure","Automatic",1,{}]
+R7 audit instance, manually zoomed, kept ["regional","audit-copy",["harbour","regional"],"Evidence","Automatic",1,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"original"}}]
+Hypothetical faster ["regional","audit-copy",["harbour","regional"],"Evidence","Automatic",2,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"fast"}}]
+Hypothetical queued ["regional","audit-copy",["harbour","regional"],"Evidence","Automatic",3,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"queue"}}]
+G7 ["g7","payable",["trade","g7"],"Evidence","Automatic",3,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"fast"}}]
+Multiverse ["mv",null,["mv"],"Evidence","Automatic",4,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"fast"}}]
+Maximum with all places ["atlas",null,[],"Evidence","Maximum",5,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"fast"}}]
+Hold ["atlas",null,[],"Evidence","Hold",5,{"handover@1":{"role":"Receiver","time":420,"complete":true,"scenario":"fast"}}]
+Completed 3 renderings on 7 worlds with the same visit, history and trial
+No external requests or page errors

@@ -1,0 +1,42 @@
+✔ Open any build chain model on the initial map, then restore zoom, pan and focus · 1344 (1421.0065ms)
+ℹ light overview · 0 inconclusive
+✔ Open any build chain model on the initial map, then restore zoom, pan and focus · 320 (1039.55975ms)
+ℹ dark overview · 0 inconclusive
+✔ The same map resizes after opening a model and after Back (336.60825ms)
+✔ The map scrolls to the thirteenth model at full size and restores keyboard focus (407.371583ms)
+✔ Two nearby incoming relationships get distinct label positions (244.246ms)
+✔ A broad fan uses both sides of the selected item without reversing its outgoing links (278.342167ms)
+✔ Repeated pairs and a reverse connection keep separate labels, roles and exact endpoints (310.000584ms)
+✔ An unavailable archive revision stays unavailable in cards and connection targets (230.687042ms)
+✔ A shortcut across levels has a separate row and opens the precise item by keyboard (260.855583ms)
+✔ The build chain preserves its saved question across a Save branch and Back · 1344 (416.803209ms)
+✔ The build chain preserves its saved question across a Save branch and Back · 390 (430.280166ms)
+✔ Play a branch over an imported project, close, retrace and reopen with its original focus (804.758083ms)
+✔ The paired cases and earlier keyboard starters open without writing · 1280 (1242.858042ms)
+✔ The paired cases and earlier keyboard starters open without writing · 320 (779.239167ms)
+✔ Starter refuses a conflicting imported revision and leaves the local library untouched (220.267ms)
+✔ A supplied record cannot enter construction search, export, saved pins or history at 1280px (432.497917ms)
+✔ A supplied record cannot enter construction search, export, saved pins or history at 320px (421.507208ms)
+✔ Saved copies reopen and export the original publications alongside current starters (518.866375ms)
+✔ A clean reader opens a shared STDO view deliberately and keeps a separate local place across reload (558.9865ms)
+✔ T-024 · browser · The build chain (2447.439542ms)
+✔ T-024 · browser · Oil and power (2189.359667ms)
+✔ T-024 · MCP App · The build chain (3295.68925ms)
+✔ T-024 · MCP App · Oil and power (3392.702792ms)
+✔ The STDO starter shares its precise 3.3.5 source by MCP · browser (2055.552584ms)
+✔ The STDO starter shares its precise 3.3.5 source by MCP · panel (2591.048334ms)
+✔ The embedded workspace saves and resumes in the panel, preserves a share on Save and drops it on exit (2502.377208ms)
+✔ The sandbox runs World Builder and App Builder without sending the design to the host (2000.465166ms)
+✔ A host without tool relay offers local exploration and leaves the browser invitation usable (1092.06675ms)
+✔ Panel recovery stays local and closing Trace withdraws the selection (2492.579625ms)
+✔ Changing project membership revokes the old selection and a fresh invitation never restores it (1544.91375ms)
+✔ T-025 · share a named view by file and return privately · The build chain (2616.469959ms)
+✔ T-025 · share a named view by file and return privately · Oil and power (2603.10925ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31097.905458

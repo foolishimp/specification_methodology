@@ -1,0 +1,36 @@
+Detached only 2026-12-28T19:52:10.920Z v24.7.0 darwin arm64
+Rejected 19 unsafe or multiple programs, 9 malformed records, indirect citation, missing member and absent anchor
+CLI refusals and full 1376-file empty comparison passed {"manifest":"c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae","packet":"0ff0d5468a130a8f379ac8931b07124660de32c0092402bbc258728f02f953cc","review":"83e7914110a3ac3a82c8dce53ce83a08373e1c55292fc0249c4b99a81987ecf8","source":{"model":"project-keys","revision":"1","item":"bindings"},"citedBy":["fixture-1"],"detail":"430200aa8161f5cc1b975243296410938a31ad1fbef5bf079e4b25429ce64118","bindings":[],"changes":[]}
+left {"manifest":"c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae","packet":"0ff0d5468a130a8f379ac8931b07124660de32c0092402bbc258728f02f953cc","review":"83e7914110a3ac3a82c8dce53ce83a08373e1c55292fc0249c4b99a81987ecf8","source":{"model":"project-keys","revision":"2","item":"bindings"},"citedBy":["fixture-2"],"detail":"71fc4c98e3a32cb871b1515e970c63c6730c16e47236dea4348e5a33acb496b8","bindings":[{"key":"ArrowLeft","alt":true,"shift":true,"ctrl":false,"meta":false,"message":{"type":"navigate","msg":{"type":"back"}}}],"changes":[{"file":"code/projects/keys.ts","before":null,"after":"9178509b69f3ef380f597f33e56f4224e24735dca97ef21fc3346e04600680f8"},{"file":"code/projects/Projects.tsx","before":"01705301dcc4c040722d3dd0174cd1bea54a04ff11abd6c973e67596dcbc7988","after":"ea1fc40bdfacff14c716744e28cf3fffe10e81c11491a613686f8014c8ec196b"},{"file":"code/projects/projects.css","before":"84706cbbc4c8db5ddfbd869be7b07ac301b08d9fbdf0a1b881ee3ae339e136b3","after":"13ee572b2d333f5b4bdaf26c8207f41e6e9d1eaefb4be6a8db56a18769c6ae5c"}]}
+Tenant TypeScript --noEmit passed including alternate binding and three expected errors
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"tag":"button","place":"keep"}
++ actual - expected
+
++ [
++   'preventDefault',
++   {
++     msg: {
++       type: 'back'
++     },
++     type: 'navigate'
++   }
++ ]
+- []
+
+    at exercise (file:///Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04r-recipe/exercise.mjs:154:12)
+    at async active (file:///Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04r-recipe/test.mjs:136:3)
+    at async test (file:///Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04r-recipe/test.mjs:173:19)
+    at async file:///Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/04r-recipe/test.mjs:184:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'preventDefault', { type: 'navigate', msg: { type: 'back' } } ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.7.0

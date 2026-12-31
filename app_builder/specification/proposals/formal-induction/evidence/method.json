@@ -1,0 +1,31 @@
+{
+  "basis": "stdo://releases/v3.3.6/",
+  "cut": "v3.3.6",
+  "definition": "/Users/jim/src/apps/specification_methodology/app_builder/stdo_app_builder.json",
+  "definition_id": "urn:stdo:product-definition:stdo-app-builder",
+  "failures": [],
+  "installed": true,
+  "manifest_sha256": "1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba",
+  "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.6-work/repo-336/prefix/store/releases/v3.3.6",
+  "release": {
+    "commit": "a1db7f5fa85b6c4e021bf0bec4d5a3c2f233c508",
+    "cut": "v3.3.6",
+    "profile": "stable-v1",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "c3f44ff63f829f410c0c002f0325cf436149f50a",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.6",
+    "standards_tree": "424fedbb8295f6728b360fd72e0fe64e2ae605a8",
+    "tag_object": "46ffd3cbbfe2c3ce1ffed02fa6ed5cb67b18f652",
+    "tree": "2009a421d6448e8c1f1298f39f971c4ea538af05"
+  },
+  "schema": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.6-work/repo-336/prefix/store/releases/v3.3.6/standards/schemas/product-definition.schema.json",
+  "selector": "stdo://channels/3.3.6",
+  "standards": {
+    "installed_root": "standards",
+    "member_count": 77,
+    "member_set_sha256": "555c597d20089526f75e3b91fec61bc99b8680b80a31e13a2bdcd540514f92db",
+    "source_root": "specification/standards"
+  },
+  "valid": true
+}

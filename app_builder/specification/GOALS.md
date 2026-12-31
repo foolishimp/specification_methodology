@@ -4,6 +4,8 @@
 
 ### Epic · Bootstrap Multiverse
 
+Use the [adopted STDO 4.0 interfaces](requirements/STDO_4.md) to model the working seed and challenge one proposed change. The [recorded Back case](requirements/STDO_4.md#first-use-in-multiverse) is one worked example.
+
 Use Multiverse to help build its next version. Start with a small, manually built version. Discover how people explore connected world models, then model Multiverse itself. With each cycle, use compositions made in the current version to build more of its successor.
 
 Decide whether [Multiverse](PRODUCT.md) and its [requirements](requirements/README.md) support two related goals. In **World Builder**, a modeller can infer a model from evidence, define categories and create, inspect, test, compare and compose models for a purpose. In **App Builder**, an author can assemble an application from selected model revisions for work performed by people, machines or both.

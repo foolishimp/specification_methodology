@@ -1,0 +1,47 @@
+import{chromium}from'playwright';import{resolve}from'node:path';import{pathToFileURL}from'node:url';import assert from'node:assert/strict';
+const url=pathToFileURL(resolve('dist/multiverse-lab/navigation-calculus-3/index.html')).href, root='./', browser=await chromium.launch()
+try{
+const openPage=async (width=1380,height=865,opts={})=>{let ctx=await browser.newContext({offline:true,viewport:{width,height},...opts});let p=await ctx.newPage();p.setDefaultTimeout(3500);let problems=[];p.on('pageerror',e=>problems.push(e.message));p.on('request',r=>{if(!/^(file|data|blob):/.test(r.url()))problems.push(r.url())});await p.goto(url);await p.waitForSelector('.sky');await p.evaluate(()=>document.fonts.ready);return {p,ctx,problems}};const center=r=>({x:r.x+r.width/2,y:r.y+r.height/2}); const point=async loc=>center(await loc.boundingBox());const frame=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const pause=ms=>new Promise(r=>setTimeout(r,ms));const title=p=>p.locator('h1').innerText();
+const {p,problems}=await openPage(1440,900)
+const sky=p.locator('.sky')
+const read=async()=> (await sky.getAttribute('data-camera')).split(',').map(Number)
+const settle=async()=>{await frame(p);await pause(110);await p.waitForFunction(()=>document.querySelector('.sky').dataset.moving==='no')}
+const b=await sky.boundingBox(),o=center(b)
+const target=await point(sky.locator('[data-pick="harbour"]'))
+const home=await read()
+const report=(tag,v)=>console.log(tag,JSON.stringify(v))
+const near=(a,b,e=2)=> assert.ok(Math.abs(a-b)<=e, a+' ≠ '+b)
+const move=async (a,b,button='middle')=>{await p.mouse.move(a.x,a.y);await p.mouse.down({button});await p.mouse.move(b.x,b.y,{steps:12});await p.mouse.up({button});await settle()}
+const dragEnd={x:target.x+97,y:target.y+66}
+await move(target,dragEnd)
+const after=await read()
+report('middle delta',[(home[0]-after[0])*home[2],(home[1]-after[1])*home[2],after[2]/home[2],await title(p)])
+near((home[0]-after[0])*home[2],97);near((home[1]-after[1])*home[2],66);near(home[2],after[2],.001);assert.equal(await title(p),'Multiverse')
+await p.mouse.move(o.x,o.y);await frame(p);assert.deepEqual(await read(),after)
+await p.getByRole('button',{name:'Arrange places',exact:true}).click()
+const mid=await point(sky.locator('[data-pick="harbour"]'));await move(mid,{x:mid.x-97,y:mid.y-66});const arrange=await read()
+await p.getByRole('button',{name:'Arrange places',exact:true}).click()
+await p.getByRole('button',{name:'Save place',exact:true}).click()
+let memory=await p.evaluate(()=>{const info=Object.values(localStorage).map(s=>JSON.parse(s)).find(x=>x?.visit);return [info.positions,info.back.length,info.visit.pick]})
+report('Arrange middle did not move the site',memory);assert.deepEqual(memory,[{},0,'mv'])
+near(arrange[0],home[0]);near(arrange[1],home[1])
+await p.mouse.move(Math.round(o.x),Math.round(o.y));await pause(430)
+const beforePan=await read();await p.mouse.wheel(12,19);await frame(p);await p.mouse.wheel(0,9);await settle()
+const pan=await read()
+near((pan[0]-beforePan[0])*pan[2],12);near((pan[1]-beforePan[1])*pan[2],28);near(pan[2],beforePan[2],.0001)
+report('Trackpad pixels',[12,28,'unchanged scale'])
+await pause(520)
+const x=Math.round(o.x+93),y=Math.round(o.y-54)
+await p.mouse.move(x,y);await p.keyboard.down('Control');await p.mouse.wheel(0,-23);await p.keyboard.up('Control');await settle()
+const enlarged=await read();const pin=(a,b)=>[0,1].map(i=>{const dx=i===0?x-o.x:y-o.y;return (a[i]+dx/a[2]-b[i])*b[2]-dx})
+const err=pin(pan,enlarged);assert.ok(enlarged[2]>pan[2]);for(let p of err)near(p,0,1)
+report('Pinch ratio, point error', [enlarged[2]/pan[2],err])
+await pause(480);await p.mouse.wheel(0,-100);await settle();let zoom=await read()
+report('Discrete wheel ratio and anchor error',[zoom[2]/enlarged[2],pin(enlarged,zoom)])
+assert.ok(zoom[2]>enlarged[2]);for(let p of pin(enlarged,zoom))near(p,0,1)
+const ins=p.locator('aside');await ins.hover();let start=await ins.evaluate(e=>e.scrollTop);await p.mouse.wheel(0,320);await settle()
+report('Inspector scroll and unchanged camera',[start,await ins.evaluate(e=>e.scrollTop),await read()])
+assert.deepEqual(await read(),zoom)
+report('unexpected network or page errors',problems);assert.deepEqual(problems,[])
+
+}finally {await browser.close()}

@@ -1,0 +1,2513 @@
+{
+  "studies": [
+    {
+      "id": "A01",
+      "name": "Builder induction and private G7 intake",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Could the prototype enter managed work or submit a confirmed test request?",
+      "lineage": "T-001 inherited the original prototype request and the earlier QA findings. Induction and the browser adapter used separate private targets.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:188",
+        ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:35",
+        ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:39"
+      ],
+      "limits": "Historical test targets only. No current submission, build, owner answer or delivery follows.",
+      "features": [
+        {
+          "name": "Select the installed manager",
+          "status": "partial",
+          "proof": "The first worker chose the wrong manager. An isolated role workaround passed eight induction checks but the managed run stopped at 897310127.",
+          "refs": [
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:35"
+          ],
+          "models": [
+            "M12",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Cancel before submission",
+          "status": "observed",
+          "proof": "Cancellation left the disposable browser backlog empty.",
+          "refs": [
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:39"
+          ],
+          "models": [
+            "M11",
+            "M03"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Confirm one baseline and recover receipt",
+          "status": "observed",
+          "proof": "Confirmation created ticket 261220-165328-e54a-implement-the-g7-gas. Restart recovered its receipt. The separate user target was empty on inspection.",
+          "refs": [
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:39"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P07",
+            "P16"
+          ]
+        },
+        {
+          "name": "Use an equivalent fresh installation",
+          "status": "refuted",
+          "proof": "The reviewed bridge depended on the original installation or identical bytes. A clean installation failed.",
+          "refs": [
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:51",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:204"
+          ],
+          "models": [
+            "M12",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Diagnose failed dispatch",
+          "status": "partial",
+          "proof": "A generic response could mean refusal before dispatch or uncertain delivery. The board needed independent inspection before retry.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:205",
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:39"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Keep ordinary preview disconnected",
+          "status": "observed",
+          "proof": "The migration preserved page bytes and the ordinary build had no ticket endpoint. The private checks used disposable workspaces.",
+          "refs": [
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:57",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:220"
+          ],
+          "models": [
+            "M11",
+            "M12"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "G7 payable and interrupted decisions",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Which evidence, capacity and reviewer choices change the simulated payable or stop review?",
+      "lineage": "The early gas case underlies Explorer and canvas. The named suite results below come from the later models-335 regression run.",
+      "evidence": [
+        ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:28",
+        "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:233",
+        "build_tenants/main/tests/trade.test.ts:12"
+      ],
+      "limits": "The capacity numbers are scenario outputs. Neither a real payment nor a measured service or human approval was established.",
+      "features": [
+        {
+          "name": "Select a fixing by cutoff",
+          "status": "observed",
+          "proof": "One confirmed 1,250 MMBtu delivery yielded $4,250 at 16:00 and $4,500 at 16:10. The calendar result stayed fixed.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:233",
+            "build_tenants/main/tests/trade.test.ts:14"
+          ],
+          "models": [
+            "M13",
+            "M06",
+            "M03"
+          ],
+          "patterns": [
+            "P09",
+            "P02"
+          ]
+        },
+        {
+          "name": "Keep the independent due date",
+          "status": "observed",
+          "proof": "Missing price, wrong units and a cycle blocked pricing while preserving the date.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:234",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:236",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:238"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P02"
+          ]
+        },
+        {
+          "name": "Withhold a calendar decision",
+          "status": "observed",
+          "proof": "Unknown Monday preserved the amount and blocked review. Calendar B changed the date branch before the join.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:239",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:76"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P04",
+            "P19"
+          ]
+        },
+        {
+          "name": "Constrain compute",
+          "status": "observed",
+          "proof": "Four workers took a simulated 850 ms and 12 MiB. Degradation, insufficient memory and losing the only worker exposed distinct limits.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:240",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:242",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:243",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:244",
+            "build_tenants/main/tests/trade.test.ts:54"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Substitute a reviewer",
+          "status": "observed",
+          "proof": "Manual and service preparation kept the case. Absence led to waiting, a substitute could approve and unverified authority stayed unknown.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:245",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:246",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:247",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:248",
+            "build_tenants/main/tests/trade.test.ts:69"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Enforce independence and detect circular wait",
+          "status": "observed",
+          "proof": "The same preparer could not approve. Explicit refusal and a lock blocking review produced different stops.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:249",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:250",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:251",
+            "build_tenants/main/tests/trade.test.ts:71"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P06"
+          ]
+        },
+        {
+          "name": "Reconcile a lost response",
+          "status": "observed",
+          "proof": "Observation extended the trace once across restart. Denied access retained the conflict.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:254",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:218",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:219"
+          ],
+          "models": [
+            "M05",
+            "M04"
+          ],
+          "patterns": [
+            "P07",
+            "P08"
+          ]
+        },
+        {
+          "name": "Inspect and migrate a copy",
+          "status": "observed",
+          "proof": "Inspecting B kept A. Calendar migration ran on a copy and restored the original. Malformed pins could not migrate.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:215",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:216",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:301"
+          ],
+          "models": [
+            "M01",
+            "M04"
+          ],
+          "patterns": [
+            "P01",
+            "P16"
+          ]
+        },
+        {
+          "name": "Recover interrupted runs",
+          "status": "observed",
+          "proof": "Cold restart reopened the same trace without writing. Altered traces and invalid recovery links were rejected.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:217",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:229"
+          ],
+          "models": [
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Salvage the G7 library",
+          "status": "partial",
+          "proof": "The repair restored writing after an unverifiable run and preserved originals on lost reply. A malformed draft could still hide sound drafts.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:203",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:202",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:205"
+          ],
+          "models": [
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Protect a stale draft",
+          "status": "observed",
+          "proof": "Restart retained the saved draft. Uncertain effects blocked dependent work until readback. A stale edit forked without overwriting the concurrent draft.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:209",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:211",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:212"
+          ],
+          "models": [
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "Cards, stack and Explorer",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Could different readings of G7 retain the current working context?",
+      "lineage": "The A card and B stack trials explored inspection. The main tenant retained stack navigation and a separate Explorer. Detailed checks cite the later models-335 suite.",
+      "evidence": [
+        ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:28",
+        "build_tenants/main/design/COVERAGE.md:123",
+        "build_tenants/main/design/COVERAGE.md:128"
+      ],
+      "limits": "These are alternate readings for one workspace. Independent simultaneous observers and personal HUD histories were outside these trials.",
+      "features": [
+        {
+          "name": "Inspect a model card",
+          "status": "observed",
+          "proof": "Both previews presented the same example. The later eight 2D cards exposed procedure and evidence and returned to the same run.",
+          "refs": [
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:28",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:523"
+          ],
+          "models": [
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "name": "Unwind stack layers",
+          "status": "observed",
+          "proof": "Keyboard navigation kept selection, angle, cutoff and origin. Escape unwound one view and invalid navigation was refused.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:521",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:522"
+          ],
+          "models": [
+            "M08",
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Choose a palette",
+          "status": "observed",
+          "proof": "Keyboard choice survived restart and left G7 intact. Denied storage retained a session choice. Dark 3D contrast remained inconclusive.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:531",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:532",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:533",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:529"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P16",
+            "P13"
+          ]
+        },
+        {
+          "name": "Find and reverse a relation",
+          "status": "observed",
+          "proof": "Name and evidence keys resolved a canonical entity in either direction. The guide follows Buyer B to Delivery G7.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:74",
+            "README.md:80"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P01"
+          ]
+        },
+        {
+          "name": "Carry pins across views",
+          "status": "observed",
+          "proof": "History kept visits separately from entities. Pinned context and assumptions survived changes. Leaving Explorer restored the query and scenario without approval.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:75",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:77"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P03"
+          ]
+        },
+        {
+          "name": "Reject hindsight",
+          "status": "observed",
+          "proof": "The current fixing alone could not reconstruct the earlier decision. The pinned evidence remained reachable.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:310"
+          ],
+          "models": [
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Save and reset a comparison",
+          "status": "observed",
+          "proof": "A named fork survived restart alongside its source. Reset returned B to its checkpoint and an interruption kept the comparison.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:69",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:71",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:73"
+          ],
+          "models": [
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P10",
+            "P16"
+          ]
+        },
+        {
+          "name": "Limit branch authority",
+          "status": "observed",
+          "proof": "Even a matching fork could not qualify for intake. Invalid provenance was refused and damaged ancestry quarantined descendants.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:70",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:72",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:79"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "G7 authoring canvas",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Can an author combine selected outputs without changing the sources?",
+      "lineage": "The 20 December canvas followed the inspection trials. The owner selected it as a foundation. Detailed replay evidence comes from the later models-335 suite.",
+      "evidence": [
+        ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:26",
+        "build_tenants/main/design/COVERAGE.md:128",
+        "README.md:84"
+      ],
+      "limits": "The only demonstrated combination here was the G7 price and settlement date. Drafts lasted one tab session.",
+      "features": [
+        {
+          "name": "Select a dependency closure",
+          "status": "observed",
+          "proof": "Explorer supplied the pinned context separately from the working plan. A selected result ran only its dependencies with one shared confirmation.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:10",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:11",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:312"
+          ],
+          "models": [
+            "M03",
+            "M02"
+          ],
+          "patterns": [
+            "P02",
+            "P04"
+          ]
+        },
+        {
+          "name": "Require the missing cards",
+          "status": "observed",
+          "proof": "Playback and composition stopped until the author repaired context. Invalid messages and background commands could not escape the canvas.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:12",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:15"
+          ],
+          "models": [
+            "M03",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P02"
+          ]
+        },
+        {
+          "name": "Move without recalculating",
+          "status": "observed",
+          "proof": "Dragging, panning and zooming preserved payable and selection. Reopening recovered camera and layout across the tested journey.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:313",
+            ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:26"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reveal a simulation step",
+          "status": "observed",
+          "proof": "Dates and results appeared when reached. Waiting supplied no recorded decision time.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:13",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:314"
+          ],
+          "models": [
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P08",
+            "P09"
+          ]
+        },
+        {
+          "name": "Expire playback callbacks",
+          "status": "observed",
+          "proof": "Tick, pause, edit, reset and exit expired earlier tokens. Changed assumptions cancelled stale observations.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:14",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:314"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P07"
+          ]
+        },
+        {
+          "name": "Combine two named drafts",
+          "status": "observed",
+          "proof": "Reopening made a copy. Compatible price and date drafts yielded one editable payable and preserved both sources.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:16",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:17",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:315"
+          ],
+          "models": [
+            "M10",
+            "M03"
+          ],
+          "patterns": [
+            "P14",
+            "P02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "World editor and pinned applications",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Can one editor author different measures and keep an earlier calculation reproducible?",
+      "lineage": "World Builder separated model authoring from App Builder. The December QA findings refer to named earlier builds. The models-335 suite supplies later functional witnesses.",
+      "evidence": [
+        ".ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md:19",
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:195",
+        "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:311"
+      ],
+      "limits": "No general category authoring or induction result. A readable draft can coexist with blocked writes.",
+      "features": [
+        {
+          "name": "Start a blank world",
+          "status": "observed",
+          "proof": "Keyboard entry supported typed inputs, separate relationships and bounded playback. Replacement prompted a warning.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:565",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:550"
+          ],
+          "models": [
+            "M02",
+            "M09"
+          ],
+          "patterns": [
+            "P05",
+            "P08"
+          ]
+        },
+        {
+          "name": "Distinguish layout from meaning",
+          "status": "observed",
+          "proof": "Search and layer changes retained identity. Moving a card affected layout alone in comparison, reopening and the pinned draft.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:566",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:563"
+          ],
+          "models": [
+            "M02",
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P13"
+          ]
+        },
+        {
+          "name": "Switch measure models",
+          "status": "observed",
+          "proof": "Settlement, electrical energy and manufacturing used shared descriptors, compared revisions and replayed their original pins.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:86",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:87",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:88",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:89"
+          ],
+          "models": [
+            "M03",
+            "M13"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Extend the measure vocabulary",
+          "status": "observed",
+          "proof": "A custom measure supported explicit compatible operations. A separate model added units, formatting and a rule without changing the graph engine.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:92",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:95"
+          ],
+          "models": [
+            "M02",
+            "M13"
+          ],
+          "patterns": [
+            "P02",
+            "P17"
+          ]
+        },
+        {
+          "name": "Check quantity compatibility",
+          "status": "observed",
+          "proof": "Same names did not make incompatible quantities comparable. Missing interval evidence preserved power and remained distinct from zero.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:90",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:91",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:562"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Save incomplete revisions",
+          "status": "observed",
+          "proof": "Incomplete work survived restart. A stale append was refused and truncated readback left the original readable with an uncertain outcome.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:264",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:266",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:271"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Pin selected outputs",
+          "status": "observed",
+          "proof": "A local draft could take amount and due date or a subset. Later source edits left its original dependencies and outputs intact.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:555",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:556",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:265"
+          ],
+          "models": [
+            "M03",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P16"
+          ]
+        },
+        {
+          "name": "Read legacy records safely",
+          "status": "observed",
+          "proof": "Older untagged records opened without rewriting. Changed outcome, storage address or source invalidated draft replay.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:94",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:268",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:272"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P16"
+          ]
+        },
+        {
+          "name": "Isolate a damaged record",
+          "status": "partial",
+          "proof": "Verified records remained usable for reads and reruns. On kit 050afcb49c80 a bad record still disabled Save and Compose even for fresh manufacturing work.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:209",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:215",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:561"
+          ],
+          "models": [
+            "M01",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P16"
+          ]
+        },
+        {
+          "name": "Detect removed rules",
+          "status": "partial",
+          "proof": "Checks caught stale numbers, changed sources and truncated reads. Missing input binding and leaving unsaved work through an address change still escaped detection.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:210"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Repeat keyboard zoom reset",
+          "status": "partial",
+          "proof": "The width assertion failed after four zooms and reset. Five isolated repeats and a full browser repeat passed unchanged. Cause remained unknown.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:219",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:221"
+          ],
+          "models": [
+            "M08",
+            "M05"
+          ],
+          "patterns": [
+            "P12",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "Projects and the STDO investigation",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Can a modeller trace authority across models and resume at the evidence?",
+      "lineage": "Projects added an investigation without an application. The 2528ef4d checkpoint preceded the ca07ef92 first round accepted on 22 December.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:46",
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:64",
+        "scripts/t001-transfer/README.md:37"
+      ],
+      "limits": "Acceptance covered this round only. Concurrent saves were non-atomic. Human understanding and discovery remained open.",
+      "features": [
+        {
+          "name": "Create an empty project",
+          "status": "observed",
+          "proof": "The keyboard journey saved and reopened the empty project, selected both STDO models and saved again.",
+          "refs": [
+            "scripts/t001-transfer/README.md:39",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:92"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P16",
+            "P02"
+          ]
+        },
+        {
+          "name": "Search while keeping context",
+          "status": "observed",
+          "proof": "Overview and List led to Authority to start. Search returned there while Work intake stayed kept.",
+          "refs": [
+            "scripts/t001-transfer/README.md:40",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:92"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Follow a decision to evidence",
+          "status": "observed",
+          "proof": "The journey crossed into Builder and saved at Evidence. The scoring key contrasts limits one and two with a held ticket. The actual limit remains unknown.",
+          "refs": [
+            "scripts/t001-transfer/README.md:41",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:92",
+            "build_tenants/main/tests/README.md:154"
+          ],
+          "models": [
+            "M07",
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Recover a full visit after restart",
+          "status": "observed",
+          "proof": "After a 48 px pan and 125% zoom, a fresh process restored identities, query, layer, camera, focus and remaining trail through nine Back steps.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:92",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:64"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Replay host effects",
+          "status": "observed",
+          "proof": "65 messages yielded 38 ordered commands and nine Back states. Only three explicit saves wrote. Navigation and reopen started no work.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:162"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P07"
+          ]
+        },
+        {
+          "name": "Resolve lost save receipts",
+          "status": "observed",
+          "proof": "Readback avoided a duplicate write. Refusal preserved the previous record. Later regression tied delayed receipts to their own commands.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:92",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:127"
+          ],
+          "models": [
+            "M01",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Measure keyboard effort",
+          "status": "observed",
+          "proof": "Nine matching focus returns took 78 forward Tab presses or 149 reverse presses at both widths. No post-restart writes occurred.",
+          "refs": [
+            "scripts/t001-transfer/README.md:46",
+            "scripts/t001-transfer/README.md:47",
+            "scripts/t001-transfer/README.md:49"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P11"
+          ]
+        },
+        {
+          "name": "Create during a delayed import",
+          "status": "refuted",
+          "proof": "Holding the file read open exposed discarded models and stolen name focus despite five unchanged isolated passes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:122",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:124"
+          ],
+          "models": [
+            "M01",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Wait for file completion",
+          "status": "observed",
+          "proof": "The later suite confirmed creation and resumption waited for the receipt. Closing Files prevented late data entering another project.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:124",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:129",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:132"
+          ],
+          "models": [
+            "M01",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P07"
+          ]
+        },
+        {
+          "name": "Unaided shelf trial",
+          "status": "proposal",
+          "proof": "Allow three minutes to create, reopen and identify both revisions. No unaided outcome was recorded.",
+          "refs": [
+            "build_tenants/main/tests/README.md:144",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:178"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P11",
+            "P16"
+          ]
+        },
+        {
+          "name": "Unaided discovery trial",
+          "status": "proposal",
+          "proof": "Allow three minutes for overview, search, keeping context and explaining who chooses the request.",
+          "refs": [
+            "build_tenants/main/tests/README.md:145",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:178"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Unaided explanation trial",
+          "status": "proposal",
+          "proof": "Allow five minutes to explain the possible wait, distinguish recorded checks from live authority and retrace after restart.",
+          "refs": [
+            "build_tenants/main/tests/README.md:146",
+            "build_tenants/main/tests/README.md:154",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:170"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "Transfer and missing-source recovery",
+      "tickets": [
+        "T-001"
+      ],
+      "question": "Could unfamiliar models expose false agreement or a lost return target?",
+      "lineage": "Reviewers supplied new graph shapes after freezes. Reading room exercised import recovery. Observatory, Bell festival and weaving varied labels, order, links and missing roles.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:97",
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:115",
+        ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:69"
+      ],
+      "limits": "Scripted advisory results from related reviewers leave dense graphs and unaided use open.",
+      "features": [
+        {
+          "name": "Read equal role labels",
+          "status": "refuted",
+          "proof": "Swapping suppliers changed targets while both visible and accessible descriptions stayed identical on the first checkpoint.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:99"
+          ],
+          "models": [
+            "M02",
+            "M09"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Recover Reading room evidence focus",
+          "status": "refuted",
+          "proof": "Importing A restored Empty chairs but moved focus to BODY. The next save recorded location instead of evidence.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:103"
+          ],
+          "models": [
+            "M07",
+            "M01"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Explain an occupied revision",
+          "status": "observed",
+          "proof": "The first refusal suggested retrying a blocked import. The repaired case recovered in a clean profile and distinguished conflict from absence.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:101",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:115",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:480"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P19",
+            "P14"
+          ]
+        },
+        {
+          "name": "Restore roles and readable branches",
+          "status": "observed",
+          "proof": "Role IDs and evidence focus returned. An intermediate 14.3 px overlap disappeared in four final vertical cases. Observatory passed 256 checks.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:115",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:118",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:68"
+          ],
+          "models": [
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "name": "Withhold only Line fit",
+          "status": "observed",
+          "proof": "Missing anchor blocked Line fit and left Frame tally readable. L4 could not replace L3. Restoring L3 recovered evidence, focus and result.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:174",
+            "scripts/t001-transfer/observatory/observations.json:15"
+          ],
+          "models": [
+            "M05",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Redirect festival margins",
+          "status": "observed",
+          "proof": "Two equal titles shared one slot. Original, reordered, redirected and deleted-role variants passed twice with eight Back visits each.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:116",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:69"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Follow a weaving allowance",
+          "status": "observed",
+          "proof": "Reordering kept iris and card-x. Redirecting reached rose and card-y despite identical Selvage allowance labels. Missing mappings spared independent evidence.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:166",
+            "scripts/t001-transfer/fresh/observations.json:226",
+            ".ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md:69"
+          ],
+          "models": [
+            "M02",
+            "M05"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "Question-led starters",
+      "tickets": [
+        "T-002"
+      ],
+      "question": "Can a fresh investigation reuse only the sources belonging to its copy?",
+      "lineage": "Four cards added entry to the existing Projects shelf. Later catalogue checks in models-335 distinguish new publications from original copies.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:31",
+        ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:53",
+        "examples/starters.json:19"
+      ],
+      "limits": "An exported project alone can lack sources. The user still needs the exact model files.",
+      "features": [
+        {
+          "name": "Open four investigations",
+          "status": "observed",
+          "proof": "Keyboard checks covered fresh copies, restoration and export for STDO investigation, Project recovery, Multiverse roadmap and Parallel work.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:53",
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:31",
+            "examples/starters.json:20",
+            "examples/starters.json:73"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P01",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reject accidental source adoption",
+          "status": "observed",
+          "proof": "An older imported project still reported missing sources. Later checks refused conflicting or duplicate revisions and did not activate sources by name alone.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:55",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:174",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:176"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate shelf and save controls",
+          "status": "observed",
+          "proof": "The narrow header initially overlapped. After adjustment Projects and Save remained separate at 320 px.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:53"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Reopen the previous publication",
+          "status": "observed",
+          "proof": "Recorded checks reopened with Work intake and both revision 1 references. Seven keyboard Back stops restored focus and List without writing.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:59"
+          ],
+          "models": [
+            "M07",
+            "M01"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "Trail jumps",
+      "tickets": [
+        "T-003"
+      ],
+      "question": "Can a user jump to an earlier occurrence and continue Back?",
+      "lineage": "Trail replaced repeated single returns for this task and used the existing visit history.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-003-return-to-a-visit.md:53",
+        ".ai-workspace/tickets/backlog/T-003-return-to-a-visit.md:55"
+      ],
+      "limits": "Emulated sizes and automated scans cannot establish physical device or assistive technology usability.",
+      "features": [
+        {
+          "name": "Select an occurrence",
+          "status": "observed",
+          "proof": "Four distances restored the expected remainder. The later repeated-visit test restored the latest search while retaining the older occurrence.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-003-return-to-a-visit.md:55",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:455"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P06"
+          ]
+        },
+        {
+          "name": "Recover map, list and search",
+          "status": "observed",
+          "proof": "Return recovered 125% zoom at offset (48, −48). Back reached a list scrolled 72 px. Another return recovered search.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-003-return-to-a-visit.md:56"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P12"
+          ]
+        },
+        {
+          "name": "Preserve a blocked visit",
+          "status": "observed",
+          "proof": "A conflicting revision showed an unavailable location without writes. The later test displayed the pin without disclosing replacement content.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-003-return-to-a-visit.md:55",
+            ".ai-workspace/tickets/backlog/T-003-return-to-a-visit.md:56",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:456"
+          ],
+          "models": [
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Feedback in context",
+      "tickets": [
+        "T-004",
+        "T-002",
+        "T-003"
+      ],
+      "question": "Can a note stay attached to the original item while the author moves?",
+      "lineage": "Feedback shared build 2d228122d1b2 with starters and Trail. The joint check crossed module boundaries.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-004-capture-feedback-in-projects.md:49",
+        ".ai-workspace/tickets/backlog/T-004-capture-feedback-in-projects.md:51",
+        ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:55"
+      ],
+      "limits": "Clipboard doubles leave real device copying open. The draft was local and supplied no submission authority.",
+      "features": [
+        {
+          "name": "Capture build and destination",
+          "status": "observed",
+          "proof": "The preview identified the build and exact item. Missing evidence stayed attached after two returns and another starter until Clear draft selected the new context.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-004-capture-feedback-in-projects.md:49",
+            ".ai-workspace/tickets/backlog/T-004-capture-feedback-in-projects.md:51"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P14",
+            "P01"
+          ]
+        },
+        {
+          "name": "Contain shortcuts",
+          "status": "observed",
+          "proof": "Ctrl+S and Ctrl+K stayed inside the note. Escape restored the trigger.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-004-capture-feedback-in-projects.md:49"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Copy deliberately",
+          "status": "observed",
+          "proof": "Doubles exercised success, denial and absence. Later replay required an explicit copy and ignored a stale response.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-004-capture-feedback-in-projects.md:49",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:125",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:126"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep feedback across a trail jump",
+          "status": "observed",
+          "proof": "The joint check retained the original target. An Authority to start draft survived Parallel work and returns through Evidence and Constraints without storage changes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:55",
+            ".ai-workspace/tickets/backlog/T-002-open-a-starter-project.md:59"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Replay a recorded trail",
+      "tickets": [
+        "T-005"
+      ],
+      "question": "Can Play reconstruct visits and enumerate alternatives without redoing work?",
+      "lineage": "Trail jumped within a working project. Play read its recorded visits separately on integrated build 1492a2c3fbca. Detailed reducer checks also survive in models-335.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:54",
+        ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:62",
+        "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:151"
+      ],
+      "limits": "These are visit prefixes. They do not establish replay of machine effects, personal histories across users or independent running instances.",
+      "features": [
+        {
+          "name": "Reconstruct a visit prefix",
+          "status": "observed",
+          "proof": "Both overviews retained their prior focus and prefix. Repeated destinations remained separate visits.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:151",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:154"
+          ],
+          "models": [
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P08",
+            "P14"
+          ]
+        },
+        {
+          "name": "Enumerate alternate next steps",
+          "status": "observed",
+          "proof": "Across recovery, roadmap and Parallel work, 58 choices gave 33 different destinations, 22 shorter routes and three full matches. Every original returned intact.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:54"
+          ],
+          "models": [
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P06"
+          ]
+        },
+        {
+          "name": "Disambiguate links",
+          "status": "observed",
+          "proof": "Equal labels and destinations initially obscured different links. Direction, kind and role distinguished them. Original next identified only a destination.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:58",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:156"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P01"
+          ]
+        },
+        {
+          "name": "Bound overview verification",
+          "status": "observed",
+          "proof": "A 640-item overview first read sources 641 times. One check per catalogue reduced choice generation from roughly 227 to 0.8 ms locally. Replacement triggered revalidation.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:56",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:157"
+          ],
+          "models": [
+            "M05",
+            "M07"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Suppress unavailable targets",
+          "status": "observed",
+          "proof": "A conflicting source supplied neither replacement title nor action. Only verified readings carried supported content.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:155",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:150"
+          ],
+          "models": [
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "Try another route",
+      "tickets": [
+        "T-006",
+        "T-005"
+      ],
+      "question": "Can a person leave the recorded path and recover its ending?",
+      "lineage": "T-006 added the Play dialog and timer to the route engine. The comparison panel came from T-007.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-006-try-another-route.md:50",
+        ".ai-workspace/tickets/backlog/T-006-try-another-route.md:52",
+        ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:64"
+      ],
+      "limits": "The dark 320 px footer check remained inconclusive despite a 10.05 to 1 targeted reading. Branching changed visits only.",
+      "features": [
+        {
+          "name": "Fork from Project file only",
+          "status": "observed",
+          "proof": "Five visits matched. Visit six changed from Open the project to The saved place and continued to A shortcut for Back. Switching restored Missing evidence.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-006-try-another-route.md:52",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:153"
+          ],
+          "models": [
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P14"
+          ]
+        },
+        {
+          "name": "Pause and invalidate timers",
+          "status": "observed",
+          "proof": "Controlled deliveries exercised seek, hide, switching, close and reopen. Later checks confirmed single consumption. The integrated check also used the real clock.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-006-try-another-route.md:53",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:152",
+            ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:64"
+          ],
+          "models": [
+            "M04",
+            "M07"
+          ],
+          "patterns": [
+            "P06",
+            "P07"
+          ]
+        },
+        {
+          "name": "Close back to the investigation",
+          "status": "observed",
+          "proof": "Focus returned to Play and Back reached Open the project. Playback caused no storage writes or outside requests.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-006-try-another-route.md:52",
+            ".ai-workspace/tickets/backlog/T-006-try-another-route.md:53"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Read a narrow route",
+          "status": "partial",
+          "proof": "The narrow dialog offered Steps. The footer was reachable at sampled points but the automated dark contrast result stayed inconclusive.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-006-try-another-route.md:54",
+            ".ai-workspace/tickets/backlog/T-006-try-another-route.md:56"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "Compare and annotate routes",
+      "tickets": [
+        "T-007",
+        "T-005",
+        "T-006"
+      ],
+      "question": "Can comparison retain the earliest divergence after the paths meet again?",
+      "lineage": "T-007 consumed the two routes and reused Projects Feedback. The integrated Balcony fixture challenged equal titles across revisions.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-007-compare-project-routes.md:47",
+        ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:64"
+      ],
+      "limits": "These views compare navigation identities. Clipboard behaviour on real devices and nested dialog contrast still need evaluation.",
+      "features": [
+        {
+          "name": "Remember a difference after rejoining",
+          "status": "observed",
+          "proof": "Balcony retained the step four difference despite matching titles and a later rejoin. Changing revision 11 blocked comparison at step three instead of using 12.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md:64"
+          ],
+          "models": [
+            "M07",
+            "M01"
+          ],
+          "patterns": [
+            "P11",
+            "P01"
+          ]
+        },
+        {
+          "name": "Show both destinations",
+          "status": "observed",
+          "proof": "At 320 px both destinations were visible before further choices.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-007-compare-project-routes.md:47"
+          ],
+          "models": [
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Freeze the comparison in a note",
+          "status": "observed",
+          "proof": "Feedback paused playback. The step six difference survived step seven, route switching and closing Play. Escape restored focus without project writes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-007-compare-project-routes.md:47",
+            ".ai-workspace/tickets/backlog/T-007-compare-project-routes.md:49"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "Trace the build chain",
+      "tickets": [
+        "T-008"
+      ],
+      "question": "Does following a Save explanation actually write the project?",
+      "lineage": "The seven-model starter linked Method, reader, Builder and Multiverse. Its first imports preceded visit explanations and the larger overview.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:60",
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:62",
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:72"
+      ],
+      "limits": "The tested path separates explanation from execution. It establishes no authority to run Builder or verify later source changes.",
+      "features": [
+        {
+          "name": "Reverse the graph order",
+          "status": "observed",
+          "proof": "Reordering 40 items and 54 links including 19 cross-model links preserved identities, next visits and differences across 32 choices and nine visits.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:60"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P11"
+          ]
+        },
+        {
+          "name": "Trace reader selection",
+          "status": "observed",
+          "proof": "The section check covered 13 UX sections in each of eight projections. Three actual calls checked effects, transitions and replay.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:62"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P01",
+            "P03"
+          ]
+        },
+        {
+          "name": "Remove one revision",
+          "status": "observed",
+          "proof": "Replacing the Method rule, reader or Builder computation blocked only the section finding. Replacing Multiverse computation blocked only Play. Exact reimport restored each result.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:64"
+          ],
+          "models": [
+            "M05",
+            "M01"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Inspect Sources during Play",
+          "status": "observed",
+          "proof": "Keyboard opening paused the real timer beyond its tick. A new visit folded details. Neither operation wrote.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:66"
+          ],
+          "models": [
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P13"
+          ]
+        },
+        {
+          "name": "Navigate a larger overview",
+          "status": "observed",
+          "proof": "The overview separated model choices from directed links. Back restored the originating control from all 108 endpoints in Chromium and WebKit.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:72",
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:74"
+          ],
+          "models": [
+            "M07",
+            "M09"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Separate Save explanation from command",
+          "status": "observed",
+          "proof": "Visiting Save wrote nothing. Explicit Save after closing Play wrote once. Separate data checks refused stale writes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:62",
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:72"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Compare storage independent of key order",
+          "status": "observed",
+          "proof": "One of 14 repeats reordered keys without changing values. Sorted raw pairs and write observation passed eight repeats followed by a clean integrated run.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:76",
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:78"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "Upgrade pinned publications",
+      "tickets": [
+        "T-008",
+        "T-002"
+      ],
+      "question": "Can new starters use a later Method while older projects keep their evidence?",
+      "lineage": "The binding checkpoint used 3.3.3. The 3.3.5 refresh covered STDO investigation, the chain, interaction calculus and sidecar sources. The current construction basis is separate.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:92",
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:104",
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:106",
+        ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:112"
+      ],
+      "limits": "B-010 remains open. A historical publication cannot establish the current linked-pane requirements.",
+      "features": [
+        {
+          "name": "Check installation and project bindings",
+          "status": "observed",
+          "proof": "W52B listed nine functions on a named branch. Detached HEAD failed. Older settings and definition failed separately and restoration passed without dispatch.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:92"
+          ],
+          "models": [
+            "M12",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Distinguish component checks from project verification",
+          "status": "partial",
+          "proof": "The earlier 14-file snapshot reproduced. At 9deb75b61 the example and bindings passed but changed project inputs withheld verification.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:94"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Verify the refreshed inputs",
+          "status": "observed",
+          "proof": "Sixteen digests matched 73f969125. The reader resolved 22 headings and the frame check resolved 26 routes. Older models and a damaged archive were refused.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:104"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P17",
+            "P01"
+          ]
+        },
+        {
+          "name": "Retain publication identity",
+          "status": "observed",
+          "proof": "New chain, STDO and sidecar copies opened revision 2. Old copies reopened and exported their original models and project.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:106",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:178",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:179",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:180",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:450"
+          ],
+          "models": [
+            "M01",
+            "M07"
+          ],
+          "patterns": [
+            "P16",
+            "P01"
+          ]
+        },
+        {
+          "name": "Check the revised admission reference",
+          "status": "observed",
+          "proof": "Browser and panel exposed the selected source. A client followed once and lost access on withdrawal. The related comparison reproduced 245 transitions across 25 trials.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:106",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:543",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:544"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Apply the snapshot to changed UX",
+          "status": "refuted",
+          "proof": "The December 28 comparison found one changed file among 22. The linked-pane paragraph broke the whole-project match even though retained example checks passed.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/B-010-reconcile-build-chain-ux-evidence.md:24",
+            ".ai-workspace/tickets/backlog/B-010-reconcile-build-chain-ux-evidence.md:26",
+            ".ai-workspace/tickets/backlog/T-008-trace-the-build-chain.md:112"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "Two constructions through one interface",
+      "tickets": [
+        "T-009"
+      ],
+      "question": "Can the same navigation and source checks handle a different domain?",
+      "lineage": "The build chain and Oil and power used the same Projects controls. Shipment 42 supplied a separate record and a museum archive tested unfamiliar data.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:58",
+        ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:66",
+        ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:76"
+      ],
+      "limits": "Shared controls and fixtures do not prove arbitrary domain transfer. Human trials and independent G7 portability remained open.",
+      "features": [
+        {
+          "name": "Reverse three example pairs",
+          "status": "observed",
+          "proof": "Each browser passed 40 visits, 50 source checks and 37 Back returns after reversing model, item and link order. Only imports wrote.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:58"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Check each missing source",
+          "status": "observed",
+          "proof": "A separate traversal agreed on 446 outcomes. Withheld and supported counts were 6 and 8 for chain, 35 and 61 for design and 100 and 236 for shipment.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:58",
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:62",
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:63",
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:64"
+          ],
+          "models": [
+            "M05",
+            "M02"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        },
+        {
+          "name": "Require an explicit mapping",
+          "status": "observed",
+          "proof": "Later checks in all three cases refused to infer a missing mapping from an identical input label.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:160",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:161",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:162"
+          ],
+          "models": [
+            "M03",
+            "M02"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Transfer to a museum archive",
+          "status": "observed",
+          "proof": "Fresh names, identifiers and revisions supported missing-input recovery, branching, saving, reopening and Back on desktop and phone.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:66",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:438"
+          ],
+          "models": [
+            "M13",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P16"
+          ]
+        },
+        {
+          "name": "Pair optional examples",
+          "status": "observed",
+          "proof": "An unrelated pair worked without a calculation. A self-link, unsafe folder or absent record could not prevent reading the design.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:66",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:177"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Detect a changed scenario",
+          "status": "observed",
+          "proof": "Changing the registered index from 78 to 79 withheld Scenario on the old copy. A new copy could open it. Restoring the files restored the binding without changing saved bytes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:68"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "Shipment 42 investigation",
+      "tickets": [
+        "T-010",
+        "T-009",
+        "T-011"
+      ],
+      "question": "What could each observer know about delivery, energy, stock and the proposed ledger?",
+      "lineage": "The worked shipment retained its trail when the design acquired a separate identity. These detailed results cite the later models-335 suite and the fictional source record.",
+      "evidence": [
+        "examples/oil-power/SOURCES.md:5",
+        ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:27",
+        "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:142"
+      ],
+      "limits": "Twenty visits inspect a supplied record. No live clearance, posting, private observer workspaces or counterfactual reviewer decision was established.",
+      "features": [
+        {
+          "name": "Distinguish observer knowledge",
+          "status": "observed",
+          "proof": "The operator saw completion at 17:55. Recording reached the reviewer at 18:07 after the 18:00 cutoff. Acceptance at 18:15 answered a different question.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:143",
+            "examples/oil-power/SOURCES.md:11"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P11"
+          ]
+        },
+        {
+          "name": "Try another reporting rule",
+          "status": "observed",
+          "proof": "Alternative rule and power routes preserved the original. A hypothetical 17:57 entry allows three minutes but cannot establish the reviewer’s decision.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:148",
+            "examples/oil-power/SOURCES.md:18"
+          ],
+          "models": [
+            "M13",
+            "M06"
+          ],
+          "patterns": [
+            "P10",
+            "P09"
+          ]
+        },
+        {
+          "name": "Trace the same pump",
+          "status": "observed",
+          "proof": "Both investigations identified P3. Three hours at 5 or 4 kW reproduced 15 or 12 kWh. Throughput remained unknown.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:142",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:144",
+            "examples/oil-power/SOURCES.md:12"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P04"
+          ]
+        },
+        {
+          "name": "Reconcile custody",
+          "status": "observed",
+          "proof": "Reservation moved no stock. Removing 30 bbl of water from 1,050 left 1,020. Loading 1,000 left 20 in the tank.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:145",
+            "examples/oil-power/SOURCES.md:13"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P08",
+            "P04"
+          ]
+        },
+        {
+          "name": "Keep regulatory clearance open",
+          "status": "observed",
+          "proof": "A twelve-minute delay exceeded the five-minute rule. The filing receipt supplied no clearance.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:147",
+            "examples/oil-power/SOURCES.md:13"
+          ],
+          "models": [
+            "M11",
+            "M13"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Freeze the 14:00 forecast",
+          "status": "observed",
+          "proof": "Changing later observations did not change the planned $15,597 contribution. Later fixing data could not fill a forecast gap.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:137",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:140",
+            "examples/oil-power/SOURCES.md:14"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P04"
+          ]
+        },
+        {
+          "name": "Reconcile contribution",
+          "status": "observed",
+          "proof": "Separate sale and swap left residual exposure. The $800 gain after hedging and $500 service credit moved contribution to $15,897.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:136",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:138",
+            "examples/oil-power/SOURCES.md:15"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        },
+        {
+          "name": "Balance a proposed batch",
+          "status": "observed",
+          "proof": "Only C42 offset the invoice. Six pairs balanced at $144,103 per side with a stable identity and account map. Approval and posting remained open.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:139",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:141",
+            "examples/oil-power/SOURCES.md:16"
+          ],
+          "models": [
+            "M13",
+            "M11"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "Editable oil P&L",
+      "tickets": [
+        "T-010"
+      ],
+      "question": "Can an author change an oil assumption and still rerun the saved original?",
+      "lineage": "World Builder executed the case using peer operations and the existing measure editor. This is separate from following Shipment 42 links.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:73",
+        ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:75",
+        ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:77"
+      ],
+      "limits": "Fictional arithmetic and local simulation only. Two later changes moved cards. Dense diagrams needed zoom or inspector support.",
+      "features": [
+        {
+          "name": "Remove hidden scenario defaults",
+          "status": "observed",
+          "proof": "Initial probes exposed an implicit cap and missing accepted quantity. Revised operations took the cap from the case and new entities had blank terms.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:73",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:255",
+            "build_tenants/main/tests/world-oil.test.ts:28"
+          ],
+          "models": [
+            "M03",
+            "M13"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Share Index X",
+          "status": "observed",
+          "proof": "One index fed D42 and H42. The $80,000 sale and separate negative $1,600 swap left $79,500 receivable after credit and 200 bbl exposed.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:257",
+            "build_tenants/main/tests/world-oil.test.ts:60",
+            "build_tenants/main/tests/world-oil.test.ts:65",
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:56"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P04"
+          ]
+        },
+        {
+          "name": "Separate accepted from shipped volume",
+          "status": "observed",
+          "proof": "Accepting 900 bbl gave a $72,000 invoice while cost stayed $60,000 and exposure stayed 200 bbl. Excess acceptance blocked contribution.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:256",
+            "build_tenants/main/tests/world-oil.test.ts:41",
+            "build_tenants/main/tests/world-oil.test.ts:46",
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:59"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P04",
+            "P19"
+          ]
+        },
+        {
+          "name": "Change the cover limit",
+          "status": "observed",
+          "proof": "At 900 firm barrels the 720 bbl limit flagged 80 excess against the 800 bbl hedge independently of earnings.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:259",
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:60",
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:75",
+            "build_tenants/main/tests/world-oil.test.ts:91"
+          ],
+          "models": [
+            "M13",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Recalculate pump cost",
+          "status": "observed",
+          "proof": "At 4 kW the contribution rose from $15,897 to $15,897.60 on both widths. Checks covered rounding once at the half-cent boundary.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:77",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:260",
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:58"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        },
+        {
+          "name": "Check independent arithmetic",
+          "status": "observed",
+          "proof": "Signed integer cents agreed across 225 combinations. Five unknown-input probes complemented invalid units, negative contribution and excessive acceptance.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:76",
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:75"
+          ],
+          "models": [
+            "M05",
+            "M13"
+          ],
+          "patterns": [
+            "P11",
+            "P04"
+          ]
+        },
+        {
+          "name": "Rerun a pinned result",
+          "status": "observed",
+          "proof": "The host pinned the baseline, changed X to 79, compared revisions, reloaded and reran the original pin. Unsaved runs left storage empty.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:77"
+          ],
+          "models": [
+            "M01",
+            "M03"
+          ],
+          "patterns": [
+            "P16",
+            "P10"
+          ]
+        },
+        {
+          "name": "Isolate an optional sample",
+          "status": "observed",
+          "proof": "Removing shipment initially broke compilation. A declared file list restored startup. Missing, malformed, mismatched, duplicate and shadowing records left three earlier samples available.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-010-oil-from-production-to-ledger.md:78"
+          ],
+          "models": [
+            "M12",
+            "M01"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "Construction, record and temporary trial",
+      "tickets": [
+        "T-011",
+        "T-009",
+        "T-010"
+      ],
+      "question": "Can a design bind a case and vary inputs without absorbing transaction history?",
+      "lineage": "Oil and power became the eight-model construction. Shipment 42 retained the earlier record. Try inputs evaluated a temporary calculation alongside both.",
+      "evidence": [
+        ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:27",
+        ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:47",
+        ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:76"
+      ],
+      "limits": "One local design and supplied scenarios establish neither a complete executable application nor shared multi-user state. Dark contrast remained inconclusive.",
+      "features": [
+        {
+          "name": "Inspect transaction-free construction",
+          "status": "observed",
+          "proof": "Eight revisions, 21 items and 36 links described peers and contracts. Play could follow exposure from sale terms without embedding a shipment.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:47",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:133",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:134"
+          ],
+          "models": [
+            "M03",
+            "M02"
+          ],
+          "patterns": [
+            "P02",
+            "P01"
+          ]
+        },
+        {
+          "name": "Refuse a guessed binding",
+          "status": "observed",
+          "proof": "A matching name or partial design could not grant a scenario. Missing valuation rules withheld dependent explanations and left custody readable.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:135",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:175"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P02"
+          ]
+        },
+        {
+          "name": "Keep investigation histories separate",
+          "status": "observed",
+          "proof": "The simulation record stayed outside construction search, saved pins, history and export at both tested widths. Only explicit Save wrote.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-009-two-domains-one-interface.md:76",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:448",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:449"
+          ],
+          "models": [
+            "M01",
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Inspect trial calculation steps",
+          "status": "observed",
+          "proof": "Moving X from 78 to 79 changed gross sale from $80,000 to $81,000 and net contribution from $15,897 to $16,097 without altering the supplied record.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:47",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:163"
+          ],
+          "models": [
+            "M03",
+            "M13"
+          ],
+          "patterns": [
+            "P10",
+            "P11"
+          ]
+        },
+        {
+          "name": "Distinguish zero from missing",
+          "status": "observed",
+          "proof": "Trial pairs required unique typed inputs. Blank or invalid entries blocked only dependent results and zero remained supplied.",
+          "refs": [
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:25",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:164"
+          ],
+          "models": [
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Clear temporary results",
+          "status": "observed",
+          "proof": "Editing cleared the previous answer. Keyboard reset and close at 320 and 1280 px left the design and record intact without storage writes.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:47",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:443",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:444"
+          ],
+          "models": [
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reuse the trial driver",
+          "status": "observed",
+          "proof": "Electricity and manufacturing ran through the same driver with different model fields, rate units and outputs.",
+          "refs": [
+            ".ai-workspace/tickets/backlog/T-011-separate-construction-and-simulation.md:47",
+            "build_tenants/main/dist/multiverse-lab/models-335/evidence/suite.log:165"
+          ],
+          "models": [
+            "M03",
+            "M13"
+          ],
+          "patterns": [
+            "P02",
+            "P11"
+          ]
+        }
+      ]
+    }
+  ]
+}

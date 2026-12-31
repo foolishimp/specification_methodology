@@ -1,0 +1,111 @@
+{
+  "index": 0,
+  "case": {
+    "role": "record",
+    "at": 1352,
+    "id": "P.in",
+    "expected": [],
+    "previous": "R@3",
+    "priorBack": "start",
+    "selected": "P.in",
+    "moved": false,
+    "returned": "P.in"
+  },
+  "request": {
+    "current": {
+      "scope": {
+        "project": "G7.trade@2",
+        "revision": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1352
+      },
+      "session": "",
+      "pane": "a",
+      "generation": 3
+    },
+    "disclosed": {
+      "project": "G7.trade@2",
+      "revision": "run-51/hard@1",
+      "branch": "main",
+      "role": "record",
+      "position": 1352
+    },
+    "offered": {
+      "scope": {
+        "project": "G7.trade@2",
+        "revision": "run-51/hard@1",
+        "branch": "main",
+        "role": "record",
+        "position": 1352
+      },
+      "session": "",
+      "pane": "a",
+      "generation": 3
+    },
+    "offeredEvent": "P.in",
+    "available": true,
+    "place": {
+      "selected": "P.in",
+      "snapshot": "{\"question\":{\"subject\":\"G7.trade@2\",\"trial\":\"run-51/hard@1\",\"branch\":\"main\",\"role\":\"record\",\"position\":1352,\"effective\":1352,\"known\":1352},\"selection\":\"P.in\",\"focus\":\"source\",\"camera\":\"top-down\",\"perspective\":\"timeline\",\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1},\"path\":[],\"panels\":[],\"scroll\":0,\"kept\":[],\"layer\":\"business\"}"
+    },
+    "rows": [
+      {
+        "event": "P.in",
+        "kind": "owner",
+        "producer": "D@1"
+      },
+      {
+        "event": "admit-P",
+        "kind": "owner",
+        "producer": "D@1"
+      },
+      {
+        "event": "start",
+        "kind": "owner",
+        "producer": "valuation@3"
+      },
+      {
+        "event": "seal",
+        "kind": "owner",
+        "producer": "D@1"
+      },
+      {
+        "event": "close",
+        "kind": "owner",
+        "producer": "D@1"
+      },
+      {
+        "event": "calculated",
+        "kind": "owner",
+        "producer": "valuation@3"
+      },
+      {
+        "event": "recorded",
+        "kind": "owner",
+        "producer": "entry@1"
+      },
+      {
+        "event": "desk",
+        "kind": "owner",
+        "producer": "valuation@3"
+      },
+      {
+        "event": "R.in",
+        "kind": "owner",
+        "producer": "D@1"
+      },
+      {
+        "event": "start",
+        "kind": "part",
+        "producer": "valuation@3"
+      },
+      {
+        "event": "start",
+        "kind": "producer",
+        "producer": "R@3"
+      }
+    ],
+    "choice": null
+  }
+}

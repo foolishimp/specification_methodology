@@ -1,0 +1,38 @@
+{
+  "attempt": {
+    "format": "multiverse.private-backlog/1",
+    "basis": {
+      "method": "stdo://releases/v3.3.6/",
+      "methodManifest": "1ba01845cc5aee5dbcf6440d32f5cbd1c960c700cb8bec1c5408a0f7d7833eba",
+      "builder": "3.3.3-dev.w52b.g771c83dda8",
+      "builderManifest": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
+      "baseline": "c41f1b69563a95fa7e8306886c084a831fffbb9a1049034acab812ea199cb3ae",
+      "binding": {
+        "stdo_app_builder.json": "279a115da25c545040d70fc4103a9de528863f849a2372c2598e0724ed51723f",
+        "specification/REFERENCE_FRAME_BASIS.md": "3564111066a32fdb5caafefa1433625c3bb75820ba514ebc57a1c84cdaf5f1e2",
+        ".stdo-builder/settings.json": "7ef96c884529823efd834a926378d520f1d60efb89192ed26ece411384062fdd",
+        ".stdo-builder/graph.json": "7294cead6ed8117b6ee6a8aaf493eaafd2d46cb8e1165497377c134559d419c2",
+        ".stdo-builder/registry.json": "62352a765a6c3a6217afbc7e0bcfb106d3531599a0d573a9723791c81a89792b",
+        ".stdo-builder/.gitignore": "a7d8bdcefba82a95ebc021d87c629fdea21f13af953bf01e28b7cf8b0eeceb41"
+      }
+    },
+    "origin": {
+      "head": "2baf8c8768ba6cac8a085239d41ba51543e46d2b",
+      "git": "8f51d19fb81fe70aacac46363eb9881e65dce7d69ad61361b55e8f2687b88a90",
+      "checkout": "22d03dec619927b9659848f98ed785327febcda57c13e2d347516b93c4ff17d4"
+    },
+    "packet": "1f2fbe195af7fa3073c4102ff8b64e7c84677db6be342809e022364d980cb4e5",
+    "grant": "118797719bbeab456a0b64fb116bb6cde69137589e7f7f1d4e66a1c1677feced",
+    "proposal": "5f01399d6d22dcd4b63fc4c3da7b066a6533bee07ad37e002846c451f04dd539",
+    "before": "No ticket is on the board.\nThe event log was not found.\n",
+    "registry": "The registry holds 9 graph functions:\n- induct-ticket: Triages a ticket as the method does and writes on it the term of registered graph functions that carries its work out, in proportion to it, without changing the user's words. As an entry of a term, naming the stretch it inducts, it fits a later stretch whose right grain cannot be judged until the assets before it are accepted: when the run reaches it, it writes the term for that stretch in its place. Small work never needs one.\n  writes no node; rests on nothing\n- write-specification: Writes the intent, the product definition and the requirements in one session, for one decision by the user: it fits work that enters at the intent and whose whole specification a person reads and accepts at once, such as a new product of a few commands.\n  writes intent, product, requirements; rests on nothing\n- write-build: Writes the design, the tests and the code in one session, judged together by one evaluation and accepted by the user once: it fits work that reaches the design, the tests and the code and that a person judges whole, as a new product of a few commands or a change to one.\n  writes design, tests, code; rests on ux-contract, requirements\n- write-intent: Writes or amends the intent, what is to be built and why, for its own decision by the user: it fits work that enters at the intent and is too large to accept in one decision.\n  writes intent; rests on nothing\n- write-product: Writes or amends the product definition, the product's boundary, its terms and what it does within the intent, for its own decision by the user: it fits work that enters at the product definition, and work from the intent too large to accept in one decision.\n  writes product; rests on intent\n- write-requirements: Writes or amends the requirements, what the product must do, each under a name of its own, for its own decision by the user: it fits a change that enters at the requirements.\n  writes requirements; rests on intent, product\n- write-design: Writes or amends the design, how the accepted requirements are met, naming each one, judged on its own: it fits work that enters at the design, and work from the requirements too large to judge whole.\n  writes design; rests on ux-contract, requirements\n- write-tests: Writes or amends the tests from the accepted requirements, exercising the product from end to end as a user would, judged before the code is written: it fits work that enters at the tests, and work from the requirements too large to judge whole.\n  writes tests; rests on ux-contract, requirements\n- write-code: Writes or amends the code so that it passes the tests and carries out the requirements, judged and accepted on its own: alone, it fits a fault in the code that the accepted requirements and the judged tests already rule out.\n  writes code; rests on ux-contract, requirements, design, tests\n",
+    "reserved": 1798485094
+  },
+  "after": "The tickets:\n- 261229-054135-7c35-proposal-synthetic-colour-swatch: backlog\nThe event log is at .stdo-builder/local/events.log.\n",
+  "path": ".ai-workspace/tickets/backlog/261229-054135-7c35-proposal-synthetic-colour-swatch.md",
+  "written": "7c35dca77d542975ea684577ac97a1968bb43ede\n",
+  "reply": null,
+  "replyState": "unknown",
+  "observed": 1798485099,
+  "status": "historical-backlog-observation"
+}

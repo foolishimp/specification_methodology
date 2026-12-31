@@ -1,0 +1,2221 @@
+{
+  "studies": [
+    {
+      "id": "E01",
+      "name": "Continuous travel across sections",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can a pointer stay anchored while zooming or dragging across nested sections and neighbouring worlds, then return to the starting visit?",
+      "lineage": "MV-NAV-03 replaced the earlier threshold swap and wheel pause with one finite atlas. It inherited the catalogue, trial reads, List, Keep and project recovery. T-037 supplies canvas context only. No numbered ticket was found for this study.",
+      "evidence": [
+        "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:3",
+        "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:9",
+        "build_tenants/main/studies/navigation-calculus-3/reviews/RESULTS.md:15",
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:1",
+        ".ai-workspace/comments/codex/20261228T045609_REVIEW_one-canvas-many-worlds-navigation-calculus.md:1",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-3/index.html:1",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-3/dataset.json:2",
+        "build_tenants/main/studies/navigation-calculus-3/evidence.json:130"
+      ],
+      "limits": "Physical Mac acceleration, momentum, Safari and comfort remain open. The map excludes toolbar strips and a long journey can fill Back.",
+      "features": [
+        {
+          "name": "Preflight input and labels",
+          "status": "refuted",
+          "proof": "Early host checks found ambiguous Back targets, overlapping labels, WebKit pixel zoom, absent native pinch and a return mid-zoom. The Writer scoped the journey and restricted controls to the resolved layer.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:17",
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:19"
+          ],
+          "models": [
+            "M08",
+            "M11"
+          ],
+          "patterns": [
+            "P12",
+            "P11"
+          ]
+        },
+        {
+          "name": "Atlas occurrences",
+          "status": "observed",
+          "proof": "All transforms inverted across parallel interiors. Seven worlds held 748 subjects on 145 surfaces. Expanding shared interiors yielded 761 placed sites below the root and 151 region occurrences.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:1",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:116",
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:11"
+          ],
+          "models": [
+            "M08",
+            "M02"
+          ],
+          "patterns": [
+            "P12",
+            "P03"
+          ]
+        },
+        {
+          "name": "Continuous reveal",
+          "status": "observed",
+          "proof": "Across 60 irregular pinch steps the pointer anchor moved zero pixels. Parent and child detail shared a frame and only resolved controls took input.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:34",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:73",
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:17"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P12",
+            "P13"
+          ]
+        },
+        {
+          "name": "Sideways travel",
+          "status": "observed",
+          "proof": "Both G7 settlement and G7 close were live midway through a pan. Crossing Trading desk to Oil & power also allowed exact Back.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:35",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:36",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:49"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Boundary stability and limits",
+          "status": "observed",
+          "proof": "Separate entry and exit thresholds resisted oscillation. Extreme pans left four places visible. Zero reset the view. Reversing a clamped zoom could land at the 0.45× floor.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:41",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:71",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:73"
+          ],
+          "models": [
+            "M08"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Back per crossing gesture",
+          "status": "observed",
+          "proof": "A deep burst restored home and selection in one Back. Wheel samples within 700 ms share an origin. Three separate round trips left six entries against a 128 cap.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:38",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:71",
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:19"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P06"
+          ]
+        },
+        {
+          "name": "Browser pinch and reversal",
+          "status": "observed",
+          "proof": "A browser-generated pinch entered Harbour and reversed to the atlas near the starting scale without changing page zoom. Separate WebKit checks used scripted events in an offscreen view.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/host/pinch.log:3",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/host/pinch.log:5",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/host/wk.log:1",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/RESULTS.md:15"
+          ],
+          "models": [
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P11"
+          ]
+        },
+        {
+          "name": "Drag ownership",
+          "status": "observed",
+          "proof": "Dragging from a place panned without selecting. Middle drag tracked 720 px beyond the map. Wheel during drag was ignored and inspector scroll stayed local.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:37",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:49",
+            "build_tenants/main/studies/navigation-calculus-3/Map.jsx:351"
+          ],
+          "models": [
+            "M08",
+            "M11"
+          ],
+          "patterns": [
+            "P12",
+            "P19"
+          ]
+        },
+        {
+          "name": "Touch and pinch",
+          "status": "observed",
+          "proof": "Two fingers translated and scaled around a moving centre. The 390 px run exercised pinch and drag. Scripted Safari gesture tests suppressed duplicate wheel input and ended on blur.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:4",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:16",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:84",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/RESULTS.md:15"
+          ],
+          "models": [
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P05"
+          ]
+        },
+        {
+          "name": "Keyboard continuity failed",
+          "status": "refuted",
+          "proof": "Pointer crossing removed the focused button and dropped keyboard control on the first reviewed build.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:50",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:53"
+          ],
+          "models": [
+            "M11",
+            "M08"
+          ],
+          "patterns": [
+            "P05"
+          ]
+        },
+        {
+          "name": "Keyboard recovery",
+          "status": "observed",
+          "proof": "After crossing, arrows moved 62 px and plus zoomed 1.24×. Overlay focus survived a pinch. Alt+Left restored camera, selection and original focus.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:28",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:30",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:31"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P12"
+          ]
+        },
+        {
+          "name": "Fine wheel and preference failed",
+          "status": "refuted",
+          "proof": "The original fine Mouse step gained only 0.94% and the override did not stick. Device behaviour was inferred from simulated deltas.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:57",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:58",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:59",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:34",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:53"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12",
+            "P16"
+          ]
+        },
+        {
+          "name": "Scroll modes",
+          "status": "observed",
+          "proof": "Auto panned fine input and zoomed coarse steps. Mouse gave 7.7% at 4 px with exact reversal. Horizontal and Shift-wheel panned. Trackpad panned coarse steps and retained pinch.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:34",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:36",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:37",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:15"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12",
+            "P05"
+          ]
+        },
+        {
+          "name": "Local input preference",
+          "status": "observed",
+          "proof": "Both overrides survived List and reload outside saved visits. Invalid storage reverted to Auto. Denied storage preserved the setting only until reload.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:38",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:39"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Free return lost selection",
+          "status": "refuted",
+          "proof": "Dragging away and back lost Energy terminal even though Back restored it.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:65",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:66"
+          ],
+          "models": [
+            "M07"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Selection per exact route",
+          "status": "observed",
+          "proof": "Two gate routes recalled distinct picks and an explicit clear. Ascent highlighted the departed child. Offscreen recall updated the inspector without recentering. Reload cleared this memory.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:42",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:44",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:45",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:47",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:46"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P03"
+          ]
+        },
+        {
+          "name": "Private arrangement",
+          "status": "observed",
+          "proof": "A subject key lost a placement. Independent moves persisted apart from the source and child surface. Middle drag bypasses Arrange.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:31",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:7",
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:19"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12",
+            "P16"
+          ]
+        },
+        {
+          "name": "Preserve trial through travel",
+          "status": "observed",
+          "proof": "Faster survived the trip to Energy audit and save. Keep, nested aliases, Back and saved resume passed without changing the trial.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:39",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:46",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:80"
+          ],
+          "models": [
+            "M04",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Explicit flights and return",
+          "status": "observed",
+          "proof": "Continuous flights reversed with detail visible on a distant return. Fourteen keyboard zoom steps in each direction restored camera and selection. Reduced motion is described by the Writer.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:6",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:40",
+            "build_tenants/main/studies/navigation-calculus-3/DELIVERY.md:11"
+          ],
+          "models": [
+            "M07",
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Inherited project journey",
+          "status": "observed",
+          "proof": "At both widths the supplied project, generated trace, recursive return and storage isolation passed alongside ledger twins, private resume and export.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:78",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:79",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:81",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:83",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:85"
+          ],
+          "models": [
+            "M01",
+            "M07",
+            "M12"
+          ],
+          "patterns": [
+            "P03",
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Inherited identity checks",
+          "status": "observed",
+          "proof": "Replay matched same-pin counterparts and refused drift inside history, missing counterparts and silent retargeting of deleted placements.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:10",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:11",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:13",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:35"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Inherited time and evidence controls",
+          "status": "observed",
+          "proof": "G7 separated event visibility from decision eligibility. Publication gaps stopped amounts while missing days stopped dates. Invalid intent and foreign state were refused. Reads and resume issued no action.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:19",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:21",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:23",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:25"
+          ],
+          "models": [
+            "M06",
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P09",
+            "P19"
+          ]
+        },
+        {
+          "name": "Inherited inspection and return",
+          "status": "observed",
+          "proof": "A self-cycle captured the incoming edge, cutoff and standpoint without recursive rendering. Alias times and caller history survived return.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:34",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:38",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/verify.log:39"
+          ],
+          "models": [
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P14",
+            "P03"
+          ]
+        },
+        {
+          "name": "Offline regression",
+          "status": "observed",
+          "proof": "Host replay passed 47 tests and desktop and narrow journeys with no reported axe violations. The reviewer saw no external requests or page errors.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-3/reviews/RESULTS.md:15",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/initial/REVIEW.md:42",
+            "build_tenants/main/studies/navigation-calculus-3/reviews/REVIEW.md:49"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Detail, minimap and named views",
+      "tickets": [
+        "T-037"
+      ],
+      "question": "Can a reader hold several interests at different depths, steer from a miniature and revisit a presentation without rewinding a trial?",
+      "lineage": "MV-NAV-04 kept the continuous camera from version 3 and added detail rules, a locator and a view library. T-037 is canvas context only. No numbered ticket was found.",
+      "evidence": [
+        "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:9",
+        "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:11",
+        "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:24",
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:1",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:25",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-4/index.html:1",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-4/dataset.json:2",
+        "build_tenants/main/studies/navigation-calculus-4/evidence.json:136"
+      ],
+      "limits": "Coincident points, unlabelled distant regions and manual panel occlusion remain. Concurrent writes can race. The exact 150% edge has function tests only.",
+      "features": [
+        {
+          "name": "Continuous travel retained",
+          "status": "observed",
+          "proof": "Desktop and narrow replay repeated cursor reversal, sibling drag, nested alias, Keep and Back. Narrow replay included touch.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:92",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:97"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Minimal and Automatic",
+          "status": "observed",
+          "proof": "Minimal left seven marks at the root and opens the active route at depth. Seven switches and Focus left an off-centre camera unchanged. Automatic shows relationship types.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:93",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:70",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:50",
+            "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:11",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:9"
+          ],
+          "models": [
+            "M09",
+            "M08"
+          ],
+          "patterns": [
+            "P13",
+            "P03"
+          ]
+        },
+        {
+          "name": "Maximum network",
+          "status": "observed",
+          "proof": "Independent SVG counts found 761 dots, 482 local and 657 cross-region segments. Five ambiguous destinations were omitted from the drawing. The inspector supplies meaning.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:45",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:47",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:9"
+          ],
+          "models": [
+            "M09",
+            "M02"
+          ],
+          "patterns": [
+            "P13",
+            "P19"
+          ]
+        },
+        {
+          "name": "Clip distant structure",
+          "status": "observed",
+          "proof": "The clip test kept spanning segments while culling structure outside the screen at depth.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:2",
+            "build_tenants/main/studies/navigation-calculus-4/detail.mjs:58"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Hold beyond the screen",
+          "status": "observed",
+          "proof": "Hold matched Automatic at capture. Its 43 open regions survived six zoom-outs, pans and sibling entry. Travel outside the set can show a collapsed summary.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:51",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:52",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:3",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:16"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P13"
+          ]
+        },
+        {
+          "name": "Focus and multiple interests",
+          "status": "observed",
+          "proof": "Focus starts a fresh Custom set. The journey searched for Trading desk, set Maximum there and Minimal for Supply entrance, then recovered Custom after Automatic.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:93",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:73",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:85",
+            "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:11"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P04",
+            "P13"
+          ]
+        },
+        {
+          "name": "Route inheritance",
+          "status": "observed",
+          "proof": "Nearest overrides matched 4,000 generated rule sets. Only required ancestors opened. Eighteen alias pairs showed no leakage. Inherit removes a rule.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:55",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:56",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:4",
+            "build_tenants/main/studies/navigation-calculus-4/detail.mjs:37",
+            "build_tenants/main/studies/navigation-calculus-4/README.md:9"
+          ],
+          "models": [
+            "M07",
+            "M09"
+          ],
+          "patterns": [
+            "P03",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keyboard area selection",
+          "status": "observed",
+          "proof": "Areas focused search, Tab reached the row choice and Escape returned focus to Areas.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:81"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Arrange and List",
+          "status": "observed",
+          "proof": "Arrange suspended detail and hid connections and minimap. Leaving recovered Hold. A List round trip kept detail.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:75",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:76"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Expanded label failures",
+          "status": "refuted",
+          "proof": "The host saw split words and obscured Trading desk readings on the initial reviewed page despite its scoped pass.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:27",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:16"
+          ],
+          "models": [
+            "M09"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compact symbols",
+          "status": "partial",
+          "proof": "Intermediate review found real positions retained below headings. Tight spaces still showed points alone and touch could require selection for identification.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:17"
+          ],
+          "models": [
+            "M09",
+            "M08"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Minimap steering",
+          "status": "observed",
+          "proof": "Click and drag tests mapped the viewport. Across five modes a sibling drag held scope and scale within rounding error. One Back recovered the exact camera.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:5",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:61",
+            "build_tenants/main/studies/navigation-calculus-4/detail.mjs:95"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Phone minimap",
+          "status": "observed",
+          "proof": "The projected parent viewport moved from Energy terminal to Energy audit and Back. A pinned atlas jump reached G7 close at unchanged magnification. Narrow replay also used an emulated touch drag.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/host/miniPhone.log:1",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/host/miniPhone.log:2",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/host/miniPhone.log:3",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/host/miniPhone.log:4",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:98",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:115"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Pin and centre scope",
+          "status": "observed",
+          "proof": "Arrows panned, Shift reduced the step and Enter centred All worlds without zoom. Pin survived travel and Back. Keyboard collapse persisted through travel.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:60",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:62",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:63",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/REVIEW.md:61"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P14"
+          ]
+        },
+        {
+          "name": "Automatic opening obscured marks",
+          "status": "refuted",
+          "proof": "At 126% in Hold, selecting Cloud & compute covered two Trading desk marks on the intermediate build.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:18",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/REVIEW.md:39"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Automatic opening threshold",
+          "status": "observed",
+          "proof": "The repaired panel stayed closed at 126.5%. Auto requires a region below root, at least 150% and a 900 × 550 map. Manual opening remains available.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/REVIEW.md:39",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/REVIEW.md:84",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:18",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:9"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P05",
+            "P13"
+          ]
+        },
+        {
+          "name": "Auto-close focus gap",
+          "status": "refuted",
+          "proof": "Wheel zoom closing the focused minimap left focus on the page body. The issue remained open for trial.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/REVIEW.md:72",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:20"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Early library defects",
+          "status": "refuted",
+          "proof": "Host preflight found immediate deletion, stale-tab resurrection and missing presentation recovery alongside inert small labels.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:19"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Recall a named view",
+          "status": "observed",
+          "proof": "Opening Route restored Risk, gate selection, camera and scope. Faster, private layout and kept subjects stayed current. Inspection and arrival cleared. Full Save place remains separate.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:6",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:98",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:152",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:66",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:67",
+            "build_tenants/main/studies/navigation-calculus-4/README.md:13"
+          ],
+          "models": [
+            "M10",
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Back through presentation choices",
+          "status": "observed",
+          "proof": "Back unwound chained Custom and Hold views to Automatic with camera restored. This presentation history ends on reload or saved-place import.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:70",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:93",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:164",
+            "build_tenants/main/studies/navigation-calculus-4/README.md:11"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P06"
+          ]
+        },
+        {
+          "name": "Update and delete",
+          "status": "observed",
+          "proof": "Updating Interests, cancelling removal of Route, then confirming deletion left only the intended change after reload. A stale save could not revive deletion. A refreshed list requires retry.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:93",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:10",
+            "build_tenants/main/studies/navigation-calculus-4/DELIVERY.md:21",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:173",
+            "build_tenants/main/studies/navigation-calculus-4/detail.browser.mjs:185",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:10"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Validate stored preferences",
+          "status": "observed",
+          "proof": "All 300 sampled cameras reloaded across five shapes. Injected trial and history fields were stripped. Tests covered bad routes, stale revisions and denied storage. The library specifies 32 local views with session fallback.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:69",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/initial/REVIEW.md:71",
+            "build_tenants/main/studies/navigation-calculus-4/reviews/verify.log:7",
+            "build_tenants/main/studies/navigation-calculus-4/README.md:13"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Host checks",
+          "status": "observed",
+          "proof": "Final replay passed 57 tests and 28 axe checkpoints. Ten extra axe checks, phone navigation, Hold gestures and scripted WebKit input extended coverage.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-4/reviews/RESULTS.md:24"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Three drawings and a personal HUD",
+      "tickets": [
+        "T-037",
+        "T-038"
+      ],
+      "question": "Can three renderers preserve interaction on one atlas, then carry frozen questions and movable tools between worlds?",
+      "lineage": "MV-NAV-05 combined two successive PoCs. Stage 1 changed rendering over version 4 navigation and detail. Stage 2 added a personal HUD and repaired shared selection. Preflight 056e27295103, rendering c08c39323a37, HUD preview b225ceb83ada and final 06743d2a3853 are distinct builds. T-037 and T-038 are contextual only. No numbered ticket was found.",
+      "evidence": [
+        "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:23",
+        "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:29",
+        "build_tenants/main/studies/navigation-calculus-5/evidence-preflight.json:142",
+        "build_tenants/main/studies/navigation-calculus-5/evidence-rendering.json:142",
+        "build_tenants/main/studies/navigation-calculus-5/evidence-hud-preview.json:148",
+        "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:20",
+        "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:42",
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:1",
+        ".ai-workspace/tickets/backlog/T-038-bring-bounded-reads-to-the-authoring-canvas.md:1",
+        ".ai-workspace/comments/codex/20261228T224807_STRATEGY_multiverse-product-definition.md:63",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:26",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:42",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-5/index.html:1",
+        "build_tenants/main/dist/multiverse-lab/navigation-calculus-5/dataset.json:2",
+        "build_tenants/main/studies/navigation-calculus-5/evidence.json:148"
+      ],
+      "limits": "One local HUD and one live map. Pins recompute against fixed data. No simultaneous independent users, permission isolation, live feeds or agent execution were shown. Stages 3–8 lay outside review.",
+      "features": [
+        {
+          "name": "Preflight legibility failed",
+          "status": "refuted",
+          "proof": "Process Fit had low contrast, phone readings clipped and cards obscured a Harbour heading.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:19"
+          ],
+          "models": [
+            "M09"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compact phone readings",
+          "status": "observed",
+          "proof": "After changes to Fit colour, compact content and heading visibility the 390 px replay checked overflow and caption clearance. Longer values still require inspection.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:115",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:32",
+            "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:19",
+            "build_tenants/main/studies/navigation-calculus-5/README.md:22"
+          ],
+          "models": [
+            "M09",
+            "M08"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Terrain landmarks",
+          "status": "observed",
+          "proof": "The overview and world runs included Terrain. Its curved roads convey links while contours decorate the surface.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:96",
+            "build_tenants/main/studies/navigation-calculus-5/README.md:20",
+            "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:13"
+          ],
+          "models": [
+            "M09",
+            "M02"
+          ],
+          "patterns": [
+            "P13"
+          ]
+        },
+        {
+          "name": "Process direction",
+          "status": "observed",
+          "proof": "Directed routes reached real ports and avoided an intervening task in the tested case. Solid inputs and dashed references indicate link type. They establish no execution order.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:57",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:96",
+            "build_tenants/main/studies/navigation-calculus-5/README.md:21"
+          ],
+          "models": [
+            "M09",
+            "M02"
+          ],
+          "patterns": [
+            "P13",
+            "P03"
+          ]
+        },
+        {
+          "name": "Operations readings",
+          "status": "observed",
+          "proof": "Operations added evidence or counts under Structure. Tests covered clock, standpoint, unknowns, G7 and recovery. The browser checked a derived 4,250 and hypothetical 4,500.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:55",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:56",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:108",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:30",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:86"
+          ],
+          "models": [
+            "M09",
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P09",
+            "P13"
+          ]
+        },
+        {
+          "name": "Drawing invariance",
+          "status": "observed",
+          "proof": "Tests retained overlay answers for 748 subjects without visit writes. Hold kept 151 regions across drawings. The arranged and kept Faster audit at 12:07 retained Supplier and hypothetical 30 kWh with identical saved state.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:54",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:108",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:46",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:75"
+          ],
+          "models": [
+            "M09",
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P13",
+            "P19"
+          ]
+        },
+        {
+          "name": "Motion preference",
+          "status": "observed",
+          "proof": "Instant skipped travel and persisted over reload. Smooth follows system motion settings. Tests validated drawing and motion separately with blocked storage.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:53",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:115",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:52",
+            "build_tenants/main/studies/navigation-calculus-5/presentation.browser.mjs:90",
+            "build_tenants/main/studies/navigation-calculus-5/README.md:18"
+          ],
+          "models": [
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P05",
+            "P16"
+          ]
+        },
+        {
+          "name": "Stage 1 target mismatch",
+          "status": "refuted",
+          "proof": "One Harbour zoom-out left ten tabbable places in Terrain, nine in Operations and none in Process. Equivalent readings did not ensure equivalent interaction.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:18",
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:42"
+          ],
+          "models": [
+            "M09",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P13"
+          ]
+        },
+        {
+          "name": "Shared selection geometry",
+          "status": "observed",
+          "proof": "Using the atlas footprint gave all three drawings 13, 10 and 0 targets at successive scales in Maximum and Hold. List remained available. Host checks covered 42 comparisons over seven worlds.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:31",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:52",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:53",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:54",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:97",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:30"
+          ],
+          "models": [
+            "M08",
+            "M09",
+            "M11"
+          ],
+          "patterns": [
+            "P12",
+            "P11"
+          ]
+        },
+        {
+          "name": "Frozen question and source",
+          "status": "observed",
+          "proof": "A 12:07 R7 card retained 30 kWh after the active clock moved to 12:05. A guarded port route showed simulated timing, incoming edge and case under Source and path. Replay derives values from stored inputs.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:109",
+            "build_tenants/main/studies/navigation-calculus-5/workspace.browser.mjs:29",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:64",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:95"
+          ],
+          "models": [
+            "M06",
+            "M05",
+            "M10"
+          ],
+          "patterns": [
+            "P09",
+            "P14"
+          ]
+        },
+        {
+          "name": "Distinct alias cards",
+          "status": "observed",
+          "proof": "Audit and terminal pins carried separate placement codes. The 12:05 terminal card showed missing value. Repeating an identical pin made no duplicate. Reload and Visit preserved route identity.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:65",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:66",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:67",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:68"
+          ],
+          "models": [
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P01",
+            "P14"
+          ]
+        },
+        {
+          "name": "Visit using current trial",
+          "status": "observed",
+          "proof": "A payable edge pin held hypothetical USD 3.60 while Visit showed derived USD 3.40 under Original. Back restored the camera. Tests kept private layout and kept subjects intact.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:60",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:62",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:63",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:76"
+          ],
+          "models": [
+            "M07",
+            "M04",
+            "M06"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Freeze a refusal from List",
+          "status": "observed",
+          "proof": "Omit transfer stayed hypothetical and refused on the card after the active recovery trial returned to local execution. Visit opened Map and Back returned to List.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:69"
+          ],
+          "models": [
+            "M05",
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Move and resize instruments",
+          "status": "observed",
+          "proof": "Dragging moved Observations from (12,177) to (152,273). The grip resized 286 × 300 to 334 × 336. Keyboard controls allowed right docking and explicit size.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/workspace.log:1",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/workspace.log:2",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:75",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:109",
+            "build_tenants/main/studies/navigation-calculus-5/workspace.browser.mjs:71"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Fold and fit a tray",
+          "status": "observed",
+          "proof": "Geometry tests kept folded and moved tools separated or used the tray. At 820 × 700 a single tray fit without horizontal overflow. Widening returned tools to the map.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:79",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:74",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:30"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Location and minimap",
+          "status": "observed",
+          "proof": "The host verified Location alongside four other instruments. Minimap arrows moved the camera. Hide survived reload. Reset recovered automatic opening while retaining a pin and layout.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/workspace.log:6",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/workspace.log:8",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:72",
+            "build_tenants/main/studies/navigation-calculus-5/README.md:10"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P14"
+          ]
+        },
+        {
+          "name": "Activity record",
+          "status": "observed",
+          "proof": "The session instrument displayed the switch to Process during recovery. Its recent changes have session scope.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:109",
+            "build_tenants/main/studies/navigation-calculus-5/workspace.browser.mjs:101",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:76"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P08",
+            "P13"
+          ]
+        },
+        {
+          "name": "Disconnected seats",
+          "status": "observed",
+          "proof": "The HUD journey checked the disconnected label. Copilot and agent positions supplied no chat, command or delegation channel.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:116",
+            "build_tenants/main/studies/navigation-calculus-5/workspace.browser.mjs:104",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:76",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:14"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P19"
+          ]
+        },
+        {
+          "name": "Recall layouts",
+          "status": "observed",
+          "proof": "Quiet and Readings changed instrument visibility without moving the camera. A floating box and card text survived drawing changes, travel, List and reload. Layout recall restored minimap preferences.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/verify.log:109",
+            "build_tenants/main/studies/navigation-calculus-5/workspace.browser.mjs:88",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:70",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:72"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Forget a pin",
+          "status": "observed",
+          "proof": "A removed card stayed absent on reload. Source shows immediate pin removal and a confirmation for layout deletion.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:71",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:90"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Local recovery and export boundary",
+          "status": "observed",
+          "proof": "A damaged pin triggered defaults and left bytes intact until another change. Host checks rejected an older revision, exercised volatile storage and found the HUD name absent from dataset and place exports. File reload recovered two observations, layout and visit.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:73",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/exchange.log:3",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/exchange.log:4",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/exchange.log:5",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/host/roundtrip.log:2"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Storage bounds",
+          "status": "partial",
+          "proof": "The study documents 20 pins and 12 layouts with last-writer-wins tabs. Review did not probe saturation or portability across devices.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:94",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:96",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:14"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16"
+          ]
+        },
+        {
+          "name": "Return and occlusion gaps",
+          "status": "partial",
+          "proof": "Keyboard Back landed on the inspector heading. The first docked pin blocked a terminal click. Moving or folding the panel or switching to List offered access.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:86",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:87"
+          ],
+          "models": [
+            "M11",
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P13"
+          ]
+        },
+        {
+          "name": "Inspection capture gap",
+          "status": "partial",
+          "proof": "An Origin visit card retained the missing-evidence reading but Visit omitted the inspected capture.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/REVIEW.md:88"
+          ],
+          "models": [
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Offline replay",
+          "status": "observed",
+          "proof": "The final run passed 67 tests. Renderer and HUD axe checks covered desktop and phone. An initial WebKit timeout cleared on a longer scripted rerun. Physical gestures remain unassessed.",
+          "refs": [
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:30",
+            "build_tenants/main/studies/navigation-calculus-5/reviews/RESULTS.md:32"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Automatic split workspace history",
+      "tickets": [
+        "T-040"
+      ],
+      "question": "Can one person recover an unplanned comparison after changing, resizing and closing panes without naming or saving it first?",
+      "lineage": "T-040 followed Jim’s withdrawal of mandatory naming. It reused Navigation 5 modules over pinned T-039 data. Earlier single-map HUD recall and manually saved A/B Play served as comparisons. Their fixtures differ. This is one experiment through successive repairs.",
+      "evidence": [
+        ".ai-workspace/tickets/completed/T-040-viewport-history.md:22",
+        ".ai-workspace/tickets/completed/T-040-viewport-history.md:36",
+        ".ai-workspace/sprints/SPRINT-040-viewport-history.md:13",
+        ".ai-workspace/sprints/SPRINT-040-viewport-history.md:104",
+        ".ai-workspace/sprints/SPRINT-040-viewport-history.md:116",
+        "build_tenants/main/studies/viewport-history/history.mjs:4",
+        "build_tenants/main/studies/viewport-history/README.md:94",
+        "build_tenants/main/studies/viewport-history/evidence/README.md:22",
+        "build_tenants/main/dist/multiverse-lab/viewport-history/index.html:1",
+        "build_tenants/main/studies/viewport-history/evidence/README.md:7"
+      ],
+      "limits": "One browser profile, fixed data and synthetic case times. History uses browser timestamps. Popovers, query text, scroll positions and DOM focus are excluded. Failed recovery can lose session changes on reload. Backups may consume quota. No live, concurrent, hardware or human trial.",
+      "features": [
+        {
+          "name": "Baseline trade-offs",
+          "status": "observed",
+          "proof": "T-039 HUD recall stayed on G7 until Back. Play held different times but one drag left widths unchanged. Manual reopen was paused and needed fresh access. These samples cannot rank usability.",
+          "refs": [
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:46",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:104",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:850",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:866",
+            ".ai-workspace/tickets/completed/T-040-viewport-history.md:30"
+          ],
+          "models": [
+            "M10",
+            "M06"
+          ],
+          "patterns": [
+            "P11",
+            "P14"
+          ]
+        },
+        {
+          "name": "Walk disclosure mismatch",
+          "status": "refuted",
+          "proof": "F1 identified an assertion incompatible with the drawer copy. That frozen pair could not support later walk claims. The reviewer inferred this from source.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:12",
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:16",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:48"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        },
+        {
+          "name": "Delivered walk",
+          "status": "observed",
+          "proof": "The corrected disclosure matched the assertion. Seven sessions and 49 steps passed without unexpected activity. Recovery required zero saves and zero names.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:12",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:954",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:957",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1133",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:104"
+          ],
+          "models": [
+            "M05",
+            "M10"
+          ],
+          "patterns": [
+            "P11",
+            "P14"
+          ]
+        },
+        {
+          "name": "Lost first layout",
+          "status": "refuted",
+          "proof": "F2 found that recording only post-action state made the opening pair unreachable after the first close.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:19",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:49"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P08",
+            "P14"
+          ]
+        },
+        {
+          "name": "Seed opening once",
+          "status": "observed",
+          "proof": "Closing B left A at event 2 with Close disabled. Recalling event 1 restored AB as event 3. Event 2 remained available to recover A at event 4.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:2",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:399",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:408",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:417",
+            "build_tenants/main/studies/viewport-history/browser.mjs:453"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P08",
+            "P14"
+          ]
+        },
+        {
+          "name": "Focus without an event",
+          "status": "observed",
+          "proof": "Focusing B changed the active pane without adding history. Focusing C later allowed a pin of the focused workspace. Activity and DOM focus can differ.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:390",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:768",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:777",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:116"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Split a selected occurrence",
+          "status": "observed",
+          "proof": "A selected R7 audit and split right. B then found Proposed payable independently. Nested split tests checked independent copies and stale pane identity.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:435",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:444",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:516",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:4"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P15"
+          ]
+        },
+        {
+          "name": "Nested layout and pane cap",
+          "status": "observed",
+          "proof": "B split below into C, then C split right into D. The delivered tree retained x, y and x cuts with ratios near 46%, 57% and 50%. A fifth pane was refused.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:660",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:705",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1101",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:953"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P15",
+            "P19"
+          ]
+        },
+        {
+          "name": "Resize by drag",
+          "status": "observed",
+          "proof": "Root and nested divider drags recorded layout changes. Cancelling on each axis left no event. The keyboard also moved the nested divider.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:498",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:507",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:669",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:678",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:687"
+          ],
+          "models": [
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P12",
+            "P08"
+          ]
+        },
+        {
+          "name": "Keyboard bounds",
+          "status": "observed",
+          "proof": "Home and End set 18% and 82%. Further arrows at each limit added no event. Enter centred the divider.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:453",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:462",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:471",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:480",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:489",
+            "build_tenants/main/studies/viewport-history/README.md:56",
+            "build_tenants/main/studies/viewport-history/browser.mjs:466"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P12",
+            "P19"
+          ]
+        },
+        {
+          "name": "Double-click centring",
+          "status": "implemented",
+          "proof": "The divider also binds double-click to a half split. The recorded centring step used Enter.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/app.jsx:158",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:489"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Held arrows over-recorded",
+          "status": "refuted",
+          "proof": "Integrated review R2 found that repeated keydown wrote a layout each time and could consume every protected slot.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:26",
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:29",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:98"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P08"
+          ]
+        },
+        {
+          "name": "Commit on release",
+          "status": "observed",
+          "proof": "Three downs previewed 56% and one release recorded a single layout. Escape and blur cancelled. Separate taps can still fill protected slots.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/recovery.json:1",
+            "build_tenants/main/studies/viewport-history/reviews/recheck/review.md:16",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:116"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P08"
+          ]
+        },
+        {
+          "name": "Ambiguous Finder and hidden selection",
+          "status": "refuted",
+          "proof": "Early Finder could navigate on an ambiguous query. A restored List pick could sit offscreen. The sprint records both as repaired.",
+          "refs": [
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:47",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:113"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P03",
+            "P19"
+          ]
+        },
+        {
+          "name": "Resolve duplicate titles",
+          "status": "observed",
+          "proof": "The recovery check distinguished machine/terminal from terminal. Enter on an ambiguous title focuses a result for choice. Exact ID, unique title or sole match can open directly.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/recovery.json:1",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:84",
+            "build_tenants/main/studies/viewport-history/Pane.jsx:40",
+            "build_tenants/main/studies/viewport-history/README.md:31"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Ordered List and Map",
+          "status": "observed",
+          "proof": "The ordered text run exposed terminal-copy, audit-copy, R8 and R9 in order, then returned to Map. The sprint records the offscreen correction.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:942",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:570",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:113"
+          ],
+          "models": [
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "name": "Enter and follow",
+          "status": "implemented",
+          "proof": "Pane controls dispatch entry, selection and link following by placement or link ID. History labels a followed edge with the arrival name. No separate delivered follow step was identified.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/Pane.jsx:189",
+            "build_tenants/main/studies/viewport-history/Pane.jsx:196",
+            "build_tenants/main/studies/viewport-history/history.mjs:181"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P03",
+            "P05"
+          ]
+        },
+        {
+          "name": "Pane detail and scroll policy",
+          "status": "implemented",
+          "proof": "Each map exposes detail except Custom and Auto, Mouse or Trackpad input. The history engine distinguishes preference changes. The delivered comparison leaves individual preference combinations unchecked.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/Pane.jsx:110",
+            "build_tenants/main/studies/viewport-history/Pane.jsx:118",
+            "build_tenants/main/studies/viewport-history/history.mjs:188"
+          ],
+          "models": [
+            "M10",
+            "M09"
+          ],
+          "patterns": [
+            "P05"
+          ]
+        },
+        {
+          "name": "Local simulation controls",
+          "status": "implemented",
+          "proof": "Machine options dispatch branch or seek messages and render primary and related readings. Standpoint and inbox depend on the case. The walk changed cases and times without testing every option.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/Pane.jsx:128",
+            "build_tenants/main/studies/viewport-history/Pane.jsx:151",
+            "build_tenants/main/studies/viewport-history/README.md:45",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:534",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:552"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P09"
+          ]
+        },
+        {
+          "name": "Two simultaneous readings",
+          "status": "observed",
+          "proof": "Event 20 paired Terrain Evidence for R7 at 12:07, Original Receiver, 30 kWh with an Operations payable at USD 4,500 on the 16:10 copy.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:975",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:995",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:997",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1117"
+          ],
+          "models": [
+            "M10",
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P15",
+            "P09"
+          ]
+        },
+        {
+          "name": "Four simultaneous views",
+          "status": "observed",
+          "proof": "Event 33 had Oil with Owner in A, Original payable USD 4,250 in Process in B, Multiverse in C and active Harbour held at close at 12:05 in D.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1015",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1043",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1059",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1079",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1087",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1118"
+          ],
+          "models": [
+            "M10",
+            "M04",
+            "M09"
+          ],
+          "patterns": [
+            "P15",
+            "P13"
+          ]
+        },
+        {
+          "name": "Suggested same-case comparison",
+          "status": "proposal",
+          "proof": "The guide suggests keeping B on Original at 12:05 and moving D to Faster at 12:07. The recorded four-pane comparison used other subjects. This exact exercise remains a trial suggestion.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/README.md:11",
+            "build_tenants/main/studies/viewport-history/README.md:12",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1043",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1087"
+          ],
+          "models": [
+            "M06",
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P15",
+            "P10"
+          ]
+        },
+        {
+          "name": "Independent camera gestures",
+          "status": "observed",
+          "proof": "Middle drag on A and scroll pan on B preserved scale. Ctrl-wheel zoomed A. Simulated in and out gestures targeted B. Five gestures produced consecutive events 2 through 6.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/gestures.json:1",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:106"
+          ],
+          "models": [
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Group motion into history",
+          "status": "observed",
+          "proof": "Eight pan moves and three wheel ticks yielded one event apiece. A continuous crossing kept the original Back point. Native tokens separate bursts independently of write delay.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:579",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:588",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:948",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:6",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:7"
+          ],
+          "models": [
+            "M07",
+            "M10",
+            "M08"
+          ],
+          "patterns": [
+            "P08",
+            "P12"
+          ]
+        },
+        {
+          "name": "Boundaries and flush",
+          "status": "observed",
+          "proof": "Pin, focus, restore and a new token interrupted pending gestures. Hiding, page exit and unmount flushed the final camera without duplicate writes.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:8",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:9"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P06",
+            "P16"
+          ]
+        },
+        {
+          "name": "Filter recent events",
+          "status": "observed",
+          "proof": "The delivered category checks covered 20 Layout, 10 Navigation, four Representation, two Investigation and four Simulation entries. Overlay changes count as Investigation. Escape restored History button focus.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1122",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1133",
+            "build_tenants/main/studies/viewport-history/browser.mjs:534",
+            "build_tenants/main/studies/viewport-history/browser.mjs:362",
+            "build_tenants/main/studies/viewport-history/history.mjs:175"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P04",
+            "P08"
+          ]
+        },
+        {
+          "name": "Restore without truncation",
+          "status": "observed",
+          "proof": "Recalling 20 appended 34. Recall of 33 appended 36 with the same four-pane state. Snapshots include split geometry, active pane, path, link, selection, camera, settings and trails. Transient UI is excluded.",
+          "refs": [
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:105",
+            ".ai-workspace/tickets/completed/T-040-viewport-history.md:36",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:723",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:741",
+            "build_tenants/main/studies/viewport-history/README.md:50"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P08",
+            "P14"
+          ]
+        },
+        {
+          "name": "Back in one pane",
+          "status": "observed",
+          "proof": "B retraced its own visit after workspace recall at event 35. Its simulation changed and focus returned to payable. Native Back also passed restart tests. Each trail is bounded to 12.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:732",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:955",
+            "build_tenants/main/studies/viewport-history/browser.mjs:542",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:5",
+            "build_tenants/main/studies/viewport-history/history.mjs:11",
+            "build_tenants/main/studies/viewport-history/README.md:37"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Pin now or earlier",
+          "status": "observed",
+          "proof": "The run pinned an earlier event unnamed, added a name later and pinned the focused workspace. After closing C it reopened pins 37 and 20 and removed both shortcuts.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:750",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:759",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:786",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:795",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:804",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:813",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:822"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Edit optional labels",
+          "status": "implemented",
+          "proof": "Rename, clear and Escape cancellation are provided with an 80-character field. The delivered trace records adding a name.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/app.jsx:282",
+            "build_tenants/main/studies/viewport-history/app.jsx:297",
+            "build_tenants/main/studies/viewport-history/app.jsx:302",
+            "build_tenants/main/studies/viewport-history/app.jsx:375",
+            "build_tenants/main/studies/viewport-history/README.md:20"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P05"
+          ]
+        },
+        {
+          "name": "History eviction lost layouts",
+          "status": "refuted",
+          "proof": "F5 found that 80 pan bursts could evict every layout. Unpin then discarded the last copy immediately.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:36",
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:38"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16"
+          ]
+        },
+        {
+          "name": "Protect layouts and last copies",
+          "status": "observed",
+          "proof": "After 84 actions Recent kept 80 entries including eight layouts. Recall, cancel and confirmed last-copy removal passed. An old pin retained four trails and cases beyond eviction.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/recovery.json:1",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:12",
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:16"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Pin ceiling",
+          "status": "observed",
+          "proof": "The 12-pin limit preserved existing pins and cleared after unpin. A four-pane test measured 1,993,341 JSON characters after unpin against a four-million character limit.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:14",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:13",
+            "build_tenants/main/studies/viewport-history/history.mjs:11"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Restart and compatibility",
+          "status": "observed",
+          "proof": "Delivered reload and process restart digests matched. Both contiguous v1 histories and sparse retained histories opened. The storage key includes dataset revision.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1120",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1121",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:11",
+            "build_tenants/main/studies/viewport-history/history.mjs:14"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P01"
+          ]
+        },
+        {
+          "name": "Unusable saved state",
+          "status": "observed",
+          "proof": "Malformed, stale, excessive and inconsistent inputs supplied no partial workspace. Both corrupt storage and a bad snapshot left the original intact and the session usable.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:15",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1131",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1132"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Session recovery dead end",
+          "status": "refuted",
+          "proof": "F3 found no in-app exit after invalid storage disabled writes. Reload repeated the same warning.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:26",
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:29"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16"
+          ]
+        },
+        {
+          "name": "First explicit recovery",
+          "status": "partial",
+          "proof": "Resume local history backed up the unreadable bytes and continued with current session state. The initial repair succeeded once. It did not decode old visits.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:14",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:16",
+            "build_tenants/main/studies/viewport-history/README.md:74"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Occupied backup blocked retry",
+          "status": "refuted",
+          "proof": "R1 showed an existing backup stopped subsequent recovery, including after quota failure between backup and primary writes.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:20",
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:23"
+          ],
+          "models": [
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Repeated recovery",
+          "status": "observed",
+          "proof": "Two exact backups survived the delivered probe. The repaired controller skipped occupied slots, reused verified identical bytes after quota failure and refused changed backup or primary bytes without writing.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/evidence/delivered/recovery.json:1",
+            "build_tenants/main/studies/viewport-history/reviews/recheck/review.md:11",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:17",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:18",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:19"
+          ],
+          "models": [
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Understated write loss",
+          "status": "refuted",
+          "proof": "F4 found the initial warning covered only future edits although the triggering change or burst could already be lost.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:32",
+            "build_tenants/main/studies/viewport-history/reviews/interaction/review.md:33"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P16"
+          ]
+        },
+        {
+          "name": "Warn and retain in memory",
+          "status": "observed",
+          "proof": "The revised warning includes the triggering change. Denied reads, quota, changed storage and failed readback kept memory usable. Recovery refused conflicts and unconfirmed writes without automatic retry.",
+          "refs": [
+            "build_tenants/main/studies/viewport-history/reviews/integrated/review.md:15",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:20",
+            "build_tenants/main/studies/viewport-history/evidence/history.tap:21",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1130",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:116"
+          ],
+          "models": [
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P16"
+          ]
+        },
+        {
+          "name": "Read-only local recall",
+          "status": "partial",
+          "proof": "Recall restored personal views. The fixture excluded domain commands, model writes and permission restoration by construction. It could not test enforcement of those boundaries or replay of domain events.",
+          "refs": [
+            ".ai-workspace/tickets/completed/T-040-viewport-history.md:36",
+            "build_tenants/main/studies/viewport-history/evidence/README.md:14",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:954",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:14"
+          ],
+          "models": [
+            "M11",
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Independent observers over common models",
+          "status": "proposal",
+          "proof": "The audit authors propose testing two users reading one model revision at different permitted cutoffs. Verify each HUD, pane tree, history and pins remain private through replay and profile change. The one-person fixture leaves isolation and shared event visibility open.",
+          "refs": [
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:13",
+            "build_tenants/main/studies/viewport-history/README.md:62",
+            "build_tenants/main/design/DESIGN.md:43",
+            "build_tenants/main/design/DESIGN.md:48",
+            "build_tenants/main/design/COVERAGE.md:8"
+          ],
+          "models": [
+            "M06",
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P09",
+            "P15",
+            "P19"
+          ]
+        },
+        {
+          "name": "Delivered verification",
+          "status": "observed",
+          "proof": "The operator reran browser, gesture and recovery scripts directly on the delivered HTML. History tests passed 21 of 21 and inherited native tests 57 of 57. Final independent review used source and retained results only.",
+          "refs": [
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:102",
+            "build_tenants/main/studies/viewport-history/evidence/README.md:22",
+            "build_tenants/main/studies/viewport-history/reviews/recheck/review.md:5",
+            ".ai-workspace/sprints/SPRINT-040-viewport-history.md:107",
+            "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:836"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11"
+          ]
+        }
+      ]
+    }
+  ]
+}

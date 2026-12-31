@@ -1,0 +1,17 @@
+{"dispatch": "claude-fable-5-2", "id": "315b973b-1565-4613-8f73-741d3818cd08", "assignment": "c0a8696c2189a9b238929343960097301e73dc9511e0c7b3ea376b01f58f25b9", "at": "2026-12-28T17:24:21+10:30"}
+{"ready": "claude-fable-5-2", "cwd": "/private/tmp/MV-NAV-02-22pcG8gj/detailQAc/app_builder", "id": "315b973b-1565-4613-8f73-741d3818cd08", "tools": ["Bash", "Glob", "Grep", "Read", "Write"], "at": "2026-12-28T17:24:22+10:30"}
+{"actual": "claude-fable-5-2", "at": "2026-12-28T17:24:25+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 review-inputs.sha256", "number": 1, "at": "2026-12-28T17:24:25+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB .claude/stdo-skills/decision.py --manager", "number": 2, "at": "2026-12-28T17:24:26+10:30"}
+{"tool": "Bash", "subject": "bin/stdo status --definition stdo_app_builder.json --verify", "number": 3, "at": "2026-12-28T17:24:28+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 -c review-inputs.sha256", "number": 4, "at": "2026-12-28T17:24:28+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB store/releases/v3.3.6/plugins/spec/scripts/read_basis.py read --definition stdo_app_builder.json --stdo bin/stdo --member standards/EXECUTIVE_BASELINE.md --headi", "number": 5, "at": "2026-12-28T17:24:30+10:30"}
+{"tool": "Bash", "subject": "python3.13 -IB store/releases/v3.3.6/plugins/spec/scripts/read_basis.py read --definition stdo_app_builder.json --stdo bin/stdo --member standards/EVALUATION.md --heading 'Inde", "number": 6, "at": "2026-12-28T17:24:32+10:30"}
+{"tool": "Grep", "subject": "", "number": 7, "at": "2026-12-28T17:24:40+10:30"}
+{"tool": "Grep", "subject": "", "number": 8, "at": "2026-12-28T17:24:41+10:30"}
+{"tool": "Grep", "subject": "", "number": 9, "at": "2026-12-28T17:24:44+10:30"}
+{"tool": "Write", "subject": "build_tenants/main/reviewer/probe9.mjs", "number": 10, "at": "2026-12-28T17:25:39+10:30"}
+{"tool": "Bash", "subject": "node build_tenants/main/reviewer/probe9.mjs", "number": 11, "at": "2026-12-28T17:25:40+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 review-inputs.sha256", "number": 12, "at": "2026-12-28T17:26:29+10:30"}
+{"tool": "Bash", "subject": "shasum -a 256 -c review-inputs.sha256", "number": 13, "at": "2026-12-28T17:26:29+10:30"}
+{"result": "success", "error": false, "models": ["claude-fable-5-2"], "turns": 14, "length": 7672, "denials": 0, "at": "2026-12-28T17:26:57+10:30"}

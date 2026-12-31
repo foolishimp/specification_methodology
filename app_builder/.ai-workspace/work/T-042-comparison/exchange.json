@@ -1,0 +1,154 @@
+{
+  "changed": {
+    "exit": 1,
+    "fields": {
+      "rows": "changed"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "exact-peer": {
+    "exit": 1,
+    "fields": {
+      "map": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": "withheld",
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "missing": {
+    "exit": 1,
+    "fields": {
+      "rows": "unavailable"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "missing-claim": {
+    "exit": 2,
+    "reason": "links $.payload.links[0] ungrounded link occurrence needs a claim about either endpoint"
+  },
+  "missing-peer": {
+    "exit": 2,
+    "reason": "missing exact peer external"
+  },
+  "multiverse": {
+    "exit": 1,
+    "fields": {
+      "map": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "multiverse-no-grant": {
+    "exit": 1,
+    "fields": {
+      "map": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "multiverse-withdrawn": {
+    "exit": 1,
+    "fields": {
+      "map": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "other-source-intact": {
+    "exit": 1,
+    "fields": {
+      "map": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "owner-substitution": {
+    "exit": 2,
+    "reason": "peer identity mismatch external"
+  },
+  "revision-only": {
+    "exit": 1,
+    "fields": {
+      "rows": "revision_changed"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "self-consistent-false-label": {
+    "exit": 1,
+    "fields": {
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "trading": {
+    "exit": 1,
+    "fields": {
+      "rows": "matched"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "trading-draft": {
+    "exit": 2,
+    "reason": "draft peer external"
+  },
+  "trading-no-grant": {
+    "exit": 1,
+    "fields": {
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "trading-withdrawn": {
+    "exit": 1,
+    "fields": {
+      "rows": "access_withheld"
+    },
+    "mayLaunch": false,
+    "peerReliance": null,
+    "permission": null,
+    "standing": "withheld",
+    "structure": "satisfied"
+  },
+  "unqualified-peer": {
+    "exit": 2,
+    "reason": "empty handover"
+  }
+}

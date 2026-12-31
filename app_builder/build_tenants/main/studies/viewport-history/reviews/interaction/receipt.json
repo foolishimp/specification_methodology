@@ -1,0 +1,19 @@
+{
+  "session": "86e240ef-8f67-4fe3-9e38-703dbd7baefa",
+  "reviewer": "claude-fable-5-2",
+  "duration_ms": 207586,
+  "turns": 20,
+  "kind": "read-only",
+  "sha256": {
+    "in": "9a36d029ab6f240f36ae43daf2495a9b2fc656db236a4e54e7e94f037c2fce7b",
+    "review.md": "1350fc5bce8d74cc3dfbe04872a11fa2b8460eca0d2d746571f79be2793b1e0b",
+    "inputs.sha256": "535ecce6fd3843aad571b521f735c8e5b78780671d96633d54de349bd78d07a1",
+    "context.sha256": "1cea07829c8a0d91764f375f31200038865ce8ae66539bf48ebfa794c7961928",
+    "reads.json": "051a5a6a3e994a4041384e900d043b55c285439a971c627839252f837e2028bd"
+  },
+  "readTools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ]
+}

@@ -1,0 +1,738 @@
+{
+  "models": [
+    {
+      "id": "M01",
+      "name": "Project identity, revisions and composition",
+      "native": [
+        "multiverse",
+        "modelling",
+        "apps",
+        "workspace"
+      ],
+      "owns": "Multiverse records project ID, format, members, revision ancestry and each consumer’s pins. A composition owns its mappings. Each source owner controls meaning and publication.",
+      "law": "A name or matching item cannot replace a missing revision. A different copy under the same pin is a conflict.",
+      "probe": "Remove transfer@1 from Project recovery. Follow must stop at Match the revision with seven visits. Restore the matching copy and expect eight. Substitute changed contents and require a conflict.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:658",
+        "build_tenants/main/studies/self-build/02-model/models.json:209",
+        "specification/PRODUCT.md:53",
+        "specification/requirements/STDO_4.md:9",
+        "build_tenants/main/code/projects/state.ts:38",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:53",
+        "specification/requirements/STDO_4.md:23"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "World structure, entities and relationships",
+      "native": [
+        "modelling",
+        "navigation",
+        "computation"
+      ],
+      "owns": "The source owner defines kinds, scoped item identities, directed links and required roles. A reference locates an item within a model revision. Each edge identifies its source and destination.",
+      "law": "References preserve direction and scope. Visibility, proximity and matching labels establish no relationship.",
+      "probe": "Keep a valid link name but change its destination or start from another item. Refuse both traversals. Restore the exact edge and recover the target.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:588",
+        "build_tenants/main/studies/self-build/02-model/models.json:658",
+        "build_tenants/main/code/projects/model.ts:6",
+        "build_tenants/main/code/projects/model.ts:17",
+        "build_tenants/main/code/projects/state.ts:186",
+        "specification/requirements/STDO_4.md:28",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:35"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Applications, requirements and calculation bindings",
+      "native": [
+        "apps",
+        "computation",
+        "modelling",
+        "agency"
+      ],
+      "owns": "The app author records intended outcomes, requirement lineage and standing, selected operation revisions, port mappings, units and constraints. A requirement can precede its realisation.",
+      "law": "A binding needs compatible meaning, types and authority. A result in one case leaves wider fulfilment and verification open.",
+      "probe": "Place a 10 kW source beside the oil calculation. Expect $15,897 until its energy output is wired, then $15,894. Substituting throughput must fail without changing the wires.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:195",
+        "build_tenants/main/studies/self-build/02-model/models.json:1116",
+        "specification/PRODUCT.md:74",
+        "specification/PRODUCT.md:79",
+        "specification/PRODUCT.md:81",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:28",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:40"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Machine instances, runtime events and branches",
+      "native": [
+        "runtime",
+        "computation",
+        "software"
+      ],
+      "owns": "The run owner records instance, plan and runner revision, initial inputs, branch parent and fork position, ordered choices, causal events and charges. A pane references a position in that history.",
+      "law": "Only the owner advances the instance. A branch preserves its parent prefix. Replaying a command description cannot dispatch it.",
+      "probe": "Repeat six live Harbour commands with zero, one and three readers. Exclude the earlier precomputed histories. Check for matching history digests, three evaluations and 54 steps each. Verify that editing the copy leaves the original intact.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:1022",
+        "specification/PRODUCT.md:83",
+        "build_tenants/main/design/DESIGN.md:243",
+        "build_tenants/main/code/simulation/replay.ts:28",
+        "build_tenants/main/studies/world-canvas/trial/README.md:19",
+        "build_tenants/main/studies/world-canvas/trial/README.md:70",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:50",
+        ".ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md:114",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:50",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:92",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:97",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:102",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:107",
+        "build_tenants/main/studies/world-canvas/trial/README.md:80"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Evidence, provenance, claims and verification",
+      "native": [
+        "observation",
+        "implementation",
+        "modelling",
+        "agency"
+      ],
+      "owns": "The claimant links a scoped assertion to source cuts, locators, observations, assumptions and counterevidence. Assessors record independent results and gaps against that exact subject.",
+      "law": "Resolution, support and permission are separate judgements. Missing evidence cannot prove absence or settle a human decision.",
+      "probe": "Remove the ca07ef92 keyboard row. The five-Tab count loses support. Neither the reverse count nor a later single message establishes shortest path or human effort.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:742",
+        "build_tenants/main/studies/self-build/02-model/models.json:787",
+        "build_tenants/main/studies/self-build/02-model/models.json:538",
+        "specification/requirements/STDO_4.md:27",
+        "specification/requirements/STDO_4.md:33",
+        "specification/requirements/STDO_4.md:41",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:7"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "Observer, question, knowledge and time",
+      "native": [
+        "observation",
+        "runtime",
+        "agency"
+      ],
+      "owns": "Design hypothesis. A principal holds rights, an observer asks a question and a role selects a standpoint. Bind each answer to the subject, instance, branch, effective time, knowledge cutoff and confirmed event prefix.",
+      "law": "Project Play queried four roles at five times in one simulation. That comparison leaves independent principals untested. A role change should grant no rights or rewrite earlier evidence.",
+      "probe": "Compare desk and controller answers at 17:08. Then vary only a hidden blocker and check for identical permitted labels and counts. Test that a second principal cannot inherit the first grant by selecting the same role.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:759",
+        "build_tenants/main/studies/self-build/02-model/models.json:1022",
+        "specification/PRODUCT.md:43",
+        "specification/PRODUCT.md:232",
+        "build_tenants/main/studies/one-world/README.md:33",
+        "build_tenants/main/studies/one-world/README.md:36",
+        "build_tenants/main/studies/one-world/README.md:85",
+        "specification/requirements/UX.md:30",
+        "build_tenants/main/studies/one-world/README.md:66",
+        "build_tenants/main/studies/project-play/comparison.json:18",
+        "build_tenants/main/studies/project-play/comparison.json:22",
+        "build_tenants/main/studies/project-play/comparison.json:94",
+        "build_tenants/main/studies/project-play/comparison.json:151",
+        "build_tenants/main/studies/project-play/comparison.json:187",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:6",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:11"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Visits, navigation and return",
+      "native": [
+        "navigation",
+        "workspace",
+        "software"
+      ],
+      "owns": "A pane owns an ordered trail of visits with resolved subjects, arrival edges, selection, camera and supported focus targets. Two visits to one item can have different origins.",
+      "law": "Back consumes the recorded route. Parent, previous event, undo and compensation have distinct meanings.",
+      "probe": "Reach the same item by two paths. Back must restore each origin. In the Projects button trace expect eight visits to become seven and one focus request, with no Save.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:574",
+        "build_tenants/main/studies/self-build/02-model/models.json:444",
+        "build_tenants/main/code/projects/state.ts:168",
+        "build_tenants/main/code/projects/state.ts:198",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:5",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:59"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Spatial placement, surfaces and camera",
+      "native": [
+        "representation",
+        "navigation",
+        "workspace"
+      ],
+      "owns": "A layout identifies each placement by path and local pick on a surface. A pane owns its transform, extent and scale. Several placements can reference one source reading.",
+      "law": "Moving a placement cannot move its other occurrences or change a business distance. Camera scale leaves knowledge time fixed.",
+      "probe": "Move only the audit copy of R7. The terminal copy and the single underlying reading must remain fixed. Zoom at a pointer and recover the same world point.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:844",
+        "build_tenants/main/studies/self-build/02-model/models.json:858",
+        "specification/PRODUCT.md:49",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:34",
+        "build_tenants/main/studies/navigation-calculus-5/geometry.mjs:3",
+        "build_tenants/main/studies/navigation-calculus-5/geometry.mjs:41",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:70"
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "Representation, overlays and motion",
+      "native": [
+        "representation",
+        "observation",
+        "runtime"
+      ],
+      "owns": "The view maps permitted subjects and events to marks, ordered text, detail, layers and a playback cursor. The source keeps the standing of each claim.",
+      "law": "An overlay or animation cannot upgrade simulated evidence, change the selected subject or tick the machine.",
+      "probe": "At the repaired Harbour camera compare drawings for the same ten tab stops including regional/r9. Pause motion and inspect the same event in text without another evaluation.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:872",
+        "build_tenants/main/studies/self-build/02-model/models.json:1022",
+        "specification/PRODUCT.md:29",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:36",
+        "build_tenants/main/studies/navigation-calculus-5/DELIVERY.md:31",
+        "build_tenants/main/studies/one-world-play/README.md:35",
+        "build_tenants/main/studies/one-world-play/README.md:37"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Personal workspace, HUD, viewport layouts and history",
+      "native": [
+        "workspace",
+        "navigation",
+        "representation",
+        "observation"
+      ],
+      "owns": "Proposed private HUD per user and project. Keep pane identities, split ratios, active pane, pins and visit trails in personal history. Recall would append a layout event without restoring rights. Back would affect one trail.",
+      "law": "T-040 showed four subjects together for one user on fixed data. T-025 scripted profile restarts. Harbour’s live Writer trial matched history digests with zero, one and three readers under one local grant. Concurrent private HUDs over live instances remain untested.",
+      "probe": "Compare Original and Faster for one subject in two panes, then bind two live instances. With a second user present, close a pane and recall the layout. Check ratios, separate trials and trails, no inherited pins and unchanged owner events.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:942",
+        "build_tenants/main/studies/self-build/02-model/models.json:956",
+        "specification/PRODUCT.md:55",
+        "build_tenants/main/design/DESIGN.md:43",
+        "build_tenants/main/studies/viewport-history/README.md:47",
+        "build_tenants/main/studies/viewport-history/README.md:62",
+        "build_tenants/main/studies/viewport-history/evidence/README.md:19",
+        "build_tenants/main/studies/viewport-history/history.test.mjs:177",
+        "specification/PRODUCT.md:35",
+        "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1015",
+        "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1043",
+        "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1059",
+        "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1087",
+        "build_tenants/main/studies/viewport-history/evidence/delivered/browser.json:1118",
+        "build_tenants/main/studies/world-canvas/trial/README.md:70",
+        "build_tenants/main/studies/viewport-history/README.md:11",
+        "build_tenants/main/studies/viewport-history/README.md:12",
+        ".ai-workspace/sprints/SPRINT-040-viewport-history.md:14",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:103",
+        "build_tenants/main/studies/world-canvas/trial/README.md:72",
+        "build_tenants/main/studies/world-canvas/trial/README.md:78",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:92",
+        "build_tenants/main/studies/world-canvas/trial/evidence-v3.3.6.json:97",
+        "build_tenants/main/studies/world-canvas/trial/README.md:80"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Interaction, actions, authority and delegation",
+      "native": [
+        "agency",
+        "software",
+        "apps"
+      ],
+      "owns": "The responsible owner binds issuer, actor, session, action, exact target, scope, expiry and revocation. A request carries its own identity, evidence of outcome and any outstanding duties.",
+      "law": "Delegation intersects limits. Require current permission at effect. A synthetic grant cannot authorise disclosure. The adopting owner must arrange independent examination, an impartial decision and a remedy deadline.",
+      "probe": "Permit one simulated Show for the cited visit. Change visit or withdraw before arrival. Reject the late move and preserve the trail. Withhold real history sharing while recourse is missing.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:1116",
+        "build_tenants/main/studies/self-build/02-model/models.json:1130",
+        "specification/requirements/STDO_4.md:40",
+        "specification/requirements/STDO_4.md:51",
+        "specification/requirements/UX.md:28",
+        "specification/requirements/UX.md:39",
+        "build_tenants/main/code/executive/sidecar/protocol.ts:68",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:41",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:45",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:135"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Evolution, experiments, construction and implementation",
+      "native": [
+        "evolution",
+        "implementation",
+        "multiverse",
+        "apps",
+        "software"
+      ],
+      "owns": "The change owner relates a frozen seed, observed gap, proposed requirement, reviewed mapping, build inputs and candidate to comparison results. Builder intake and acceptance have separate owners and records.",
+      "law": "A receipt establishes intake only. A successful regression suite still leaves unmeasured differences and owner decisions open.",
+      "probe": "Replay the Back comparison in seed, candidate, candidate, seed order. Check the binding and geometry separately. Reintroduce the first hint sizing and detect the 1.1875 px toolbar change.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:42",
+        "build_tenants/main/studies/self-build/02-model/models.json:1166",
+        "build_tenants/main/studies/self-build/02-model/models.json:1180",
+        "specification/PRODUCT.md:97",
+        "build_tenants/main/studies/self-build/README.md:31",
+        "build_tenants/main/studies/self-build/README.md:33",
+        "build_tenants/main/studies/self-build/README.md:35",
+        "build_tenants/main/studies/self-build/README.md:39"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Concrete domain models and fixtures",
+      "native": [
+        "modelling",
+        "computation",
+        "runtime",
+        "observation"
+      ],
+      "owns": "Domain owners supply rules, units, clocks and expected readings. Three comparisons used one lab receiver with a closed machine set and no effects. The 17 crates were literal data. No new machine binding was demonstrated.",
+      "law": "General transfer is indeterminate. Projects refused compare at tick zero. G7 refused meter controls. In the five-subject substitute, clock changes worked but meter answers and Inspect failed. The first navigation review falsified the overall claim. The browser test still confirmed exact return on the pinned page.",
+      "probe": "Test the comparison protocol on an independently supplied machine and unfamiliar clock. Withhold its mapping and swap a citation across visits. Check for refusal without borrowed answers or commands, then supply the mapping and verify local meanings.",
+      "refs": [
+        "build_tenants/main/studies/self-build/02-model/models.json:1036",
+        "specification/PRODUCT.md:16",
+        "specification/PRODUCT.md:111",
+        "build_tenants/main/studies/self-build/03-calculus/recipes.ts:11",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:79",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:164",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:57",
+        "build_tenants/main/studies/one-world/README.md:40",
+        "build_tenants/main/studies/navigation-calculus-5/domains.mjs:5",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:28",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:39",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:165",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:14",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:16",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:17",
+        "build_tenants/main/studies/self-build/04-effects/check.mjs:56",
+        "build_tenants/main/studies/self-build/04-effects/README.md:36",
+        ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:5",
+        ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:53",
+        ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:55",
+        ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:57",
+        ".ai-workspace/comments/claude/20261228T053712_REVIEW_navigation-calculus.md:58",
+        "build_tenants/main/studies/self-build/03-calculus/RETURN.md:66"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "P01",
+      "name": "Resolve, pin and validate",
+      "standing": "composition",
+      "basis": "Configuration proposes shared resolution and validation. Projects adds membership, content stamps and item lookup. A selector alone cannot establish an exact pin.",
+      "contract": "Requested reference × project members and catalogue → exact item or recovery reason, unchanged project, no commands.",
+      "law": "Report outside membership, absent model, conflicting copy and missing item separately. Never substitute the latest revision.",
+      "probe": "Resolve the recovery link, then withhold its model and expect import. Offer altered content under the same ID and revision and expect conflict instead.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:21",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:57",
+        "build_tenants/main/code/projects/state.ts:38",
+        "build_tenants/main/studies/self-build/02-model/models.json:658",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:43"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Compose and bind",
+      "standing": "composition",
+      "basis": "Configuration and Sequence can select and connect operations. STDO owns common composition constraints. Source models define ports and units. The consuming composition must justify mappings, losses and shared work.",
+      "contract": "Operation pins and port mappings × draft graph → bound plan or specific gap, revised draft on success, no execution commands.",
+      "law": "Preserve inherited constraints, occurrence identity and required authority. Binding one source twice need not evaluate it twice.",
+      "probe": "Feed two oil calculations from one energy result and count one energy step. Replace that source with throughput and require rejection. Moving an unwired meter must change neither result.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:9",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:40",
+        "specification/requirements/STDO_4.md:9",
+        "specification/PRODUCT.md:113",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:28",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:40"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Traverse, refine and follow",
+      "standing": "composition",
+      "basis": "Choice, Sequence and Return specialise typed Update. The source determines which edge, occurrence or refinement the selected subject can expose.",
+      "contract": "Selected occurrence and edge × authorised graph and pane visit → next visit or gap, origin pushed only on success, local focus request if needed.",
+      "law": "Follow only a permitted edge from this selection to this target. A nearby event cannot supply a missing producer.",
+      "probe": "Project Play returned along 54 static links. On the G7 history allow Follow from Valuation begins but withhold it at P&L received. Require zero simulation commands in both routes.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:40",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:41",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:43",
+        "specification/PRODUCT.md:39",
+        "build_tenants/main/code/projects/state.ts:186",
+        "build_tenants/main/studies/project-play/README.md:17",
+        "build_tenants/main/studies/project-play/README.md:39",
+        "build_tenants/main/studies/project-play/README.md:41",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:55"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "Map, filter and fold",
+      "standing": "reuse",
+      "basis": "The proposed map, filter and fold entries supply order, omission and reduction rules. The G7 owner supplies calculatePayable. The recipe interpreter carries state, stops and command batches through a finite fold.",
+      "contract": "Ordered inputs and typed functions × seed → ordered results or reduction, final accumulator, no external effects. A recipe fold also returns command batches in order.",
+      "law": "Preserve map cardinality and order. Justify every omission. Regroup only when state, stops and effects agree across the boundary.",
+      "probe": "Keep an unpriced confirmation as a gap. Filtering it breaks the batch. Split a recipe at revocation and reject any expansion that resumes the stopped suffix.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:22",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:23",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:24",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:34",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:28",
+        "build_tenants/main/studies/self-build/03-calculus/calculus.ts:69",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:82"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "Typed message, update and view",
+      "standing": "reuse",
+      "basis": "The proposed UX Msg, Update and View entry gives the pure transition. Projects supplies the visit state, message variants and host focus policy.",
+      "contract": "Typed message × current state → View of the result, updated state, ordered commands for the host.",
+      "law": "Render and update perform no I/O. Repeating the same input must reproduce the state and commands, including empty batches.",
+      "probe": "An enabled Back sends one message and requests focus once. The disabled control emits nothing. Inject raw Back on an empty trail and expect refusal without Save.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:30",
+        "build_tenants/main/code/projects/state.ts:152",
+        "build_tenants/main/code/projects/state.ts:198",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:5",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:59",
+        "build_tenants/main/studies/self-build/03-calculus/witnesses.mjs:48"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "Sequence, choice and queue",
+      "standing": "reuse",
+      "basis": "The UX proposal names all three. T-022 checked 56 inspection queues and both browsers restored a queue. The lab expanded Sequence and tested Choice but rejected Queue recipes. Queued action dispatch remains unproved.",
+      "contract": "Ordered inspections or chosen actions × plan and grants → next inspection, accepted prefix or stop. Proposed dispatch also requires a fresh authority check for each step.",
+      "law": "Bind receiver and revision when planning. Focus cannot retarget a queued step. Cancellation, stale premises, revocation or unresolved completion stop dependent dispatch.",
+      "probe": "Restore an inspection queue and verify its order. Reverse the R7 hits and check that ambiguous selection waits. Separately queue Save, move focus and revoke access before dispatch. Expect no write.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:40",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:41",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:42",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:30",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:38",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:87",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:82",
+        "build_tenants/main/studies/self-build/03-calculus/calculus.ts:21",
+        ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:56",
+        ".ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md:58",
+        "build_tenants/main/tests/executive-trace.test.ts:187",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:202"
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Control effects, commands and subscriptions",
+      "standing": "reuse",
+      "basis": "The proposed Commands and subscriptions entry places I/O at the UX effect boundary. The application supplies grant checks, correlation, expiry and withdrawal. The recipe study compared commands without an external executor.",
+      "contract": "Command batch and subscription changes × active session and pending requests → typed outcomes, updated registrations, authorised host effects in declared order.",
+      "law": "Recheck permission at effect. Consume a one-use Show only for its bound citation and visit. A stale subscription or replay cannot initiate work.",
+      "probe": "Compare completed Save’s focus → save → load with revocation before Save, which leaves focus alone. Withdraw a share before Show and require only share → withdraw.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:31",
+        "specification/requirements/STDO_4.md:40",
+        "build_tenants/main/code/executive/sidecar/protocol.ts:58",
+        "build_tenants/main/code/executive/sidecar/protocol.ts:68",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:45",
+        "build_tenants/main/studies/self-build/03-calculus/summary.json:50",
+        "build_tenants/main/studies/self-build/03-calculus/summary.json:124",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:41",
+        "specification/requirements/UX.md:39",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:141"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "Record events, fold and replay",
+      "standing": "composition",
+      "basis": "Message replay and fold cover ordered reconstruction. The branch owner adds event identity, causes, corrections and rule revisions. The design leaves the general event store open.",
+      "contract": "Ordered events or recorded UI messages × pinned initial state and replay position → reconstructed prefix or mismatch, derived state, ordered command descriptions with zero dispatch.",
+      "law": "Keep domain history distinct from UI messages and personal layout events. Preserve each branch’s order and append corrections. Replay cannot authenticate a source.",
+      "probe": "Restore the bounded run and change one cause to force a mismatch. Reverse a Save command batch and require replay failure even if the final screen agrees.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:24",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:32",
+        "build_tenants/main/design/DESIGN.md:243",
+        "build_tenants/main/design/DESIGN.md:245",
+        "build_tenants/main/design/DESIGN.md:247",
+        "build_tenants/main/code/simulation/replay.ts:41",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:61",
+        "build_tenants/main/studies/self-build/03-calculus/witnesses.mjs:48",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:111"
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "Project permitted observation at cutoff",
+      "standing": "candidate",
+      "basis": "Challenge Filter, Fold and View with knowledge at a cutoff. One-world separated desk and controller at 17:08, hid the difference between success and blockage, and rejected an injected future answer. T-014 filtered exports without testing cutoff projection.",
+      "contract": "Observer, question, grant, effective bound and knowledge cutoff × confirmed instance prefix or dated publication evidence → permitted answer with grounds or gap, no source change.",
+      "law": "Bind request, role, branch, occurrence, effective time and knowledge separately. Reveal no hidden differences through labels, causes or totals. Refuse unmapped clocks.",
+      "probe": "Vary only the effective bound while keeping knowledge fixed. Check that later evidence stays hidden. Cross a branch or replace the grant during a read and test for refusal before disclosure.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:23",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:24",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:30",
+        "specification/PRODUCT.md:232",
+        "build_tenants/main/studies/one-world/README.md:33",
+        "build_tenants/main/studies/one-world/README.md:34",
+        "build_tenants/main/studies/one-world/README.md:35",
+        "build_tenants/main/studies/one-world/README.md:36",
+        "build_tenants/main/studies/one-world/README.md:40",
+        "build_tenants/main/studies/one-world/README.md:85",
+        "specification/requirements/UX.md:30",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:6",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:11",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:22",
+        ".ai-workspace/tickets/backlog/T-014-resume-a-proposal-after-restart.md:53",
+        "build_tenants/main/studies/one-world/evidence/r4/candidate/negative-controls.json:13",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:2"
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "Branch and simulate",
+      "standing": "composition",
+      "basis": "Return distinguishes Branch from Rewind. Sequence and fold can run a pinned prefix and alternative suffix. The selected machine owns transitions, stopping bounds and clock semantics.",
+      "contract": "Fork position and changed premise × verified run and permitted simulator → hypothetical trace or refusal, separate trial with parent intact, ordered simulated effects only.",
+      "law": "Reject an invalid fork point. Varying a rule requires a new design revision. Seeking a time cannot create a branch or a real action.",
+      "probe": "Apply the study comparison to Harbour and settlement. Expect hold → $6 eligible → hold and $4,250 → $4,500 → $4,250. Back recovers the prior readings without commands.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:43",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:40",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:24",
+        "specification/PRODUCT.md:83",
+        "build_tenants/main/code/simulation/replay.ts:28",
+        "build_tenants/main/code/simulation/replay.ts:36",
+        "build_tenants/main/studies/self-build/03-calculus/recipes.ts:8",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:33",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:58",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:70",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:80"
+      ]
+    },
+    {
+      "id": "P11",
+      "name": "Compare and evaluate evidence",
+      "standing": "composition",
+      "basis": "Sequence, map and fold align results and locate differences. STDO defines assessment outcomes. The assessor identifies the claim, evidence and disproof. The retained comparison covers 55 traces and 244 steps.",
+      "contract": "Claim and comparison criteria × pinned observations and rival traces → scoped result with witnesses or gaps, preserved sources, no decision or live effects.",
+      "law": "Compare intermediate answers, causes, authority, commands, stops and bounds. Matching totals cannot establish equivalent histories. Reserve human judgement.",
+      "probe": "Compare the two 17:32 receipts. Recover duration vectors [1,7,24] and [25,7,0] despite the same outcome. Remove the cause and withhold the explanation.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:51",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:53",
+        "specification/requirements/STDO_4.md:41",
+        "specification/requirements/STDO_4.md:43",
+        "build_tenants/main/studies/self-build/03-calculus/summary.json:5",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:28",
+        "build_tenants/main/studies/one-world/README.md:33",
+        "build_tenants/main/studies/one-world/README.md:36",
+        "build_tenants/main/code/simulation/replay.ts:53"
+      ]
+    },
+    {
+      "id": "P12",
+      "name": "Place, transform and handle gestures",
+      "standing": "composition",
+      "basis": "Map and filter select sites. Typed Update applies a local move or camera transform. The surface supplies the coordinate frame, scale limits and gesture origin.",
+      "contract": "Gesture, surface and pick × layout and pane camera → local coordinates or refusal, updated transform or authorised placement, at most one committed personal history entry per gesture.",
+      "law": "Keep the world point under the moving centroid within supported bounds. Rebase when touches change. Moving a private placement requires private access.",
+      "probe": "Zoom around a fixed pointer and project its world point back. Move audit-copy to (−9, 16) and check terminal-copy stays fixed. Cancel a divider drag and expect no committed resize.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:22",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:23",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:30",
+        "build_tenants/main/studies/navigation-calculus-5/geometry.mjs:60",
+        "build_tenants/main/studies/world-canvas/machine.test.mjs:70",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:94",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:43",
+        "build_tenants/main/studies/viewport-history/README.md:51",
+        "build_tenants/main/studies/viewport-history/README.md:55"
+      ]
+    },
+    {
+      "id": "P13",
+      "name": "Render layers and aggregate",
+      "standing": "composition",
+      "basis": "View with filter, map and fold can draw permitted detail or summaries. The renderer owns budgets, marks and motion. A domain aggregation needs its own measure and counting rule.",
+      "contract": "Layer, window and budget × permitted projection and camera → ordered marks, text or bounded summary, unchanged history, no domain commands.",
+      "law": "Exclude outsiders before counting. Preserve evidence standing separately from appearance. Counting placements cannot establish a physical total.",
+      "probe": "Add 100,000 distant placements and require the same 13 detail rows. Crowd the window and expect 4,009 centres in four regions. Switching to Structure must leave the simulated mark distinguishable.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:22",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:24",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:30",
+        "build_tenants/main/studies/world-canvas/trial/README.md:61",
+        "build_tenants/main/studies/world-canvas/trial/README.md:63",
+        "build_tenants/main/studies/world-canvas/trial/README.md:74",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:34",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:125"
+      ]
+    },
+    {
+      "id": "P14",
+      "name": "Capture, return and restore",
+      "standing": "reuse",
+      "basis": "The UX Return entry covers Back. Projects captures a visit. The HUD study also distinguishes recalling a route from resolving a saved answer. Whole-layout recall has its own history policy.",
+      "contract": "Return action × pane trail and current access → prior permitted visit or gap, shortened trail on success, local focus command where supported.",
+      "law": "Restore the captured occurrence, including supported camera and focus fields. Never undo a draft, reverse an external effect, renew permission or rewind a run.",
+      "probe": "Go Back from Letter in Box b to Match the revision. Expect focus requested at scroll 59. Visit a 12:07 pin at 12:05 and expect unknown while the saved question still yields 30 kWh.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:43",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:5",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:40",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:101",
+        "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:110",
+        "build_tenants/main/code/projects/state.ts:198",
+        "build_tenants/main/studies/viewport-history/README.md:47"
+      ]
+    },
+    {
+      "id": "P15",
+      "name": "Split, link and compose independent views",
+      "standing": "candidate",
+      "basis": "Challenge Map of View plus typed Update and subscriptions. Play held the controller view at 17:00 while inspecting the record at 17:32. Invalid peer links were refused. File transfers, profile restarts and reader counts alone do not compose views.",
+      "contract": "Two or more pane identities, permitted targets and split, pin or link policy × private layout and trails → coordinated projections, distinct visit histories and any required reads.",
+      "law": "Propagate only declared axes. Match each reply to its live pane, visit, grant, instance, branch and time. Reject invalid links together and keep owner events independent of layout.",
+      "probe": "Pin A’s time and link only subject. Unlink B, open a second instance and reuse B’s slot before its old reply arrives. Check for no stale label, no change to A or another user’s HUD and unchanged owner history.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:30",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:31",
+        "specification/PRODUCT.md:35",
+        "specification/requirements/UX.md:30",
+        "build_tenants/main/studies/one-world-play/README.md:35",
+        "build_tenants/main/studies/viewport-history/history.test.mjs:177",
+        "build_tenants/main/studies/viewport-history/README.md:62",
+        "build_tenants/main/studies/one-world-ux/README.md:43",
+        ".ai-workspace/tickets/backlog/T-025-project-and-personal-memory.md:85",
+        "build_tenants/main/studies/one-world-play/evidence/checks-0.log:26",
+        "build_tenants/main/studies/one-world-play/evidence/checks-0.log:32",
+        "build_tenants/main/studies/one-world-play/evidence/checks-0.log:36",
+        "build_tenants/main/studies/one-world-play/evidence/checks-0.log:37",
+        "build_tenants/main/studies/one-world-review/play/play-inventory.json:55",
+        "build_tenants/main/studies/one-world-review/play/play-inventory.json:63"
+      ]
+    },
+    {
+      "id": "P16",
+      "name": "Persist, reload and migrate",
+      "standing": "composition",
+      "basis": "Configuration, Commands and subscriptions and Message replay support recovery. Multiverse owns local formats, private records and migration checks. The queue runner study recomputes a copy.",
+      "contract": "Save, reopen or migrate request × authorised store, expected version and pinned dependencies → receipt, restored copy or gap, confirmed state, ordered reads and approved writes only.",
+      "law": "Check prior contents before replacement and verify the result. Preserve an incompatible original. Reload paused with no inherited grant. Check every stored suffix beyond the cursor.",
+      "probe": "Reopen a saved HUD and compare restart hashes. Migrate an original and fork between queue runners using concurrent slots. Refuse starts/hour without a clock and window.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:21",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:31",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:32",
+        "build_tenants/main/code/projects/storage.ts:104",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:61",
+        "build_tenants/main/studies/one-world-play/README.md:41",
+        "build_tenants/main/studies/viewport-history/evidence/README.md:19",
+        "build_tenants/main/code/simulation/upgrade.ts:28",
+        "build_tenants/main/code/simulation/upgrade.ts:42",
+        "build_tenants/main/tests/runner-change.test.ts:66",
+        "build_tenants/main/tests/runner-change.test.ts:16"
+      ]
+    },
+    {
+      "id": "P17",
+      "name": "Propose, derive, build and verify a successor",
+      "standing": "composition",
+      "basis": "Sequence, Configuration and Message replay organise a controlled comparison. The study used a handwritten compiler and separately authorised assembly. STDO Builder recorded intake. Owner decisions and compiler meaning remain external.",
+      "contract": "Observation and proposed mapping × frozen seed, review and grants → candidate comparison or hold, preserved lineage, separately authorised intake followed by local build and checks.",
+      "law": "A proposal cannot commission itself. Reuse the existing receipt without resubmission. Isolate builds and keep verification separate from adoption.",
+      "probe": "Vary only the reviewed Back mapping across 1, 2, 2, 1. Check button parity, shortcut eligibility, geometry and effects. Repeat the 390 px case from equal scroll offsets before attributing the difference.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:40",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:57",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:32",
+        "specification/PRODUCT.md:97",
+        "build_tenants/main/studies/self-build/README.md:31",
+        "build_tenants/main/studies/self-build/README.md:33",
+        "build_tenants/main/studies/self-build/README.md:35",
+        "build_tenants/main/studies/self-build/README.md:37"
+      ]
+    },
+    {
+      "id": "P18",
+      "name": "Schedule computation within resource limits",
+      "standing": "candidate",
+      "basis": "Challenge Batch, Map and Fold with contention. Two slots made B eligible immediately. One-world initially admitted P before a tied receipt. The repaired order passed replay. Neither a generic cap nor tie ordering alone demonstrates a scheduler. T-027 reproduced G7 model arithmetic for 1,000 confirmations. Four workers fit at 850 ms and three missed the 1,000 ms deadline at 1,102 ms. A separate warm Node pool took 58.45 ms for 1,000 repeated synthetic confirmations. Peak memory and price remained unknown.",
+      "contract": "Competing work, capacity, clock and admission policy × available resources → assignments and timed events or a constraint witness, with waits and charges.",
+      "law": "Check capacity and deadline together. Measure performance before acceptance. No estimate establishes actual performance.",
+      "probe": "Replay competing jobs with one slot then two. Compare eligibility, waits, overhead and peak space. Reverse admission and seal on a tie and check whether equal work hides an ordering error.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:26",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:22",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:24",
+        "specification/PRODUCT.md:214",
+        "specification/requirements/TRADE.md:48",
+        "specification/requirements/TRADE.md:53",
+        "specification/requirements/TRADE.md:56",
+        "specification/requirements/TRADE.md:60",
+        "build_tenants/main/studies/one-world/README.md:75",
+        "build_tenants/main/studies/one-world/README.md:77",
+        ".ai-workspace/tickets/backlog/T-026-play-a-system-on-the-canvas.md:173",
+        "build_tenants/main/tests/queue-setup.test.ts:45",
+        ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:84",
+        ".ai-workspace/tickets/backlog/T-027-simulate-an-application-on-alternative-stacks.md:86",
+        "build_tenants/main/code/simulation/stacks/node.json:7",
+        "build_tenants/main/code/simulation/stacks/node.json:15",
+        "build_tenants/main/studies/one-world/README.md:69",
+        "build_tenants/main/studies/one-world/evidence/r4/before.log:20",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:20"
+      ]
+    },
+    {
+      "id": "P19",
+      "name": "Isolate, refuse and reconcile",
+      "standing": "composition",
+      "basis": "Proposed family of refusal and isolation under Sequence and interruption handling. Rejecting a crossed reply tests isolation alone. An interrupted Save additionally requires exact reconciliation against owner evidence.",
+      "contract": "Invalid request or interruption × current grant and state → refusal or isolation of affected work. For a pending effect, match request and command digest to owner evidence to distinguish completed, not_effected and completion_unknown.",
+      "law": "Preserve the accepted prefix and independent work. Ignore mismatched receipts. While completion is unknown, block retries and dependent effects pending authorised inspection.",
+      "probe": "Lose readback after a write and require completion_unknown with no second Save. Reconcile against the matching shelf. Fail before writing with prior bytes intact and expect not_effected. A changed command digest cannot confirm either.",
+      "refs": [
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:40",
+        "specification/requirements/COMPUTATIONAL_PATTERNS.md:31",
+        "specification/requirements/UX.md:37",
+        "specification/requirements/STDO_4.md:40",
+        "build_tenants/main/studies/self-build/03-calculus/README.md:61",
+        "build_tenants/main/studies/self-build/03-calculus/calculus.ts:32",
+        "build_tenants/main/code/projects/storage.ts:110",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:106",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:116",
+        "build_tenants/main/studies/one-world/evidence/r5-r6/candidate/proof.log:2",
+        "build_tenants/main/studies/one-world-play/evidence/checks-0.log:37",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:107",
+        "build_tenants/main/studies/self-build/03-calculus/project-checks.mjs:121"
+      ]
+    }
+  ]
+}

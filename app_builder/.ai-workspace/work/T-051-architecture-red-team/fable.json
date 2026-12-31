@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-30T04:18:13Z",
+  "end": "2026-12-30T05:06:57Z",
+  "exit": 0,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "session": "2ef8d26e-d64c-497e-9af6-3aa437438f4b",
+  "effort": "max",
+  "evidence": {
+    "live_process_arguments": {
+      "--model": "claude-fable-5-2",
+      "--effort": "max"
+    },
+    "init": {
+      "model": "claude-fable-5-2",
+      "tools": [],
+      "mcp_servers": [],
+      "session_id": "2ef8d26e-d64c-497e-9af6-3aa437438f4b",
+      "claude_code_version": "2.1.358",
+      "per_turn_effort_active": true
+    },
+    "status": "success",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "turns": 3,
+    "automatic_output_limit_continuations": 2,
+    "result_matches_assistant_text": true,
+    "tool_calls_logged": 0,
+    "mode": "no-session-persistence"
+  },
+  "packet": "984078acd69a86c64fdaf68942c92ac611de41357bd0289bff6ee288f5262719",
+  "input_bytes": 102467,
+  "answer": "fable.md",
+  "output_bytes": 12264,
+  "sha256": "08572fc34064e8cdf369c04d7ddf0da82e91f647c288da235d38f17a859ba51b"
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>Multiverse · Feature register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#162f35;font:16px/1.45 system-ui}
+header,main{max-width:1220px;margin:auto;padding:20px 28px}header,nav,.line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,.line{justify-content:space-between}
+header{border-bottom:1px solid #c4d0cc}a{color:#076654;text-underline-offset:.22em}header a{font-size:14px}h1,h2,h3,p{margin:0}h1{font:normal clamp(2.3em,5vw,4.3em)/1.08 Georgia;letter-spacing:-.04em}h2{font:normal 28px/1.2 Georgia}h3{font-size:1.12rem}
+.cap,small,code{font:600 12px/1.5 ui-monospace,monospace;color:#405e64}
+.cap{color:#076654;letter-spacing:.08em;text-transform:uppercase}.intro{max-width:80ch;margin:12px 0 20px;color:#425e61}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:9px 0 14px}
+button,input,select{background:#fff;color:inherit;border:1px solid #a1b6b1;border-radius:7px;padding:10px;font:inherit;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}button:hover{background:#e1f2ea}
+.grid button{display:flex;flex-direction:column;gap:9px;text-align:left;font-weight:600;font-size:15px;padding:13px}
+.grid button[aria-pressed=true]{color:#fff;background:#0a6158;border-color:#0a6158}
+.grid button[aria-pressed=true] small{color:#d9f4e3}
+.filters{display:grid;align-items:end;grid-template-columns:1fr minmax(220px,31%) auto;gap:10px;margin:20px 0 15px}
+.filters :is(input,select){display:block;width:100%;margin-top:5px;height:45px}
+.filters label,.line strong{font-weight:600;font-size:14px}#question{color:#33565a;background:#eaf1ec;padding:12px 16px;border-left:3px solid #39766f}
+#list{margin:15px 0 32px}section{margin:22px 0}section h2{margin-bottom:11px}
+article{border:1px solid #ccd9d4;border-radius:9px;background:#fff;margin:9px 0;padding:14px 16px}
+article .line{gap:10px}h3{flex:1;min-width:min(250px,100%)}.row{display:grid;grid-template-columns:75px 1fr 155px 45px;border-top:1px solid #dde6e3;padding:9px 0;gap:10px;align-items:baseline}
+.row span:last-child{text-align:right;font-size:14px;color:#3a5c59}.meta{color:#54666d;font-size:14px;margin:6px 0 11px}
+.meta b{color:#8c471b}footer{border-top:1px solid #a1b6b1;padding:16px 0 24px;font-size:14px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1975ac;outline-offset:2px}
+@media(max-width:935px){.grid{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:1fr 1fr auto}header{gap:8px}}
+@media(max-width:660px){header,main{padding:14px}nav{gap:10px}.grid{grid-template-columns:1fr 1fr}.grid button{gap:4px;padding:10px}.filters{grid-template-columns:1fr}article{padding:12px}.row{grid-template-columns:auto 1fr auto;gap:4px 10px}.row span:nth-child(2){grid-row:2;grid-column:1/-1}.line{gap:6px}h3{flex-basis:100%}}
+@media print{.filters,.grid,nav{display:none}article{break-inside:avoid}a{text-decoration:none}}
+</style></head>
+<body>
+<header><b>Multiverse &nbsp; / &nbsp; Product review</b><nav><a href="../../../FEATURES.csv" download>Export CSV</a><a href="SERVICES.md">Service proposal</a><a href="README.md">Handoff evidence</a><a href="../../feature-plan/index.html">PoC evidence</a></nav></header>
+<main>
+<div class="cap">Review inventory · 30 December 2026</div>
+<h1>What can we build and inspect?</h1>
+<p class="intro">Explore proposed actions by layer or choose a service boundary to examine. The transfer labels describe earlier experiments for the parent outcome. They say how far the evidence carries across versions.</p>
+<strong>Proposed service boundaries</strong>
+<div class="grid" id="services" role="group" aria-label="Service boundary"></div>
+<p id="question"></p>
+<div class="filters">
+<label>Find a feature<input type="search" id="query" placeholder="Try camera, receipt, T-051 or MV13"></label>
+<label>World model layer<select id="layer"><option value="">All six layers</option></select></label>
+<button type="button" id="clear">Show everything</button></div>
+<div class="line"><strong role="status" id="count"></strong><a href="../../../FEATURES.md">Read the full list</a></div>
+<div id="list"></div>
+<footer>One action can depend on several services. Each has one main boundary here. Requirements are related sources. Use the outcome link to review prior evidence and missing checks before making a delivery claim.</footer>
+</main>
+<script type="application/json" id="data">/*REGISTER*/</script>
+<script>
+const db=JSON.parse(document.getElementById('data').textContent)
+const $=id=>document.getElementById(id)
+const el=(tag,value,cls)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e}
+const link=(name,path)=>{const a=el('a',name);a.href='../../../'+path;return a}
+let selected=''
+for(const title of db.layers)$('layer').add(new Option(title,title))
+for(const [id,title] of Object.entries(db.boundaries)){
+ const button=el('button')
+ button.value=id
+ const n=db.actions.filter(r=>r['Proposed boundary']===id).length
+ button.append(el('small',id+' · '+n+' actions'),el('span',title))
+ button.onclick=()=>{selected=selected===id?'':id;render()}
+ $('services').append(button)
+}
+function render(){
+ for(const b of $('services').children)b.setAttribute('aria-pressed',String(selected===b.value))
+ const term=$('query').value.trim().toLowerCase().split(/\s+/)
+ const active=$('layer').value
+ const found=db.actions.filter(a=>(!selected||selected===a['Proposed boundary'])&&(!active||active===a.Layer)&&term.every(q=>Object.values(a).join(' ').toLowerCase().includes(q)))
+ const ids=new Set(found.map(a=>a.Outcome))
+ $('question').textContent=selected?db.questions[Number(selected[1])-1]:'A model service supplies the evidence. Multiverse must preserve the connection between the finding, its exact source and the reader’s own place.'
+ $('count').textContent=found.length+' of '+db.actions.length+' actions · '+ids.size+' outcomes · '+new Set(found.map(a=>a['Related requirement'])).size+' related requirements'
+ const list=$('list');list.replaceChildren()
+ if(!found.length)list.append(el('p','No matching actions. Change the search or select Show everything.'))
+ for(const layer of db.layers){
+  const rows=found.filter(a=>a.Layer===layer)
+  if(!rows.length)continue
+  const section=el('section');section.append(el('h2',layer))
+  for(const id of new Set(rows.map(a=>a.Outcome))){
+   const children=rows.filter(a=>a.Outcome===id),first=children[0]
+   const block=el('article'),head=el('div','','line'),meta=el('div','','meta')
+   head.append(link(id,first['Outcome reference']),el('h3',first['Outcome title']))
+   meta.append(el('b',first['Outcome transfer']),' · '+first['Outcome evidence rows']+' prior rows · '+first['Outcome tickets'])
+   block.append(head,meta)
+   for(const a of children){
+    const row=el('div','','row')
+    const src=link(a['Related requirement'],a['Requirement reference'])
+    src.title=a['Requirement title']
+    row.append(el('code',a.ID),el('span',a.Action),src,el('span',a['Proposed boundary']))
+    block.append(row)
+   }
+   section.append(block)
+  }
+  list.append(section)
+ }
+}
+$('layer').onchange=render
+$('query').oninput=render
+$('clear').onclick=()=>{selected='';$('query').value='';$('layer').value='';render()}
+render()
+</script></body></html>

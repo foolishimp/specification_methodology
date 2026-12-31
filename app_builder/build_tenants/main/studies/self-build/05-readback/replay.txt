@@ -1,0 +1,60 @@
+2026-12-28T20:25:27.217+00:00 qa1 2026-12-28T19:12:03.590Z receipt and three pins matched
+2026-12-28T20:25:27.217+00:00 qa2 2026-12-28T19:16:20.827Z receipt and three pins matched
+2026-12-28T20:25:27.218+00:00 qa3 2026-12-28T19:29:42.467Z receipt and three pins matched
+2026-12-28T20:25:27.218+00:00 qa4 2026-12-28T19:50:33.905Z receipt and three pins matched
+2026-12-28T20:25:27.218+00:00 qa4r 2026-12-28T19:57:00.897Z receipt and three pins matched
+2026-12-28T20:25:27.218+00:00 qa4s 2026-12-28T20:05:03.726Z receipt and three pins matched
+2026-12-28T20:25:27.218+00:00 qa5 2026-12-28T20:23:06.922Z receipt and three pins matched
+2026-12-28T20:25:27.218+00:00 QA4s context references PRIOR.md cb13282720fd724159d6098bbdc2e420575d992bdff7c2e3c7d564ba87e079ee
+2026-12-28T20:25:27.219+00:00 acknowledged 2026-12-28T19:53:53Z expiry 2026-12-28T20:08:29Z
+2026-12-28T20:25:27.219+00:00 qa4r reported decision 2026-12-28T19:57:14.000Z assembly 2026-12-28T19:57:16.379Z 2026-12-28T19:57:47.364Z
+2026-12-28T20:25:27.219+00:00 qa4s reported decision 2026-12-28T20:05:07.000Z assembly 2026-12-28T20:05:09.315Z 2026-12-28T20:05:41.207Z
+2026-12-28T20:25:27.234+00:00 /Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/dist/multiverse-lab/self-build 50/50 QA5 context matches
+seed ed2828d2afb4 16 native hashes
+successor e5845170a37c 16 native hashes
+18 links to 16 local files, no unexplained credential pattern hits
+50 files, ZIP SHA-256 d826a8d781a3b528b7256c780d361686eb4e8ac5f60aa5b0a0ee5c16c57e8f1a
+2026-12-28T20:25:28.441+00:00 /private/tmp/mv-readback-flfb_oqc/Multiverse 50/50 QA5 context matches
+2026-12-28T20:25:28.441+00:00 seed manifest.json dc80ed0cf7c789c27c72a11319e8dc391cc8bc1b9d1369bcf29dc887d49787ab 
+2026-12-28T20:25:28.441+00:00 seed proxy.mjs 9cc7c03520c4b30ec45bd105ee04c6a3537905afef98c04054c7344b933088b5 
+2026-12-28T20:25:28.443+00:00 seed index.html 9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3 ed2828d2afb4
+2026-12-28T20:25:28.445+00:00 seed embed.html ac9bf606d73b987090e15bb7f4b3e7dcd2ef18706cd9ad017ed93e676b3b2ca8 35616f312337
+2026-12-28T20:25:28.445+00:00 successor manifest.json ec608b9829fbf2ded234a125aff1dd11588f3171069245264ae6152327ffd1cd 
+2026-12-28T20:25:28.445+00:00 successor proxy.mjs 9cc7c03520c4b30ec45bd105ee04c6a3537905afef98c04054c7344b933088b5 
+2026-12-28T20:25:28.446+00:00 successor index.html d41359e95740b5034e8aad7d4040bacff817069e4aee911aad19a189ba05b6fa e5845170a37c
+2026-12-28T20:25:28.448+00:00 successor embed.html 8d2b10b952e541bb8f930879ca2340b95e9c330f09c58e2188537f7221116dc8 35616f312337
+2026-12-28T20:25:28.448+00:00 node /Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/05-results/verify.mjs --pair /private/tmp/mv-readback-flfb_oqc/Multiverse
+52 local study links resolved
+2026-12-28T20:25:29.440+00:00 summary matched 0f4fc759b9b8a035daa745ce45952a461d2c9c5e3316eeca3e320fd9905d21ee
+2026-12-28T20:25:29.440+00:00 node /Users/jim/src/apps/specification_methodology/app_builder/build_tenants/main/studies/self-build/05-next/recheck.mjs --pair /private/tmp/mv-readback-flfb_oqc/Multiverse --browser /private/tmp/mv-readback-flfb_oqc/Multiverse/files/comparison.json
+2026-12-28T20:25:29.470Z Scratch /private/tmp/t039-return.OFShr7 v24.7.0
+2026-12-28T20:25:29.478Z seed ed2828d2afb4 dc80ed0cf7c789c27c72a11319e8dc391cc8bc1b9d1369bcf29dc887d49787ab 16 verified
+2026-12-28T20:25:29.483Z successor e5845170a37c ec608b9829fbf2ded234a125aff1dd11588f3171069245264ae6152327ffd1cd 16 verified
+2026-12-28T20:25:29.483Z exact 390 successor window Y 810 815
+2026-12-28T20:25:29.483Z camera 390 successor window Y 810 815
+2026-12-28T20:25:29.483Z exact 1344 successor window Y 0 0
+2026-12-28T20:25:29.862Z Successor reopened original and inspected forward 38d993148b7267e930959a9d7109d5e2bfac34227aa6652773142b0e3b7e3503
+2026-12-28T20:25:30.157Z Created 84d4c45aea440c1e37f36e9b09f7f8d5598c134c63ae4334e34c429bc01dcb8c 427af2ab966698592dbc0a88a8770475f7d55a1f8f8181e254255ecc1c4b9964
+2026-12-28T20:25:30.344Z Composed b0aff4c1aa90e5753d4311e187c4e2f346ca820795fb21ca8eabcc2c3a69163d
+2026-12-28T20:25:30.422Z successor create refused Unsupported source ["back-screen","1","need"] · Does it matter to a reader? is unknown.
+2026-12-28T20:25:30.987Z seed projects-back-study verified, resumed and rendered
+2026-12-28T20:25:31.539Z seed show-return-place verified, resumed and rendered
+2026-12-28T20:25:31.539Z seed missing witness
+2026-12-28T20:25:31.610Z seed verify refused Missing or changed source ["back-screen","1"]
+2026-12-28T20:25:31.610Z seed same pin with substituted evidence
+2026-12-28T20:25:31.681Z seed verify refused Missing or changed source ["back-screen","1"]
+2026-12-28T20:25:32.384Z successor projects-back-study verified, resumed and rendered
+2026-12-28T20:25:32.932Z successor show-return-place verified, resumed and rendered
+2026-12-28T20:25:32.932Z successor missing witness
+2026-12-28T20:25:33.003Z successor verify refused Missing or changed source ["back-screen","1"]
+2026-12-28T20:25:33.003Z successor same pin with substituted evidence
+2026-12-28T20:25:33.075Z successor verify refused Missing or changed source ["back-screen","1"]
+2026-12-28T20:25:33.369Z Seed reopened untouched original
+2026-12-28T20:25:33.468Z Presented 35616f312337 61a768e994b8533a3d33a28009f0712f3c82296d6812db6e767ebdbbf78229fa
+2026-12-28T20:25:33.468Z project.json b0aff4c1aa90e5753d4311e187c4e2f346ca820795fb21ca8eabcc2c3a69163d
+2026-12-28T20:25:33.468Z packet/review.json 188b4037b461cdc9138a9451525a8daffbb30511fb86e79dfda6fcbd5a346b21
+2026-12-28T20:25:33.468Z packet/history.json 427af2ab966698592dbc0a88a8770475f7d55a1f8f8181e254255ecc1c4b9964
+2026-12-28T20:25:33.468Z packet/proposal.txt 8c0548552ccac8dd5c522b4de31c1db17607c65a26f64cbdcad1c7f22a5f46d6
+2026-12-28T20:25:33.468Z packet/proposal.sha256 5d93592ad7c67a812632c9f1418a198b4a2994bdc6ef6d1faef85691922c948b
+2026-12-28T20:25:33.468Z All five retained files matched
+2026-12-28T20:25:33.471+00:00 Operator events matched excluding scratch header and timestamps

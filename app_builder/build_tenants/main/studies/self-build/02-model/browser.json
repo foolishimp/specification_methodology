@@ -1,0 +1,333 @@
+{
+  "started": "2026-12-28T19:12:42.812Z",
+  "node": "v24.7.0",
+  "playwright": "1.58.2",
+  "html": "9e98e7d284afcceb66416f5989803502b08d198bbbebb0dff17f734f554322e3",
+  "inputs": {
+    "models.json": "fd279feb994e2ca81f3c71565d31bd3c848666fa80939a7cd071a89ee928ce2a",
+    "project.json": "d23c6e3f7ce55363202657ba018f99e64aa74213c1ec9dae17ef16f1a6136317",
+    "browser.mjs": "690ce7b0eb41e02dc3b5a1db5b58e6a1416e10b73933577f1d687278b842ed7c",
+    "io.mjs": "acb29e10ecf16e9b5878c38609d68069999b5f932769541dbdd6ef6994a13019"
+  },
+  "errors": [],
+  "unexpectedRequests": [],
+  "steps": [
+    {
+      "action": "import",
+      "subject": {
+        "model": "multiverse",
+        "revision": "study-1",
+        "item": "back"
+      },
+      "title": "What should Back restore?",
+      "focus": "location",
+      "source": "specification/requirements/UX.md#L16"
+    },
+    {
+      "action": "restart",
+      "subject": {
+        "model": "multiverse",
+        "revision": "study-1",
+        "item": "back"
+      },
+      "title": "What should Back restore?",
+      "focus": "zoom-in",
+      "source": "specification/requirements/UX.md#L16"
+    },
+    {
+      "action": "follow",
+      "subject": {
+        "model": "apps",
+        "revision": "study-1",
+        "item": "return"
+      },
+      "title": "Return in Projects",
+      "focus": "location",
+      "source": "build_tenants/main/code/projects/Projects.tsx#L190",
+      "expectedTrail": 4,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "location",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "follow",
+      "subject": {
+        "model": "computation",
+        "revision": "study-1",
+        "item": "pop"
+      },
+      "title": "Pop one visit",
+      "focus": "location",
+      "source": "specification/requirements/COMPUTATIONAL_PATTERNS.md#L43",
+      "expectedTrail": 5,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "location",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "follow",
+      "subject": {
+        "model": "software",
+        "revision": "study-1",
+        "item": "update"
+      },
+      "title": "Run the visit update",
+      "focus": "location",
+      "source": "build_tenants/main/code/projects/state.ts#L161",
+      "expectedTrail": 6,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "location",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "follow",
+      "subject": {
+        "model": "implementation",
+        "revision": "study-1",
+        "item": "slice"
+      },
+      "title": "The line that restores the view",
+      "focus": "location",
+      "source": "build_tenants/main/code/projects/state.ts#L198",
+      "expectedTrail": 7,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "location",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "follow",
+      "subject": {
+        "model": "implementation",
+        "revision": "study-1",
+        "item": "test"
+      },
+      "title": "Compare each prior view",
+      "focus": "location",
+      "source": "build_tenants/main/tests/projects.test.ts#L172",
+      "expectedTrail": 8,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "location",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "back",
+      "subject": {
+        "model": "implementation",
+        "revision": "study-1",
+        "item": "slice"
+      },
+      "title": "The line that restores the view",
+      "focus": "edge-[\"implementation\",\"study-1\",\"test\"]-out-[\"slice\",\"relation\",null,\"challenged by\",\"[\\\"implementation\\\",\\\"study-1\\\",\\\"test\\\"]\"]",
+      "source": "build_tenants/main/code/projects/state.ts#L198",
+      "expectedTrail": 7,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "edge-[\"implementation\",\"study-1\",\"test\"]-out-[\"slice\",\"relation\",null,\"challenged by\",\"[\\\"implementation\\\",\\\"study-1\\\",\\\"test\\\"]\"]",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "back",
+      "subject": {
+        "model": "software",
+        "revision": "study-1",
+        "item": "update"
+      },
+      "title": "Run the visit update",
+      "focus": "edge-[\"implementation\",\"study-1\",\"slice\"]-out-[\"update\",\"evidence\",null,\"read source\",\"[\\\"implementation\\\",\\\"study-1\\\",\\\"slice\\\"]\"]",
+      "source": "build_tenants/main/code/projects/state.ts#L161",
+      "expectedTrail": 6,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "edge-[\"implementation\",\"study-1\",\"slice\"]-out-[\"update\",\"evidence\",null,\"read source\",\"[\\\"implementation\\\",\\\"study-1\\\",\\\"slice\\\"]\"]",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "back",
+      "subject": {
+        "model": "computation",
+        "revision": "study-1",
+        "item": "pop"
+      },
+      "title": "Pop one visit",
+      "focus": "edge-[\"software\",\"study-1\",\"update\"]-out-[\"pop\",\"input\",\"implementation\",\"realised by\",\"[\\\"software\\\",\\\"study-1\\\",\\\"update\\\"]\"]",
+      "source": "specification/requirements/COMPUTATIONAL_PATTERNS.md#L43",
+      "expectedTrail": 5,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "edge-[\"software\",\"study-1\",\"update\"]-out-[\"pop\",\"input\",\"implementation\",\"realised by\",\"[\\\"software\\\",\\\"study-1\\\",\\\"update\\\"]\"]",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "back",
+      "subject": {
+        "model": "apps",
+        "revision": "study-1",
+        "item": "return"
+      },
+      "title": "Return in Projects",
+      "focus": "edge-[\"computation\",\"study-1\",\"pop\"]-out-[\"return\",\"input\",\"update\",\"compute\",\"[\\\"computation\\\",\\\"study-1\\\",\\\"pop\\\"]\"]",
+      "source": "build_tenants/main/code/projects/Projects.tsx#L190",
+      "expectedTrail": 4,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "edge-[\"computation\",\"study-1\",\"pop\"]-out-[\"return\",\"input\",\"update\",\"compute\",\"[\\\"computation\\\",\\\"study-1\\\",\\\"pop\\\"]\"]",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "back",
+      "subject": {
+        "model": "multiverse",
+        "revision": "study-1",
+        "item": "back"
+      },
+      "title": "What should Back restore?",
+      "focus": "edge-[\"apps\",\"study-1\",\"return\"]-out-[\"back\",\"relation\",null,\"trace the button\",\"[\\\"apps\\\",\\\"study-1\\\",\\\"return\\\"]\"]",
+      "source": "specification/requirements/UX.md#L16",
+      "expectedTrail": 3,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "edge-[\"apps\",\"study-1\",\"return\"]-out-[\"back\",\"relation\",null,\"trace the button\",\"[\\\"apps\\\",\\\"study-1\\\",\\\"return\\\"]\"]",
+          "scrollY": 0
+        }
+      ]
+    },
+    {
+      "action": "back",
+      "subject": {
+        "model": "multiverse",
+        "revision": "study-1",
+        "item": "whole"
+      },
+      "title": "From a question to a build",
+      "focus": "edge-[\"multiverse\",\"study-1\",\"back\"]-out-[\"whole\",\"relation\",null,\"investigate\",\"[\\\"multiverse\\\",\\\"study-1\\\",\\\"back\\\"]\"]",
+      "source": "specification/PRODUCT.md#L12",
+      "expectedTrail": 2,
+      "headlessCommands": [
+        {
+          "kind": "focus",
+          "place": "edge-[\"multiverse\",\"study-1\",\"back\"]-out-[\"whole\",\"relation\",null,\"investigate\",\"[\\\"multiverse\\\",\\\"study-1\\\",\\\"back\\\"]\"]",
+          "scrollY": 0
+        }
+      ]
+    }
+  ],
+  "build": "ed2828d2afb4",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+  "importAndSave": [
+    [
+      "setItem",
+      "multiverse.v1.model.[\"multiverse\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"apps\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"computation\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"software\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"implementation\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"navigation\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"modelling\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"observation\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"representation\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"workspace\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"runtime\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"agency\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.model.[\"evolution\",\"study-1\"]"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.project.mv-self-study-1"
+    ],
+    [
+      "setItem",
+      "multiverse.v1.project.mv-self-study-1"
+    ]
+  ],
+  "checkpoint": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1.25,
+    "scrollY": 0,
+    "focus": "zoom-in",
+    "active": {
+      "model": "multiverse",
+      "revision": "study-1"
+    },
+    "selection": {
+      "model": "multiverse",
+      "revision": "study-1",
+      "item": "back"
+    }
+  },
+  "afterRestart": [],
+  "outcome": "satisfied",
+  "screen": "2129dfc7bd14e2476f1a77c6ece70dde7950846bbb39463cb510a983ca0e03e3",
+  "finished": "2026-12-28T19:12:43.869Z"
+}

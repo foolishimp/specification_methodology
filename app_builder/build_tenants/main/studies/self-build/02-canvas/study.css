@@ -1,0 +1,7 @@
+
+.guide {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.guide button {background:#162f3c;color:#a5f3dd;border:1px solid #35605e;
+  border-radius:16px;font:600 13px Geist,sans-serif;padding:7px 12px}
+.guide button:hover {background:#23474d}
+aside :is(h1,.intro,.relation,code,summary) {overflow-wrap:anywhere}
+aside .intro {font-size:15px;line-height:1.55}

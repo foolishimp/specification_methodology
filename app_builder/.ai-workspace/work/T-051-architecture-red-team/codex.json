@@ -1,0 +1,28 @@
+{
+  "start": "2026-12-30T04:18:10Z",
+  "end": "2026-12-30T04:21:52Z",
+  "exit": 0,
+  "model": "gpt-6.3-astra",
+  "client": "OpenAI Codex v0.180.0",
+  "session": "01a2c52b-7a39-7650-b67a-f3d9bc81112d",
+  "effort": "max",
+  "evidence": {
+    "client_header": [
+      "OpenAI Codex v0.180.0",
+      "model: gpt-6.3-astra",
+      "provider: openai",
+      "sandbox: read-only",
+      "reasoning effort: max",
+      "session id: 01a2c52b-7a39-7650-b67a-f3d9bc81112d"
+    ],
+    "packet_echo_matched": true,
+    "final_message_matches_stdout_ignoring_final_lf": true,
+    "tool_calls_logged": 0,
+    "mode": "ephemeral"
+  },
+  "packet": "984078acd69a86c64fdaf68942c92ac611de41357bd0289bff6ee288f5262719",
+  "input_bytes": 102467,
+  "answer": "codex.md",
+  "output_bytes": 13893,
+  "sha256": "bce4edc8cbb66d366d4785686ebcaf477c1d7fe9fd85c9144cd8c7256f210a9a"
+}

@@ -1,0 +1,39 @@
+{
+  "format": "multiverse.model/1",
+  "id": "return-observation",
+  "revision": "1",
+  "title": "Back from reopened Evidence",
+  "owner": "Multiverse study",
+  "summary": "A local measurement of the existing Projects button on ed2828d2afb4.",
+  "items": [{
+    "id": "forward",
+    "title": "Six Tabs to focus Back",
+    "kind": "Recorded keyboard journey",
+    "basis": "observed",
+    "summary": "From Evidence on Recorded checks, six Tabs focused Back. Enter returned to Choose a task and focused tested by → Recorded checks. The trail fell from nine to eight. Shift+Tab took twenty steps on a separate route. Human effort remains unknown.",
+    "evidence": [
+      {
+        "title": "First visit at 1344 and 390 CSS pixels",
+        "source": "build_tenants/main/studies/self-build/01-observation/results/observations.json#/runs/1/visits/0",
+        "detail": "Also /runs/4/visits/0. The list offset matched. The link moved down on screen. Only default camera values were exercised."
+      },
+      {
+        "title": "Replay from a restored seed",
+        "source": "build_tenants/main/studies/self-build/01-reconciliation/replay/observations.json#/runs/0/visits/0",
+        "detail": "Also /runs/2/visits/0. Compare stops with the original and returned view with the saved last visit. No Web Storage writes were observed during instrumented post-restart runs."
+      },
+      {
+        "title": "Separate checks on saved inputs and images",
+        "source": "build_tenants/main/studies/self-build/01-reconciliation/check.log#L4",
+        "detail": "Lines 4–9 compare both storage files and four screenshots. The replay used supplied storage. This checks repeatability, not independent human use."
+      }
+    ]
+  }],
+  "links": [
+    {"from":"forward","kind":"evidence","label":"Earlier route on ca07ef92 only","to":{"model":"observation","revision":"study-1","item":"route"}},
+    {"from":"forward","kind":"relation","label":"Compare five Tabs on ca07ef92","to":{"model":"observation","revision":"study-1","item":"count"}},
+    {"from":"forward","kind":"relation","label":"Leaves open","to":{"model":"observation","revision":"study-1","item":"effort"}},
+    {"from":"forward","kind":"relation","label":"Motivates testing only","to":{"model":"evolution","revision":"study-1","item":"shortcut"}},
+    {"from":"forward","kind":"relation","label":"Button operation","to":{"model":"apps","revision":"study-1","item":"return"}}
+  ]
+}

@@ -1,0 +1,21 @@
+--- a/specification/PRODUCT.md
++++ b/specification/PRODUCT.md
+@@ -57,6 +57,18 @@
+ **Save project** preserves the work. **Resume** restores my own place. **Share view** lets me choose a perspective for someone else to open. Returning to a view leaves the work and its history intact. Reopening a project starts no execution.
+ 
+ Project membership leaves ownership, publication and authority with each source. The STDO Product Definition governs construction of Multiverse. The STDO Builder workspace holds authorised delivery work. A project can refer to that work without acquiring permission to perform it.
++
++## Explain and correct Multiverse through itself
++
++A modeller can take a capability of Multiverse itself, find the outcome it promises and follow the requirements, world models, calculations and design choices that realise it. Starting from a result or an interrupted attempt, the modeller can follow the evidence back to the exact revisions, assumptions and decisions that shaped it. Missing links, disagreements and unrealised requirements remain visible. These questions apply to a whole application and recursively to its parts and its relationships with peers.
++
++**Every world model requires a Lean definition.** The obligation begins with the first requirement. At that point an application already exists as a draft, even if its Lean definition is outstanding. A modeller may explore an incomplete draft and see its gaps. Before publishing a revision or relying on it as a formal dependency, identify and check its exact declarations, imports and assumptions. Show separately what the owner meant, what the declarations express, what has been proved under which premises, and what independent observation supports in practice.
++
++An example can involve several world models. A model can participate in many examples. An application has its own definition as a compound world model. Its own Lean definition identifies each participating revision, the interpretation of each connection and the obligations that arise only when those models work together. The computational calculus is itself a world model. The design selects permitted operations and binds them to the application. Showing the same model twice creates two appearances. It does not create a second definition, grant or execution.
++
++**The modeller can correct the responsible decision.** For example, when following a receipt the modeller must see only producers supported for that receipt in the current permitted record. If the record discloses none, keep the current place and explain the limit. If a move is possible, the modeller can retrace the exact visit. Across project changes and restarts, Resume restores my private place and history. Check current access before showing the result. If the original place has become unavailable, explain the gap, preserve the permitted references for recovery and offer the overview. Returning never restores authority or starts a run.
++
++A proposed correction identifies the first decision that the evidence shows to be inadequate and the consumers it affects. The owner can compare revisions on the same question, preserve unaffected decisions, reject a proposed change or return to a previous supported revision. The original events, findings, unresolved challenges and continuing duties survive. When the evidence cannot distinguish causes, the modeller can see what remains to be established.
+ 
+ ## How requirements evolve
+ 

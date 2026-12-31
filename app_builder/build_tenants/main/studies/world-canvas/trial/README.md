@@ -1,6 +1,6 @@
 # Harbour Works and the Builder window
 
-[Design and controls](DESIGN.md) · [STDO 3.3.6 results](evidence-v3.3.6.json) · [T-037 restart](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
+[Design and controls](DESIGN.md) · [STDO beta.4 results](evidence-v4.0.0-beta.4.json) · [STDO 3.3.6 results](evidence-v3.3.6.json) · [T-037 restart](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
 
 The local owner performed the same six commands with zero, one and three readers. Each run of the schedule produced the same command history, traces and simulated charges. Separately, a browser reading 13 Builder frames visited 13 placement rows even with 100,000 additional positions outside its window. Each of the nine checks detected a deliberately faulty implementation.
 
@@ -9,8 +9,9 @@ The local owner performed the same six commands with zero, one and three readers
 Use the main tenant’s existing packages, Playwright Chromium, Node 24.7.0 and the private installation. From the repository root run
 
 ```sh
-. scripts/stdo-env.sh
-cd app_builder/build_tenants/main/studies/world-canvas/trial
+cd app_builder
+. ../scripts/stdo-env.sh
+cd build_tenants/main/studies/world-canvas/trial
 node preview.mjs
 ```
 

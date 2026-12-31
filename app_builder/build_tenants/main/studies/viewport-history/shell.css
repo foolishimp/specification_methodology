@@ -1,0 +1,380 @@
+.vh-shell {
+  --vh-accent: #72e4cf;
+  --vh-muted: #a1b4ca;
+  --vh-line: #283a51;
+  --vh-panel: #0d1929;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: #f2f7ff;
+  background: #080f1c;
+}
+.vh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.vh-bar, .vh-brand, .vh-controls, .vh-memory, .vh-warning,
+.vh-heading, .vh-heading h2, .vh-log h3, .vh-meta, .vh-editor {
+  display: flex;
+  align-items: center;
+}
+.vh-bar {
+  flex: none;
+  padding: 9px 16px;
+  gap: 16px;
+  font-size: 13px;
+  color: #d2deec;
+  background: #0a1422;
+  border-bottom: 1px solid var(--vh-line);
+  white-space: nowrap;
+}
+.vh-brand {
+  gap: 9px;
+  color: #f7faff;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.65px;
+  margin-right: 5px;
+}
+.vh-brand svg.lucide {
+  color: var(--vh-accent);
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+  transform: rotate(-6deg);
+}
+.vh-brand small {
+  color: var(--vh-muted);
+  border: 1px solid #30445c;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-weight: 530;
+  font-size: 10.5px;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.vh-controls {gap: 3px}
+.vh-controls + .vh-controls {
+  border-inline-start: 1px solid var(--vh-line);
+  padding-inline-start: 12px;
+}
+.vh-bar button {gap: 6px}
+.vh-caption, .vh-hint {font-size: 12px; color: var(--vh-muted)}
+.vh-caption {margin-right: 4px}
+.vh-bar .vh-letter {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  font-weight: 630;
+  background: #152236;
+  border: 1px solid #2d4058;
+  border-radius: 6px;
+}
+.vh-bar .vh-letter[aria-pressed=true],
+.vh-filters button[aria-pressed=true] {
+  color: var(--vh-accent);
+  border-color: #4fb6a7;
+  background: #143536;
+  font-weight: 680;
+}
+.vh-hint {margin: 0 auto}
+.vh-memory {margin-left: auto; gap: 9px}
+.vh-history {
+  color: var(--vh-accent);
+  background: #112d34;
+  border: 1px solid #295455;
+  padding-inline: 12px;
+}
+.vh-history[aria-expanded=true] {border-color: var(--vh-accent)}
+.vh-warning {
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #382c20;
+  color: #ffdb9d;
+  font-size: 13px;
+  padding: 6px 16px;
+}
+.vh-warning span {flex: 1 1 260px}
+.vh-warning button, .vh-confirm button {
+  color: #ffdb9d;
+  border: 1px solid #af9162;
+  padding: 6px 10px;
+}
+.vh-confirm {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: #382c20;
+  color: #ffdb9d;
+  border-radius: 0 0 10px 10px;
+  font-size: 13px;
+}
+.vh-confirm p {width: 100%; margin: 0; line-height: 1.45}
+.vh-notice:not(:empty) {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  border: 1px solid #376d69;
+  border-radius: 20px;
+  padding: 7px 16px;
+  background: #102c33;
+  color: #aff8e9;
+  font-size: 13px;
+  font-weight: 540;
+  box-shadow: 0 6px 24px #02081899;
+  pointer-events: none;
+}
+
+/* The only overflow for split geometry is here, outside the pane viewports. */
+.vh-workspace {position: relative; flex: 1; min-height: 0; isolation: isolate}
+.vh-stage, .vh-surface {position: absolute; inset: 0}
+.vh-stage {z-index: 0}
+.vh-surface, .vh-log {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #46617c #091420;
+  outline-offset: -3px;
+}
+.vh-surface {container-type: size}
+.vh-tree, .vh-split, .vh-track, .vh-window, .vh-leaf {width: 100%; height: 100%}
+.vh-split, .vh-track, .vh-leaf {min-width: 0; min-height: 0}
+.vh-split {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+/* Nested splits can give one track more space than the whole screen.
+   Keep its map and controls together while scrolling through that track. */
+.vh-window {
+  position: sticky;
+  top: 0;
+  left: 0;
+  max-width: max(var(--vh-min-width), 100cqw);
+  max-height: max(var(--vh-min-height), 100cqh);
+}
+.vh-leaf {overflow: hidden; position: relative; isolation: isolate}
+.vh-leaf::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  border: 1px solid #304159;
+}
+.vh-leaf[data-active=true]::after {
+  border-color: var(--vh-accent);
+  box-shadow: inset 0 0 0 1px #72e4cf42;
+}
+.vh-divider {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #111f30;
+  color: #adc2d9;
+  user-select: none;
+  touch-action: none;
+  outline-offset: -2px;
+}
+.vh-divider[aria-orientation=vertical] {cursor: col-resize}
+.vh-divider[aria-orientation=horizontal] {cursor: row-resize}
+.vh-divider svg.lucide {
+  position: absolute;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.4;
+}
+.vh-divider:hover, .vh-divider:focus-visible, .vh-divider[data-dragging=true] {
+  background: #24515a;
+  color: #adfff1;
+}
+
+/* The drawer overlays the maps so opening history leaves their framing intact. */
+.vh-drawer {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 auto;
+  width: min(438px, 100%);
+  background: var(--vh-panel);
+  border-left: 1px solid #3a516a;
+  box-shadow: -12px 0 45px #03091480;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+.vh-heading {
+  justify-content: space-between;
+  padding: 11px 15px 11px 20px;
+  border-bottom: 1px solid var(--vh-line);
+}
+.vh-heading h2 {gap: 9px; font-size: 19px; letter-spacing: -.03em}
+.vh-heading h2 svg.lucide {color: var(--vh-accent); width: 21px; height: 21px}
+.vh-icon {
+  color: var(--vh-muted);
+  border-radius: 6px;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+.vh-log {padding: 13px 16px 22px; overflow-wrap: anywhere}
+.vh-explain, .vh-empty {color: var(--vh-muted); font-size: 12.5px; line-height: 1.55}
+.vh-empty {padding: 11px; border-radius: 8px; border: 1px dashed #395069; text-align: center}
+.vh-log h3 {
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  letter-spacing: -.01em;
+  margin: 20px 0 10px;
+}
+.vh-log h3 svg, .vh-entry[data-pinned] .vh-row-tools button:first-child {color: var(--vh-accent)}
+.vh-pins {min-height: 28px; gap: 6px; font-weight: 600; padding: 2px 5px; margin: -5px}
+.vh-pins svg.lucide:last-child {color: var(--vh-muted); width: 14px}
+.vh-pins[aria-expanded=false] svg:last-child {transform: rotate(-90deg)}
+.vh-log h3 span {color: var(--vh-muted); font-size: 12px; font-weight: 500}
+.vh-log h3 .vh-limit {margin-inline-start: auto; font-size: 11px; font-weight: 410}
+.vh-filters {
+  display: grid;
+  grid-template-columns: 1.4fr 1.25fr 1.15fr;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.vh-filters button {
+  color: #b2c5db;
+  padding: 4px;
+  font-size: 12px;
+  min-height: 30px;
+  border: 1px solid var(--vh-line);
+}
+.vh-entry {
+  --vh-offset: 84px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 37px;
+  align-items: center;
+  border: 1px solid var(--vh-line);
+  background: #111f31;
+  border-radius: 10px;
+  margin-bottom: 7px;
+}
+.vh-entry[data-pinned] {background: #10252f; border-color: #285054}
+.vh-entry:focus-within, .vh-entry:hover {border-color: #526c86}
+.vh-entry .vh-recall {
+  justify-content: start;
+  padding: 11px 6px 11px 11px;
+  gap: 12px;
+  align-self: stretch;
+  outline-offset: -2px;
+}
+.vh-mini {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--vh-muted);
+  font-size: 11px;
+  font-weight: 480;
+}
+.vh-thumbnail {
+  width: 61px;
+  height: 42px;
+  border-radius: 5px;
+  background: #06111d;
+  fill: #475f7a;
+  stroke: #091521;
+  stroke-width: 1.75;
+}
+.vh-lit {fill: var(--vh-accent)}
+.vh-info {display: grid; min-width: 0; gap: 3px; flex: 1}
+.vh-info strong {font-size: 13.5px; font-weight: 610; line-height: 1.32}
+.vh-meta {justify-content: space-between; flex-wrap: wrap; gap: 3px; font-size: 11px; color: #b1c5dd}
+.vh-meta span {color: var(--vh-accent); font-weight: 560}
+.vh-meta time {font-variant-numeric: tabular-nums; font-weight: 420}
+.vh-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: #afc2d9;
+  font-size: 11.5px;
+  font-weight: 430;
+}
+.vh-places > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vh-places b {margin-right: 4px; color: #d8e6f8; font-weight: 620}
+.vh-places b[data-current=true] {color: var(--vh-accent); text-decoration: underline}
+.vh-row-tools {display: grid; gap: 2px}
+.vh-row-tools svg.lucide {width: 16px; height: 16px}
+.vh-add {
+  grid-column: 1/-1;
+  justify-self: start;
+  margin: 0 0 6px calc(var(--vh-offset) - 6px);
+  color: var(--vh-accent);
+  padding: 2px 6px;
+  font-size: 12px;
+  min-height: 26px;
+}
+.vh-editor {grid-column: 1/-1; padding: 2px 6px 10px 10px; gap: 4px}
+.vh-editor input {
+  background: #081422;
+  border: 1px solid #375471;
+  border-radius: 6px;
+  min-width: 0;
+  flex: 1;
+  padding: 7px 9px;
+}
+.vh-editor button:first-of-type {color: var(--vh-accent)}
+
+@media (max-width: 1380px) {
+  .vh-hint {display: none}
+}
+@media (max-width: 1000px) {
+  .vh-bar {gap: 10px; padding-inline: 10px}
+  .vh-caption, .vh-controls + .vh-controls button:last-child span {display: none}
+  .vh-controls + .vh-controls {padding-inline-start: 8px}
+}
+@media (max-width: 860px) {
+  .vh-controls button span, .vh-memory button:first-child span {display: none}
+  .vh-brand {margin-right: 0}
+}
+@media (max-width: 680px) {
+  .vh-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    padding: 6px 10px;
+  }
+  .vh-brand {font-size: 16px; gap: 6px}
+  .vh-brand svg.lucide {width: 21px; height: 21px}
+  .vh-brand small {font-size: 9px; padding: 2px 4px}
+  .vh-memory {grid-area: 1/2; gap: 3px}
+  .vh-history {padding-inline: 8px}
+  .vh-controls + .vh-controls {justify-content: end; padding: 0; border: none}
+  .vh-controls button {min-height: 32px; padding: 4px 10px}
+  .vh-bar .vh-letter {width: 32px; min-height: 32px}
+}
+@media (max-width: 390px) {
+  .vh-bar {padding-inline: 6px}
+  .vh-brand {gap: 4px}
+  .vh-log {padding-inline: 9px}
+  .vh-filters {grid-template-columns: auto auto auto; gap: 3px}
+  .vh-filters button {font-size: 11px}
+  .vh-entry .vh-recall {padding-left: 7px; gap: 8px}
+  .vh-thumbnail {width: 48px; height: 33px}
+  .vh-entry {--vh-offset: 63px}
+}
+@media (max-width: 324px) {
+  .vh-brand svg.lucide {display: none}
+  .vh-filters {grid-template-columns: 1fr 1fr}
+}

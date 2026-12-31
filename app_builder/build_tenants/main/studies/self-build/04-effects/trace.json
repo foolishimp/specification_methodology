@@ -1,0 +1,196 @@
+{
+  "before": {
+    "compare": "unsupported receiver",
+    "revoked": [
+      "share"
+    ],
+    "dropped": "complete",
+    "otherInvocation": "complete",
+    "writes": 1
+  },
+  "recorded": [
+    {
+      "width": 1344,
+      "build": "ed2828d2afb4",
+      "tabs": 6,
+      "activation": "Enter",
+      "trail": [
+        9,
+        8
+      ],
+      "command": {
+        "kind": "focus",
+        "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+        "scrollY": 0
+      },
+      "view": "c2d142c137094108a1a74b81fdac66d3780b06ed78654588c94d461ff085077b",
+      "dirty": true,
+      "writes": 0
+    },
+    {
+      "width": 390,
+      "build": "ed2828d2afb4",
+      "tabs": 6,
+      "activation": "Enter",
+      "trail": [
+        9,
+        8
+      ],
+      "command": {
+        "kind": "focus",
+        "place": "edge-[\"stdo-builder\",\"2\",\"probe\"]-out-[\"take-up\",\"evidence\",null,\"tested by\",\"[\\\"stdo-builder\\\",\\\"2\\\",\\\"probe\\\"]\"]",
+        "scrollY": 0
+      },
+      "view": "c2d142c137094108a1a74b81fdac66d3780b06ed78654588c94d461ff085077b",
+      "dirty": true,
+      "writes": 0
+    }
+  ],
+  "self": {
+    "camera": {
+      "x": 67,
+      "y": -29,
+      "zoom": 1.6,
+      "scrollY": 37
+    },
+    "command": {
+      "kind": "focus",
+      "place": "edge-[\"apps\",\"study-1\",\"return\"]-out-[\"back\",\"relation\",null,\"trace the button\",\"[\\\"apps\\\",\\\"study-1\\\",\\\"return\\\"]\"]",
+      "scrollY": 37
+    },
+    "view": "e2c04c2c554d8092f72f8b81f40733ebb16af8758e82ab4325e76a8cf9c8b79e",
+    "current": {
+      "model": "return-observation",
+      "revision": "1",
+      "item": "forward"
+    }
+  },
+  "machines": {
+    "recovery": {
+      "from": "Trail 7 → 8 · transfer@1/place",
+      "trial": "Trail 7 → 7 · recovery@1/match",
+      "frame": {
+        "depth": 1,
+        "visit": "e860827d2be642ea011edbac708cfde7893af240ec643ab372116eafa4a397b0",
+        "focus": null,
+        "x": 67,
+        "y": -29,
+        "zoom": 1.6
+      }
+    },
+    "handover": {
+      "from": "Held at close",
+      "trial": "Eligible · $6.00",
+      "frame": {
+        "depth": 1,
+        "visit": "d6e4f767291646c50403519c72e7ab6aa56c6caae2b0d10458acdc556cdb2c7a",
+        "focus": null,
+        "x": 67,
+        "y": -29,
+        "zoom": 1.6
+      }
+    },
+    "settlement": {
+      "from": "USD 4,250.00 · due Tuesday 10 March 2026",
+      "trial": "USD 4,500.00 · due Tuesday 10 March 2026",
+      "frame": {
+        "depth": 1,
+        "visit": "31781d5d5e94ca92468fff69bda26825907641588580cdc72f5ffa6335cf7752",
+        "focus": null,
+        "x": 67,
+        "y": -29,
+        "zoom": 1.6
+      }
+    }
+  },
+  "reviewer": {
+    "from": "Held at close",
+    "trial": "Eligible · $6.00",
+    "frame": {
+      "depth": 1,
+      "visit": "83d2105bc87d2f9036708d1cbdfac540e0849b59dd5fbff947351695af9706f2",
+      "focus": null,
+      "x": 67,
+      "y": -29,
+      "zoom": 1.6
+    }
+  },
+  "storage": [
+    {
+      "record": {
+        "id": 1,
+        "commandSha256": "1470db7a29c85e902dd983e025afc21211d472a193f4eeba2881732e0485f2f5",
+        "status": "completed",
+        "message": "Saved in this browser.",
+        "run": "saved",
+        "action": 1,
+        "basis": "9298345ba8d7fead55ed995a4b24d15befc3b20f756a990ac40e4f3f97a2c9be",
+        "producer": "projects/storage.save",
+        "standing": "observed in memory"
+      },
+      "effects": [
+        "focus",
+        "save",
+        "load"
+      ],
+      "writes": 1,
+      "confirmed": "receipt",
+      "trace": "6ac8e3bad9d68efd63c1bd64ca4e7125b9b70e39193f07dc898181d36ee596e5"
+    },
+    {
+      "record": {
+        "id": 1,
+        "commandSha256": "1470db7a29c85e902dd983e025afc21211d472a193f4eeba2881732e0485f2f5",
+        "status": "completion_unknown",
+        "message": "Could not verify multiverse.v1.project.5d3d2c18-5d47-4c52-a353-f384f65961b1. Refresh and check the stored record before retrying.",
+        "run": "lost",
+        "action": 1,
+        "basis": "9298345ba8d7fead55ed995a4b24d15befc3b20f756a990ac40e4f3f97a2c9be",
+        "producer": "projects/storage.save",
+        "standing": "observed in memory"
+      },
+      "effects": [
+        "focus",
+        "save"
+      ],
+      "writes": 1,
+      "retry": "reconcile original request",
+      "confirmed": "fresh readback",
+      "trace": "5b30caa343e6271acd52eb129475894d4b7054720a6ba0fed33bb5e00f662a88"
+    }
+  ],
+  "protection": {
+    "trigger": 1,
+    "original": "3e881cf6f02ee690382df338b9e458376ffb8c208a462899e884f2a98919a34b",
+    "withoutMandate": null,
+    "effect": {
+      "type": "withdraw",
+      "seq": 2
+    },
+    "evidence": {
+      "run": "share-A",
+      "share": "c506b165-9f4c-49bc-a486-27fa6188dc5f",
+      "holder": "custodian",
+      "clock": "fixture ticks",
+      "now": 3,
+      "deadline": 4,
+      "mandate": "c051295b5f73617fcd48b83512534d83480a128ad3aaa7d4e0eb95971e29eaf7",
+      "prior": "d6f6afe4fafaa18e193a3e50657d8e334fd885ae525410851a0a9dae4d1ded7a",
+      "producer": "03-calculus/projectStep",
+      "command": "7fa77877d98b828966679e4b2e377a2dddad9aeed3e00bbf1c5e62e1152b00f6",
+      "standing": "local withdrawal requested"
+    },
+    "lateAt": 6,
+    "overdue": true
+  },
+  "choices": {
+    "fixed": "audit-copy",
+    "simulated": {
+      "actor": "visiting modeller",
+      "prompt": "5c2a2a1641eec87f9a3d0d007df0cdc1039f0c47141a565100ff0c1434174e67",
+      "pick": "terminal-copy"
+    },
+    "dispatch": "reader",
+    "cancel": "cancelled"
+  }
+}

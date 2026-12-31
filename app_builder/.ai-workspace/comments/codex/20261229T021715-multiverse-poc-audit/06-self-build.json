@@ -1,0 +1,2043 @@
+{
+  "studies": [
+    {
+      "id": "F01",
+      "name": "Recover the working seed",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 1, tasks 1–3. Can we recover the dirty build, identify what it can do and trace the dependencies behind those claims?",
+      "lineage": "Navigation 5 already placed Multiverse in a seven-world atlas and displayed a recovery decision. This freeze inventories that work alongside the native editors and Projects.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:35",
+        ".ai-workspace/comments/codex/20261228T224807_STRATEGY_multiverse-product-definition.md:260",
+        "build_tenants/main/studies/self-build/01-baseline/README.md:34",
+        "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:35",
+        "build_tenants/main/studies/navigation-calculus-5/README.md:22",
+        "build_tenants/main/design/COVERAGE.md:48"
+      ],
+      "limits": "Dependencies came separately. The study preserved selected working bytes and examples. It excluded client installations, personal state and Git history. The feature inventory is wider than the replay.",
+      "features": [
+        {
+          "name": "Restore a dirty snapshot",
+          "status": "observed",
+          "proof": "Recovery verified 1,376 normalised files including modified and untracked inputs, original blobs and failure logs. Source comparison and repacking passed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:1",
+            "build_tenants/main/studies/self-build/01-baseline/README.md:36",
+            "build_tenants/main/studies/self-build/01-baseline/README.md:37",
+            "build_tenants/main/studies/self-build/01-baseline/README.md:70"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P01"
+          ]
+        },
+        {
+          "name": "Reject damaged recovery",
+          "status": "observed",
+          "proof": "Corrupt archive, occupied destination, surplus file and a flipped model bit failed. The original passed again.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/README.md:69",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:2"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Recover historical review subjects",
+          "status": "partial",
+          "proof": "Originals and retained patches recovered 423 of 447 final and 417 of 441 initial entries. Each lacked 24 client files.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:4",
+            "build_tenants/main/studies/self-build/01-baseline/README.md:44"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P16"
+          ]
+        },
+        {
+          "name": "Bind toolchain separately",
+          "status": "observed",
+          "proof": "The offline cache missed. Installed copies matched 117 lock entries with optional entries absent. Restored replay matched the dependency tree digest.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/README.md:66",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:7",
+            "build_tenants/main/studies/self-build/01-reconciliation/README.md:15"
+          ],
+          "models": [
+            "M12"
+          ],
+          "patterns": [
+            "P01",
+            "P17"
+          ]
+        },
+        {
+          "name": "Rebuild offline pages",
+          "status": "observed",
+          "proof": "Application and simulation rebuilt. All 392 tenant tests and 67 Navigation 5 tests passed on the frozen inputs.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:12",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:20",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:27"
+          ],
+          "models": [
+            "M12",
+            "M04"
+          ],
+          "patterns": [
+            "P17",
+            "P11"
+          ]
+        },
+        {
+          "name": "Probe saved examples",
+          "status": "observed",
+          "proof": "Recovery distinguished missing and changed sources, six Back steps and an empty refusal. Application histories retained parent and current review with format separation.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:13",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:14",
+            "build_tenants/main/studies/self-build/01-baseline/projects.mjs:1"
+          ],
+          "models": [
+            "M01",
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Expose scheduling limits",
+          "status": "partial",
+          "proof": "The G7 probe recorded a 204 ms wait for batch four and a finish 54 ms late, four v2 regression passes and 16 v3 reference exchanges. No session implementation ran.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:15",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:16",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:17"
+          ],
+          "models": [
+            "M04",
+            "M13"
+          ],
+          "patterns": [
+            "P18",
+            "P11"
+          ]
+        },
+        {
+          "name": "Inventory authoring and assembly",
+          "status": "implemented",
+          "proof": "Inherited world drafts, revision comparison and pinned calculation reuse sit alongside G7 canvas composition, payable simulation, forks and comparisons. The inventory supplies code paths without a fresh author journey.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:11",
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:12"
+          ],
+          "models": [
+            "M03",
+            "M13",
+            "M01"
+          ],
+          "patterns": [
+            "P02",
+            "P10",
+            "P16"
+          ]
+        },
+        {
+          "name": "Inventory run and conversation tools",
+          "status": "implemented",
+          "proof": "The inherited Play and review paths separate run inspection, proposal revisions, guided Follow and private conversation selection. This inventory alone gives no live dispatch evidence.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:13",
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:14",
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:15",
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:16"
+          ],
+          "models": [
+            "M04",
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P03",
+            "P07"
+          ]
+        },
+        {
+          "name": "Locate earlier multi-view evidence",
+          "status": "partial",
+          "proof": "Earlier studies split and pinned time and standpoint or duplicated a viewport and compared runs. The inventory records those precedents without retesting independent observers here.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:23",
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:24"
+          ],
+          "models": [
+            "M10",
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P15",
+            "P09",
+            "P10"
+          ]
+        },
+        {
+          "name": "Map seven record families",
+          "status": "partial",
+          "proof": "The snapshot check verified 12 retained inputs. Writers mapped local identities, purpose, knowledge, behaviour, claims, composition and assessment by hand. Missing ancestry, duties and authority still need examination.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:6",
+            "build_tenants/main/studies/self-build/01-baseline/DEPENDENCIES.md:7",
+            "build_tenants/main/studies/self-build/01-baseline/DEPENDENCIES.md:25",
+            "build_tenants/main/studies/self-build/README.md:29"
+          ],
+          "models": [
+            "M01",
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P02",
+            "P11"
+          ]
+        },
+        {
+          "name": "Read the earlier Multiverse proposal",
+          "status": "observed",
+          "proof": "The saved build-multiverse application and review passed the reader with both recovery sources. An analyst reconstructed revision one and recorded feedback in revision two. The two project formats rejected each other. That review produced no executable successor.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-baseline/CAPABILITIES.md:14",
+            "build_tenants/main/studies/self-build/01-baseline/smoke.txt:14",
+            ".ai-workspace/comments/codex/20261228T224807-multiverse-product-definition/build-multiverse/review.json:1"
+          ],
+          "models": [
+            "M01",
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Measure Projects Back",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 1 task 2, revisited in Stage 3. What does keyboard return actually restore across builds and widths?",
+      "lineage": "A later historical replay adapted the probe for revision 1 on ca07ef92. The current ed2828d2afb4 observation used stdo-builder revision 2. Both covered 1344 and 390 px.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:36",
+        "build_tenants/main/studies/self-build/01-observation/README.md:5",
+        "build_tenants/main/studies/self-build/03-history/README.md:3",
+        "build_tenants/main/studies/self-build/03-history/README.md:5",
+        "build_tenants/main/studies/self-build/03-history/README.md:7"
+      ],
+      "limits": "Different builds changed several files. Counts describe scripted routes, with no causal attribution, shortest-path proof or measurement of human effort.",
+      "features": [
+        {
+          "name": "Reopen a saved question",
+          "status": "observed",
+          "proof": "Three setup writes including two Ctrl+S saves preceded restart. Projects reopened Recorded checks at Evidence, retaining Work intake and List.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-observation/README.md:18",
+            "build_tenants/main/studies/self-build/01-observation/README.md:27"
+          ],
+          "models": [
+            "M07",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Count keyboard travel",
+          "status": "observed",
+          "proof": "First focus required 6 Tabs or 20 reverse steps versus 5 or 19 historically. Nine visits totalled 91 or 162 versus 78 or 149, excluding Enter.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-observation/README.md:9",
+            "build_tenants/main/studies/self-build/01-observation/README.md:10",
+            "build_tenants/main/studies/self-build/01-reconciliation/README.md:19",
+            "build_tenants/main/studies/self-build/03-history/README.md:3"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P06",
+            "P11"
+          ]
+        },
+        {
+          "name": "Restore the trail prefix",
+          "status": "observed",
+          "proof": "Enter consumed one visit from nine and selected Choose a task. All returned prefixes matched. Default camera values could hide a reset.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-observation/README.md:18",
+            "build_tenants/main/studies/self-build/01-observation/README.md:19",
+            "build_tenants/main/studies/self-build/03-history/README.md:3"
+          ],
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P14",
+            "P05"
+          ]
+        },
+        {
+          "name": "Exact pixel restoration",
+          "status": "refuted",
+          "proof": "Desktop inspector offset went from 610 to 349 and phone window offset from 1014 to 810. The link remained visible despite both shifts.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-observation/README.md:20",
+            "build_tenants/main/studies/self-build/01-observation/README.md:24",
+            "build_tenants/main/studies/self-build/01-observation/README.md:25"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P11"
+          ]
+        },
+        {
+          "name": "Watch restart effects",
+          "status": "observed",
+          "proof": "After restart the probe saw no storage writes, mutations, external requests, downloads, sockets or page errors.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-observation/README.md:27"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reproduce from recovered inputs",
+          "status": "observed",
+          "proof": "The first manifest lacked repeated images and storage. Restored replay matched 284 source rows, two supplied storage files and four images. Digest tampering failed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/01-reconciliation/README.md:11",
+            "build_tenants/main/studies/self-build/01-reconciliation/README.md:13"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Trace Multiverse through itself",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 2 tasks 4–6. Can a native project explain its own Back action across model boundaries and reopen it?",
+      "lineage": "Earlier Inspect followed the reader from origin through controls, transition, answer and renderer. It also read a revision 5 improvement proposal. Here a constructed project traces an obligation to application, operation, software, source and test.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:38",
+        "build_tenants/main/studies/navigation-calculus/README.md:9",
+        "build_tenants/main/studies/navigation-calculus/README.md:12",
+        "build_tenants/main/studies/self-build/02-model/README.md:5",
+        "build_tenants/main/studies/self-build/02-integration/README.md:5",
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:111"
+      ],
+      "limits": "The canvas has separate navigation. The later evidence supplement covers four readings in depth. Null ancestry stays unknown. No unified native history, simultaneous observers or adoption follows.",
+      "features": [
+        {
+          "name": "Partition the self-model",
+          "status": "observed",
+          "proof": "Thirteen records cover Multiverse, applications, computation, software, code and checks, navigation, modelling, observation, representation, personal workspace, runtime and Play, agency and evolution.",
+          "refs": [
+            "build_tenants/main/studies/self-build/README.md:24",
+            "build_tenants/main/studies/self-build/02-model/models.json:4",
+            "build_tenants/main/studies/self-build/02-model/models.json:1156",
+            "build_tenants/main/studies/self-build/02-model/RECORD.md:11"
+          ],
+          "models": [
+            "M02",
+            "M03",
+            "M12"
+          ],
+          "patterns": [
+            "P02"
+          ]
+        },
+        {
+          "name": "Follow the recursive obligation",
+          "status": "observed",
+          "proof": "From Back, five links trace the button, compute, identify realisation, open source and reach a challenge. Pure update and host agreed through eight returns including three constructed visits. Empty Back refused.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-model/RECORD.md:15",
+            "build_tenants/main/studies/self-build/02-model/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/replay.json:754"
+          ],
+          "models": [
+            "M07",
+            "M03",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Locate one revision precisely",
+          "status": "observed",
+          "proof": "Seven occurrences defeated text alone. A field and JSON pointer identified review five in history five. The application reader verified its ancestry.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-model/RECORD.md:13",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:136"
+          ],
+          "models": [
+            "M05",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P03"
+          ]
+        },
+        {
+          "name": "Keep formats separate",
+          "status": "observed",
+          "proof": "The project/2 reader rejected a severed parent. Projects refused that application history while handling the model/1 and project/1 pair.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:136",
+            "build_tenants/main/studies/self-build/README.md:15"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Protect member stamps",
+          "status": "observed",
+          "proof": "A newer revision left import necessary. Conflicting bytes could not overwrite the original. Exact members restored access and a stale save failed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:95"
+          ],
+          "models": [
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Check beyond parsing",
+          "status": "observed",
+          "proof": "A broken target could parse natively. Study checks rejected the broken link, wrong type and newer peer, and required all seven record families.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:145",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:159"
+          ],
+          "models": [
+            "M02",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Export a named view",
+          "status": "observed",
+          "proof": "The portable view omitted trail and kept items. Its overview began with no visits. An unregistered scenario had no evaluator.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:112"
+          ],
+          "models": [
+            "M10",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Isolate Play time",
+          "status": "observed",
+          "proof": "The current tick advanced playback. Restart ignored a stale generation and seeking to the end preserved the original project.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:119"
+          ],
+          "models": [
+            "M04",
+            "M07"
+          ],
+          "patterns": [
+            "P08",
+            "P05"
+          ]
+        },
+        {
+          "name": "Trace lost support",
+          "status": "observed",
+          "proof": "Withholding the route removed support for its count while the reverse reading remained available. Restoring original inputs recovered the control and left effort open.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-model/RECORD.md:15",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:190",
+            "build_tenants/main/studies/self-build/04-spec/README.md:72"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Diagnose source drift",
+          "status": "observed",
+          "proof": "Tests distinguished missing bytes, conflicting bytes, conflicting measurement and unresolved locator. Valid locators alone could not settle changed interpretation.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:204",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:235"
+          ],
+          "models": [
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Hold unauthorised readings",
+          "status": "observed",
+          "proof": "Revoked source access undermined application support locally. Unknown or revoked grants blocked fetching and a broadened grant invalidated the snapshot.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:221"
+          ],
+          "models": [
+            "M11",
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reopen native Projects",
+          "status": "observed",
+          "proof": "The initial launch failed before a visit. The operator narrowed an ambiguous Evidence selector and returned to whole after restart with zero storage calls on unchanged JSON.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-model/RECORD.md:17",
+            "build_tenants/main/studies/self-build/02-integration/README.md:5",
+            "build_tenants/main/studies/self-build/02-model/browser.json:5"
+          ],
+          "models": [
+            "M07",
+            "M01"
+          ],
+          "patterns": [
+            "P16",
+            "P14"
+          ]
+        },
+        {
+          "name": "Navigate the study canvas",
+          "status": "observed",
+          "proof": "React checks covered Follow, zoom, reopen and Back across 53 links and 12 recovery controls. Chromium exercised one route per fixture at 1440 and 390 px.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-integration/check.log:29",
+            "build_tenants/main/studies/self-build/02-integration/README.md:7",
+            "build_tenants/main/dist/multiverse-lab/self-build/world/dataset.json:20096",
+            "build_tenants/main/studies/self-build/02-canvas/README.md:3"
+          ],
+          "models": [
+            "M08",
+            "M09",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P13",
+            "P14"
+          ]
+        },
+        {
+          "name": "Qualify the evidence overlay",
+          "status": "partial",
+          "proof": "Rebuild matched the dataset file hash, distinct from its internal revision. The supplement supplied a missing test and separate readings for current return, historical count, effort and shortcut hypothesis only.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-evidence/README.md:9",
+            "build_tenants/main/studies/self-build/03-evidence/README.md:10",
+            "build_tenants/main/studies/self-build/03-evidence/README.md:11",
+            ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:111"
+          ],
+          "models": [
+            "M05",
+            "M09"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        },
+        {
+          "name": "Separate operation from invocation",
+          "status": "observed",
+          "proof": "The model traces pop through host to focus, with Save separate. The later return-observation record binds a current invocation to the operation and older comparison. These links describe execution without running code.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-spec/APP_SPECIFICATION.md:40",
+            "build_tenants/main/studies/self-build/03-evidence/current.json:13",
+            "build_tenants/main/studies/self-build/04-effects/README.md:22"
+          ],
+          "models": [
+            "M03",
+            "M04",
+            "M05"
+          ],
+          "patterns": [
+            "P03",
+            "P02"
+          ]
+        },
+        {
+          "name": "Reconcile an interrupted save",
+          "status": "observed",
+          "proof": "One save lost readback. Repeating Save issued no second write. Refresh and load cleared uncertainty, and replay of serialised messages reproduced state and commands without writing.",
+          "refs": [
+            "build_tenants/main/studies/self-build/02-model/RECORD.md:15",
+            "build_tenants/main/studies/self-build/02-model/tests.mjs:38"
+          ],
+          "models": [
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P08",
+            "P19",
+            "P16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Seven worlds and eight UX boundaries",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 3 tasks 7, 9 and 10. Which typed operations transfer when the world, viewer, clock or placement changes?",
+      "lineage": "The lab reuses Navigation 5 machines. Independent challenge separates three branch comparisons from four shallower routes. Facet tags propose groupings for analysis.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:41",
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:43",
+        "build_tenants/main/studies/self-build/03-calculus/RETURN.md:36",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:13",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:42"
+      ],
+      "limits": "The machines and questions form closed sets. The unfamiliar lot was synthetic. Independent invention of a new clock or machine remains unproved. Separate runs cannot establish concurrent per-user HUDs or linked instances.",
+      "features": [
+        {
+          "name": "Expand one comparison",
+          "status": "observed",
+          "proof": "Find, ask for Evidence, read, branch, read, Back and read ran over three lab machines. The wider repeat matched 55 traces and 244 steps on 748 subjects from 71 sources.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:30",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:190",
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:33",
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:36"
+          ],
+          "models": [
+            "M04",
+            "M06",
+            "M07"
+          ],
+          "patterns": [
+            "P06",
+            "P10",
+            "P14"
+          ]
+        },
+        {
+          "name": "Constrain recipe execution",
+          "status": "implemented",
+          "proof": "The implementation bounds recipes at 32 terms and 48 expanded steps, input at 65,536 bytes, trace data at 2,000,000 bytes and pins at 20. These are local limits.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:47",
+            "build_tenants/main/studies/self-build/03-calculus/language.ts:1"
+          ],
+          "models": [
+            "M04",
+            "M10"
+          ],
+          "patterns": [
+            "P01"
+          ]
+        },
+        {
+          "name": "Detect basis drift",
+          "status": "observed",
+          "proof": "Restored checks passed, then one space added to runtime source stopped the run before tests.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:37"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Move a placement privately",
+          "status": "observed",
+          "proof": "Two R7 sites shared one reading. Moving audit left terminal in place. Missing private rights stopped the move.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:34",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:436",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:445"
+          ],
+          "models": [
+            "M08",
+            "M10",
+            "M02"
+          ],
+          "patterns": [
+            "P12",
+            "P04",
+            "P19"
+          ]
+        },
+        {
+          "name": "Choose among occurrences",
+          "status": "observed",
+          "proof": "Reordering changed the first match. Explicit audit choice stayed stable. Ambiguity and cancellation stopped execution. A simulated visitor could pick terminal or audit, but only the reader dispatched. Stale or revoked prompts failed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:38",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:422",
+            "build_tenants/main/studies/self-build/04-effects/README.md:42"
+          ],
+          "models": [
+            "M11",
+            "M08"
+          ],
+          "patterns": [
+            "P06",
+            "P19"
+          ]
+        },
+        {
+          "name": "Guard a navigation edge",
+          "status": "observed",
+          "proof": "Changing a genuine edge’s destination or using a stale target blocked Follow. The visit binds more than a subject identifier.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:35",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:323",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:332"
+          ],
+          "models": [
+            "M07",
+            "M02"
+          ],
+          "patterns": [
+            "P03",
+            "P01"
+          ]
+        },
+        {
+          "name": "Separate marks and claims",
+          "status": "observed",
+          "proof": "Drawing changes retained Held at close across four reads. A formal Structure question could show simulated evidence in Operations, so the mark alone cannot establish standing.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:36",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:465"
+          ],
+          "models": [
+            "M09",
+            "M06",
+            "M05"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Preserve answers across camera changes",
+          "status": "partial",
+          "proof": "Pan to 5, 4 and zoom to 2 persisted through List, Map, Process and Operations while the answer and controls held. The subset excludes regional crossing during a gesture.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:37",
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:65",
+            "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:115",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:465"
+          ],
+          "models": [
+            "M08",
+            "M06"
+          ],
+          "patterns": [
+            "P12"
+          ]
+        },
+        {
+          "name": "Recall answer versus place",
+          "status": "observed",
+          "proof": "A 12:07 HUD pin retained 30 kWh while the same place at 12:05 gave unknown. Test storage kept the HUD apart from the route. A pin carries no grant.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:40",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:452",
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:34"
+          ],
+          "models": [
+            "M10",
+            "M06",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P09",
+            "P16"
+          ]
+        },
+        {
+          "name": "Branch on recovery membership",
+          "status": "observed",
+          "proof": "Multiverse Follow reached transfer/place at depth eight. Removing the exact model kept recovery/match at seven. Back restored the original reading.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:223",
+            "build_tenants/main/studies/self-build/03-calculus/README.md:53"
+          ],
+          "models": [
+            "M01",
+            "M07",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P01",
+            "P14"
+          ]
+        },
+        {
+          "name": "Change Harbour arrival",
+          "status": "observed",
+          "proof": "Faster arrival changed a hold to $6 eligible. Four minutes of waiting made another trial late. Back restored the hold.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:54",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:231"
+          ],
+          "models": [
+            "M13",
+            "M04"
+          ],
+          "patterns": [
+            "P10",
+            "P14"
+          ]
+        },
+        {
+          "name": "Vary observer and inbox",
+          "status": "observed",
+          "proof": "A Reviewer at 301 seconds after noon saw the same hold with a different context. Incomplete evidence could leave the decision unknown even when another reading supported a hold.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:36",
+            "build_tenants/main/studies/self-build/03-calculus/README.md:39",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:339"
+          ],
+          "models": [
+            "M06",
+            "M13"
+          ],
+          "patterns": [
+            "P09",
+            "P11"
+          ]
+        },
+        {
+          "name": "Order read and seek",
+          "status": "observed",
+          "proof": "Reading before seeking yielded two holds. Seeking before reading yielded a hold then Decision unknown.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:612",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:622"
+          ],
+          "models": [
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P06",
+            "P09"
+          ]
+        },
+        {
+          "name": "Reprice at a cutoff",
+          "status": "observed",
+          "proof": "Trading admitted the correction at 16:10, moving USD 4,250 to 4,500. Back restored the original amount and cutoff. Other knowledge cases blocked payment.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:55",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:272",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:352"
+          ],
+          "models": [
+            "M13",
+            "M06",
+            "M03"
+          ],
+          "patterns": [
+            "P09",
+            "P10",
+            "P14"
+          ]
+        },
+        {
+          "name": "Reject foreign inputs",
+          "status": "observed",
+          "proof": "Trading refused Harbour’s clock. Removing its registration blocked the Trading branch while Harbour still worked. Missing adapters returned Machine unavailable and refused the action.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:36",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:366",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:603"
+          ],
+          "models": [
+            "M03",
+            "M06",
+            "M04"
+          ],
+          "patterns": [
+            "P02",
+            "P19"
+          ]
+        },
+        {
+          "name": "Inspect four further worlds",
+          "status": "partial",
+          "proof": "STDO & Builder showed two sources, Oil & power and Capital to crops one each, and Cloud & compute no attached evidence. These routes tested inspection and return. Six routes survived removing Cloud from a derived atlas. Build dependencies remained.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:57",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:478",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:514",
+            "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:129"
+          ],
+          "models": [
+            "M02",
+            "M07"
+          ],
+          "patterns": [
+            "P03",
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Probe unfamiliar data",
+          "status": "partial",
+          "proof": "An Orchard literal returned 17 crates. A separate reversed event order with quantity 17 produced USD 57.80. Neither establishes independent machine induction.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:581",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:590",
+            "build_tenants/main/studies/self-build/reviews/qa3/review.md:16"
+          ],
+          "models": [
+            "M13",
+            "M03"
+          ],
+          "patterns": [
+            "P04",
+            "P11"
+          ]
+        },
+        {
+          "name": "Universal comparison effects",
+          "status": "refuted",
+          "proof": "All three comparisons emitted empty effects through one lab receiver. Projects refused compare at tick zero. Independent review found the proposed unfamiliar mapping challenge unrun.",
+          "refs": [
+            "build_tenants/main/studies/self-build/reviews/qa3/review.md:14",
+            "build_tenants/main/studies/self-build/reviews/qa3/review.md:17",
+            "build_tenants/main/studies/self-build/04-effects/README.md:36"
+          ],
+          "models": [
+            "M04",
+            "M11",
+            "M03"
+          ],
+          "patterns": [
+            "P02",
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reject malformed and excessive recipes",
+          "status": "observed",
+          "proof": "Restored checks rejected queue, infinite pan, a disguised save branch, extra consent, 33 terms, excessive expansion, oversized input, version two and a stale dataset.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:37",
+            "build_tenants/main/studies/self-build/03-calculus/transfer.mjs:202"
+          ],
+          "models": [
+            "M04",
+            "M11"
+          ],
+          "patterns": [
+            "P19",
+            "P01"
+          ]
+        },
+        {
+          "name": "Stop at the grant boundary",
+          "status": "observed",
+          "proof": "Expiry, revocation during inspection, another actor and missing view access stopped the simulated sequence. The trusted trace itself contains starting data and cannot safely serve an untrusted viewer.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:394",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:401",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:408",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:415",
+            "build_tenants/main/studies/self-build/03-calculus/README.md:45"
+          ],
+          "models": [
+            "M11",
+            "M06"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Return, replay and delegated effects",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 3 tasks 8 and 10. Can we replay ordered commands, recover an interrupted save and preserve protective duties when permission ends?",
+      "lineage": "The independent challenge exposed gaps in the original reducer. Narrower return, journal and trustee controls exercised those gaps on local fixtures. Synthetic intake tests precede the actual proposal.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:42",
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:44",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:20",
+        "build_tenants/main/studies/self-build/reviews/qa3/review.md:31",
+        "build_tenants/main/studies/self-build/04-effects/README.md:60"
+      ],
+      "limits": "A trusted harness supplied clocks, checkpoints and authority. Local commands do not demonstrate authentication, delivery, remote deletion or durable protection against rollback.",
+      "features": [
+        {
+          "name": "Exercise a real button handler",
+          "status": "observed",
+          "proof": "The extracted Projects handler returned Letter in Box b to Match the revision, depth eight to seven, with one focus at scroll 59 and no save. Disabled Back emitted nothing. Forced empty Back reported an error.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:5",
+            "build_tenants/main/studies/self-build/03-calculus/README.md:59",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:8"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P07",
+            "P14"
+          ]
+        },
+        {
+          "name": "Join message and saved visit",
+          "status": "observed",
+          "proof": "At both widths the nine-visit fixture yielded one navigate/back and matching focus, kept items and shortened prefix. The host still confirmed nine until explicit Save persisted eight in memory.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:22",
+            "build_tenants/main/studies/self-build/04-effects/README.md:24"
+          ],
+          "models": [
+            "M07",
+            "M10",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P14",
+            "P16"
+          ]
+        },
+        {
+          "name": "Restore a non-default camera",
+          "status": "observed",
+          "proof": "The self-project reopened at x 67, y −29, zoom 1.6 and scroll 37 with link focus. The extra observation supplied another route to the same item. Missing and changed members failed in memory.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:26"
+          ],
+          "models": [
+            "M08",
+            "M07",
+            "M01"
+          ],
+          "patterns": [
+            "P14",
+            "P01"
+          ]
+        },
+        {
+          "name": "Project a shared return command",
+          "status": "partial",
+          "proof": "One study viewport consumed depth, visit digest, camera and optional focus after typed Back. Stale frames and changed targets failed. Projects supplied focus while lab machines supplied state with empty native effects. Domain meaning and DOM movement remain outside this projection.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:28",
+            "build_tenants/main/studies/self-build/04-effects/README.md:32",
+            "build_tenants/main/studies/self-build/04-effects/README.md:36"
+          ],
+          "models": [
+            "M07",
+            "M08",
+            "M11"
+          ],
+          "patterns": [
+            "P14",
+            "P07",
+            "P02"
+          ]
+        },
+        {
+          "name": "Replay without executing writes",
+          "status": "observed",
+          "proof": "Raw messages reproduced states and ordered batches. Recipe expansion checked JSON traces separately. Reversing commands or messages broke comparison. Neither path called storage.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:61",
+            "build_tenants/main/studies/self-build/03-calculus/RETURN.md:36"
+          ],
+          "models": [
+            "M04",
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P08",
+            "P07",
+            "P11"
+          ]
+        },
+        {
+          "name": "Classify uncertain Save",
+          "status": "observed",
+          "proof": "Failed write with prior bytes intact yielded not_effected. Lost readback after one write yielded completion_unknown and blocked retry. A substituted command digest failed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:61",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:56",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:94"
+          ],
+          "models": [
+            "M11",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P19"
+          ]
+        },
+        {
+          "name": "Receipt isolation in the first interpreter",
+          "status": "refuted",
+          "proof": "Back silently dropped an extra completed outcome. Another invocation’s receipt could confirm a command. Matching the local ID and digest proved insufficient.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:38",
+            "build_tenants/main/studies/self-build/reviews/qa3/review.md:32"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P08",
+            "P19"
+          ]
+        },
+        {
+          "name": "Bind outcomes per invocation",
+          "status": "observed",
+          "proof": "The narrower Back or Back-then-Save journal checked producer, run, action, grant, command and independent digest. Missing, extra, crossed and changed outcomes failed. Fresh shelf readback confirmed the copy at tick two only under live authority.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:38",
+            "build_tenants/main/studies/self-build/04-effects/replay.ts:1"
+          ],
+          "models": [
+            "M05",
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P08",
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Scope a citation share",
+          "status": "observed",
+          "proof": "Simulated Show required consent for the visit and citation. Missing consent, another citation or changed route failed. Returning could not rearm Show. Withdrawal ended the share.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/README.md:41",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:128",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:153",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:171"
+          ],
+          "models": [
+            "M11",
+            "M07",
+            "M06"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Refuse domain effects",
+          "status": "observed",
+          "proof": "Submission, undo and compensation lacked authority. A simulated branch and rewind could still recover the earlier reading.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:181",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:632",
+            "build_tenants/main/studies/self-build/03-calculus/summary.json:650"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P19",
+            "P10"
+          ]
+        },
+        {
+          "name": "Protective withdrawal under revocation",
+          "status": "refuted",
+          "proof": "Revocation at tick one blocked both Show and owed withdrawal. The original intake status and recovery also depended on a live grant.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:40",
+            "build_tenants/main/studies/self-build/reviews/qa3/review.md:22"
+          ],
+          "models": [
+            "M11"
+          ],
+          "patterns": [
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Keep an overdue duty across restart",
+          "status": "observed",
+          "proof": "No mandate left the duty open. A separate fixture trustee enabled withdrawal sequence two at tick three before deadline four. A missed case remained overdue at six. Rollback, changed deadline and duplicate powers failed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-effects/README.md:40",
+            "build_tenants/main/studies/self-build/04-effects/powers.ts:1"
+          ],
+          "models": [
+            "M11",
+            "M04"
+          ],
+          "patterns": [
+            "P16",
+            "P07",
+            "P19"
+          ]
+        },
+        {
+          "name": "Recover interrupted synthetic intake",
+          "status": "observed",
+          "proof": "A predecessor fixture exercised ten preflight refusals and interruption after CLI success. One ticket survived two duplicate attempts. Seven later fault cases refused. Subsequent guard edits changed the adapter identity.",
+          "refs": [
+            "build_tenants/main/studies/self-build/03-intake/README.md:74",
+            "build_tenants/main/studies/self-build/03-intake/README.md:76"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P07"
+          ]
+        },
+        {
+          "name": "Trace a synthetic producer",
+          "status": "refuted",
+          "proof": "The predecessor proof lacked its producer and the frozen candidate lacked an acknowledged run. A later synthetic write succeeded but its reply failed validation, leaving no adapter receipt, export or seal.",
+          "refs": [
+            "build_tenants/main/studies/self-build/reviews/qa3/review.md:38",
+            "build_tenants/main/studies/self-build/04-duty/README.md:3"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P11",
+            "P19"
+          ]
+        },
+        {
+          "name": "Examine a disputed write separately",
+          "status": "partial",
+          "proof": "Expiry and revocation blocked original status. A bounded credential let another process inspect the sole ticket without changing the tree. No proof of remedy arrived by the simulated deadline. The same Writer and host supplied this exercise.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-duty/README.md:26",
+            "build_tenants/main/studies/self-build/04-duty/README.md:32",
+            "build_tenants/main/studies/self-build/04-duty/README.md:40"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P19",
+            "P11"
+          ]
+        },
+        {
+          "name": "Verify an acknowledged fixture",
+          "status": "observed",
+          "proof": "Correcting the reply punctuation enabled a new isolated synthetic case. Fresh status and offline checks matched all 581 bytes. Duplicate take, altered reply and revoked status failed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-intake/README.md:3",
+            "build_tenants/main/studies/self-build/04-intake/README.md:23",
+            "build_tenants/main/studies/self-build/04-intake/README.md:26"
+          ],
+          "models": [
+            "M05",
+            "M11"
+          ],
+          "patterns": [
+            "P01",
+            "P07",
+            "P19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Specify one keyboard binding",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 4 task 11. Can the seed produce a reproducible native proposal and a guarded input rule for the existing Back operation?",
+      "lineage": "The independent challenge narrowed the change to one Projects input. Writers supplied the interpretation, mappings, policy, compiler and tests. The seed composed the review and proposal.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:45",
+        "build_tenants/main/studies/self-build/04-spec/APP_SPECIFICATION.md:134",
+        "build_tenants/main/studies/self-build/04-spec/README.md:24",
+        "build_tenants/main/studies/self-build/05-results/README.md:59"
+      ],
+      "limits": "The recipe accepts a closed grammar. Pre-connection reviews inspected sources. The review route is separate from the investigation and grants no right to build.",
+      "features": [
+        {
+          "name": "Compose a 17-model review",
+          "status": "observed",
+          "proof": "The seed combined thirteen study models, a current observation, two mapping revisions and the proposal. It created a route from authored steps and preserved a separate application history.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-spec/APP_SPECIFICATION.md:84",
+            "build_tenants/main/studies/self-build/04-spec/README.md:24",
+            "build_tenants/main/studies/self-build/04-spec/README.md:71",
+            "build_tenants/main/studies/self-build/05-results/README.md:25",
+            "build_tenants/main/dist/multiverse-lab/self-build/files/proposal.txt:3"
+          ],
+          "models": [
+            "M01",
+            "M03",
+            "M12"
+          ],
+          "patterns": [
+            "P02",
+            "P17"
+          ]
+        },
+        {
+          "name": "Refuse unsupported evidence",
+          "status": "observed",
+          "proof": "Native creation refused unknown effort as support. Controls also rejected changed software, absent revision two, altered detail and incorrect project or history digests.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-spec/README.md:69",
+            "build_tenants/main/studies/self-build/04-spec/README.md:70"
+          ],
+          "models": [
+            "M05",
+            "M01"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reproduce review outputs",
+          "status": "observed",
+          "proof": "A second clean restore matched five outputs byte for byte. Checks covered 284 observation sources, 12 restart sessions, 14 negative controls and 36 historical returns.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-spec/README.md:71",
+            "build_tenants/main/studies/self-build/04-spec/README.md:17"
+          ],
+          "models": [
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P17"
+          ]
+        },
+        {
+          "name": "Join the proposed target to Back",
+          "status": "observed",
+          "proof": "The isolated toolbar and host restored both nine-to-eight states and a constructed three-to-two camera case. Each became dirty and emitted one focus. Forced empty return emitted nothing.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-spec/README.md:68"
+          ],
+          "models": [
+            "M07",
+            "M11"
+          ],
+          "patterns": [
+            "P05",
+            "P14"
+          ]
+        },
+        {
+          "name": "Select a bounded rule",
+          "status": "observed",
+          "proof": "Revision one supplied empty bindings. Revision two encoded Alt+Shift+Left as navigate/back. The reader requires both cited details. The compiler accepts three arrow keys and two messages, with no arbitrary execution.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-recipe/README.md:9",
+            "build_tenants/main/studies/self-build/04-recipe/README.md:19",
+            "build_tenants/main/studies/self-build/05-results/README.md:27",
+            "build_tenants/main/studies/self-build/05-results/summary.json:13",
+            "build_tenants/main/studies/self-build/README.md:33"
+          ],
+          "models": [
+            "M03",
+            "M12",
+            "M11"
+          ],
+          "patterns": [
+            "P02",
+            "P05",
+            "P17"
+          ]
+        },
+        {
+          "name": "Separate data from pin labels",
+          "status": "observed",
+          "proof": "Moving identical data across pins preserved generated code. Changing the key to ArrowUp or the message to focus Search changed keys.ts. Search still inherited the trail guard.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04r-recipe/README.md:9",
+            "build_tenants/main/studies/self-build/05-results/README.md:29"
+          ],
+          "models": [
+            "M03",
+            "M12"
+          ],
+          "patterns": [
+            "P11",
+            "P17"
+          ]
+        },
+        {
+          "name": "Give focused controls priority",
+          "status": "refuted",
+          "proof": "The original template cancelled Keep and sent Back. A focus restoration marker alone could therefore steal a control’s key.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04r-recipe/README.md:7",
+            "build_tenants/main/studies/self-build/04r-recipe/red.txt:1",
+            ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:114"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Guard target and ancestors",
+          "status": "observed",
+          "proof": "After checking controls and widget roles, 19 simulated control cases avoided cancellation and dispatch. Eligible Evidence, location and plain places consumed once. Unmarked custom controls remain open.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04r-recipe/README.md:7",
+            "build_tenants/main/studies/self-build/04r-browser/README.md:15"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P19"
+          ]
+        },
+        {
+          "name": "Expose binding hints",
+          "status": "implemented",
+          "proof": "The template derives a visible Back hint and aria-keyshortcuts from the binding while keeping click and disabled handling. Search suppresses the hint. Assistive technology use remains untested.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-recipe/README.md:19",
+            "build_tenants/main/studies/self-build/04s-recipe/README.md:7"
+          ],
+          "models": [
+            "M09",
+            "M11"
+          ],
+          "patterns": [
+            "P13",
+            "P02"
+          ]
+        },
+        {
+          "name": "Reject incomplete assembly inputs",
+          "status": "observed",
+          "proof": "Detached preflight rejected empty proof, mismatches and drift. Applying the rule alone omits full specification and citation checks.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04s-assembly/README.md:5",
+            "build_tenants/main/studies/self-build/05-results/README.md:27",
+            ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:115"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Separate observers from trial history",
+          "status": "proposal",
+          "proof": "The audit authors propose this grouping for follow-up tests. Keep ordered events with each trial. Give independent observers their own question, cutoff, HUD, layout and return trail over common model pins. Compare multiple instance views without granting rights on recall. Concurrent isolation remains untested here.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04-spec/APP_SPECIFICATION.md:23",
+            "build_tenants/main/studies/self-build/03-calculus/README.md:40",
+            "build_tenants/main/studies/self-build/03-calculus/README.md:45"
+          ],
+          "models": [
+            "M06",
+            "M10",
+            "M04"
+          ],
+          "patterns": [
+            "P15",
+            "P09",
+            "P08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Build and exercise the successor",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 5 task 12. Did the selected mapping change a real build while preserving one-visit return and the original work?",
+      "lineage": "One private proposal intake preceded separately authorised local assemblies. The first and revised pairs used the same question and browser checks. The sizing intervention changed the candidate from 056abc17a932 to e5845170a37c.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:46",
+        "build_tenants/main/studies/self-build/05-intake/README.md:3",
+        "build_tenants/main/studies/self-build/05-first/README.md:21",
+        "build_tenants/main/studies/self-build/05-results/README.md:21",
+        "build_tenants/main/studies/self-build/05-readback/README.md:7",
+        "build_tenants/main/studies/self-build/05-results/raw/pair.json:2"
+      ],
+      "limits": "Only the reviewed packet supplied the rule to handwritten machinery. Local assembly executed the builds. Intake supplied a prerequisite. No autonomous construction, adoption, human benefit or general cross-browser result follows.",
+      "features": [
+        {
+          "name": "Record one private proposal",
+          "status": "observed",
+          "proof": "The isolated W52B backlog acknowledged exactly 3,881 proposal bytes including source triples. Fresh status found the same entry. Rule bodies and specification stayed outside. The case remains sealed and reserved. No shared board, model dispatch or build job followed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-intake/README.md:3",
+            "build_tenants/main/studies/self-build/05-intake/README.md:43",
+            "build_tenants/main/studies/self-build/README.md:31",
+            "build_tenants/main/studies/self-build/05-results/README.md:26"
+          ],
+          "models": [
+            "M11",
+            "M05",
+            "M12"
+          ],
+          "patterns": [
+            "P07",
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Check single-use proof",
+          "status": "observed",
+          "proof": "Omissions, changed bytes, expiry, event, status, authority, preview and reply faults failed offline. The consumed grant excluded assembly. Operator evidence records two distinct later authorisations without authenticated issuer or signed time.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-intake/README.md:45",
+            "build_tenants/main/studies/self-build/05-readback/README.md:13",
+            "build_tenants/main/studies/self-build/05-readback/README.md:20"
+          ],
+          "models": [
+            "M11",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "First pair preserves reopened geometry",
+          "status": "refuted",
+          "proof": "Both revisions repeated and each regression summary counted 664 passes. The first browser run, repeat and diagnostic nevertheless failed before the imported successor button action at 1344 px.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-first/README.md:11",
+            "build_tenants/main/studies/self-build/05-first/README.md:27",
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:46"
+          ],
+          "models": [
+            "M08",
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P17"
+          ]
+        },
+        {
+          "name": "Isolate the hint cost",
+          "status": "observed",
+          "proof": "The extra row raised toolbar height from 61 to 62.1875 px and reduced map height from 654 to 652.8125. Fitted geometry and inspector scroll changed. Width 1051 failed while three 1050 runs passed.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:22",
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:30",
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:42"
+          ],
+          "models": [
+            "M08",
+            "M09",
+            "M10"
+          ],
+          "patterns": [
+            "P12",
+            "P11"
+          ]
+        },
+        {
+          "name": "Detect catalogue order sensitivity",
+          "status": "observed",
+          "proof": "Matching enumeration directions still exposed the height mismatch. Opposite orders on identical seed HTML changed the first imported card from agency to workspace and broke full host equality independently.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:41",
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:44",
+            "build_tenants/main/studies/self-build/05-enumeration/README.md:48"
+          ],
+          "models": [
+            "M01",
+            "M10"
+          ],
+          "patterns": [
+            "P16",
+            "P11"
+          ]
+        },
+        {
+          "name": "Repair hint geometry",
+          "status": "observed",
+          "proof": "Repositioning the hint and changing its title left the handler, mapping and message intact. The revised diagnostic recovered four identical unsorted host captures at 967.6875 × 654. Fragment checks spanned three labels, four widths and two themes.",
+          "refs": [
+            "build_tenants/main/studies/self-build/04s-recipe/README.md:7",
+            "build_tenants/main/studies/self-build/05-results/README.md:55",
+            "build_tenants/main/studies/self-build/05-results/README.md:61"
+          ],
+          "models": [
+            "M08",
+            "M09"
+          ],
+          "patterns": [
+            "P13",
+            "P11"
+          ]
+        },
+        {
+          "name": "Execute four clean builds",
+          "status": "observed",
+          "proof": "Local assembly restored each seed, moved old output aside, copied dependencies, applied one revision, ran npm run build, packed, verified and resumed. All 36 commands exited zero in revision order 1, 2, 2, 1.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:13",
+            "build_tenants/main/studies/self-build/05-results/README.md:28",
+            "build_tenants/main/dist/multiverse-lab/self-build/files/builds.json:2",
+            "build_tenants/main/studies/self-build/04s-assembly/build.mjs:1"
+          ],
+          "models": [
+            "M12",
+            "M01"
+          ],
+          "patterns": [
+            "P17",
+            "P06"
+          ]
+        },
+        {
+          "name": "Compare generated outputs",
+          "status": "observed",
+          "proof": "A1 matched A4 and B2 matched B3 on measured traces, changes and outputs. The binding, Projects integration and CSS differed. Index, embed, review and sidecar pages changed. Play matched. Browser comparison covered index only.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:29",
+            "build_tenants/main/studies/self-build/05-results/summary.json:6",
+            "build_tenants/main/studies/self-build/05-results/summary.json:26"
+          ],
+          "models": [
+            "M12",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P17"
+          ]
+        },
+        {
+          "name": "Reopen imported work",
+          "status": "observed",
+          "proof": "Two import sessions each used two choosers and 15 writes for thirteen models, project and deliberate save. All other 28 sessions recorded no storage calls or mutations. The run retained 166 Chromium cases with no reported faults.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:43",
+            "build_tenants/main/studies/self-build/05-results/summary.json:40",
+            "build_tenants/main/dist/multiverse-lab/self-build/files/comparison.json:1"
+          ],
+          "models": [
+            "M01",
+            "M10",
+            "M05"
+          ],
+          "patterns": [
+            "P16",
+            "P11"
+          ]
+        },
+        {
+          "name": "Return by button or chord",
+          "status": "observed",
+          "proof": "Six Tabs then Enter clicked Back once on each list. From Evidence the successor cancelled the arrow with zero clicks and sent one navigate/back followed by one focus. The seed chord left nine visits. Successful returns showed ring, dirty state and no observed domain work.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:51",
+            "build_tenants/main/studies/self-build/05-next/README.md:31",
+            "build_tenants/main/studies/self-build/05-results/summary.json:13"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P05",
+            "P07",
+            "P14"
+          ]
+        },
+        {
+          "name": "Restore list camera fields",
+          "status": "observed",
+          "proof": "At 1344 and 390 px, probe returned to take-up at depth eight with tested-by focus. Both default and edited last visits restored stored cameras including 41, −7 and zoom 1.25. List does not display the map.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:47",
+            "build_tenants/main/studies/self-build/05-results/README.md:48",
+            "build_tenants/main/studies/self-build/01-observation/README.md:19"
+          ],
+          "models": [
+            "M07",
+            "M08",
+            "M10"
+          ],
+          "patterns": [
+            "P14"
+          ]
+        },
+        {
+          "name": "Restore a visible map",
+          "status": "observed",
+          "proof": "The imported desktop route went from apps/return to multiverse/back, four visits to three, with trace-the-button focus. Camera changed from 48, 48 at 0.75 to −48, −48 at 1.25.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:49",
+            "build_tenants/main/studies/self-build/05-results/README.md:51"
+          ],
+          "models": [
+            "M08",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P12"
+          ]
+        },
+        {
+          "name": "Respect active controls",
+          "status": "observed",
+          "proof": "Four sessions of 35 cases covered focused controls, modifiers, repeat, editors, selections, dialogs and consumed input. Composition and stale focus were simulated. Imposed location focus yielded a notice without a command.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:53",
+            "build_tenants/main/studies/self-build/04r-browser/README.md:16",
+            "build_tenants/main/studies/self-build/04r-browser/README.md:17"
+          ],
+          "models": [
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P19",
+            "P05"
+          ]
+        },
+        {
+          "name": "Leave map and empty history alone",
+          "status": "observed",
+          "proof": "The map retained arrow pan. Four empty sessions retained zero visits and ignored the shortcut. Disabled Back and Tab skipping were harness assertions.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-results/README.md:53"
+          ],
+          "models": [
+            "M08",
+            "M11",
+            "M07"
+          ],
+          "patterns": [
+            "P12",
+            "P19"
+          ]
+        },
+        {
+          "name": "Equal final phone positions",
+          "status": "refuted",
+          "proof": "At 390 px button and shortcut ended at window offsets 810 and 815 with the same focus and saved target. Starts were 0 and 815. Desktop ended level. The approach, layout and focus scrolling remain confounded.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-next/README.md:18",
+            "build_tenants/main/studies/self-build/05-next/README.md:20",
+            "build_tenants/main/studies/self-build/05-next/README.md:24"
+          ],
+          "models": [
+            "M10",
+            "M07",
+            "M08"
+          ],
+          "patterns": [
+            "P11",
+            "P14"
+          ]
+        },
+        {
+          "name": "Identify kits by bytes",
+          "status": "observed",
+          "proof": "Different embeds shared tag 35616f312337. Proxy CLI bytes were identical. Full manifest and file digests distinguish the builds. Equivalent embed behaviour remains open.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-readback/README.md:24",
+            "build_tenants/main/studies/self-build/05-next/README.md:75"
+          ],
+          "models": [
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P01",
+            "P11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Use the successor to propose another study",
+      "tickets": [
+        "T-039"
+      ],
+      "question": "Stage 5 task 12 continued. Can the successor turn a measured discrepancy into another review and still recover the original?",
+      "lineage": "A Writer supplied the witness, brief and tests. The packed successor proxy operated on a copy. Both kits carried the same CLI. This tests reuse and recovery without attributing proposal creation to the new shortcut.",
+      "evidence": [
+        ".ai-workspace/tickets/active/T-039-multiverse-defines-multiverse.md:46",
+        "build_tenants/main/studies/self-build/05-next/README.md:76",
+        "build_tenants/main/studies/self-build/05-readback/README.md:7",
+        "build_tenants/main/dist/multiverse-lab/self-build/files/next-proposal.txt:1",
+        "build_tenants/main/studies/self-build/README.md:39"
+      ],
+      "limits": "The two applications have separate root histories. No automatic invention, in-app authoring, next build or adoption was demonstrated. Back cannot undo an external write. Independent human trials, real Mac shortcuts, other browsers and assistive technology remain open.",
+      "features": [
+        {
+          "name": "Compose a second application",
+          "status": "observed",
+          "proof": "The successor resumed the first review, inspected the current observation and retained both mappings. The proxy composed back-screen@1 and created show-return-place. A fresh copy combined both histories without parent or owner answer.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-next/README.md:76",
+            "build_tenants/main/studies/self-build/05-next/README.md:77",
+            "build_tenants/main/dist/multiverse-lab/self-build/files/next-proposal.txt:2"
+          ],
+          "models": [
+            "M12",
+            "M01",
+            "M05"
+          ],
+          "patterns": [
+            "P02",
+            "P17"
+          ]
+        },
+        {
+          "name": "Challenge the new witness",
+          "status": "observed",
+          "proof": "Both kits rejected missing or substituted witness content at the same pin. The successor refused unknown need as support. Missing and changed browser reports separately blocked recheck.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-next/README.md:79",
+            "build_tenants/main/studies/self-build/05-readback/README.md:11"
+          ],
+          "models": [
+            "M05",
+            "M06"
+          ],
+          "patterns": [
+            "P01",
+            "P19"
+          ]
+        },
+        {
+          "name": "Reopen both applications and recover",
+          "status": "observed",
+          "proof": "Both CLIs verified, resumed and rendered both applications with matching review, history and proposal bytes. All five outputs reproduced. The seed reopened the original at its original digest.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-next/README.md:78",
+            "build_tenants/main/studies/self-build/05-readback/README.md:11",
+            "build_tenants/main/studies/self-build/05-readback/reopened.txt:30"
+          ],
+          "models": [
+            "M01",
+            "M12"
+          ],
+          "patterns": [
+            "P16",
+            "P11"
+          ]
+        },
+        {
+          "name": "Compare matched starting positions",
+          "status": "proposal",
+          "proof": "The next proposal would measure the same link before Follow and after Back, equalise initial window offsets, vary only that offset and report unknown without a baseline. No matched-start result is retained.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-next/README.md:38",
+            "build_tenants/main/studies/self-build/05-next/README.md:42",
+            "build_tenants/main/dist/multiverse-lab/self-build/files/next-proposal.txt:1"
+          ],
+          "models": [
+            "M10",
+            "M07",
+            "M05"
+          ],
+          "patterns": [
+            "P11",
+            "P14"
+          ]
+        },
+        {
+          "name": "Rehearse privately",
+          "status": "implemented",
+          "proof": "The supplied launcher opens a disposable frame at Evidence. Restart discards frame memory. The launcher is separate from the measured index sessions.",
+          "refs": [
+            "build_tenants/main/studies/self-build/demo/README.md:3",
+            "build_tenants/main/studies/self-build/demo/README.md:5",
+            "build_tenants/main/studies/self-build/demo/make.mjs:1",
+            "build_tenants/main/dist/multiverse-lab/self-build/try-successor.html:1"
+          ],
+          "models": [
+            "M10",
+            "M07"
+          ],
+          "patterns": [
+            "P14",
+            "P19"
+          ]
+        },
+        {
+          "name": "Navigate the offline guide",
+          "status": "observed",
+          "proof": "Guide fixtures checked both primary actions, 16 ordered Tab stops, four downloads and no overflow at four sizes. Mismatched proposals and overwrite attempts failed. These checks establish guide behaviour only.",
+          "refs": [
+            "build_tenants/main/studies/self-build/05-guide/README.md:44",
+            "build_tenants/main/studies/self-build/05-guide/README.md:45"
+          ],
+          "models": [
+            "M07",
+            "M09"
+          ],
+          "patterns": [
+            "P03",
+            "P19"
+          ]
+        }
+      ]
+    }
+  ]
+}

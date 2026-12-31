@@ -1,0 +1,65 @@
+Proposal · What did Back restore?
+Revision 1 · show-return-place
+Review 84d4c45aea440c1e37f36e9b09f7f8d5598c134c63ae4334e34c429bc01dcb8c
+For backlog consideration only. No authority to run, approve, release or deploy.
+
+Original request
+the goal is to formalise our current tool set as foundational building blocks
+
+Executive interpretation
+My reading as the study Writer is that a reusable Back action should tell us which parts of a visit it can recover. Jim has made no choice about this idea.
+
+Intended outcome
+A modeller can check whether the same link came back into focus and whether it appeared in the same place.
+
+Proposed change
+Try a “What came back?” option in Projects. On request, show the previous link, whether it has focus and how far it moved on screen. If the earlier position is missing, say “Earlier position unknown”. Leave the page where it is.
+
+Assumptions
+• This is a proposal for a private trial. A small shift might make no difference to a reader.
+• The saved list offset cannot tell us how far the window or inspector scrolled. The paired run compares two returns. It lacks a matching measurement just before the original link was followed.
+
+Constraints
+• Keep the comparison in memory for this visit only. Clear it on leaving the project. Never add it to a save, export or shared view.
+• Keep Back usable by button and keyboard. Reporting must never repeat Back, scroll the page, move focus automatically or start work.
+• A changed layout, missing target or different incoming link makes the old position unreliable. Explain the gap and keep the original reference.
+
+1. Read the paired result · mixed · Study Writer
+In the successor at 390 pixels wide, the window ended 810 pixels from the top with Back (six Tabs and Enter) and 815 with Alt+Shift+Left. Both focused the same link and took the trail from nine visits to eight. See finalBrowser/report.json, sessions 20 and 21, counted from zero.
+Source ["back-screen","1","pair"]
+Source ["back-screen","1","narrow"]
+Source ["return-observation","1","forward"]
+
+2. Check the other cases · human · Independent reviewer
+At 1344 pixels wide both routes ended at zero with the inspector at 349. At 390 the five-pixel difference persisted after a camera change. Just before activation at 390, window scroll was already different (0 versus 815). The cause is open.
+Source ["back-screen","1","wide"]
+Source ["back-screen","1","camera"]
+Source ["representation","study-1","camera"]
+
+3. Mark the starting place · program · Projects
+Just before Follow, remember the visit, revision, link, window and inspector scroll, and the top of the link relative to the screen. Keep separate visits to the same item distinct.
+Source ["navigation","study-1","visit"]
+Source ["workspace","study-1","private"]
+
+4. Measure after focus settles · program · Projects
+After one Back, check the focused link against that visit. Compare its top edge only at the same layout. Show the direction and distance in pixels, or explain what could not be checked.
+Source ["apps","study-1","return"]
+Source ["software","study-1","focus"]
+Source ["representation","study-1","list"]
+
+5. Return the limits to Jim · human · Study Writer
+A visible focus ring cannot tell us whether anyone lost their place. Keep the question open for a separately authorised trial. This proposal gives no permission to build or share.
+Source ["agency","study-1","owner"]
+Source ["agency","study-1","hold"]
+
+Checks to run
+• Repeat both routes from the same save at both widths. Hold the starting scroll fixed, then vary it alone. Compare the reported shift with a separate measurement of the link before Follow and after Back.
+• Scroll the same layout by five pixels. Expect a five-pixel change even with the same focus. With no movement expect zero. Remove the earlier reading and expect unknown.
+• Remove the browser evidence and withhold the measured claim. Reject a changed source at the same revision. Neither a verified file nor a key count establishes human need.
+• Try two links to the same item, resize the window and reopen an old save. Reject a borrowed position. With an empty trail expect no return report.
+• Compare with the option absent. Reject any extra visit, changed selection, lost focus, storage write or disclosure. Check keyboard access and screen reader output separately.
+
+Open questions
+• Would seeing the difference help anyone find their place, or add noise?
+• Which part of the shift comes from reaching the button, browser scrolling or layout?
+• What happens with real operating system shortcuts, magnification and assistive technology?

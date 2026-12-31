@@ -21,7 +21,8 @@ const root=join(process.env.STDO_BUILDER_PREFIX,'lib/stdo-builder','stdo-builder
 const load=name=>import(pathToFileURL(join(root,'src/algorithms/'+name+'.js')).href)
 const {methodOf}=await load('brief')
 const {take_up}=await load('take_up')
-const release={path:join(process.env.STDO_STORE,'releases/v3.3.6'),manager:join(process.env.STDO_PREFIX,'bin/stdo'),store:process.env.STDO_STORE}
+const cut=new URL(basis.uri).pathname.split('/')[1]
+const release={path:join(process.env.STDO_STORE,'releases',cut),manager:join(process.env.STDO_PREFIX,'bin/stdo'),store:process.env.STDO_STORE}
 release.reader=join(release.path,'plugins/spec/scripts/read_basis.py')
 const packet=(frame,source=release)=>methodOf({frame,basis:{places:{definition},release:source}})
 const ux=reply=>reply.sections.filter(m=>m.file==='standards/UX.md').map(m=>m.section)

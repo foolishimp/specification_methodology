@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: The paired cases and earlier keyboard starters open without writing · 1280
+ok 1 - The paired cases and earlier keyboard starters open without writing · 1280
+  ---
+  duration_ms: 1201.084917
+  type: 'test'
+  ...
+# Subtest: The paired cases and earlier keyboard starters open without writing · 320
+ok 2 - The paired cases and earlier keyboard starters open without writing · 320
+  ---
+  duration_ms: 783.741042
+  type: 'test'
+  ...
+# Subtest: Starter refuses a conflicting imported revision and leaves the local library untouched
+ok 3 - Starter refuses a conflicting imported revision and leaves the local library untouched
+  ---
+  duration_ms: 226.700333
+  type: 'test'
+  ...
+# Subtest: A supplied record cannot enter construction search, export, saved pins or history at 1280px
+ok 4 - A supplied record cannot enter construction search, export, saved pins or history at 1280px
+  ---
+  duration_ms: 415.161042
+  type: 'test'
+  ...
+# Subtest: A supplied record cannot enter construction search, export, saved pins or history at 320px
+ok 5 - A supplied record cannot enter construction search, export, saved pins or history at 320px
+  ---
+  duration_ms: 389.452916
+  type: 'test'
+  ...
+# Subtest: Saved copies reopen and export the original publications alongside current starters
+ok 6 - Saved copies reopen and export the original publications alongside current starters
+  ---
+  duration_ms: 508.145
+  type: 'test'
+  ...
+# Subtest: A clean reader opens a shared STDO view deliberately and keeps a separate local place across reload
+ok 7 - A clean reader opens a shared STDO view deliberately and keeps a separate local place across reload
+  ---
+  duration_ms: 552.898291
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4323.450875

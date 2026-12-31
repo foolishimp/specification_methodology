@@ -5,8 +5,9 @@
 From the repository root with the private Method installation, standalone Builder W52B and the main tenant’s dependencies available, run
 
 ```sh
-. scripts/stdo-env.sh
-node app_builder/build_tenants/main/studies/world-canvas/viewport/server.mjs
+cd app_builder
+. ../scripts/stdo-env.sh
+node build_tenants/main/studies/world-canvas/viewport/server.mjs
 ```
 
 Open the printed private loopback address in a browser. It expires after 12 hours or when you stop the process. This trial keeps the [offline canvas](../README.md#open-the-canvas) separate. It never starts an agent, submits a ticket, modifies an installation or sends project data to a cloud service.
@@ -38,7 +39,7 @@ The adapter checks the release selected by the Multiverse definition and display
 Run both the [headless comparison](proof.test.mjs) and [MCP and browser checks](transport.test.mjs) after sourcing the environment above.
 
 ```sh
-cd app_builder/build_tenants/main/studies/world-canvas/viewport
+cd build_tenants/main/studies/world-canvas/viewport
 node --test --test-concurrency=1 proof.test.mjs transport.test.mjs
 ```
 
