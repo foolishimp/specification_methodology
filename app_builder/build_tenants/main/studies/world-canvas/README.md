@@ -8,7 +8,7 @@ The [STDO and Builder trial](viewport/README.md) exercises a separate local proc
 
 The [Harbour Works trial](trial/README.md) runs a six-command schedule while panes follow, pin and reconnect. It also measures work and response size through the browser using the static Builder catalogue. See the [T-037 restart instructions](../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) for the verified installation and open decisions.
 
-The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-position-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
+The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-detail-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
 
 ## Open the canvas
 
@@ -115,10 +115,34 @@ stops a return. If you undo an edit and take a different path, the new
 draft gets a fresh revision. A visit to the discarded branch stays unavailable. **Save place** preserves each pane's kept visits and its
 last 128 departures on this device.
 
-Choose a **Minimap** marker to centre the map. In **Areas** set Maximum
-on East and Overview on West. Inherit follows the pane's detail mode.
-Drag the HUD title to move the tray and its lower grip to size it.
-**Move**, **Resize** and **Reset HUD** also work from the keyboard.
+## Choose detail by path
+
+1. In **Paired terminals**, open **HUD → Areas**. Search for `east/port` and choose **Focus**. East opens down to Oil P&L. West and Electrical energy stay compact. The camera and playback step stay where you left them.
+2. Clear the search. Set **West terminal › Electrical energy** to **Maximum** to compare both branches. A child set to **Inherit** uses its parent's rule. **Automatic** uses the actual zoom at that placement. **Minimal** keeps it compact unless an open descendant needs the path.
+3. In **Detail**, choose **Hold** to keep the open paths while zooming. **Minimal** keeps the current route and folds the neighbours. **Clear area choices** restores automatic zoom transitions. **Back** restores the previous view.
+
+## Arrange the HUD
+
+Open **HUD** in either pane. Turn on **Minimap** and choose the arrow
+beside its heading to detach it. Drag its title to move it and its lower
+grip to resize. Both grips accept arrow keys. Hold Shift for one pixel.
+Escape cancels a drag. Collapse keeps the size. Hide keeps the position
+until you turn that instrument on again. Dock returns it to the tray.
+Closing the tray leaves detached instruments visible. Narrow panes put
+them back in the tray until there is space.
+
+Use **HUD layouts** to name and save up to twelve instrument setups
+in this browser. Pick a name to apply it in the current pane. The camera,
+run, question, detail and private arrangement stay in place. **Reset HUD**
+restores the initial tray, automatic motion and detail. Saved layouts,
+places and pins survive. Use **Save place** for a whole visit.
+
+**Location** follows the open path. **Activity** offers the last six
+departures. Choose a **Minimap** marker to centre the map.
+**Inspect this canvas** captures a visit alongside the running control
+revision, selection, camera, pane and permitted window. Change the step
+or move the map. **Close inspection** keeps your changes to the view.
+**Return to visit** checks the captured address before going back.
 
 ## Compare one run in several panes
 

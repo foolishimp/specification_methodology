@@ -288,8 +288,47 @@ header h1 { font:inherit;letter-spacing:inherit;margin:0;min-width:0 }
 .instruments { max-width:calc(100% - 16px);overscroll-behavior:contain }
 .instruments [data-grip] { display:inline-flex;align-items:center;gap:3px;touch-action:none;cursor:move;user-select:none }
 .instruments .hud-size { float:right;position:sticky;bottom:0;cursor:nwse-resize;color:var(--sub);background:var(--paper);padding:4px }
+.instruments.tray,.instruments.widget { display:flex;flex-direction:column;overflow:hidden;padding:0 }
+.instruments.widget { width:min(268px,100% - 16px) }
+.instruments .hud-head { flex:none;flex-wrap:nowrap;gap:1px;padding:5px 7px;margin:0;border-bottom:1px solid var(--line) }
+.hud-head [data-grip] { flex:1;justify-content:start;gap:6px;padding:5px;font-size:13px;font-weight:630 }
+.hud-head svg { color:var(--sub) }
+.hud-head [data-grip] svg,.hud-card h3 button { color:var(--link) }
+.hud-head button:not([data-grip]) { flex:none;padding:5px }
+.collapsed .hud-head { border-bottom:0 }
+.instruments .hud-body { display:block;overflow:auto;overscroll-behavior:contain;margin:0;padding:10px 12px 18px }
+.hud-body p { margin:4px 0 }
+.hud-body .mini { margin:9px 0 6px }
+.tray .hud-size,.widget .hud-size { position:absolute;right:1px;bottom:1px;border-radius:7px;padding:2px }
+.hud-menu,.hud-options { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px }
+.hud-menu button { justify-content:start;gap:6px }
+.hud-options { gap:10px;margin:3px 0 12px }
+.hud-options label { min-width:0;gap:4px;font-size:12px }
+.hud-layouts { padding:3px 0 10px }
+.hud-body summary,.hud-body button.inspect-here,.reflection button { color:var(--link);font-weight:550;cursor:pointer }
+.hud-body button.inspect-here { padding:0 0 6px;font-size:13px }
+.reflection>div,.reflection details { border-top:1px solid var(--line);margin-top:9px;padding-top:10px }
+.reflection h3 { justify-content:space-between;font-size:14px;margin:4px 0 }
+.reflection code { font-size:12px;font-weight:400;color:var(--link) }
+.reflection button:first-of-type { background:var(--tint);margin:4px 3px 0 0 }
+.hud-layouts form,.hud-layouts>div { display:flex;align-items:center;justify-content:space-between;gap:4px }
+.hud-layouts form { margin:8px 0 3px }
+.hud-layouts form input { width:100%;padding:6px }
+.hud-layouts button { color:var(--link) }
+.hud-layouts button:last-child { flex:none }
+.breadcrumbs button { color:var(--link);padding:4px 2px }
+.hud-options select,.regional input,.area-row select { font-size:13px;width:100%;padding:6px }
+.hud-card { border-top:1px solid var(--line);padding:8px 0 }
+.hud-card h3 { justify-content:space-between;min-height:27px;margin-bottom:4px }
+.hud-body .clear { color:var(--link);margin-top:5px }
+.regional input { margin:6px 0 }
+.area-row { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;
+  padding:9px 0;border-bottom:1px solid var(--line) }
+.area-row small,.area-row strong { display:block }
+.area-row .exposed { justify-self:end;color:var(--sub);font-size:12px }
+.area-row button { color:var(--link);gap:4px }
 .map-controls button[aria-expanded=true] { background:var(--tint);color:var(--link) }
-.instruments.tuning { z-index:4;display:flex;flex-direction:column;overflow:hidden;width:min(332px,100% - 16px);
+.instruments.tuning { display:flex;flex-direction:column;overflow:hidden;width:min(332px,100% - 16px);
   padding:0;box-shadow:var(--shadow),0 12px 30px #19244918 }
 .tuning .tune-title { flex:none;flex-wrap:nowrap;padding:7px 10px;margin:0;gap:8px;border-bottom:1px solid var(--line);font-size:14px }
 .tune-title svg:first-child { color:var(--sub) }

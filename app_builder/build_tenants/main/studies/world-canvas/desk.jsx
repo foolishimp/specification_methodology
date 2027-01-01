@@ -7,7 +7,7 @@ import {read,step} from './workspace.mjs'
 import {scene,access} from '../../code/observation/editor.mjs'
 import {Panes} from './panes.jsx'
 import {leaves,nextPane,replace,divider,slots} from './layout.mjs'
-import {places} from './places.mjs'
+import {places,loadLayouts} from './places.mjs'
 
 const paused=s=>({...s,playing:false,past:[],future:[]})
 export function readers(){
@@ -49,6 +49,7 @@ export function Desk({s,send,brush,place,cancel,tools,tell,initial,accessors,res
   const [peers,update]=useState(initial?.peers??{})
   const [issue,report]=useState(initial?.issue??'')
   const [saving,save]=useState(false)
+  const [layouts,setLayouts]=useState(loadLayouts)
   const [handles]=useState(()=>Object.fromEntries(slots.map(id=>[id,id==='A'?tools:createRef()])))
   const dialog=useRef(null)
   const [reader,peerReader]=accessors
@@ -66,7 +67,7 @@ export function Desk({s,send,brush,place,cancel,tools,tell,initial,accessors,res
       if(!dest||!views[src])throw Error('Comparison unavailable')
       const pose=handles[src].current.snapshot()
       pose.visits={kept:[],trail:[],pin}
-      if(pin)pose.hud=[]
+      if(pin){pose.hud=[];pose.tray=false}
       const copy={s:paused(views[src]),pose,linked:false,follow:false}
       update({...peers,[dest]:copy})
       setTree(replace(tree,src,{a:src,b:dest,axis,ratio:divider.centre}))
@@ -103,7 +104,7 @@ export function Desk({s,send,brush,place,cancel,tools,tell,initial,accessors,res
   }
   function render(id){
     if(id==='A')return <>
-      <Board {...{s,send,brush,place,cancel,tools,reader,restore,visible}} initial={initial?.main.pose}
+      <Board {...{s,send,brush,place,cancel,tools,reader,restore,visible,layouts,setLayouts}} initial={initial?.main.pose}
         inspect={dest?pin=>split('x','A',pin):undefined}/>
       {s.view==='timeline'&&<Timeline {...{s,send}}/>}
     </>
@@ -146,7 +147,7 @@ export function Desk({s,send,brush,place,cancel,tools,tell,initial,accessors,res
           {linked&&(!x.unit||x.unit.id!==read(s).unit?.id)&&<span>Subject unavailable in this view</span>}
         </div>
         {peer.view==='timeline'&&<Timeline s={peer} send={peerSend}/>}
-        <Board s={peer} peer={id} visible={visible} send={peerSend} cancel={()=>{}} tools={handles[id]}
+        <Board s={peer} peer={id} visible={visible} {...{layouts,setLayouts}} send={peerSend} cancel={()=>{}} tools={handles[id]}
           reader={peerReader} initial={pose} restore={next=>patch({s:next,linked:false,follow:false})}/>
       </>:<p>Application no longer available. Pin the earlier view.</p>}
     </section>

@@ -41,25 +41,44 @@ export const fitRegion=(size,t=defaults,depth=1)=>Math.max(entry(t,depth)/100*ap
   Math.min(t.fit/100,t.leaf/100*aperture(size),(size.w-24)/208,(size.h-24)/114))
 // Keep one legible and keyboard-addressable target at the crossover.
 // Percentages like 154 can round just below the exact handover after scaling.
-export const interiorAt=(k,t,depth)=>detailMix(k,t,depth)+1e-10>=policy.rules.handoverPercent/100
-export const areaKey=(app,unit)=>JSON.stringify([app.id,app.revision,unit.id])
-export function areaScale(areas,app,unit,scale){
-  const override=areas[areaKey(app,unit)]
-  if(!override)return scale
-  return policy.rules.detail[override]===100?Infinity:0
+const opened=mix=>mix+1e-10>=policy.rules.handoverPercent/100
+export const interiorAt=(k,t,depth)=>opened(detailMix(k,t,depth))
+
+// Only descend through the roots in this authorised window. A child's
+// interest can expose its ancestors without changing a sibling's rule.
+export function areaDetails(apps,base,zoom,rules,kept,magnifications,t){
+  const levels=new Map(),fixed=new Set(kept)
+  function visit(app,r,inherited,scale,ancestors){
+    const id=targetKey(app,r.key),choice=rules[id],mode=choice??inherited
+    const k=scale*(magnifications[id]??1)
+    const retained=!choice&&fixed.has(id)&&(mode==='Hold'||mode==='Minimal')
+    const row={id,r,app,choice,inherited,mode,ancestors}
+    levels.set(id,row)
+    let expose=retained
+    for(const child of r.children){
+      if(visit(app,child,mode,k*r.local.k,[...ancestors,row]))expose=true
+    }
+    const detail=policy.rules.detail
+    row.mix=expose?detail.route/100:mode==='Automatic'?detailMix(zoom*k,t,r.path.length):
+      mode==='Hold'?0:detail[mode]/100
+    row.open=opened(row.mix)
+    return row.open&&(expose||!!choice)
+  }
+  for(const a of apps)for(const u of a.units)visit(a,regionFor(u),base,1,[])
+  return levels
 }
 // Follow actual placements under the centre, including repeated model uses.
-export function enclosing(apps,camera,detailK,areas,t=defaults,targets){
+export function enclosing(apps,camera,levels,targets){
   const path=[]
-  let rows=apps.flatMap(a=>a.units.map(unit=>({r:regionFor(unit),k:areaScale(areas,a,unit,detailK),
+  let rows=apps.flatMap(a=>a.units.map(unit=>({r:regionFor(unit),a,
     target:targets?.get(targetKey(a,unit.id))})))
   while(rows.length){
-    const frame=rows.find(({r,k,target})=>interiorAt(k*r.scale,t,r.path.length)&&
-      Math.abs(camera.x-(target??r).x)<=104*(target?.drawBase??r.scale)&&
-      Math.abs(camera.y-(target??r).y)<=57*(target?.drawBase??r.scale))
+    const frame=rows.find(({r,a,target})=>levels.get(targetKey(a,r.key)).open&&
+      Math.abs(camera.x-(target??r).x)<=104*(target?target.drawBase*target.factor:r.scale)&&
+      Math.abs(camera.y-(target??r).y)<=57*(target?target.drawBase*target.factor:r.scale))
     if(!frame)break
     path.push(frame.r)
-    rows=frame.r.children.map((r,i)=>({r,k:frame.k,target:frame.target?.children[i]}))
+    rows=frame.r.children.map((r,i)=>({r,a:frame.a,target:frame.target?.children[i]}))
   }
   return path
 }

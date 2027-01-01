@@ -35,14 +35,14 @@ function Dial({name,label,tuning,change}){
   </div>
 }
 
-export function Tuning({tuning,update,close,zoom,subject,clear,scroll,changeInput,motion,setMotion,
+export function Tuning({front,raise,tuning,update,close,zoom,subject,clear,scroll,changeInput,motion,setMotion,
   detailMode,chooseDetail,deep,reset}){
   const [dock,setDock]=useState({left:false,wide:false})
   const [section,choose]=useState('Levels')
   const [note,report]=useState('')
   const local=tuning.scope==='pointer'
   function change(patch){report('');update({...tuning,...patch})}
-  return <Floating label="Advanced systems" variant="tuning" {...{dock,setDock}}>
+  return <Floating label="Advanced systems" variant="tuning" {...{dock,setDock,front,raise}}>
     <div className="tune-title" data-grip="">
       <GripVertical/><Settings/><strong>Advanced systems</strong>
       <button aria-label="Close tuning" title="Close · Escape" onPointerDown={e=>e.stopPropagation()}

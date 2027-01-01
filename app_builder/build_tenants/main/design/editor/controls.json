@@ -3,7 +3,7 @@
   "inputs": {
     "Selection": "42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832",
     "Window": "8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6",
-    "Controls": "0eb9710ee36e56a719e39ae679d144fa133dbc2b171142e98f5a7dd95008af5c"
+    "Controls": "8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
   },
   "adapters": {
     "input": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
@@ -18,7 +18,9 @@
     "context": "World Canvas",
     "detail": {
       "Maximum": 100,
-      "Overview": 0
+      "Minimal": 0,
+      "Overview": 0,
+      "route": 100
     },
     "dials": {
       "depth": [
@@ -116,6 +118,15 @@
         "pinch": "pinch"
       }
     },
+    "instruments": [
+      "Location",
+      "Activity",
+      "Minimap",
+      "Areas",
+      "Observations",
+      "Copilot"
+    ],
+    "layoutLimit": 12,
     "localBlankMovesCamera": false,
     "models": {
       "access": "mv.window",
@@ -142,7 +153,7 @@
       "exact": true,
       "unresolved": false
     },
-    "revision": "mv.canvas.8",
+    "revision": "mv.canvas.9",
     "slots": [
       "A",
       "B",
@@ -150,5 +161,5 @@
       "D"
     ]
   },
-  "sha256": "b51d63518a9aa8561dcebff6d560b4cf152f3e83e6ee5730d61a63accfec5112"
+  "sha256": "9ed72cdc3ec3c8a4d2de40db24b7257e39f345cfc6676ccfcb239f675aeca277"
 }

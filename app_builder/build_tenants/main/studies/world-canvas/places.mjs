@@ -11,6 +11,14 @@ const prefix='multiverse.private.views.1.'
 const archive='multiverse.local.cuts.1.'
 const camera=z.strictObject({x:z.number(),y:z.number(),k:z.number().positive().max(maxZoom)})
 const fraction=z.number().min(0).max(1)
+const instrument=z.enum(policy.rules.instruments)
+const dock=z.strictObject({left:z.boolean(),wide:z.boolean(),x:fraction.optional(),y:fraction.optional(),
+  width:z.number().positive().optional(),height:z.number().positive().optional()})
+const instruments={
+  hud:z.array(instrument).max(policy.rules.instruments.length).refine(names=>new Set(names).size===names.length),
+  dock:dock.default({left:false,wide:false}),
+  widgets:z.partialRecord(instrument,dock.extend({collapsed:z.boolean()})).optional()
+}
 const placement=z.strictObject({child:z.string(),centre:z.strictObject({x:z.number(),y:z.number()}).optional()})
 const drawing=z.strictObject({camera,relative:z.boolean().optional(),detail:camera.optional(),held:z.int().min(1).max(16).default(16),heldOpen:z.boolean().default(false),
   heldScale:z.number().positive().max(maxZoom).optional(),
@@ -18,13 +26,12 @@ const drawing=z.strictObject({camera,relative:z.boolean().optional(),detail:came
   tuning:tuning.optional(),magnifications:z.record(z.string(),z.number().positive().max(maxZoom)).optional(),
   arranged:z.array(z.string()).optional(),
   positions:z.record(z.string(),z.record(z.string(),z.array(placement))).optional(),
-  dock:z.strictObject({left:z.boolean(),wide:z.boolean(),x:fraction.optional(),y:fraction.optional(),
-    width:z.number().positive().optional(),height:z.number().positive().optional()}).default({left:false,wide:false}),
-  areas:z.record(z.string(),z.enum(['Overview','Maximum'])).optional(),
+  ...instruments,tray:z.boolean().optional(),
+  areas:z.record(z.string(),z.enum(['Overview','Minimal','Automatic','Maximum'])).optional(),
+  keptDetail:z.array(z.string()).optional(),
   question:z.string().max(240).optional(),
   mode:z.enum(['map','list']),
-  hud:z.array(z.enum(['Location','Activity','Minimap','Areas','Observations','Copilot'])).max(6),
-  motion:z.enum(['Automatic','Smooth','Instant']),detailMode:z.enum(['Automatic','Overview','Hold','Maximum'])})
+  motion:z.enum(['Automatic','Smooth','Instant']),detailMode:z.enum(['Automatic','Overview','Minimal','Hold','Maximum'])})
 const index=z.int().nonnegative()
 const location=z.strictObject({app:z.string(),revision:index,
   unit:z.string().nullable(),cursor:z.strictObject({run:index,index}).nullable(),event:z.string().nullable(),
@@ -37,6 +44,23 @@ const pose=drawing.extend({visits:z.strictObject({trail:z.array(visit).max(polic
 const address=location.extend({source:z.string().regex(/^[a-f0-9]{64}$/),pose,
   issued:z.record(z.string(),index).optional()})
 const name=z.string().min(1).max(80),slot=z.enum(slots)
+// Reusable across panes and projects. Only instrument names and geometry
+// belong here. A question, reading or route belongs to a private visit.
+const hudKey='multiverse.private.hud.1'
+const hudLayouts=z.array(z.strictObject({name,...instruments})).max(policy.rules.layoutLimit)
+  .refine(rows=>new Set(rows.map(r=>r.name)).size===rows.length)
+function readLayouts(){
+  return hudLayouts.parse(JSON.parse(localStorage.getItem(hudKey)??'[]'))
+}
+export function loadLayouts(){
+  try{return readLayouts()}catch{return []}
+}
+export function editLayouts(name,layout){
+  const rows=readLayouts()
+  const next=hudLayouts.parse(layout?[...rows,{name,...layout}]:rows.filter(r=>r.name!==name))
+  localStorage.setItem(hudKey,JSON.stringify(next))
+  return next
+}
 const peer=z.strictObject({address,linked:z.boolean(),follow:z.boolean()})
 function shape(depth){
   if(!depth)return slot

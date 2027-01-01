@@ -40,14 +40,14 @@ action. A scripted journey checks only the behaviour it exercises.
 | 5, 31 | 24 | Camera motion, Scroll input | Choose Auto, Mouse or Trackpad beside Fit. HUD offers Automatic, Smooth and Instant motion. Reduced motion overrides transitions. A physical Mac gesture check remains open. |
 | 17–18 | 31–32 | Map, List | Traverse the visible area in pages. List opens nested placements by keyboard. The map supports reversal and sibling travel. A named alias to a shared subject is still a different case. |
 | 2–4, 20 | 33–36 | Terrain, Process, Operations, Overlay | World offers isometric and top-down drawings. Systems expands dependencies. Timeline shows recorded order. The atlas evidence and structure overlays on each drawing remain open. |
-| 15, 19 | 37 | Areas, Detail | Automatic, Overview, Hold and Maximum act per pane. Choose Overview or Maximum for individual top-level placements. Independent Focus and Minimal along one route remain open. |
-| 6, 9, 12–13, 36 | 8, 10, 26 | Find a subject, Kept subjects, Back, Drill up, Keep subject | Find selection centres a placement. Keep subject retains a visit without moving. Back returns to a prior address. Drill up follows a containing placement. Search by path and travel by incoming alias remain open. |
+| 15, 19 | 37 | Areas, Detail | Search the current read by path. Focus opens one branch, Minimal keeps the current route, and Maximum can open several. A child can inherit or override its parent. Hold remembers which occurrences were open. |
+| 6, 9, 12–13, 36 | 8, 10, 26 | Find a subject, Kept subjects, Back, Drill up, Keep subject | Find selection centres a placement. Search Areas by path. Keep subject retains a visit without moving. Back returns to a prior address. Drill up follows a containing placement. Travel by incoming alias remains open. |
 | 10, 16 | 6–7 | Save place, My views, Pin current layout, History | Save place optionally includes the split. Projects → My views restores a named snapshot with up to 128 departures and the kept visits in each pane. Automatic recent layout history remains open. |
 | 11, 14, 21–27, 34, 38 | 9, 11, 14–20 | Places and dataset, All worlds, seven worlds, Dataset, Enter Multiverse | Harbour Works and its oil and power example run locally. The atlas directory, dataset identity, STDO & Builder, Multiverse, Cloud & compute, Capital to crops and Trading desk journeys remain separate. |
 | 37, 39–46 | — | Run project recovery and the eight journey cards | Harbour Works has a direct entry. The workload model, successor question, recovery, roadmap, parallel dependencies, sidecar evidence and Inside this canvas paths still need their original subjects. A disconnected HUD cannot run those cases. |
 | 32 | — | Arrange places | Drag a top-level building in the draft to edit its placement. After Arrange to fit, drag a child or its heading to reposition that occurrence in this pane. The background and middle drag still pan. Private positions for top-level placements remain open. |
-| 7–8, 47, 62–65 | 12–13, 30 | Personal HUD, Inspect this canvas, View settings, Details, Close, Reset HUD, HUD layout name, Save layout, Done | HUD, Inspector, Hide and Reset HUD control the current view. Save place includes those instrument settings. Reusable named HUD layouts and inspection of the canvas's own construction remain open. |
-| 33, 48–50, 54–61 | 25 | Location, Minimap, Activity, Copilot and their Configure and Show controls | Drag or resize the tray. Location reports the current window. Minimap moves among permitted centres. Activity reports the run and Copilot stays disconnected. Individual instrument positions, breadcrumbs and activity history remain open. |
+| 7–8, 47, 62–65 | 12–13, 30 | Personal HUD, Inspect this canvas, View settings, Details, Close, Reset HUD, HUD layout name, Save layout, Done | Save layout stores only instrument choices and geometry for reuse in this browser. Applying it leaves the reading, route, area choices and camera alone. Save place restores a whole visit. Reset HUD keeps named layouts and pins. Inspect this canvas captures the running viewer and its four inputs. |
+| 33, 48–50, 54–61 | 25 | Location, Minimap, Activity, Copilot and their Configure and Show controls | Move, resize, collapse, hide or return individual instruments to the tray. Location follows the open path. Minimap moves among permitted centres. Activity offers recent visits through the same checked return as Back. Copilot stays disconnected. |
 | 35, 51–53 | 27–29 | Pin observation, Observations, Configure, Show, held local case, Power cost, Supply entrance | Pin observation captures a question and recorded event in a comparison. Follow live preserves its source. Return to pin restores it. The atlas knowledge time, supply aliases and a separate collection of questions remain open. |
 | — | 1–5 | Focus panes A and B, Split right, Split below, Close pane | Focus A–D, split the active pane on either axis, drag or key the divider, cancel, centre, close a comparison and restore the named layout. A owns the draft. Automatic layout history remains open. |
 
@@ -96,17 +96,28 @@ keyboard route and reversible resize for people who cannot drag precisely.
 
 ### Inspect the application through Projects
 
+The [earlier inspection](../../studies/navigation-calculus-5/navigation.mjs)
+held a visit while the modeller examined the reader. In the running
+canvas, expose the actual `Canvas.application`, `Canvas.inputs` and
+revision from the checked projection. Pair them with the current
+selection and route, camera, pane and permitted window. Capture once
+on request. Keep that reading fixed as the modeller navigates. Return
+through the existing checked visit. A missing or changed revision must
+leave the live work in place. Neither the editor nor this inspection
+requires an example catalogue.
+
 In [Projects](http://127.0.0.1:4184/#projects) start **Canvas controls**.
 Follow **What must stay true? → Realised by**. The
 [private example](../../../../examples/canvas-controls/project.json)
 opens [five model records](../../../../examples/canvas-controls/models.json)
-at `mv.canvas.8`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
+at `mv.canvas.9`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
 [revision 2](../../../../examples/canvas-controls/rev-2/project.json),
 [revision 3](../../../../examples/canvas-controls/rev-3/project.json),
 [revision 4](../../../../examples/canvas-controls/rev-4/project.json),
 [revision 5](../../../../examples/canvas-controls/rev-5/project.json),
-[revision 6](../../../../examples/canvas-controls/rev-6/project.json) and
-[revision 7](../../../../examples/canvas-controls/rev-7/project.json) retain their original sources. Inspect a named input, then follow the incoming link
+[revision 6](../../../../examples/canvas-controls/rev-6/project.json),
+[revision 7](../../../../examples/canvas-controls/rev-7/project.json) and
+[revision 8](../../../../examples/canvas-controls/rev-8/project.json) retain their original sources. Inspect a named input, then follow the incoming link
 from **Compare East with West** back to the decision. The four inputs
 come from `Canvas.inputs`. The example exposes their meaning and evidence.
 Editing a private review copy cannot reconfigure the running editor.
@@ -126,6 +137,27 @@ is one way. A camera has no command to change a price, wire a terminal or
 run a machine. These are local design decisions under the current Product.
 The [broader proposal](../../../../specification/proposals/formal-induction/README.md)
 and independent acceptance remain open.
+
+### Detail and instruments in a private pane
+
+The [original area choices](../../studies/navigation-calculus-5/detail.mjs)
+separate a rule from its visible result. Exposing the path to a chosen
+child must leave its siblings' rules alone. The viewer applies a rule to
+one occurrence in an application revision. Inherit falls back to the
+nearest rule. Automatic reads the actual zoom at that occurrence. A
+maximum opens its subtree. A minimum keeps it compact unless a deeper
+choice needs a route. Focus starts with a minimum everywhere and one
+maximum. Hold captures the current open paths, including local zoom.
+Only the current authorised read contributes paths, including in search.
+Changing the rule leaves the camera, application, producer and time fixed.
+Drawing, picking and fitting use the same decision.
+
+The [instrument controls](../../studies/navigation-calculus-5/README.md#controls)
+belong to a pane. Move or resize a detached instrument by pointer or
+keyboard. Clamp it to the pane above the toolbar. Collapse preserves its
+size. In narrow panes the tray supplies the same actions and readings.
+Save place retains each pane's choices. A layout contains no authority to
+read a withheld subject. Reset HUD leaves saved places and pins intact.
 
 ### Advanced systems
 

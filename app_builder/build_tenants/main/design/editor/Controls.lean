@@ -2,12 +2,12 @@ import Selection
 import Window
 import Lean.Data.Json
 
-/- Local application model mv.canvas.8. The adapter supplies a device reading,
+/- Local application model mv.canvas.9. The adapter supplies a device reading,
    an observed subject and current access. No authority comes from a view. -/
 namespace Multiverse.Controls
 open Lean
 
-def revision := "mv.canvas.8"
+def revision := "mv.canvas.9"
 def model (id : String) : STDO.Ref String := ⟨"Multiverse", "World Canvas", revision, id⟩
 
 namespace Navigation
@@ -36,15 +36,38 @@ theorem pinchIndependent (m : Mode) : interpret m .pinch = .pinch := by cases m 
 def allowWheel (native : Bool) : Bool := !native
 theorem singlePinch : allowWheel true = false ∧ allowWheel false = true := by decide
 
-inductive Detail where | automatic | overview | maximum
+inductive Detail where | automatic | overview | maximum | minimal
 def reveal (detail : Detail) (mix : Nat) :=
   match detail with
   | .automatic => min mix 100
-  | .overview => 0
+  | .overview | .minimal => 0
   | .maximum => 100
 
 theorem regional (mix : Nat) : reveal .overview mix = 0 ∧ reveal .maximum mix = 100 :=
   ⟨rfl, rfl⟩
+
+-- A child inherits the rule, never its parent's forced opening.
+def expose (mode : Detail) (mix : Nat) (route : Bool) :=
+  if route then 100 else reveal mode mix
+
+theorem routeOnly (mix : Nat) :
+    expose .minimal mix true = 100 ∧ expose .minimal mix false = 0 := ⟨rfl,rfl⟩
+
+structure Areas where
+  base : Detail := .automatic
+  rules : String → Option Detail := fun _ => none
+
+def choose (a : Areas) (id : String) (d : Option Detail) :=
+  {a with rules := fun k => if k = id then d else a.rules k}
+
+def focus (id : String) := choose {base := .minimal} id (some .maximum)
+
+theorem oneBranch (id other : String) (ne : other ≠ id) :
+    (focus id).rules id = some .maximum ∧ (focus id).rules other = none ∧
+    (focus id).base = .minimal := by simp [focus, choose, ne]
+
+theorem anotherBranch (a : Areas) (id other : String) (d : Option Detail) (ne : other ≠ id) :
+    (choose a id d).rules other = a.rules other := by simp [choose, ne]
 
 -- One axis in world coordinates. Use the same anchor on both axes and
 -- the actual bounded scale. Moving the centroid also permits two-finger pan.
@@ -236,6 +259,20 @@ structure Placement where
 
 abbrev Positions := String → List Placement
 
+structure Instrument where
+  x : Rat
+  y : Rat
+  width : Nat
+  height : Nat
+  collapsed : Bool
+
+structure HUD where
+  visible : List String := []
+  tray : Option Instrument := none
+  instruments : String → Option Instrument := fun _ => none
+
+def layoutLimit := 12
+
 structure View where
   subject : Selection.Subject
   camera : Navigation.Camera × Navigation.Camera
@@ -243,6 +280,29 @@ structure View where
   reading : STDO.Reading
   arranged : String → Bool := fun _ => false
   positions : String → Positions := fun _ _ => []
+  areas : Navigation.Areas := {}
+  hud : HUD := {}
+
+def useLayout (v : View) (hud : HUD) := {v with hud}
+
+theorem layoutPreserves (v : View) (h : HUD) :
+    let w := useLayout v h
+    w.areas = v.areas ∧ w.camera = v.camera ∧ w.reading = v.reading ∧
+    w.path = v.path ∧ w.subject = v.subject ∧ w.positions = v.positions :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+def placeInstrument (v : View) (name : String) (dock : Option Instrument) :=
+  useLayout v {v.hud with instruments := fun k => if k = name then dock else v.hud.instruments k}
+
+theorem separateInstruments (v : View) (name other : String) (dock : Option Instrument)
+    (ne : other ≠ name) :
+    (placeInstrument v name dock).hud.instruments other = v.hud.instruments other := by
+  simp [placeInstrument, useLayout, ne]
+
+theorem privateDisplay (v : View) (a : Navigation.Areas) (name : String) (dock : Option Instrument) :
+    let w := placeInstrument {v with areas := a} name dock
+    w.reading = v.reading ∧ w.subject = v.subject ∧ w.camera = v.camera ∧
+    w.path = v.path ∧ w.positions = v.positions := ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 -- Private, per-occurrence arrangement. The host supplies the measured boxes.
 def arrange (v : View) (key : String) : View :=
@@ -315,6 +375,9 @@ inductive Inspect where
   | look (id : String) (camera : Navigation.Camera × Navigation.Camera)
   | arrangeInside (id key : String)
   | positionInside (id root parent : String) (plan : List Placement)
+  | details (id : String) (areas : Navigation.Areas)
+  | instrument (id name : String) (dock : Option Instrument)
+  | layout (id : String) (h : HUD)
   | compare (src : String) (axis : Workspace.Axis) (granted : Bool) (issued current : Nat)
   | resize (path : List Bool) (ratio : Nat)
 
@@ -326,6 +389,9 @@ def inspect (s : State) : Inspect → State
   | .look id c => put s id ((s.views id).map fun v => {v with camera := c})
   | .arrangeInside id key => put s id ((s.views id).map fun v => toggleFit v key)
   | .positionInside id r p xs => put s id ((s.views id).map fun v => position v r p xs)
+  | .details id a => put s id ((s.views id).map fun v => {v with areas := a})
+  | .instrument id name dock => put s id ((s.views id).map fun v => placeInstrument v name dock)
+  | .layout id h => put s id ((s.views id).map fun v => useLayout v h)
   | .resize path r => {s with layout := Workspace.resize s.layout path r}
   | .compare src axis g a b =>
     match s.views src, Workspace.offer (Workspace.leaves s.layout) g a b with
@@ -440,9 +506,13 @@ def controls := Json.mkObj [
   ("handoverPercent", toJson handoverPercent),
   ("referenceWidth", toJson referenceWidth),
   ("historyLimit", toJson Canvas.historyLimit),
+  ("layoutLimit", toJson Canvas.layoutLimit),
   ("nudge", toJson (2 : Nat)),
   ("allowWheel", Json.mkObj [("native", toJson (allowWheel true)), ("idle", toJson (allowWheel false))]),
-  ("detail", Json.mkObj [("Overview", toJson (reveal .overview 0)), ("Maximum", toJson (reveal .maximum 0))]),
+  ("detail", Json.mkObj [("Overview", toJson (reveal .overview 0)),
+    ("Minimal", toJson (expose .minimal 0 false)), ("Maximum", toJson (reveal .maximum 0)),
+    ("route", toJson (expose .minimal 0 true))]),
+  ("instruments", toJson (["Location", "Activity", "Minimap", "Areas", "Observations", "Copilot"] : List String)),
   ("return", Json.mkObj [("exact", toJson (Canvas.canReturn true true)),
     ("unresolved", toJson (Canvas.canReturn true false)), ("denied", toJson (Canvas.canReturn false true))]),
   ("input", Json.mkObj [("auto", decisions .auto), ("mouse", decisions .mouse),

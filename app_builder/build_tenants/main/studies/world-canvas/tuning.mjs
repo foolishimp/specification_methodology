@@ -41,7 +41,7 @@ export const maxZoom=2**18
 export const targetKey=(app,path)=>JSON.stringify([app.id,app.revision,path])
 // One scale per occurrence in this private pane. Siblings share their
 // parent's transform, never the transform of the item under the pointer.
-export function localTargets(apps,root,nodes,app,scales,arranged=[],isOpen,positions={}){
+export function localTargets(apps,root,nodes,app,scales,arranged=[],levels,positions={}){
   const targets=new Map()
   function visit(owner,r,base,parents,x=r.x,y=r.y,drawBase=base,slot){
     const id=targetKey(owner,r.key)
@@ -56,8 +56,9 @@ export function localTargets(apps,root,nodes,app,scales,arranged=[],isOpen,posit
     if(fitId&&r.children.length){
       target.fitId=fitId
       const boxes=r.children.map(child=>{
-        const k=scales[targetKey(owner,child.key)]??1
-        const open=isOpen(owner,child,childBase*k)
+        const childId=targetKey(owner,child.key)
+        const k=scales[childId]??1
+        const open=levels.get(childId).open
         // Closed buildings also need space for the two-line name plaque.
         return {child:child.unit.id,w:(open?208:260)*local.k*k,h:(open?114:292)*local.k*k}
       })

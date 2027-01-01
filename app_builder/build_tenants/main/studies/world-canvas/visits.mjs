@@ -67,6 +67,7 @@ export function useVisits(initial,here,restore){
       restore(v)
       setTrail(t=>back?t.slice(0,-1):push(t,origin))
       report('')
+      return true
     }catch(e){report(e.message)}
   }
   return {saved:{trail,kept,pin},depart,keep,visit,issue,kept,pin,

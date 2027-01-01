@@ -5,8 +5,8 @@ import {Operations,Interior,layout} from './operations.jsx'
 import {unproject} from './candidate/camera.ts'
 import {scrollPreference} from '../navigation-calculus-5/input.mjs'
 import {useMapInput} from '../../code/map-input.mjs'
-import {areaKey,areaScale,cameraInput,cardWidth,detailMix,drillTarget,drillZoom,enclosing,fingers,fitRegion,interiorAt,logical,maxZoom,overview,physical,regionFor,zoomLimit} from './navigation.mjs'
-import {defaults,loadTuning,localTargets,resizeTarget,targetKey} from './tuning.mjs'
+import {areaDetails,cameraInput,cardWidth,detailMix,drillTarget,drillZoom,enclosing,fingers,fitRegion,interiorAt,logical,overview,physical,regionFor,zoomLimit} from './navigation.mjs'
+import {defaults,loadTuning,localTargets,maxZoom,resizeTarget,targetKey} from './tuning.mjs'
 import {Tuning} from './Tuning.jsx'
 import {wireCentre,moveChild} from './arrangement.mjs'
 import policy from '../../design/editor/controls.json' with {type:'json'}
@@ -64,10 +64,10 @@ function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip}
 
 function Region({region,selected,context}) {
   const {unit,path,scale}=region
-  const {app,s,active,zoomInto,detailK,output,index,tuning,targets}=context
-  const target=targets?.get(targetKey(app,region.key))
-  const factor=target?.factor??1,effective=target?target.base*factor:scale
-  const mix=detailMix(detailK*effective,tuning,path.length),inside=interiorAt(detailK*effective,tuning,path.length)
+  const {app,s,active,zoomInto,levels,output,index,targets}=context
+  const key=targetKey(app,region.key),target=targets?.get(key)
+  const factor=target?.factor??1
+  const {mix,open:inside}=levels.get(key)
   const slot=target?.slot
   const display=(target?.drawBase??scale)*factor
   const offset=slot?'translate('+(slot.x-unit.x)+'px,'+(slot.y-unit.y)+'px) ':''
@@ -131,9 +131,12 @@ function ComponentList({region,zoomInto}){
   </li>)}</ul>
 }
 
-export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial,inspect,restore,visible:deskVisible=true}) {
+export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial,inspect,restore,layouts,setLayouts,visible:deskVisible=true}) {
   const [mode,setMode]=useState(initial?.mode??'map')
   const [hud,setHud]=useState(initial?.hud??[])
+  const [tray,showTray]=useState(initial?.tray??!!initial?.hud?.length)
+  const [raised,raise]=useState('tray')
+  const [widgets,setWidgets]=useState(initial?.widgets??{})
   const [prefs]=useState(loadTuning)
   const [motion,setMotion]=useState(initial?.motion??prefs.motion)
   const [tuning,setTuning]=useState(initial?.tuning??(initial?defaults:prefs.tuning))
@@ -157,8 +160,8 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const [detailMode,setDetailMode]=useState(initial?.detailMode??'Automatic')
   const [paging,setPage]=useState(null)
   const [held,setHeld]=useState(initial?.held??16)
-  const [heldOpen,setHeldOpen]=useState(initial?.heldOpen??false)
-  const [heldScale,setHeldScale]=useState(initial?.heldScale??2.2)
+  const [keptDetail,setKeptDetail]=useState(initial?.keptDetail)
+  const [legacyHold,setLegacyHold]=useState(initial?.heldOpen?initial.heldScale??2.2:0)
   const [dock,setDock]=useState(initial?.dock??{left:false,wide:false})
   const [areas,setAreas]=useState(initial?.areas??{})
   const [question,setQuestion]=useState(initial?.question??'')
@@ -187,17 +190,14 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const offset=paging?.key===pageKey?paging.offset:0
   const ordered=mode==='list'&&!deep
   const automatic=cam.k<.20?4:cam.k<.45?8:16
-  const regional=Object.keys(areas).length>0
-  const limit=regional?16:detailMode==='Overview'?1:detailMode==='Hold'?held:detailMode==='Maximum'?16:automatic
-  const detailK=detailMode==='Maximum'?Infinity:detailMode==='Hold'?(heldOpen?heldScale:0):
+  const custom=Object.keys(areas).length>0
+  const regional=custom||detailMode==='Minimal'||detailMode==='Hold'&&!!keptDetail
+  const limit=custom?16:detailMode==='Hold'?held:detailMode==='Overview'?1:detailMode==='Automatic'?automatic:16
+  const detailK=detailMode==='Maximum'?Infinity:detailMode==='Hold'&&!keptDetail?legacyHold:
     detailMode==='Automatic'?viewCamera.k:0
   const freeze=tuning.freezeParent&&!deep&&!brush&&detailMode==='Automatic'
   const revealing=!brush&&!deep&&!ordered&&(freeze||localOnly||regional||detailMix(detailK,tuning)>0)
   const inside=revealing&&interiorAt(detailK,tuning)
-  function chooseDetail(value){
-    if(value==='Hold'){setHeld(limit);setHeldOpen(inside);setHeldScale(Math.min(detailK||cam.k,maxZoom))}
-    setDetailMode(value)
-  }
   // At close range a visible frame can straddle its centre's index cell.
   const windowSize=revealing?{w:size.w+208*cam.k,h:size.h+114*cam.k}:size
   const answer=reader.observe(source,cam,windowSize,ordered?{offset,revision:source.revision}:{limit})
@@ -212,16 +212,41 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     return {...a,units,wires:a.wires.filter(w=>ids.has(w.source)&&ids.has(w.target))}
   })
   const nodes=deep?layout(app).nodes:[]
-  const openChild=(owner,child,k)=>interiorAt(areaScale(areas,owner,child.path[0],detailK)*k,tuning,child.path.length)
-  const targets=localOnly||freeze||(!deep&&arranged.length)?
-    localTargets(apps,regionFor,deep?nodes:null,app,magnifications,arranged,openChild,preview??positions):null
+  // Older saved views stored one scale for Hold. Keep that interpretation
+  // until the viewer takes an occurrence-by-occurrence snapshot.
+  const legacy=detailMode==='Hold'&&!keptDetail
+  const levels=areaDetails(deep?[]:apps,legacy?'Automatic':detailMode,legacy?legacyHold:viewCamera.k,
+    areas,keptDetail,magnifications,tuning)
+  const targets=localOnly||freeze||(!deep&&(arranged.length||Object.keys(magnifications).length))?
+    localTargets(apps,regionFor,deep?nodes:null,app,magnifications,arranged,levels,preview??positions):null
   const subject=targets&&Object.keys(magnifications).reverse().map(id=>targets.get(id)).find(Boolean)
-  const path=revealing&&!subject?enclosing(apps,cam,detailK,areas,tuning,targets):[]
+  const path=revealing&&!subject?enclosing(apps,cam,levels,targets):[]
   if(revealing&&subject?.r)for(const t of [...subject.parents,subject]){
-    if(!interiorAt(detailK*t.base*t.factor,tuning,t.r.path.length))break
+    if(!levels.get(t.id).open)break
     path.push(t.r)
   }
   const current=path.at(-1)
+  function changeDetail(value,next={},keep=[]){
+    pending.current=null
+    visits.depart()
+    setAreas(next)
+    setKeptDetail(keep)
+    setDetailMode(value)
+  }
+  function chooseDetail(value){
+    if(value==='Hold')setHeld(limit)
+    const keep=value==='Hold'?[...levels.values()].filter(row=>row.open&&row.ancestors.every(a=>a.open)).map(row=>row.id):
+      value==='Minimal'?path.map(r=>targetKey(source.owner(r.path[0].id),r.key)):[]
+    changeDetail(value,{},keep)
+  }
+  function regionDetail(id,value){
+    if(value==='Focus')return changeDetail('Minimal',{[id]:'Maximum'})
+    if(value==='Clear')return changeDetail('Automatic')
+    const next={...areas}
+    if(value==='Inherit')delete next[id]
+    else next[id]=value
+    changeDetail(detailMode,next,keptDetail)
+  }
   const assembly=current?.children.length?current:path.at(-2)
   const ceiling=zoomLimit(deep?[]:apps,size,tuning,arranged.length?targets:null)
   function arrange(id){
@@ -251,8 +276,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   function drill(id,factor,start,end,ms){
     const target=targets.get(id)
     if(!target)return true
-    const root=target.parents[0]??target
-    if(areas[root.id])return false
+    if([...target.parents,target].some(t=>levels.get(t.id).mode!=='Automatic'))return false
     remember(ms)
     setWorld(state=>drillZoom(state,target,factor,start,end,size,tuning))
     return true
@@ -306,12 +330,9 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       }
       setMagnifications(next)
     }else if(!localOnly)moveCamera(logical({x:(target??region).x,y:(target??region).y,k:scale/region.scale},size))
-    if(regional){
-      const next={...areas}
-      for(const a of apps)delete next[areaKey(a,region.path[0])]
-      setAreas(next)
-    }
-    setDetailMode('Automatic')
+    const id=targetKey(source.owner(region.path[0].id),region.key)
+    if(regional&&!levels.get(id)?.open)setAreas({...areas,[id]:'Automatic'})
+    if(detailMode!=='Minimal')setDetailMode('Automatic')
     setMode('map')
     container.current.focus({preventScroll:true})
   }
@@ -329,7 +350,8 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     firstDetail.current=false
   },[deep,app.id,app.revision])
   const focus=p=>{pending.current=null;if(p)moveCamera(c=>({x:p.x,y:p.y-16,k:clamp(c.k,.68,1.4)}))}
-  const drawing=()=>({camera:spatial,relative:true,detail,mode,hud,motion,scroll,tuning,magnifications,arranged,positions,detailMode,held,heldOpen,heldScale,dock,areas,question})
+  const drawing=()=>({camera:spatial,relative:true,detail,mode,hud,motion,scroll,tuning,magnifications,arranged,positions,detailMode,held,
+    keptDetail,...legacy&&{heldOpen:!!legacyHold,heldScale:legacyHold||undefined},dock,widgets,tray,areas,question})
   function here(){
     const active=document.activeElement?.closest('[data-operation]')
     const operation=container.current?.contains(active)?active.dataset.operation:record?.trace.steps[cursor.index]?.id
@@ -349,8 +371,10 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     setTuning(p.tuning??defaults);setMagnifications(p.magnifications??{})
     setArranged(p.arranged??[])
     setPositions(p.positions??{})
-    setHeld(p.held);setHeldOpen(p.heldOpen);setHeldScale(p.heldScale)
+    setHeld(p.held);setKeptDetail(p.keptDetail);setLegacyHold(p.heldOpen?p.heldScale??2.2:0)
     setDock(p.dock);setHud(p.hud);setQuestion(p.question??'');setAreas(p.areas??{})
+    setWidgets(p.widgets??{});showTray(p.tray??!!p.hud?.length)
+    raise('tray')
     requestAnimationFrame(()=>{
       const el=container.current
       const op=el&&[...el.querySelectorAll('[data-operation]')].find(n=>n.dataset.operation===v.focus&&!n.closest('[inert]'))
@@ -463,7 +487,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       return
     }
     if(!peer&&!localOnly&&!inside&&!brush&&d.target?.app===app.id&&!historic&&!d.op&&
-      !interiorAt(areaScale(areas,app,source.unit(d.target.unit),detailK),tuning)){
+      !levels.get(targetKey(app,d.target.unit))?.open){
       const from=app.units.find(u=>u.id===d.target.unit)
       shift({id:from.id,x:Math.round(from.x+dx),y:Math.round(from.y+dy)})
     }else setCam({...d.cam,x:d.cam.x-dx,y:d.cam.y-dy},0)
@@ -550,7 +574,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
         const active=a.id===s.active, c=s.cursors[a.id]
         const selected=active&&unit?.id===u.id
         if(revealing)return <Region key={u.id} region={regionFor(u)} selected={selected}
-          context={{app:source.app(a.id),record:active?record:null,cursor:c,send,s,active,zoomInto,tuning,targets,arrange,screenScale:cam.k,detailK:areaScale(areas,a,u,detailK),
+          context={{app:source.app(a.id),record:active?record:null,cursor:c,send,s,active,zoomInto,levels,targets,arrange,screenScale:cam.k,
             output:active?record:s.project.runs[c?.run],index:active?cursor?.index:c?.index}}/>
         return <Building key={u.id} unit={u} app={a} active={active} selected={selected}
           s={s} record={active?record:s.project.runs[c?.run]} index={active?cursor?.index:c?.index}/>
@@ -562,18 +586,27 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     {!list.length&&!ordered&&!brush&&<div className="empty"><Box/><h2>Place your first model</h2>
       <p>Pick a model below, then choose a spot on the canvas.</p></div>}
     {visits.issue&&<div className="scope-note" role="status">{visits.issue}</div>}
-    {!deep&&<Instruments {...{hud,setHud,dock,setDock,motion,setMotion,detailMode,setDetailMode:chooseDetail,
-      answer,cam:viewCamera,scope,s,peer,frame:fitAll,visits,areas,setAreas,current,question,setQuestion,apps,
+    {!deep&&<Instruments {...{hud,setHud,tray,showTray,raised,raise,widgets,setWidgets,compact:size.w<650||size.h<300,
+      dock,setDock,motion,setMotion,detailMode,setDetailMode:chooseDetail,
+      answer,cam:viewCamera,scope,s,peer,frame:fitAll,here,visits,levels,regionDetail,path,zoomInto,layouts,setLayouts,question,setQuestion,
       inspect:inspect&&((label)=>inspect({...here(),question:label})),
       locate:p=>{visits.depart();focus(p);setMode('map');container.current.focus({preventScroll:true})}}}/>}
-    {panel&&<Tuning {...{tuning,update,close:closePanel,zoom:Math.round(viewCamera.k*1000*(subject?subject.base*subject.factor:1))/10,subject,
+    {panel&&<Tuning front={raised==='tuning'} raise={()=>raise('tuning')}
+      {...{tuning,update,close:closePanel,zoom:Math.round(viewCamera.k*1000*(subject?subject.base*subject.factor:1))/10,subject,
       clear:()=>setMagnifications({}),scroll,changeInput:setScroll,motion,setMotion,detailMode,chooseDetail,deep,
       reset:()=>{update(defaults);setMotion('Automatic');chooseDetail('Automatic');setScroll('auto')}}}/>}
     <div className="map-controls">
       <button ref={gear} aria-label="Advanced systems" title="Advanced systems · Tune zoom and drill-through"
-        aria-expanded={panel} onClick={()=>setPanel(!panel)}><Settings/></button>
+        aria-expanded={panel} onClick={()=>{if(!panel)raise('tuning');setPanel(!panel)}}><Settings/></button>
       {!deep&&<button aria-pressed={ordered} onClick={()=>setMode(ordered?'map':'list')}>{ordered?'Map':'List'}</button>}
-      {!deep&&<button aria-pressed={!!hud.length} onClick={()=>setHud(hud.length?[]:['Location'])}>HUD</button>}
+      {!deep&&<button aria-pressed={tray} title="Show or hide the instrument tray"
+        onClick={()=>{
+          if(!tray){
+            raise('tray')
+            if(!hud.length)setHud(['Location'])
+          }
+          showTray(!tray)
+        }}>HUD</button>}
       <button title="Zoom out" aria-label="Zoom out" onClick={()=>zoom(1/step)}><Minus/></button>
       <button aria-label="Actual size" title="Relative zoom · Reset to 100%" onClick={()=>{setMagnifications({});moveCamera({...viewCamera,k:1})}}>{Math.round(viewCamera.k*100+1e-10)}%</button>
       <button title="Zoom in" aria-label="Zoom in" onClick={()=>zoom(step)}><Plus/></button>
