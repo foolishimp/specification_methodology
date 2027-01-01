@@ -1,4 +1,5 @@
-import { useRef, type KeyboardEvent, type PointerEvent, type WheelEvent } from 'react'
+import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
+import {magnifier,useMapInput} from './map-input.mjs'
 import { ArrowDown, ArrowRight, Braces, CalendarDays, ChevronRight, Clock3, Crosshair,
   Focus, LayoutDashboard, Minus, PanelTop, Plus, RotateCcw, Search, Shapes, SquarePlay, X } from 'lucide-react'
 import { bound, entityTitles, reached, targets, type Bound, type CanvasState, type Point, type Target } from './canvas.ts'
@@ -160,13 +161,9 @@ function Board(tools:Tools){
     if(d.node)send({type:'canvasMove',id:d.node,pos:offset(d.origin,delta,1/d.ratio)})
     else viewport(offset(d.origin,delta,-1/d.ratio))
   }
-  const wheel=(evt:WheelEvent<SVGSVGElement>)=>{
-    if(evt.ctrlKey||evt.metaKey)return
-    const box=evt.currentTarget.getBoundingClientRect(),scale=ratio(evt.currentTarget)
-    const anchor={x:evt.clientX-box.x-box.width/2,y:evt.clientY-box.y-box.height/2}
-    const zoom=zoomRange(c.zoom*Math.exp(-Math.max(-200,Math.min(200,evt.deltaY))*.0018))
-    viewport(offset(c.pan,anchor,(1/c.zoom-1/zoom)/scale),zoom)
-  }
+  const surface=useRef<SVGSVGElement>(null)
+  const pinch=magnifier({...c.pan,k:c.zoom},zoomRange,viewport,()=>ratio(surface.current!))
+  useMapInput(surface,{pinch,wheel:(e,p)=>pinch(p,p,Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0018))})
   const keys=(evt:KeyboardEvent<SVGSVGElement>)=>{
     if(evt.ctrlKey||evt.metaKey||evt.altKey)return
     const id=(evt.target as HTMLElement).dataset.cvNode as EntityId|undefined
@@ -186,7 +183,7 @@ function Board(tools:Tools){
     <svg id="canvas-board" className="cv-space" role="group" aria-label="Pan by dragging or with arrow keys" tabIndex={0}
       viewBox={[x,y,1000/c.zoom,600/c.zoom].join(' ')}
       onPointerDown={start} onPointerMove={move} onPointerCancel={()=>{drag.current=undefined}}
-      onWheel={wheel} onKeyDown={keys}
+      ref={surface} onKeyDown={keys}
       onClick={evt=>{if(!drag.current?.moved&&evt.target===evt.currentTarget)send({type:'canvasSelect'})}}>
       <defs>
         <pattern id="cv-dots" patternUnits="userSpaceOnUse" width="22" height="22">

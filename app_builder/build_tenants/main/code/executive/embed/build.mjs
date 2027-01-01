@@ -2,7 +2,7 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {exampleProject} from '../../../../../examples/one-project/example.mjs'
+import {hasExample} from '../../projects/starters/files.mjs'
 import {verifyWorkspace} from '../project.ts'
 import {examples} from '../mcp/demo.mjs'
 
@@ -32,7 +32,15 @@ export async function embeddedReview(font){
     'projects/feedback/style','projects/compare/style','simulation/ui/play','executive/ui/style','executive/map/style','executive/trace/style']
   const resource=await bundle('app',styles,font)
   await writeFile('dist/review.html',resource)
-  const html=await bundle('host',['executive/embed/projects'],font,{resource,results:await examples(),example:await verifyWorkspace(await exampleProject())})
+  // The review resource is independent. The demonstration host needs its full case.
+  if(!['one-project/example.mjs','one-project/brief.json','one-project/alternatives.json',
+    'embedding/review.json','embedding/receipt.json','embedding/ticket.md','continuation/brief.json',
+    'briefs/index.json','briefs/oil.json','build-chain/rev-1/models.json','oil-app/models.json',
+    'oil-app/project.json','workstreams/models.json'].every(hasExample))return
+  const results=await examples()
+  if(!results)return
+  const {exampleProject}=await import('../../../../../examples/one-project/example.mjs')
+  const html=await bundle('host',['executive/embed/projects'],font,{resource,results,example:await verifyWorkspace(await exampleProject())})
   await writeFile('dist/embed.html',html)
   return html
 }

@@ -1,0 +1,95 @@
+{
+  "format": "multiverse.project/1",
+  "id": "canvas-controls",
+  "name": "Canvas controls",
+  "members": [
+    {
+      "model": "mv.canvas",
+      "revision": "mv.canvas.7",
+      "stamp": "95d8d1bc6c17cd68"
+    },
+    {
+      "model": "mv.selection",
+      "revision": "mv.canvas.7",
+      "stamp": "0a714f2d406bb170"
+    },
+    {
+      "model": "mv.navigation",
+      "revision": "mv.canvas.7",
+      "stamp": "25cb6d490ed08cec"
+    },
+    {
+      "model": "mv.workspace",
+      "revision": "mv.canvas.7",
+      "stamp": "3fa4670be2ccc93b"
+    },
+    {
+      "model": "mv.window",
+      "revision": "mv.canvas.7",
+      "stamp": "c7e3ce7a3d6f0b04"
+    }
+  ],
+  "kept": [
+    {
+      "model": "mv.canvas",
+      "revision": "mv.canvas.7",
+      "item": "question"
+    },
+    {
+      "model": "mv.canvas",
+      "revision": "mv.canvas.7",
+      "item": "inspect"
+    },
+    {
+      "model": "mv.navigation",
+      "revision": "mv.canvas.7",
+      "item": "events"
+    },
+    {
+      "model": "mv.canvas",
+      "revision": "mv.canvas.7",
+      "item": "visit"
+    },
+    {
+      "model": "mv.workspace",
+      "revision": "mv.canvas.7",
+      "item": "pin"
+    },
+    {
+      "model": "mv.navigation",
+      "revision": "mv.canvas.7",
+      "item": "areas"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "mv.canvas",
+      "revision": "mv.canvas.7"
+    },
+    "selection": {
+      "model": "mv.canvas",
+      "revision": "mv.canvas.7",
+      "item": "question"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": null,
+      "selection": null
+    }
+  ]
+}

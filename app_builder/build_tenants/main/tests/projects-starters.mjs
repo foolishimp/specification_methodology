@@ -33,7 +33,8 @@ const starters=[
   ['The build chain','Can replay change a saved project?'],
   ['Oil and power','Application structure'],
   ['STDO investigation','Authority to start'],['Project recovery','Missing evidence'],
-  ['Multiverse roadmap','Try direct Back'],['Parallel work','B · Canvas & skins']
+  ['Multiverse roadmap','Try direct Back'],['Parallel work','B · Canvas & skins'],
+  ['Canvas controls','Can I compare a run without changing it?']
 ]
 for(const [width,theme] of [[1280,'light'],[320,'dark']]){
   test('The paired cases and earlier keyboard starters open without writing · '+width,async t=>{

@@ -1,0 +1,175 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "ember",
+    "revision": "1",
+    "title": "Ember’s first three ticks",
+    "summary": "One hypothetical individual. This record follows fixed assumptions. Run a separate trial to change them.",
+    "owner": "Living application model author",
+    "items": [
+      {
+        "id": "start",
+        "title": "Meet Ember",
+        "kind": "Simulation",
+        "summary": "One obligation is outstanding. Reserve starts at three. Each tick costs one unit in upkeep. Four units are on offer. Reserve priority is 2, work priority is 1. The higher number wins.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Ember",
+            "source": "living-cycle/inputs.json · origin · creature@1/state",
+            "detail": "Ember · 0 · reserve 3 · due 1 · done 0 · Initial state before upkeep."
+          },
+          {
+            "title": "Environment",
+            "source": "living-cycle/inputs.json · environment · creature@1/environment",
+            "detail": "Upkeep 1 · new 0 · offer 4 · Applied once per tick."
+          },
+          {
+            "title": "Values",
+            "source": "living-cycle/inputs.json · values · creature@1/values",
+            "detail": "Reserve first · target 3 · Priority for work 1 · reserve 2. Work must leave at least one unit."
+          }
+        ]
+      },
+      {
+        "id": "pressure",
+        "title": "Two needs compete",
+        "kind": "Simulation",
+        "summary": "Upkeep leaves two units. Work is possible, but reserve is below the target of three. Which need comes first?",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "1 · Sense",
+            "source": "living-cycle/inputs.json · sense1 · creature@1/sense",
+            "detail": "Ember · 1 · reserve 2 · due 1 · done 0 · Upkeep 1 · arrivals 0 · supply offered 4."
+          }
+        ],
+        "requires": [
+          "follows"
+        ]
+      },
+      {
+        "id": "restore",
+        "title": "Restore reserve",
+        "kind": "Simulation",
+        "summary": "Ember takes the offer of four units. It now has six. The obligation is still due.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "1 · Form intent",
+            "source": "living-cycle/inputs.json · intent1 · creature@1/intent",
+            "detail": "Restore reserve · Both needs compete. Reserve comes first. Reserve 2 of 3 · due 1."
+          },
+          {
+            "title": "1 · Act",
+            "source": "living-cycle/inputs.json · after1 · creature@1/act",
+            "detail": "Take supply · Ember · 1 · reserve 6 · due 1 · done 0 · Restore reserve → Take supply. Reserve 2 → 6 · due 1 → 1."
+          }
+        ],
+        "requires": [
+          "follows"
+        ]
+      },
+      {
+        "id": "serve",
+        "title": "Fulfil the obligation",
+        "kind": "Simulation",
+        "summary": "Upkeep leaves five. The reserve no longer needs attention. Ember spends one unit to deliver, leaving four.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "2 · Sense",
+            "source": "living-cycle/inputs.json · sense2 · creature@1/sense",
+            "detail": "Ember · 2 · reserve 5 · due 1 · done 0 · Upkeep 1 · arrivals 0 · supply offered 4."
+          },
+          {
+            "title": "2 · Form intent",
+            "source": "living-cycle/inputs.json · intent2 · creature@1/intent",
+            "detail": "Fulfil obligation · Work remains. Reserve 5 of 3 · due 1."
+          },
+          {
+            "title": "2 · Act",
+            "source": "living-cycle/inputs.json · after2 · creature@1/act",
+            "detail": "Serve one obligation · Ember · 2 · reserve 4 · due 0 · done 1 · Fulfil obligation → Serve one obligation. Reserve 5 → 4 · due 1 → 0."
+          }
+        ],
+        "requires": [
+          "follows"
+        ]
+      },
+      {
+        "id": "rest",
+        "title": "No active intent",
+        "kind": "Simulation",
+        "summary": "Upkeep leaves three and no work is due. Ember rests. A new arrival would create another need. In Try inputs, raise Work priority from 1 to 3 and recalculate.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "3 · Sense",
+            "source": "living-cycle/inputs.json · sense3 · creature@1/sense",
+            "detail": "Ember · 3 · reserve 3 · due 0 · done 1 · Upkeep 1 · arrivals 0 · supply offered 4."
+          },
+          {
+            "title": "3 · Form intent",
+            "source": "living-cycle/inputs.json · intent3 · creature@1/intent",
+            "detail": "No active intent · Both needs are met. Reserve 3 of 3 · due 0."
+          },
+          {
+            "title": "3 · Act",
+            "source": "living-cycle/inputs.json · after3 · creature@1/act",
+            "detail": "Rest · Ember · 3 · reserve 3 · due 0 · done 1 · No active intent → Rest. Reserve 3 → 3 · due 0 → 0."
+          }
+        ],
+        "requires": [
+          "follows"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "pressure",
+        "to": {
+          "model": "ember",
+          "revision": "1",
+          "item": "start"
+        },
+        "kind": "input",
+        "label": "follows",
+        "input": "follows"
+      },
+      {
+        "from": "restore",
+        "to": {
+          "model": "ember",
+          "revision": "1",
+          "item": "pressure"
+        },
+        "kind": "input",
+        "label": "follows",
+        "input": "follows"
+      },
+      {
+        "from": "serve",
+        "to": {
+          "model": "ember",
+          "revision": "1",
+          "item": "restore"
+        },
+        "kind": "input",
+        "label": "follows",
+        "input": "follows"
+      },
+      {
+        "from": "rest",
+        "to": {
+          "model": "ember",
+          "revision": "1",
+          "item": "serve"
+        },
+        "kind": "input",
+        "label": "follows",
+        "input": "follows"
+      }
+    ]
+  }
+]

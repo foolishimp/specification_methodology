@@ -1,4 +1,4 @@
-declare const files:{
+export const files:{
   key:string
   question:string
   provenance?:string
@@ -8,3 +8,6 @@ declare const files:{
   scenario?:{project:unknown,models:unknown,token:string,sample?:string,inputs?:unknown}|null
 }[]
 export default files
+export const publications:{current:unknown,previous:unknown}
+export const tradeAvailable:boolean
+export const worlds:{label?:string,inputs:unknown}[]

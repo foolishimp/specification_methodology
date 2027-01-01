@@ -1,0 +1,209 @@
+{
+  "format": "world/2",
+  "id": "living-cycle",
+  "name": "The living application",
+  "purpose": "Can Ember maintain its reserve and still serve? Change Values, Environment or the initial state. Follow its intent across three ticks.",
+  "nodes": [
+    {
+      "id": "origin",
+      "kind": "creature@1/state",
+      "name": "Ember",
+      "claim": "One individual with a finite reserve and outstanding obligations at tick zero.",
+      "source": "Living application · creature@1/state · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 60,
+      "y": 80,
+      "params": {
+        "individual": "Ember",
+        "reserve": "3",
+        "due": "1"
+      }
+    },
+    {
+      "id": "environment",
+      "kind": "creature@1/environment",
+      "name": "Environment",
+      "claim": "Each tick brings upkeep, new work and an offer of supply. An unused offer expires.",
+      "source": "Living application · creature@1/environment · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 60,
+      "y": 270,
+      "params": {
+        "drain": "1",
+        "arrivals": "0",
+        "supply": "4"
+      }
+    },
+    {
+      "id": "values",
+      "kind": "creature@1/values",
+      "name": "Values",
+      "claim": "Choose which need comes first when both compete. Work must leave one unit in reserve.",
+      "source": "Living application · creature@1/values · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [],
+      "x": 60,
+      "y": 460,
+      "params": {
+        "target": "3",
+        "reservePriority": "2",
+        "workPriority": "1"
+      }
+    },
+    {
+      "id": "sense1",
+      "kind": "creature@1/sense",
+      "name": "1 · Sense",
+      "claim": "Read the same individual after upkeep and new arrivals, before any response.",
+      "source": "Living application · creature@1/sense · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "origin",
+        "environment"
+      ],
+      "x": 350,
+      "y": 80,
+      "params": {}
+    },
+    {
+      "id": "intent1",
+      "kind": "creature@1/intent",
+      "name": "1 · Form intent",
+      "claim": "Compare the reading with the two needs. Intent arises only when a need is unmet.",
+      "source": "Living application · creature@1/intent · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "sense1",
+        "values"
+      ],
+      "x": 640,
+      "y": 80,
+      "params": {}
+    },
+    {
+      "id": "after1",
+      "kind": "creature@1/act",
+      "name": "1 · Act",
+      "claim": "Perform at most one action. The actual result becomes the next prior state.",
+      "source": "Living application · creature@1/act · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "intent1"
+      ],
+      "x": 930,
+      "y": 80,
+      "params": {}
+    },
+    {
+      "id": "sense2",
+      "kind": "creature@1/sense",
+      "name": "2 · Sense",
+      "claim": "Read the same individual after upkeep and new arrivals, before any response.",
+      "source": "Living application · creature@1/sense · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "after1",
+        "environment"
+      ],
+      "x": 350,
+      "y": 270,
+      "params": {}
+    },
+    {
+      "id": "intent2",
+      "kind": "creature@1/intent",
+      "name": "2 · Form intent",
+      "claim": "Compare the reading with the two needs. Intent arises only when a need is unmet.",
+      "source": "Living application · creature@1/intent · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "sense2",
+        "values"
+      ],
+      "x": 640,
+      "y": 270,
+      "params": {}
+    },
+    {
+      "id": "after2",
+      "kind": "creature@1/act",
+      "name": "2 · Act",
+      "claim": "Perform at most one action. The actual result becomes the next prior state.",
+      "source": "Living application · creature@1/act · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "intent2"
+      ],
+      "x": 930,
+      "y": 270,
+      "params": {}
+    },
+    {
+      "id": "sense3",
+      "kind": "creature@1/sense",
+      "name": "3 · Sense",
+      "claim": "Read the same individual after upkeep and new arrivals, before any response.",
+      "source": "Living application · creature@1/sense · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "after2",
+        "environment"
+      ],
+      "x": 350,
+      "y": 460,
+      "params": {}
+    },
+    {
+      "id": "intent3",
+      "kind": "creature@1/intent",
+      "name": "3 · Form intent",
+      "claim": "Compare the reading with the two needs. Intent arises only when a need is unmet.",
+      "source": "Living application · creature@1/intent · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "sense3",
+        "values"
+      ],
+      "x": 640,
+      "y": 460,
+      "params": {}
+    },
+    {
+      "id": "after3",
+      "kind": "creature@1/act",
+      "name": "3 · Act",
+      "claim": "Perform at most one action. The actual result becomes the next prior state.",
+      "source": "Living application · creature@1/act · hypothetical case",
+      "basis": "assumed",
+      "at": "",
+      "inputs": [
+        "intent3"
+      ],
+      "x": 930,
+      "y": 460,
+      "params": {}
+    }
+  ],
+  "links": [],
+  "outputs": [
+    "intent1",
+    "after1",
+    "intent2",
+    "after2",
+    "intent3",
+    "after3"
+  ]
+}

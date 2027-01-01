@@ -10,7 +10,8 @@ const slug=z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 const entry=z.strictObject({
   key:slug,question:z.string().regex(/\S/),provenance:z.string().regex(/\S/).optional(),
   folder:slug.optional(),project:z.object({}).passthrough().optional(),scenario:z.unknown().optional(),
-  retained:slug.array().optional()
+  retained:slug.array().optional(),play:z.literal('trade').optional(),
+  library:z.strictObject({folder:slug,previous:slug}).optional()
 }).refine(e=>!!e.folder!==!!e.project,'Provide either a folder or an opening project for the built-in library')
   .refine(e=>!e.retained||e.folder&&new Set(e.retained).size===e.retained.length,'Expected distinct retained folders')
 
@@ -19,8 +20,11 @@ function read(path){
   if(!lstatSync(file).isFile())throw new Error('Expected a regular example file at '+path)
   return JSON.parse(readFileSync(file,'utf8'))
 }
-if(!lstatSync(directory).isDirectory())throw new Error('Expected an examples directory')
-const entries=entry.array().parse(read('starters.json'))
+const installed=lstatSync(directory,{throwIfNoEntry:false})
+if(installed&&!installed.isDirectory())throw new Error('Expected an examples directory')
+export const hasExample=path=>!!lstatSync(new URL(path,root),{throwIfNoEntry:false})
+const optional=path=>hasExample(path)?read(path):[]
+const entries=entry.array().parse(optional('starters.json'))
 if(new Set(entries.map(e=>e.key)).size!==entries.length)throw new Error('Duplicate starter key')
 
 function bundle(folder){
@@ -42,7 +46,28 @@ function link(design,config){
     return null
   }
 }
-export default entries.map(({folder,scenario,retained=[],...entry})=>{
+const libraries=entries.flatMap(e=>e.library?[e.library]:[])
+if(libraries.length>1)throw Error('Expected one shared example library')
+const [library]=libraries
+export const publications=library?{
+  current:optional(library.folder+'/models.json'),
+  previous:optional(library.folder+'/'+library.previous+'/models.json')
+}:{current:[],previous:[]}
+const present=folder=>hasExample(folder+'/models.json')&&hasExample(folder+'/project.json')
+export const files=entries.flatMap(({folder,scenario,retained=[],...entry})=>{
+  if(folder?!present(folder):!publications.current.length)return []
   const source=folder?bundle(folder):{project:entry.project}
-  return {...entry,...source,retained:retained.map(name=>bundle(folder+'/'+name)),scenario:link(source.project,scenario)}
+  const earlier=retained.map(name=>folder+'/'+name).filter(present).map(bundle)
+  return [{...entry,...source,retained:earlier,scenario:link(source.project,scenario)}]
 })
+export default files
+
+// A project may add a unique scenario, never replace a published example.
+export const worlds=optional('worlds.json')
+for(const {scenario} of files){
+  const sample=scenario?.sample
+  if(!sample||scenario.inputs?.id!==sample||worlds.some(w=>w.inputs.id===sample)||
+    files.filter(f=>f.scenario?.sample===sample).length!==1)continue
+  worlds.push({label:scenario.inputs.name,inputs:scenario.inputs})
+}
+export const tradeAvailable=files.some(f=>f.play==='trade')

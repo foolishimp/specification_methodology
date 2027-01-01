@@ -1,0 +1,116 @@
+{
+  "format": "multiverse.project/1",
+  "id": "living-cycle",
+  "name": "Ember’s first three ticks",
+  "members": [
+    {
+      "model": "ember",
+      "revision": "1",
+      "stamp": "85dcbea82ec255be"
+    }
+  ],
+  "kept": [
+    {
+      "model": "ember",
+      "revision": "1",
+      "item": "pressure"
+    },
+    {
+      "model": "ember",
+      "revision": "1",
+      "item": "rest"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "ember",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "ember",
+      "revision": "1",
+      "item": "rest"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "ember",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "ember",
+        "revision": "1",
+        "item": "start"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "ember",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "ember",
+        "revision": "1",
+        "item": "pressure"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "ember",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "ember",
+        "revision": "1",
+        "item": "restore"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "ember",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "ember",
+        "revision": "1",
+        "item": "serve"
+      }
+    }
+  ]
+}

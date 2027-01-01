@@ -12,10 +12,11 @@ const symbols=[ChevronLeft,ChevronRight,ChevronUp,ChevronDown]
 
 function Pane({name,initial,seen,remember}) {
   const [position,pin]=useState(initial),[frame,setFrame]=useState(home)
+  const [before,earlier]=useState()
   const [current,set]=useState(null),[attempt,retry]=useState(0)
   const [selected,pick]=useState(null)
   const serial=useRef(0)
-  const key=JSON.stringify([frame,position,attempt])
+  const key=JSON.stringify([frame,position,before,attempt])
   const snapshot=current?.key===key?current:null
   const {view,status,confirmed}=snapshot?.answer??{}
   const through=confirmed?.through
@@ -25,7 +26,7 @@ function Pane({name,initial,seen,remember}) {
     let timer
     const refresh=async()=>{
       const id=name+'-'+(++serial.current)
-      const input={id,position,window:frame}
+      const input={id,position,before,window:frame}
       try{
         const res=await fetch('read?'+encodeURIComponent(JSON.stringify(input)),{
           signal:controller.signal,redirect:'error'})
@@ -33,7 +34,7 @@ function Pane({name,initial,seen,remember}) {
         const text=await res.text()
         const {request,answer}=JSON.parse(text).reply
         if(controller.signal.aborted)return
-        if(request.id!==id || answer.question.position!==position ||
+        if(request.id!==id || answer.question.position!==position || answer.question.before!==before ||
           JSON.stringify(answer.question.window)!==JSON.stringify(frame))throw Error()
         if(harbour)remember(old=>Math.max(old,answer.confirmed.through))
         set({key,answer,bytes:new TextEncoder().encode(text).length})
@@ -55,11 +56,11 @@ function Pane({name,initial,seen,remember}) {
       {harbour && through>=4 && <button onClick={()=>setFrame(frame.x===1?home:{...home,x:1})}>
         {frame.x===1?'Show terminal':'Show copy'}</button>}
       {harbour&&<button className="push" disabled={through==null} aria-pressed={position!=='latest'}
-        onClick={()=>pin(position==='latest'?through:'latest')}><Pin/>{position==='latest'?'Pin here':'Follow'}</button>}
+        onClick={()=>{earlier();pin(position==='latest'?through:'latest')}}><Pin/>{position==='latest'?'Pin here':'Follow'}</button>}
       {!harbour&&<button className="push" onClick={()=>setFrame({...home,x:5})}>Method sections</button>}
     </div>
     {harbour&&<div className="stats">
-      <div><small>Command {through??'–'} / 6</small><b>{phases[through]??'Connecting'}</b></div>
+      <div><small>Command {through??'–'} / {status?.total??'–'}</small><b>{phases[through]??(status?'Updated':'Connecting')}</b></div>
       <div><small>Last run</small><b>{status?.last?(status.last.app==='east'?'Copy':'Terminal')+' · '+status.last.wind:'–'}</b></div>
       <div><small>Last power cost</small><b>{status?.last?.charge??'–'}</b></div>
       <div><small>Last P&amp;L</small><b>{status?.last?.pnl??'–'}</b></div>
@@ -75,8 +76,9 @@ function Pane({name,initial,seen,remember}) {
         view?.items.length===0?<button className="message" onClick={()=>setFrame(home)}>Empty area · Return home</button>:null}
     </div>
     <div className="tools">
-      {harbour?<label>Position <select value={position} onChange={e=>pin(e.target.value==='latest'?'latest':Number(e.target.value))}>
+      {harbour?<label>Position <select value={position} onChange={e=>{earlier();pin(e.target.value==='latest'?'latest':Number(e.target.value))}}>
         <option value="latest">Follow latest</option>
+        {typeof position==='number'&&position>=phases.length&&<option value={position}>Command {position}</option>}
         {phases.map((title,i)=><option key={i} value={i} disabled={i>seen}>{i} · {title}</option>)}
       </select></label>:<span>Window {frame.x}, {frame.y}</span>}
       <div className="pan push">
@@ -85,6 +87,12 @@ function Pane({name,initial,seen,remember}) {
         <button aria-label="Home" onClick={()=>setFrame(home)}><Focus/></button>
       </div>
     </div>
+    {harbour&&snapshot?.answer?.page&&<details className="events">
+      <summary>Recorded commands · {snapshot.answer.page.start+Number(snapshot.answer.facts.length>0)} to {snapshot.answer.page.end} of {through}</summary>
+      <ol start={snapshot.answer.page.start+1}>{snapshot.answer.facts.map(e=><li key={e.id}>{e.kind} · {e.target}</li>)}</ol>
+      {snapshot.answer.page.earlier!==null&&<button onClick={()=>{pin(through);earlier(snapshot.answer.page.earlier)}}>Earlier commands</button>}
+      {before!==undefined&&<button onClick={()=>earlier()}>Back to command {through}</button>}
+    </details>}
     <footer><span>{chosen?chosen.title+' · '+chosen.group+(chosen.appRevision?' · revision '+chosen.appRevision:''):view?.kind==='summary'?'Local summary':'Select a site to inspect'}</span>
       <span>{snapshot?.bytes?(status?status.evaluations+(status.evaluations===1?' run · ':' runs · '):'')+
         view.items.length+(view.items.length===1?' record · ':' records · ')+snapshot.bytes+' B':'—'}</span></footer>

@@ -1,4 +1,4 @@
-import {useLayoutEffect, useReducer} from 'react'
+import {useLayoutEffect, useReducer, useRef, useCallback} from 'react'
 import {examples} from './examples.ts'
 import {exportJSON, importJSON, load, save} from './storage.ts'
 import {dirty, initial, transition, type Command, type Dispatch} from './host.ts'
@@ -49,7 +49,29 @@ function interpret(c:Command,send:Dispatch,onExit:Boundary['onExit']){
 }
 
 export function useProjects({onExit,onDirty}:Boundary){
-  const [s,send]=useReducer(transition,initial)
+  const [s,dispatch]=useReducer(transition,initial)
+  // List scroll already travels with the view. Inspector scroll is private,
+  // scoped to the exact in-memory trail entry and the same viewport.
+  const offsets=useRef(new WeakMap<object,{top:number,width:number,height:number}>())
+  const leaving=useRef<{place:string,top:number,width:number,height:number}>()
+  const send=useCallback<Dispatch>(m=>{
+    if(m.type==='navigate'&&m.origin){
+      const panel=document.querySelector<HTMLElement>('.pv-work .pv-inspector')
+      if(panel)leaving.current={place:m.origin,top:panel.scrollTop,width:innerWidth,height:innerHeight}
+    }
+    dispatch(m)
+  },[])
+  useLayoutEffect(()=>{
+    const before=leaving.current
+    leaving.current=undefined
+    const entry=s.project?.trail.at(-1)
+    if(before&&entry?.focus===before.place)offsets.current.set(entry,before)
+    const at=s.project&&offsets.current.get(s.project.view)
+    if(at&&at.width===innerWidth&&at.height===innerHeight){
+      const panel=document.querySelector<HTMLElement>('.pv-work .pv-inspector')
+      if(panel)panel.scrollTop=at.top
+    }
+  },[s.project])
   const isDirty=dirty(s)
   useLayoutEffect(()=>onDirty(isDirty),[isDirty,onDirty])
   useLayoutEffect(()=>{for(const command of s.commands)interpret(command,send,onExit)},[s.commands,onExit])

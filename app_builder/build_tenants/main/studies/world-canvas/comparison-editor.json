@@ -1,0 +1,194 @@
+{
+  "sources": {
+    "candidate/machine.ts": "b88525975bee1afbeadc6034323705c7cc437a601fe6ea372861924aa852abab",
+    "candidate/camera.ts": "036dea1a153a5e207dfac177298a87dc6bc246761deff6d72ebb1f2ca4ef43db",
+    "candidate/expand.ts": "4ba8ad84ec645a571d50bc572470d369ff80f61af7b5fdffc2e902af8167dfaf",
+    "workspace.mjs": "bb683f9e98e61fcb18fdfe00954aaa99cc16fdecf77a8dcb6d14ca3f1faded92",
+    "../../code/observation/editor.mjs": "0aff3adfae9333c00db69f5dc342e56eed13dce04aad47c7d0bd591464c8bcfa",
+    "../../code/observation/window.mjs": "f92e0bf315a94b47704b216fb6d6ae7f242fa7c2ac8b7bfce6e961528bbc4e71",
+    "../../code/world-core.ts": "778df2aa1e08e862e0a75dda5e226fde30d492e945e1bfaa5d78141036d45a05",
+    "../../code/world.ts": "292a4d373c0050efe6b6f3e70aa85c9681c446ea994fb45f7cbde167cd4d1d21",
+    "../../code/world-models/index.ts": "3dff9b47f6714e40e88aee132df0d9a532b063b05e649f99158f27abcb1f6be5",
+    "../../code/world-models/measures.ts": "7ade7f215184b6f698be72af564540d6b594ca48aeda36bf0fd75e9ecfc8cc9d",
+    "../../code/world-models/production.ts": "d431710fa992090b79cec99aeb5d8613decec0e387976a44ce454ffde2c2e2fc",
+    "../../code/world-models/oil.ts": "066de5881e06321b4247a42accf3377f13e1deeacfdcf5ff158e7a71c6afc1fe",
+    "../../code/world-models/settlement.ts": "578b2977fea8678f09daf0d9dde4c6d037200c9b457da7062e96167b43f02ff8"
+  },
+  "examples": {
+    "energy": "29a3a7893ab95dafa556f5d8dbc06dae49bd701e7241c1b366ee3aa605b92370",
+    "manufacturing": "1f7e14d8701b27576ea5545b68d9e53dac062d8383a7ce9901174f6399a22509",
+    "settlement": "cf09c1c531f8a0046c7c931c6198765b34d7016462b2254ae34fed83e4cbd948",
+    "oil": "95e3ad59be73839dc8d299f5b02784892a4c65f7d1a03bd90dc9afda6f2b6f7e"
+  },
+  "naive": [
+    "Invalid world. Check unique identities, field types and size limits."
+  ],
+  "baseline": "$15,897.00",
+  "unbound": "$15,897.00",
+  "bound": "$15,894.00",
+  "changedCopy": "$15,891.00",
+  "energy": "wind:2",
+  "charge": "port:16",
+  "positions": [
+    "systems",
+    "timeline",
+    "world"
+  ],
+  "trace": [
+    {
+      "id": "wind:0",
+      "kind": "energy@1/power",
+      "inputs": [],
+      "value": "10 kW",
+      "status": "ok"
+    },
+    {
+      "id": "wind:1",
+      "kind": "energy@1/duration",
+      "inputs": [],
+      "value": "3 h",
+      "status": "ok"
+    },
+    {
+      "id": "wind:2",
+      "kind": "energy@1/energy",
+      "inputs": [
+        "wind:0",
+        "wind:1"
+      ],
+      "value": "30 kWh",
+      "status": "ok"
+    },
+    {
+      "id": "port:16",
+      "kind": "oil@1/charge",
+      "inputs": [
+        "wind:2"
+      ],
+      "value": "$6.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:0",
+      "kind": "oil@1/firm",
+      "inputs": [],
+      "value": "1000 bbl",
+      "status": "ok"
+    },
+    {
+      "id": "port:1",
+      "kind": "oil@1/hedged",
+      "inputs": [],
+      "value": "800 bbl",
+      "status": "ok"
+    },
+    {
+      "id": "port:11",
+      "kind": "settlement@1/money",
+      "inputs": [],
+      "value": "$2,000.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:12",
+      "kind": "settlement@1/money",
+      "inputs": [],
+      "value": "$500.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:2",
+      "kind": "oil@1/index",
+      "inputs": [],
+      "value": "$78.00 / bbl",
+      "status": "ok"
+    },
+    {
+      "id": "port:3",
+      "kind": "oil@1/accepted",
+      "inputs": [],
+      "value": "1000 bbl",
+      "status": "ok"
+    },
+    {
+      "id": "port:4",
+      "kind": "oil@1/shipped",
+      "inputs": [],
+      "value": "1000 bbl",
+      "status": "ok"
+    },
+    {
+      "id": "port:14",
+      "kind": "oil@1/cost",
+      "inputs": [
+        "port:4"
+      ],
+      "value": "$60,000.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:6",
+      "kind": "oil@1/limit",
+      "inputs": [
+        "port:0",
+        "port:1"
+      ],
+      "value": "Within limit",
+      "status": "ok"
+    },
+    {
+      "id": "port:7",
+      "kind": "oil@1/open",
+      "inputs": [
+        "port:0",
+        "port:1"
+      ],
+      "value": "200 bbl",
+      "status": "ok"
+    },
+    {
+      "id": "port:8",
+      "kind": "oil@1/hedge",
+      "inputs": [
+        "port:1",
+        "port:2"
+      ],
+      "value": "-$1,600.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:9",
+      "kind": "oil@1/physical",
+      "inputs": [
+        "port:3",
+        "port:2",
+        "port:4"
+      ],
+      "value": "$80,000.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:13",
+      "kind": "oil@1/receivable",
+      "inputs": [
+        "port:9",
+        "port:12"
+      ],
+      "value": "$79,500.00",
+      "status": "ok"
+    },
+    {
+      "id": "port:17",
+      "kind": "oil@1/pnl",
+      "inputs": [
+        "port:13",
+        "port:8",
+        "port:14",
+        "port:11",
+        "port:16"
+      ],
+      "value": "$15,894.00",
+      "status": "ok"
+    }
+  ]
+}

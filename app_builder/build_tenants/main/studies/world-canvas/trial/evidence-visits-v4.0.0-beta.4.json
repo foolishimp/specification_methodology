@@ -1,0 +1,391 @@
+{
+  "node": "v24.7.0",
+  "inputs": {
+    "boundary.test.mjs": "a81c0ac6c055a836d77f3d930494077b2089fb26a4760ac19bed58d67a608550",
+    "catalogue.mjs": "34b74bea6cc748841102de9ff0e388e594972ac873b5fbc84a9a8d626e7cfb86",
+    "check.mjs": "afc9b3144a2787c0872d6a45c22fad2a2d9d44bee77781e9aef5c1ae7ad84a01",
+    "exercise.mjs": "ce0126602f6ea55e48eec48f3dd5c12cf32d70b7e31465e5c10ab12508109fdd",
+    "grid.mjs": "185997b5e13baa26e8b9be9bacbfeba0d552edd6be845cfbe40abfa3ab57a461",
+    "live.test.mjs": "d561b42801aabb87069e6e1c2940c1ef656957668267eaa33f4245a64fc324f3",
+    "mutate.mjs": "76ed7a86d4c511dc00b03733acc3a0fda302af831b4d9c9426bee3ce65b861ff",
+    "owner.mjs": "e495a30b45c8a08e645a35b29fbe9cb8e4bb3c87ea67f92f8309a111753a0db6",
+    "pane.css": "56b7cf054bb96642c2916c6e4cb24d9699737f19522737ca225fb961e4e52b04",
+    "pane.jsx": "32ee8c165730d58a2a662629a329f2a073dc02393e0cfbd2f4f121f6715ea585",
+    "preview.mjs": "0bac20ff4672aa63e2c5597616906230eac76385c663aaa049172d019a97fd30",
+    "probe-owner.mjs": "d071fed99f5a40278988c7d31aa87d239d6a9e85961bb705e74fed9d19b7ccc9",
+    "read.mjs": "e71623b88e501d466bffd9f7ffa06fdbf0de6549ef7285203670184166686eba",
+    "server.mjs": "a680c98e4314d1ad3d9f08b78b0c083449c1ee361f27eacf5f7053da0b5a0f0c",
+    "spatial.test.mjs": "d3278a9da18e55680026bf65009a8934f6502c2d834734be2aa43181bc98d22b",
+    "verdict.mjs": "d2d3f5b98917e89b9a32cb8caf4b905ef40028bb2c9035d976cb955d14b9cc0b",
+    "../board.jsx": "95794cb04a89e44e2c55bf3f060c08062639b3eefb24a213c7d305abb2285ba3",
+    "../app.jsx": "adfc7c82d34ffab069706aa70ca133d43f9ff4a0cf3c0cb41819e4b8a63ed7b3",
+    "../desk.jsx": "8dd8c8bbc47942af0b374bc194d6360b2a4fc7ebe3e1c6dca236a94607781905",
+    "../places.mjs": "55c2304bba243f3e2293b69b069f1cbb4de56357a9d708ea4c651af7c08d7a29",
+    "../instruments.jsx": "52e2f6a786a9704f2d0da28c97f6f289c49d62b24482e32f3bce3960e307e7b6",
+    "../inspector.jsx": "6741970e8a5d9c8c1674bcffe51ca90b7a5d55e99be35f31665b10e627d14511",
+    "../panes.jsx": "7f136e01c95865b20d5e38a4c7cfbc94799e81034662dce86fa61c6852ca112a",
+    "../layout.mjs": "66397354218d36c9e33c6c03dcf1a66544f0eee0c951fac7d22eb349302f8b48",
+    "../build.mjs": "5ff321b9176d8628db5e33ee35f3bce56571a53c0fa169a11353b61d578896e5",
+    "../../../tests/observers.mjs": "738ae287fead660a96877bf3cc610f0da15603dad6783a41c9613adc42033608",
+    "../visits.mjs": "3906c07ee98efcf3cf8fc7fec9f4c467ef13ca9b57efee1d40abc95aae698acd",
+    "../../../code/map-input.mjs": "11303e1fceb8568d7a76350ef96f1baac176490cab4f6170a2e8e3ef0e94f5a1",
+    "../../../code/map-input.d.mts": "31ca263481bac27ed1daf1b03e3dda1e75606c2d775afb910d33c4e2dc2355cb",
+    "../../../code/projects/Map.tsx": "48b2053ed1e5e34a2fb65a7430784fb8cca8df9bb0e92f9cf5c17b94f6f9f09c",
+    "../../../code/world-board.tsx": "796c248f99599121dbbb0f10897fa12bd6d537d49f20a08f9f1f30cc53b631a2",
+    "../../../code/canvas-view.tsx": "a9ddfd4ee7696942d0b29360c30a2e97e44aa7dbea59648aa864e1515ff17cb9",
+    "../../../../../examples/canvas-controls/models.json": "7732c2c35f8f73f320864ff5adaf5e5b7308a6ce759cc1fcf1aa11a7df452da0",
+    "../../../../../examples/canvas-controls/project.json": "87441d0df2252b2289e9d964e66bd9e806759e108cdb4261cbf2d171459def97",
+    "../../../design/editor/Controls.lean": "11c851e797a7f405a83ca456b1ac967ae6bfd61d1c1d6a8733ecde9677ef9afc",
+    "../../../design/editor/Selection.lean": "b52f11ae04f7cade3be9e17399e30ade5a7c67e235e00786cfc3a6dccb0880b8",
+    "../../../design/editor/Window.lean": "8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6",
+    "../../../design/editor/controls.mjs": "f77fd496445311076c4cb0368b0deab90fabbeefc9fac843da3e335dcf56e16f",
+    "../../../design/editor/controls.json": "92f742e83ae0a700b88c8b7d4a48eb79564e7b519848cf98451ff51f4573a2ec",
+    "../navigation.mjs": "5e5b8aed83845ce05aeb09c8d174b66b0cfa3849d8608fb695f81a211b768dc1",
+    "../operations.jsx": "d71fba3c7a21eaa0798883fd6d051a57f0139985798df8fe49464e3afdab84bc",
+    "../../navigation-calculus-5/input.mjs": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
+    "../../navigation-calculus-5/geometry.mjs": "1ae3227cf062ab95064a92355bc41d34f0ed5673eced8fb821274fc68b8e7f4d",
+    "../style.css": "b917a398ae7648688b52815033ca0046e6f3e8bfca88cbc17cf077ff467b36cd",
+    "../art.jsx": "d25dbbd809d04d316a6cc005359ca103eaf845117a921b6442fd98ab0eb1b8ae",
+    "../viewport/builder.mjs": "ee65a2e8f997088b794923ab31def3cb72ec9e87a3c3614f0b1e7eade8074867",
+    "../comparison-editor.json": "43d11049334d4dfab57082d54accbf5bbc31299d6750c531b13d988a007635d8",
+    "../compare.mjs": "18103411a22eefc8de20a4d42fe7792f5ee178451cd91e9318c886a36eaf4669",
+    "../workspace.test.mjs": "41ffe1337c51d19ba3545d3f75d39cc6cd5a59440883d4bdb0b3ce846fe0823b",
+    "../../../tests/canvas-navigation.test.ts": "06d96e7163758cc1d7f5cd74f6696f1c944d54bfb9124d18317c3b64fa98e213",
+    "../../one-world/stage.mjs": "d4ca6a1a7fa04828ce899d4dd02e4eadf43590cc12ec16cba10f7ae1b06a984c",
+    "../../one-world/inputs.json": "317ab79c8057d50843d85362c82cc43fc389ac8d8efc9103fa7295c057c22010",
+    "../../../package-lock.json": "ccfc2e0d0fcd2bae1ff708a78400206b2a7e71f71073c4b25ebaa95fd586cf92",
+    "../candidate/machine.ts": "f7c09763afbcf34a1f037c8e58e7b8bec04c92a7aafbdf7e92f365b8239b623d",
+    "../candidate/camera.ts": "036dea1a153a5e207dfac177298a87dc6bc246761deff6d72ebb1f2ca4ef43db",
+    "../candidate/expand.ts": "a105be03b34de0c30934af32a6f9a31b6a652ceefdbbbae36d20ee12df742e9f",
+    "../workspace.mjs": "176d8df40969ff785ec48e8d94182b9e91b4601f32c9b22a9034be7e22205c7d",
+    "../../../code/observation/editor.mjs": "0aff3adfae9333c00db69f5dc342e56eed13dce04aad47c7d0bd591464c8bcfa",
+    "../../../code/observation/window.mjs": "f92e0bf315a94b47704b216fb6d6ae7f242fa7c2ac8b7bfce6e961528bbc4e71",
+    "../../../code/world-core.ts": "778df2aa1e08e862e0a75dda5e226fde30d492e945e1bfaa5d78141036d45a05",
+    "../../../code/world.ts": "292a4d373c0050efe6b6f3e70aa85c9681c446ea994fb45f7cbde167cd4d1d21",
+    "../../../code/world-models/index.ts": "eadc32d69a0e4fbe5c8433bf14b2484aaa8d3e4d476e2f410163ab117a15e7f9",
+    "../../../code/world-models/measures.ts": "7ade7f215184b6f698be72af564540d6b594ca48aeda36bf0fd75e9ecfc8cc9d",
+    "../../../code/world-models/production.ts": "d431710fa992090b79cec99aeb5d8613decec0e387976a44ce454ffde2c2e2fc",
+    "../../../code/world-models/oil.ts": "066de5881e06321b4247a42accf3377f13e1deeacfdcf5ff158e7a71c6afc1fe",
+    "../../../code/world-models/settlement.ts": "578b2977fea8678f09daf0d9dde4c6d037200c9b457da7062e96167b43f02ff8"
+  },
+  "builder": {
+    "graph": "7294cead6ed8117b6ee6a8aaf493eaafd2d46cb8e1165497377c134559d419c2",
+    "uri": "stdo://releases/v4.0.0-beta.4/",
+    "method": "60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5",
+    "builder": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
+    "version": "3.3.3-dev.w52b.g771c83dda8"
+  },
+  "observation": "3dfb884403d6afb2ba1ba1576f451ad2917de740cceb495531811b01c94f4753",
+  "checks": {
+    "1": {
+      "passed": {
+        "commands": 6,
+        "evaluations": 3,
+        "operations": 54,
+        "digest": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+        "runs": [
+          {
+            "app": "terminal",
+            "revision": 5,
+            "charge": "$6.00",
+            "pnl": "$15,894.00",
+            "wind": "10 kW"
+          },
+          {
+            "app": "terminal",
+            "revision": 6,
+            "charge": "$9.00",
+            "pnl": "$15,891.00",
+            "wind": "15 kW"
+          },
+          {
+            "app": "east",
+            "revision": 2,
+            "charge": "$3.00",
+            "pnl": "$15,897.00",
+            "wind": "5 kW"
+          }
+        ],
+        "reads": 0,
+        "pulses": 9
+      },
+      "rejected": {
+        "commands": 0,
+        "evaluations": 0,
+        "operations": 0,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "runs": [],
+        "reads": 0,
+        "pulses": 9
+      }
+    },
+    "2": {
+      "passed": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34"
+        ],
+        "evaluations": [
+          3,
+          3,
+          3
+        ],
+        "operations": [
+          54,
+          54,
+          54
+        ]
+      },
+      "rejected": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+          "2b10d0b875c1481fa430410c10cf4d48573b40dfcdf27eea9a714f7d658def9f",
+          "2b10d0b875c1481fa430410c10cf4d48573b40dfcdf27eea9a714f7d658def9f"
+        ],
+        "evaluations": [
+          3,
+          4,
+          4
+        ],
+        "operations": [
+          54,
+          72,
+          72
+        ]
+      }
+    },
+    "3": {
+      "passed": {
+        "pulses": 9,
+        "commits": 6,
+        "pending": 1,
+        "coalesced": 5,
+        "evaluations": 3
+      },
+      "rejected": {
+        "pulses": 9,
+        "commits": 1,
+        "pending": 1,
+        "coalesced": 0,
+        "evaluations": 1
+      }
+    },
+    "4": {
+      "passed": {
+        "attempts": 6,
+        "intact": 6,
+        "digest": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+        "expected": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34"
+      },
+      "rejected": {
+        "attempts": 6,
+        "intact": 0,
+        "digest": "f3e6d01566a91abe8d759b22f0a26b21cbc6974358f1d829989b126ba5e7046b",
+        "expected": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34"
+      }
+    },
+    "5": {
+      "passed": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 486,
+        "firstMismatch": null
+      },
+      "rejected": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 485,
+        "firstMismatch": 1
+      }
+    },
+    "6": {
+      "passed": {
+        "work": [
+          {
+            "size": 39,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      },
+      "rejected": {
+        "work": [
+          {
+            "size": 39,
+            "raw": 39,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "raw": 390,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "raw": 3900,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "raw": 100039,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      }
+    },
+    "7": {
+      "passed": {
+        "bytes": [
+          3941,
+          3941,
+          3941,
+          3941
+        ],
+        "compared": "full HTTP body except revision"
+      },
+      "rejected": {
+        "bytes": [
+          3952,
+          3953,
+          3954,
+          3956
+        ],
+        "compared": "full HTTP body except revision"
+      }
+    },
+    "8": {
+      "passed": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          }
+        ]
+      },
+      "rejected": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 581,
+            "regions": 1,
+            "rows": 0,
+            "cells": 9,
+            "valid": false
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 581,
+            "regions": 1,
+            "rows": 0,
+            "cells": 9,
+            "valid": false
+          }
+        ]
+      }
+    },
+    "9": {
+      "passed": {
+        "removed": "Types",
+        "reopened": null,
+        "survivor": "Constitutional chain",
+        "actual": "Constitutional chain",
+        "stale": 400
+      },
+      "rejected": {
+        "removed": "Types",
+        "reopened": "Change classes",
+        "survivor": "Constitutional chain",
+        "actual": "Specification surface rule",
+        "stale": 400
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
-import {useLayoutEffect,useRef,useState,type KeyboardEvent,type PointerEvent,type WheelEvent} from 'react'
+import {useLayoutEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react'
+import {magnifier,useMapInput} from './map-input.mjs'
 import {ArrowRight,Braces,Clock3,Crosshair,FileText,Focus,Grid3X3,Minus,Plus,Ruler,
   Shapes,ShieldCheck,Target,UserRound} from 'lucide-react'
 import {describe,ports,type WorldNode,type WorldTrace} from './world.ts'
@@ -76,8 +77,7 @@ function Empty({send,locked,onSample}:Props){
     <p>Model what you know, connect inputs to a calculation and step through the result.</p>
     <div><button id="world-first" className="btn primary" disabled={locked}
       onClick={()=>send({type:'editor',mode:'add',id:'n'+crypto.randomUUID()})}><Plus/>Add first entity</button>
-      {onSample?<button id="world-example" className="btn" onClick={onSample}>Explore examples<ArrowRight/></button>:
-        <small>Choose an example above to explore a model.</small>}</div>
+      {onSample&&<button id="world-example" className="btn" onClick={onSample}>Explore examples<ArrowRight/></button>}</div>
   </div>
 }
 
@@ -125,13 +125,9 @@ export function Board(props:Props){
     }else view(offset(g.camera,d,-1/g.camera.zoom))
     g.moved=true
   }
-  const wheel=(e:WheelEvent<HTMLDivElement>)=>{
-    if(e.ctrlKey||e.metaKey)return
-    const box=e.currentTarget.getBoundingClientRect()
-    const anchor={x:e.clientX-box.left-box.width/2,y:e.clientY-box.top-box.height/2}
-    const z=bound(zoom*Math.exp(-bound(e.deltaY,-200,200)*.002),.035,3)
-    view(offset(camera,anchor,1/zoom-1/z),z)
-  }
+  const surface=useRef<HTMLDivElement>(null)
+  const pinch=magnifier({x:camera.x,y:camera.y,k:zoom},z=>bound(z,.035,3),view)
+  useMapInput(surface,{pinch,wheel:(e,p)=>pinch(p,p,Math.exp(-bound(e.deltaY,-200,200)*.002))},populated)
   // Keep the scaled focus ring inside the clip. Pan only as far as needed.
   const follow=(card:Point,center:Point=camera,factor=zoom)=>{
     const pad=14
@@ -163,7 +159,7 @@ export function Board(props:Props){
     <div ref={el} className="wb-frame">
       {!w.nodes.length?<Empty {...props}/>:<div className="wb-space" tabIndex={0} role="group" id="world-board"
         aria-label="Model canvas. Pan with arrow keys, zoom with plus and minus, fit with zero."
-        onKeyDown={keys} onPointerDown={start} onPointerMove={move} onWheel={wheel} onPointerCancel={()=>{drag.current=undefined}}>
+        ref={surface} onKeyDown={keys} onPointerDown={start} onPointerMove={move} onPointerCancel={()=>{drag.current=undefined}}>
         <Paths {...props} camera={camera} size={size}/>
         {w.nodes.map(n=>{
           const selected=n.id===s.selected,output=(s.target?[s.target]:w.outputs).includes(n.id)

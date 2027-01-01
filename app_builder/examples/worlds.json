@@ -1,0 +1,431 @@
+[
+  {
+    "label": "Gas delivery G7",
+    "inputs": {
+      "format": "world/2",
+      "id": "settlement",
+      "name": "Gas delivery G7",
+      "purpose": "Calculate what the buyer owes and when, then test an independent review.",
+      "nodes": [
+        {
+          "id": "quantity",
+          "kind": "settlement@1/quantity",
+          "name": "Delivered gas",
+          "claim": "Gas received by the buyer.",
+          "source": "Delivery confirmation · G7",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 130,
+          "y": 74,
+          "params": {
+            "quantity": "1250",
+            "unit": "MMBtu"
+          }
+        },
+        {
+          "id": "price",
+          "kind": "settlement@1/price",
+          "name": "Contract price",
+          "claim": "Agreed USD price per delivered unit.",
+          "source": "Pricing notice · G7",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 130,
+          "y": 222,
+          "params": {
+            "cents": "3.40",
+            "unit": "MMBtu"
+          }
+        },
+        {
+          "id": "delivery",
+          "kind": "settlement@1/date",
+          "name": "Delivery date",
+          "claim": "The day the buyer received the gas.",
+          "source": "Delivery confirmation · G7",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 130,
+          "y": 376,
+          "params": {
+            "date": "2026-03-06"
+          }
+        },
+        {
+          "id": "calendar",
+          "kind": "settlement@1/calendar",
+          "name": "Settlement calendar",
+          "claim": "Weekends and listed dates are closed.",
+          "source": "Settlement desk · 2026-03-01",
+          "basis": "assumed",
+          "at": "2026-03-01",
+          "inputs": [],
+          "x": 130,
+          "y": 524,
+          "params": {
+            "from": "2026-03-01",
+            "through": "2026-03-31",
+            "weekends": "yes",
+            "closed": "2026-03-09"
+          }
+        },
+        {
+          "id": "amount",
+          "kind": "settlement@1/multiply",
+          "name": "Amount",
+          "claim": "Price the quantity once and round to cents.",
+          "source": "Contract · G7",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "quantity",
+            "price"
+          ],
+          "x": 470,
+          "y": 140,
+          "params": {}
+        },
+        {
+          "id": "decision",
+          "kind": "settlement@1/decision",
+          "name": "Reviewer response",
+          "claim": "An independent reviewer accepts complete terms for this example only.",
+          "source": "Simulated control desk · G7",
+          "basis": "assumed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 470,
+          "y": 300,
+          "params": {
+            "decision": "approved"
+          }
+        },
+        {
+          "id": "due",
+          "kind": "settlement@1/offset",
+          "name": "Due date",
+          "claim": "Payment falls due one open day after delivery.",
+          "source": "Settlement terms · G7",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "delivery",
+            "calendar"
+          ],
+          "x": 470,
+          "y": 460,
+          "params": {
+            "days": "1"
+          }
+        },
+        {
+          "id": "review",
+          "kind": "settlement@1/gate",
+          "name": "Payment review",
+          "claim": "Require amount, date and independent approval.",
+          "source": "Review policy · G7",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "amount",
+            "due",
+            "decision"
+          ],
+          "x": 820,
+          "y": 300,
+          "params": {}
+        }
+      ],
+      "links": [
+        {
+          "from": "delivery",
+          "to": "quantity",
+          "verb": "confirms"
+        }
+      ],
+      "outputs": [
+        "review"
+      ]
+    }
+  },
+  {
+    "label": "Electrical energy",
+    "inputs": {
+      "format": "world/2",
+      "id": "energy",
+      "name": "Electrical energy",
+      "purpose": "Estimate energy at constant power.",
+      "nodes": [
+        {
+          "id": "power",
+          "kind": "energy@1/power",
+          "name": "Power",
+          "claim": "Constant power over an interval.",
+          "source": "Meter record",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 260,
+          "y": 190,
+          "params": {
+            "value": "5",
+            "unit": "kW"
+          }
+        },
+        {
+          "id": "duration",
+          "kind": "energy@1/duration",
+          "name": "Interval",
+          "claim": "Elapsed hours for the meter record.",
+          "source": "Interval log",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 260,
+          "y": 410,
+          "params": {
+            "value": "3",
+            "unit": "h"
+          }
+        },
+        {
+          "id": "energy",
+          "kind": "energy@1/energy",
+          "name": "Electrical energy",
+          "claim": "Power × interval",
+          "source": "Electrical energy · model rule",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "power",
+            "duration"
+          ],
+          "x": 730,
+          "y": 300,
+          "params": {}
+        }
+      ],
+      "links": [],
+      "outputs": [
+        "energy"
+      ]
+    }
+  },
+  {
+    "label": "Manufacturing throughput",
+    "inputs": {
+      "format": "world/2",
+      "id": "manufacturing",
+      "name": "Manufacturing throughput",
+      "purpose": "Measure accepted pieces per operating hour.",
+      "nodes": [
+        {
+          "id": "accepted",
+          "kind": "manufacturing@1/accepted",
+          "name": "Accepted pieces",
+          "claim": "Count of accepted pieces.",
+          "source": "Accepted count",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 260,
+          "y": 190,
+          "params": {
+            "value": "90",
+            "unit": "pieces"
+          }
+        },
+        {
+          "id": "duration",
+          "kind": "manufacturing@1/duration",
+          "name": "Operating time",
+          "claim": "Hours spent operating the line.",
+          "source": "Operating log",
+          "basis": "observed",
+          "at": "2026-03-06",
+          "inputs": [],
+          "x": 260,
+          "y": 410,
+          "params": {
+            "value": "1.5",
+            "unit": "h"
+          }
+        },
+        {
+          "id": "throughput",
+          "kind": "manufacturing@1/throughput",
+          "name": "Throughput",
+          "claim": "Accepted pieces ÷ operating time",
+          "source": "Manufacturing throughput · model rule",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "accepted",
+            "duration"
+          ],
+          "x": 730,
+          "y": 300,
+          "params": {}
+        }
+      ],
+      "links": [],
+      "outputs": [
+        "throughput"
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "format": "world/2",
+      "id": "shipment",
+      "name": "Gas delivery H12",
+      "purpose": "Calculate what the buyer owes and when, then test an independent review.",
+      "nodes": [
+        {
+          "id": "lot-quantity",
+          "kind": "settlement@1/quantity",
+          "name": "Delivered gas",
+          "claim": "Gas received by the buyer.",
+          "source": "Delivery confirmation · H12",
+          "basis": "observed",
+          "at": "2026-04-02",
+          "inputs": [],
+          "x": 130,
+          "y": 74,
+          "params": {
+            "quantity": "800",
+            "unit": "MMBtu"
+          }
+        },
+        {
+          "id": "lot-price",
+          "kind": "settlement@1/price",
+          "name": "Contract price",
+          "claim": "Agreed USD price per delivered unit.",
+          "source": "Pricing notice · H12",
+          "basis": "observed",
+          "at": "2026-04-02",
+          "inputs": [],
+          "x": 130,
+          "y": 222,
+          "params": {
+            "cents": "3.00",
+            "unit": "MMBtu"
+          }
+        },
+        {
+          "id": "lot-delivery",
+          "kind": "settlement@1/date",
+          "name": "Delivery date",
+          "claim": "The day the buyer received the gas.",
+          "source": "Delivery confirmation · H12",
+          "basis": "observed",
+          "at": "2026-04-02",
+          "inputs": [],
+          "x": 130,
+          "y": 376,
+          "params": {
+            "date": "2026-04-02"
+          }
+        },
+        {
+          "id": "lot-calendar",
+          "kind": "settlement@1/calendar",
+          "name": "Settlement calendar",
+          "claim": "Weekends and listed dates are closed.",
+          "source": "Settlement desk · 2026-04-01",
+          "basis": "assumed",
+          "at": "2026-04-01",
+          "inputs": [],
+          "x": 130,
+          "y": 524,
+          "params": {
+            "from": "2026-04-01",
+            "through": "2026-04-30",
+            "weekends": "yes",
+            "closed": "2026-04-03,2026-04-06"
+          }
+        },
+        {
+          "id": "lot-amount",
+          "kind": "settlement@1/multiply",
+          "name": "Amount",
+          "claim": "Price the quantity once and round to cents.",
+          "source": "Contract · H12",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "lot-quantity",
+            "lot-price"
+          ],
+          "x": 470,
+          "y": 140,
+          "params": {}
+        },
+        {
+          "id": "lot-decision",
+          "kind": "settlement@1/decision",
+          "name": "Reviewer response",
+          "claim": "An independent reviewer accepts complete terms for this example only.",
+          "source": "Simulated control desk · H12",
+          "basis": "assumed",
+          "at": "2026-04-02",
+          "inputs": [],
+          "x": 470,
+          "y": 300,
+          "params": {
+            "decision": "approved"
+          }
+        },
+        {
+          "id": "lot-due",
+          "kind": "settlement@1/offset",
+          "name": "Due date",
+          "claim": "Payment falls due one open day after delivery.",
+          "source": "Settlement terms · H12",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "lot-delivery",
+            "lot-calendar"
+          ],
+          "x": 470,
+          "y": 460,
+          "params": {
+            "days": "1"
+          }
+        },
+        {
+          "id": "lot-review",
+          "kind": "settlement@1/gate",
+          "name": "Payment review",
+          "claim": "Require amount, date and independent approval.",
+          "source": "Review policy · H12",
+          "basis": "assumed",
+          "at": "",
+          "inputs": [
+            "lot-amount",
+            "lot-due",
+            "lot-decision"
+          ],
+          "x": 820,
+          "y": 300,
+          "params": {}
+        }
+      ],
+      "links": [
+        {
+          "from": "lot-delivery",
+          "to": "lot-quantity",
+          "verb": "confirms"
+        }
+      ],
+      "outputs": [
+        "lot-review"
+      ]
+    }
+  }
+]

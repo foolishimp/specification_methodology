@@ -1,6 +1,7 @@
 [
   {
     "key": "chain",
+    "play": "trade",
     "question": "Can replay change a saved project?",
     "provenance": "Real case",
     "folder": "build-chain",
@@ -17,6 +18,7 @@
   },
   {
     "key": "stdo",
+    "library": {"folder":"stdo","previous":"rev-1"},
     "question": "Who can authorise a task to start?",
     "project": {
       "format": "multiverse.project/1",
@@ -90,5 +92,22 @@
     "retained": [
       "rev-1"
     ]
+  },
+  {
+    "key": "living-app",
+    "question": "How does a need become an intent?",
+    "provenance": "Model study",
+    "folder": "living-application",
+    "scenario": {
+      "folder": "living-cycle",
+      "sample": "living-cycle"
+    }
+  },
+  {
+    "key": "canvas-controls",
+    "question": "Can I compare a run without changing it?",
+    "provenance": "Model study",
+    "folder": "canvas-controls",
+    "retained": ["rev-1", "rev-2", "rev-3", "rev-4", "rev-5", "rev-6", "rev-7"]
   }
 ]

@@ -7,6 +7,7 @@ import {readFileSync} from 'node:fs'
 import {readJson} from '../files.mjs'
 import {makeReview} from '../review.ts'
 import {starters} from '../../projects/starters/catalogue.ts'
+import {hasExample} from '../../projects/starters/files.mjs'
 import {sample,session} from './session.mjs'
 import {reviewServer,uri} from './tools.mjs'
 
@@ -32,16 +33,20 @@ async function result(data){
 
 export async function examples(){
   const root=new URL('../../../../../examples/',import.meta.url)
-  const original=await sample(fileURLToPath(new URL('embedding/',root)))
   const index=readJson(new URL('briefs/index.json',root))
-  const {file,starter}=index.find(e=>!e.previous)
+  const entry=index.find(e=>!e.previous)
+  const design=entry&&starters.find(s=>s.key===entry.starter)?.data
+  if(!design)return
+  const {file}=entry
   if(!/^[a-z0-9-]+$/.test(file))throw Error('Expected a registered brief.')
+  if(!hasExample('briefs/'+file+'.json'))return
+  const original=await sample(fileURLToPath(new URL('embedding/',root)))
   async function proposal(path,models){
     const review=await makeReview(readJson(new URL(path,root)),models)
     return result(await session({review,previous:null}))
   }
   // The recorded continuation predates the current publication.
   return Promise.all([result(original),
-    proposal('briefs/'+file+'.json',starters.find(s=>s.key===starter).data.models),
+    proposal('briefs/'+file+'.json',design.models),
     proposal('continuation/brief.json',readJson(new URL('build-chain/rev-1/models.json',root)))])
 }

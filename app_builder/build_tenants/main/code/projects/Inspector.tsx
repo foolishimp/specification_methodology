@@ -1,3 +1,4 @@
+import {Receipt} from './Receipt.tsx'
 import {ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, FileText, RefreshCw,
   FolderOpen, Import, Layers3, Link2, Pin as PinIcon, Plus, SearchX, TriangleAlert} from 'lucide-react'
 import {findItem,findModel,key,pin,ref,type Item,type Model,type Pin,type Ref} from './model.ts'
@@ -175,6 +176,7 @@ function ItemDetails({s,send,model,target,readOnly}:Inspection & {model:Model,ta
     {item.evidence.map((e,i)=><article className="pv-evidence" key={i}>
       <h4><BookOpen/>{e.title}</h4><p>{e.detail}</p><small>{e.source}</small>
     </article>)}
+    {!readOnly&&<Receipt s={s} target={target}/>}
     {!item.evidence.length&&<p>No supporting source recorded.</p>}
     <About model={model}/>
   </>

@@ -1,4 +1,4 @@
-import files from './files.mjs'
+import {files} from './files.mjs'
 import {examples,retired} from '../examples.ts'
 import {Model, content, findModel, key, pin} from '../model.ts'
 import {Project, problem} from '../state.ts'

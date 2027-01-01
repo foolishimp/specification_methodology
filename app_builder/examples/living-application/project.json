@@ -1,0 +1,262 @@
+{
+  "format": "multiverse.project/1",
+  "id": "living-application",
+  "name": "The living application",
+  "members": [
+    {
+      "model": "living-app",
+      "revision": "1",
+      "stamp": "9152bbe3148ca46b"
+    },
+    {
+      "model": "creature",
+      "revision": "1",
+      "stamp": "da20739743de9ee9"
+    }
+  ],
+  "kept": [
+    {
+      "model": "living-app",
+      "revision": "1",
+      "item": "creature"
+    },
+    {
+      "model": "living-app",
+      "revision": "1",
+      "item": "homeostasis"
+    },
+    {
+      "model": "living-app",
+      "revision": "1",
+      "item": "values"
+    },
+    {
+      "model": "living-app",
+      "revision": "1",
+      "item": "deferral"
+    },
+    {
+      "model": "living-app",
+      "revision": "1",
+      "item": "compression"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "living-app",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "living-app",
+      "revision": "1",
+      "item": "creature"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "creature"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "boundary"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "creature",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "creature",
+        "revision": "1",
+        "item": "sense"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "values"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "homeostasis"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "intent"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "creature",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "creature",
+        "revision": "1",
+        "item": "act"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "effect"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "deferral"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "induction"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "location",
+      "active": {
+        "model": "living-app",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "living-app",
+        "revision": "1",
+        "item": "compression"
+      }
+    }
+  ]
+}

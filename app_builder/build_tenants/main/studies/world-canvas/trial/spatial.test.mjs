@@ -15,7 +15,12 @@ const extra = (n,dense=false,groups=1) => Array.from({length:n},(_,i)=>({
 }))
 
 async function rendered(browser,places) {
-  const source=staticSource(places)
+  let raw=0
+  const source=staticSource(new Proxy(places,{get(a,k){
+    if(typeof k==='string'&&/^\d+$/.test(k))raw++
+    return a[k]
+  }}))
+  raw=0
   const service=await serve(source)
   const page=await browser.newPage({viewport:{width:1270,height:830},reducedMotion:'reduce'})
   const errors=[]
@@ -38,7 +43,7 @@ async function rendered(browser,places) {
     assert.equal(ids.length,13)
     assert.equal(answer.view.items.length,ids.length)
     assert.deepEqual(errors,[])
-    return {body,work:{size:places.length,...source.work(),bytes:bytes(body),controls:ids.length}}
+    return {body,work:{size:places.length,raw,...source.work(),bytes:bytes(body),controls:ids.length}}
   } finally { await page.close(); await service.close() }
 }
 
@@ -51,7 +56,7 @@ export async function growth(run) {
     for(const n of [0,351,3861,100000])reads.push(await rendered(browser,[...places,...extra(n)]))
   } finally {await browser.close()}
   const work=reads.map(r=>r.work)
-  check(6,work.every(w=>w.rows===13 && w.cells===16),{work})
+  check(6,work.every(w=>w.raw===0 && w.rows===13 && w.cells===16),{work})
   assert.equal(new Set(reads.map(r=>JSON.parse(r.body).reply.answer.revision)).size,4)
   check(7,reads.every(r=>canonical(r.body)===canonical(reads[0].body)),{
     bytes:work.map(w=>w.bytes),compared:'full HTTP body except revision'
@@ -100,7 +105,7 @@ export async function identity(run) {
   const before=catalogue(run)
   const section=before.find(p=>p.title===run.sections[0].title)
   const neighbour=before.find(p=>p.title===run.sections[3].title)
-  const lookup=p=>({...fixed,target:p.id})
+  const lookup=p=>({...fixed,x:p.x,y:p.y,target:p.id})
   let revision
   await withProject(before,async get=>{
     const {answer}=await get(lookup(section))

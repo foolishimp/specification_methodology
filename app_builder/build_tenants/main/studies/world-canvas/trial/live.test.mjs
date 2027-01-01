@@ -3,7 +3,8 @@ import {once} from 'node:events'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {isDeepStrictEqual as same} from 'node:util'
 import assert from 'node:assert/strict'
-import {fresh,harbour,step} from '../workspace.mjs'
+import {fresh,step} from '../workspace.mjs'
+import {harbour} from '../examples.mjs'
 import {digest} from './grid.mjs'
 import {check} from './verdict.mjs'
 
@@ -101,7 +102,7 @@ function correct({input,answer},states,commits) {
   if(!states[n]||(!Number.isInteger(n))||(input.position!=='latest'&&input.position!==n))return false
   const {project,active}=states[n],runs=project.runs
   const last=runs.at(-1), value=kind=>last.trace.steps.find(s=>s.kind===kind).value
-  const status={active,evaluations:runs.length,operations:runs.reduce((v,r)=>v+r.trace.steps.length,0),
+  const status={active,total:commits.length,evaluations:runs.length,operations:runs.reduce((v,r)=>v+r.trace.steps.length,0),
     last:last?{app:last.app.id,revision:last.app.revision,charge:value('oil@1/charge'),
       pnl:value('oil@1/pnl'),wind:value('energy@1/power')}:null}
   const all=project.apps.flatMap(a=>a.units.map(u=>({

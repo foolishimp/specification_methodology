@@ -8,13 +8,50 @@ import {test} from 'node:test'
 import {examples} from '../code/projects/examples.ts'
 import {initial, transition, dirty, type Host} from '../code/projects/host.ts'
 import {findItem, key, pin, type Model} from '../code/projects/model.ts'
-import {createProject, type Project} from '../code/projects/state.ts'
+import {createProject, gaps, type Project} from '../code/projects/state.ts'
+import controls from '../design/editor/controls.json' with {type:'json'}
 import type {Shelf} from '../code/projects/storage.ts'
 import {scenarioFor,starters} from '../code/projects/starters/catalogue.ts'
 
 const file=(path:string)=>JSON.parse(readFileSync(new URL('../../../examples/'+path+'.json',import.meta.url),'utf8'))
 const library:Shelf={catalog:examples,projects:[],issues:[]}
 const id='00000000-0000-4000-8000-000000000001'
+test('Canvas controls links the Lean revisions and the four actual inputs of the application',()=>{
+  const models:Model[]=file('canvas-controls/models')
+  const project:Project=file('canvas-controls/project')
+  const {models:{application,...roles},owner,revision}=controls.rules
+  const app=models.find(m=>m.id===application)!
+  const current=Number(revision.split('.').at(-1))
+  assert.ok(Number.isInteger(current)&&current>1)
+  for(let version=1;version<current;version++){
+    const first:Project=file('canvas-controls/rev-'+version+'/project')
+    const saved={...first,id:'starter.canvas-controls.'+id}
+    const prior=transition(shelf({...library,projects:[saved]}),{type:'resume',project:saved})
+    assert.deepEqual(prior.project,saved)
+    assert.equal(findItem(prior.shelf.catalog,saved.view.selection!)?.id,'question')
+    assert.notEqual(saved.view.selection!.revision,app.revision)
+  }
+  assert.deepEqual(models.map(m=>m.id).sort(),[application,...Object.values(roles)].sort())
+  const inputs=app.links.filter(l=>l.from==='inspect'&&l.kind==='input')
+  assert.deepEqual(Object.fromEntries(inputs.map(l=>[l.input,l.to.model])),roles)
+  assert.deepEqual(gaps(project,models,{...pin(app),item:'inspect'}),[])
+  assert.equal(findItem(models,{...pin(app),item:'open'})?.basis,'unknown')
+  for(const m of models){
+    assert.equal(m.revision,revision)
+    assert.equal(m.owner,owner)
+    for(const edge of m.links)assert.ok(findItem(models,edge.to))
+    for(const item of m.items)for(const record of item.evidence){
+      const source=readFileSync(new URL('../../../'+record.source,import.meta.url),'utf8')
+      assert.ok(source.length>0)
+      if(!record.source.endsWith('.lean'))continue
+      const name=record.source.split('/').at(-1)!.split('.')[0] as keyof typeof controls.inputs
+      assert.ok(record.detail.endsWith(controls.inputs[name]))
+      for(const declaration of record.title.split(' · ').slice(1)){
+        assert.ok(source.includes(' '+declaration.split('.').at(-1)+' '),declaration)
+      }
+    }
+  }
+})
 const shelf=(contents=library)=>transition(initial,{type:'loaded',shelf:contents})
 const begin=(starter:string,contents=library,uuid=id)=>{
   const request=transition(shelf(contents),{type:'start',starter})

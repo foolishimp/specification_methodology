@@ -1,7 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,step,read,harbour} from './workspace.mjs'
-import {encode,decode} from './candidate/machine.ts'
+import {fresh,step,read} from './workspace.mjs'
+import {harbour,nestedHarbour} from './examples.mjs'
+import {encode,decode,worldOf,run,revise} from './candidate/machine.ts'
+
+test('one historic application revision cannot name two different recorded definitions',()=>{
+  const project=harbour(),source=project.apps[0]
+  const altered=revise(source,'wind','power','value','15')
+  const latest=revise(altered,'wind','power','value','20')
+  const saved={...project,apps:[latest],runs:[run(source),run(altered)]}
+  const file=JSON.parse(encode(saved))
+  assert.equal(decode(encode(saved)).runs.length,2)
+  file.runs[1].app.revision=source.revision
+  assert.throws(()=>decode(JSON.stringify(file)),/definition disagree/)
+})
 
 test('the app and run stay fixed through all three perspectives and a spatial move',()=>{
   let s=fresh(harbour())
@@ -51,6 +63,66 @@ test('file round-trip restores both apps and their evidence paused, with no live
   const corrupt=JSON.parse(encode(s.project))
   corrupt.runs[0].trace.steps[0].id='ghost'
   assert.throws(()=>decode(JSON.stringify(corrupt)))
+})
+
+test('saving a reusable assembly preserves the source layout, wire, component revisions and order',()=>{
+  const source=harbour().apps[0]
+  const s=step(fresh(harbour()),{type:'saveModel',name:'Terminal',id:'saved'})
+  const loaded=decode(encode(s.project))
+  const definition=loaded.library.at(-1)
+  assert.deepEqual(definition.composition,source)
+  assert.ok(!('world' in definition))
+  assert.equal(loaded.runs.length,0)
+  const newApp=step(fresh(loaded),{type:'new',name:'Outer',id:'outer'})
+  const place=step(newApp,{type:'place',id:'east',model:definition,x:123,y:456})
+  const original=read(step(fresh(harbour()),{type:'run'})).record
+  const result=read(step(place,{type:'run'})).record
+  const rename=result.graph.address.east
+  assert.deepEqual(result.trace.steps,original.trace.steps.map(e=>({...e,id:rename[e.id],inputs:e.inputs.map(i=>rename[i])})))
+  assert.deepEqual(result.graph.world.outputs,original.graph.world.outputs.map(i=>rename[i]))
+  const nested=step(place,{type:'saveModel',name:'Quay',id:'quay'})
+  const top=step(nested,{type:'new',name:'Fleet',id:'fleet'})
+  const add=(s,id,x)=>step(s,{type:'place',model:top.project.library.at(-1),id,x,y:0})
+  const twins=add(add(top,'first',0),'second',300)
+  const together=step(twins,{type:'run'})
+  const record=read(together).record
+  assert.equal(record.trace.steps.length,36)
+  for(const id of ['first','second']){
+    const path=step=>record.graph.routes[step.id]
+    const part=record.trace.steps.filter(e=>path(e)[0]===id)
+    assert.deepEqual(part.map(e=>path(e).slice(2)),original.trace.steps.map(e=>original.graph.routes[e.id]))
+    assert.deepEqual(part.map(e=>[e.kind,e.status,e.value]),original.trace.steps.map(e=>[e.kind,e.status,e.value]))
+    const charge=part.find(e=>path(e).at(-1)==='charge')
+    assert.deepEqual(record.graph.routes[charge.inputs[0]],[id,'east','wind','energy'])
+  }
+  const revised=step(together,{type:'input',id:'first',node:rename[original.graph.address.wind.power],key:'value',value:'15'})
+  const run=step(revised,{type:'run'})
+  const file=encode(run.project)
+  const reopened=decode(file)
+  assert.equal(encode(reopened),file)
+  assert.deepEqual(reopened.runs.at(-2).trace,record.trace)
+  const values=reopened.runs.at(-1).trace.steps.filter(e=>e.kind==='oil@1/pnl').map(e=>e.value)
+  assert.deepEqual(values,['$15,891.00','$15,894.00'])
+  assert.deepEqual(reopened.library.at(-2).composition,source)
+})
+
+test('a flat assembly stays flat and a nested run cannot borrow another component revision',()=>{
+  const project=nestedHarbour()
+  const source=project.library.at(-1)
+  const {composition,...identity}=source
+  const flat={...identity,world:worldOf(source)}
+  const legacy=decode(encode({...project,library:[flat]}))
+  assert.deepEqual(legacy.library,[flat])
+  assert.ok(!('composition' in legacy.library[0]))
+  assert.throws(()=>decode(encode({...project,library:[{...flat,composition}]})))
+  const broken=structuredClone(composition)
+  broken.wires[0].source='absent'
+  assert.throws(()=>decode(encode({...project,library:[{...identity,composition:broken}]})),/exposed output/)
+  const saved=JSON.parse(encode({...project,runs:[run(project.apps[0])]}))
+  saved.apps[0].units[0].x+=300
+  assert.equal(decode(JSON.stringify(saved)).runs.length,1)
+  saved.runs[0].app.units[0].model.composition.units[0].model.revision++
+  assert.throws(()=>decode(JSON.stringify(saved)),/definition disagree/)
 })
 
 test('model placements can be undone without undoing navigation or changing another app',()=>{

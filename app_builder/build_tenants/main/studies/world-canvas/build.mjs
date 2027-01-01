@@ -4,19 +4,19 @@ import {createServer} from 'node:http'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {join,resolve} from 'node:path'
-import files from '../../code/projects/starters/files.mjs'
+import {examplesPlugin} from '../../code/projects/starters/bundle.mjs'
+import {projects} from './examples.mjs'
+import {checkControls} from '../../design/editor/controls.mjs'
 
 const folder=fileURLToPath(new URL('.',import.meta.url))
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const target=resolve(folder,'../../dist/multiverse-lab/world-canvas')
-const samples=files.filter(f=>f.scenario?.sample).map(({scenario})=>({scenario:{sample:scenario.sample,inputs:scenario.inputs}}))
 export async function buildPage(){
+  checkControls()
   const css=await readFile(join(folder,'style.css'),'utf8')
   const result=await build({entryPoints:[join(folder,'app.jsx')],bundle:true,write:false,minify:true,metafile:true,
-    legalComments:'inline',jsx:'automatic',target:'es2022',define:{'process.env.NODE_ENV':'"production"'},
-    plugins:[{name:'examples',setup(b){
-      b.onLoad({filter:/projects[\\/]starters[\\/]files\.mjs$/},()=>({loader:'json',contents:JSON.stringify(samples)}))
-    }}]})
+    legalComments:'inline',jsx:'automatic',target:'es2022',define:{__CANVAS_PROJECTS__:JSON.stringify(projects()),'process.env.NODE_ENV':'"production"'},
+    plugins:[examplesPlugin({canvas:true})]})
   const inputs=Object.keys(result.metafile.inputs)
   if(inputs.some(p=>/\/parallel\/|\/executive\/|host\.mjs$|node:/.test(p)))throw Error('Unexpected host dependency')
   const modules=resolve(folder,'../../node_modules')

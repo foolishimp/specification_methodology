@@ -90,12 +90,14 @@ function PreviewCard({model,chosen,send}:{model:Model,chosen?:boolean,send:Dispa
 function Shelf({s,send,launcher}:Props & {launcher?:ReactNode}){
   // Only the local preview serves both pages. A standalone file, packaged
   // review or handoff sandbox must not rely on a neighbouring application.
-  const assistant=!launcher&&location.origin.startsWith('http://127.0.0.1:')&&['/','/index.html'].includes(location.pathname)
+  const assistant=!launcher&&document.querySelector('meta[name="mv-assistant"]')&&location.origin.startsWith('http://127.0.0.1:')&&['/','/index.html'].includes(location.pathname)
     &&!document.querySelector('meta[name="stdo-handoff"]')&&!document.getElementById('mv-review')?.textContent
   return <main className="pv-shelf">
     <div className="pv-welcome">
       <div><h1 tabIndex={-1} data-place="location">Projects</h1>
         <p>Explore a question or bring your own models together.
+          {!launcher&&document.querySelector('meta[name="mv-canvas"]')&&
+            <a className="pv-assistant" href={location.protocol==='file:'?'./multiverse-lab/world-canvas/index.html':'./canvas.html'}>Open canvas<ArrowRight/></a>}
           {assistant&&<> <a className="pv-assistant" href="./embed.html#project">Assistant workspace<ArrowRight/></a></>}</p></div>
       <ImportButton s={s} send={send}/>
     </div>

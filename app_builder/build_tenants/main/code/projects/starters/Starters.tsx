@@ -38,6 +38,7 @@ function Route({data}:{data:NonNullable<Starter['data']>}){
 }
 
 export function Starters({send,disabled}:{send:Dispatch,disabled:boolean}){
+  if(!starters.length)return null
   return <section className="pv-starters" aria-labelledby="pv-start-heading">
     <div><h2 id="pv-start-heading">Start with an example</h2><p>Each opens a fresh copy. Save to keep it.</p></div>
     <div className="pv-starter-grid">

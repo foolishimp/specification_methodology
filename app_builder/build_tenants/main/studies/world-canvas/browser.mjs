@@ -73,6 +73,8 @@ try {
  await click('Save project')
  await click('Projects')
  await click('New world')
+ assert.equal(await button('Place Electrical energy').count(),0)
+ await click('Add examples')
  await button('Place Electrical energy').press('Enter')
  await page.getByRole('region',{name:'Canvas'}).press('Enter')
  await click('Place Oil P&L')

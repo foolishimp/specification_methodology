@@ -1,0 +1,170 @@
+{
+  "id": "living-application",
+  "revision": "1",
+  "title": "The living application",
+  "request": "define the app as a living creature using the multiverse tooling, this means define it in the world model",
+  "interpretation": "The app is the continuing individual. Its homeostatic process generates intent. What it does changes the conditions from which the next intent can arise.",
+  "outcome": "An application can remain able to serve, meet a need and cease acting when its needs are met. The next disturbance starts another cycle.",
+  "assumptions": [
+    "Ember is a worked example. A reserve, a queue, a minimum remaining unit and one action per tick are illustrative choices.",
+    "A known zero offer and an unknown environment have different consequences."
+  ],
+  "questions": [
+    "Which conditions would a particular application have to maintain for its users?",
+    "What evidence would show that its values are wrong even when the reserve stays healthy?"
+  ],
+  "constraints": [
+    "An intent must arise from a discrepancy between a reading and what matters.",
+    "Keep the individual and its history distinct from a view or replay.",
+    "The model owner chooses the values. Multiverse runs a simulation only."
+  ],
+  "checks": [
+    "Raise Work priority from 1 to 3. The first reading stays fixed and the intent changes.",
+    "When supply equals upkeep, test whether any obligation is ever fulfilled.",
+    "Remove supply. The need remains and the obligation stays open.",
+    "Withhold the reading. No successor state is justified.",
+    "Check the compressed choice against the decision on the full reading."
+  ],
+  "steps": [
+    {
+      "id": "live",
+      "title": "Continue as one individual",
+      "kind": "program",
+      "owner": "Application",
+      "action": "Carry forward the state left by the last action. Admit only the changes that cross the boundary.",
+      "sources": [
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "creature"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "identity"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "boundary"
+        },
+        {
+          "model": "creature",
+          "revision": "1",
+          "item": "state"
+        }
+      ]
+    },
+    {
+      "id": "sense",
+      "title": "Sense a disturbance",
+      "kind": "program",
+      "owner": "Application",
+      "action": "Account for upkeep and incoming work. Distinguish an observed shortfall from an unsupported reading.",
+      "sources": [
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "knowledge"
+        },
+        {
+          "model": "creature",
+          "revision": "1",
+          "item": "sense"
+        }
+      ]
+    },
+    {
+      "id": "weigh",
+      "title": "Find the unmet needs",
+      "kind": "program",
+      "owner": "Application",
+      "action": "Compare the reading with the conditions for continued service. Order competing needs using the chosen values.",
+      "sources": [
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "purpose"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "values"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "homeostasis"
+        },
+        {
+          "model": "creature",
+          "revision": "1",
+          "item": "values"
+        }
+      ]
+    },
+    {
+      "id": "want",
+      "title": "Form an intent",
+      "kind": "program",
+      "owner": "Application",
+      "action": "Seek a change only if a need remains. The desired change can survive the absence of a means to achieve it.",
+      "sources": [
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "intent"
+        },
+        {
+          "model": "creature",
+          "revision": "1",
+          "item": "intent"
+        }
+      ]
+    },
+    {
+      "id": "act",
+      "title": "Act and sense again",
+      "kind": "program",
+      "owner": "Application",
+      "action": "Do what is feasible. Record actual delivery and remaining pressure. Return this state to the next reading.",
+      "sources": [
+        {
+          "model": "creature",
+          "revision": "1",
+          "item": "act"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "effect"
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "title": "Learn from the history",
+      "kind": "human",
+      "owner": "Model owner",
+      "action": "When a trace challenges the model, extract the relevant distinctions. Check that any cheaper representation preserves the decisions it is meant to support.",
+      "sources": [
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "deferral"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "induction"
+        },
+        {
+          "model": "living-app",
+          "revision": "1",
+          "item": "compression"
+        }
+      ]
+    }
+  ],
+  "proposal": "Follow one cycle of the compound world model. Revisit the reading after each effect. The final modelling step is optional and takes place outside the creature’s daily work."
+}

@@ -1,0 +1,727 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "living-app",
+    "revision": "1",
+    "title": "The application as a creature",
+    "summary": "A compound model in Applications. What makes an app form an intent, act and remain the same individual as its world changes?",
+    "owner": "Living application model author",
+    "items": [
+      {
+        "id": "creature",
+        "title": "The app is the creature",
+        "kind": "Application",
+        "summary": "An app is an individual sustained by what it does. It takes in resources and obligations, judges what needs attention, acts and lives with the consequences. Follow a tick in Scenario, then change its values in Try inputs.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Modelling premise",
+            "source": "Jim · living application discussion, 1 January 2027",
+            "detail": "“my strong analogy is that living creater == app”"
+          }
+        ],
+        "requires": [
+          "carries purpose",
+          "has identity",
+          "lives by"
+        ]
+      },
+      {
+        "id": "purpose",
+        "title": "Remain able to serve",
+        "kind": "Purpose",
+        "summary": "People depend on the app meeting its obligations. Keeping itself viable lets it continue to serve. An app that only maintains itself while leaving every obligation outstanding fails this purpose.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Modelling premise",
+            "source": "Jim · living application discussion, 1 January 2027",
+            "detail": "The living creature analogy supplies the question. Continued service is the chosen purpose for this example."
+          }
+        ]
+      },
+      {
+        "id": "identity",
+        "title": "One individual through change",
+        "kind": "Ontology",
+        "summary": "An individual has a history. A change in reserve or work changes its condition. Reading it, saving a view or replaying a calculation cannot create another lived event. An identical reading from a different individual does not make them the same.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.continuity",
+            "detail": "Each transition preserves the individual and advances its clock once. A tick is local to one simulated history."
+          }
+        ]
+      },
+      {
+        "id": "boundary",
+        "title": "What crosses the boundary",
+        "kind": "Boundary",
+        "summary": "The individual holds its reserve, commitments, record of deliveries and values. Upkeep, offers and arrivals come from its surroundings. Delivery changes what remains due. A modeller can inspect or change an assumption in another run.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.Environment",
+            "detail": "Only upkeep, new commitments and supply cross into this example. The environment is otherwise held fixed."
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "title": "What can it know?",
+        "kind": "Epistemology",
+        "summary": "A reading is evidence about a condition. The model must distinguish a known zero, a hypothetical value and an unknown. Withhold the surroundings and a new intent cannot be supported.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Evidence handling",
+            "source": "build_tenants/main/code/world-core.ts · resolve",
+            "detail": "A missing or unknown required input stops the dependent calculation. Assumptions support only a simulation."
+          }
+        ]
+      },
+      {
+        "id": "values",
+        "title": "What is worth protecting?",
+        "kind": "Axiology",
+        "summary": "Two claims compete on the same reserve. The app values the ability to continue and the work people need. Rank them by changing a real choice. A preference can yield to a minimum condition of continued service.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Modelling premise",
+            "source": "Jim · living application discussion, 1 January 2027",
+            "detail": "“axiology is also key to world model” and “the definition arises not from prose but from what it does”"
+          }
+        ],
+        "requires": [
+          "judged against"
+        ]
+      },
+      {
+        "id": "homeostasis",
+        "title": "What needs to change?",
+        "kind": "Homeostasis",
+        "summary": "Compare the sensed condition with what matters. A shortfall in reserve and an outstanding obligation are different pressures. Either, both or neither can be present. A conflict requires a judgement.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Modelling premise",
+            "source": "Jim · living application discussion, 1 January 2027",
+            "detail": "“intent arises out of the homeostatic process”"
+          }
+        ],
+        "requires": [
+          "compares",
+          "against"
+        ]
+      },
+      {
+        "id": "intent",
+        "title": "Intent arises from need",
+        "kind": "Intent",
+        "summary": "Intent names a change sought in the world. The same need can persist when its remedy is unavailable. With both needs satisfied the app has no active intent. The process can still sense the next disturbance.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.want",
+            "detail": "Derive an end from unmet conditions and values before testing the available means."
+          }
+        ],
+        "requires": [
+          "arises from"
+        ]
+      },
+      {
+        "id": "effect",
+        "title": "Live with the result",
+        "kind": "Feedback",
+        "summary": "Take a feasible action within the available effort. Only what actually happened enters the next state. Outstanding work survives an unsuccessful attempt. The next reading can sustain, replace or extinguish this intent.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.step",
+            "detail": "Carry the result into a new tick. A second invocation over the original state would lose the feedback."
+          }
+        ],
+        "requires": [
+          "pursues",
+          "realised through"
+        ]
+      },
+      {
+        "id": "induction",
+        "title": "Discover the working structure",
+        "kind": "Induction",
+        "summary": "Begin with a process that already works, even as a proof of concept. Extract the sequence of conditions, choices and consequences. Vary one premise to find which distinctions matter. A contrary result reopens that interpretation.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Modelling premise",
+            "source": "Jim · living application discussion, 1 January 2027",
+            "detail": "“intent -> PoC -> extraction -> induction ( categorisation, compression ) -> model <- telemetry -> intent ->”"
+          }
+        ],
+        "requires": [
+          "examines"
+        ]
+      },
+      {
+        "id": "compression",
+        "title": "Spend less computation",
+        "kind": "Optimisation",
+        "summary": "Retain only distinctions required for this decision. Keep the exact readings for accounting and challenge. A smaller representation that changes a supported decision must be rejected for this purpose.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Modelling premise",
+            "source": "Jim · living application discussion, 1 January 2027",
+            "detail": "“the subsequent compression is a pure optimisation - because we have finite compute, and so are optimising for computation”"
+          },
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.preservesIntent",
+            "detail": "The compressed choice agrees with the rule over the whole reading. No performance improvement has been measured."
+          }
+        ],
+        "requires": [
+          "uses distinctions from"
+        ]
+      },
+      {
+        "id": "deferral",
+        "title": "Alive, but never delivering",
+        "kind": "Counterexample",
+        "summary": "Set supply to one, just enough to replace upkeep. Every tick ends with the reserve restored to three and one obligation still due. The app can keep itself going indefinitely while failing its purpose. Raise Work priority to three and it delivers at the first tick, leaving less in reserve.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.upkeepOnly",
+            "detail": "For every tick under these fixed conditions, only the clock changes. The alternative completes the work at the first opportunity."
+          }
+        ],
+        "requires": [
+          "challenges",
+          "witness"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "creature",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "purpose"
+        },
+        "kind": "input",
+        "label": "carries purpose",
+        "input": "carries purpose"
+      },
+      {
+        "from": "creature",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "identity"
+        },
+        "kind": "input",
+        "label": "has identity",
+        "input": "has identity"
+      },
+      {
+        "from": "creature",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "act"
+        },
+        "kind": "input",
+        "label": "lives by",
+        "input": "lives by"
+      },
+      {
+        "from": "values",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "purpose"
+        },
+        "kind": "input",
+        "label": "judged against",
+        "input": "judged against"
+      },
+      {
+        "from": "homeostasis",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "knowledge"
+        },
+        "kind": "input",
+        "label": "compares",
+        "input": "compares"
+      },
+      {
+        "from": "homeostasis",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "values"
+        },
+        "kind": "input",
+        "label": "against",
+        "input": "against"
+      },
+      {
+        "from": "intent",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "homeostasis"
+        },
+        "kind": "input",
+        "label": "arises from",
+        "input": "arises from"
+      },
+      {
+        "from": "effect",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "intent"
+        },
+        "kind": "input",
+        "label": "pursues",
+        "input": "pursues"
+      },
+      {
+        "from": "effect",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "act"
+        },
+        "kind": "input",
+        "label": "realised through",
+        "input": "realised through"
+      },
+      {
+        "from": "induction",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "effect"
+        },
+        "kind": "input",
+        "label": "examines",
+        "input": "examines"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "induction"
+        },
+        "kind": "input",
+        "label": "uses distinctions from",
+        "input": "uses distinctions from"
+      },
+      {
+        "from": "deferral",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "purpose"
+        },
+        "kind": "input",
+        "label": "challenges",
+        "input": "challenges"
+      },
+      {
+        "from": "deferral",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "act"
+        },
+        "kind": "input",
+        "label": "witness",
+        "input": "witness"
+      },
+      {
+        "from": "values",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "deferral"
+        },
+        "kind": "relation",
+        "label": "tested by"
+      },
+      {
+        "from": "deferral",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "homeostasis"
+        },
+        "kind": "relation",
+        "label": "reopens the ordering of needs"
+      },
+      {
+        "from": "creature",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "boundary"
+        },
+        "kind": "relation",
+        "label": "exchanges across"
+      },
+      {
+        "from": "boundary",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "homeostasis"
+        },
+        "kind": "relation",
+        "label": "disturbs"
+      },
+      {
+        "from": "effect",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "knowledge"
+        },
+        "kind": "relation",
+        "label": "changes the next reading"
+      },
+      {
+        "from": "homeostasis",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "intent"
+        },
+        "kind": "relation",
+        "label": "gives rise to"
+      },
+      {
+        "from": "intent",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "effect"
+        },
+        "kind": "relation",
+        "label": "seeks a change through"
+      },
+      {
+        "from": "effect",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "induction"
+        },
+        "kind": "relation",
+        "label": "supplies telemetry for"
+      },
+      {
+        "from": "induction",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "compression"
+        },
+        "kind": "relation",
+        "label": "can support"
+      },
+      {
+        "from": "compression",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "intent"
+        },
+        "kind": "relation",
+        "label": "preserves the choice in"
+      },
+      {
+        "from": "creature",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "sense"
+        },
+        "kind": "relation",
+        "label": "senses"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "creature",
+    "revision": "1",
+    "title": "The creature’s working rules",
+    "summary": "One possible realisation of the living application. A tick binds an individual, its surroundings and its values to a new state. The six operations are available as creature@1 in World Builder.",
+    "owner": "Living application model author",
+    "items": [
+      {
+        "id": "state",
+        "title": "Individual state",
+        "kind": "State",
+        "summary": "Begin with a name, reserve and work due. Preserve the name. Carry the tick count, reserve, work due and work done into the next observation.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.State",
+            "detail": "creature@1/state starts at tick zero with no completed work."
+          }
+        ],
+        "requires": [
+          "identifies"
+        ]
+      },
+      {
+        "id": "environment",
+        "title": "Conditions per tick",
+        "kind": "Environment",
+        "summary": "Upkeep draws on reserve down to zero. Arrivals add to obligations. Each offer of supply lasts one tick. Supply can enter an exhausted app.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.Environment",
+            "detail": "creature@1/environment supplies the same disturbances each tick unless another source is bound."
+          }
+        ],
+        "requires": [
+          "crosses"
+        ]
+      },
+      {
+        "id": "values",
+        "title": "Reserve or work first",
+        "kind": "Policy",
+        "summary": "Keep at least one unit after service. Choose a reserve target and a priority. The higher priority wins and ties favour reserve. At two units with a target of three and work due this changes the action.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.rank",
+            "detail": "creature@1/values is an explicit model choice. The priority and quantities are illustrative."
+          }
+        ],
+        "requires": [
+          "implements"
+        ]
+      },
+      {
+        "id": "sense",
+        "title": "Read the present",
+        "kind": "Observation",
+        "summary": "Advance one tick. Subtract upkeep, add arrivals and observe supply. This reading precedes the action. Supply is still outside the individual.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.sense",
+            "detail": "creature@1/sense consumes the prior state and the surroundings."
+          }
+        ],
+        "requires": [
+          "prior state",
+          "disturbance",
+          "evidence rule"
+        ]
+      },
+      {
+        "id": "intent",
+        "title": "Select the unmet need",
+        "kind": "Decision",
+        "summary": "Restore reserve if low unless work comes first and can safely proceed. Serve otherwise when work is due. With no work and enough reserve, form no active intent.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.want",
+            "detail": "creature@1/intent uses a classification proved equivalent to the rule for the full reading."
+          }
+        ],
+        "requires": [
+          "reading",
+          "priorities",
+          "expresses"
+        ]
+      },
+      {
+        "id": "act",
+        "title": "One action per tick",
+        "kind": "Transition",
+        "summary": "Take an available offer or wait for it, serve one obligation at a cost of one unit, or rest. The next state records the actual effect. Every delivery consumes a real obligation.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.means",
+            "detail": "creature@1/act chooses the means once the intent is known."
+          },
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.serviceFeasible",
+            "detail": "Service requires outstanding work and enough reserve."
+          },
+          {
+            "title": "Executable definition",
+            "source": "build_tenants/main/design/living/Creature.lean · Living.balance",
+            "detail": "Work due plus work done increases only by arrivals."
+          }
+        ],
+        "requires": [
+          "goal"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "state",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "identity"
+        },
+        "kind": "input",
+        "label": "identifies",
+        "input": "identifies"
+      },
+      {
+        "from": "environment",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "boundary"
+        },
+        "kind": "input",
+        "label": "crosses",
+        "input": "crosses"
+      },
+      {
+        "from": "values",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "values"
+        },
+        "kind": "input",
+        "label": "implements",
+        "input": "implements"
+      },
+      {
+        "from": "sense",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "state"
+        },
+        "kind": "input",
+        "label": "prior state",
+        "input": "prior state"
+      },
+      {
+        "from": "sense",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "environment"
+        },
+        "kind": "input",
+        "label": "disturbance",
+        "input": "disturbance"
+      },
+      {
+        "from": "sense",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "knowledge"
+        },
+        "kind": "input",
+        "label": "evidence rule",
+        "input": "evidence rule"
+      },
+      {
+        "from": "intent",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "sense"
+        },
+        "kind": "input",
+        "label": "reading",
+        "input": "reading"
+      },
+      {
+        "from": "intent",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "values"
+        },
+        "kind": "input",
+        "label": "priorities",
+        "input": "priorities"
+      },
+      {
+        "from": "intent",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "intent"
+        },
+        "kind": "input",
+        "label": "expresses",
+        "input": "expresses"
+      },
+      {
+        "from": "act",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "intent"
+        },
+        "kind": "input",
+        "label": "goal",
+        "input": "goal"
+      },
+      {
+        "from": "act",
+        "to": {
+          "model": "creature",
+          "revision": "1",
+          "item": "sense"
+        },
+        "kind": "relation",
+        "label": "becomes prior state on the next tick"
+      },
+      {
+        "from": "act",
+        "to": {
+          "model": "living-app",
+          "revision": "1",
+          "item": "creature"
+        },
+        "kind": "relation",
+        "label": "is a transition of"
+      }
+    ]
+  }
+]

@@ -8,6 +8,8 @@ The [STDO and Builder trial](viewport/README.md) exercises a separate local proc
 
 The [Harbour Works trial](trial/README.md) runs a six-command schedule while panes follow, pin and reconnect. It also measures work and response size through the browser using the static Builder catalogue. See the [T-037 restart instructions](../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) for the verified installation and open decisions.
 
+The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-position-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
+
 ## Open the canvas
 
 From the repository root with the main tenant's existing dependencies, run
@@ -16,7 +18,7 @@ From the repository root with the main tenant's existing dependencies, run
 node app_builder/build_tenants/main/studies/world-canvas/build.mjs --serve
 ```
 
-Open the printed loopback address in a browser. It offers **New world**, **Harbour Works** and locally saved projects. Append `#harbour` for direct entry to the example. It starts paused. The preview lasts 12 hours or until Ctrl+C. Its link to the [earlier inspection experiments](../project-play/README.md) uses the separately built Project Play page. The canvas is also a self-contained offline file at `app_builder/build_tenants/main/dist/multiverse-lab/world-canvas/index.html`.
+Open the printed loopback address in a browser. Choose **New world** or reopen a locally saved project. With the example models installed you can also choose **Harbour Works** or **Paired terminals**. Append `#harbour` or `#nested` for direct entry to a paused example. The preview lasts 12 hours or until Ctrl+C. Its link to the [earlier inspection experiments](../project-play/README.md) uses the separately built Project Play page. The canvas is also a self-contained offline file at `app_builder/build_tenants/main/dist/multiverse-lab/world-canvas/index.html`.
 
 ## Try one machine three ways
 
@@ -24,15 +26,132 @@ Open the printed loopback address in a browser. It offers **New world**, **Harbo
 2. Select **Systems → Expand operations**. Inspect **Electrical energy** and then **Power cost**. The coloured connection crosses the boundary between the two models. Follow the inputs in the inspector. Collapse to go back to the buildings.
 3. Open **Timeline**. The columns are the evaluator's ordered steps. Each row belongs to one model instance. Select a step and return to **World**. The time control and inspector keep that position. Replay advances through the recorded results without invoking the evaluator again.
 4. **Duplicate app** preserves the composition and gives the copy fresh identities. Run it, select its wind farm, change Power from 10 to 15 kW and run again. Use **Run history** to inspect the earlier revision. The original terminal retains its own run.
-5. **Save as model** puts a snapshot of the entire application in the build tray. Create another application and place that model to use the composition as one block. This freezes the assembled operations and input choices in a local draft.
+5. **Save as model** puts a snapshot of the application in the build tray. Create another app and place that model twice. Each placement retains the component identities, revisions, layout, inputs and wires. The old runs stay with the original application. Changing an input in one placement leaves the other alone.
+
+## Tune a pane
+
+Open the **Advanced systems** gear on the canvas toolbar in World or Systems.
+Drag the title to move it or the corner to resize it. Leave the panel open
+and try a spread on a model. Press Escape to close it.
+
+* **Canvas** moves the full view around the pointer. **Under pointer** magnifies
+  one occurrence about its centre. By default, start another gesture on a
+  newly exposed child to magnify it. Blank space leaves this view alone. Clear local
+  zoom, switch to Canvas or use Fit all to remove the local scales.
+* **Levels** controls when a reveal begins, when the first model opens,
+  when children open, how far to fit and how many levels may open. Percentages
+  refer to the scale of each model. Raise Maximum detail, then Fit target,
+  to allow higher thresholds. HUD detail overrides still take precedence.
+* In **Levels**, turn on **Freeze parent and drill through** to continue
+  the same gesture into the pointed child. Use Automatic detail. The first
+  model stops at Enter model and each child stops at Drill through. A gap
+  inside a parent chooses its nearest child. Zoom out to unwind the branch.
+  Travel stops when the operations are visible or the drill depth is reached.
+* **Speed** controls pinch, wheel, panning, step size, transition time,
+  scroll device and motion. **Limits** sets minimum zoom, maximum detail
+  and the margin around detail. Entering a model takes priority over the margin.
+* **Reset tuning** restores this pane. **Save defaults** remembers the
+  preferences in this browser for new canvases. **Save place** also remembers
+  the view and individual magnifications. Project downloads contain none of these.
+
+## Arrange to fit
+
+Use **Arrange to fit** in the heading of an open composition or the
+canvas toolbar. Its children and their connections move inside the frame.
+Opening another child adjusts the spacing. Open cards keep their operations.
+
+Drag a child building or an open card's heading to move it within the
+fitted frame. Drop it near the centre of a sibling to exchange places.
+Press Escape before releasing to cancel. With the building or heading
+focused, use **Shift + arrows** to nudge. Add **Option** on Mac or **Alt**
+to exchange with the previous or next child in layout order.
+
+If a split crops the frame, select the parent and use **Find selection**
+in the affected pane. Dragging open space or using the middle button pans.
+Use **Restore layout** to return to the source positions at your current
+zoom, or **Back** to revisit the previous view. **Save place** remembers
+the arrangement for this pane. The application, run and other panes stay
+unchanged.
+
+## Zoom into a model
+
+Point at a building and roll the wheel forward or spread two fingers. The
+operations contributing to its outputs appear where the building stood.
+Pan to a neighbour by dragging open space or using the middle button.
+Reversing the zoom brings the buildings back. **Fit all** shows the overview.
+Each pane has its own camera. The recorded step stays paused until you
+select another step or play the trace.
+
+Start **Paired terminals** or append `#nested` to the canvas URL. Run the
+pair. Zoom through **East terminal** into **Electrical energy**. Drag from
+there to **Oil P&L**. The run stays on West's step 36 until you select
+an operation. Choose **Power cost**, then **From Electrical energy** in the
+inspector to follow the actual supplier. In the **West terminal** inspector,
+switch **Power cost · Energy** to East and run again. West's internal wire
+disappears and following its power cost now leads to East. Switch back to
+**Internal** to restore West's own supply.
+
+Beside **Fit all**, choose the input for this pane. **Auto** starts with
+wheel steps for zoom and fine scrolling for pan. Choose **Mouse** if a
+fine wheel pans. Choose **Trackpad** for two-finger pan and pinch zoom.
+Pinching zooms in every mode. The map uses the gesture midpoint as its
+anchor. Physical macOS trackpad evaluation is still open.
+
+For keyboard travel open **List** and choose a component under its parent.
+On the map use **+** or **−** to zoom. **Fit region** or **0** fits the
+open placement at the centre. **Drill up** fits its parent. **Fit all**
+or **Home** returns to the project. **HUD → Detail** can hold the current
+level while you move. The camera percentage is relative to the pane.
+
+## Keep a visit
+
+Open **Paired terminals**, choose **Run app** and enter **East terminal ›
+Electrical energy** from **List**. Inspect **Interval**. Choose **HUD →
+Location → Keep subject**. The view stays put. Hide the HUD, fit the project,
+then open West from List. **Back** retraces the visits through the overview.
+**Kept subjects** goes straight to East. A visit includes the camera, nested
+placement, question, drawing and exact run occurrence. A missing revision
+stops a return. If you undo an edit and take a different path, the new
+draft gets a fresh revision. A visit to the discarded branch stays unavailable. **Save place** preserves each pane's kept visits and its
+last 128 departures on this device.
+
+Choose a **Minimap** marker to centre the map. In **Areas** set Maximum
+on East and Overview on West. Inherit follows the pane's detail mode.
+Drag the HUD title to move the tray and its lower grip to size it.
+**Move**, **Resize** and **Reset HUD** also work from the keyboard.
+
+## Compare one run in several panes
+
+1. Choose **Split right** or **Split below**. A keeps the draft. B, C and D are independent comparisons. Each starts paused on the active pane's reading. Select a letter to focus that pane before splitting again.
+2. Try **World** in A, **Systems** in B and **Timeline** in C. **Link subject** tracks the selected placement. **Follow live** follows the current project and time. **Pin here** holds the reading. Each camera stays private.
+3. Drag the dotted divider. Release to keep the size or press Escape to cancel. With the divider focused, use the arrows along its axis. Home and End set the limits of 18% and 82%. Enter or double-click restores equal space. Narrow layouts scroll to keep every pane usable.
+4. Choose **Save place** with all comparisons included. Reopen it from **Projects → My views** on the same device. The layout remembers each camera, detail setting and input choice. It cannot restore a withheld comparison. **Close pane** removes a comparison from this layout.
+
+To compare a frozen result with live time, open **Harbour Works**, run the
+app and select **Step 3 · Electrical energy** in Timeline. Return to World.
+In **HUD → Observations**, enter a question and choose **Pin observation**.
+The new pane starts at 30 kWh. Change Power in A to 15 kW and run again.
+In B choose **Follow live** and expand **Observation**. The original
+question, source revision and 30 kWh result stay beside the new reading.
+**Return to pin** detaches B from live time. A keeps the changed project.
+
+See [the control models and checks](../../design/editor/README.md#governing-the-canvas-controls)
+and [the comparison with Navigation 5 and viewport history](../../design/editor/README.md#navigation-comparison).
+
+Earlier files containing only flattened operations still open. To get a
+component map for one of those models, save it again from the original
+application containing the placements and wires. The old file alone cannot
+identify the lost boundaries.
 
 ## Build your own
 
-Choose **New world**. Pick a model in the bottom tray and click a location. Place **Electrical energy** and **Oil P&L** in the same application. In the oil inspector switch **Power cost · Energy** from the internal calculation to the other building. Placing the buildings nearby has no computational effect. Disconnecting returns to the local calculation. Move or rename instances independently.
+Choose **New world**. The tray starts empty. Select **New model** to build your own, then pick it from the tray and click a location. **Save as model** lets you place this application inside a second one.
+
+To try the optional calculation, select **Add examples** and place **Electrical energy** and **Oil P&L** in the same application. In the oil inspector switch **Power cost · Energy** from the internal calculation to the other building. Placing the buildings nearby has no computational effect. Disconnecting returns to the local calculation. Move or rename instances independently.
 
 Use **New model** to define a measure, addition, subtraction or ratio with a purpose and input unit. Place it from the tray and edit its inputs. Model operations, port checks and results come from [World Builder](../../code/world.ts). An incompatible input can block a result. The inspector shows the issue.
 
-Drag open space to pan or a building in the active app to move it. Scroll to zoom around the pointer. **Fit all** recovers the overview. The inspector’s model count opens a list for direct location. Focus the canvas for arrow keys, Shift + arrows to move the selection, plus and minus to zoom, Home to fit and Escape to cancel placement. Enter places the chosen model at the centre. The Inspector button opens the side panel on small screens.
+Drag open space to pan. Dragging a top-level building in the active draft edits its placement. For private moves inside a model, use [Arrange to fit](#arrange-to-fit). Use the wheel in Mouse mode to zoom around the pointer. **Fit all** recovers the overview. The inspector’s model count opens a list for direct location. Focus the canvas for arrow keys, Shift + arrows to move the selection, plus and minus to zoom, Home to fit and Escape to cancel placement. Enter places the chosen model at the centre. The Inspector button opens the side panel on small screens.
 
 ## What is kept
 

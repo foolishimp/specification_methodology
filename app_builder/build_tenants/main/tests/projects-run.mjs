@@ -74,3 +74,42 @@ for(const [width,colorScheme] of [[1280,'light'],[320,'dark']]){
     assert.deepEqual(await page.evaluate(()=>window.writes),[])
   })
 }
+
+for(const [view,width] of [['projects',1280],['review',375]]){
+  test('The living application exposes intent and effect under changed priorities in '+view,async t=>{
+    const context=await browser.newContext({offline:true,serviceWorkers:'block',reducedMotion:'reduce',viewport:{width,height:820}})
+    const page=await context.newPage()
+    const errors=[]
+    t.after(async()=>{await context.close();assert.deepEqual(errors,[])})
+    page.on('pageerror',e=>errors.push(e.message))
+    page.setDefaultTimeout(5000)
+    await page.goto(entry+'#'+view)
+    if(view==='projects')await press(page,'Start The living application')
+    else{
+      await page.getByLabel('Example reviews').selectOption({label:'The living application'})
+      await page.getByRole('heading',{name:'The living application',exact:true}).first().waitFor()
+    }
+    await press(page,'Scenario')
+    const dialog=page.getByRole('dialog',{name:'Simulation record · Ember’s first three ticks'})
+    await press(dialog,'Try inputs')
+    const results=dialog.getByRole('table',{name:'Results'})
+    const priority=dialog.getByRole('textbox',{name:'Values · Work priority'})
+    assert.equal(await priority.inputValue(),'1')
+    await priority.fill('3')
+    await press(dialog,'Recalculate')
+    const row=results.getByRole('row').nth(1)
+    assert.deepEqual(await row.getByRole('cell').allTextContents(),['Restore reserve','Fulfil obligation'])
+    assert.match(await results.innerText(),/Take supply[\s\S]*Serve one obligation/)
+    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1))
+    await press(dialog,'Reset inputs')
+    const supply=dialog.getByRole('textbox',{name:'Environment · Supply'})
+    await supply.fill('0')
+    await press(dialog,'Recalculate')
+    assert.match(await results.innerText(),/Wait for supply/)
+    await supply.fill('')
+    await press(dialog,'Recalculate')
+    assert.match(await results.innerText(),/Blocked/)
+    await press(dialog,'Close')
+    assert.equal(await page.evaluate(()=>localStorage.length),0)
+  })
+}

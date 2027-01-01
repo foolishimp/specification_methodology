@@ -1,0 +1,374 @@
+{
+  "node": "v24.7.0",
+  "inputs": {
+    "boundary.test.mjs": "a81c0ac6c055a836d77f3d930494077b2089fb26a4760ac19bed58d67a608550",
+    "catalogue.mjs": "34b74bea6cc748841102de9ff0e388e594972ac873b5fbc84a9a8d626e7cfb86",
+    "check.mjs": "385e3a9a6f9f24af0469290584d574c0d8511c96ce508787b117e222d7ed6f6b",
+    "exercise.mjs": "ce0126602f6ea55e48eec48f3dd5c12cf32d70b7e31465e5c10ab12508109fdd",
+    "grid.mjs": "185997b5e13baa26e8b9be9bacbfeba0d552edd6be845cfbe40abfa3ab57a461",
+    "live.test.mjs": "d561b42801aabb87069e6e1c2940c1ef656957668267eaa33f4245a64fc324f3",
+    "mutate.mjs": "76ed7a86d4c511dc00b03733acc3a0fda302af831b4d9c9426bee3ce65b861ff",
+    "owner.mjs": "e495a30b45c8a08e645a35b29fbe9cb8e4bb3c87ea67f92f8309a111753a0db6",
+    "pane.css": "56b7cf054bb96642c2916c6e4cb24d9699737f19522737ca225fb961e4e52b04",
+    "pane.jsx": "32ee8c165730d58a2a662629a329f2a073dc02393e0cfbd2f4f121f6715ea585",
+    "preview.mjs": "0bac20ff4672aa63e2c5597616906230eac76385c663aaa049172d019a97fd30",
+    "probe-owner.mjs": "d071fed99f5a40278988c7d31aa87d239d6a9e85961bb705e74fed9d19b7ccc9",
+    "read.mjs": "e71623b88e501d466bffd9f7ffa06fdbf0de6549ef7285203670184166686eba",
+    "server.mjs": "a680c98e4314d1ad3d9f08b78b0c083449c1ee361f27eacf5f7053da0b5a0f0c",
+    "spatial.test.mjs": "d3278a9da18e55680026bf65009a8934f6502c2d834734be2aa43181bc98d22b",
+    "verdict.mjs": "d2d3f5b98917e89b9a32cb8caf4b905ef40028bb2c9035d976cb955d14b9cc0b",
+    "../board.jsx": "7ba2e7c9a8d41df63f57150ada653a601eb907ff84d374ce76040a706842c402",
+    "../app.jsx": "196425db93b5ac1c702a5d01f2b4c7f679eb00c2c44ab66e7c629fb1fc0ca9fa",
+    "../desk.jsx": "e3f79d8957bc34ed3ed808b6cc1318c5ba87e68a754ef3117b16795782737490",
+    "../places.mjs": "c5e3b072d465bf216acc729fa794b07f28da87f3804b7052622730f5d364a221",
+    "../instruments.jsx": "32de1713b04706b8929741278a18770680e41491521328294511679351e06aed",
+    "../inspector.jsx": "6741970e8a5d9c8c1674bcffe51ca90b7a5d55e99be35f31665b10e627d14511",
+    "../navigation.mjs": "29f3698326d0af6afa33d7f36e4cd2c7dc716cfa0c8da85b54a88b7c5dc7876d",
+    "../operations.jsx": "d71fba3c7a21eaa0798883fd6d051a57f0139985798df8fe49464e3afdab84bc",
+    "../../navigation-calculus-5/input.mjs": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
+    "../../navigation-calculus-5/geometry.mjs": "1ae3227cf062ab95064a92355bc41d34f0ed5673eced8fb821274fc68b8e7f4d",
+    "../style.css": "0971a1ccb71ae835c58372ea6402b40e827451d0ceeb7e7ef3e9fa0ebb372a44",
+    "../art.jsx": "d25dbbd809d04d316a6cc005359ca103eaf845117a921b6442fd98ab0eb1b8ae",
+    "../viewport/builder.mjs": "ee65a2e8f997088b794923ab31def3cb72ec9e87a3c3614f0b1e7eade8074867",
+    "../comparison-editor.json": "43d11049334d4dfab57082d54accbf5bbc31299d6750c531b13d988a007635d8",
+    "../compare.mjs": "18103411a22eefc8de20a4d42fe7792f5ee178451cd91e9318c886a36eaf4669",
+    "../workspace.test.mjs": "41ffe1337c51d19ba3545d3f75d39cc6cd5a59440883d4bdb0b3ce846fe0823b",
+    "../../../tests/canvas-navigation.test.ts": "61b6db5706fa0b085961c16d0f134ffbaf77ae4f837e0a65ce8cc67319bdad6b",
+    "../../one-world/stage.mjs": "d4ca6a1a7fa04828ce899d4dd02e4eadf43590cc12ec16cba10f7ae1b06a984c",
+    "../../one-world/inputs.json": "317ab79c8057d50843d85362c82cc43fc389ac8d8efc9103fa7295c057c22010",
+    "../../../package-lock.json": "ccfc2e0d0fcd2bae1ff708a78400206b2a7e71f71073c4b25ebaa95fd586cf92",
+    "../candidate/machine.ts": "f7c09763afbcf34a1f037c8e58e7b8bec04c92a7aafbdf7e92f365b8239b623d",
+    "../candidate/camera.ts": "036dea1a153a5e207dfac177298a87dc6bc246761deff6d72ebb1f2ca4ef43db",
+    "../candidate/expand.ts": "a105be03b34de0c30934af32a6f9a31b6a652ceefdbbbae36d20ee12df742e9f",
+    "../workspace.mjs": "176d8df40969ff785ec48e8d94182b9e91b4601f32c9b22a9034be7e22205c7d",
+    "../../../code/observation/editor.mjs": "0aff3adfae9333c00db69f5dc342e56eed13dce04aad47c7d0bd591464c8bcfa",
+    "../../../code/observation/window.mjs": "f92e0bf315a94b47704b216fb6d6ae7f242fa7c2ac8b7bfce6e961528bbc4e71",
+    "../../../code/world-core.ts": "778df2aa1e08e862e0a75dda5e226fde30d492e945e1bfaa5d78141036d45a05",
+    "../../../code/world.ts": "292a4d373c0050efe6b6f3e70aa85c9681c446ea994fb45f7cbde167cd4d1d21",
+    "../../../code/world-models/index.ts": "eadc32d69a0e4fbe5c8433bf14b2484aaa8d3e4d476e2f410163ab117a15e7f9",
+    "../../../code/world-models/measures.ts": "7ade7f215184b6f698be72af564540d6b594ca48aeda36bf0fd75e9ecfc8cc9d",
+    "../../../code/world-models/production.ts": "d431710fa992090b79cec99aeb5d8613decec0e387976a44ce454ffde2c2e2fc",
+    "../../../code/world-models/oil.ts": "066de5881e06321b4247a42accf3377f13e1deeacfdcf5ff158e7a71c6afc1fe",
+    "../../../code/world-models/settlement.ts": "578b2977fea8678f09daf0d9dde4c6d037200c9b457da7062e96167b43f02ff8"
+  },
+  "builder": {
+    "graph": "7294cead6ed8117b6ee6a8aaf493eaafd2d46cb8e1165497377c134559d419c2",
+    "uri": "stdo://releases/v4.0.0-beta.4/",
+    "method": "60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5",
+    "builder": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
+    "version": "3.3.3-dev.w52b.g771c83dda8"
+  },
+  "observation": "3dfb884403d6afb2ba1ba1576f451ad2917de740cceb495531811b01c94f4753",
+  "checks": {
+    "1": {
+      "passed": {
+        "commands": 6,
+        "evaluations": 3,
+        "operations": 54,
+        "digest": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+        "runs": [
+          {
+            "app": "terminal",
+            "revision": 5,
+            "charge": "$6.00",
+            "pnl": "$15,894.00",
+            "wind": "10 kW"
+          },
+          {
+            "app": "terminal",
+            "revision": 6,
+            "charge": "$9.00",
+            "pnl": "$15,891.00",
+            "wind": "15 kW"
+          },
+          {
+            "app": "east",
+            "revision": 2,
+            "charge": "$3.00",
+            "pnl": "$15,897.00",
+            "wind": "5 kW"
+          }
+        ],
+        "reads": 0,
+        "pulses": 9
+      },
+      "rejected": {
+        "commands": 0,
+        "evaluations": 0,
+        "operations": 0,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "runs": [],
+        "reads": 0,
+        "pulses": 9
+      }
+    },
+    "2": {
+      "passed": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34"
+        ],
+        "evaluations": [
+          3,
+          3,
+          3
+        ],
+        "operations": [
+          54,
+          54,
+          54
+        ]
+      },
+      "rejected": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+          "2b10d0b875c1481fa430410c10cf4d48573b40dfcdf27eea9a714f7d658def9f",
+          "2b10d0b875c1481fa430410c10cf4d48573b40dfcdf27eea9a714f7d658def9f"
+        ],
+        "evaluations": [
+          3,
+          4,
+          4
+        ],
+        "operations": [
+          54,
+          72,
+          72
+        ]
+      }
+    },
+    "3": {
+      "passed": {
+        "pulses": 9,
+        "commits": 6,
+        "pending": 1,
+        "coalesced": 5,
+        "evaluations": 3
+      },
+      "rejected": {
+        "pulses": 9,
+        "commits": 1,
+        "pending": 1,
+        "coalesced": 0,
+        "evaluations": 1
+      }
+    },
+    "4": {
+      "passed": {
+        "attempts": 6,
+        "intact": 6,
+        "digest": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34",
+        "expected": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34"
+      },
+      "rejected": {
+        "attempts": 6,
+        "intact": 0,
+        "digest": "f3e6d01566a91abe8d759b22f0a26b21cbc6974358f1d829989b126ba5e7046b",
+        "expected": "36e8e60ee904fd7b8906c3afe8ebfdf07894766a26c61bce8014373aa0799f34"
+      }
+    },
+    "5": {
+      "passed": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 497,
+        "firstMismatch": null
+      },
+      "rejected": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 506,
+        "firstMismatch": 1
+      }
+    },
+    "6": {
+      "passed": {
+        "work": [
+          {
+            "size": 39,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      },
+      "rejected": {
+        "work": [
+          {
+            "size": 39,
+            "raw": 39,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "raw": 390,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "raw": 3900,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "raw": 100039,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      }
+    },
+    "7": {
+      "passed": {
+        "bytes": [
+          3941,
+          3941,
+          3941,
+          3941
+        ],
+        "compared": "full HTTP body except revision"
+      },
+      "rejected": {
+        "bytes": [
+          3952,
+          3953,
+          3954,
+          3956
+        ],
+        "compared": "full HTTP body except revision"
+      }
+    },
+    "8": {
+      "passed": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          }
+        ]
+      },
+      "rejected": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 581,
+            "regions": 1,
+            "rows": 0,
+            "cells": 9,
+            "valid": false
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 581,
+            "regions": 1,
+            "rows": 0,
+            "cells": 9,
+            "valid": false
+          }
+        ]
+      }
+    },
+    "9": {
+      "passed": {
+        "removed": "Types",
+        "reopened": null,
+        "survivor": "Constitutional chain",
+        "actual": "Constitutional chain",
+        "stale": 400
+      },
+      "rejected": {
+        "removed": "Types",
+        "reopened": "Change classes",
+        "survivor": "Constitutional chain",
+        "actual": "Specification surface rule",
+        "stale": 400
+      }
+    }
+  }
+}

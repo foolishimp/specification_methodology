@@ -11,13 +11,18 @@ const changes={
   3:['owner.mjs','for(const box of subscribers)box.offer()','for(const box of subscribers)await box.offer()'],
   4:['read.mjs','answer.status=structuredClone(status)','answer.status=status'],
   5:['owner.mjs','return cuts[n]','return {...cuts[n],status:cuts[Math.max(0,n-1)].status}'],
-  6:['grid.mjs','selected.flatMap(c=>c.slots.map(n=>table[n]))',
-    'table.filter(p=>p.x>=x&&p.x<x+w&&p.y>=y&&p.y<y+h).sort((a,b)=>a.y-b.y||a.x-b.x)'],
-  7:['grid.mjs',"return {kind:'detail',items}","return {kind:'detail',items,total:table.length}"],
-  8:['grid.mjs',"return {kind:'summary',crowded:true,items}",
-    `const groups=new Map()
-     for(const row of table)groups.set(row.group,(groups.get(row.group)??0)+1)
-     return {kind:'summary',crowded:true,items:[...groups].map(([group,count])=>({group,count}))}`],
+  6:['grid.mjs','placements=>publish(placements,digest)',
+    `placements=>{
+      const index=publish(placements,digest)
+      return {...index,query(w,b){
+        const visible=placements.filter(p=>p.x>=w.x&&p.x<w.x+w.w&&p.y>=w.y&&p.y<w.y+w.h)
+        const result=index.query(w,b)
+        return {...result,items:visible.sort((a,b)=>a.y-b.y||a.x-b.x)}
+      }}
+    }`],
+  7:['../../../code/observation/window.mjs',"return {kind:'detail',items}","return {kind:'detail',items,total:table.length}"],
+  8:['../../../code/observation/window.mjs',"return summary(window,selected,budget.items)",
+    "return {kind:'summary',crowded:true,items:[{x,y,w,h,count:table.length}]}"],
   9:['catalogue.mjs',"'section-'+digest([s.file,s.title])","'slot-'+i"]
 }
 const [file,from,to]=changes[process.env.TRIAL_CONTROL]

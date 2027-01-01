@@ -1,0 +1,154 @@
+{
+  "kit": "c2bce2ce9ef12b40206dbbdd4c816c52776a4426082060a6b71125cedf1d9c45",
+  "inputs": {
+    "Selection": "42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832",
+    "Window": "8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6",
+    "Controls": "0eb9710ee36e56a719e39ae679d144fa133dbc2b171142e98f5a7dd95008af5c"
+  },
+  "adapters": {
+    "input": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
+    "geometry": "1ae3227cf062ab95064a92355bc41d34f0ed5673eced8fb821274fc68b8e7f4d",
+    "mapInput": "bcbe6c129b8087e2fa3c5e2066f18aa8f2d8777d397fd8b97988f7cd3bbb265a"
+  },
+  "rules": {
+    "allowWheel": {
+      "idle": true,
+      "native": false
+    },
+    "context": "World Canvas",
+    "detail": {
+      "Maximum": 100,
+      "Overview": 0
+    },
+    "dials": {
+      "depth": [
+        0,
+        0,
+        8
+      ],
+      "duration": [
+        0,
+        160,
+        600
+      ],
+      "enter": [
+        75,
+        150,
+        300
+      ],
+      "fit": [
+        100,
+        210,
+        400
+      ],
+      "leaf": [
+        150,
+        350,
+        800
+      ],
+      "margin": [
+        0,
+        4,
+        48
+      ],
+      "minimum": [
+        5,
+        25,
+        750
+      ],
+      "pan": [
+        10,
+        100,
+        300
+      ],
+      "pinch": [
+        10,
+        100,
+        300
+      ],
+      "start": [
+        50,
+        125,
+        250
+      ],
+      "step": [
+        5,
+        25,
+        100
+      ],
+      "through": [
+        75,
+        150,
+        300
+      ],
+      "wheel": [
+        10,
+        100,
+        300
+      ]
+    },
+    "divider": {
+      "centre": 5000,
+      "max": 8200,
+      "min": 1800,
+      "step": 200
+    },
+    "freezeParent": false,
+    "handoverPercent": 50,
+    "historyLimit": 128,
+    "input": {
+      "auto": {
+        "detent": "zoom",
+        "fine": "pan",
+        "lateral": "pan",
+        "pinch": "pinch"
+      },
+      "mouse": {
+        "detent": "zoom",
+        "fine": "zoom",
+        "lateral": "pan",
+        "pinch": "pinch"
+      },
+      "trackpad": {
+        "detent": "pan",
+        "fine": "pan",
+        "lateral": "pan",
+        "pinch": "pinch"
+      }
+    },
+    "localBlankMovesCamera": false,
+    "models": {
+      "access": "mv.window",
+      "application": "mv.canvas",
+      "camera": "mv.navigation",
+      "layout": "mv.workspace",
+      "subject": "mv.selection"
+    },
+    "next": {
+      "A": "B",
+      "AB": "C",
+      "ABC": "D",
+      "ABCD": null,
+      "ABD": "C",
+      "AC": "B",
+      "ACD": "B",
+      "AD": "B"
+    },
+    "nudge": 2,
+    "owner": "Multiverse",
+    "referenceWidth": 860,
+    "return": {
+      "denied": false,
+      "exact": true,
+      "unresolved": false
+    },
+    "revision": "mv.canvas.8",
+    "slots": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "sha256": "b51d63518a9aa8561dcebff6d560b4cf152f3e83e6ee5730d61a63accfec5112"
+}

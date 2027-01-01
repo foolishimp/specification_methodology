@@ -1,6 +1,6 @@
 # Harbour Works and the Builder window
 
-[Design and controls](DESIGN.md) · [STDO beta.4 results](evidence-v4.0.0-beta.4.json) · [STDO 3.3.6 results](evidence-v3.3.6.json) · [T-037 restart](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
+[Current checks](evidence-position-v4.0.0-beta.4.json) · [Arrange to fit](evidence-arrange-v4.0.0-beta.4.json) · [Drill through](evidence-drill-v4.0.0-beta.4.json) · [Initial tuning](evidence-tuning-v4.0.0-beta.4.json) · [Prior zoom](evidence-zoom-v4.0.0-beta.4.json) · [Split views](evidence-split-v4.0.0-beta.4.json) · [Example independence](evidence-independent-v4.0.0-beta.4.json) · [Earlier visits](evidence-visits-v4.0.0-beta.4.json) · [Earlier controls](evidence-controls-v4.0.0-beta.4.json) · [Composition](evidence-composition-v4.0.0-beta.4.json) · [First zoom](evidence-navigation-v4.0.0-beta.4.json) · [Earlier editor](evidence-editor-v4.0.0-beta.4.json) · [Design and controls](DESIGN.md) · [STDO beta.4 results](evidence-v4.0.0-beta.4.json) · [STDO 3.3.6 results](evidence-v3.3.6.json) · [T-037 restart](../../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) · [Independent findings](../../../../../.ai-workspace/tickets/backlog/B-009-independent-qa-review-9.md)
 
 The local owner performed the same six commands with zero, one and three readers. Each run of the schedule produced the same command history, traces and simulated charges. Separately, a browser reading 13 Builder frames visited 13 placement rows even with 100,000 additional positions outside its window. Each of the nine checks detected a deliberately faulty implementation.
 
@@ -30,6 +30,17 @@ Open the private loopback URL. The owner runs the first command immediately and 
 For the static case run `node preview.mjs --builder`. Choose **Method sections** and pan down. The [verified adapter](../viewport/builder.mjs) reads 13 frames and 26 headings with 176 declared references. No agents run. The [original inspection page](../viewport/README.md) remains available for tracing individual references and the omission. Its previous 1,712-byte measurement applied to the index result alone.
 
 ## Repeat the nine checks
+
+The current record pins the editor, its [Lean sources and generated
+rules](../../../design/editor/README.md#governing-the-canvas-controls)
+and the shared map adapter, model example and Navigation 5 sources. These nine
+checks cover observation and execution. The
+[editor journey](../../../tests/canvas-navigation.test.ts) separately checks
+wheel and touch input, sideways travel, reversal, nested placements, a
+replaced supply, edits to one copy, divider movement and reopening four
+views. It also checks browser pinch on four maps, keeps a visit to East,
+reopens a pinned question and moves the HUD. [Observer tests](../../../tests/observers.mjs) check access changes,
+older saved layouts and input behaviour against the original experiment.
 
 From the same directory run
 
@@ -70,12 +81,12 @@ The [additional checks](boundary.test.mjs) cover access withdrawn during a delay
 
 **Execution.** The [owner](owner.mjs) uses the original [workspace transition](../workspace.mjs) and [application evaluator](../candidate/machine.ts). Each timer pulse schedules one command. A commit retains the command, project digest and any run trace. The [child process](probe-owner.mjs) independently counts evaluator calls, including calls whose result might be discarded. The parent receives the final audit over private IPC. [Readers](live.test.mjs) query the same owner while commands are arriving. The three roles are following, pinned and panning. Replay and direct enumeration check answers against their named prefixes. A pulse is a logical position. The synthetic charges measure the business example. No machine time or hosting cost is inferred.
 
-**Observation.** The [same adapter](read.mjs) uses the staged v3 platform read and reply checks on both paths. It supplies the owner’s local record grant, the request and the exact observed command prefix or static catalogue root. A window and budget extend the question locally. The [shared protocol](../../../parallel/CONTRACT.md#public-calls) stays unchanged. The browser has no write route. A selection can name one identity directly. A request bound to an obsolete layout revision is refused.
+**Observation.** The [same adapter](read.mjs) uses the staged v3 platform read and reply checks on both paths. It supplies the owner’s local record grant, the request and a page of at most eight schedule events at a fixed position or the static catalogue root. A window and budget extend the question locally. The [shared protocol](../../../parallel/CONTRACT.md#public-calls) stays unchanged. The browser has no write route. A selection can name one identity in the authorised window. A page of coincident placements requires the same revision. Earlier schedule pages require the same saved position. A request bound to an obsolete layout revision is refused.
 
 **Placement.** The [catalogue](catalogue.mjs) uses frame name and role or file and heading for identity, with saved cell coordinates retained across the tested change. A rename requires a new identity in this trial. The [grid](grid.mjs) indexes permitted centres at publication. Each read covers up to eight by eight whole cells. Dense reads sum cell counts only inside the question. [Growth checks](spatial.test.mjs) add synthetic, explicitly distant rows to the real 39 placements before indexing. They count table reads, rendered controls and the complete JSON response body received by Chromium, excluding HTTP headers. Both dense cases add 4,000 local placements, first in two groups and then in 2,000 groups. Outside rows must never enter the total.
 
 ## Limits
 
-This is a new read-only pane using the existing canvas artwork and machine. The original authoring canvas still enumerates its whole scene. The trial has one authorised local record scope and no multi-tenant visibility model. The grid takes space and construction work proportional to the project. Each retained position owns an index. Command history is limited to this six-command study. There is no bound demonstrated for growing histories, search, network latency, storage, CPU time or arbitrary cameras.
+This is a new read-only pane using the existing canvas artwork and machine. The [authoring canvas](../README.md) now uses the same spatial index for its editable World and Systems views. The trial has one authorised local record scope and no multi-tenant visibility model. The grid takes space and construction work proportional to the project. Each retained position owns an index. The default schedule has six commands. A [longer check](../../../tests/observation.mjs) retained 600. Publication storage still grows with saved positions. Search, network latency, total memory, CPU time and arbitrary cameras have no measured bound here.
 
 The schedule advances while readers observe. Each individual evaluation is synchronous. Continuous computation within one Run, cloud scheduling and production scale remain open. The checks are Writer evidence for the local trial. Independent recheck, product adoption, acceptance and release remain separate decisions.

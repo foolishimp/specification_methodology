@@ -1,25 +1,36 @@
-import {useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {ArrowRight,Box,Component,Focus,Grid2X2,Minus,Plus,Scan,Waypoints,X} from 'lucide-react'
+import {useLayoutEffect,useRef,useState} from 'react'
+import {ArrowLeft,ArrowRight,ArrowUp,Box,Component,Focus,Frame,Grid2X2,LayoutGrid,Minus,Plus,RotateCcw,Scan,Settings,Waypoints,X} from 'lucide-react'
 import {Site} from './art.jsx'
-import {Operations,expand} from './operations.jsx'
-import {fit,zoomAt,unproject} from './candidate/camera.ts'
-import {owner} from './candidate/machine.ts'
+import {Operations,Interior,layout} from './operations.jsx'
+import {unproject} from './candidate/camera.ts'
+import {scrollPreference} from '../navigation-calculus-5/input.mjs'
+import {useMapInput} from '../../code/map-input.mjs'
+import {areaKey,areaScale,cameraInput,cardWidth,detailMix,drillTarget,drillZoom,enclosing,fingers,fitRegion,interiorAt,logical,maxZoom,overview,physical,regionFor,zoomLimit} from './navigation.mjs'
+import {defaults,loadTuning,localTargets,resizeTarget,targetKey} from './tuning.mjs'
+import {Tuning} from './Tuning.jsx'
+import {wireCentre,moveChild} from './arrangement.mjs'
+import policy from '../../design/editor/controls.json' with {type:'json'}
+import {capture,resolvePosition,useVisits} from './visits.mjs'
+import {owner,worldOf} from './candidate/machine.ts'
 import {read} from './workspace.mjs'
+import {scene} from '../../code/observation/editor.mjs'
+import {Instruments} from './instruments.jsx'
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 export function resultFor(unit,record,index) {
   if (!record) return null
-  const id=record.graph.address[unit.id]?.[unit.model.world.outputs[0]]
+  const id=record.graph.address[unit.id]?.[worldOf(unit.model).outputs[0]]
   return record.trace.steps.slice(0,index+1).find(s=>s.id===id)
 }
 function Links({apps}) {
   return <svg className="wires" aria-hidden="true">
     {apps.flatMap(app=>app.wires.map(w=>{
       const a=app.units.find(u=>u.id===w.source),b=app.units.find(u=>u.id===w.target)
+      const centre=wireCentre(a,b)
       const d=`M${a.x} ${a.y} L${b.x} ${b.y}`
       return <g key={JSON.stringify([app.id,w])}>
         <path d={d} className="sleeve"/><path d={d} className="flow"/>
-        <g transform={`translate(${(a.x+b.x)/2} ${(a.y+b.y)/2}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`}>
+        <g transform={`translate(${centre.x} ${centre.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`}>
           <circle r="12"/><path d="M-5 0H5M0 -5L5 0 0 5" className="direction"/>
         </g>
       </g>
@@ -27,154 +38,566 @@ function Links({apps}) {
   </svg>
 }
 
-function Building({unit,app,active,selected,s,record,index}) {
-  const output=resultFor(unit,record,index)
-  const here=record&&owner(record,record.trace.steps[index]?.id)?.id===unit.id
-  const caption=output?.value??(record?'Pending':app.name)
+function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip}) {
+  const world=worldOf(unit.model)
+  const output=!nested&&resultFor(unit,record,index)
+  const here=!nested&&record&&owner(record,record.trace.steps[index]?.id)?.id===unit.id
+  const caption=nested?nested.path.at(-2).name:output?.value??(record?'Pending':app.name)
   return <button className={['building',active?'active':'',selected?'selected':'',here?'here':''].join(' ')}
-    data-unit={unit.id} data-app={app.id} aria-label={'Inspect '+unit.name+' in '+app.name}
+    data-unit={nested?undefined:unit.id} data-app={app.id} data-zoom={nested?.key}
+    aria-label={nested?'Zoom into '+nested.trail:'Inspect '+unit.name+' in '+app.name}
+    onClick={nested?()=>zoomInto(nested):undefined}
     title={unit.name+' · '+app.name+' · '+unit.id} aria-pressed={!!selected}
-    style={{left:unit.x,top:unit.y}}>
+    style={{left:unit.x,top:unit.y}} {...grip}>
     {s.view==='systems'?<span className="module">
-      <span className="module-icon"><Component/>{unit.model.world.nodes.length} operations</span>
+      <span className="module-icon"><Component/>{world.nodes.length} operations</span>
       <strong>{unit.name}</strong>
-      <span>{unit.model.world.outputs.map(id=>unit.model.world.nodes.find(n=>n.id===id)?.name).join(' · ')}</span>
+      <span>{world.outputs.map(id=>world.nodes.find(n=>n.id===id)?.name).join(' · ')}</span>
       <b>{caption}</b>
     </span>:<>
       <span className="pad"/>
       <Site plan={s.plan} skin={unit.model.skin}/>
-      <span className="plaque"><strong>{unit.name}</strong><span>{caption}</span></span>
+      <span className="plaque"><strong>{unit.name}</strong>{!nested&&<span>{caption}</span>}</span>
     </>}
   </button>
 }
 
-export function Board({s,send,brush,place,cancel,tools}) {
-  const container=useRef(null), drag=useRef(null)
+function Region({region,selected,context}) {
+  const {unit,path,scale}=region
+  const {app,s,active,zoomInto,detailK,output,index,tuning,targets}=context
+  const target=targets?.get(targetKey(app,region.key))
+  const factor=target?.factor??1,effective=target?target.base*factor:scale
+  const mix=detailMix(detailK*effective,tuning,path.length),inside=interiorAt(detailK*effective,tuning,path.length)
+  const slot=target?.slot
+  const display=(target?.drawBase??scale)*factor
+  const offset=slot?'translate('+(slot.x-unit.x)+'px,'+(slot.y-unit.y)+'px) ':''
+  const layer={'--px':1/(context.screenScale*display)+'px',...(slot||factor!==1)&&{
+    transform:offset+'scale('+factor*(slot?.k??1)+')',transformOrigin:unit.x+'px '+unit.y+'px'}}
+  const id={'data-zoom-id':target?.id,'data-local':factor!==1||undefined}
+  const hint='Drag to move in this pane · Drop on another to swap · Shift + arrows to nudge · Add Option or Alt to swap'
+  const grip=slot?{'data-move':target.id,title:unit.name+' · '+hint,'aria-description':hint}:undefined
+  // The two drawings share a coordinate frame. Only one can accept input.
+  return <>
+    {!inside&&<div className="layer" {...id} style={{...layer,opacity:1-mix}}>
+      <Building nested={path.length>1?region:null} record={output} {...{unit,app,s,active,zoomInto,selected,index,grip}}/>
+    </div>}
+    {mix>0&&<div className="layer" {...id} inert={inside?undefined:''} aria-hidden={!inside||undefined} data-compact={context.screenScale*display<2}
+      style={{...layer,opacity:inside?1:mix}}>
+      <Contents {...{region,selected,context,target,grip}}/>
+    </div>}
+  </>
+}
+
+function Arrange({region,app,arrange,targets,inline=false}){
+  const id=targetKey(app,region.key),fitId=targets?.get(id)?.fitId
+  if(inline&&fitId&&fitId!==id)return null
+  const label=fitId?'Restore layout':'Arrange to fit'
+  const name=targets?.get(fitId)?.name??region.trail
+  return <button className="arrange" aria-label={inline?label+' in '+name:label}
+    title={label+' · '+name+' · This pane only'} onClick={()=>arrange(fitId??id)}>
+    {fitId?<RotateCcw/>:<LayoutGrid/>}<span>{label}</span>
+  </button>
+}
+
+function Contents({region,selected,context,target,grip}){
+  const {unit,key,local,children,trail,path}=region
+  const {app,record,cursor}=context
+  if(!children.length)return <Interior {...context} {...{region,selected,grip}}/>
+  const route=record?.graph.routes[record.trace.steps[cursor.index].id]
+  const composition=unit.model.composition
+  const units=target?.slots?composition.units.map((u,i)=>({id:u.id,...target.slots[i]})):composition.units
+  return <div className={'assembly'+(selected?' selected':'')} data-path={key}
+    data-arranged={!!target?.slots||undefined} role="group" aria-label={app.name+' · '+trail} style={{left:unit.x,top:unit.y}}>
+    <button data-app={app.id} data-unit={path[0].id} aria-pressed={selected} {...grip}
+      aria-label={'Inspect '+path[0].name+' in '+app.name}>
+      {trail} · {unit.model.composition.name} · R{unit.model.composition.revision}
+    </button>
+    <Arrange inline {...{region,app,arrange:context.arrange,targets:context.targets}}/>
+    <div className="components" style={{transform:'translate('+local.x+'px,'+local.y+'px) scale('+local.k+')'}}>
+      <Links apps={[{id:composition.id,units,wires:layout(app).wires.get(key)??[]}]}/>
+      {children.map(child=><Region key={child.key} region={child} context={context}
+        selected={selected&&route?.[path.length]===child.unit.id}/>)}
+    </div>
+  </div>
+}
+
+function ComponentList({region,zoomInto}){
+  if(!region.children.length)return null
+  return <ul>{region.children.map(child=><li key={child.key}>
+    <button aria-label={'Zoom into '+child.trail} onClick={()=>zoomInto(child)}>
+      <Focus/>{child.unit.name} · {child.unit.id}
+    </button>
+    <ComponentList region={child} zoomInto={zoomInto}/>
+  </li>)}</ul>
+}
+
+export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial,inspect,restore,visible:deskVisible=true}) {
+  const [mode,setMode]=useState(initial?.mode??'map')
+  const [hud,setHud]=useState(initial?.hud??[])
+  const [prefs]=useState(loadTuning)
+  const [motion,setMotion]=useState(initial?.motion??prefs.motion)
+  const [tuning,setTuning]=useState(initial?.tuning??(initial?defaults:prefs.tuning))
+  const [arranged,setArranged]=useState(initial?.arranged??[])
+  const [positions,setPositions]=useState(initial?.positions??{})
+  const [preview,previewPositions]=useState(null)
+  const [{spatial,magnifications},setWorld]=useState(()=>({
+    spatial:initial?.camera??{x:0,y:0,k:1},magnifications:initial?.magnifications??{}}))
+  const setSpatial=next=>setWorld(v=>({...v,spatial:typeof next==='function'?next(v.spatial):next}))
+  const setMagnifications=next=>setWorld(v=>({...v,magnifications:typeof next==='function'?next(v.magnifications):next}))
+  const [panel,setPanel]=useState(false)
+  const gear=useRef(null),touchHit=useRef(null)
+  const localOnly=tuning.scope==='pointer'
+  const closePanel=()=>{setPanel(false);gear.current?.focus({preventScroll:true})}
+  function update(next){
+    if(next.scope!==tuning.scope||(!localOnly&&next.freezeParent!==tuning.freezeParent))setMagnifications({})
+    setTuning(next)
+  }
+  const [scroll,setScroll]=useState(()=>initial?.scroll??scrollPreference())
+  const changeInput=value=>setScroll(peer?value:scrollPreference(value))
+  const [detailMode,setDetailMode]=useState(initial?.detailMode??'Automatic')
+  const [paging,setPage]=useState(null)
+  const [held,setHeld]=useState(initial?.held??16)
+  const [heldOpen,setHeldOpen]=useState(initial?.heldOpen??false)
+  const [heldScale,setHeldScale]=useState(initial?.heldScale??2.2)
+  const [dock,setDock]=useState(initial?.dock??{left:false,wide:false})
+  const [areas,setAreas]=useState(initial?.areas??{})
+  const [question,setQuestion]=useState(initial?.question??'')
+  const pending=useRef(null)
+  const touches=useRef(new Map())
+  const container=useRef(null), surface=useRef(null), drag=useRef(null)
   const [size,resize]=useState({w:860,h:580})
-  const [spatial,setSpatial]=useState({x:0,y:0,k:1})
-  const [detail,setDetail]=useState({x:0,y:0,k:1})
+  const [detail,setDetail]=useState(initial?.detail??{x:0,y:0,k:1})
   const deep=s.view==='systems'&&s.expanded
-  const [cam,setCam]=deep?[detail,setDetail]:[spatial,setSpatial]
+  const [viewCamera,moveCamera]=deep?[detail,setDetail]:[spatial,setSpatial]
+  const cam=physical(viewCamera,size)
+  const [duration,setDuration]=useState(0)
+  function remember(ms){
+    if(!pending.current||performance.now()-pending.current.time>500)pending.current={origin:here(),time:performance.now()}
+    setDuration(ms)
+  }
+  function setCam(next,ms=tuning.duration){
+    remember(ms)
+    moveCamera(c=>logical(typeof next==='function'?next(physical(c,size)):next,size))
+  }
   const [shadow,shift]=useState(null), [mouse,point]=useState(null)
   const {app,unit,cursor,record,historic}=read(s)
-  const apps=s.project.apps.map(a=>a.id===app.id?app:a)
-  const list=apps.flatMap(a=>a.units)
-  const nodes=deep?expand(app):[]
+  const source=scene(s)
+  const list=source.extent
+  const pageKey=JSON.stringify([source.revision,cam,size])
+  const offset=paging?.key===pageKey?paging.offset:0
+  const ordered=mode==='list'&&!deep
+  const automatic=cam.k<.20?4:cam.k<.45?8:16
+  const regional=Object.keys(areas).length>0
+  const limit=regional?16:detailMode==='Overview'?1:detailMode==='Hold'?held:detailMode==='Maximum'?16:automatic
+  const detailK=detailMode==='Maximum'?Infinity:detailMode==='Hold'?(heldOpen?heldScale:0):
+    detailMode==='Automatic'?viewCamera.k:0
+  const freeze=tuning.freezeParent&&!deep&&!brush&&detailMode==='Automatic'
+  const revealing=!brush&&!deep&&!ordered&&(freeze||localOnly||regional||detailMix(detailK,tuning)>0)
+  const inside=revealing&&interiorAt(detailK,tuning)
+  function chooseDetail(value){
+    if(value==='Hold'){setHeld(limit);setHeldOpen(inside);setHeldScale(Math.min(detailK||cam.k,maxZoom))}
+    setDetailMode(value)
+  }
+  // At close range a visible frame can straddle its centre's index cell.
+  const windowSize=revealing?{w:size.w+208*cam.k,h:size.h+114*cam.k}:size
+  const answer=reader.observe(source,cam,windowSize,ordered?{offset,revision:source.revision}:{limit})
+  const {view,window:area}=answer
+  const groups=new Map()
+  if(view.kind!=='summary')for(const row of view.items){
+    if(!groups.has(row.app))groups.set(row.app,[])
+    groups.get(row.app).push(source.unit(row.id))
+  }
+  const apps=Array.from(groups,([id,units])=>{
+    const a=source.app(id),ids=new Set(units.map(u=>u.id))
+    return {...a,units,wires:a.wires.filter(w=>ids.has(w.source)&&ids.has(w.target))}
+  })
+  const nodes=deep?layout(app).nodes:[]
+  const openChild=(owner,child,k)=>interiorAt(areaScale(areas,owner,child.path[0],detailK)*k,tuning,child.path.length)
+  const targets=localOnly||freeze||(!deep&&arranged.length)?
+    localTargets(apps,regionFor,deep?nodes:null,app,magnifications,arranged,openChild,preview??positions):null
+  const subject=targets&&Object.keys(magnifications).reverse().map(id=>targets.get(id)).find(Boolean)
+  const path=revealing&&!subject?enclosing(apps,cam,detailK,areas,tuning,targets):[]
+  if(revealing&&subject?.r)for(const t of [...subject.parents,subject]){
+    if(!interiorAt(detailK*t.base*t.factor,tuning,t.r.path.length))break
+    path.push(t.r)
+  }
+  const current=path.at(-1)
+  const assembly=current?.children.length?current:path.at(-2)
+  const ceiling=zoomLimit(deep?[]:apps,size,tuning,arranged.length?targets:null)
+  function arrange(id){
+    pending.current=null
+    visits.depart()
+    setDuration(0)
+    setArranged(keys=>keys.includes(id)?keys.filter(key=>key!==id):[...keys,id])
+    if(positions[id]){
+      const next={...positions}
+      delete next[id]
+      setPositions(next)
+    }
+  }
+  function privateMove(target,dx,dy,pointer,exchange=false){
+    const parent=target.parents.at(-1)
+    const {fitId,id}=parent
+    const plan=moveChild(parent,target.r.unit.id,dx,dy,pointer,exchange)
+    return plan?{...positions,[fitId]:{...positions[fitId],[id]:plan}}:null
+  }
+  function commitMove(next){
+    if(!next)return
+    pending.current=null
+    visits.depart()
+    setDuration(0)
+    setPositions(next)
+  }
+  function drill(id,factor,start,end,ms){
+    const target=targets.get(id)
+    if(!target)return true
+    const root=target.parents[0]??target
+    if(areas[root.id])return false
+    remember(ms)
+    setWorld(state=>drillZoom(state,target,factor,start,end,size,tuning))
+    return true
+  }
+  function localZoom(id,factor,ms){
+    const target=targets?.get(id)
+    if(!target)return
+    remember(ms)
+    setMagnifications(prev=>{
+      const next={...prev}
+      const current=prev[id]??1
+      const k=resizeTarget(target,current,current*factor,cam,size,tuning,viewCamera.k)
+      delete next[id]
+      if(Math.abs(k-1)>1e-6)next[id]=k
+      return next
+    })
+  }
+  function drillUp(){
+    if(!localOnly&&!freeze)return path.length>1?zoomInto(path.at(-2)):fitAll()
+    if(!subject||(!localOnly&&!subject.parents.length))return fitAll()
+    visits.depart()
+    const next={...magnifications}
+    delete next[subject.id]
+    // The parent can be off the centre line. Keep its occurrence as the
+    // current address even when only the camera supplied its scale.
+    const parent=subject.parents.at(-1)
+    if(freeze&&parent){
+      delete next[parent.id]
+      next[parent.id]=parent.factor
+    }
+    setMagnifications(next)
+  }
+  function zoomInto(region){
+    const scale=fitRegion(size,tuning,region.path.length)
+    const target=targets&&[...targets.values()].find(t=>t.r===region)
+    visits.depart()
+    pending.current=null
+    setDuration(tuning.duration)
+    if(target&&freeze){
+      setWorld(state=>drillZoom(state,target,Infinity,undefined,undefined,size,tuning))
+    }else if(target&&localOnly){
+      const next={...magnifications}
+      let base=cam.k
+      for(const t of [...target.parents,target]){
+        // Only List can address a hidden child. On the map its parents
+        // are already open and must keep their exact scale.
+        const k=t===target?scale:ordered?Math.max(base*t.factor,fitRegion(size,tuning,t.r.path.length)):base*t.factor
+        delete next[t.id]
+        next[t.id]=Math.min(maxZoom,k/base)
+        base*=next[t.id]*t.r.local.k
+      }
+      setMagnifications(next)
+    }else if(!localOnly)moveCamera(logical({x:(target??region).x,y:(target??region).y,k:scale/region.scale},size))
+    if(regional){
+      const next={...areas}
+      for(const a of apps)delete next[areaKey(a,region.path[0])]
+      setAreas(next)
+    }
+    setDetailMode('Automatic')
+    setMode('map')
+    container.current.focus({preventScroll:true})
+  }
   const visible=shadow?apps.map(a=>({...a,units:a.units.map(u=>u.id===shadow.id?{...u,x:shadow.x,y:shadow.y}:u)})):apps
   const center={x:size.w/2,y:size.h/2}
   const local=e=>{
     const r=container.current.getBoundingClientRect()
     return {x:e.clientX-r.left,y:e.clientY-r.top}
   }
-  const frame=()=>setCam(fit(deep?nodes:list,size))
+  const frame=()=>{pending.current=null;setMagnifications({});setDuration(tuning.duration);moveCamera(overview(deep?nodes:list,size,tuning))}
+  const fitAll=()=>{visits.depart();frame()}
+  const firstDetail=useRef(initial?.detail&&s.expanded)
   useLayoutEffect(()=>{
-    if(deep)setDetail(fit(nodes,size))
+    if(deep&&!firstDetail.current)setDetail(overview(nodes,size,tuning))
+    firstDetail.current=false
   },[deep,app.id,app.revision])
-  const focus=p=>p&&setCam(c=>({x:p.x,y:p.y-16,k:clamp(c.k,.68,1.4)}))
-  tools.current={frame,focus,center:()=>({x:cam.x,y:cam.y}),board:()=>container.current?.focus()}
+  const focus=p=>{pending.current=null;if(p)moveCamera(c=>({x:p.x,y:p.y-16,k:clamp(c.k,.68,1.4)}))}
+  const drawing=()=>({camera:spatial,relative:true,detail,mode,hud,motion,scroll,tuning,magnifications,arranged,positions,detailMode,held,heldOpen,heldScale,dock,areas,question})
+  function here(){
+    const active=document.activeElement?.closest('[data-operation]')
+    const operation=container.current?.contains(active)?active.dataset.operation:record?.trace.steps[cursor.index]?.id
+    const pose=drawing()
+    // List is a way to choose a destination on this map.
+    if(ordered)pose.mode='map'
+    return capture(s,pose,current,question,operation??'')
+  }
+  const visits=useVisits(initial?.visits,here,v=>{
+    const next=resolvePosition(s,v,reader)
+    const p=v.pose
+    pending.current=null
+    firstDetail.current=!!next.expanded
+    restore(next)
+    setDuration(0);setSpatial(p.camera);setDetail(p.detail);setMode(p.mode)
+    setMotion(p.motion);setScroll(p.scroll);setDetailMode(p.detailMode)
+    setTuning(p.tuning??defaults);setMagnifications(p.magnifications??{})
+    setArranged(p.arranged??[])
+    setPositions(p.positions??{})
+    setHeld(p.held);setHeldOpen(p.heldOpen);setHeldScale(p.heldScale)
+    setDock(p.dock);setHud(p.hud);setQuestion(p.question??'');setAreas(p.areas??{})
+    requestAnimationFrame(()=>{
+      const el=container.current
+      const op=el&&[...el.querySelectorAll('[data-operation]')].find(n=>n.dataset.operation===v.focus&&!n.closest('[inert]'))
+      ;(op||el)?.focus({preventScroll:true})
+    })
+  })
+  useLayoutEffect(()=>{
+    const g=pending.current
+    if(!g)return
+    if(g.origin.path.join('/')!==(current?.key??'')){
+      visits.depart(g.origin)
+      pending.current=null
+    }else if(performance.now()-g.time>500)pending.current=null
+  },[cam.x,cam.y,cam.k,magnifications])
+  const snapshot=()=>({...drawing(),visits:visits.saved})
+  tools.current={frame,focus,snapshot,depart:()=>{pending.current=null;visits.depart()},visit:visits.visit,
+    center:()=>({x:cam.x,y:cam.y}),board:reveal=>{
+    const el=container.current,pane=el?.closest('[data-pane]')
+    if(reveal)pane?.scrollIntoView({block:'nearest',inline:'nearest'})
+    const timeline=el?.hidden&&pane?.querySelector('.timeline')
+    const target=timeline?(timeline.querySelector('[aria-current=step]')??timeline):el
+    target?.focus({preventScroll:true})
+  }}
   useLayoutEffect(()=>{
     const board=container.current
     let mounted=false
     const measure=()=>{
-      const next={w:board.clientWidth,h:board.clientHeight}
-      if(!next.w||!next.h)return
+      const next={w:board.clientWidth,h:board.clientHeight-42}
+      if(!next.w||next.h<=0)return
       resize(next)
-      if(!mounted){setCam(fit(list,next));mounted=true}
+      if(mounted)return
+      mounted=true
+      if(!initial)moveCamera(overview(deep?nodes:list,next,tuning))
+      else if(!initial.relative){
+        setSpatial(logical(initial.camera,next))
+        if(initial.detail)setDetail(logical(initial.detail,next))
+      }
     }
     measure()
     const observer=new ResizeObserver(measure)
     observer.observe(board)
     return ()=>observer.disconnect()
   },[])
-  useEffect(()=>{
-    const el=container.current
-    function wheel(e){
-      e.preventDefault()
-      const p=local(e)
-      setCam(c=>zoomAt(c,p,Math.exp(-clamp(e.deltaY,-250,250)*.0035),size))
-    }
-    el.addEventListener('wheel',wheel,{passive:false})
-    return ()=>el.removeEventListener('wheel',wheel)
-  },[size,deep])
+  function cancelDrag(){
+    touches.current.clear()
+    drag.current=null
+    shift(null)
+    previewPositions(null)
+  }
+  function destination(id,point){
+    const target=targets?.get(id)
+    return freeze&&target?drillTarget(target,point,cam,viewCamera.k,tuning):id
+  }
+  function hit(point,element){
+    const el=surface.current
+    if(!targets||!el)return
+    const rect=el.getBoundingClientRect()
+    const target=element?.closest?.('[data-zoom-id]')??el.ownerDocument.elementFromPoint(
+      rect.left+rect.width/2+point.x,rect.top+rect.height/2+point.y)?.closest('[data-zoom-id]')
+    if(target&&el.contains(target))return destination(target.dataset.zoomId,point)
+  }
+  const input=cameraInput({size,setCamera:setCam,cancel:cancelDrag,limit:ceiling,tuning,target:hit,localZoom,
+    drill:freeze?drill:null,
+    preference:scroll,busy:()=>!!drag.current||touches.current.size>0})
+  useMapInput(surface,input,deskVisible&&!ordered&&s.view!=='timeline')
+  const step=1+tuning.step/100
+  const zoom=(factor,element)=>input.zoom(factor,undefined,undefined,tuning.duration,
+    destination(element?.closest('[data-zoom-id]')?.dataset.zoomId??subject?.id??targets?.keys().next().value))
   function down(e){
-    if (!e.isPrimary||e.button!==0||e.target.closest('.map-controls,.placement,.op-node'))return
-    const target=e.target.closest('[data-unit]')?.dataset
+    if(e.target.closest('.map-controls,.placement,.area-list,.instruments,.cluster,.arrange'))return
+    if(e.pointerType==='touch'){
+      touches.current.set(e.pointerId,local(e))
+      container.current.setPointerCapture(e.pointerId)
+      if(touches.current.size===2)touchHit.current=hit(fingers(touches.current,size))
+      if(touches.current.size>1){drag.current=null;shift(null);previewPositions(null);return}
+    }
+    if (!e.isPrimary||![0,1].includes(e.button))return
+    const target=e.button===0&&e.target.closest('[data-unit]')?.dataset
     const at=local(e)
-    drag.current={target,at,cam,moved:false}
+    const handle=e.target.closest('[data-move]')
+    const child=e.button===0&&handle&&targets?.get(handle.dataset.move)
+    drag.current={target,at,cam,child,pointer:e.pointerId,moved:false,op:e.button===0&&e.target.closest('.op-node,[data-zoom]')}
     container.current.setPointerCapture(e.pointerId)
-    container.current.focus({preventScroll:true})
+    const focusTarget=child?handle:container.current
+    focusTarget.focus({preventScroll:true})
   }
   function move(e) {
     const p=local(e)
+    if(touches.current.has(e.pointerId)){
+      const before=fingers(touches.current,size)
+      touches.current.set(e.pointerId,p)
+      if(before.d){
+        const after=fingers(touches.current,size)
+        if(after.d)input.pinch(before,after,after.d/before.d,touchHit.current)
+        return
+      }
+    }
     if(brush)point(unproject(p,cam,size))
     const d=drag.current
     if (!d||!e.isPrimary)return
     const dx=(p.x-d.at.x)/d.cam.k,dy=(p.y-d.at.y)/d.cam.k
     if(!d.moved&&Math.hypot(dx,dy)*d.cam.k<4)return
     d.moved=true
-    if(!brush&&d.target?.app===app.id&&!historic){
+    if(d.child){
+      const parent=d.child.parents.at(-1),scale=parent.drawBase*parent.factor
+      const world=unproject(p,d.cam,size)
+      d.next=privateMove(d.child,dx/scale,dy/scale,{x:(world.x-parent.x)/scale,y:(world.y-parent.y)/scale})
+      setDuration(0)
+      previewPositions(d.next)
+      return
+    }
+    if(!peer&&!localOnly&&!inside&&!brush&&d.target?.app===app.id&&!historic&&!d.op&&
+      !interiorAt(areaScale(areas,app,source.unit(d.target.unit),detailK),tuning)){
       const from=app.units.find(u=>u.id===d.target.unit)
       shift({id:from.id,x:Math.round(from.x+dx),y:Math.round(from.y+dy)})
-    }else setCam({...d.cam,x:d.cam.x-dx,y:d.cam.y-dy})
+    }else setCam({...d.cam,x:d.cam.x-dx,y:d.cam.y-dy},0)
   }
   function up(e) {
+    touches.current.delete(e.pointerId)
     if(!e.isPrimary||!drag.current)return
-    const {target,moved}=drag.current
+    const {target,moved,op,child,next}=drag.current
     drag.current=null
-    if(moved&&shadow)send({type:'move',...shadow})
+    if(moved&&child){
+      previewPositions(null)
+      commitMove(next)
+    }else if(moved&&shadow)send({type:'move',...shadow})
     if(!moved&&brush)place(unproject(local(e),cam,size))
+    else if(!moved&&op?.isConnected)op.click()
     else if(!moved&&target)send({type:'activate',id:target.app,unit:target.unit})
     shift(null)
   }
   function keyboard(e) {
-    if(e.target.closest('.map-controls,.placement,.op-node'))return
+    if(drag.current?.child){
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancelDrag()}
+      return
+    }
+    if(e.key==='Escape'&&panel){e.preventDefault();e.stopPropagation();closePanel();return}
+    if(e.target.closest('.map-controls,.placement,.cluster,.area-list,.instruments,.arrange'))return
     const target=e.target.closest('[data-unit]')?.dataset
     const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
     if (delta) {
       const [x,y]=delta
-      if(e.shiftKey&&unit&&!historic&&!deep)send({type:'move',id:unit.id,x:unit.x+x*25,y:unit.y+y*25})
+      const child=targets?.get(e.target.closest('.layer[data-zoom-id]')?.dataset.zoomId)
+      if(e.shiftKey&&child?.slot)commitMove(privateMove(child,x*policy.rules.nudge,y*policy.rules.nudge,null,e.altKey))
+      else if(!peer&&e.shiftKey&&unit&&!historic&&!deep&&!e.target.closest('.components'))send({type:'move',id:unit.id,x:unit.x+x*25,y:unit.y+y*25})
       else setCam(c=>({...c,x:c.x+x*75/c.k,y:c.y+y*75/c.k}))
     } else if(e.key==='Enter'||e.key===' ') {
       if(brush)place({x:cam.x,y:cam.y})
       else if(target)send({type:'activate',id:target.app,unit:target.unit})
       else return
-    } else if(['+','=','-'].includes(e.key))setCam(c=>zoomAt(c,center,e.key==='-'?.8:1.25,size))
+    } else if(['+','=','-'].includes(e.key)){
+      container.current.focus({preventScroll:true})
+      zoom(e.key==='-'?1/step:step,e.target)
+    }
     else if(e.key==='Escape')cancel()
-    else if(e.key==='Home')frame()
+    else if(e.key==='0'&&current)zoomInto(current)
+    else if(e.key==='Home'||e.key==='0')fitAll()
+    else if(e.key==='Backspace'&&visits.back)visits.back()
     else return
     e.preventDefault()
   }
   const pitch=72*cam.k*2**Math.max(0,Math.floor(Math.log2(.7/cam.k)))
   const ghost=mouse??{x:cam.x,y:cam.y}
+  const movePage=n=>setPage({key:pageKey,offset:n})
+  const scope='Permitted centres · cells '+area.x+', '+area.y+' · '+area.w+' × '+area.h
   return <div className={'board '+(brush?'placing ':'')+(s.playing?'playing ':'')+(cam.k<.48?'far':'')}
-    role="region" aria-label="Canvas" tabIndex="0" ref={container} hidden={s.view==='timeline'}
+    role="region" aria-label={peer?'Comparison canvas'+(peer==='B'?'':' '+peer):'Canvas'} data-motion={motion}
+    data-area={JSON.stringify(area)} data-rows={answer.work.rows} data-cells={answer.work.cells}
+    data-bytes={answer.bytes} data-revision={source.revision} tabIndex="0" ref={container} hidden={s.view==='timeline'}
     onPointerDown={down} onPointerUp={up} onPointerMove={move} onKeyDown={keyboard}
-    onPointerLeave={()=>point(null)} onPointerCancel={()=>{drag.current=null;shift(null)}}
+    onPointerLeave={()=>point(null)} onPointerCancel={cancelDrag}
+    onLostPointerCapture={e=>{if(drag.current?.pointer===e.pointerId)cancelDrag()}}
     style={{backgroundSize:`${pitch*2}px ${pitch}px`,backgroundPosition:`${center.x-cam.x*cam.k}px ${center.y-cam.y*cam.k}px`}}>
+    {ordered?<div className="area-list">
+      <strong>{scope}</strong>
+      <p>{view.count} in this area · {app.name} · R{app.revision}</p>
+      <ol start={offset+1}>{view.items.map(p=><li key={p.id}>
+        <button onClick={()=>send({type:'activate',id:p.app,unit:p.id})}
+          aria-pressed={unit?.id===p.id}>{p.name} · {p.group} · {p.id}</button>
+        <ComponentList region={regionFor(source.unit(p.id))} zoomInto={zoomInto}/>
+      </li>)}</ol>
+      <button disabled={!offset} onClick={()=>movePage(Math.max(0,offset-16))}>Previous area page</button>
+      <button disabled={view.next==null} onClick={()=>movePage(view.next)}>Next area page</button>
+    </div>:<div className="map-surface" ref={surface}
+      style={{'--camera-duration':duration+'ms','--card-width':4*cardWidth(size)+'px'}}>
     <div className="plane" style={{transform:`translate(${center.x-cam.x*cam.k}px,${center.y-cam.y*cam.k}px) scale(${cam.k})`}}>
-      {deep?<Operations {...{nodes,record,cursor,send,app}}/>:<>
+      {deep?<Operations {...{nodes,record,cursor,send,app,targets}}/>:<>
       <Links apps={visible}/>
+      {view.kind==='summary'&&view.items.map(bucket=><button className="cluster" key={bucket.x+','+bucket.y}
+        style={{left:(bucket.x+(bucket.w-1)/2)*256,top:(bucket.y+(bucket.h-1)/2)*192,
+          transform:'translate(-50%,-50%) scale('+1/cam.k+')'}}
+        onClick={()=>{
+          setCam({x:(bucket.x+(bucket.w-1)/2)*256,y:(bucket.y+(bucket.h-1)/2)*192,k:Math.max(.8,cam.k)})
+          setMode('list')
+        }}>{bucket.count} centres · {bucket.x},{bucket.y} · {bucket.w} × {bucket.h}</button>)}
       {visible.flatMap(a=>a.units.map(u=>({a,u}))).sort((a,b)=>a.u.y-b.u.y).map(({a,u})=>{
         const active=a.id===s.active, c=s.cursors[a.id]
-        return <Building key={u.id} unit={u} app={a} active={active} selected={active&&unit?.id===u.id}
+        const selected=active&&unit?.id===u.id
+        if(revealing)return <Region key={u.id} region={regionFor(u)} selected={selected}
+          context={{app:source.app(a.id),record:active?record:null,cursor:c,send,s,active,zoomInto,tuning,targets,arrange,screenScale:cam.k,detailK:areaScale(areas,a,u,detailK),
+            output:active?record:s.project.runs[c?.run],index:active?cursor?.index:c?.index}}/>
+        return <Building key={u.id} unit={u} app={a} active={active} selected={selected}
           s={s} record={active?record:s.project.runs[c?.run]} index={active?cursor?.index:c?.index}/>
       })}
       </>}
       {brush&&<div className="building ghost" style={{left:ghost.x,top:ghost.y}}>
         <Site skin={brush.skin} plan={s.plan}/></div>}
-    </div>
-    {!list.length&&!brush&&<div className="empty"><Box/><h2>Place your first model</h2>
+    </div></div>}
+    {!list.length&&!ordered&&!brush&&<div className="empty"><Box/><h2>Place your first model</h2>
       <p>Pick a model below, then choose a spot on the canvas.</p></div>}
+    {visits.issue&&<div className="scope-note" role="status">{visits.issue}</div>}
+    {!deep&&<Instruments {...{hud,setHud,dock,setDock,motion,setMotion,detailMode,setDetailMode:chooseDetail,
+      answer,cam:viewCamera,scope,s,peer,frame:fitAll,visits,areas,setAreas,current,question,setQuestion,apps,
+      inspect:inspect&&((label)=>inspect({...here(),question:label})),
+      locate:p=>{visits.depart();focus(p);setMode('map');container.current.focus({preventScroll:true})}}}/>}
+    {panel&&<Tuning {...{tuning,update,close:closePanel,zoom:Math.round(viewCamera.k*1000*(subject?subject.base*subject.factor:1))/10,subject,
+      clear:()=>setMagnifications({}),scroll,changeInput:setScroll,motion,setMotion,detailMode,chooseDetail,deep,
+      reset:()=>{update(defaults);setMotion('Automatic');chooseDetail('Automatic');setScroll('auto')}}}/>}
     <div className="map-controls">
-      {s.view==='world'&&<button onClick={()=>send({type:'plan'})}>{s.plan?<Box/>:<Grid2X2/>}{s.plan?'Isometric':'Top down'}</button>}
-      {s.view==='systems'&&<button onClick={()=>send({type:'expand'})} disabled={!app.units.length}>
-        <Component/>{deep?'Collapse':'Expand operations'}</button>}
-      <button title="Zoom out" aria-label="Zoom out" onClick={()=>setCam(c=>zoomAt(c,center,.8,size))}><Minus/></button>
-      <button aria-label="Actual size" onClick={()=>setCam({...cam,k:1})}>{Math.round(cam.k*100)}%</button>
-      <button title="Zoom in" aria-label="Zoom in" onClick={()=>setCam(c=>zoomAt(c,center,1.25,size))}><Plus/></button>
-      <button title="Fit all · Home" aria-label="Fit all" onClick={frame}><Scan/></button>
-      <button title="Find selection" aria-label="Find selection" disabled={!unit} onClick={()=>focus(deep?
-        nodes.find(n=>n.id===record?.trace.steps[cursor?.index]?.id)??nodes.find(n=>n.unit.id===unit.id):unit)}><Focus/></button>
+      <button ref={gear} aria-label="Advanced systems" title="Advanced systems · Tune zoom and drill-through"
+        aria-expanded={panel} onClick={()=>setPanel(!panel)}><Settings/></button>
+      {!deep&&<button aria-pressed={ordered} onClick={()=>setMode(ordered?'map':'list')}>{ordered?'Map':'List'}</button>}
+      {!deep&&<button aria-pressed={!!hud.length} onClick={()=>setHud(hud.length?[]:['Location'])}>HUD</button>}
+      <button title="Zoom out" aria-label="Zoom out" onClick={()=>zoom(1/step)}><Minus/></button>
+      <button aria-label="Actual size" title="Relative zoom · Reset to 100%" onClick={()=>{setMagnifications({});moveCamera({...viewCamera,k:1})}}>{Math.round(viewCamera.k*100+1e-10)}%</button>
+      <button title="Zoom in" aria-label="Zoom in" onClick={()=>zoom(step)}><Plus/></button>
+      <button title="Fit all · Home" aria-label="Fit all" onClick={fitAll}><Scan/></button>
+      {!ordered&&<select aria-label="Scroll input" title="Mouse wheel zooms · Trackpad scroll pans · Pinch zooms"
+        value={scroll} onChange={e=>changeInput(e.target.value)}>
+        <option value="auto">Auto</option><option value="mouse">Mouse</option><option value="trackpad">Trackpad</option>
+      </select>}
+      <button title="Back · Backspace" aria-label="Back" disabled={!visits.back} onClick={visits.back??undefined}><ArrowLeft/><span>Back</span></button>
+      {current&&<>
+        <button aria-label="Drill up" title={'Drill up · '+(path.at(-2)?.trail??'Overview')}
+          onClick={drillUp}><ArrowUp/><span>Drill up</span></button>
+        <button aria-label="Fit region" title={'Fit region · 0 · '+current.trail}
+          onClick={()=>zoomInto(current)}><Frame/><span>Fit region</span></button>
+        {assembly&&<Arrange region={assembly} app={source.owner(assembly.path[0].id)} {...{arrange,targets}}/>}
+      </>}
+      <button title="Find selection" aria-label="Find selection" disabled={!unit} onClick={()=>{visits.depart();focus(deep?
+        nodes.find(n=>n.id===record?.trace.steps[cursor?.index]?.id)??nodes.find(n=>n.unit.id===unit.id):unit)}}><Focus/></button>
+      {s.view==='world'&&<button aria-label={s.plan?'Isometric':'Top down'} onClick={()=>send({type:'plan'})}>
+        {s.plan?<Box/>:<Grid2X2/>}<span>{s.plan?'Isometric':'Top down'}</span></button>}
+      {s.view==='systems'&&<button aria-label={deep?'Collapse':'Expand operations'} onClick={()=>send({type:'expand'})} disabled={!app.units.length}>
+        <Component/><span>{deep?'Collapse':'Expand operations'}</span></button>}
+      {!ordered&&<small>{localOnly?'Under pointer · Pinch a model to zoom':scroll==='trackpad'?'Two fingers to pan · pinch to zoom':
+        scroll==='mouse'?'Wheel to zoom · middle drag to pan':'Scroll to pan · wheel or pinch to zoom'}</small>}
     </div>
     {brush&&<div className="placement"><span>Place {brush.name}</span>
       <button onClick={()=>place({x:cam.x,y:cam.y})}>At centre</button>
@@ -188,22 +611,24 @@ export function Timeline({s,send}) {
   useLayoutEffect(()=>{
     scroller.current?.querySelector('[aria-current=step]')?.scrollIntoView({block:'nearest',inline:'nearest'})
   },[cursor])
-  if(!record)return <div className="timeline"><div className="empty">
-    <Waypoints/><h2>No run for this revision</h2><p>Run the application to see the order of its calculations.</p></div></div>
+  if(!record)return <section className="timeline" aria-label="Execution timeline" tabIndex={-1}><div className="empty">
+    <Waypoints/><h2>No run for this revision</h2><p>Run the application to see the order of its calculations.</p></div></section>
   const steps=record.trace.steps
-  return <section className="timeline" aria-label="Execution timeline">
+  const start=Math.max(0,Math.min(cursor.index-8,steps.length-16))
+  const page=steps.slice(start,start+16)
+  return <section className="timeline" aria-label="Execution timeline" tabIndex={-1}>
     <div className="timeline-head"><div><small>Execution order</small><h2>{app.name}</h2></div>
       <span>Each column is one step <ArrowRight/></span></div>
     <div className="time-scroll" ref={scroller}>
-      <div className="time-grid" style={{gridTemplateColumns:`154px repeat(${steps.length}, 128px)`}}>
+      <div className="time-grid" style={{gridTemplateColumns:`154px repeat(${page.length}, 128px)`}}>
         <b className="corner">Model instance</b>
-        {steps.map((e,i)=><button key={e.id} className="tick" aria-label={'Go to step '+(i+1)}
-          onClick={()=>send({type:'seek',index:i})}>{String(i+1).padStart(2,'0')}</button>)}
-        {app.units.flatMap(u=>[<strong key={u.id} className="lane">{u.name}</strong>,...steps.map((e,i)=>
-          <div className={'cell '+(i===cursor.index?'current':'')} key={u.id+e.id}>
-            {owner(record,e.id)?.id===u.id&&<button aria-label={'Step '+(i+1)+' · '+e.name}
-              aria-current={i===cursor.index?'step':undefined} onClick={()=>send({type:'seek',index:i})}>
-              {e.name}<b>{i<=cursor.index?e.value:'Later'}</b>
+        {page.map((e,i)=><button key={e.id} className="tick" aria-label={'Go to step '+(start+i+1)}
+          onClick={()=>send({type:'seek',index:start+i})}>{String(start+i+1).padStart(2,'0')}</button>)}
+        {app.units.flatMap(u=>[<strong key={u.id} className="lane">{u.name}</strong>,...page.map((e,i)=>
+          <div className={'cell '+(start+i===cursor.index?'current':'')} key={u.id+e.id}>
+            {owner(record,e.id)?.id===u.id&&<button aria-label={'Step '+(start+i+1)+' · '+e.name}
+              aria-current={start+i===cursor.index?'step':undefined} onClick={()=>send({type:'seek',index:start+i})}>
+              {e.name}<b>{start+i<=cursor.index?e.value:'Later'}</b>
             </button>}
           </div>)])}
       </div>

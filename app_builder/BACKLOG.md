@@ -1,5 +1,9 @@
 # Multiverse backlog · What must survive the next build?
 
+**P0 · [B-011 · Multiverse must work with every example removed](.ai-workspace/tickets/backlog/B-011-optional-examples.md).** Repaired locally. Four regression checks now run with the normal suite. [Verification and related revision fixes](.ai-workspace/work/T-039-beta4/INTEGRATION.md#optional-applications-and-revision-identity) await assessment.
+
+**1 January · [Editable canvas and successor comparison](.ai-workspace/work/T-039-beta4/INTEGRATION.md).** Open Harbour Works from Projects to compare a pinned run with an edit. The cited G7 example now supports trying a rule on a copy. Governed successor intake remains held.
+
 **31 December · STDO 4.0.0-beta.4.** [Open the task board](.ai-workspace/work/T-039-beta4/index.html) · [Working return](.ai-workspace/work/T-039-beta4/DELIVERY.md) · [Try the two-observer preview](.ai-workspace/work/T-051-observe/README.md). The beta.4 checks cover a local citation, two private routes, synthetic exchange and recovery. In the [extended Harbour Works trial](.ai-workspace/work/B-009-comparison/README.md) the latest view failed at command 56. T-038 needs a limit on history as well as placement, summary and shared-read decisions. T-039 remains the single active ticket.
 
 [Browse all 103 actions](.ai-workspace/work/T-051/index.html) · [Full feature register](FEATURES.md) · [CSV](FEATURES.csv) · [Proposed service boundaries](.ai-workspace/work/T-051/SERVICES.md)

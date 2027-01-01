@@ -5,6 +5,8 @@
 
 ## Implementation baseline
 
+**Example independence · [B-011](../../../.ai-workspace/tickets/backlog/B-011-optional-examples.md).** An example is a project or model owned by its author. Multiverse supplies the editor, composition, execution and navigation. Start an empty world with an empty library. Only an explicit choice adds an example. An installed data set may select a supported operation from the trusted catalogue. It cannot supply executable code. With no examples, the general measure operations and the complete authoring path must still work. Test this on a fresh offline build with no example files.
+
 World Builder opens the model library. **Open world editor** leads to `#world`. A modeller can create a particular model, inspect its evidence, connect inputs, evaluate a selected result and compare revisions without making an application. Defining categories and inducing shared structure from examples remain proposed.
 
 App Builder is the specific composition workflow. A saved world supplies a selection of outputs for a local draft at `#apps`. The G7 walkthrough separately exercises how a person chooses pins, tests a process and reviews a possible delivery. The external STDO Builder application receives no request in ordinary operation. Only the [dedicated test path](#local-g7-ticket-handoff) can submit a ticket.

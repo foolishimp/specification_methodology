@@ -3,16 +3,12 @@ import {build} from 'esbuild'
 import {lstatSync,mkdirSync,readFileSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import catalogue from '../projects/starters/files.mjs'
+import {examplesPlugin} from '../projects/starters/bundle.mjs'
 import {checkKit,hash,json,projectTemplate,readJson,template,writeNew} from './files.mjs'
 
 const main=fileURLToPath(new URL('../../',import.meta.url))
 const briefs=join(main,'../../examples/briefs')
-const registry={name:'catalogue',setup(bundler){
-  bundler.onLoad({filter:/[\\/]projects[\\/]starters[\\/]files\.mjs$/},
-    ()=>({loader:'json',contents:JSON.stringify(catalogue)}))
-}}
-
+const registry=examplesPlugin()
 // Keep the separately invoked adapter as its own entry. The tool server imports
 // its read-only verifier. Its CLI must never run during a tool connection.
 const adapter={name:'intake-verifier',setup(bundler){

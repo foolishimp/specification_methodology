@@ -1,14 +1,19 @@
+import {directory} from '../../code/observation/editor.mjs'
 import {useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowRight,Box,ChartGantt,ChevronLeft,ChevronRight,Download,FileUp,Layers,Map,Network,
   PanelRight,Pause,Play,Plus,Redo2,Save,SkipForward,Undo2,X} from 'lucide-react'
 import {ThemeToggle} from '../../code/theme.tsx'
-import {blank,harbour,fresh,read,step,uid} from './workspace.mjs'
-import {decode,encode} from './candidate/machine.ts'
-import {Board,Timeline} from './board.jsx'
+import {examples} from '../../code/world.ts'
+import {tradeAvailable} from '../../code/projects/starters/files.mjs'
+import {blank,fresh,read,step,uid} from './workspace.mjs'
+import {blueprint,decode,encode} from './candidate/machine.ts'
+import {Desk,Saved,readers} from './desk.jsx'
+import {places} from './places.mjs'
 import {Site} from './art.jsx'
 import {Inspector} from './inspector.jsx'
 
+const projects=__CANVAS_PROJECTS__
 const prefix='multiverse.local.canvas.1.'
 const views=[['world','World',Map],['systems','Systems',Network],['timeline','Timeline',ChartGantt]]
 function saved() {
@@ -18,7 +23,7 @@ function saved() {
     })
   } catch{return []}
 }
-function Projects({open,resume,load,back}) {
+function Projects({open,resume,load,back,recall}) {
   const files=useRef(null)
   return <main className="projects">
     <div className="chooser">
@@ -29,15 +34,19 @@ function Projects({open,resume,load,back}) {
       <div className="starter-grid">
         <button aria-label="New world" onClick={()=>open(blank())}>
           <span className="sample blank"><Plus/></span><strong>New world</strong><span>Start with an empty canvas</span></button>
-        <button aria-label="Harbour Works" onClick={()=>open(harbour())}>
-          <span className="sample"><Site skin="energy"/><Site skin="oil"/></span><strong>Harbour Works</strong>
-          <span>Explore two apps and four models</span></button>
+        {projects.filter(p=>p.skins).map(p=>
+          <button key={p.hash} aria-label={p.name} onClick={()=>open(decode(p.file))}>
+            <span className="sample">{p.skins.map(s=><Site key={s} skin={s}/>)}</span><strong>{p.name}</strong>
+            <span>{p.description}</span></button>)}
       </div>
+      {projects.filter(p=>!p.skins).map(p=><button key={p.hash} className="return" onClick={()=>open(decode(p.file))}>
+        {p.name} · {p.description}<ArrowRight/></button>)}
       {saved().map(({key,name})=><button key={key} className="return" onClick={()=>resume(key)}>Resume {name}<ArrowRight/></button>)}
+      <Saved restore={recall}/>
       <input ref={files} hidden type="file" accept=".json,application/json" onChange={e=>{load(e.target.files[0]);e.target.value=''}}/>
       <div className="open-files">
         <button onClick={()=>files.current.click()}><FileUp/>Open canvas file</button>
-        <a href={location.protocol==='file:'?'../project-play/index.html':'/play'}>G7 trade and build chain<ArrowRight/></a>
+        {tradeAvailable&&<a href={location.protocol==='file:'?'../project-play/index.html':'/play'}>G7 trade and build chain<ArrowRight/></a>}
       </div>
     </div>
   </main>
@@ -104,20 +113,44 @@ function Playback({s,send}) {
   </div>
 }
 function App() {
-  const [s,update]=useState(()=>location.hash==='#harbour'?fresh(harbour()):null)
+  const [s,update]=useState(()=>{
+    const project=projects.find(p=>p.hash===location.hash)
+    return project?fresh(decode(project.file)):null
+  })
+  const available=examples.filter(e=>!s?.project.library.some(m=>m.id===e.id))
   const [home,showHome]=useState(!s),[key,setKey]=useState(()=>prefix+uid())
   const [brush,pick]=useState(null),[dialog,ask]=useState(null)
   const [panel,toggle]=useState(()=>window.innerWidth>=900)
+  useEffect(()=>{
+    const narrow=window.matchMedia('(max-width:830px)')
+    const collapse=()=>{if(narrow.matches)toggle(false)}
+    narrow.addEventListener('change',collapse)
+    return ()=>narrow.removeEventListener('change',collapse)
+  },[])
   const [notice,tell]=useState(''),[loaded,mark]=useState(0)
   const tools=useRef(null)
+  const [initial,reset]=useState(null)
+  const [accessors]=useState(readers)
+  const ticket=useRef(0)
+  async function recall(id){
+    const order=++ticket.current
+    try{
+      const view=await places(localStorage).open(id,...accessors)
+      if(ticket.current!==order)return
+      reset(view);update(view.main.s);setKey(prefix+uid());mark(view.main.s.project.runs.length)
+      showHome(false);pick(null);tell('')
+    }catch{tell('Saved view unavailable. Check its source revision and access.')}
+  }
   const x=s&&read(s)
   function open(project,fileKey=prefix+uid(),stored=false) {
-    update(fresh(project));setKey(fileKey);mark(stored?project.runs.length:0)
+    ticket.current++;reset(null);update(fresh(project));setKey(fileKey);mark(stored?project.runs.length:0)
     showHome(false);pick(null);tell('')
   }
   function send(m) {
     try {
-      update(step(s,m))
+      const next=step(s,m)
+      if(['activate','seek','history'].includes(m.type))tools.current?.depart()
+      update(next)
       if(!['place','plan','move'].includes(m.type))pick(null)
       if(['saveModel','custom'].includes(m.type)){
         tell('Model added to the build tray')
@@ -160,20 +193,20 @@ function App() {
     pick(null)
   }
   function locate(app,id) {
-    const a=s.project.apps.find(a=>a.id===app)
+    const a=directory(s.project.apps).app(app)
     send({type:'activate',id:app,unit:id})
     const target=a?.units.find(u=>u.id===(id??s.selected[app]))
     if(target)tools.current?.focus(target)
   }
   return <>
-    {home&&<Projects open={open} resume={k=>restore(localStorage.getItem(k),k)}
+    {home&&<Projects recall={recall} open={open} resume={k=>restore(localStorage.getItem(k),k)}
       back={s?()=>showHome(false):null} load={async f=>{if(f)restore(await f.text())}}/>}
-    {s&&!home&&<div className={'studio '+(panel?'inspecting':'')}>
+    {s&&<div hidden={home} className={'studio '+(panel?'inspecting':'')}>
       <header>
         <button className="brand" aria-label="Projects" title="Projects" onClick={()=>{
           update({...s,playing:false});pick(null);showHome(true)
         }}><Layers/><b>Multiverse</b></button>
-        <button className="project-title" title="Rename project" onClick={()=>ask('project')}>{s.project.name}</button>
+        <h1><button className="project-title" title="Rename project" onClick={()=>ask('project')}>{s.project.name}</button></h1>
         <nav aria-label="Perspective">
           {views.map(([view,label,Icon])=><button key={view} aria-label={label} aria-pressed={s.view===view}
             onClick={()=>send({type:'view',view})}><Icon/>{label}</button>)}
@@ -194,8 +227,8 @@ function App() {
           </div>
           <button className="primary" disabled={x.historic||!x.app.units.length} onClick={()=>send({type:'run'})}><Play/>Run app</button>
         </div>
-        <Board {...{s,send,brush,place,tools}} cancel={()=>pick(null)}/>
-        {s.view==='timeline'&&<Timeline {...{s,send}}/>}
+        <Desk key={key} visible={!home} {...{s,send,brush,place,tools,tell,initial,accessors}} cancel={()=>pick(null)}
+          restore={next=>{update(next);pick(null)}}/>
         <Playback {...{s,send}}/>
         {s.view!=='timeline'&&<div className="dock">
           <div className="tool-head"><strong>Build</strong><small>Pick &amp; place</small></div>
@@ -207,7 +240,10 @@ function App() {
                 tools.current?.board()
               }}>
               <Site skin={m.skin}/><span>{m.name}</span>
-            </button>)}</div>
+            </button>)}
+            {!!available.length&&<button disabled={x.historic} onClick={()=>send({type:'addModels',
+              models:available.map(e=>blueprint(e.id))})}><Plus/><span>Add examples</span></button>}
+          </div>
           <button className="add-model" disabled={x.historic} onClick={()=>ask('custom')} aria-label="New model"><Plus/>New model</button>
         </div>}
       </main>

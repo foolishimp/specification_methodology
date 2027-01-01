@@ -1,8 +1,9 @@
-import {fresh,harbour,step} from '../workspace.mjs'
+import {fresh,step} from '../workspace.mjs'
+import {harbour} from '../examples.mjs'
 import {grid,digest} from './grid.mjs'
 
 const wind=(id,value)=>({type:'input',id,node:'power',key:'value',value})
-const commands=[
+const initial=[
   {type:'run'},wind('wind','15'),{type:'run'},
   {type:'duplicate',id:'east',name:'East terminal'},wind('east-u1','5'),{type:'run'}
 ]
@@ -36,17 +37,26 @@ function mailbox(deliver) {
   return {offer,close(){active=false},stats:()=>({pending:Number(!!inFlight),coalesced})}
 }
 
-export function owner(){
+export function owner(tail=[]){
+  const commands=[...initial,...structuredClone(tail)]
   const root={subject:'harbour',trial:'wind',branch:'main'}
   let state=fresh(harbour()),reads=0,evaluations=0,operations=0,last=null
   const commits=[],cuts=[],events=[],subscribers=new Set()
   function publish(){
     const through=commits.length
     const history={...root,protocol:{type:'observed/1'},clocks:{schedule:'command'},
-      roles:['record'],inputs:[],through,complete:through===commands.length,events:events.slice()}
-    const status={active:state.active,evaluations,operations,last}
+      roles:['record'],inputs:[],through,complete:through===commands.length}
+    const status={active:state.active,evaluations,operations,last,total:commands.length}
     const index=grid(buildings(state.project))
-    cuts.push({history,status,index})
+    // This local schedule has no inter-event dependencies. Native validation
+    // uses page-local order. Bind global order to the saved offset on return.
+    function page(before=through){
+      if(!Number.isSafeInteger(before)||before<0||before>through)throw Error('Uncommitted offset')
+      const start=Math.max(0,before-8)
+      const block=events.slice(start,before).map((e,i)=>({...e,order:i+1}))
+      return {events:block,start,end:before}
+    }
+    cuts.push({history,status,index,page})
   }
   publish()
   function commit(command) {

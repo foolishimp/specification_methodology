@@ -113,7 +113,7 @@ export function WorldHost({sourceId,onExit,onDirty,onRevision}:Props){
       reset(n=>n+1)
     })
   }
-  const sample=()=>show({kind:'sample'})
+  const sample=examples.length?()=>show({kind:'sample'}):undefined
   const open=()=>{setLibrary(load());checkAgain(false);announce('');show({kind:'open'})}
   function write(request:ReturnType<typeof revision>){
     const receipt=commit(request)
@@ -147,7 +147,7 @@ export function WorldHost({sourceId,onExit,onDirty,onRevision}:Props){
   const reason=dirty||!saved?'Save a revision first':!outputs.length?'Select a result and save the revision':'Use in App Builder'
   const actions=<div className="world-host-actions">
     <button id="world-new" aria-label="New world" title="New world" onClick={()=>replace(emptyWorld(uid()))}><FilePlus2/><span>New</span></button>
-    <button id="world-sample" title="Load editable sample" aria-label="Sample" onClick={sample}><FlaskConical/><span>Sample</span></button>
+    {sample&&<button id="world-sample" title="Load editable sample" aria-label="Sample" onClick={sample}><FlaskConical/><span>Sample</span></button>}
     <button id="world-open" title="Open local revision" aria-label="Open local revision" onClick={open}><FolderOpen/><span>Open</span></button>
     <button id="world-compare" title={choices.length?'Compare revisions':'Save a revision, then make changes'} aria-label="Compare revisions"
       disabled={!choices.length} onClick={()=>show({kind:'compare'})}><GitCompareArrows/><span>Compare</span></button>

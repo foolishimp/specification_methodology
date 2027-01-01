@@ -1,4 +1,5 @@
-import type {CSSProperties} from 'react'
+import {useRef,type CSSProperties} from 'react'
+import {magnifier,useMapInput} from '../map-input.mjs'
 import { ArrowDownToLine, BookOpen, FileText, Hand, Layers3, Link2, Maximize, Minus, Plus, TriangleAlert } from 'lucide-react'
 import {findItem, findModel, key, ref, type Item, type Link, type Model, type Pin, type Ref} from './model.ts'
 import {connections, problem} from './state.ts'
@@ -231,19 +232,25 @@ const delta:Record<string,[number,number]>={ArrowLeft:[-48,0],ArrowRight:[48,0],
 
 export function ProjectMap({s,send}:Panel){
   const graph=scene(s)
+  const surface=useRef<HTMLElement>(null)
+  const {x,y,zoom,selection,active}=s.project.view
+  const adjust=(patch:{x?:number,y?:number,zoom?:number})=>send({type:'navigate',msg:{type:'view',patch}})
+  const peers=needsGrid(graph)
+  // CSS puts a single scene at 49% height and an overview grid at 50%.
+  const offset=peers?0:s.size.height*.01
+  const pinch=magnifier({x:-x/zoom,y:(offset-y)/zoom,k:zoom},z=>Math.min(2,Math.max(.5,z)),
+    (p,z)=>adjust({zoom:z,x:-p.x*z,y:offset-p.y*z}))
+  useMapInput(surface,{pinch},!!graph.cards.length)
   if(!graph.cards.length)return <section className="pv-missing" aria-label="Project map"><p>This model has no items.</p>
     <button className="btn" onClick={()=>send({type:'navigate',msg:{type:'overview'}})}>Project overview</button></section>
-  const peers=needsGrid(graph)
   const sceneLayout=peers?modelGrid(graph.cards,s.size):layout(graph,s.size)
   const {w,h,points,width,height,lines}=sceneLayout
-  const {x,y,zoom,selection,active}=s.project.view
   const scale=Math.max(0.62,sceneLayout.scale)*zoom
-  const adjust=(patch:{x?:number,y?:number,zoom?:number})=>send({type:'navigate',msg:{type:'view',patch}})
   const change=(step:number)=>adjust({zoom:Math.min(2,Math.max(.5,Math.round((zoom+step)*100)/100))})
   const compact=s.size.width<570
   const plot=<div className={'pv-map-panel'+(compact?' pv-narrow':'')}
     style={{'--pv-height':(height+118)+'px'} as CSSProperties}>
-    <section className="pv-map" id="project-map" aria-label="Project map" aria-describedby="pv-instructions" tabIndex={0}
+    <section ref={surface} className="pv-map" id="project-map" aria-label="Project map" aria-describedby="pv-instructions" tabIndex={0}
       data-place="canvas" data-dragging={!!s.drag} style={{backgroundPosition:x+'px '+y+'px'}}
       onKeyDown={e=>{
         if(e.key in delta){

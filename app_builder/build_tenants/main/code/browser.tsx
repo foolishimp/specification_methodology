@@ -1,4 +1,5 @@
 import {workspaceStore} from './workspace-store.ts'
+import {tradeAvailable} from './projects/starters/files.mjs'
 import { useLayoutEffect } from 'react'
 import { pageTitle } from './brand.ts'
 import { createRoot } from 'react-dom/client'
@@ -162,7 +163,8 @@ function showRevision(id?:string){
 }
 function displayWorld(hash:string,fromApps=false){
   if(state.canvas?.playing)send({type:'canvasPause'})
-  const back=fromApps||hash.startsWith('#world/')?'#apps':state.canvas?'#canvas':''
+  const back=fromApps||hash.startsWith('#world/')?'#apps':state.canvas?'#canvas':
+    tradeAvailable?'':hash==='#projects'?'#world':'#projects'
   const focus=hash==='#projects'?'projects-open':document.activeElement?.closest('.world-app')?.id||
     (back==='#apps'?'world-apps-heading':state.canvas?'world-canvas':'world-manager')
   worldRoute={hash,back,focus,visit:++visits}
@@ -176,7 +178,7 @@ function leaveWorld(app?:string){
   replaceRoute(hash||'#')
   worldDirty=false
   worldRoute=undefined
-  if(hash==='#apps')displayWorld(hash)
+  if(hash==='#apps'||hash==='#world'||hash==='#projects')displayWorld(hash)
   else{
     if(!state.canvas&&!state.explore&&state.storage==='reading')send({type:'start'})
     else flushSync(()=>root.render(<Workspace s={state} send={send}/>))
@@ -186,6 +188,7 @@ function leaveWorld(app?:string){
 
 // Keep the active workspace intact. The draft library has no dependency on a demo scenario.
 function route(hash=location.hash){
+  if(!tradeAvailable&&!/^#(world(\/.*)?|apps|projects|review)$/.test(hash))hash='#projects'
   const leavingWorld=!!worldRoute
   const fromApps=worldRoute?.hash==='#apps'
   if(worldRoute){
@@ -218,7 +221,7 @@ function route(hash=location.hash){
 }
 if(!location.hash&&document.getElementById('mv-review')?.textContent)replaceRoute('#review')
 route(surface&&!location.hash?'#projects':location.hash)
-if(location.hash==='#stack')send({type:'stack'})
+if(tradeAvailable&&location.hash==='#stack')send({type:'stack'})
 window.addEventListener('hashchange',()=>route())
 if(surface==='app'){
   // A srcdoc fragment otherwise resolves against the host's base URL.

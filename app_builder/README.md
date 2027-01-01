@@ -19,6 +19,40 @@ npm ci && npm run build && npm start
 
 Open [Multiverse](http://127.0.0.1:4184/). **World Builder** opens the model library. Choose **Open world editor** to start on a blank [canvas](http://127.0.0.1:4184/#world). **Drafts** in the editor and **World drafts** in App Builder open your [saved drafts](http://127.0.0.1:4184/#apps). Stop the server with Ctrl+C.
 
+### Start with your own application
+
+Open the [canvas](http://127.0.0.1:4184/canvas.html) and choose **New world → New model**. Give it a purpose and unit, add it, then place it on the canvas. **Run app** evaluates it. **Save as model** lets another application use it. The tray starts empty. **Add examples** explicitly adds the available sample models to this project.
+
+The [example projects](examples/starters.json) and [sample worlds](examples/worlds.json) are optional build inputs. Without the examples directory, Multiverse opens Projects and the canvas still works. The [isolation test](build_tenants/main/tests/independent-canvas.mjs) builds a separate copy without those files or their optional calculators.
+
+### Follow a calculation on the canvas
+
+Open [Harbour Works](http://127.0.0.1:4184/canvas.html#harbour). Choose
+**Run app → Timeline → Step 3 · Electrical energy → World**. Zoom over the
+wind farm to see the inputs and their result. Pan across to **Oil P&L**,
+then zoom back out. The time control should still show step 3 and 30 kWh.
+Use **Systems → Expand operations** to follow the connection to **Power cost**.
+
+Open [Paired terminals](http://127.0.0.1:4184/canvas.html#nested) to try
+two placements of the same saved model. Choose **Run app**, zoom into
+**East terminal**, then zoom further into **Electrical energy**. Drag across
+to **Oil P&L** and reverse the trip. **List** also opens each component by
+name. Beside **Fit all**, choose **Mouse** for wheel zoom or **Trackpad**
+for two-finger pan and pinch zoom. **Auto** recognises common wheel steps.
+
+Choose **Split right** or **Split below**. Each new pane starts at the
+same reading. Zoom independently and drag the divider. Escape cancels a
+drag and double-click centres the divider. **Save place** keeps the view.
+Use **HUD → Location → Keep subject** to keep a visit. **Back** returns
+to the previous visit. **HUD → Observations** lets you pin a recorded
+answer with its question and compare it with a new run.
+See [what carries over from the PoC](build_tenants/main/design/editor/README.md#navigation-comparison).
+
+Open [Projects](http://127.0.0.1:4184/#projects) and start **Canvas
+controls** to trace [the rules behind these controls](build_tenants/main/design/editor/README.md#governing-the-canvas-controls).
+Follow **What must stay true? → Realised by** to inspect the four inputs
+to the application model. The example opens a private review copy.
+
 ### Explore a project
 
 Open **World Builder → Projects** or go straight to [Projects](http://127.0.0.1:4184/#projects). Start **STDO investigation** to see who can authorise a task, **The build chain** to trace the effect rule to Play and Save, or **Sidecar calculus** to compare Follow with Show me. New copies open revision 2 on [STDO 3.3.5](examples/build-chain/SOURCES.md). Previously saved copies keep their pinned evidence. The standalone Builder example uses W52B.
@@ -36,6 +70,14 @@ To show someone one item, select it, choose **Files → Share view**, name the v
 Choose **Export models** if the recipient needs the matching model data. In a fresh profile, use **Projects → Import JSON** for the models, then the project. Open it and choose **Files → Visit** beside a view. If you already have the same project open, use **Files → Import JSON** to preview incoming views. **Back** restores your place after a visit. You can also [bring your own model](build_tenants/main/code/README.md#import-a-model).
 
 In Projects you can inspect examples and imported models. Use the [world editor](#build-a-world) separately to author a model, simulate it or create an App Builder draft. Exploring the STDO examples starts no work.
+
+### Explore the living application
+
+Open **The living application** in [Projects](http://127.0.0.1:4184/#projects).
+Choose **Scenario → Try inputs** and raise **Work priority** from 1 to 3.
+Recalculate to see how the same creature responds to the same reading when a
+different need comes first. The [model and worked example](examples/living-application/README.md)
+also open in [Review](http://127.0.0.1:4184/#review) and the world editor.
 
 ### Explore how Multiverse recovers a project
 

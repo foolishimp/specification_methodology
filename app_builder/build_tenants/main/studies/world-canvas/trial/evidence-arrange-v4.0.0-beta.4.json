@@ -1,0 +1,414 @@
+{
+  "node": "v24.7.0",
+  "inputs": {
+    "boundary.test.mjs": "a81c0ac6c055a836d77f3d930494077b2089fb26a4760ac19bed58d67a608550",
+    "catalogue.mjs": "34b74bea6cc748841102de9ff0e388e594972ac873b5fbc84a9a8d626e7cfb86",
+    "check.mjs": "093ebfa8adc204603c965ca5ccb6c05614b50076c68f301e1f97176503c7f005",
+    "exercise.mjs": "ce0126602f6ea55e48eec48f3dd5c12cf32d70b7e31465e5c10ab12508109fdd",
+    "grid.mjs": "185997b5e13baa26e8b9be9bacbfeba0d552edd6be845cfbe40abfa3ab57a461",
+    "live.test.mjs": "1239e55936644fb38d2965e19876d4b968051d3b3db922c270f14bee17788bc8",
+    "mutate.mjs": "76ed7a86d4c511dc00b03733acc3a0fda302af831b4d9c9426bee3ce65b861ff",
+    "owner.mjs": "ef6dd3ba93eb8ed2ff369ec2e958c61e2e4ab5b3b7e65e901b093864865380e1",
+    "pane.css": "56b7cf054bb96642c2916c6e4cb24d9699737f19522737ca225fb961e4e52b04",
+    "pane.jsx": "32ee8c165730d58a2a662629a329f2a073dc02393e0cfbd2f4f121f6715ea585",
+    "preview.mjs": "0bac20ff4672aa63e2c5597616906230eac76385c663aaa049172d019a97fd30",
+    "probe-owner.mjs": "d071fed99f5a40278988c7d31aa87d239d6a9e85961bb705e74fed9d19b7ccc9",
+    "read.mjs": "e71623b88e501d466bffd9f7ffa06fdbf0de6549ef7285203670184166686eba",
+    "server.mjs": "a680c98e4314d1ad3d9f08b78b0c083449c1ee361f27eacf5f7053da0b5a0f0c",
+    "spatial.test.mjs": "d3278a9da18e55680026bf65009a8934f6502c2d834734be2aa43181bc98d22b",
+    "verdict.mjs": "d2d3f5b98917e89b9a32cb8caf4b905ef40028bb2c9035d976cb955d14b9cc0b",
+    "../board.jsx": "d912d50f0c80a6540174a2ab249bcd1f5695a5a0a962086b99628829fd2df48c",
+    "../app.jsx": "bf22b554745fc9a535764cafd93daa88b4a19a5804c06b8d52b2ec112ea01e9e",
+    "../desk.jsx": "b042a49baa296b5d5217349332910b7162098618b94beb8c567522f9904e402f",
+    "../places.mjs": "38acf0463bf3bb63eba94b97c96d19e50cd56dd5f780656dee742e68af219975",
+    "../instruments.jsx": "3d1b53bbbbf82dc4f1eb19cfc382a0610ab7c02dd9333b3e0b5e3aaf90d016c3",
+    "../inspector.jsx": "6741970e8a5d9c8c1674bcffe51ca90b7a5d55e99be35f31665b10e627d14511",
+    "../panes.jsx": "7f136e01c95865b20d5e38a4c7cfbc94799e81034662dce86fa61c6852ca112a",
+    "../layout.mjs": "66397354218d36c9e33c6c03dcf1a66544f0eee0c951fac7d22eb349302f8b48",
+    "../build.mjs": "dc1c4bb4c7b876d0eb8ea5d0f3070ccca8bd291441fcc64851f4bf5c3e767d24",
+    "../../../tests/observers.mjs": "48c0816abc3c58d756ccc35763bded5cb2621126315c16c133a51d88f2c5fea9",
+    "../Tuning.jsx": "5633efebca1e04e5e025652417fa417afbff8650daaa032c31afc1201951bc07",
+    "../tuning.mjs": "085bda0a3b35b331f15485e6f2edcc0d9ba0dbb87b2ea4823758abac9e69516e",
+    "../../../tests/canvas-tuning.test.ts": "24f4a37786790ae2b12ae7ad46cd83a7a63f4fb48d74440eb1b708a6b16fe3e1",
+    "../comparison-drill.json": "5945b5e0c8446ead2dc15ad734db2a2b378a83bdb1bdb9f4b70c91dcb3db90a2",
+    "../comparison-tuning.json": "b0fa76baa4849b11e85fb66169357b5696ec79a598b6db1dea983a5adf9d2c6b",
+    "../arrangement.mjs": "c9e343d26ee89f811f35995502a663469258a1498ea290d3a1c92f408ffb3082",
+    "../comparison-arrange.json": "ee211583ee8eb871951cecb880f908ebfc6898bdc5d0ace9dca7f591429d249b",
+    "../visits.mjs": "858b5c248fa839de5c7345afa52e30b8e0cbb5b60f4c0c20b7c72bf4a8e14bc7",
+    "../../../code/map-input.mjs": "bcbe6c129b8087e2fa3c5e2066f18aa8f2d8777d397fd8b97988f7cd3bbb265a",
+    "../../../code/map-input.d.mts": "d9f17fb33c2e4587aa018b7493aab48f60d4590bf315efb8702cdf51adae950d",
+    "../../../code/projects/Map.tsx": "48b2053ed1e5e34a2fb65a7430784fb8cca8df9bb0e92f9cf5c17b94f6f9f09c",
+    "../../../code/world-board.tsx": "3a930ca072c71b9eda38784cca90884323658f103bca619932bc979821e295fb",
+    "../../../code/canvas-view.tsx": "a9ddfd4ee7696942d0b29360c30a2e97e44aa7dbea59648aa864e1515ff17cb9",
+    "../../../../../examples/canvas-controls/models.json": "b6211257d474bc54488867e5e5f078abad5bfa8e2a58d8e2077524a522081b53",
+    "../../../../../examples/canvas-controls/project.json": "079ec25e6f3313ab48780b79b98d38b114348b9fa358fed1267fa56fea4f2e1c",
+    "../../../design/editor/Controls.lean": "50643cc2d49f1e85c867e23bedadbc15adb1dc46b33dda97126715d96a577be3",
+    "../../../design/editor/Selection.lean": "42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832",
+    "../../../design/editor/Window.lean": "8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6",
+    "../../../design/editor/controls.mjs": "f77fd496445311076c4cb0368b0deab90fabbeefc9fac843da3e335dcf56e16f",
+    "../../../design/editor/controls.json": "9da9c2c28990ac9196016bb0f8f645be068810377469f342053d2d1eb8e3bcd9",
+    "../navigation.mjs": "8a32ac544e6f04730203c5cf35c9bd8faf709d833c7f18b74d94334a0eeb6078",
+    "../operations.jsx": "fb7b2f14b616ccc9c273c0dfeff250fc0ef4e2a72fbf2f6eacc1840f0970be11",
+    "../../navigation-calculus-5/input.mjs": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
+    "../../navigation-calculus-5/geometry.mjs": "1ae3227cf062ab95064a92355bc41d34f0ed5673eced8fb821274fc68b8e7f4d",
+    "../style.css": "7eac546b0295b34681ffd6ebfc9ffc4c4046381f3ec6c6a9853980aff023932d",
+    "../art.jsx": "d25dbbd809d04d316a6cc005359ca103eaf845117a921b6442fd98ab0eb1b8ae",
+    "../viewport/builder.mjs": "ee65a2e8f997088b794923ab31def3cb72ec9e87a3c3614f0b1e7eade8074867",
+    "../comparison-editor.json": "43d11049334d4dfab57082d54accbf5bbc31299d6750c531b13d988a007635d8",
+    "../comparison-zoom.json": "9754d1abb412f5bdda16e2a21c164d41fdece33694c7946db43d2f67d7186640",
+    "../comparison-independent.json": "4596e23ff96d91ec96af682e3c16876c2f4f63605e997488a07ea8d3ae304753",
+    "../comparison-living.json": "ddd65d631822bc299c0d4fb29696872302d77c4da386e4777acd52ee353935cc",
+    "../../../tests/independent-canvas.mjs": "87290b4230e6fb4cf0a5a22b82ce984f55748ead5ec96985843f9ca477bbb329",
+    "../compare.mjs": "48e4cf1da3b1b99d069d2bb5f89c4c2035722981c1ab17d093697e35c6fd9f5a",
+    "../workspace.test.mjs": "8d0772062f3f1b3e790e21148b99c088db327b82fec7d2ca99f1dabb167f53c5",
+    "../../../tests/canvas-navigation.test.ts": "20648e533de4d80acd571e50ebfc24dec751209f8a57ad8c997e91274a113fe1",
+    "../../one-world/stage.mjs": "d4ca6a1a7fa04828ce899d4dd02e4eadf43590cc12ec16cba10f7ae1b06a984c",
+    "../../one-world/inputs.json": "317ab79c8057d50843d85362c82cc43fc389ac8d8efc9103fa7295c057c22010",
+    "../../../package-lock.json": "ccfc2e0d0fcd2bae1ff708a78400206b2a7e71f71073c4b25ebaa95fd586cf92",
+    "../candidate/machine.ts": "d51cabcbb25f70490d99def07f11555f14c1af775165893a3360531e3c44c261",
+    "../candidate/camera.ts": "036dea1a153a5e207dfac177298a87dc6bc246761deff6d72ebb1f2ca4ef43db",
+    "../candidate/expand.ts": "a105be03b34de0c30934af32a6f9a31b6a652ceefdbbbae36d20ee12df742e9f",
+    "../workspace.mjs": "f3b26b9610b4e63cdb9b0fec830d28612cca68ce657ef6b11bf3c66eca83450a",
+    "../../../code/observation/editor.mjs": "b8ff8e8c8de2493f245b1ba2746513b24a0501c0dfd50aecdff35baaa0dc94b6",
+    "../../../code/observation/window.mjs": "f92e0bf315a94b47704b216fb6d6ae7f242fa7c2ac8b7bfce6e961528bbc4e71",
+    "../../../code/world-core.ts": "778df2aa1e08e862e0a75dda5e226fde30d492e945e1bfaa5d78141036d45a05",
+    "../../../code/world.ts": "292a4d373c0050efe6b6f3e70aa85c9681c446ea994fb45f7cbde167cd4d1d21",
+    "../../../code/world-models/index.ts": "d7c45cc2d5eaeb11b9a5aaf3f14b3010d92437699a758d2abf9661a5db68d285",
+    "../../../code/world-models/measures.ts": "7ade7f215184b6f698be72af564540d6b594ca48aeda36bf0fd75e9ecfc8cc9d",
+    "../../../code/world-models/production.ts": "d431710fa992090b79cec99aeb5d8613decec0e387976a44ce454ffde2c2e2fc",
+    "../../../code/world-models/oil.ts": "066de5881e06321b4247a42accf3377f13e1deeacfdcf5ff158e7a71c6afc1fe",
+    "../../../code/world-models/settlement.ts": "578b2977fea8678f09daf0d9dde4c6d037200c9b457da7062e96167b43f02ff8",
+    "../../../code/world-models/creature.ts": "478a18fd6a9b544a310bf0dbca223f888240fddfaf9c342bc96ac6465f8aa57b",
+    "../../../code/world-models/creature-policy.ts": "5500c48d4c0832ea6c269205a0b9366403953850a8567f25c99fb5682ee440b8",
+    "../../../design/living/Creature.lean": "c5859b3167e66987cfd6a8c55dfcd0345e85060b062a48c31e3cc45815a59f5a",
+    "../../../design/living/canvas.mjs": "c4f0a1c8414d54723ee0ec0a585247e10e47128aae7e09c9db52e352565c5f60",
+    "../../../../../examples/living-cycle/inputs.json": "f6b997a0006c5bf8868f349285be95fbf57ace14c820de67137b26e96cbee2fc",
+    "../examples.mjs": "efa3208dc032eaa878811f47d7b6e5fc33b6ad52d91c9814b7401ff387a89419",
+    "../../../code/projects/starters/files.mjs": "c93079f425b52b1585034d7f3cdc87aa3f9cddb0689c87812536d8eef61b9184",
+    "../../../code/projects/starters/bundle.mjs": "7edd2d5b4148cfadd957459bf84a9193060e1ae76b57db2a412b466a5d178c34",
+    "../../../code/world-models/installed.mjs": "4a5eaf021aed32c0f192b2fba3d3302ca59b774a1a660d09b5a101b69e697c3b",
+    "../../../../../examples/worlds.json": "2a0e94ddcd00c88b3b1e3df8c333debfb3ae424ffb32d061628f8702e68a70f4",
+    "../../../../../examples/starters.json": "a8022927b6027087c8ff27d54a49a9a4a24a92607c4c95d9da0899d72405f59d",
+    "../../../../../examples/oil-power/inputs.json": "88c3510921f19a4e8f7f676f1853df7a7eb086e0fa8583e58363547e22b052a4"
+  },
+  "builder": {
+    "graph": "7294cead6ed8117b6ee6a8aaf493eaafd2d46cb8e1165497377c134559d419c2",
+    "uri": "stdo://releases/v4.0.0-beta.4/",
+    "method": "60288f1218a85552c59494742c43ab35d47ef21bd5e7dad8bc8aafa8705a1fa5",
+    "builder": "333db4807d375d2ab4615b263b70997cbe9fa647d115679baef8599721b512b5",
+    "version": "3.3.3-dev.w52b.g771c83dda8"
+  },
+  "observation": "3dfb884403d6afb2ba1ba1576f451ad2917de740cceb495531811b01c94f4753",
+  "checks": {
+    "1": {
+      "passed": {
+        "commands": 6,
+        "evaluations": 3,
+        "operations": 54,
+        "digest": "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07",
+        "runs": [
+          {
+            "app": "terminal",
+            "revision": 5,
+            "charge": "$6.00",
+            "pnl": "$15,894.00",
+            "wind": "10 kW"
+          },
+          {
+            "app": "terminal",
+            "revision": 6,
+            "charge": "$9.00",
+            "pnl": "$15,891.00",
+            "wind": "15 kW"
+          },
+          {
+            "app": "east",
+            "revision": 2,
+            "charge": "$3.00",
+            "pnl": "$15,897.00",
+            "wind": "5 kW"
+          }
+        ],
+        "reads": 0,
+        "pulses": 9
+      },
+      "rejected": {
+        "commands": 0,
+        "evaluations": 0,
+        "operations": 0,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "runs": [],
+        "reads": 0,
+        "pulses": 9
+      }
+    },
+    "2": {
+      "passed": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07",
+          "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07",
+          "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07"
+        ],
+        "evaluations": [
+          3,
+          3,
+          3
+        ],
+        "operations": [
+          54,
+          54,
+          54
+        ]
+      },
+      "rejected": {
+        "readers": [
+          0,
+          1,
+          3
+        ],
+        "digests": [
+          "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07",
+          "21eddbe89ff44043b36fea726d3f488ec078d1d1e084a3e06a9145a9546a86d3",
+          "21eddbe89ff44043b36fea726d3f488ec078d1d1e084a3e06a9145a9546a86d3"
+        ],
+        "evaluations": [
+          3,
+          4,
+          4
+        ],
+        "operations": [
+          54,
+          72,
+          72
+        ]
+      }
+    },
+    "3": {
+      "passed": {
+        "pulses": 9,
+        "commits": 6,
+        "pending": 1,
+        "coalesced": 5,
+        "evaluations": 3
+      },
+      "rejected": {
+        "pulses": 9,
+        "commits": 1,
+        "pending": 1,
+        "coalesced": 0,
+        "evaluations": 1
+      }
+    },
+    "4": {
+      "passed": {
+        "attempts": 6,
+        "intact": 6,
+        "digest": "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07",
+        "expected": "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07"
+      },
+      "rejected": {
+        "attempts": 6,
+        "intact": 0,
+        "digest": "861e64480d626acd8e88a05322abe27b3b0577b26102cb82ad00006f01195af7",
+        "expected": "02a54872ef25202a0c8928948d1acd1262a8885179005513c23ced235fa43e07"
+      }
+    },
+    "5": {
+      "passed": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 483,
+        "firstMismatch": null
+      },
+      "rejected": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": 506,
+        "firstMismatch": 1
+      }
+    },
+    "6": {
+      "passed": {
+        "work": [
+          {
+            "size": 39,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "raw": 0,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      },
+      "rejected": {
+        "work": [
+          {
+            "size": 39,
+            "raw": 39,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 390,
+            "raw": 390,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 3900,
+            "raw": 3900,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          },
+          {
+            "size": 100039,
+            "raw": 100039,
+            "rows": 13,
+            "cells": 16,
+            "bytes": 3941,
+            "controls": 13
+          }
+        ]
+      }
+    },
+    "7": {
+      "passed": {
+        "bytes": [
+          3941,
+          3941,
+          3941,
+          3941
+        ],
+        "compared": "full HTTP body except revision"
+      },
+      "rejected": {
+        "bytes": [
+          3952,
+          3953,
+          3954,
+          3956
+        ],
+        "compared": "full HTTP body except revision"
+      }
+    },
+    "8": {
+      "passed": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4009,
+            "bytes": 695,
+            "regions": 4,
+            "rows": 0,
+            "cells": 9,
+            "valid": true
+          }
+        ]
+      },
+      "rejected": {
+        "cases": [
+          {
+            "groups": 2,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 581,
+            "regions": 1,
+            "rows": 0,
+            "cells": 9,
+            "valid": false
+          },
+          {
+            "groups": 2000,
+            "status": 200,
+            "expected": 4009,
+            "count": 4122,
+            "bytes": 581,
+            "regions": 1,
+            "rows": 0,
+            "cells": 9,
+            "valid": false
+          }
+        ]
+      }
+    },
+    "9": {
+      "passed": {
+        "removed": "Types",
+        "reopened": null,
+        "survivor": "Constitutional chain",
+        "actual": "Constitutional chain",
+        "stale": 400
+      },
+      "rejected": {
+        "removed": "Types",
+        "reopened": "Change classes",
+        "survivor": "Constitutional chain",
+        "actual": "Specification surface rule",
+        "stale": 400
+      }
+    }
+  }
+}
