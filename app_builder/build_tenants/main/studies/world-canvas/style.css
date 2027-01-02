@@ -271,13 +271,15 @@ header h1 { font:inherit;letter-spacing:inherit;margin:0;min-width:0 }
 .map-controls select { flex:none;font-size:inherit;font-weight:560;padding:6px 7px }
 .map-controls small { min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;white-space:nowrap;margin-left:auto;padding:0 9px }
 @container (max-width:1330px) { .map-controls:has([aria-label="Drill up"]) small { display:none } }
-@container (max-width:1080px) {
+@container (max-width:1260px) {
   .map-controls small { display:none }
-  .map-controls button:not(.zoom-target) span { display:none }
+  .map-controls button:not(.zoom-target,.arrange) span { display:none }
   .map-controls button { padding-inline:5px }
   .map-controls select { padding-inline:4px }
 }
+@container (max-width:835px) { .map-controls .arrange span { display:none } }
 @container (max-width:705px) { .map-controls .zoom-target span { display:none } }
+@container (max-width:440px) { .map-controls button { padding-inline:4px } }
 .board .placement { bottom:50px }
 .area-list { position:absolute;inset:0 0 42px;padding:14px 18px;background:var(--paper);overflow:auto;cursor:auto }
 .area-list ol { padding-left:28px }
@@ -401,26 +403,33 @@ header h1 { font:inherit;letter-spacing:inherit;margin:0;min-width:0 }
 @media(prefers-reduced-motion:no-preference) {
   .board:not([data-motion=Instant]):not(:active) [data-zoom-id] { transition:transform var(--camera-duration) ease-out }
 }
-.layer[inert] button,.layer[inert] .components { visibility:hidden }
+.layer[inert] button,.layer[inert] .components,.layer[inert] .zone-grip { visibility:hidden }
 .assembly { position:absolute;width:208px;height:114px;transform:translate(-50%,-50%);overflow:clip;
   background:var(--field);box-shadow:var(--shadow);outline:1px solid var(--edge);border-radius:6px }
 .assembly.selected { outline-color:var(--accent) }
 .assembly>button { display:flex;position:relative;z-index:1;width:100%;justify-content:start;white-space:nowrap;
   padding:2px 5px;border-radius:0;background:var(--paper);font-size:clamp(5px,11 * var(--px),10px);overflow:hidden }
-.assembly>button[data-unit] { padding-right:61px;text-align:left }
-.assembly[data-arranged]>button { height:14px }
-.assembly>.arrange { position:absolute;z-index:3;right:0;top:0;gap:2px;width:auto;max-width:60px;
-  height:clamp(9px,20 * var(--px),14px);padding:1px 3px;color:var(--link);background:var(--tint);
-  border-radius:0 5px 0 4px;font-size:clamp(4.3px,12 * var(--px),6.3px) }
-.assembly>.arrange:focus-visible { outline-offset:-1px;outline-width:1px }
-.assembly>.arrange svg.lucide { width:clamp(4px,13 * var(--px),10px);height:auto }
-.layer[data-compact=true]>.assembly>.arrange span { display:none }
-.layer[data-compact=true]>.assembly>button[data-unit] { padding-right:18px }
+.assembly>button[data-unit] { height:14px;text-align:left }
+.assembly:has(>.zone-actions)>button[data-unit] { padding-right:77px }
+.zone-actions { position:absolute;z-index:3;display:flex;right:0;top:0;gap:1px }
+.zone-actions button { gap:2px;max-width:60px;height:clamp(9px,22 * var(--px),14px);
+  padding:1px 3px;color:var(--link);background:var(--tint);border-radius:0 5px 0 4px;
+  font-size:clamp(4.3px,12 * var(--px),6.3px);white-space:nowrap }
+.zone-actions button:focus-visible { outline-offset:-1px;outline-width:1px }
+.zone-actions svg.lucide { width:clamp(4px,13 * var(--px),10px);height:auto }
+.layer[data-compact=true]>.assembly>.zone-actions span { display:none }
+.layer[data-compact=true]>.assembly:has(>.zone-actions)>button[data-unit] { padding-right:33px }
+.zone-grip { --grip:clamp(6px,22 * var(--px),14px);display:grid;place-items:end;
+  position:absolute;z-index:4;right:0;bottom:0;width:var(--grip);height:var(--grip);
+  cursor:nwse-resize;touch-action:none;color:var(--link);border-radius:30% 0 }
+.interior>.zone-grip { --grip:clamp(22px,88 * var(--px),48px) }
+.zone-grip svg { width:88%;height:88%;stroke:currentColor;stroke-width:1.8;stroke-linecap:round }
+.zone-grip:hover,.zone-grip:focus-visible { outline:1px solid var(--link);outline-offset:-1px;background:var(--tint) }
+.inside[data-arranged] .op-node,[data-move] { cursor:grab }
+.inside[data-arranged] .op-node:active,[data-move]:active { cursor:grabbing }
 .map-controls .arrange { color:var(--link);background:var(--tint) }
 .components { position:absolute;left:50%;top:50%;transform-origin:0 0 }
 .components .building { cursor:zoom-in }
-.components [data-move] { cursor:grab }
-.components [data-move]:active { cursor:grabbing }
 .components [data-move]:is(:hover,:focus-visible) { color:var(--link) }
 .components button[data-move][data-unit]::before,.building[data-move] .plaque strong::before {
   content:"";display:inline-block;flex:none;width:.58em;height:1em;vertical-align:-.1em;

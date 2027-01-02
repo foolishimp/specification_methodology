@@ -20,12 +20,16 @@ const instruments={
   widgets:z.partialRecord(instrument,dock.extend({collapsed:z.boolean()})).optional()
 }
 const placement=z.strictObject({child:z.string(),centre:z.strictObject({x:z.number(),y:z.number()}).optional()})
+const [minW,maxW]=policy.rules.zoneWidth,[minH,maxH]=policy.rules.zoneHeight
+const zone=z.strictObject({w:z.int().min(minW).max(maxW),h:z.int().min(minH).max(maxH)})
+const frame=camera.extend({roots:z.array(z.string()).max(16)})
 const drawing=z.strictObject({camera,relative:z.boolean().optional(),detail:camera.optional(),held:z.int().min(1).max(16).default(16),heldOpen:z.boolean().default(false),
   heldScale:z.number().positive().max(maxZoom).optional(),
   scroll:z.enum(['auto','mouse','trackpad']).optional(),
   tuning:tuning.optional(),magnifications:z.record(z.string(),z.number().positive().max(maxZoom)).optional(),
   arranged:z.array(z.string()).optional(),
   positions:z.record(z.string(),z.record(z.string(),z.array(placement))).optional(),
+  sizes:z.record(z.string(),zone).optional(),packing:frame.optional(),
   ...instruments,tray:z.boolean().optional(),
   areas:z.record(z.string(),z.enum(['Overview','Minimal','Automatic','Maximum'])).optional(),
   keptDetail:z.array(z.string()).optional(),

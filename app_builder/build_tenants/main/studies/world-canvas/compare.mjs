@@ -63,14 +63,14 @@ const files=new Set([...Object.keys(editor),...Object.keys(living.sources),'exam
   '../../../../examples/starters.json','../../../../examples/oil-power/inputs.json'])
 const sources=Object.fromEntries(await Promise.all([...files].map(async f=>[f,hash(await bytes(f))])))
 let prior='living',digest=hash(livingFile)
-for(const name of ['independent','zoom','tuning','drill','arrange','position','detail']){
+for(const name of ['independent','zoom','tuning','drill','arrange','position','detail','shift']){
   const recorded=await bytes('./comparison-'+name+'.json')
   assert.equal(JSON.parse(recorded)[prior],digest)
   prior=name
   digest=hash(recorded)
 }
 const comparison={[prior]:digest,sources}
-const file=new URL('./comparison-shift.json',import.meta.url)
+const file=new URL('./comparison-zones.json',import.meta.url)
 if(process.argv.includes('--record'))await writeFile(file,JSON.stringify(comparison,null,2)+'\n',{flag:'wx'})
 assert.deepEqual(comparison,JSON.parse(await readFile(file,'utf8')))
 console.log('Compared',base,result(separate),result(mounted),result(trial),'using',actual.trace.length,'recorded steps')

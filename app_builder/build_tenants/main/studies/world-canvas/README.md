@@ -8,7 +8,7 @@ The [STDO and Builder trial](viewport/README.md) exercises a separate local proc
 
 The [Harbour Works trial](trial/README.md) runs a six-command schedule while panes follow, pin and reconnect. It also measures work and response size through the browser using the static Builder catalogue. See the [T-037 restart instructions](../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) for the verified installation and open decisions.
 
-The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-direction-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
+The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-zones-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
 
 ## Open the canvas
 
@@ -66,22 +66,34 @@ and try a spread on a model. Press Escape to close it.
 
 ## Arrange to fit
 
-Use **Arrange to fit** in the heading of an open composition or the
-canvas toolbar. Its children and their connections move inside the frame.
-Opening another child adjusts the spacing. Open cards keep their operations.
+| Control | What it does |
+|---|---|
+| **Fit all** or Home | Frame the project overview and clear local magnifications. Keep private sizes and placements. |
+| **Zoom percentage** | Reset zoom to 100%. |
+| **Arrange to fit** in the toolbar | Separate the visible zones and their contents at this zoom. Run it again to repack after manual moves. |
+| **Arrange to fit** in a heading | Repack just that composition and its children. |
+| **Restore layout** | Clear private positions, sizes and tile order at the current zoom. The curved arrow in a heading restores that zone. |
 
-Drag a child building or an open card's heading to move it within the
-fitted frame. Drop it near the centre of a sibling to exchange places.
+**Resize a zone.** Drag the lower right corner of an open composition or
+operations card. The zone grows around its centre. Focus the grip and use
+arrows for small changes or Shift + arrows for larger changes. Press Enter
+to return that zone to its default size. A split updates the available room.
+
+**Move an element.** Drag a child building or an open card's heading to
+move it within the frame. The first move engages the layout. Drop it near
+the centre of a sibling to exchange places. Arrange the pane first to move
+outer buildings privately. Wires follow the displayed placements.
 Press Escape before releasing to cancel. With the building or heading
 focused, use **Shift + arrows** to nudge. Add **Option** on Mac or **Alt**
 to exchange with the previous or next child in layout order.
 
-If a split crops the frame, select the parent and use **Find selection**
-in the affected pane. Dragging open space or using the middle button pans.
-Use **Restore layout** to return to the source positions at your current
-zoom, or **Back** to revisit the previous view. **Save place** remembers
-the arrangement for this pane. The application, run and other panes stay
-unchanged.
+**Move an operation.** Drag one tile onto another inside an arranged card.
+Use Shift + drag in an unarranged card. Shift + arrows also exchange tiles.
+The recorded step numbers stay with their operations. Click a tile to
+inspect it. Drag open space or use the middle button to pan.
+
+**Back** revisits the previous view. **Save place** remembers this pane's
+layout. The application, run and other panes stay unchanged.
 
 ## Zoom into a model
 
@@ -185,7 +197,7 @@ To try the optional calculation, select **Add examples** and place **Electrical 
 
 Use **New model** to define a measure, addition, subtraction or ratio with a purpose and input unit. Place it from the tray and edit its inputs. Model operations, port checks and results come from [World Builder](../../code/world.ts). An incompatible input can block a result. The inspector shows the issue.
 
-Drag open space to pan. Dragging a top-level building in the active draft edits its placement. For private moves inside a model, use [Arrange to fit](#arrange-to-fit). Use the wheel in Mouse mode to zoom around the pointer. **Fit all** recovers the overview. The inspector’s model count opens a list for direct location. Focus the canvas for arrow keys, Shift + arrows to move the selection, plus and minus to zoom, Home to fit and Escape to cancel placement. Enter places the chosen model at the centre. The Inspector button opens the side panel on small screens.
+Drag open space to pan. Dragging a top-level building in the active draft edits its placement unless you arranged the pane for private moves. For private moves inside a model, use [Arrange to fit](#arrange-to-fit). Use the wheel in Mouse mode to zoom around the pointer. **Fit all** recovers the overview. The inspector’s model count opens a list for direct location. Focus the canvas for arrow keys, Shift + arrows to move the selection, plus and minus to zoom, Home to fit and Escape to cancel placement. Enter places the chosen model at the centre. The Inspector button opens the side panel on small screens.
 
 ## What is kept
 

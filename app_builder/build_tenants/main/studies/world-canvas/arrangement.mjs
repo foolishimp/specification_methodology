@@ -1,8 +1,71 @@
-// Space inside a 208 × 114 assembly, below its 14-unit heading. Work in
-// parent coordinates, then return centres in the existing component frame.
-const width=200,height=92,centreY=7
+import policy from '../../design/editor/controls.json' with {type:'json'}
 
-function pack(boxes){
+// Use the same packing and motion bounds for the visible pane and for
+// each composition. Reserve its 14-unit heading and a four-unit inset.
+export const standardZone={w:208,h:114}
+export const interior=({w,h})=>({width:w-8,height:h-22,centreY:7})
+
+export function privateLayout({arranged=[],positions={},sizes={},packing}={}){
+  return {arranged,positions,sizes,packing}
+}
+
+export function arrangeVisible({sizes},roots,camera){
+  const packing={...camera,roots}
+  return privateLayout({sizes,packing,arranged:['pane',...roots]})
+}
+
+export function arrangeZone(view,target,restore){
+  const keys=new Set()
+  const collect=t=>{keys.add(t.id);t.children.forEach(collect)}
+  collect(target)
+  const arranged=view.arranged.filter(key=>!keys.has(key))
+  if(!restore)arranged.push(target.id)
+  const positions={...view.positions},sizes={...view.sizes}
+  for(const key of keys){
+    delete positions[key]
+    if(restore)delete sizes[key]
+  }
+  return {...view,arranged,positions,sizes}
+}
+
+const dimension=(v,[min,max])=>Math.min(max,Math.max(min,Math.round(v)))
+export function resizeZone(view,target,dx,dy){
+  const sizes={...view.sizes}
+  if(dx==null){
+    if(!sizes[target.id])return
+    delete sizes[target.id]
+  }else{
+    const w=dimension(target.size.w+dx,policy.rules.zoneWidth)
+    const h=dimension(target.size.h+dy,policy.rules.zoneHeight)
+    if(w===target.size.w&&h===target.size.h)return
+    sizes[target.id]={w,h}
+  }
+  const layout=target.children.length&&!target.fitId?arrangeZone(view,target,false):view
+  return {...layout,sizes}
+}
+
+// Update the same per-zone plan for spatial placements and operation tiles.
+export function positionIn(view,parent,plan){
+  if(!plan)return
+  const root=parent.fitId??parent.id
+  const arranged=view.arranged.includes(root)?view.arranged:[...view.arranged,root]
+  const group={...view.positions[root],[parent.id]:plan}
+  return {...view,arranged,positions:{...view.positions,[root]:group}}
+}
+
+export function orderedTiles(nodes,plan){
+  const ids=new Set(nodes.map(n=>n.id))
+  if(plan?.length===nodes.length&&plan.every(p=>ids.delete(p.child)))return plan.map(p=>p.child)
+}
+
+export function swapTiles(view,parent,ids,from,to){
+  if(from===to||!ids[from]||!ids[to])return
+  const plan=ids.map(child=>({child}))
+  ;[plan[from],plan[to]]=[plan[to],plan[from]]
+  return positionIn(view,parent,plan)
+}
+
+function pack(boxes,{width,height,centreY}){
   if(!boxes.length)return []
   let best
   // Try every row length in placement order. Prefer the largest shared
@@ -41,7 +104,7 @@ const toSlot=({x,y,k,halfW,halfH},local)=>({
   halfW:halfW/local.k,halfH:halfH/local.k
 })
 const bound=(v,r)=>r<=0?0:Math.min(r,Math.max(-r,v))
-function constrain(box,p){
+function constrain(box,p,{width,height,centreY}){
   return {...box,x:bound(p.x,width/2-box.halfW),y:centreY+bound(p.y-centreY,height/2-box.halfH)}
 }
 const overlap=(a,b,gap)=>Math.abs(a.x-b.x)<a.halfW+b.halfW+gap-1e-8&&
@@ -50,25 +113,25 @@ const overlap=(a,b,gap)=>Math.abs(a.x-b.x)<a.halfW+b.halfW+gap-1e-8&&
 // Order and preferred centres belong to the fitted parent. Never use a
 // saved list to introduce a child or hide a current one. Keep the slots
 // indexed by the original occurrences so wires and hit tests agree.
-export function childLayout(boxes,local,saved){
+export function childLayout(boxes,local,saved,bounds=interior(standardZone)){
   const byId=new Map(boxes.map(b=>[b.child,b]))
   const valid=saved?.length===boxes.length&&new Set(saved.map(p=>p.child)).size===boxes.length&&
     saved.every(p=>byId.has(p.child))
   const plan=valid?saved:boxes.map(({child})=>({child}))
-  const fitted=pack(plan.map(p=>byId.get(p.child)))
-  const wanted=plan.map(({centre},i)=>centre?constrain(fitted[i],centre):fitted[i])
+  const fitted=pack(plan.map(p=>byId.get(p.child)),bounds)
+  const wanted=plan.map(({centre},i)=>centre?constrain(fitted[i],centre,bounds):fitted[i])
   // A newly opened card can need more room. Project a safe fit until
   // the preferred centres work again at the original detail level.
-  const gap=Math.min(6,height/(2*boxes.length))
+  const gap=Math.min(6,bounds.width/(2*boxes.length),bounds.height/(2*boxes.length))
   const clash=valid&&wanted.some((b,i)=>plan[i].centre&&wanted.some((a,j)=>j!==i&&overlap(a,b,gap)))
   const shown=clash?fitted:wanted
   const slots=new Map(plan.map((p,i)=>[p.child,toSlot(shown[i],local)]))
-  return {plan,shown,gap,slots:boxes.map(b=>slots.get(b.child))}
+  return {plan,shown,gap,bounds,slots:boxes.map(b=>slots.get(b.child))}
 }
 
 // Use the positions at pointer-down throughout a drag. A preview must not
 // change the next hit or swap a pair back on a second pointer sample.
-export function moveChild({plan,shown,gap},child,dx,dy,pointer,exchange=false){
+export function moveChild({plan,shown,gap,bounds},child,dx,dy,pointer,exchange=false){
   const i=plan.findIndex(p=>p.child===child),start=shown[i]
   const swap=exchange?i+Math.sign(dx||dy):pointer?shown.findIndex((b,j)=>j!==i&&Math.abs(pointer.x-b.x)<b.halfW*.75&&
     Math.abs(pointer.y-b.y)<b.halfH*.75):-1
@@ -80,7 +143,7 @@ export function moveChild({plan,shown,gap},child,dx,dy,pointer,exchange=false){
   }
   if(exchange)return
   // Keep as much travel as possible along the free axis beside a neighbour.
-  const end=constrain(start,{x:start.x+dx,y:start.y+dy})
+  const end=constrain(start,{x:start.x+dx,y:start.y+dy},bounds)
   for(const [j,b] of shown.entries()){
     if(i===j||!overlap(end,b,gap))continue
     const w=start.halfW+b.halfW+gap,h=start.halfH+b.halfH+gap

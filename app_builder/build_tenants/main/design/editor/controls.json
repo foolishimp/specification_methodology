@@ -3,7 +3,7 @@
   "inputs": {
     "Selection": "42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832",
     "Window": "8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6",
-    "Controls": "dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+    "Controls": "c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
   },
   "adapters": {
     "input": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
@@ -156,7 +156,7 @@
       "exact": true,
       "unresolved": false
     },
-    "revision": "mv.canvas.10",
+    "revision": "mv.canvas.11",
     "slots": [
       "A",
       "B",
@@ -166,7 +166,15 @@
     "switchTarget": {
       "canvas": "pointer",
       "pointer": "canvas"
-    }
+    },
+    "zoneHeight": [
+      86,
+      456
+    ],
+    "zoneWidth": [
+      136,
+      832
+    ]
   },
-  "sha256": "e6cd5f0cb2aa5ffec58e1f1fbdd9b3bbca4f409ca13d4d55b7fca077c9895cc4"
+  "sha256": "0452cdd4818fc6277176b79c0769f547665e39266a1dd509512a04dccd7b51e2"
 }

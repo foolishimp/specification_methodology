@@ -74,8 +74,8 @@ export function enclosing(apps,camera,levels,targets){
     target:targets?.get(targetKey(a,unit.id))})))
   while(rows.length){
     const frame=rows.find(({r,a,target})=>levels.get(targetKey(a,r.key)).open&&
-      Math.abs(camera.x-(target??r).x)<=104*(target?target.drawBase*target.factor:r.scale)&&
-      Math.abs(camera.y-(target??r).y)<=57*(target?target.drawBase*target.factor:r.scale))
+      Math.abs(camera.x-(target??r).x)<=(target?.size.w??208)/2*(target?target.drawBase*target.factor:r.scale)&&
+      Math.abs(camera.y-(target??r).y)<=(target?.size.h??114)/2*(target?target.drawBase*target.factor:r.scale))
     if(!frame)break
     path.push(frame.r)
     rows=frame.r.children.map((r,i)=>({r,a:frame.a,target:frame.target?.children[i]}))
@@ -88,7 +88,7 @@ export function zoomLimit(apps,size,t=defaults,targets){
   const leaves=[]
   function collect(r,target){
     if(r.children.length)r.children.forEach((child,i)=>collect(child,target?.children[i]))
-    else leaves.push(target?{...r,x:target.x,y:target.y,drawBase:target.drawBase}:r)
+    else leaves.push(target?{...r,x:target.x,y:target.y,drawBase:target.drawBase,size:target.size}:r)
   }
   for(const app of apps)for(const unit of app.units)collect(regionFor(unit),targets?.get(targetKey(app,unit.id)))
   const width=cardWidth(size)
@@ -102,7 +102,7 @@ export function zoomLimit(apps,size,t=defaults,targets){
     let limit=0
     for(const p of leaves){
       const scale=p.drawBase??p.scale
-      const dx=p.x-anchor.x,dy=p.y-anchor.y,w=width*scale/2,h=57*scale
+      const dx=p.x-anchor.x,dy=p.y-anchor.y,w=(p.size?.w??width)*scale/2,h=(p.size?.h??114)*scale/2
       const enter=entry(t,p.path.length)/100*aperture(size)
       const upper=Math.max(ceiling,enter)/p.scale
       if(!t.bounded){limit=Math.max(limit,upper);continue}

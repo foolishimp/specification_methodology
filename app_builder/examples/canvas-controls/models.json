@@ -2,7 +2,7 @@
   {
     "format": "multiverse.model/1",
     "id": "mv.canvas",
-    "revision": "mv.canvas.10",
+    "revision": "mv.canvas.11",
     "title": "01 · Canvas",
     "summary": "How can two people inspect one calculation without changing its evidence?",
     "owner": "Multiverse",
@@ -44,13 +44,13 @@
         "id": "inspect",
         "title": "One run, independent views",
         "kind": "Compound world model",
-        "summary": "A viewer can move a camera, copy a permitted view or change a divider. These actions preserve recorded runs. Only A edits the draft. A new pane starts paused at the same reading. Arrange to fit lays out the contents of an open model in one pane. Restore layout returns them to their original positions. The viewer can drag or exchange children inside the fitted frame. Save place remembers those positions in that pane. Focus opens one branch. Maximum adds another. Reuse a named HUD layout without leaving the current reading.",
+        "summary": "Fit all frames the project. Actual size resets zoom. Arrange to fit separates the visible zones and their contents at the current zoom. Resize a zone, move a child or exchange operation tiles. Restore layout clears private changes. Each pane keeps its own drawing, detail and instruments. Save place retains them. No navigation changes a recorded run or grants access.",
         "basis": "derived",
         "evidence": [
           {
-            "title": "Lean · Canvas.inspect · noNewExecution · splitPreserves · denied · sameReading · Canvas.arrangePreserves · restoreLayout · otherLayout · positionPrivate · positionLocal · positionRequiresFit · resetPositions · Navigation.oneBranch · anotherBranch · routeOnly · separateInstruments · privateDisplay · layoutPreserves",
+            "title": "Lean · Canvas.inspect · noNewExecution · splitPreserves · denied · sameReading · Canvas.arrangePreserves · restoreLayout · otherLayout · positionPrivate · positionLocal · positionRequiresFit · resetPositions · Navigation.oneBranch · anotherBranch · routeOnly · separateInstruments · privateDisplay · layoutPreserves · repeatArrange · zonePrivate · panePrivate · keepsSizes",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Offline binding",
@@ -60,7 +60,7 @@
           {
             "title": "Arrange to fit · occurrence and pane checks",
             "source": "build_tenants/main/tests/canvas-tuning.test.ts",
-            "detail": "Fit, move and exchange children. Check wire direction, cancellation, Back, drill-through and private recall in two panes against the same project bytes."
+            "detail": "Arrange visible zones repeatedly, resize and move nested items, exchange operations and verify private recall. Check separation through zoom, wire direction, cancellation and unchanged project bytes."
           },
           {
             "title": "Detail levels and independent instruments",
@@ -113,7 +113,7 @@
           {
             "title": "Lean · Canvas.keepHere · returnExact · refusedStays · trailBounded",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Editor",
@@ -128,7 +128,7 @@
         "from": "question",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "obligation"
         },
         "kind": "relation",
@@ -138,7 +138,7 @@
         "from": "obligation",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "inspect"
         },
         "kind": "relation",
@@ -148,7 +148,7 @@
         "from": "inspect",
         "to": {
           "model": "mv.selection",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "occurrence"
         },
         "kind": "input",
@@ -159,7 +159,7 @@
         "from": "inspect",
         "to": {
           "model": "mv.navigation",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "intent"
         },
         "kind": "input",
@@ -170,7 +170,7 @@
         "from": "inspect",
         "to": {
           "model": "mv.workspace",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "split"
         },
         "kind": "input",
@@ -181,7 +181,7 @@
         "from": "inspect",
         "to": {
           "model": "mv.window",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "disclose"
         },
         "kind": "input",
@@ -192,7 +192,7 @@
         "from": "inspect",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "try"
         },
         "kind": "evidence",
@@ -202,7 +202,7 @@
         "from": "try",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "open"
         },
         "kind": "relation",
@@ -212,7 +212,7 @@
         "from": "inspect",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "visit"
         },
         "kind": "relation",
@@ -222,7 +222,7 @@
         "from": "visit",
         "to": {
           "model": "mv.selection",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "occurrence"
         },
         "kind": "relation",
@@ -232,7 +232,7 @@
         "from": "visit",
         "to": {
           "model": "mv.workspace",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "pin"
         },
         "kind": "relation",
@@ -243,7 +243,7 @@
   {
     "format": "multiverse.model/1",
     "id": "mv.selection",
-    "revision": "mv.canvas.10",
+    "revision": "mv.canvas.11",
     "title": "02 · Selection",
     "summary": "What identifies a reading when an application is placed twice?",
     "owner": "Multiverse",
@@ -258,12 +258,12 @@
           {
             "title": "Lean · Selection.Subject · runIsMaterial · revisionIsMaterial · newerThanSelected · noReuseAfterUndo",
             "source": "build_tenants/main/design/editor/Selection.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832"
           },
           {
             "title": "Lean · Canvas.sameSubject",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Check the draft after Undo",
@@ -292,7 +292,7 @@
         "from": "occurrence",
         "to": {
           "model": "mv.selection",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "repeat"
         },
         "kind": "evidence",
@@ -303,7 +303,7 @@
   {
     "format": "multiverse.model/1",
     "id": "mv.navigation",
-    "revision": "mv.canvas.10",
+    "revision": "mv.canvas.11",
     "title": "03 · Navigation",
     "summary": "When should the same movement zoom or pan? What stays under the pointer?",
     "owner": "Multiverse",
@@ -318,7 +318,7 @@
           {
             "title": "Lean · Navigation.interpret · preferenceMatters · pinchIndependent · Navigation.switchBack · shiftGesture",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "PoC · input selector",
@@ -337,7 +337,7 @@
           {
             "title": "Lean · Navigation.anchored · reverse · resizeRelative · oneTarget · stepEnters · boundedSpread · Navigation.ordered · defaultsReachable · noCameraFallback · otherOccurrence · Navigation.parentFixed · ratioPreserved",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "PoC · geometry",
@@ -380,7 +380,7 @@
           {
             "title": "Lean · Navigation.singlePinch · pinchIndependent",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Shared adapter",
@@ -399,7 +399,7 @@
           {
             "title": "Lean · Navigation.regional",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Instruments",
@@ -414,7 +414,7 @@
         "from": "intent",
         "to": {
           "model": "mv.navigation",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "zoom"
         },
         "kind": "relation",
@@ -424,7 +424,7 @@
         "from": "zoom",
         "to": {
           "model": "mv.navigation",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "bind"
         },
         "kind": "relation",
@@ -434,7 +434,7 @@
         "from": "bind",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "try"
         },
         "kind": "evidence",
@@ -444,7 +444,7 @@
         "from": "intent",
         "to": {
           "model": "mv.navigation",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "events"
         },
         "kind": "relation",
@@ -454,7 +454,7 @@
         "from": "zoom",
         "to": {
           "model": "mv.navigation",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "areas"
         },
         "kind": "relation",
@@ -464,7 +464,7 @@
         "from": "events",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "try"
         },
         "kind": "evidence",
@@ -475,7 +475,7 @@
   {
     "format": "multiverse.model/1",
     "id": "mv.workspace",
-    "revision": "mv.canvas.10",
+    "revision": "mv.canvas.11",
     "title": "04 · Workspace",
     "summary": "Which pane changes when the viewer splits or resizes a private layout?",
     "owner": "Multiverse",
@@ -490,7 +490,7 @@
           {
             "title": "Lean · Workspace.next · fresh · noFifth · Canvas.splitPreserves",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Editor",
@@ -509,7 +509,7 @@
           {
             "title": "Lean · Workspace.bounded · cancelExact · samePanes · Canvas.resizePreserves",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "PoC · split and resize",
@@ -533,7 +533,7 @@
           {
             "title": "Lean · Canvas.pinFixed",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           },
           {
             "title": "Pinned comparison",
@@ -548,7 +548,7 @@
         "from": "split",
         "to": {
           "model": "mv.workspace",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "resize"
         },
         "kind": "relation",
@@ -558,7 +558,7 @@
         "from": "split",
         "to": {
           "model": "mv.window",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "disclose"
         },
         "kind": "relation",
@@ -568,7 +568,7 @@
         "from": "resize",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "try"
         },
         "kind": "evidence",
@@ -578,7 +578,7 @@
         "from": "pin",
         "to": {
           "model": "mv.window",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "disclose"
         },
         "kind": "relation",
@@ -588,7 +588,7 @@
         "from": "pin",
         "to": {
           "model": "mv.canvas",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "try"
         },
         "kind": "evidence",
@@ -599,7 +599,7 @@
   {
     "format": "multiverse.model/1",
     "id": "mv.window",
-    "revision": "mv.canvas.10",
+    "revision": "mv.canvas.11",
     "title": "05 · Window",
     "summary": "When can the viewer open a second reading?",
     "owner": "Multiverse",
@@ -614,12 +614,12 @@
           {
             "title": "Lean · Editor.disclose · stale · only_subject",
             "source": "build_tenants/main/design/editor/Window.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6"
           },
           {
             "title": "Lean · Workspace.staleRefused · Canvas.denied",
             "source": "build_tenants/main/design/editor/Controls.lean",
-            "detail": "World Canvas · mv.canvas.10 · SHA-256 dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
+            "detail": "World Canvas · mv.canvas.11 · SHA-256 c478162ecd2024a0bdeb99c01153f255ddee059c3f2cacc97a97278832034145"
           }
         ]
       },
@@ -643,7 +643,7 @@
         "from": "disclose",
         "to": {
           "model": "mv.window",
-          "revision": "mv.canvas.10",
+          "revision": "mv.canvas.11",
           "item": "refusal"
         },
         "kind": "evidence",

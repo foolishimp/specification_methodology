@@ -13,6 +13,7 @@ const sources=()=>Object.fromEntries([
   '../panes.jsx','../layout.mjs','../build.mjs','../../../tests/observers.mjs',
   '../Tuning.jsx','../tuning.mjs','../../../tests/canvas-tuning.test.ts','../comparison-drill.json','../comparison-tuning.json',
   '../arrangement.mjs','../comparison-arrange.json','../comparison-position.json','../comparison-detail.json','../comparison-shift.json',
+  '../comparison-zones.json',
   '../visits.mjs','../../../code/map-input.mjs','../../../code/map-input.d.mts',
   '../../../code/projects/Map.tsx','../../../code/world-board.tsx','../../../code/canvas-view.tsx',
   '../../../../../examples/canvas-controls/models.json','../../../../../examples/canvas-controls/project.json',
@@ -23,11 +24,11 @@ const sources=()=>Object.fromEntries([
   '../comparison-zoom.json','../comparison-independent.json','../comparison-living.json','../../../tests/independent-canvas.mjs',
   '../compare.mjs','../workspace.test.mjs','../../../tests/canvas-navigation.test.ts',
   '../../one-world/stage.mjs','../../one-world/inputs.json','../../../package-lock.json',
-  ...Object.keys(JSON.parse(readFileSync(file('../comparison-shift.json'))).sources).map(name=>'../'+name)
+  ...Object.keys(JSON.parse(readFileSync(file('../comparison-zones.json'))).sources).map(name=>'../'+name)
 ].map(name=>[name,createHash('sha256').update(readFileSync(file(name))).digest('hex')]))
 const initial=sources()
 const data=execute(await prepare(),'original')
-const record='evidence-direction-'+data.pins.uri.split('/').at(-2)+'.json'
+const record='evidence-zones-'+data.pins.uri.split('/').at(-2)+'.json'
 const source=JSON.stringify(data)
 function exercise(control) {
   const args=control?['--import','./mutate.mjs','exercise.mjs']:['exercise.mjs']

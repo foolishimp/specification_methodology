@@ -1,5 +1,6 @@
 import {expand} from './candidate/expand.ts'
 import {targetKey} from './tuning.mjs'
+import {orderedTiles} from './arrangement.mjs'
 
 // The Systems graph and the spatial view use the very same bound operation
 // addresses. An edit replaces the app, while camera gestures reuse the layout.
@@ -29,14 +30,15 @@ export function layout(app){
   return layouts.get(app)
 }
 
-function Operation({n,record,cursor,send,app,compact=false,targets}){
+function Operation({n,record,cursor,send,app,compact=false,targets,order}){
   const index=record?.trace.steps.findIndex(e=>e.id===n.id)
   const selected=index>=0&&cursor.index===index
   const target=targets?.get(targetKey(app,['operation',n.id]))
   return <button data-operation={n.id} className="op-node" aria-pressed={selected} data-zoom-id={target?.id}
     aria-label={'Inspect operation '+n.name+' in '+n.trail}
     onClick={()=>send(index>=0?{type:'seek',index}:{type:'activate',id:app.id,unit:n.unit.id})}
-    style={compact?{order:index}:{left:n.x,top:n.y,...target&&{
+    title={compact?'Shift + drag onto another operation to swap · Shift + arrows to move':undefined}
+    style={compact?{order:order??index}:{left:n.x,top:n.y,...target&&{
       transform:'translate(-50%,-50%) scale('+target.factor+')',zIndex:target.factor>1?2:0}}}>
     {!compact&&<small>{n.trail}</small>}
     {compact&&index>=0&&<small>Step {index+1}</small>}
@@ -47,22 +49,25 @@ function Operation({n,record,cursor,send,app,compact=false,targets}){
   </button>
 }
 
-export function Interior({region,app,record,cursor,send,selected,grip}){
+export function Interior({region,app,record,cursor,send,selected,grip,target,children}){
   const {unit,path,key,trail}=region
   const nodes=layout(app).units.get(key)??[]
-  const columns=Math.max(1,Math.ceil(Math.sqrt(nodes.length)))
+  const {w,h}=target.size
+  const order=orderedTiles(nodes,target.order)
+  const columns=Math.max(1,Math.min(nodes.length,Math.ceil(Math.sqrt(nodes.length*w*114/(208*h)))))
   return <div className={'interior'+(selected?' selected':'')} role="group"
     aria-label={app.name+' · '+trail} data-region={unit.id} data-path={key}
-    style={{left:unit.x,top:unit.y,'--cols':columns}}>
+    style={{left:unit.x,top:unit.y,'--cols':columns,width:w*4,height:h*4}}>
     <button data-app={app.id} data-unit={path[0].id} aria-pressed={selected} {...grip}
       aria-label={'Inspect '+path[0].name+' in '+app.name}>
       <span>{path.length>1?path.slice(0,-1).map(u=>u.name).join(' › '):app.name+' · R'+app.revision}</span>
       <span aria-hidden="true">›</span><strong>{unit.name}</strong>
     </button>
-    <div className="inside">
+    <div className="inside" data-arranged={!!target.fitId||undefined}>
       {!nodes.length&&<span>No operations on the current output paths</span>}
-      {nodes.map(n=><Operation key={n.id} compact {...{n,record,cursor,send,app}}/>)}
+      {nodes.map(n=><Operation key={n.id} compact order={order?.indexOf(n.id)} {...{n,record,cursor,send,app}}/>)}
     </div>
+    {children}
   </div>
 }
 

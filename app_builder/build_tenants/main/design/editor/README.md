@@ -110,15 +110,16 @@ In [Projects](http://127.0.0.1:4184/#projects) start **Canvas controls**.
 Follow **What must stay true? → Realised by**. The
 [private example](../../../../examples/canvas-controls/project.json)
 opens [five model records](../../../../examples/canvas-controls/models.json)
-at `mv.canvas.10`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
+at `mv.canvas.11`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
 [revision 2](../../../../examples/canvas-controls/rev-2/project.json),
 [revision 3](../../../../examples/canvas-controls/rev-3/project.json),
 [revision 4](../../../../examples/canvas-controls/rev-4/project.json),
 [revision 5](../../../../examples/canvas-controls/rev-5/project.json),
 [revision 6](../../../../examples/canvas-controls/rev-6/project.json),
 [revision 7](../../../../examples/canvas-controls/rev-7/project.json),
-[revision 8](../../../../examples/canvas-controls/rev-8/project.json) and
-[revision 9](../../../../examples/canvas-controls/rev-9/project.json) retain their original sources. Inspect a named input, then follow the incoming link
+[revision 8](../../../../examples/canvas-controls/rev-8/project.json),
+[revision 9](../../../../examples/canvas-controls/rev-9/project.json) and
+[revision 10](../../../../examples/canvas-controls/rev-10/project.json) retain their original sources. Inspect a named input, then follow the incoming link
 from **Compare East with West** back to the decision. The four inputs
 come from `Canvas.inputs`. The example exposes their meaning and evidence.
 Editing a private review copy cannot reconfigure the running editor.
@@ -195,16 +196,39 @@ within the parent use its nearest child. Commit to that branch for the
 gesture. Reverse through those scales in the opposite order. Stop at
 operations or the chosen depth. No step selects an operation or edits a run.
 
-**Arrange to fit** belongs to one opened composition in one pane. The
-parent heading and the map toolbar offer the same reversible action.
+### Private layout and recall
+
+**Fit all** frames the project. **Actual size** resets zoom to 100%.
+**Arrange to fit** on the toolbar packs the presently permitted drawings
+inside the pane and their contents inside each zone. The camera, zoom,
+detail thresholds, run and source positions stay fixed. Pack in world
+coordinates so subsequent pan and zoom still work. A saved frame cannot
+add a placement to a new read. The same command in a heading only packs
+that zone. Repeating the command reapplies it. **Restore layout** separately
+clears private layout choices while keeping the camera.
+
+Resize a zone about its centre with the lower right grip or arrow keys.
+Keep its centre as the wire anchor. Recalculate space for mixed open
+and closed children from the displayed width and height at every level.
+Exchange operation tiles inside a leaf by dragging or Shift and arrows.
+Keep execution order and the recorded step independent of visual order.
+
+The lower right grip follows [Unreal Blueprint comment boxes](https://dev.epicgames.com/documentation/unreal-engine/comments-in-unreal-engine).
+[AutoCAD viewports](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/ACD_FOUNDATIONS_MAIN12.html)
+offer separate adjustments for size, position and view scale.
+[Godot GraphEdit](https://docs.godotengine.org/en/stable/classes/class_graphedit.html#class-graphedit-method-arrange-nodes)
+provides an explicit action to space nodes. Here the existing placement
+order and wire endpoints constrain the layout. The packer tests row lengths
+and keeps the largest shared scale that fits. It does not minimise wire crossings.
+
 Reposition the child drawings and their wires together below the heading.
 Keep their sizes when they fit, otherwise reduce their display scale together.
 Use their original zoom ratios for entry and reversal. Recompute the layout
 as children open. A saved place remembers the choice by application, revision
 and occurrence. Restoring the layout removes only this view's arrangement.
 
-Within a fitted composition, a viewer can move a building or the heading
-of an open card. Shift and an arrow key nudge the focused child. Dropping
+Moving a building or card heading inside a zone engages its layout on
+the first move. Shift and an arrow key nudge the focused child. Dropping
 on a sibling exchanges their places. The drawing uses the parent's local
 frame and keeps the heading and sibling targets clear. Private order and
 centres belong to that occurrence and application revision. Refit temporarily

@@ -2,12 +2,12 @@ import Selection
 import Window
 import Lean.Data.Json
 
-/- Local application model mv.canvas.10. The adapter supplies a device reading,
+/- Local application model mv.canvas.11. The adapter supplies a device reading,
    an observed subject and current access. No authority comes from a view. -/
 namespace Multiverse.Controls
 open Lean
 
-def revision := "mv.canvas.10"
+def revision := "mv.canvas.11"
 def model (id : String) : STDO.Ref String := ⟨"Multiverse", "World Canvas", revision, id⟩
 
 namespace Navigation
@@ -286,6 +286,18 @@ structure HUD where
 
 def layoutLimit := 12
 
+structure Zone where
+  width : Nat
+  height : Nat
+
+def smallest : Zone := ⟨136, 86⟩
+def largest : Zone := ⟨832, 456⟩
+
+structure Frame where
+  centre : Rat × Rat
+  scale : Rat
+  roots : List String
+
 structure View where
   subject : Selection.Subject
   camera : Navigation.Camera × Navigation.Camera
@@ -293,6 +305,8 @@ structure View where
   reading : STDO.Reading
   arranged : String → Bool := fun _ => false
   positions : String → Positions := fun _ _ => []
+  sizes : String → Option Zone := fun _ => none
+  frame : Option Frame := none
   areas : Navigation.Areas := {}
   hud : HUD := {}
 
@@ -318,20 +332,22 @@ theorem privateDisplay (v : View) (a : Navigation.Areas) (name : String) (dock :
     w.path = v.path ∧ w.positions = v.positions := ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 -- Private, per-occurrence arrangement. The host supplies the measured boxes.
-def arrange (v : View) (key : String) : View :=
-  {v with arranged := fun k => if k = key then !v.arranged k else v.arranged k}
+def arrange (v : View) (key : String) (enabled : Bool := true) : View :=
+  {v with arranged := fun k => if k = key then enabled else v.arranged k
+          positions := fun k => if k = key then fun _ => [] else v.positions k}
 
 theorem arrangePreserves (v : View) (k : String) :
     (arrange v k).camera = v.camera ∧ (arrange v k).reading = v.reading ∧
     (arrange v k).subject = v.subject ∧ (arrange v k).path = v.path := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 
-theorem restoreLayout (v : View) (k : String) : arrange (arrange v k) k = v := by
-  have eq : (arrange (arrange v k) k).arranged = v.arranged := by
-    funext id
-    by_cases h : id = k <;> simp [arrange, h]
-  change {v with arranged := (arrange (arrange v k) k).arranged} = v
-  rw [eq]
+theorem repeatArrange (v : View) (k : String) : arrange (arrange v k) k = arrange v k := by
+  simp [arrange]
+  funext i
+  by_cases h : i = k <;> simp [h]
+
+theorem restoreLayout (v : View) (k : String) :
+    (arrange (arrange v k) k false).arranged k = false := by simp [arrange]
 
 theorem otherLayout (v : View) (k i : String) (other : i ≠ k) :
     (arrange v k).arranged i = v.arranged i := by simp [arrange, other]
@@ -344,9 +360,28 @@ def position (v : View) (root parent : String) (plan : List Placement) : View :=
       if k = root ∧ p = parent then plan else v.positions k p}
   else v
 
-def toggleFit (v : View) (root : String) : View :=
-  {arrange v root with positions := fun k =>
-    if k = root then fun _ => [] else v.positions k}
+def resizeZone (v : View) (key : String) (z : Option Zone) : View :=
+  {v with sizes := fun k => if k = key then z else v.sizes k}
+
+theorem zonePrivate (v : View) (k i : String) (z : Option Zone) (other : i ≠ k) :
+    let w := resizeZone v k z
+    w.camera = v.camera ∧ w.reading = v.reading ∧ w.subject = v.subject ∧
+    w.path = v.path ∧ w.sizes i = v.sizes i := by simp [resizeZone, other]
+
+-- The host supplies a bounded window of permitted roots. Frame and
+-- positions are geometry only and carry no authority to read a root.
+def arrangePane (v : View) (frame : Option Frame) : View :=
+  {v with frame, arranged := fun k => frame.any fun f => k = "pane" || f.roots.contains k
+          positions := fun _ _ => []
+          sizes := if frame.isSome then v.sizes else fun _ => none}
+
+theorem panePrivate (v : View) (f : Option Frame) :
+    let w := arrangePane v f
+    w.camera = v.camera ∧ w.reading = v.reading ∧ w.subject = v.subject ∧ w.path = v.path :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+theorem keepsSizes (v : View) (f : Frame) :
+    (arrangePane v (some f)).sizes = v.sizes := rfl
 
 theorem positionPrivate (v : View) (r p : String) (xs : List Placement) :
     let w := position v r p xs
@@ -366,7 +401,7 @@ theorem positionRequiresFit (v : View) (r p : String) (xs : List Placement)
   simp [position, closed]
 
 theorem resetPositions (v : View) (r p : String) :
-    (toggleFit v r).positions r p = [] := by simp [toggleFit]
+    (arrange v r).positions r p = [] := by simp [arrange]
 
 structure State where
   layout : Workspace.Layout
@@ -386,7 +421,9 @@ theorem independent (s : State) (i j : String) (v : View) (other : i ≠ j) :
 
 inductive Inspect where
   | look (id : String) (camera : Navigation.Camera × Navigation.Camera)
-  | arrangeInside (id key : String)
+  | arrangeInside (id key : String) (enabled : Bool)
+  | arrangeVisible (id : String) (frame : Option Frame)
+  | sizeInside (id key : String) (z : Option Zone)
   | positionInside (id root parent : String) (plan : List Placement)
   | details (id : String) (areas : Navigation.Areas)
   | instrument (id name : String) (dock : Option Instrument)
@@ -400,7 +437,9 @@ def branch (src dst : String) (axis : Workspace.Axis) : Workspace.Layout → Wor
 
 def inspect (s : State) : Inspect → State
   | .look id c => put s id ((s.views id).map fun v => {v with camera := c})
-  | .arrangeInside id key => put s id ((s.views id).map fun v => toggleFit v key)
+  | .arrangeInside id key on => put s id ((s.views id).map fun v => arrange v key on)
+  | .arrangeVisible id frame => put s id ((s.views id).map fun v => arrangePane v frame)
+  | .sizeInside id key z => put s id ((s.views id).map fun v => resizeZone v key z)
   | .positionInside id r p xs => put s id ((s.views id).map fun v => position v r p xs)
   | .details id a => put s id ((s.views id).map fun v => {v with areas := a})
   | .instrument id name dock => put s id ((s.views id).map fun v => placeInstrument v name dock)
@@ -528,6 +567,8 @@ def controls := Json.mkObj [
   ("historyLimit", toJson Canvas.historyLimit),
   ("layoutLimit", toJson Canvas.layoutLimit),
   ("nudge", toJson (2 : Nat)),
+  ("zoneWidth", toJson [Canvas.smallest.width, Canvas.largest.width]),
+  ("zoneHeight", toJson [Canvas.smallest.height, Canvas.largest.height]),
   ("allowWheel", Json.mkObj [("native", toJson (allowWheel true)), ("idle", toJson (allowWheel false))]),
   ("detail", Json.mkObj [("Overview", toJson (reveal .overview 0)),
     ("Minimal", toJson (expose .minimal 0 false)), ("Maximum", toJson (reveal .maximum 0)),
