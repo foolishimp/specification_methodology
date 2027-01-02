@@ -13,6 +13,7 @@ import {harbour} from '../studies/world-canvas/examples.mjs'
 import {encode} from '../studies/world-canvas/candidate/machine.ts'
 import {wheelIntent} from '../studies/navigation-calculus-5/input.mjs'
 import {cameraInput} from '../studies/world-canvas/navigation.mjs'
+import {defaults} from '../studies/world-canvas/tuning.mjs'
 import {divider,leaves,slots,nextPane,resize} from '../studies/world-canvas/layout.mjs'
 import policy from '../design/editor/controls.json' with {type:'json'}
 
@@ -30,6 +31,25 @@ test('the editor implements the atlas signals in every projected mode',()=>{
       else {
         assert.ok(after.k<1)
         for(const axis of ['x','y'])assert.ok(Math.abs(after[axis]+point[axis]/after.k-point[axis])<1e-8)
+      }
+    }
+  }
+})
+test('wheel forward zooms in on either target with vertical, Shift and inverted device readings',()=>{
+  for(const scope of ['canvas','pointer'])for(const shifted of [false,true]){
+    const target=shifted?policy.rules.switchTarget[scope]:scope
+    for(const inverted of [false,true])for(const forward of [true,false]){
+      const delta=(forward!==inverted?-120:120)
+      const axes=shifted?[[0,delta],[delta,0],[delta,-delta/60]]:[[0,delta]]
+      for(const [deltaX,deltaY] of axes){
+        const event={deltaX,deltaY,shiftKey:shifted,webkitDirectionInvertedFromDevice:inverted}
+        let scale
+        const handler=cameraInput({preference:'auto',size:{w:800,h:600},
+          tuning:{...defaults,scope},
+          setCamera:f=>{assert.equal(target,'canvas');scale=f({x:0,y:0,k:1}).k},
+          localZoom:(id,factor)=>{assert.equal(target,'pointer');scale=factor}})
+        handler.wheel(event,{x:0,y:0},wheelIntent(event,'auto'),'east',target)
+        assert.equal(scale,Math.exp((forward?120:-120)*.00235))
       }
     }
   }

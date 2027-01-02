@@ -973,6 +973,43 @@ test('Shift zoom toggles the hovered pane until switched back and keeps its loca
   assert.equal(await project(p),before)
 })
 
+test('wheel forward and back at one point reverse the same reveal before and after a Shift tap',async t=>{
+  const {p,board}=await open(t)
+  const east=board.locator('.building[data-unit="east"]')
+  const original=await geometry(east),camera=await transform(board)
+  const x=original.x+original.width/2,y=original.y+original.height/2
+  await p.mouse.move(x,y)
+  let time=0
+  async function roll(deltaY:number){
+    time+=300
+    await p.evaluate(({x,y,deltaY,time})=>{
+      const e=new WheelEvent('wheel',{clientX:x,clientY:y,deltaY,bubbles:true,cancelable:true})
+      Object.defineProperty(e,'timeStamp',{value:time})
+      document.elementFromPoint(x,y)!.dispatchEvent(e)
+    },{x,y,deltaY,time})
+    await settle(p)
+  }
+  for(const target of ['Canvas','Under pointer']){
+    if(target==='Under pointer')await p.keyboard.press('Shift')
+    assert.equal(await zoomTarget(board),'Zoom target · '+target)
+    await roll(-120)
+    const opened=await geometry(board.locator('[data-path="east"]'))
+    assert.ok(opened.width>original.width)
+    assert.equal((await transform(board))===camera,target==='Under pointer')
+    await roll(120)
+    assert.equal(await board.locator('[data-path="east"]').count(),0)
+    assert.deepEqual(await geometry(east),original)
+    assert.equal(await transform(board),camera)
+  }
+  // Once the burst ends the child under that same point is a new target.
+  await roll(-120)
+  const frame=board.locator('[data-path="east"]'),box=await geometry(frame)
+  time+=800
+  await roll(-120)
+  assert.deepEqual(await geometry(frame),box)
+  assert.equal(await frame.locator('.layer[data-local]').count(),1)
+})
+
 test('Shift zoom held for a roll works both ways, including swapped wheel axes and empty space',async t=>{
   const {p,board}=await open(t)
   const east=board.locator('.building[data-unit="east"]'),west=board.locator('.building[data-unit="west"]')

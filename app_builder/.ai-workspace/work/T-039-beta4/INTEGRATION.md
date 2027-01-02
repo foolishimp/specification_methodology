@@ -2,6 +2,12 @@
 
 1 January 2027, Adelaide. Jim requested “fix items 1-6” after a23864bf7. Executive coordination ends here. Direct local Writer on T-039 for the Main tenant, its design, offline application, editor and checks, local evidence, names and isolated trials. Return to Jim for assessment. High effort on grant, identity and execution controls. The optional starter does not apply. Follow the installed beta.4 sources and the [prior trace](TRACE.md). Preserve original evidence and all independent findings. No peer, managed file, release, ticket transition, external effect or fresh intake grant.
 
+## Wheel direction across zoom targets
+
+2 January 2027 · [T-047](../../tickets/backlog/T-047-split-canvas-parity.md) · P0 ticket, proposed S3. Jim reported a reversal between modes. In Chromium, a backward roll 300 ms after opening East shrank a newly exposed child at the same point. A stationary wheel now keeps its target for the existing 700 ms burst. Move to a child or pause to start a new burst. Both targets use forward for zoom in and backward for zoom out, including Shift axis changes and WebKit's device inversion flag. This corrects the input adapter under `mv.canvas.10`. The 59 Lean checks passed.
+
+The [browser reversal](../../../build_tenants/main/tests/canvas-tuning.test.ts) and [device direction](../../../build_tenants/main/tests/observers.mjs) tests failed before the change and passed after it. On [the preview](http://127.0.0.1:4184/canvas.html#nested) Chromium restored the starting view after a Shift tap. With Instant motion, simulated AppKit rolls in macOS WebKit took East from 325 to 344.7 pixels and back on both targets. Physical Safari input remains open. All 776 Main tests passed without skips. The [nine paired checks](../../../build_tenants/main/studies/world-canvas/trial/evidence-direction-v4.0.0-beta.4.json) replayed and all 92 input hashes matched. Served canvas `41a3f841a951d624`.
+
 ## Switch the zoom target with Shift
 
 2 January 2027 · [T-047](../../tickets/backlog/T-047-split-canvas-parity.md). Jim asked for a lasting mode switch. On [the canvas](http://127.0.0.1:4184/canvas.html#nested) point at a pane and tap Shift. [The target changes](shift-target.png) between Canvas and Under pointer. The toolbar and gear use the same choice. A pinch or wheel roll while holding Shift uses the opposite target for that gesture. Sideways scrolling without Shift still pans. Switching targets keeps the local scales. Fit all and Clear local zoom reset them.

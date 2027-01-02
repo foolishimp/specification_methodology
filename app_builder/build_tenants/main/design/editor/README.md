@@ -180,6 +180,13 @@ and focus loss cannot commit a switch. Switching preserves both the camera
 and existing local scales. Save defaults uses the chosen target. A held
 modifier belongs to the device and never enters a saved view.
 
+Wheel forward zooms in and backward zooms out on either target. Decode
+the device direction once, including a Shift roll on the horizontal axis.
+Keep a stationary wheel burst on its starting occurrence through a reveal
+so reversing the roll reverses that same magnification. A new burst or a
+move to a child can pick a new occurrence. Pan and pinch retain their own
+direction conventions.
+
 **Freeze parent and drill through** is an opt-in setting for automatic
 detail in either mode. Use Enter model at the root and Drill through
 at each deeper placement. At entry keep the parent scale fixed. Apply

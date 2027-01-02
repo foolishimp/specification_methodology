@@ -8,7 +8,7 @@ The [STDO and Builder trial](viewport/README.md) exercises a separate local proc
 
 The [Harbour Works trial](trial/README.md) runs a six-command schedule while panes follow, pin and reconnect. It also measures work and response size through the browser using the static Builder catalogue. See the [T-037 restart instructions](../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) for the verified installation and open decisions.
 
-The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-shift-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
+The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-direction-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
 
 ## Open the canvas
 
@@ -41,6 +41,9 @@ and try a spread on a model. Press Escape to close it.
   The button beside the zoom controls shows the target and switches it too.
   The choice stays in effect until you switch back. Local scales stay in
   place. Use **Clear local zoom** or **Fit all** to remove them.
+* Roll **forward to zoom in** and **backward to zoom out** in both modes.
+  Keep the pointer still to reverse a roll on the same model as it opens.
+  Move to a child or pause for a moment to start a new roll on that child.
 * **Hold Shift** during a pinch or wheel roll to use the other target once.
   Start the pinch with Shift down. The gesture keeps its target until it
   ends. Shift-wheel zooms in every input mode. Scroll sideways without

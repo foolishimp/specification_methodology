@@ -182,6 +182,13 @@ export function drillZoom(state,target,factor,start=centre,end=start,size,t){
   return {spatial:camera,magnifications:scales}
 }
 
+// The atlas expects a negative delta for a forward roll. Shift can put
+// that roll on X, and WebKit can report a reversed device direction.
+function wheelDelta(e,shifted){
+  const delta=shifted&&Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+  return e.webkitDirectionInvertedFromDevice?-delta:delta
+}
+
 export function cameraInput({size,setCamera,cancel,busy,limit,preference,tuning=defaults,target,localZoom,drill,shift}){
   function zoom(factor,start,end,ms,hit,scope=tuning.scope){
     if(hit&&drill&&drill(hit,factor,start,end,ms,scope))return
@@ -207,7 +214,7 @@ export function cameraInput({size,setCamera,cancel,busy,limit,preference,tuning=
         setCamera(c=>magnify(c,1,{x:dx*speed,y:dy*speed},centre),0)
       }else{
         const gain=kind==='pinch'?tuning.pinch:tuning.wheel
-        const delta=signal==='shiftWheel'?(e.deltaY||e.deltaX):e.deltaY
+        const delta=kind==='pinch'?e.deltaY:wheelDelta(e,signal==='shiftWheel')
         const factor=wheelFactor(delta*unit,kind,preference)**(gain/100)
         const duration=kind==='zoom'&&Math.abs(Math.log(factor))>.12?Math.round(tuning.duration*.45):0
         zoom(factor,point,point,duration,hit,scope)

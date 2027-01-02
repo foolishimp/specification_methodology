@@ -27,7 +27,7 @@ const sources=()=>Object.fromEntries([
 ].map(name=>[name,createHash('sha256').update(readFileSync(file(name))).digest('hex')]))
 const initial=sources()
 const data=execute(await prepare(),'original')
-const record='evidence-shift-'+data.pins.uri.split('/').at(-2)+'.json'
+const record='evidence-direction-'+data.pins.uri.split('/').at(-2)+'.json'
 const source=JSON.stringify(data)
 function exercise(control) {
   const args=control?['--import','./mutate.mjs','exercise.mjs']:['exercise.mjs']

@@ -107,10 +107,12 @@ export function useMapInput(ref,callbacks,enabled=true){
       const point=pointer(e),scope=scopeOf(e,h)
       if(!burst||e.timeStamp-burst.time>700||burst.preference!==h.preference||burst.scope!==scope)burst={}
       const kind=wheelIntent(e,'auto',burst)
-      // Hold one occurrence through a trackpad burst, including when
-      // a detail transition replaces the node under the cursor.
-      const held=kind===burst.kind&&e.timeStamp-burst.time<180&&
-        Math.hypot(point.x-burst.point.x,point.y-burst.point.y)<10
+      // A wheel can pause between detents while a reveal replaces the
+      // element under a stationary cursor. Keep that occurrence for the
+      // whole burst. Allow brief movement during continuous gestures.
+      const travel=burst.point?Math.hypot(point.x-burst.point.x,point.y-burst.point.y):Infinity
+      const held=kind===burst.kind&&((kind!=='pinch'&&travel===0)||
+        (e.timeStamp-burst.time<180&&travel<10))
       const hit=held?burst.hit:h.target?.(point,e.target,scope)
       burst={time:e.timeStamp,preference:h.preference,fine:kind==='pan'&&!e.shiftKey,kind,hit,point,scope}
       if(kind==='pinch'){
