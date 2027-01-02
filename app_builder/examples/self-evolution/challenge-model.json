@@ -1,0 +1,329 @@
+{
+  "format": "multiverse.model/1",
+  "id": "return-paths",
+  "revision": "1",
+  "title": "Can I get back to my decision?",
+  "owner": "Multiverse Executive",
+  "summary": "A paper challenge. Test which step a modeller chose, where feedback goes and when an earlier permission no longer holds.",
+  "items": [
+    {
+      "id": "meeting",
+      "title": "One record, two origins",
+      "kind": "Navigation question",
+      "summary": "Open Ledger proposal from the Multiverse comparison, then from Oil and power. From the same record, where should Back take you?",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "First origin",
+          "source": "examples/self-evolution/project.json · self-evolution revision 4 · compare",
+          "detail": "Compare the two versions cites oil-accounts revision 1, item batch, through informed by. The question is whether a change would cause an unintended action."
+        },
+        {
+          "title": "Second origin",
+          "source": "examples/self-evolution/project.json · delivery-review revision B · adjust",
+          "detail": "Review adjustments cites the same item through informed by. Here the question is how to handle a dispute. Both origins need their own return path."
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "Follow the layers",
+      "kind": "Proposed route",
+      "summary": "Pause on the step. Move from application to step to evidence. Keep the path visible as detail appears. Return to the exact link used.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Challenge the movement",
+          "source": ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md · Can I change perspective without losing my place?",
+          "detail": "A deliberate visit can change the trail. Passing through a frame of an animation cannot create another visit or advance paused time."
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "title": "Go straight there",
+      "kind": "Proposed route",
+      "summary": "Choose Ledger proposal by its exact source link. Jump directly with motion off. Show the application, step and source. Which step will receive feedback?",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Compare routes",
+          "source": ".ai-workspace/tickets/backlog/T-018-explore-a-layered-canvas.md · What would rule a design out?",
+          "detail": "Check the same view, focus, overlay, selection and paused time on return. Close a temporary visit without saving it. Only a deliberate choice could keep a place. A missing path stays unknown."
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "title": "Back to which step?",
+      "kind": "Counterexample",
+      "summary": "Suppose Back remembers only the destination. Both visits end on the same item, so one return is wrong. Check each occurrence against its own origin.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Proposed check",
+          "source": "examples/self-evolution/interaction-study.md · Try to break the plan",
+          "detail": "Try the two origins in either order. Return to the precise link and close to its step. A correction bound to the other step refutes the design."
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "title": "Move focus while paused",
+      "kind": "Counterexample",
+      "summary": "Select the upgrade. Pause the proposed queue and move focus to the oil adjustment. Inspect must still show the upgrade evidence if permission and the link still hold.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "First possible mismatch",
+          "source": "examples/self-evolution/interaction-study.md · Six paper traces",
+          "detail": "The failure comes at Inspect if it rereads focus as intent. Keep the earlier choice visible. On ambiguity ask which target the modeller means."
+        }
+      ]
+    },
+    {
+      "id": "permission",
+      "title": "Withdraw permission",
+      "kind": "Proposed refusal",
+      "summary": "Revoke access to the selected record while paused. On resume, stop before showing the restricted details. An old receipt or a new focus cannot restore permission.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Test separately",
+          "source": "specification/requirements/UX.md · REQ-UX-001 Keep both views consistent",
+          "detail": "Change only the target revision, only the link, then only the permission. Each change requires a fresh check. Record any disclosure or dispatch."
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "title": "Restart without a reply",
+      "kind": "Proposed recovery",
+      "summary": "The earlier request may have happened. Keep its outcome unknown. Show independent history. No second send, no dependent action and no live handler in Play.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Test a late reply",
+          "source": "specification/requirements/UX.md · REQ-UX-002 Recover interrupted actions",
+          "detail": "A reply to a different request settles nothing. Match owner evidence to the same request and revision. A result never grants permission for another effect."
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "title": "Start with two cards",
+      "kind": "Proposed experiment",
+      "summary": "Let a modeller choose a source and predict what Inspect will show. Move focus, then withdraw access in a separate attempt. Stop at the first wrong target, return or effect.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Decision for Jim",
+          "source": "examples/self-evolution/interaction-study.md · Smallest next experiment",
+          "detail": "Try Select and Inspect on paper with a visible choice and a keyboard route. The general queue, gestures and animation remain open. No proof or live operation follows."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "meeting",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "layers"
+      },
+      "kind": "relation",
+      "label": "follow the layers"
+    },
+    {
+      "from": "meeting",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "jump"
+      },
+      "kind": "relation",
+      "label": "try a direct jump"
+    },
+    {
+      "from": "layers",
+      "to": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "kind": "evidence",
+      "label": "inspect the shared record"
+    },
+    {
+      "from": "jump",
+      "to": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "kind": "evidence",
+      "label": "inspect the shared record"
+    },
+    {
+      "from": "layers",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "back"
+      },
+      "kind": "relation",
+      "label": "check the return"
+    },
+    {
+      "from": "jump",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "back"
+      },
+      "kind": "relation",
+      "label": "check the return"
+    },
+    {
+      "from": "back",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "focus"
+      },
+      "kind": "relation",
+      "label": "pause before Inspect"
+    },
+    {
+      "from": "focus",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "permission"
+      },
+      "kind": "relation",
+      "label": "change access instead"
+    },
+    {
+      "from": "permission",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "missing"
+      },
+      "kind": "relation",
+      "label": "lose the earlier reply"
+    },
+    {
+      "from": "missing",
+      "to": {
+        "model": "return-paths",
+        "revision": "1",
+        "item": "trial"
+      },
+      "kind": "relation",
+      "label": "reduce the experiment"
+    },
+    {
+      "from": "meeting",
+      "to": {
+        "model": "evolution",
+        "revision": "1",
+        "item": "compare"
+      },
+      "kind": "evidence",
+      "label": "inspect the upgrade question"
+    },
+    {
+      "from": "meeting",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "oil"
+      },
+      "kind": "evidence",
+      "label": "inspect the adjustment question"
+    },
+    {
+      "from": "back",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "return"
+      },
+      "kind": "evidence",
+      "label": "distinguish Undo and Rewind"
+    },
+    {
+      "from": "focus",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "stale"
+      },
+      "kind": "evidence",
+      "label": "change one premise"
+    },
+    {
+      "from": "permission",
+      "to": {
+        "model": "assurance",
+        "revision": "1",
+        "item": "boundary"
+      },
+      "kind": "evidence",
+      "label": "check the live boundary"
+    },
+    {
+      "from": "missing",
+      "to": {
+        "model": "stdo-ux",
+        "revision": "1",
+        "item": "receipt"
+      },
+      "kind": "evidence",
+      "label": "match the outcome"
+    },
+    {
+      "from": "missing",
+      "to": {
+        "model": "oil-results",
+        "revision": "1",
+        "item": "basis"
+      },
+      "kind": "evidence",
+      "label": "inspect an independent reporting rule"
+    },
+    {
+      "from": "permission",
+      "to": {
+        "model": "oil-regulation",
+        "revision": "1",
+        "item": "review"
+      },
+      "kind": "evidence",
+      "label": "distinguish the reviewer"
+    },
+    {
+      "from": "trial",
+      "to": {
+        "model": "workstreams",
+        "revision": "1",
+        "item": "A"
+      },
+      "kind": "evidence",
+      "label": "check the saved visit"
+    },
+    {
+      "from": "trial",
+      "to": {
+        "model": "workstreams",
+        "revision": "1",
+        "item": "B"
+      },
+      "kind": "evidence",
+      "label": "check the proposed interaction"
+    }
+  ]
+}

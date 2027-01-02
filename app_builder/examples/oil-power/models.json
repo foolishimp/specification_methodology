@@ -1,0 +1,2311 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-terminal",
+    "revision": "1",
+    "title": "Oil terminal",
+    "summary": "A fictional oil shipment on one day. All times use the terminal clock.",
+    "owner": "Jetty crew",
+    "items": [
+      {
+        "id": "transfer",
+        "title": "Shipment 42",
+        "kind": "Oil shipment",
+        "summary": "Was the delivery on time, and how much energy did it use? Trace the deadline and pump readings for one synthetic shipment.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Berth 3 assignment",
+            "source": "Synthetic transfer sheet · 42",
+            "detail": "Auxiliary pump P3 served only Shipment 42 during this transfer. The energy boundary covers that pump alone."
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "Transfer complete",
+        "kind": "Operator’s view",
+        "summary": "The operator saw the oil transfer finish at 17:55. By 18:00 the operator knows it is complete.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Operator’s handover",
+            "source": "Synthetic jetty log · 42",
+            "detail": "17:55 · The last oil for Shipment 42 passed the transfer point at berth 3."
+          }
+        ]
+      },
+      {
+        "id": "reviewer",
+        "title": "Reviewer at 18:00",
+        "kind": "Reviewer’s view",
+        "summary": "At 18:00 the reviewer cannot confirm delivery. The entry is absent from the review queue.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Queue at the cutoff",
+            "source": "Synthetic review desk · 42",
+            "detail": "North Quay’s reviewer can see only the service queue. No entry for Shipment 42 is visible at 18:00."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "transfer",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "finish"
+        },
+        "kind": "relation",
+        "label": "ends with"
+      },
+      {
+        "from": "finish",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "reviewer"
+        },
+        "kind": "relation",
+        "label": "ask at cutoff"
+      },
+      {
+        "from": "reviewer",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "entry"
+        },
+        "kind": "relation",
+        "label": "look ahead"
+      },
+      {
+        "from": "transfer",
+        "to": {
+          "model": "oil-meter",
+          "revision": "1",
+          "item": "power"
+        },
+        "kind": "relation",
+        "label": "metered by"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-log",
+    "revision": "1",
+    "title": "Service log",
+    "summary": "The original record and a separate early entry scenario for Shipment 42.",
+    "owner": "Review desk",
+    "items": [
+      {
+        "id": "entry",
+        "title": "Service entry",
+        "kind": "Original record",
+        "summary": "At 18:07 the entry first reaches the reviewer. It reports the transfer finished at 17:55.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Service log 42",
+            "source": "Synthetic entry receipt · 42",
+            "detail": "18:07 · The service records Shipment 42 and makes it visible to the reviewer."
+          }
+        ]
+      },
+      {
+        "id": "accepted",
+        "title": "Reviewer accepts",
+        "kind": "Original decision",
+        "summary": "North Quay’s reviewer accepted Shipment 42 at 18:15 after reading the original entry.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Decision log 42",
+            "source": "Synthetic review receipt · 42",
+            "detail": "18:15 · The reviewer accepts the delivery. This decision belongs to the original record."
+          }
+        ]
+      },
+      {
+        "id": "early",
+        "title": "Earlier entry",
+        "kind": "Alternative record",
+        "summary": "Suppose the service had made the entry visible at 17:57. Keep the physical finish unchanged.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Earlier service time",
+            "source": "Synthetic scenario · early entry",
+            "detail": "17:57 · This copy assumes a faster service for Shipment 42."
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Review in the copy",
+        "kind": "Open decision",
+        "summary": "Acceptance remains open. Can a reviewer decide before the cutoff?",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Missing decision",
+            "source": "Synthetic scenario · early entry",
+            "detail": "The copy supplies no reviewer availability, authority or decision. It cannot inherit the original acceptance."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "entry",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "accepted"
+        },
+        "kind": "relation",
+        "label": "then reviewed"
+      },
+      {
+        "from": "early",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "review"
+        },
+        "kind": "relation",
+        "label": "needs review"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-deal",
+    "revision": "1",
+    "title": "Delivery terms",
+    "summary": "Compare three fictional definitions of delivery against the same cutoff.",
+    "owner": "Deal team",
+    "items": [
+      {
+        "id": "cutoff",
+        "title": "Deal cutoff",
+        "kind": "Deadline",
+        "summary": "The selected event must occur by 18:00 inclusive on the transfer day. The original deal uses the service entry.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Fictional delivery clause",
+            "source": "Synthetic deal sheet · 42",
+            "detail": "18:00 · Use the same cutoff when trying a different event."
+          }
+        ]
+      },
+      {
+        "id": "timing",
+        "title": "Recording deadline",
+        "kind": "Delivery finding",
+        "summary": "Shipment 42 was 7 minutes late under the recording rule. The service first recorded it at 18:07.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Compare the entry with the cutoff",
+            "source": "Synthetic deal check · recording",
+            "detail": "Compare the service time with the deadline on the same clock. Try another term or inspect the pump."
+          }
+        ],
+        "requires": [
+          "cutoff",
+          "entry"
+        ]
+      },
+      {
+        "id": "physical",
+        "title": "Transfer deadline",
+        "kind": "Alternative term",
+        "summary": "The transfer finished 5 minutes early if the physical handover counts.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Compare the finish with the cutoff",
+            "source": "Synthetic deal check · transfer",
+            "detail": "Use the operator’s finish time. The reviewer still needs evidence to confirm it."
+          }
+        ],
+        "requires": [
+          "cutoff",
+          "finish"
+        ]
+      },
+      {
+        "id": "acceptance",
+        "title": "Acceptance deadline",
+        "kind": "Alternative term",
+        "summary": "Acceptance was 15 minutes late if the reviewer’s decision counts.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Compare acceptance with the cutoff",
+            "source": "Synthetic deal check · acceptance",
+            "detail": "Use the recorded decision in the original case. A service entry alone cannot establish acceptance."
+          }
+        ],
+        "requires": [
+          "cutoff",
+          "decision"
+        ]
+      },
+      {
+        "id": "earlier",
+        "title": "Earlier recording",
+        "kind": "Alternative entry",
+        "summary": "An entry at 17:57 would be 3 minutes early. That leaves three minutes for a review.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Compare the earlier entry with the cutoff",
+            "source": "Synthetic deal check · early entry",
+            "detail": "Only the service time changes. Inspect the separate review question before judging acceptance."
+          }
+        ],
+        "requires": [
+          "cutoff",
+          "entry"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "timing",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "cutoff"
+        },
+        "kind": "input",
+        "label": "due by",
+        "input": "cutoff"
+      },
+      {
+        "from": "timing",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "entry"
+        },
+        "kind": "input",
+        "label": "time of entry",
+        "input": "entry"
+      },
+      {
+        "from": "timing",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "transfer"
+        },
+        "kind": "relation",
+        "label": "check the pump"
+      },
+      {
+        "from": "timing",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "acceptance"
+        },
+        "kind": "relation",
+        "label": "require acceptance"
+      },
+      {
+        "from": "timing",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "physical"
+        },
+        "kind": "relation",
+        "label": "require transfer"
+      },
+      {
+        "from": "timing",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "earlier"
+        },
+        "kind": "relation",
+        "label": "record sooner"
+      },
+      {
+        "from": "physical",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "cutoff"
+        },
+        "kind": "input",
+        "label": "due by",
+        "input": "cutoff"
+      },
+      {
+        "from": "physical",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "finish"
+        },
+        "kind": "input",
+        "label": "time of finish",
+        "input": "finish"
+      },
+      {
+        "from": "acceptance",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "cutoff"
+        },
+        "kind": "input",
+        "label": "due by",
+        "input": "cutoff"
+      },
+      {
+        "from": "acceptance",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "accepted"
+        },
+        "kind": "input",
+        "label": "decision time",
+        "input": "decision"
+      },
+      {
+        "from": "earlier",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "cutoff"
+        },
+        "kind": "input",
+        "label": "due by",
+        "input": "cutoff"
+      },
+      {
+        "from": "earlier",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "early"
+        },
+        "kind": "input",
+        "label": "entry in copy",
+        "input": "entry"
+      },
+      {
+        "from": "earlier",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "review"
+        },
+        "kind": "relation",
+        "label": "ask about review"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-meter",
+    "revision": "1",
+    "title": "Pump meter",
+    "summary": "Electricity used by auxiliary pump P3 during one transfer, with a lower power alternative.",
+    "owner": "Meter team",
+    "items": [
+      {
+        "id": "power",
+        "title": "Pump power",
+        "kind": "Constant power",
+        "summary": "The meter shows a constant 5 kW while P3 pumps Shipment 42. Find the run interval to work out energy.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Power reading",
+            "source": "Synthetic meter sheet · P3",
+            "detail": "Pump P3 drew 5 kW throughout Shipment 42. The meter records power in kilowatts."
+          }
+        ]
+      },
+      {
+        "id": "energy",
+        "title": "Pump energy",
+        "kind": "Energy finding",
+        "summary": "Pump P3 used 15 kWh for Shipment 42. It ran at 5 kW for 3 h. This covers the auxiliary pump alone.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Multiply power by elapsed hours",
+            "source": "Synthetic energy check · P3",
+            "detail": "Use the power and the uninterrupted run interval for the same pump and shipment. This excludes other equipment."
+          }
+        ],
+        "requires": [
+          "power",
+          "interval"
+        ]
+      },
+      {
+        "id": "lower",
+        "title": "Lower power",
+        "kind": "Alternative power",
+        "summary": "Try 4 kW over the same interval. This assumes the duration stays fixed.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Lower setting",
+            "source": "Synthetic scenario · P3",
+            "detail": "Pump P3 draws 4 kW in this copy. Whether it could transfer the same oil in that time is unknown."
+          }
+        ]
+      },
+      {
+        "id": "revised",
+        "title": "Revised energy",
+        "kind": "Alternative energy",
+        "summary": "At 4 kW for the same 3 h, the pump would use 12 kWh.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Compare the lower setting",
+            "source": "Synthetic energy check · lower power",
+            "detail": "This comparison changes only the assumed power. It supplies no new delivery record."
+          }
+        ],
+        "requires": [
+          "power",
+          "interval"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "power",
+        "to": {
+          "model": "oil-clock",
+          "revision": "1",
+          "item": "interval"
+        },
+        "kind": "relation",
+        "label": "see run time"
+      },
+      {
+        "from": "energy",
+        "to": {
+          "model": "oil-meter",
+          "revision": "1",
+          "item": "power"
+        },
+        "kind": "input",
+        "label": "draw",
+        "input": "power"
+      },
+      {
+        "from": "energy",
+        "to": {
+          "model": "oil-clock",
+          "revision": "1",
+          "item": "interval"
+        },
+        "kind": "input",
+        "label": "duration",
+        "input": "interval"
+      },
+      {
+        "from": "energy",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "timing"
+        },
+        "kind": "relation",
+        "label": "check delivery"
+      },
+      {
+        "from": "power",
+        "to": {
+          "model": "oil-meter",
+          "revision": "1",
+          "item": "lower"
+        },
+        "kind": "relation",
+        "label": "try 4 kW"
+      },
+      {
+        "from": "revised",
+        "to": {
+          "model": "oil-meter",
+          "revision": "1",
+          "item": "lower"
+        },
+        "kind": "input",
+        "label": "alternate draw",
+        "input": "power"
+      },
+      {
+        "from": "revised",
+        "to": {
+          "model": "oil-clock",
+          "revision": "1",
+          "item": "interval"
+        },
+        "kind": "input",
+        "label": "duration",
+        "input": "interval"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-clock",
+    "revision": "1",
+    "title": "Run log",
+    "summary": "The operating interval comes from a separate clock record.",
+    "owner": "Pump crew",
+    "items": [
+      {
+        "id": "interval",
+        "title": "Run interval",
+        "kind": "Operating time",
+        "summary": "P3 ran continuously from 14:55 until 17:55 on the same day. That is 3 h of pumping.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Pump P3 log",
+            "source": "Synthetic operating log · 42",
+            "detail": "Pump P3 served Shipment 42 from 14:55 to 17:55 without a break."
+          }
+        ]
+      }
+    ],
+    "links": []
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-supply",
+    "revision": "1",
+    "title": "Production and shipping",
+    "summary": "One fictional oil lot and a barge transfer. Quantities are barrels (bbl). All costs are in US dollars.",
+    "owner": "Producer",
+    "items": [
+      {
+        "id": "lot",
+        "title": "Production lot L42",
+        "kind": "Oil production",
+        "summary": "The producer made 1,020 bbl of oil in lot L42 at $60 per barrel.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Production report",
+            "source": "Synthetic shore tank · L42",
+            "detail": "The producer placed 1,020 bbl in the shore tank at $60 per barrel. Track the barrel cost separately from freight and power."
+          }
+        ],
+        "requires": [
+          "gross",
+          "separated",
+          "assay"
+        ]
+      },
+      {
+        "id": "shipped",
+        "title": "Barge shipment",
+        "kind": "Shipping record",
+        "summary": "A barge loaded 1,000 bbl from L42 for North Quay as Shipment 42.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Barge receipt",
+            "source": "Synthetic berth 3 · 42",
+            "detail": "The crew loaded 1,000 bbl from L42 onto barge B3 at the producer’s jetty. Berth 3 is the receiving terminal."
+          }
+        ],
+        "requires": [
+          "reservation",
+          "loading"
+        ]
+      },
+      {
+        "id": "stock",
+        "title": "Shore balance",
+        "kind": "Inventory",
+        "summary": "The shore tank retains 20 bbl of L42. At the lot cost those barrels carry $1,200.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Reconcile the tank",
+            "source": "Synthetic inventory check · L42",
+            "detail": "Subtract the load from the produced quantity. Assume no other movements or losses."
+          }
+        ],
+        "requires": [
+          "lot",
+          "shipped"
+        ]
+      },
+      {
+        "id": "freight",
+        "title": "Barge freight",
+        "kind": "Transport charge",
+        "summary": "Barge freight for Shipment 42 cost $2,000.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Barge charge",
+            "source": "Synthetic freight invoice · 42",
+            "detail": "One voyage charge of $2,000 applies to Shipment 42."
+          }
+        ]
+      },
+      {
+        "id": "tariff",
+        "title": "Electricity rate",
+        "kind": "Meter tariff",
+        "summary": "Apply the flat tariff only to P3 during this transfer.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Flat tariff",
+            "source": "Synthetic utility sheet · P3",
+            "detail": "Electricity for P3 costs $0.20 per kWh, with no fixed fee."
+          }
+        ]
+      },
+      {
+        "id": "electricity",
+        "title": "Power charge",
+        "kind": "Auxiliary cost",
+        "summary": "Pump P3 used $3 of electricity at $0.20 per kWh. This covers the auxiliary pump alone.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Metered cost",
+            "source": "Synthetic charge calculation · P3",
+            "detail": "Multiply P3 energy by the tariff. Production, propulsion and other equipment are outside this meter."
+          }
+        ],
+        "requires": [
+          "energy",
+          "tariff"
+        ]
+      },
+      {
+        "id": "field",
+        "title": "Field intake",
+        "kind": "Production log",
+        "summary": "Well W4 supplied the separator. The field operator measured 1,050 bbl of liquid before separation.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Inlet meter",
+            "source": "Synthetic producer log · W4",
+            "detail": "08:00 · The inlet total is 1,050 bbl of oil and water. All volumes use the same fictional reference conditions."
+          }
+        ]
+      },
+      {
+        "id": "separated",
+        "title": "Separated water",
+        "kind": "Separator log",
+        "summary": "The operator removed 30 bbl of water before oil entered shore storage.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Water meter",
+            "source": "Synthetic separator log · W4",
+            "detail": "08:30 · The operator recorded 30 bbl of water. Assume additive volumes and no other losses on this basis."
+          }
+        ]
+      },
+      {
+        "id": "assay",
+        "title": "Lot assay",
+        "kind": "Producer test",
+        "summary": "The lab identified the separated oil as grade Q and cleared the batch for the producer’s shore tank.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Grade result",
+            "source": "Synthetic producer lab · L42",
+            "detail": "09:00 · Sample W4-Q matched the fictional grade Q for saleable oil. The buyer checks the grade again at discharge."
+          }
+        ]
+      },
+      {
+        "id": "reservation",
+        "title": "Barge nomination",
+        "kind": "Shore reservation",
+        "summary": "The dispatcher reserves 1,000 bbl from L42 for barge B3, leaving 20 bbl available in the tank.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Dispatch check",
+            "source": "Synthetic shore orders · 42",
+            "detail": "10:00 · Reserve the nominated load for Shipment 42 only. The reservation moves no oil."
+          }
+        ],
+        "requires": [
+          "lot",
+          "order"
+        ]
+      },
+      {
+        "id": "order",
+        "title": "Load order",
+        "kind": "Shipping instruction",
+        "summary": "The dispatcher nominates B3 for 1,000 bbl from L42, bound for North Quay.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Nomination",
+            "source": "Synthetic shipping order · 42",
+            "detail": "09:45 · Load 1,000 bbl of grade Q. The barge master must return the actual quantity."
+          }
+        ]
+      },
+      {
+        "id": "loading",
+        "title": "Barge gauge",
+        "kind": "Custody receipt",
+        "summary": "The barge master acknowledged 1,000 bbl of L42 aboard B3 at the producer’s jetty.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Signed receipt",
+            "source": "Synthetic load ticket · B3",
+            "detail": "11:00 · The master took custody of 1,000 bbl for Shipment 42. The order and this observation are separate records."
+          }
+        ]
+      },
+      {
+        "id": "custody",
+        "title": "Barge voyage",
+        "kind": "Transport log",
+        "summary": "The master carried Shipment 42 from the producer’s jetty to North Quay. The berth crew took charge of discharge.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Voyage log",
+            "source": "Synthetic master’s report · B3",
+            "detail": "14:45 · B3 arrived at berth 3 with the L42 seal intact. The log identifies the cargo. It supplies no buyer measurement."
+          }
+        ]
+      },
+      {
+        "id": "discharge",
+        "title": "Berth discharge",
+        "kind": "Transfer record",
+        "summary": "At North Quay the berth crew discharged B3 from 14:55 to 17:55. P3 provided auxiliary power only.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Terminal report",
+            "source": "Synthetic berth 3 · 42",
+            "detail": "Match B3 and the cargo to the physical finish. Quantity and quality remain separate buyer observations."
+          }
+        ],
+        "requires": [
+          "load",
+          "voyage",
+          "finish"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "shipped",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "lot"
+        },
+        "kind": "relation",
+        "label": "drawn from"
+      },
+      {
+        "from": "shipped",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "transfer"
+        },
+        "kind": "relation",
+        "label": "at berth 3"
+      },
+      {
+        "from": "stock",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "lot"
+        },
+        "kind": "input",
+        "label": "opening lot",
+        "input": "lot"
+      },
+      {
+        "from": "stock",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "shipped"
+        },
+        "kind": "input",
+        "label": "loaded",
+        "input": "shipped"
+      },
+      {
+        "from": "shipped",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "freight"
+        },
+        "kind": "relation",
+        "label": "voyage cost"
+      },
+      {
+        "from": "electricity",
+        "to": {
+          "model": "oil-meter",
+          "revision": "1",
+          "item": "energy"
+        },
+        "kind": "input",
+        "label": "metered",
+        "input": "energy"
+      },
+      {
+        "from": "electricity",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "tariff"
+        },
+        "kind": "input",
+        "label": "priced at",
+        "input": "tariff"
+      },
+      {
+        "from": "lot",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "field"
+        },
+        "kind": "input",
+        "label": "gross liquid",
+        "input": "gross"
+      },
+      {
+        "from": "lot",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "separated"
+        },
+        "kind": "input",
+        "label": "less water",
+        "input": "separated"
+      },
+      {
+        "from": "lot",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "assay"
+        },
+        "kind": "input",
+        "label": "sample",
+        "input": "assay"
+      },
+      {
+        "from": "reservation",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "order"
+        },
+        "kind": "input",
+        "label": "nomination",
+        "input": "order"
+      },
+      {
+        "from": "reservation",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "lot"
+        },
+        "kind": "input",
+        "label": "available",
+        "input": "lot"
+      },
+      {
+        "from": "shipped",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "reservation"
+        },
+        "kind": "input",
+        "label": "reserved",
+        "input": "reservation"
+      },
+      {
+        "from": "shipped",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "loading"
+        },
+        "kind": "input",
+        "label": "loaded",
+        "input": "loading"
+      },
+      {
+        "from": "discharge",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "shipped"
+        },
+        "kind": "input",
+        "label": "carries",
+        "input": "load"
+      },
+      {
+        "from": "discharge",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "custody"
+        },
+        "kind": "input",
+        "label": "vessel",
+        "input": "voyage"
+      },
+      {
+        "from": "discharge",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "finish"
+        },
+        "kind": "input",
+        "label": "finished",
+        "input": "finish"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-fulfilment",
+    "revision": "1",
+    "title": "Customer fulfilment",
+    "summary": "Trace sale D42 to a quantity check, a grade check, a buyer decision and a separate invoice adjustment.",
+    "owner": "North Quay",
+    "items": [
+      {
+        "id": "allocation",
+        "title": "Allocate the load",
+        "kind": "Assignment",
+        "summary": "The parties assign all of Shipment 42 to sale D42. No other customer can claim the same barrels.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Allocation note",
+            "source": "Synthetic allocation · D42",
+            "detail": "Reserve the full barge load for North Quay against D42. The note identifies lot L42."
+          }
+        ],
+        "requires": [
+          "sale",
+          "shipped",
+          "discharge"
+        ]
+      },
+      {
+        "id": "quantity",
+        "title": "Quantity receipt",
+        "kind": "Buyer measurement",
+        "summary": "North Quay checked the full quantity at berth 3.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Buyer’s gauge sheet",
+            "source": "Synthetic receipt · 42",
+            "detail": "17:56 · The buyer measured 1,000 bbl for Shipment 42 on the original volume basis."
+          }
+        ]
+      },
+      {
+        "id": "quality",
+        "title": "Grade check",
+        "kind": "Quality record",
+        "summary": "The buyer required grade Q and the sample from L42 matched.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Sample certificate",
+            "source": "Synthetic quality note · D42",
+            "detail": "17:58 · The buyer’s lab recorded grade Q for L42. Its sample result does not reach the reviewer before the service entry."
+          }
+        ]
+      },
+      {
+        "id": "delivered",
+        "title": "Customer delivery",
+        "kind": "Fulfilment finding",
+        "summary": "North Quay accepted 1,000 bbl at 18:15. That leaves 0 bbl outstanding on sale D42.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Reconcile the order",
+            "source": "Synthetic fulfilment check · D42",
+            "detail": "Match allocation, buyer measurement and grade to the original decision. The remaining shore stock belongs to the producer."
+          }
+        ],
+        "requires": [
+          "allocation",
+          "quantity",
+          "quality",
+          "decision"
+        ]
+      },
+      {
+        "id": "agreement",
+        "title": "Credit agreement",
+        "kind": "Customer agreement",
+        "summary": "The parties agree an adjustment specifically for the late service entry. Acceptance time carries no penalty.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Agreed credit",
+            "source": "Synthetic adjustment note · D42",
+            "detail": "18:25 · Apply a $500 credit for late recording on the same invoice. The agreement covers only the original case."
+          }
+        ]
+      },
+      {
+        "id": "credit",
+        "title": "Invoice credit",
+        "kind": "Agreed adjustment",
+        "summary": "The parties agreed a $500 credit on invoice D42 for missing the recording deadline.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Apply the agreement",
+            "source": "Synthetic invoice adjustment · D42",
+            "detail": "Use the original late recording, the fulfilled delivery and the later agreement. The earlier forecast has no credit."
+          }
+        ],
+        "requires": [
+          "delivery",
+          "recording",
+          "agreement"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "allocation",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "committed to",
+        "input": "sale"
+      },
+      {
+        "from": "allocation",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "shipped"
+        },
+        "kind": "input",
+        "label": "assigned load",
+        "input": "shipped"
+      },
+      {
+        "from": "delivered",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "forecast"
+        },
+        "kind": "relation",
+        "label": "compare plan"
+      },
+      {
+        "from": "delivered",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "allocation"
+        },
+        "kind": "input",
+        "label": "order",
+        "input": "allocation"
+      },
+      {
+        "from": "delivered",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "quantity"
+        },
+        "kind": "input",
+        "label": "measured",
+        "input": "quantity"
+      },
+      {
+        "from": "delivered",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "quality"
+        },
+        "kind": "input",
+        "label": "grade",
+        "input": "quality"
+      },
+      {
+        "from": "delivered",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "accepted"
+        },
+        "kind": "input",
+        "label": "accepted by",
+        "input": "decision"
+      },
+      {
+        "from": "credit",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "delivered"
+        },
+        "kind": "input",
+        "label": "delivered",
+        "input": "delivery"
+      },
+      {
+        "from": "credit",
+        "to": {
+          "model": "oil-deal",
+          "revision": "1",
+          "item": "timing"
+        },
+        "kind": "input",
+        "label": "late record",
+        "input": "recording"
+      },
+      {
+        "from": "credit",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "agreement"
+        },
+        "kind": "input",
+        "label": "agreed terms",
+        "input": "agreement"
+      },
+      {
+        "from": "allocation",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "discharge"
+        },
+        "kind": "input",
+        "label": "received",
+        "input": "discharge"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-controls",
+    "revision": "1",
+    "title": "Port observation",
+    "summary": "Tidewater is fictional. Its port observer reports late entries to an officer who decides how to respond.",
+    "owner": "Port observer",
+    "items": [
+      {
+        "id": "rule",
+        "title": "Reporting rule",
+        "kind": "Fictional threshold",
+        "summary": "Tidewater asks the observer to report a service entry more than 5 minutes after the physical finish.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Exercise rule A",
+            "source": "Synthetic Tidewater rulebook",
+            "detail": "The trigger is a lag greater than 5 minutes. It is independent of the contract cutoff and any power use."
+          }
+        ]
+      },
+      {
+        "id": "monitor",
+        "title": "Monitor readings",
+        "kind": "Observation log",
+        "summary": "At 17:55 the port monitor saw discharge end. At 18:07 it received the entry and could measure the full delay.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Clock log",
+            "source": "Synthetic Tidewater monitor · 42",
+            "detail": "17:55 · Discharge ended. At 18:00 five minutes had elapsed with no entry. The first entry arrived at 18:07."
+          }
+        ]
+      },
+      {
+        "id": "observation",
+        "title": "Regulatory record",
+        "kind": "Exception check",
+        "summary": "The 12-minute delay exceeded the fictional 5-minute limit. The observer had to report the exception.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Compare the records",
+            "source": "Synthetic Tidewater check · 42",
+            "detail": "The full lag became known at 18:07. Compare the recorded times for the same load with the monitor log."
+          }
+        ],
+        "requires": [
+          "rule",
+          "shipment",
+          "monitor",
+          "finish",
+          "entry"
+        ]
+      },
+      {
+        "id": "receipt",
+        "title": "Filing receipt",
+        "kind": "Filed report",
+        "summary": "At 18:20 the observer sent exception 42 to the duty officer. The register acknowledged the report.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Record of filing",
+            "source": "Synthetic Tidewater register · 42",
+            "detail": "The duty officer must decide whether to request an explanation or close the case. Filing grants no clearance."
+          }
+        ]
+      },
+      {
+        "id": "clearance",
+        "title": "Port clearance",
+        "kind": "Open decision",
+        "summary": "No disposition is recorded. Ask the Tidewater duty officer for a decision.",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Missing decision",
+            "source": "Synthetic Tidewater desk · 42",
+            "detail": "The receipt, buyer acceptance and proposed accounts cannot establish regulatory clearance."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-controls",
+          "revision": "1",
+          "item": "rule"
+        },
+        "kind": "input",
+        "label": "threshold",
+        "input": "rule"
+      },
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "shipped"
+        },
+        "kind": "input",
+        "label": "check load",
+        "input": "shipment"
+      },
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-controls",
+          "revision": "1",
+          "item": "monitor"
+        },
+        "kind": "input",
+        "label": "clock log",
+        "input": "monitor"
+      },
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-terminal",
+          "revision": "1",
+          "item": "finish"
+        },
+        "kind": "input",
+        "label": "end time",
+        "input": "finish"
+      },
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-log",
+          "revision": "1",
+          "item": "entry"
+        },
+        "kind": "input",
+        "label": "entry time",
+        "input": "entry"
+      },
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-meter",
+          "revision": "1",
+          "item": "energy"
+        },
+        "kind": "relation",
+        "label": "same transfer"
+      },
+      {
+        "from": "observation",
+        "to": {
+          "model": "oil-controls",
+          "revision": "1",
+          "item": "receipt"
+        },
+        "kind": "relation",
+        "label": "reported in"
+      },
+      {
+        "from": "receipt",
+        "to": {
+          "model": "oil-controls",
+          "revision": "1",
+          "item": "clearance"
+        },
+        "kind": "relation",
+        "label": "ask officer"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-book",
+    "revision": "1",
+    "title": "Trading book",
+    "summary": "Two separate agreements share one price reference, X. All amounts are fictional USD.",
+    "owner": "Producer desk",
+    "items": [
+      {
+        "id": "sale",
+        "title": "Sale D42",
+        "kind": "Physical contract",
+        "summary": "D42 sells 1,000 bbl to North Quay at X plus $2 per barrel. The producer owes physical delivery from L42.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Sale confirmation D42",
+            "source": "Synthetic case · Sale confirmation D42",
+            "detail": "X is the agreed day’s benchmark in USD per barrel. Invoice only accepted barrels. The buyer and swap counterparty settle separately."
+          }
+        ]
+      },
+      {
+        "id": "hedge",
+        "title": "Swap H42",
+        "kind": "Cash contract",
+        "summary": "H42 covers 800 bbl with Bay Swap Co. The producer will receive $76 fixed per barrel and pay X.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Swap confirmation H42",
+            "source": "Synthetic case · Swap confirmation H42",
+            "detail": "The cash amount to the producer is 800 × ($76 − X). A negative amount is payable. H42 transfers no oil."
+          }
+        ]
+      },
+      {
+        "id": "strategy",
+        "title": "Why hedge?",
+        "kind": "Desk limit",
+        "summary": "Reduce the effect of falling prices. Cover at most 80% of firm D42 volume. Check the limit again if volume changes.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Desk rule S42",
+            "source": "Synthetic case · Desk rule S42",
+            "detail": "For 1,000 bbl, the limit is 800 bbl. If a cancellation would breach it, flag the exposure for an authorised review. No automatic rebalance."
+          }
+        ]
+      },
+      {
+        "id": "mark",
+        "title": "Afternoon estimate",
+        "kind": "Price estimate",
+        "summary": "At 14:00 the desk estimates X at $74 per barrel.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "14:00 mark M42",
+            "source": "Synthetic case · 14:00 mark M42",
+            "detail": "This internal estimate is available for planning only."
+          }
+        ]
+      },
+      {
+        "id": "fix",
+        "title": "Closing price",
+        "kind": "Price observation",
+        "summary": "At 18:30 the final X is $78 per barrel.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "18:30 fixing X42",
+            "source": "Synthetic case · 18:30 fixing X42",
+            "detail": "Both contracts use this same daily reference. The later price stays out of the 14:00 forecast."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "sale",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "lot"
+        },
+        "kind": "relation",
+        "label": "draws on"
+      },
+      {
+        "from": "sale",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "relation",
+        "label": "hedged separately by"
+      },
+      {
+        "from": "hedge",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "strategy"
+        },
+        "kind": "relation",
+        "label": "follows"
+      },
+      {
+        "from": "mark",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "fix"
+        },
+        "kind": "relation",
+        "label": "later compared with"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-risk",
+    "revision": "1",
+    "title": "Residual risk",
+    "summary": "Price exposure at the booked volume. Changes in delivery or terms need fresh assessment.",
+    "owner": "Risk desk",
+    "items": [
+      {
+        "id": "exposure",
+        "title": "Price exposure",
+        "kind": "Sensitivity",
+        "summary": "The producer remains long 200 bbl. A $1 rise in X adds $200 to the combined result. A $1 fall subtracts $200.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Desk check R42",
+            "source": "Synthetic case · Desk check R42",
+            "detail": "Subtract swap volume from sale volume for a one-dollar move. Hold volume, premium, terms and costs constant."
+          }
+        ],
+        "requires": [
+          "sale",
+          "swap"
+        ]
+      },
+      {
+        "id": "value",
+        "title": "Value at 14:00",
+        "kind": "Undiscounted estimate",
+        "summary": "The sale is estimated at $76,000 and the swap at +$1,600. Together they are $77,600 before shipment costs.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Desk valuation V42",
+            "source": "Synthetic case · Desk valuation V42",
+            "detail": "Multiply firm barrels by X plus the premium. Add covered barrels times fixed price less X. Use the afternoon estimate and ignore discounting and default."
+          }
+        ],
+        "requires": [
+          "sale",
+          "swap",
+          "mark"
+        ]
+      },
+      {
+        "id": "rebalance",
+        "title": "If volume falls",
+        "kind": "Limit check",
+        "summary": "Cover is at the 80% limit. If firm volume falls to 900 bbl, the ceiling is 720 bbl. Excess cover of 80 bbl needs review.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Hypothetical cancellation",
+            "source": "Synthetic case · Hypothetical cancellation",
+            "detail": "Compare the confirmed hedge with the allowed percentage of each volume. This alternative changes neither contract and triggers no trade."
+          }
+        ],
+        "requires": [
+          "strategy",
+          "sale",
+          "swap"
+        ]
+      },
+      {
+        "id": "residual",
+        "title": "What remains?",
+        "kind": "Risk review",
+        "summary": "Basis changes, volume shortfalls and counterparty default can still change the result.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Limits of R42",
+            "source": "Synthetic case · Limits of R42",
+            "detail": "A different local price could break the match. A smaller delivery could leave excess cover. A cash receipt may fail. No probabilities or loss bounds are supplied."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "exposure",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "receives from",
+        "input": "sale"
+      },
+      {
+        "from": "exposure",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "input",
+        "label": "offset by",
+        "input": "swap"
+      },
+      {
+        "from": "value",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "estimates",
+        "input": "sale"
+      },
+      {
+        "from": "value",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "input",
+        "label": "values",
+        "input": "swap"
+      },
+      {
+        "from": "value",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "mark"
+        },
+        "kind": "input",
+        "label": "at",
+        "input": "mark"
+      },
+      {
+        "from": "rebalance",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "strategy"
+        },
+        "kind": "input",
+        "label": "checks",
+        "input": "strategy"
+      },
+      {
+        "from": "rebalance",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "varies quantity on",
+        "input": "sale"
+      },
+      {
+        "from": "rebalance",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "input",
+        "label": "holds fixed",
+        "input": "swap"
+      },
+      {
+        "from": "exposure",
+        "to": {
+          "model": "oil-risk",
+          "revision": "1",
+          "item": "rebalance"
+        },
+        "kind": "relation",
+        "label": "compare with"
+      },
+      {
+        "from": "exposure",
+        "to": {
+          "model": "oil-risk",
+          "revision": "1",
+          "item": "residual"
+        },
+        "kind": "relation",
+        "label": "does not measure"
+      },
+      {
+        "from": "residual",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "strategy"
+        },
+        "kind": "relation",
+        "label": "prompts review of"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-profit",
+    "revision": "1",
+    "title": "Shipment result",
+    "summary": "Compare the afternoon estimate with the final contribution on the shipment. Other company costs are outside this exercise.",
+    "owner": "Management accounts",
+    "items": [
+      {
+        "id": "plan",
+        "title": "Planned costs",
+        "kind": "14:00 estimate",
+        "summary": "Plan $60 per barrel, $2,000 freight and $3 auxiliary electricity for the full cargo.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "14:00 budget P42",
+            "source": "Synthetic case · 14:00 budget P42",
+            "detail": "Planned pump energy is 15 kWh at $0.20 per kWh. The desk assumes full acceptance and no credit at this point."
+          }
+        ]
+      },
+      {
+        "id": "forecast",
+        "title": "Forecast contribution",
+        "kind": "14:00 forecast",
+        "summary": "The forecast is $15,597. The expected sale and swap receipts cover the planned costs.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "At the 14:00 mark",
+            "source": "Synthetic case · At the 14:00 mark",
+            "detail": "Value sale and swap at the desk mark. Deduct planned volume × unit cost, freight and power. Check the combined sensitivity."
+          }
+        ],
+        "requires": [
+          "valuation",
+          "plan",
+          "exposure"
+        ]
+      },
+      {
+        "id": "gross",
+        "title": "Gross invoice",
+        "kind": "Revenue",
+        "summary": "D42 earns $80,000 before the credit. All 1,000 bbl were accepted.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Invoice D42",
+            "source": "Synthetic case · Invoice D42",
+            "detail": "Accepted barrels × (closing X + premium) gives 1,000 × ($78 + $2)."
+          }
+        ],
+        "requires": [
+          "sale",
+          "accepted",
+          "price"
+        ]
+      },
+      {
+        "id": "swap",
+        "title": "Swap settlement",
+        "kind": "Cash obligation",
+        "summary": "The producer owes Bay Swap Co $1,600 under H42. Payment remains separate from the invoice.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Cash settlement H42",
+            "source": "Synthetic case · Cash settlement H42",
+            "detail": "Multiply covered barrels by the fixed price less the closing benchmark. A negative result is a separate obligation to the swap counterparty."
+          }
+        ],
+        "requires": [
+          "hedge",
+          "price"
+        ]
+      },
+      {
+        "id": "inventory",
+        "title": "Inventory released",
+        "kind": "Cost of sales",
+        "summary": "The shipment uses $60,000 of inventory. The remaining 20 bbl stay in stock at $1,200.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Inventory release L42",
+            "source": "Synthetic case · Inventory release L42",
+            "detail": "Multiply the barrels shipped by the production cost per barrel. Retain the cost of unshipped barrels in inventory."
+          }
+        ],
+        "requires": [
+          "lot",
+          "shipped"
+        ]
+      },
+      {
+        "id": "cost",
+        "title": "Actual costs",
+        "kind": "Shipment expense",
+        "summary": "Actual costs total $62,003 for the oil shipped, barge freight and auxiliary pump.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Cost sheet L42",
+            "source": "Synthetic case · Cost sheet L42",
+            "detail": "Charge the shipped quantity at the producer’s unit cost. Add the carrier and utility charges once. Keep the unshipped barrels in stock."
+          }
+        ],
+        "requires": [
+          "inventory",
+          "freight",
+          "power"
+        ]
+      },
+      {
+        "id": "final",
+        "title": "Final contribution",
+        "kind": "18:30 result",
+        "summary": "The shipment contributes $15,897 after the credit, swap loss and actual costs.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Shipment 42 result",
+            "source": "Synthetic case · Shipment 42 result",
+            "detail": "Add the signed swap result to gross revenue. Deduct actual costs and the agreed credit. This is a desk calculation before unrelated costs."
+          },
+          {
+            "title": "Try a separate scenario",
+            "source": "Synthetic case · Try a separate scenario",
+            "detail": "Open World Builder → Sample → Oil P&L. Edit Index X in that separate copy and rerun it. This reading stays unchanged."
+          }
+        ],
+        "requires": [
+          "gross",
+          "swap",
+          "cost",
+          "credit"
+        ]
+      },
+      {
+        "id": "variance",
+        "title": "Why did it change?",
+        "kind": "Forecast comparison",
+        "summary": "From 14:00 to 18:30 the estimate rose by $300. Sale plus swap increased from $77,600 to $78,400. The late entry cost $500.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Bridge from 14:00",
+            "source": "Synthetic case · Bridge from 14:00",
+            "detail": "Compare the two desk results. Check the change in the benchmark against residual exposure, then examine costs, quantity and the credit."
+          }
+        ],
+        "requires": [
+          "forecast",
+          "final"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "forecast",
+        "to": {
+          "model": "oil-risk",
+          "revision": "1",
+          "item": "value"
+        },
+        "kind": "input",
+        "label": "starts from",
+        "input": "valuation"
+      },
+      {
+        "from": "forecast",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "plan"
+        },
+        "kind": "input",
+        "label": "deducts",
+        "input": "plan"
+      },
+      {
+        "from": "forecast",
+        "to": {
+          "model": "oil-risk",
+          "revision": "1",
+          "item": "exposure"
+        },
+        "kind": "input",
+        "label": "checks sensitivity with",
+        "input": "exposure"
+      },
+      {
+        "from": "gross",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "sale"
+        },
+        "kind": "input",
+        "label": "uses premium from",
+        "input": "sale"
+      },
+      {
+        "from": "gross",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "delivered"
+        },
+        "kind": "input",
+        "label": "bills",
+        "input": "accepted"
+      },
+      {
+        "from": "gross",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "fix"
+        },
+        "kind": "input",
+        "label": "prices at",
+        "input": "price"
+      },
+      {
+        "from": "swap",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "hedge"
+        },
+        "kind": "input",
+        "label": "settles",
+        "input": "hedge"
+      },
+      {
+        "from": "swap",
+        "to": {
+          "model": "oil-book",
+          "revision": "1",
+          "item": "fix"
+        },
+        "kind": "input",
+        "label": "prices at",
+        "input": "price"
+      },
+      {
+        "from": "inventory",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "lot"
+        },
+        "kind": "input",
+        "label": "uses unit cost from",
+        "input": "lot"
+      },
+      {
+        "from": "inventory",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "shipped"
+        },
+        "kind": "input",
+        "label": "expenses",
+        "input": "shipped"
+      },
+      {
+        "from": "cost",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "inventory"
+        },
+        "kind": "input",
+        "label": "starts from",
+        "input": "inventory"
+      },
+      {
+        "from": "cost",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "freight"
+        },
+        "kind": "input",
+        "label": "adds",
+        "input": "freight"
+      },
+      {
+        "from": "cost",
+        "to": {
+          "model": "oil-supply",
+          "revision": "1",
+          "item": "electricity"
+        },
+        "kind": "input",
+        "label": "adds",
+        "input": "power"
+      },
+      {
+        "from": "final",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "gross"
+        },
+        "kind": "input",
+        "label": "starts from",
+        "input": "gross"
+      },
+      {
+        "from": "final",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "swap"
+        },
+        "kind": "input",
+        "label": "subtracts",
+        "input": "swap"
+      },
+      {
+        "from": "final",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "cost"
+        },
+        "kind": "input",
+        "label": "subtracts",
+        "input": "cost"
+      },
+      {
+        "from": "final",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "credit"
+        },
+        "kind": "input",
+        "label": "allows for",
+        "input": "credit"
+      },
+      {
+        "from": "variance",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "forecast"
+        },
+        "kind": "input",
+        "label": "compares",
+        "input": "forecast"
+      },
+      {
+        "from": "variance",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "final"
+        },
+        "kind": "input",
+        "label": "with",
+        "input": "final"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "oil-ledger",
+    "revision": "1",
+    "title": "Corporate ledger",
+    "summary": "A proposed batch for Example Producer on Day 42. Every amount is fictional USD. No posting or payment occurs.",
+    "owner": "Finance desk",
+    "items": [
+      {
+        "id": "net",
+        "title": "Invoice balance",
+        "kind": "Buyer receivable",
+        "summary": "North Quay owes $79,500 on D42 after credit C42. The separate H42 payable cannot reduce that invoice.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "One permitted offset",
+            "source": "app_builder/examples/oil-power/subledger.json · netSet",
+            "detail": "Apply only C42 to D42 in North Quay/D42/USD. Stock, barge, pump and swap entries stay outside that set."
+          }
+        ],
+        "requires": [
+          "gross",
+          "credit"
+        ]
+      },
+      {
+        "id": "mapping",
+        "title": "Account map",
+        "kind": "Proposed policy",
+        "summary": "Map each source to a debit and credit account for Example Producer in USD on Day 42.",
+        "basis": "assumed",
+        "evidence": [
+          {
+            "title": "Fictional chart",
+            "source": "app_builder/examples/oil-power/subledger.json · accounts",
+            "detail": "The account list pairs local numbers with account names. Stop if an account or source is missing. An owner still has to confirm the map."
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Can it post?",
+        "kind": "Open control",
+        "summary": "Owner approval, account review and the duplicate check remain open. Keep B42 on hold.",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Duplicate control",
+            "source": "app_builder/examples/oil-power/subledger.json · idempotencyKey and holds",
+            "detail": "Check Example Producer/Day 42/B42 before any proposed posting. A prior match or an unresolved outcome must stop a repeat."
+          }
+        ]
+      },
+      {
+        "id": "batch",
+        "title": "Proposed ledger batch",
+        "kind": "Six debit and credit pairs",
+        "summary": "B42 balances at $144,103 on each side. The proposal is unposted. Follow the invoice, costs and swap to inspect the sources.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Unverified draft · D42 · invoice",
+            "source": "app_builder/examples/oil-power/subledger.json · B42/invoice",
+            "detail": "Dr Receivables $80,000 · Cr Revenue $80,000"
+          },
+          {
+            "title": "Unverified draft · D42 · C42 · credit",
+            "source": "app_builder/examples/oil-power/subledger.json · B42/credit",
+            "detail": "Dr Allowance $500 · Cr Receivables $500"
+          },
+          {
+            "title": "Unverified draft · L42 · stock",
+            "source": "app_builder/examples/oil-power/subledger.json · B42/stock",
+            "detail": "Dr Cost of sales $60,000 · Cr Inventory $60,000"
+          },
+          {
+            "title": "Unverified draft · F42 · barge",
+            "source": "app_builder/examples/oil-power/subledger.json · B42/barge",
+            "detail": "Dr Freight $2,000 · Cr Carrier payable $2,000"
+          },
+          {
+            "title": "Unverified draft · P3 · pump",
+            "source": "app_builder/examples/oil-power/subledger.json · B42/pump",
+            "detail": "Dr Power $3 · Cr Utility payable $3"
+          },
+          {
+            "title": "Unverified draft · H42 · swap",
+            "source": "app_builder/examples/oil-power/subledger.json · B42/swap",
+            "detail": "Dr Swap loss $1,600 · Cr Hedge payable $1,600"
+          }
+        ],
+        "requires": [
+          "net",
+          "cost",
+          "swap",
+          "mapping"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "net",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "gross"
+        },
+        "kind": "input",
+        "label": "starts from",
+        "input": "gross"
+      },
+      {
+        "from": "net",
+        "to": {
+          "model": "oil-fulfilment",
+          "revision": "1",
+          "item": "credit"
+        },
+        "kind": "input",
+        "label": "offsets",
+        "input": "credit"
+      },
+      {
+        "from": "net",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "final"
+        },
+        "kind": "relation",
+        "label": "compare with"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-ledger",
+          "revision": "1",
+          "item": "net"
+        },
+        "kind": "input",
+        "label": "includes",
+        "input": "net"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "cost"
+        },
+        "kind": "input",
+        "label": "includes",
+        "input": "cost"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-profit",
+          "revision": "1",
+          "item": "swap"
+        },
+        "kind": "input",
+        "label": "includes",
+        "input": "swap"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-ledger",
+          "revision": "1",
+          "item": "mapping"
+        },
+        "kind": "input",
+        "label": "uses",
+        "input": "mapping"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-controls",
+          "revision": "1",
+          "item": "observation"
+        },
+        "kind": "relation",
+        "label": "separate from"
+      },
+      {
+        "from": "batch",
+        "to": {
+          "model": "oil-ledger",
+          "revision": "1",
+          "item": "review"
+        },
+        "kind": "relation",
+        "label": "awaits"
+      }
+    ]
+  }
+]

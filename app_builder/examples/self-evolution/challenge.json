@@ -1,0 +1,203 @@
+{
+  "id": "self-evolution",
+  "revision": "5",
+  "title": "How can Multiverse improve itself safely?",
+  "request": "to safely play and learn, that means i cant break anything, i can saftely do all kinds of things",
+  "interpretation": "The Executive is returning to Jim’s earlier request for a challenge before implementation. Try to lose the intended target, the way back or the boundary between replay and live action.",
+  "outcome": "Learn from a trial, keep the original intact and leave any real change to its owner.",
+  "questions": [
+    "What must a player be free to change, and what must always stay protected?",
+    "Which facts and permissions are needed to reconstruct a decision after a restart?",
+    "Which claims should Lean prove, and what must be trusted or checked independently outside those proofs?",
+    "When should context suggest an action, and when must the modeller choose explicitly?",
+    "Can a modeller predict what Inspect will show and where Back will return after focus moves?"
+  ],
+  "constraints": [
+    "Discuss the scope and challenge it before implementation.",
+    "A trial cannot commission a build, send a live instruction or replace the original.",
+    "Keep the accepted history. Use new events for corrections and separate branches for experiments.",
+    "Never promote a play branch to live work.",
+    "Bind proof claims to the exact definitions and candidate being examined.",
+    "A proof, a replay or an imported record cannot authorise an outside action.",
+    "Keep the target, revision and evidence link visible. A change of focus cannot retarget a queued action.",
+    "Provide named keyboard controls and retain the origin of each request."
+  ],
+  "checks": [
+    "Try an alternative, leave the trial and inspect the original for changes.",
+    "Rebuild twice from the same permitted events and pinned rules. Compare views and count calls to outside handlers.",
+    "Compare two return routes and two disputed delivery choices. Check the same isolation rule in both cases.",
+    "Seek a counterexample to replay agreement or a play transition that requests a live effect.",
+    "Substitute a different executable. The earlier proof must no longer count for that candidate.",
+    "Challenge altered history and an unauthorised direct request separately. Inspect the test receiver for any effect.",
+    "Try Select → Inspect evidence → Compare alternatives by pointer, keyboard and conversation for both the upgrade and the disputed adjustment. Compare the intended results and ordered commands.",
+    "Move focus after Select. Then separately change the target revision, relation or permission. Continue only on the original valid target. Pause on ambiguity or unknown completion.",
+    "Follow each origin to the same ledger item with and without motion. Return to its actual link, step and paused time. A correction must never transfer to the other origin.",
+    "Restart with an unknown outcome. Check independent history remains available. Refuse a reply for another request. Count every live request through Play, fork and restart. Expect zero."
+  ],
+  "steps": [
+    {
+      "id": "challenge",
+      "title": "Where should Back take me?",
+      "kind": "human",
+      "owner": "Modeller",
+      "action": "Follow two applications to the same Ledger proposal. Predict where Back should return and which step would receive a correction.",
+      "sources": [
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "meeting"
+        },
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "back"
+        },
+        {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "batch"
+        },
+        {
+          "model": "oil-results",
+          "revision": "1",
+          "item": "basis"
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Compare the two routes",
+      "kind": "mixed",
+      "owner": "Modeller and Executive",
+      "action": "Trace the layers, then jump directly with motion off. For each origin restore the actual path, evidence link, focus and paused time.",
+      "sources": [
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "layers"
+        },
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "jump"
+        },
+        {
+          "model": "ux-calculus",
+          "revision": "1",
+          "item": "return"
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "title": "Move focus, keep the choice",
+      "kind": "mixed",
+      "owner": "Modeller and Executive",
+      "action": "Select the upgrade. Pause before Inspect and move focus to oil. Compare pointer, keyboard and conversation on each decision. A change of focus must never retarget the request.",
+      "sources": [
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "focus"
+        },
+        {
+          "model": "ux-calculus",
+          "revision": "1",
+          "item": "candidate"
+        },
+        {
+          "model": "ux-calculus",
+          "revision": "1",
+          "item": "oil"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "title": "Change one permission",
+      "kind": "human",
+      "owner": "Challenger",
+      "action": "Withdraw read access before Inspect. Then try replaying an earlier approval. Withhold restricted content and look for any request reaching a live receiver.",
+      "sources": [
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "permission"
+        },
+        {
+          "model": "assurance",
+          "revision": "1",
+          "item": "proof"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "effects"
+        },
+        {
+          "model": "oil-regulation",
+          "revision": "1",
+          "item": "review"
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "title": "Lose the reply and restart",
+      "kind": "mixed",
+      "owner": "Challenger and request owner",
+      "action": "Keep the same request unresolved until matching evidence arrives. Inspect other history without sending again. No later approval crosses into a branch.",
+      "sources": [
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "missing"
+        },
+        {
+          "model": "ux-calculus",
+          "revision": "1",
+          "item": "receipt"
+        },
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "play"
+        },
+        {
+          "model": "calculus",
+          "revision": "1",
+          "item": "replay"
+        },
+        {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "play"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Try less before building",
+      "kind": "human",
+      "owner": "Product owner",
+      "action": "Consider the two-card experiment. Decide whether to narrow the design, commission a trial or stop. Keep every untested claim open.",
+      "sources": [
+        {
+          "model": "return-paths",
+          "revision": "1",
+          "item": "trial"
+        },
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "decision"
+        }
+      ]
+    }
+  ],
+  "proposal": "The Executive proposes a smaller first trial. Put two source cards in front of a modeller. Ask what Inspect and Back should do after focus moves. Withdraw permission in a separate attempt. Bring any mismatch to Jim before building.",
+  "feedback": "i want to discuss this scope, and red team challenge it before implementing",
+  "assumptions": [
+    "The Executive proposes the two routes and failure cases for discussion. The existing viewer shows the proposal. The proposed queue, access changes and lost replies are paper examples."
+  ]
+}

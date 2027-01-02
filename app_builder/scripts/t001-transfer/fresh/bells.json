@@ -1,0 +1,260 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "charter",
+    "revision": "r3",
+    "title": "Bell charter",
+    "owner": "Festival circle",
+    "summary": "Who may nominate a score and on what terms?",
+    "items": [
+      {
+        "id": "rule",
+        "title": "Leave time to finish",
+        "kind": "Obligation",
+        "summary": "Only the tower captain may nominate a score. Its recorded finish margin must be positive.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Charter clause 6",
+            "source": "Bell charter r3",
+            "detail": "Check a score against the allotted interval before inclusion."
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Programme check",
+        "kind": "Process",
+        "summary": "Review a rehearsal before setting the ringing order.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "captain",
+        "title": "Tower captain",
+        "kind": "Human decision",
+        "summary": "The captain decides after inspecting the timing report. No decision has been recorded.",
+        "basis": "observed",
+        "evidence": []
+      }
+    ],
+    "links": [
+      {
+        "label": "Requires",
+        "kind": "relation",
+        "to": {
+          "model": "charter",
+          "revision": "r3",
+          "item": "review"
+        },
+        "from": "rule"
+      },
+      {
+        "label": "Decided by",
+        "kind": "relation",
+        "to": {
+          "model": "charter",
+          "revision": "r3",
+          "item": "captain"
+        },
+        "from": "review"
+      },
+      {
+        "label": "Consults",
+        "kind": "relation",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "timer"
+        },
+        "from": "captain"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "peals",
+    "revision": "r8",
+    "title": "Peal timings",
+    "owner": "Ringing desk",
+    "summary": "What spare time did each rehearsal leave?",
+    "items": [
+      {
+        "id": "timer",
+        "title": "Timing report",
+        "kind": "Program",
+        "summary": "Subtract each rehearsal duration from the allotted seconds. Show the nominated and alternate scores.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "minuet",
+        "title": "Finish margin",
+        "kind": "Computation",
+        "summary": "Minuet has +17 seconds to spare.",
+        "basis": "derived",
+        "evidence": [],
+        "requires": [
+          "slot-seconds",
+          "duration-seconds"
+        ]
+      },
+      {
+        "id": "rondeau",
+        "title": "Finish margin",
+        "kind": "Computation",
+        "summary": "Rondeau has a margin of -11 seconds.",
+        "basis": "derived",
+        "evidence": [],
+        "requires": [
+          "slot-seconds",
+          "duration-seconds"
+        ]
+      },
+      {
+        "id": "slot",
+        "title": "Ringing slot",
+        "kind": "Input",
+        "summary": "The common slot lasts 90 seconds.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Allotted interval",
+            "source": "Running sheet r4",
+            "detail": "From second 0 through second 89."
+          }
+        ]
+      },
+      {
+        "id": "slow",
+        "title": "Ringing duration",
+        "kind": "Input",
+        "summary": "Rondeau took 101 seconds.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "fast",
+        "title": "Ringing duration",
+        "kind": "Input",
+        "summary": "Minuet took 73 seconds.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "tape-a",
+        "title": "Minuet tape",
+        "kind": "Evidence",
+        "summary": "Minuet rehearsal record.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Rehearsal stopwatch",
+            "source": "Field book A r7",
+            "detail": "Minuet start 0, stop 73 seconds."
+          }
+        ]
+      },
+      {
+        "id": "tape-b",
+        "title": "Rondeau tape",
+        "kind": "Evidence",
+        "summary": "Rondeau rehearsal record.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Rehearsal stopwatch",
+            "source": "Field book B r2",
+            "detail": "Rondeau start 0, stop 101 seconds."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Nominated score",
+        "kind": "relation",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "minuet"
+        },
+        "from": "timer"
+      },
+      {
+        "label": "Also measured",
+        "kind": "relation",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "rondeau"
+        },
+        "from": "timer"
+      },
+      {
+        "label": "Seconds",
+        "kind": "input",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "slot"
+        },
+        "from": "minuet",
+        "input": "slot-seconds"
+      },
+      {
+        "label": "Seconds",
+        "kind": "input",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "fast"
+        },
+        "from": "minuet",
+        "input": "duration-seconds"
+      },
+      {
+        "label": "Seconds",
+        "kind": "input",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "slot"
+        },
+        "from": "rondeau",
+        "input": "slot-seconds"
+      },
+      {
+        "label": "Seconds",
+        "kind": "input",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "slow"
+        },
+        "from": "rondeau",
+        "input": "duration-seconds"
+      },
+      {
+        "label": "Measured from",
+        "kind": "evidence",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "tape-a"
+        },
+        "from": "fast"
+      },
+      {
+        "label": "Measured from",
+        "kind": "evidence",
+        "to": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "tape-b"
+        },
+        "from": "slow"
+      }
+    ]
+  }
+]

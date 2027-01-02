@@ -1,0 +1,20 @@
+{
+  "id": "parallel-upgrades",
+  "revision": "1",
+  "title": "Upgrade Multiverse in parallel",
+  "request": "my main next step is to identify the parallel work streams, i want to parallelise this project, much of it is independent of other pieces",
+  "interpretation": "Let each team improve one part of Multiverse while the current version stays available.",
+  "outcome": "Bring an independently tested change back into a working Multiverse and show what it changes for the modeller.",
+  "questions": [
+    "Which changes should be adopted after comparison with the working version?"
+  ],
+  "constraints": [
+    "Keep the working version and its saved projects available during the trial.",
+    "A proposed change cannot answer an owner decision."
+  ],
+  "checks": [
+    "Reopen the same saved visit in both versions. Compare the selected item, focus and evidence."
+  ],
+  "proposal": "Keep the need for independent upgrades in the project before choosing how the teams will work.",
+  "steps": []
+}

@@ -1,0 +1,5202 @@
+{
+  "hash": "a545e504b6e3621cc6dd1d221bd6f76379e2636331daa22828ac6a92ae044e99",
+  "url": "${CHECKOUT_URI}/app_builder/build_tenants/main/dist/index.html#projects",
+  "run": "${PROBE_RUN}",
+  "subject": "ca07ef92d546bf9c2c76353e531dc815828bdfb8",
+  "productTree": "60f21391b437ee2dc9b580d8f6af4fdb46ac2736",
+  "tenantTree": "3368a5846d2306487c0bdc84f601b311c61c326d",
+  "script": "801cdf66c0426406374b91039fa4ce3fb1da216a7999a9b7515b4de0b7672904",
+  "generator": "8e66eca7281b4bf50681d07201538534bb9aca18e2f3044971d30b0da041cba6",
+  "advisory": [],
+  "inputs": {
+    "night": "3282c01ee881d0d5b4736cd1ca4dbacb6733f021cc22eb8c13c341b3fa082e81",
+    "reordered": "d79e7d81f3823c141fd8eb8b2a19a37c19f8b19937bb2258c881e8ed3aff28d2",
+    "redirected": "2786636e1e79f2355609d24f2fbb67cf0e7928def2b24731962f9981fba155d9",
+    "without-anchor": "2762b2102b7b0c580876d944cda1f62c2fb38e7635126624505fa065c8a7097b",
+    "without-original": "4b43f666a734b4c887e9451b8303308490f439bbf89a50fb16a4de04e41051de",
+    "original": "7d8630a26e3d74608582816b982d260f4ec587c2c8a72a004b4ed07c94ef2173",
+    "drifted": "400c42e49a9e542e97e522c4cc0eeb6b2cf9bbf42f9cd680b4ce00aaab462e60",
+    "drifted-pack": "2a69d9ba1e40ebd5e480ee15b9b8241d66326be2309f715e26d4bfb0224ddf61",
+    "paired": "e7ff1fe0966c285eb5d42fe3df648886b37056370b222681a37940d73bc8b168",
+    "exchanged": "1409b504646eb36b549f498531ce98f952ff872588b80c44f9a7c39b13bfbe80",
+    "three": "1641905ffb86532c71b221b1e04ed82ec6c79b87232c49512f787f0a081d8243",
+    "rotated": "59876f0d4568704a5364484b478081cc947efd2e27af1e22f8bde90607c12560"
+  },
+  "requests": [],
+  "errors": [],
+  "downloads": [
+    {
+      "which": "Map",
+      "name": "project.json"
+    },
+    {
+      "which": "Narrow",
+      "name": "project.json"
+    },
+    {
+      "which": "Drifted source",
+      "name": "project.json"
+    }
+  ],
+  "events": [
+    {
+      "which": "Map",
+      "type": "Imported or refused",
+      "file": "night",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Map",
+      "type": "empty save and re-open",
+      "pass": true
+    },
+    {
+      "which": "Map",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "Map",
+      "type": "visit null",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "World model · Rev N17",
+        "title": "Observing night",
+        "item": null,
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit embargo",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "retained obligation",
+      "pass": true,
+      "kept": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "keep",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "identifiable duplicate arc-11",
+      "pass": true
+    },
+    {
+      "which": "Map",
+      "type": "identifiable duplicate arc-62",
+      "pass": true
+    },
+    {
+      "which": "Map",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-11\nKeep\n\nWestern slit reference.\n\nObserved\nEvidence · 1\nConnections\n0\n\nNo connections recorded.\n\nEvidence\n1\nEvidence for arc-11\n\nWestern reference line 493.7.\n\nL3 ref W11\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Map",
+      "type": "Back Night escrow",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"lamp\",\"L3\",\"arc-11\"]",
+        "query": "Arc",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"lamp\",\"L3\",\"arc-11\"]",
+        "query": "Arc",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit embargo",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit handover",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Dawn handover",
+        "item": "Process · handover",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 4",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit human",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Curator choice",
+        "item": "Human decision · human",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 5",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "human authority and unknown",
+      "pass": true
+    },
+    {
+      "which": "Map",
+      "type": "visit job",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit record",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Detector docket",
+        "item": "Observation · record",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 9",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "supporting evidence",
+      "pass": true
+    },
+    {
+      "which": "Map",
+      "type": "Back Source pixels",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"record\"]-out-[\"raw\",\"evidence\",null,\"verified against\",\"[\\\"prism\\\",\\\"P5\\\",\\\"record\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"record\"]-out-[\"raw\",\"evidence\",null,\"verified against\",\"[\\\"prism\\\",\\\"P5\\\",\\\"record\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "Back Frame tally",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"n\",\"input\",\"source\",\"counts raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"n\",\"input\",\"source\",\"counts raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "Back Prism console",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"n\"]-out-[\"job\",\"relation\",null,\"displays census\",\"[\\\"prism\\\",\\\"P5\\\",\\\"n\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"n\"]-out-[\"job\",\"relation\",null,\"displays census\",\"[\\\"prism\\\",\\\"P5\\\",\\\"n\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"wave\",\"input\",\"source\",\"fits raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"wave\",\"input\",\"source\",\"fits raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Map",
+      "type": "focused at evidence",
+      "pass": true,
+      "saved": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map",
+      "type": "export at evidence",
+      "pass": true,
+      "file": "${PROBE_RUN}/observatory-project.json"
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "fresh browser matched saved position and focus",
+      "pass": true,
+      "saved": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "restarted": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Prism console",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"wave\"]-out-[\"job\",\"relation\",null,\"displays reduction\",\"[\\\"prism\\\",\\\"P5\\\",\\\"wave\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"wave\"]-out-[\"job\",\"relation\",null,\"displays reduction\",\"[\\\"prism\\\",\\\"P5\\\",\\\"wave\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Curator choice",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Curator choice",
+        "item": "Human decision · human",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"prism\",\"P5\",\"job\"]-out-[\"human\",\"relation\",null,\"consults console\",\"[\\\"prism\\\",\\\"P5\\\",\\\"job\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 5",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Curator choice",
+        "item": "Human decision · human",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"prism\",\"P5\",\"job\"]-out-[\"human\",\"relation\",null,\"consults console\",\"[\\\"prism\\\",\\\"P5\\\",\\\"job\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 5",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Dawn handover",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Dawn handover",
+        "item": "Process · handover",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"human\"]-out-[\"handover\",\"relation\",null,\"requires review by\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"human\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 4",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Dawn handover",
+        "item": "Process · handover",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"human\"]-out-[\"handover\",\"relation\",null,\"requires review by\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"human\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 4",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Night escrow",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"handover\"]-out-[\"embargo\",\"relation\",null,\"governs handover\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"handover\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"handover\"]-out-[\"embargo\",\"relation\",null,\"governs handover\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"handover\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Night escrow",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "Night escrow",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "Night escrow",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Observing night",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "World model · Rev N17",
+        "title": "Observing night",
+        "item": null,
+        "identity": "chronicle · Rev N17",
+        "focus": "node-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "World model · Rev N17",
+        "title": "Observing night",
+        "item": null,
+        "identity": "chronicle · Rev N17",
+        "focus": "node-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Map-new-browser",
+      "type": "Back Project overview",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Project",
+        "title": "Project overview",
+        "item": null,
+        "identity": null,
+        "focus": "node-[\"chronicle\",\"N17\"]",
+        "query": "",
+        "trail": "Trail · 0",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "48px 0px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Project",
+        "title": "Project overview",
+        "item": null,
+        "identity": null,
+        "focus": "node-[\"chronicle\",\"N17\"]",
+        "query": "",
+        "trail": "Trail · 0",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "48px 0px",
+        "zoom": "125%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "Imported or refused",
+      "file": "night",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Narrow",
+      "type": "empty save and re-open",
+      "pass": true
+    },
+    {
+      "which": "Narrow",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "Narrow",
+      "type": "visit null",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "World model · Rev N17",
+        "title": "Observing night",
+        "item": null,
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit embargo",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "retained obligation",
+      "pass": true,
+      "kept": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "keep",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "identifiable duplicate arc-11",
+      "pass": true
+    },
+    {
+      "which": "Narrow",
+      "type": "identifiable duplicate arc-62",
+      "pass": true
+    },
+    {
+      "which": "Narrow",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-11\nKeep\n\nWestern slit reference.\n\nObserved\nEvidence · 1\nConnections\n0\n\nNo connections recorded.\n\nEvidence\n1\nEvidence for arc-11\n\nWestern reference line 493.7.\n\nL3 ref W11\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Narrow",
+      "type": "Back Night escrow",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"lamp\",\"L3\",\"arc-11\"]",
+        "query": "Arc",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"lamp\",\"L3\",\"arc-11\"]",
+        "query": "Arc",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit embargo",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit handover",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Dawn handover",
+        "item": "Process · handover",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 4",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit human",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Curator choice",
+        "item": "Human decision · human",
+        "identity": "chronicle · Rev N17",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 5",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "human authority and unknown",
+      "pass": true
+    },
+    {
+      "which": "Narrow",
+      "type": "visit job",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit record",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Detector docket",
+        "item": "Observation · record",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 9",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "supporting evidence",
+      "pass": true
+    },
+    {
+      "which": "Narrow",
+      "type": "Back Source pixels",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"record\"]-out-[\"raw\",\"evidence\",null,\"verified against\",\"[\\\"prism\\\",\\\"P5\\\",\\\"record\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"record\"]-out-[\"raw\",\"evidence\",null,\"verified against\",\"[\\\"prism\\\",\\\"P5\\\",\\\"record\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "Back Frame tally",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"n\",\"input\",\"source\",\"counts raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"n\",\"input\",\"source\",\"counts raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "Back Prism console",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"n\"]-out-[\"job\",\"relation\",null,\"displays census\",\"[\\\"prism\\\",\\\"P5\\\",\\\"n\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"n\"]-out-[\"job\",\"relation\",null,\"displays census\",\"[\\\"prism\\\",\\\"P5\\\",\\\"n\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"wave\",\"input\",\"source\",\"fits raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"raw\"]-out-[\"wave\",\"input\",\"source\",\"fits raw photons\",\"[\\\"prism\\\",\\\"P5\\\",\\\"raw\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Narrow",
+      "type": "focused at evidence",
+      "pass": true,
+      "saved": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow",
+      "type": "narrow saved at evidence",
+      "pass": true
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "fresh browser matched saved position and focus",
+      "pass": true,
+      "saved": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "restarted": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Prism console",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"wave\"]-out-[\"job\",\"relation\",null,\"displays reduction\",\"[\\\"prism\\\",\\\"P5\\\",\\\"wave\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 309
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Prism console",
+        "item": "Application · job",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"prism\",\"P5\",\"wave\"]-out-[\"job\",\"relation\",null,\"displays reduction\",\"[\\\"prism\\\",\\\"P5\\\",\\\"wave\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 6",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 309
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Curator choice",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Curator choice",
+        "item": "Human decision · human",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"prism\",\"P5\",\"job\"]-out-[\"human\",\"relation\",null,\"consults console\",\"[\\\"prism\\\",\\\"P5\\\",\\\"job\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 5",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Curator choice",
+        "item": "Human decision · human",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"prism\",\"P5\",\"job\"]-out-[\"human\",\"relation\",null,\"consults console\",\"[\\\"prism\\\",\\\"P5\\\",\\\"job\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 5",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Dawn handover",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Dawn handover",
+        "item": "Process · handover",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"human\"]-out-[\"handover\",\"relation\",null,\"requires review by\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"human\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 4",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Dawn handover",
+        "item": "Process · handover",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"human\"]-out-[\"handover\",\"relation\",null,\"requires review by\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"human\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 4",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Night escrow",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"handover\"]-out-[\"embargo\",\"relation\",null,\"governs handover\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"handover\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "edge-[\"chronicle\",\"N17\",\"handover\"]-out-[\"embargo\",\"relation\",null,\"governs handover\",\"[\\\"chronicle\\\",\\\"N17\\\",\\\"handover\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Night escrow",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "Night escrow",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Observing night · Rev N17",
+        "title": "Night escrow",
+        "item": "Obligation · embargo",
+        "identity": "chronicle · Rev N17",
+        "focus": "result-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "Night escrow",
+        "trail": "Trail · 2",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": null
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Observing night",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "World model · Rev N17",
+        "title": "Observing night",
+        "item": null,
+        "identity": "chronicle · Rev N17",
+        "focus": "row-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "World model · Rev N17",
+        "title": "Observing night",
+        "item": null,
+        "identity": "chronicle · Rev N17",
+        "focus": "row-[\"chronicle\",\"N17\",\"embargo\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Narrow-new-browser",
+      "type": "Back Project overview",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Project",
+        "title": "Project overview",
+        "item": null,
+        "identity": null,
+        "focus": "list-[\"chronicle\",\"N17\"]",
+        "query": "",
+        "trail": "Trail · 0",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Project",
+        "title": "Project overview",
+        "item": null,
+        "identity": null,
+        "focus": "list-[\"chronicle\",\"N17\"]",
+        "query": "",
+        "trail": "Trail · 0",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Reordered",
+      "type": "Imported or refused",
+      "file": "reordered",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Reordered",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/observatory-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "Reordered",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Reordered",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 9",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Reordered",
+      "type": "complete dependency supports wave",
+      "pass": true,
+      "text": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n3\nInput anchor from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Reordered",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 10",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Reordered",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Reordered",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 9",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 9",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Reordered",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 10",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Reordered",
+      "type": "independent tally readable",
+      "pass": true,
+      "countText": "Spectral reduction · Rev P5\nFrame tally\nComputation · n\nKeep\n\nOne admissible exposure.\n\nDerived\nEvidence · 0\nConnections\n2\nInput source from raw\ncounts raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nRelationship · from\nPrism console displays census Frame tally\nSpectral reduction · Rev P5 · job\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Reordered",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 11",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Redirected",
+      "type": "Imported or refused",
+      "file": "redirected",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Redirected",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "Redirected",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Redirected",
+      "type": "complete dependency supports wave",
+      "pass": true,
+      "text": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n3\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput anchor from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Redirected",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Redirected",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-11\nKeep\n\nWestern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-11\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-11\n\nWestern reference line 493.7.\n\nL3 ref W11\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Redirected",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Redirected",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Redirected",
+      "type": "independent tally readable",
+      "pass": true,
+      "countText": "Spectral reduction · Rev P5\nFrame tally\nComputation · n\nKeep\n\nOne admissible exposure.\n\nDerived\nEvidence · 0\nConnections\n2\nRelationship · from\nPrism console displays census Frame tally\nSpectral reduction · Rev P5 · job\nInput source from raw\ncounts raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Redirected",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Missing mapping",
+      "type": "Imported or refused",
+      "file": "without-anchor",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Missing mapping",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "Missing mapping",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Missing mapping",
+      "type": "missing named input withheld",
+      "pass": true,
+      "text": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nConclusion withheld. Inspect missing support.\n\nDerived\nEvidence · 0\nMissing support\n\nLine fit lacks required input anchor.\n\nConnections\n2\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Missing mapping",
+      "type": "unsupported summary absent from search",
+      "pass": true
+    },
+    {
+      "which": "Missing mapping",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Missing mapping",
+      "type": "independent tally readable",
+      "pass": true,
+      "countText": "Spectral reduction · Rev P5\nFrame tally\nComputation · n\nKeep\n\nOne admissible exposure.\n\nDerived\nEvidence · 0\nConnections\n2\nRelationship · from\nPrism console displays census Frame tally\nSpectral reduction · Rev P5 · job\nInput source from raw\ncounts raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Missing mapping",
+      "type": "visit raw",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Source pixels",
+        "item": "Shared input · raw",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 3",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Missing pin",
+      "type": "Imported or refused",
+      "file": "without-original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Missing pin",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/observatory-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "Missing pin",
+      "type": "missing saved source named without substitution",
+      "pass": true,
+      "text": "Location unavailable\n\nlamp · Rev L3 is unavailable. Use Import JSON to restore the original model file.\n\nYour place and other models are preserved.\n\nImport JSON\nRefresh library"
+    },
+    {
+      "which": "Missing pin",
+      "type": "dependent blocked",
+      "pass": true,
+      "wave": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nConclusion withheld. Inspect missing support.\n\nDerived\nEvidence · 0\nMissing support\n\nlamp · Rev L3 is unavailable. Use Import JSON to restore the original model file.\n\nConnections\n3\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput anchor from arc-62\nuses reference  arc-62\nlamp · Rev L3 · arc-62\n\nlamp · Rev L3 is unavailable. Use Import JSON to restore the original model file.\n\nImport JSON\nRefresh library\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Missing pin",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Missing pin",
+      "type": "unrelated branch available",
+      "pass": true
+    },
+    {
+      "which": "Missing pin",
+      "type": "Imported or refused",
+      "file": "drifted",
+      "expected": "/lamp · Rev L3 differs from the saved project/"
+    },
+    {
+      "which": "Missing pin",
+      "type": "refusal without storage mutation",
+      "pass": true,
+      "alert": "lamp · Rev L3 differs from the saved project. Choose the original model file or contact the model owner.\n\nRefresh",
+      "delta": 0
+    },
+    {
+      "which": "Missing pin",
+      "type": "Imported or refused",
+      "file": "original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Missing pin",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Missing pin",
+      "type": "exact saved path and evidence focus immediately after import",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "restored": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "focusInfo": {
+        "tag": "H3",
+        "dataPlace": "evidence",
+        "alert": null
+      }
+    },
+    {
+      "which": "Missing pin",
+      "type": "recovered focus and kept item after reopen",
+      "pass": true,
+      "recovered": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Missing pin",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Missing pin",
+      "type": "restored dependent result",
+      "pass": true
+    },
+    {
+      "which": "Direct restore",
+      "type": "Imported or refused",
+      "file": "without-original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Direct restore",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/observatory-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "Direct restore",
+      "type": "Imported or refused",
+      "file": "original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Direct restore",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Direct restore",
+      "type": "exact saved path and evidence focus immediately after import",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "restored": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "focusInfo": {
+        "tag": "H3",
+        "dataPlace": "evidence",
+        "alert": null
+      }
+    },
+    {
+      "which": "Direct keyboard restore",
+      "type": "Imported or refused",
+      "file": "without-original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Direct keyboard restore",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/observatory-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "Direct keyboard restore",
+      "type": "Imported or refused",
+      "file": "original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Direct keyboard restore",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Direct keyboard restore",
+      "type": "exact saved path and evidence focus immediately after import",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "restored": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "focusInfo": {
+        "tag": "H3",
+        "dataPlace": "evidence",
+        "alert": null
+      }
+    },
+    {
+      "which": "guarded-map",
+      "type": "Imported or refused",
+      "file": "without-original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "guarded-map",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/observatory-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "guarded-map",
+      "type": "original is unavailable without substitution",
+      "pass": true,
+      "unavailable": "Location unavailable\n\nlamp · Rev L3 is unavailable. Use Import JSON to restore the original model file.\n\nYour place and other models are preserved.\n\nImport JSON\nRefresh library",
+      "before": {
+        "name": "Star archive",
+        "subject": null,
+        "title": "Location unavailable",
+        "item": null,
+        "identity": null,
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "guarded-map",
+      "type": "save retains the entire blocked project and evidence focus",
+      "pass": true
+    },
+    {
+      "which": "guarded-map-blocked-restart",
+      "type": "blocked restart retains exact position and project",
+      "pass": true
+    },
+    {
+      "which": "guarded-map-blocked-restart",
+      "type": "Imported or refused",
+      "file": "original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "guarded-map-blocked-restart",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "guarded-map-blocked-restart",
+      "type": "exact saved path and evidence focus immediately after import",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "restored": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "focusInfo": {
+        "tag": "H3",
+        "dataPlace": "evidence",
+        "alert": null
+      }
+    },
+    {
+      "which": "guarded-map-blocked-restart",
+      "type": "save after reimport preserves the original evidence point",
+      "pass": true
+    },
+    {
+      "which": "guarded-map-recovered-restart",
+      "type": "second restart has exact restored view",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      },
+      "recovered": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 48px",
+        "zoom": "125%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "guarded-map-recovered-restart",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "guarded-map-recovered-restart",
+      "type": "correct predecessor and support after recovered restart",
+      "pass": true,
+      "v": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "guarded-list",
+      "type": "Imported or refused",
+      "file": "without-original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "guarded-list",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/list-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "guarded-list",
+      "type": "original is unavailable without substitution",
+      "pass": true,
+      "unavailable": "Location unavailable\n\nlamp · Rev L3 is unavailable. Use Import JSON to restore the original model file.\n\nYour place and other models are preserved.\n\nImport JSON\nRefresh library",
+      "before": {
+        "name": "Star archive",
+        "subject": null,
+        "title": "Location unavailable",
+        "item": null,
+        "identity": null,
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "guarded-list",
+      "type": "save retains the entire blocked project and evidence focus",
+      "pass": true
+    },
+    {
+      "which": "guarded-list-blocked-restart",
+      "type": "blocked restart retains exact position and project",
+      "pass": true
+    },
+    {
+      "which": "guarded-list-blocked-restart",
+      "type": "Imported or refused",
+      "file": "original",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "guarded-list-blocked-restart",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "guarded-list-blocked-restart",
+      "type": "exact saved path and evidence focus immediately after import",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "restored": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "focusInfo": {
+        "tag": "H3",
+        "dataPlace": "evidence",
+        "alert": null
+      }
+    },
+    {
+      "which": "guarded-list-blocked-restart",
+      "type": "save after reimport preserves the original evidence point",
+      "pass": true
+    },
+    {
+      "which": "guarded-list-recovered-restart",
+      "type": "second restart has exact restored view",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "recovered": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "evidence",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "guarded-list-recovered-restart",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "guarded-list-recovered-restart",
+      "type": "correct predecessor and support after recovered restart",
+      "pass": true,
+      "v": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 7",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "Drifted source",
+      "type": "Imported or refused",
+      "file": "drifted-pack",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Drifted source",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/observatory-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "Drifted source",
+      "type": "missing saved source named without substitution",
+      "pass": true,
+      "text": "Location unavailable\n\nlamp · Rev L3 conflicts with the copy in this library. For a built-in model, contact the model owner. For imported models, use Files → Export project. Import the project and its exact source models in a clean browser profile.\n\nYour place and other models are preserved."
+    },
+    {
+      "which": "Drifted source",
+      "type": "dependent blocked",
+      "pass": true,
+      "wave": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nConclusion withheld. Inspect missing support.\n\nDerived\nEvidence · 0\nMissing support\n\nlamp · Rev L3 conflicts with the copy in this library. For a built-in model, contact the model owner. For imported models, use Files → Export project. Import the project and its exact source models in a clean browser profile.\n\nConnections\n3\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput anchor from arc-62\nuses reference  arc-62\nlamp · Rev L3 · arc-62\n\nlamp · Rev L3 conflicts with the copy in this library. For a built-in model, contact the model owner. For imported models, use Files → Export project. Import the project and its exact source models in a clean browser profile.\n\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5"
+    },
+    {
+      "which": "Drifted source",
+      "type": "visit n",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Frame tally",
+        "item": "Computation · n",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 8",
+        "kept": [
+          "Night escrow · chronicle · Rev N17 · embargo"
+        ],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "Drifted source",
+      "type": "unrelated branch available",
+      "pass": true
+    },
+    {
+      "which": "Drifted source",
+      "type": "blocked inspector gives actionable clean-profile guidance",
+      "pass": true,
+      "hint": "Location unavailable\n\nlamp · Rev L3 conflicts with the copy in this library. For a built-in model, contact the model owner. For imported models, use Files → Export project. Import the project and its exact source models in a clean browser profile.\n\nYour place and other models are preserved."
+    },
+    {
+      "which": "Drifted source",
+      "type": "Imported or refused",
+      "file": "original",
+      "expected": "/lamp · Rev L3 conflicts with the copy in this library/"
+    },
+    {
+      "which": "Drifted source",
+      "type": "refusal without storage mutation",
+      "pass": true,
+      "alert": "lamp · Rev L3 conflicts with the copy in this library. For imported models, use Files → Export project. Import the project and its exact source models in a clean browser profile.\n\nRefresh",
+      "delta": 0
+    },
+    {
+      "which": "Drifted source",
+      "type": "conflict explains a separate profile",
+      "pass": true
+    },
+    {
+      "which": "Drifted source",
+      "type": "conflicted export retains exact original pin and visit",
+      "pass": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "type": "new profile starts without the occupied source",
+      "pass": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "type": "Imported or refused",
+      "file": "night",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "Clean profile from conflict",
+      "type": "Imported or refused",
+      "file": "${PROBE_RUN}/conflict-project.json",
+      "expected": "/Saved in this browser/"
+    },
+    {
+      "which": "Clean profile from conflict",
+      "type": "exact lamp source and identity",
+      "pass": true,
+      "text": "Reference lines · Rev L3\nArc\nObservation · arc-62\nKeep\n\nEastern slit reference.\n\nObserved\nEvidence · 1\nConnections\n1\nInput anchor from arc-62\nLine fit uses reference Arc\nSpectral reduction · Rev P5 · wave\nEvidence\n1\nEvidence for arc-62\n\nEastern reference line 508.1.\n\nL3 ref E62\nOwner\nBench crew\nModel\nlamp · Rev L3"
+    },
+    {
+      "which": "Clean profile from conflict",
+      "type": "following clean-profile guidance restores evidence focus and exact path",
+      "pass": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "type": "clean copy supports the original conclusion",
+      "pass": true
+    },
+    {
+      "which": "paired",
+      "type": "Imported or refused",
+      "file": "paired",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "paired",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "paired",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "paired",
+      "type": "assignment view",
+      "layer": "Map",
+      "roles": {
+        "anchor": "arc-62",
+        "check": "arc-11"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n4\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput anchor from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput check from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Input anchor from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input anchor from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input check from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input check from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": "- region \"Project map\":\n  - text: displays reduction\n  - group \"Input source · wave fits raw photons prism · Rev P5 · raw\": Input source fits raw photons · raw\n  - group \"Input anchor · wave uses reference lamp · Rev L3 · arc-62\": Input anchor uses reference · arc-62\n  - group \"Input check · wave uses reference lamp · Rev L3 · arc-11\": Input check uses reference · arc-11\n  - button \"Line fit · Spectral reduction · Rev P5 · wave\":\n    - text: Computation\n    - strong: Line fit\n    - text: Spectral reduction · Rev P5\n  - button \"Prism console · Spectral reduction · Rev P5 · job\":\n    - text: Application\n    - strong: Prism console\n    - text: Spectral reduction · Rev P5\n  - button \"Source pixels · Spectral reduction · Rev P5 · raw\":\n    - text: Shared input\n    - strong: Source pixels\n    - text: Spectral reduction · Rev P5\n  - button \"Arc · arc-62 · Rev L3 · arc-62\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-62 · Rev L3\n  - button \"Arc · arc-11 · Rev L3 · arc-11\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-11 · Rev L3"
+    },
+    {
+      "which": "paired",
+      "type": "all reference connections present in Map",
+      "pass": true
+    },
+    {
+      "which": "paired",
+      "type": "Inspector Map: visible and accessible anchor -> arc-62",
+      "pass": true,
+      "edgeText": "Input anchor from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "paired",
+      "type": "Map shows assigned role and target anchor -> arc-62",
+      "pass": true,
+      "mapText": "Input anchor\nuses reference · arc-62"
+    },
+    {
+      "which": "paired",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "paired",
+      "type": "correct supplier source for anchor",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "paired",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "paired",
+      "type": "Inspector Map: visible and accessible check -> arc-11",
+      "pass": true,
+      "edgeText": "Input check from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "paired",
+      "type": "Map shows assigned role and target check -> arc-11",
+      "pass": true,
+      "mapText": "Input check\nuses reference · arc-11"
+    },
+    {
+      "which": "paired",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "paired",
+      "type": "correct supplier source for check",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "paired",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "paired",
+      "type": "assignment view",
+      "layer": "List",
+      "roles": {
+        "anchor": "arc-62",
+        "check": "arc-11"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n4\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput anchor from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput check from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Input anchor from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input anchor from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input check from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input check from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": null
+    },
+    {
+      "which": "paired",
+      "type": "all reference connections present in List",
+      "pass": true
+    },
+    {
+      "which": "paired",
+      "type": "Inspector List: visible and accessible anchor -> arc-62",
+      "pass": true,
+      "edgeText": "Input anchor from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "paired",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "paired",
+      "type": "correct supplier source for anchor",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "paired",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "paired",
+      "type": "Inspector List: visible and accessible check -> arc-11",
+      "pass": true,
+      "edgeText": "Input check from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "paired",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "paired",
+      "type": "correct supplier source for check",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "paired",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "Imported or refused",
+      "file": "exchanged",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "exchanged",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "exchanged",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "assignment view",
+      "layer": "Map",
+      "roles": {
+        "anchor": "arc-11",
+        "check": "arc-62"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n4\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput check from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput anchor from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Input check from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input check from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input anchor from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input anchor from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": "- region \"Project map\":\n  - text: displays reduction\n  - group \"Input source · wave fits raw photons prism · Rev P5 · raw\": Input source fits raw photons · raw\n  - group \"Input check · wave uses reference lamp · Rev L3 · arc-62\": Input check uses reference · arc-62\n  - group \"Input anchor · wave uses reference lamp · Rev L3 · arc-11\": Input anchor uses reference · arc-11\n  - button \"Line fit · Spectral reduction · Rev P5 · wave\":\n    - text: Computation\n    - strong: Line fit\n    - text: Spectral reduction · Rev P5\n  - button \"Prism console · Spectral reduction · Rev P5 · job\":\n    - text: Application\n    - strong: Prism console\n    - text: Spectral reduction · Rev P5\n  - button \"Source pixels · Spectral reduction · Rev P5 · raw\":\n    - text: Shared input\n    - strong: Source pixels\n    - text: Spectral reduction · Rev P5\n  - button \"Arc · arc-62 · Rev L3 · arc-62\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-62 · Rev L3\n  - button \"Arc · arc-11 · Rev L3 · arc-11\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-11 · Rev L3"
+    },
+    {
+      "which": "exchanged",
+      "type": "all reference connections present in Map",
+      "pass": true
+    },
+    {
+      "which": "exchanged",
+      "type": "Inspector Map: visible and accessible anchor -> arc-11",
+      "pass": true,
+      "edgeText": "Input anchor from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "exchanged",
+      "type": "Map shows assigned role and target anchor -> arc-11",
+      "pass": true,
+      "mapText": "Input anchor\nuses reference · arc-11"
+    },
+    {
+      "which": "exchanged",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "correct supplier source for anchor",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "exchanged",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "Inspector Map: visible and accessible check -> arc-62",
+      "pass": true,
+      "edgeText": "Input check from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "exchanged",
+      "type": "Map shows assigned role and target check -> arc-62",
+      "pass": true,
+      "mapText": "Input check\nuses reference · arc-62"
+    },
+    {
+      "which": "exchanged",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "correct supplier source for check",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "exchanged",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "assignment view",
+      "layer": "List",
+      "roles": {
+        "anchor": "arc-11",
+        "check": "arc-62"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n4\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput check from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput anchor from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Input check from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input check from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input anchor from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input anchor from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": null
+    },
+    {
+      "which": "exchanged",
+      "type": "all reference connections present in List",
+      "pass": true
+    },
+    {
+      "which": "exchanged",
+      "type": "Inspector List: visible and accessible anchor -> arc-11",
+      "pass": true,
+      "edgeText": "Input anchor from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "exchanged",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "correct supplier source for anchor",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "exchanged",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"anchor\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "Inspector List: visible and accessible check -> arc-62",
+      "pass": true,
+      "edgeText": "Input check from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "exchanged",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "exchanged",
+      "type": "correct supplier source for check",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "exchanged",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"check\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "three",
+      "type": "Imported or refused",
+      "file": "three",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "three",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "three",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "assignment view",
+      "layer": "Map",
+      "roles": {
+        "port-L": "arc-62",
+        "port-R": "arc-08",
+        "port-Z": "arc-11"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n5\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput port-L from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput port-Z from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nInput port-R from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 5\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Input port-L from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input port-L from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input port-Z from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input port-Z from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n    - listitem:\n      - button \"Input port-R from arc-08 uses reference Arc Reference lines · Rev L3 · arc-08\":\n        - text: Input port-R from arc-08\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-08\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": "- region \"Project map\":\n  - text: displays reduction\n  - group \"Input source · wave fits raw photons prism · Rev P5 · raw\": Input source fits raw photons · raw\n  - group \"Input port-L · wave uses reference lamp · Rev L3 · arc-62\": Input port-L uses reference · arc-62\n  - group \"Input port-Z · wave uses reference lamp · Rev L3 · arc-11\": Input port-Z uses reference · arc-11\n  - group \"Input port-R · wave uses reference lamp · Rev L3 · arc-08\": Input port-R uses reference · arc-08\n  - button \"Line fit · Spectral reduction · Rev P5 · wave\":\n    - text: Computation\n    - strong: Line fit\n    - text: Spectral reduction · Rev P5\n  - button \"Prism console · Spectral reduction · Rev P5 · job\":\n    - text: Application\n    - strong: Prism console\n    - text: Spectral reduction · Rev P5\n  - button \"Source pixels · Spectral reduction · Rev P5 · raw\":\n    - text: Shared input\n    - strong: Source pixels\n    - text: Spectral reduction · Rev P5\n  - button \"Arc · arc-62 · Rev L3 · arc-62\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-62 · Rev L3\n  - button \"Arc · arc-11 · Rev L3 · arc-11\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-11 · Rev L3\n  - button \"Arc · arc-08 · Rev L3 · arc-08\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-08 · Rev L3"
+    },
+    {
+      "which": "three",
+      "type": "all reference connections present in Map",
+      "pass": true
+    },
+    {
+      "which": "three",
+      "type": "Inspector Map: visible and accessible port-L -> arc-62",
+      "pass": true,
+      "edgeText": "Input port-L from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "three",
+      "type": "Map shows assigned role and target port-L -> arc-62",
+      "pass": true,
+      "mapText": "Input port-L\nuses reference · arc-62"
+    },
+    {
+      "which": "three",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "correct supplier source for port-L",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "three",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "Inspector Map: visible and accessible port-R -> arc-08",
+      "pass": true,
+      "edgeText": "Input port-R from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08"
+    },
+    {
+      "which": "three",
+      "type": "Map shows assigned role and target port-R -> arc-08",
+      "pass": true,
+      "mapText": "Input port-R\nuses reference · arc-08"
+    },
+    {
+      "which": "three",
+      "type": "visit arc-08",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-08",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "correct supplier source for port-R",
+      "pass": true,
+      "id": "arc-08",
+      "evidence": "Zenith reference line 433.8"
+    },
+    {
+      "which": "three",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "Inspector Map: visible and accessible port-Z -> arc-11",
+      "pass": true,
+      "edgeText": "Input port-Z from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "three",
+      "type": "Map shows assigned role and target port-Z -> arc-11",
+      "pass": true,
+      "mapText": "Input port-Z\nuses reference · arc-11"
+    },
+    {
+      "which": "three",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "correct supplier source for port-Z",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "three",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "three",
+      "type": "assignment view",
+      "layer": "List",
+      "roles": {
+        "port-L": "arc-62",
+        "port-R": "arc-08",
+        "port-Z": "arc-11"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n5\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nInput port-L from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput port-Z from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nInput port-R from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 5\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Input port-L from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input port-L from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input port-Z from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input port-Z from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n    - listitem:\n      - button \"Input port-R from arc-08 uses reference Arc Reference lines · Rev L3 · arc-08\":\n        - text: Input port-R from arc-08\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-08\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": null
+    },
+    {
+      "which": "three",
+      "type": "all reference connections present in List",
+      "pass": true
+    },
+    {
+      "which": "three",
+      "type": "Inspector List: visible and accessible port-L -> arc-62",
+      "pass": true,
+      "edgeText": "Input port-L from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "three",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "three",
+      "type": "correct supplier source for port-L",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "three",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "three",
+      "type": "Inspector List: visible and accessible port-R -> arc-08",
+      "pass": true,
+      "edgeText": "Input port-R from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08"
+    },
+    {
+      "which": "three",
+      "type": "visit arc-08",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-08",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "three",
+      "type": "correct supplier source for port-R",
+      "pass": true,
+      "id": "arc-08",
+      "evidence": "Zenith reference line 433.8"
+    },
+    {
+      "which": "three",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "three",
+      "type": "Inspector List: visible and accessible port-Z -> arc-11",
+      "pass": true,
+      "edgeText": "Input port-Z from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "three",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "three",
+      "type": "correct supplier source for port-Z",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "three",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "Imported or refused",
+      "file": "rotated",
+      "expected": "/Model revisions imported/"
+    },
+    {
+      "which": "rotated",
+      "type": "add and save pins",
+      "pass": true
+    },
+    {
+      "which": "rotated",
+      "type": "visit wave",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "assignment view",
+      "layer": "Map",
+      "roles": {
+        "port-L": "arc-11",
+        "port-R": "arc-62",
+        "port-Z": "arc-08"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n5\nInput port-Z from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08\nInput port-L from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nInput port-R from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 5\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input port-Z from arc-08 uses reference Arc Reference lines · Rev L3 · arc-08\":\n        - text: Input port-Z from arc-08\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-08\n    - listitem:\n      - button \"Input port-L from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input port-L from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n    - listitem:\n      - button \"Input port-R from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input port-R from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": "- region \"Project map\":\n  - group \"Input port-Z · wave uses reference lamp · Rev L3 · arc-08\": Input port-Z uses reference · arc-08\n  - group \"Input port-L · wave uses reference lamp · Rev L3 · arc-11\": Input port-L uses reference · arc-11\n  - group \"Input port-R · wave uses reference lamp · Rev L3 · arc-62\": Input port-R uses reference · arc-62\n  - group \"Input source · wave fits raw photons prism · Rev P5 · raw\": Input source fits raw photons · raw\n  - text: displays reduction\n  - button \"Line fit · Spectral reduction · Rev P5 · wave\":\n    - text: Computation\n    - strong: Line fit\n    - text: Spectral reduction · Rev P5\n  - button \"Arc · arc-08 · Rev L3 · arc-08\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-08 · Rev L3\n  - button \"Arc · arc-11 · Rev L3 · arc-11\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-11 · Rev L3\n  - button \"Arc · arc-62 · Rev L3 · arc-62\":\n    - text: Observation\n    - strong: Arc\n    - text: arc-62 · Rev L3\n  - button \"Source pixels · Spectral reduction · Rev P5 · raw\":\n    - text: Shared input\n    - strong: Source pixels\n    - text: Spectral reduction · Rev P5\n  - button \"Prism console · Spectral reduction · Rev P5 · job\":\n    - text: Application\n    - strong: Prism console\n    - text: Spectral reduction · Rev P5"
+    },
+    {
+      "which": "rotated",
+      "type": "all reference connections present in Map",
+      "pass": true
+    },
+    {
+      "which": "rotated",
+      "type": "Inspector Map: visible and accessible port-L -> arc-11",
+      "pass": true,
+      "edgeText": "Input port-L from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "rotated",
+      "type": "Map shows assigned role and target port-L -> arc-11",
+      "pass": true,
+      "mapText": "Input port-L\nuses reference · arc-11"
+    },
+    {
+      "which": "rotated",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "correct supplier source for port-L",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "rotated",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "Inspector Map: visible and accessible port-R -> arc-62",
+      "pass": true,
+      "edgeText": "Input port-R from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "rotated",
+      "type": "Map shows assigned role and target port-R -> arc-62",
+      "pass": true,
+      "mapText": "Input port-R\nuses reference · arc-62"
+    },
+    {
+      "which": "rotated",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "correct supplier source for port-R",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "rotated",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "Inspector Map: visible and accessible port-Z -> arc-08",
+      "pass": true,
+      "edgeText": "Input port-Z from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08"
+    },
+    {
+      "which": "rotated",
+      "type": "Map shows assigned role and target port-Z -> arc-08",
+      "pass": true,
+      "mapText": "Input port-Z\nuses reference · arc-08"
+    },
+    {
+      "which": "rotated",
+      "type": "visit arc-08",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-08",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "correct supplier source for port-Z",
+      "pass": true,
+      "id": "arc-08",
+      "evidence": "Zenith reference line 433.8"
+    },
+    {
+      "which": "rotated",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "map",
+        "pan": "0px 0px",
+        "zoom": "100%",
+        "scroll": null
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "assignment view",
+      "layer": "List",
+      "roles": {
+        "port-L": "arc-11",
+        "port-R": "arc-62",
+        "port-Z": "arc-08"
+      },
+      "inspectorText": "Spectral reduction · Rev P5\nLine fit\nComputation · wave\nKeep\n\nBlue solution fit residual 0.017.\n\nDerived\nEvidence · 0\nConnections\n5\nInput port-Z from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08\nInput port-L from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11\nInput port-R from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62\nInput source from raw\nfits raw photons  Source pixels\nSpectral reduction · Rev P5 · raw\nRelationship · from\nPrism console displays reduction Line fit\nSpectral reduction · Rev P5 · job\nEvidence\n0\n\nNo supporting source recorded.\n\nOwner\nSpectrograph unit\nModel\nprism · Rev P5",
+      "inspectorA11y": "- region \"Inspector\":\n  - text: Spectral reduction · Rev P5\n  - heading \"Line fit\" [level=2]\n  - text: Computation · wave\n  - button \"Keep\"\n  - paragraph: Blue solution fit residual 0.017.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 5\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input port-Z from arc-08 uses reference Arc Reference lines · Rev L3 · arc-08\":\n        - text: Input port-Z from arc-08\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-08\n    - listitem:\n      - button \"Input port-L from arc-11 uses reference Arc Reference lines · Rev L3 · arc-11\":\n        - text: Input port-L from arc-11\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-11\n    - listitem:\n      - button \"Input port-R from arc-62 uses reference Arc Reference lines · Rev L3 · arc-62\":\n        - text: Input port-R from arc-62\n        - strong: uses reference Arc\n        - text: Reference lines · Rev L3 · arc-62\n    - listitem:\n      - button \"Input source from raw fits raw photons Source pixels Spectral reduction · Rev P5 · raw\":\n        - text: Input source from raw\n        - strong: fits raw photons Source pixels\n        - text: Spectral reduction · Rev P5 · raw\n    - listitem:\n      - button \"Relationship · from Prism console displays reduction Line fit Spectral reduction · Rev P5 · job\":\n        - text: Relationship · from\n        - strong: Prism console displays reduction Line fit\n        - text: Spectral reduction · Rev P5 · job\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Spectrograph unit Model prism · Rev P5",
+      "mapA11y": null
+    },
+    {
+      "which": "rotated",
+      "type": "all reference connections present in List",
+      "pass": true
+    },
+    {
+      "which": "rotated",
+      "type": "Inspector List: visible and accessible port-L -> arc-11",
+      "pass": true,
+      "edgeText": "Input port-L from arc-11\nuses reference  Arc\nReference lines · Rev L3 · arc-11"
+    },
+    {
+      "which": "rotated",
+      "type": "visit arc-11",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-11",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "correct supplier source for port-L",
+      "pass": true,
+      "id": "arc-11",
+      "evidence": "Western reference line 493.7"
+    },
+    {
+      "which": "rotated",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-11\"]-out-[\"wave\",\"input\",\"port-L\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-11\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "Inspector List: visible and accessible port-R -> arc-62",
+      "pass": true,
+      "edgeText": "Input port-R from arc-62\nuses reference  Arc\nReference lines · Rev L3 · arc-62"
+    },
+    {
+      "which": "rotated",
+      "type": "visit arc-62",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-62",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "correct supplier source for port-R",
+      "pass": true,
+      "id": "arc-62",
+      "evidence": "Eastern reference line 508.1"
+    },
+    {
+      "which": "rotated",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-62\"]-out-[\"wave\",\"input\",\"port-R\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-62\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "Inspector List: visible and accessible port-Z -> arc-08",
+      "pass": true,
+      "edgeText": "Input port-Z from arc-08\nuses reference  Arc\nReference lines · Rev L3 · arc-08"
+    },
+    {
+      "which": "rotated",
+      "type": "visit arc-08",
+      "pass": true,
+      "actual": {
+        "name": "Star archive",
+        "subject": "Reference lines · Rev L3",
+        "title": "Arc",
+        "item": "Observation · arc-08",
+        "identity": "lamp · Rev L3",
+        "focus": "location",
+        "query": "",
+        "trail": "Trail · 2",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "correct supplier source for port-Z",
+      "pass": true,
+      "id": "arc-08",
+      "evidence": "Zenith reference line 433.8"
+    },
+    {
+      "which": "rotated",
+      "type": "Back Line fit",
+      "pass": true,
+      "expected": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      },
+      "actual": {
+        "name": "Star archive",
+        "subject": "Spectral reduction · Rev P5",
+        "title": "Line fit",
+        "item": "Computation · wave",
+        "identity": "prism · Rev P5",
+        "focus": "edge-[\"lamp\",\"L3\",\"arc-08\"]-out-[\"wave\",\"input\",\"port-Z\",\"uses reference\",\"[\\\"lamp\\\",\\\"L3\\\",\\\"arc-08\\\"]\"]",
+        "query": "",
+        "trail": "Trail · 1",
+        "kept": [],
+        "layer": "list",
+        "pan": null,
+        "zoom": null,
+        "scroll": 0
+      }
+    },
+    {
+      "which": "rotated",
+      "type": "storage observer witnessed successful writes",
+      "pass": true
+    },
+    {
+      "which": "rotated",
+      "type": "no unhandled page errors or attempted external requests",
+      "pass": true
+    },
+    {
+      "which": "rotated",
+      "type": "unchanged artifact",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "storageLog": [
+    {
+      "which": "Map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Map",
+      "signal": "domStorageItemUpdated",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Map",
+      "signal": "domStorageItemUpdated",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Narrow",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Narrow",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Narrow",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Narrow",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.bb0fa00d-3b04-4d94-8fe7-20afbf772ce0",
+      "local": true
+    },
+    {
+      "which": "Narrow",
+      "signal": "domStorageItemUpdated",
+      "key": "multiverse.v1.project.bb0fa00d-3b04-4d94-8fe7-20afbf772ce0",
+      "local": true
+    },
+    {
+      "which": "Narrow",
+      "signal": "domStorageItemUpdated",
+      "key": "multiverse.v1.project.bb0fa00d-3b04-4d94-8fe7-20afbf772ce0",
+      "local": true
+    },
+    {
+      "which": "Reordered",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Reordered",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Reordered",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Reordered",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Redirected",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Redirected",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Redirected",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Redirected",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.8fdda727-4922-4b44-b8af-14c28d795523",
+      "local": true
+    },
+    {
+      "which": "Missing mapping",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Missing mapping",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Missing mapping",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Missing mapping",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.8f7d2704-6ad6-479f-bc08-d2a8e443683a",
+      "local": true
+    },
+    {
+      "which": "Missing pin",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Missing pin",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Missing pin",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L4\"]",
+      "local": true
+    },
+    {
+      "which": "Missing pin",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Missing pin",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Missing pin",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Direct restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Direct restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Direct restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L4\"]",
+      "local": true
+    },
+    {
+      "which": "Direct restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Direct restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Direct keyboard restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Direct keyboard restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Direct keyboard restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L4\"]",
+      "local": true
+    },
+    {
+      "which": "Direct keyboard restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Direct keyboard restore",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L4\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-map",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "guarded-map-blocked-restart",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-list",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-list",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-list",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L4\"]",
+      "local": true
+    },
+    {
+      "which": "guarded-list",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.bb0fa00d-3b04-4d94-8fe7-20afbf772ce0",
+      "local": true
+    },
+    {
+      "which": "guarded-list-blocked-restart",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Drifted source",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Drifted source",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Drifted source",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Drifted source",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L4\"]",
+      "local": true
+    },
+    {
+      "which": "Drifted source",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "Clean profile from conflict",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.162c445b-6fb5-456e-879e-c002dfe79d77",
+      "local": true
+    },
+    {
+      "which": "paired",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "paired",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "paired",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "paired",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.0bf94d93-e763-4e4d-8452-776a3e78714f",
+      "local": true
+    },
+    {
+      "which": "exchanged",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "exchanged",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "exchanged",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "exchanged",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.f2cfc608-a247-4859-a64c-6050a7129df1",
+      "local": true
+    },
+    {
+      "which": "three",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "three",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "three",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "three",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.f53e5ef2-11df-48ab-a05b-ed51ee836b31",
+      "local": true
+    },
+    {
+      "which": "rotated",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"lamp\",\"L3\"]",
+      "local": true
+    },
+    {
+      "which": "rotated",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"prism\",\"P5\"]",
+      "local": true
+    },
+    {
+      "which": "rotated",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.model.[\"chronicle\",\"N17\"]",
+      "local": true
+    },
+    {
+      "which": "rotated",
+      "signal": "domStorageItemAdded",
+      "key": "multiverse.v1.project.2285d291-2859-45ab-ae0f-b2f4b92d0263",
+      "local": true
+    }
+  ],
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36"
+}

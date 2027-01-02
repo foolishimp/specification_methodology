@@ -1,0 +1,101 @@
+{
+  "id": "delivery-review",
+  "revision": "1",
+  "title": "Oil and power",
+  "request": "there is the distinction between the app construction, and the simulation within the app, 1000 barrels only makes sense within the app",
+  "interpretation": "The application describes how a delivery moves through the business. Each simulation supplies its own quantity, prices and observations.",
+  "outcome": "Trace a delivery from production to the ledger, then try different values in a separate simulation.",
+  "assumptions": [
+    "The business and its records are fictional. A trial cannot post to a ledger."
+  ],
+  "questions": [
+    "Who should resolve a late observation before a credit is applied?"
+  ],
+  "constraints": [
+    "Keep shipment quantities out of the application design.",
+    "Retain human review before posting any proposed adjustment."
+  ],
+  "checks": [
+    "Confirm the design works with a fresh shipment.",
+    "Change the trial price and compare the result with the original calculation."
+  ],
+  "proposal": "Show which inputs drive customer credit and profit. Keep the review decision visible alongside the proposed net entry.",
+  "steps": [
+    {
+      "id": "ship",
+      "title": "Trace a delivery",
+      "kind": "mixed",
+      "owner": "Shipping team",
+      "action": "Identify what was shipped and what the customer accepted.",
+      "sources": [
+        {
+          "model": "oil-production",
+          "revision": "1",
+          "item": "dispatch"
+        },
+        {
+          "model": "oil-delivery",
+          "revision": "1",
+          "item": "acceptance"
+        }
+      ]
+    },
+    {
+      "id": "observe",
+      "title": "Review the record",
+      "kind": "human",
+      "owner": "Reviewer",
+      "action": "Check the recording deadline. Resolve a late record before deciding on an adjustment.",
+      "sources": [
+        {
+          "model": "oil-regulation",
+          "revision": "1",
+          "item": "review"
+        },
+        {
+          "model": "oil-delivery",
+          "revision": "1",
+          "item": "deadline"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "title": "Calculate profit",
+      "kind": "program",
+      "owner": "Valuation model",
+      "action": "Apply the sale and hedge terms. Recalculate the contribution when an input changes.",
+      "sources": [
+        {
+          "model": "oil-deals",
+          "revision": "1",
+          "item": "hedge"
+        },
+        {
+          "model": "oil-results",
+          "revision": "1",
+          "item": "contribution"
+        }
+      ]
+    },
+    {
+      "id": "adjust",
+      "title": "Review adjustments",
+      "kind": "mixed",
+      "owner": "Accounts team",
+      "action": "Compare the credit and proposed net entry. Leave the posting decision with the authorised person.",
+      "sources": [
+        {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "credit"
+        },
+        {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "batch"
+        }
+      ]
+    }
+  ]
+}

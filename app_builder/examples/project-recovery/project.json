@@ -1,0 +1,146 @@
+{
+  "format": "multiverse.project/1",
+  "id": "cdb2dc1e-78d3-41e6-9201-6bb0be7461bd",
+  "name": "Project recovery",
+  "members": [
+    {
+      "model": "transfer",
+      "revision": "1",
+      "stamp": "741e178b08d2f519"
+    },
+    {
+      "model": "recovery",
+      "revision": "1",
+      "stamp": "fcd973998b0b846e"
+    }
+  ],
+  "kept": [
+    {
+      "model": "transfer",
+      "revision": "1",
+      "item": "resume"
+    },
+    {
+      "model": "transfer",
+      "revision": "1",
+      "item": "place"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "recovery",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "recovery",
+      "revision": "1",
+      "item": "gap"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"transfer\",\"1\"]",
+      "active": null,
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"transfer\",\"1\",\"resume\"]",
+      "active": {
+        "model": "transfer",
+        "revision": "1"
+      },
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"transfer\",\"1\",\"move\"]-out-[\"resume\",\"relation\",null,\"when\",\"[\\\"transfer\\\",\\\"1\\\",\\\"move\\\"]\"]",
+      "active": {
+        "model": "transfer",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "transfer",
+        "revision": "1",
+        "item": "resume"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"transfer\",\"1\",\"choose\"]-out-[\"move\",\"relation\",null,\"one choice\",\"[\\\"transfer\\\",\\\"1\\\",\\\"choose\\\"]\"]",
+      "active": {
+        "model": "transfer",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "transfer",
+        "revision": "1",
+        "item": "move"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"recovery\",\"1\",\"open\"]-out-[\"choose\",\"relation\",null,\"then\",\"[\\\"recovery\\\",\\\"1\\\",\\\"open\\\"]\"]",
+      "active": {
+        "model": "transfer",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "transfer",
+        "revision": "1",
+        "item": "choose"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"recovery\",\"1\",\"gap\"]-out-[\"open\",\"relation\",null,\"can reveal\",\"[\\\"recovery\\\",\\\"1\\\",\\\"gap\\\"]\"]",
+      "active": {
+        "model": "recovery",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "recovery",
+        "revision": "1",
+        "item": "open"
+      }
+    }
+  ]
+}

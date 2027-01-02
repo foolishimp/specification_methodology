@@ -1,0 +1,1311 @@
+{
+  "review": {
+    "format": "multiverse.review/1",
+    "previous": null,
+    "brief": {
+      "id": "embed-review",
+      "revision": "1",
+      "title": "Review a Multiverse change inside an assistant",
+      "request": "i just realised if our builder was a microfronted + mcp interface\n\ni coudl embed the capabiity",
+      "interpretation": "Keep the conversation in the chosen host. Offer the same Multiverse proposal, its sources and the STDO Builder intake record as a capability the host can display inside that conversation.",
+      "outcome": "A modeller can open an exact revision from an assistant, inspect how people and programs would deliver it, and return a correction from that step without repeating the work.",
+      "assumptions": [
+        "The host may support MCP tools alone or also display a sandboxed MCP App.",
+        "A trusted operator selects which review and recorded ticket an assistant may inspect."
+      ],
+      "questions": [
+        "Which assistant should we try with a live account first?"
+      ],
+      "constraints": [
+        "Use the same checked Multiverse revision in both views. Preserve the original when receiving feedback.",
+        "Opening, replaying and resuming cannot submit work, start a run, answer an owner decision or change the project.",
+        "Serve only the selected material. Keep the review useful if the host cannot embed a view."
+      ],
+      "checks": [
+        "Read the same review with the seed, an MCP tools client and an embedded display. Match the full revision identity and the cited sources.",
+        "Select a step and return a correction with the exact revision. Try a second subject through the same controls.",
+        "Check a genuine isolated Builder ticket against its proposal. A changed ticket or a newer proposal must not inherit that receipt.",
+        "Keep the original standalone proposal and the assistant handoff usable after a restart."
+      ],
+      "steps": [
+        {
+          "id": "describe",
+          "title": "Describe a change",
+          "kind": "human",
+          "owner": "Modeller",
+          "action": "Explain the outcome in the assistant already in use. Keep the original words and identify which decisions are still open.",
+          "sources": [
+            {
+              "model": "builder",
+              "revision": "1",
+              "item": "owner"
+            }
+          ]
+        },
+        {
+          "id": "compose",
+          "title": "Compose the proposal",
+          "kind": "mixed",
+          "owner": "Executive",
+          "action": "Turn the request into a reviewable flow with pinned evidence. Keep the proposed interpretation separate from the human request.",
+          "sources": [
+            {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "obligation"
+            }
+          ]
+        },
+        {
+          "id": "embed",
+          "title": "Open the same review",
+          "kind": "program",
+          "owner": "Multiverse",
+          "action": "Give an MCP host a structured reading and an optional interactive view of that exact proposal. A standalone review remains available.",
+          "sources": [
+            {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "effects"
+            },
+            {
+              "model": "calculus",
+              "revision": "1",
+              "item": "update"
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "title": "Check the Builder record",
+          "kind": "program",
+          "owner": "STDO Builder adapter",
+          "action": "Match an observed ticket to the reviewed revision and distinguish a recorded backlog entry from execution. Explain when evidence is unavailable.",
+          "sources": [
+            {
+              "model": "calculus",
+              "revision": "1",
+              "item": "decide"
+            },
+            {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "receipt"
+            }
+          ]
+        },
+        {
+          "id": "return",
+          "title": "Return one correction",
+          "kind": "mixed",
+          "owner": "Modeller and Executive",
+          "action": "Select a step and carry it back to the assistant with a correction. Prepare the next revision without overwriting this one.",
+          "sources": [
+            {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "play"
+            },
+            {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "proof"
+            }
+          ]
+        }
+      ],
+      "proposal": "Use the existing Multiverse review component as an embeddable view. Give an MCP host typed tools for reviewing a change, following evidence and preparing a revision. Expose verified Builder intake as an observation. Return the selected context to the conversation on request."
+    },
+    "models": [
+      {
+        "format": "multiverse.model/1",
+        "id": "proposal/embed-review",
+        "revision": "1",
+        "title": "Review a Multiverse change inside an assistant",
+        "summary": "Keep the conversation in the chosen host. Offer the same Multiverse proposal, its sources and the STDO Builder intake record as a capability the host can display inside that conversation.",
+        "owner": "Executive proposal",
+        "items": [
+          {
+            "id": "describe",
+            "title": "Describe a change",
+            "kind": "human",
+            "summary": "Modeller · Explain the outcome in the assistant already in use. Keep the original words and identify which decisions are still open.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Modeller"
+              }
+            ]
+          },
+          {
+            "id": "compose",
+            "title": "Compose the proposal",
+            "kind": "mixed",
+            "summary": "Executive · Turn the request into a reviewable flow with pinned evidence. Keep the proposed interpretation separate from the human request.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Executive"
+              }
+            ]
+          },
+          {
+            "id": "embed",
+            "title": "Open the same review",
+            "kind": "program",
+            "summary": "Multiverse · Give an MCP host a structured reading and an optional interactive view of that exact proposal. A standalone review remains available.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Multiverse"
+              }
+            ]
+          },
+          {
+            "id": "read",
+            "title": "Check the Builder record",
+            "kind": "program",
+            "summary": "STDO Builder adapter · Match an observed ticket to the reviewed revision and distinguish a recorded backlog entry from execution. Explain when evidence is unavailable.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "STDO Builder adapter"
+              }
+            ]
+          },
+          {
+            "id": "return",
+            "title": "Return one correction",
+            "kind": "mixed",
+            "summary": "Modeller and Executive · Select a step and carry it back to the assistant with a correction. Prepare the next revision without overwriting this one.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed responsibility",
+                "source": "Executive interpretation",
+                "detail": "Modeller and Executive"
+              }
+            ]
+          },
+          {
+            "id": "outcome",
+            "title": "Intended outcome",
+            "kind": "Proposal",
+            "summary": "A modeller can open an exact revision from an assistant, inspect how people and programs would deliver it, and return a correction from that step without repeating the work.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Original request",
+                "source": "Conversation",
+                "detail": "i just realised if our builder was a microfronted + mcp interface\n\ni coudl embed the capabiity"
+              },
+              {
+                "title": "Proposed change",
+                "source": "Executive interpretation",
+                "detail": "Use the existing Multiverse review component as an embeddable view. Give an MCP host typed tools for reviewing a change, following evidence and preparing a revision. Expose verified Builder intake as an observation. Return the selected context to the conversation on request."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "Use the same checked Multiverse revision in both views. Preserve the original when receiving feedback."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "Opening, replaying and resuming cannot submit work, start a run, answer an owner decision or change the project."
+              },
+              {
+                "title": "Constraint",
+                "source": "Proposed brief",
+                "detail": "Serve only the selected material. Keep the review useful if the host cannot embed a view."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "Read the same review with the seed, an MCP tools client and an embedded display. Match the full revision identity and the cited sources."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "Select a step and return a correction with the exact revision. Try a second subject through the same controls."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "Check a genuine isolated Builder ticket against its proposal. A changed ticket or a newer proposal must not inherit that receipt."
+              },
+              {
+                "title": "Check to run",
+                "source": "Proposed brief",
+                "detail": "Keep the original standalone proposal and the assistant handoff usable after a restart."
+              },
+              {
+                "title": "Open question",
+                "source": "Proposed brief",
+                "detail": "Which assistant should we try with a live account first?"
+              },
+              {
+                "title": "Assumption",
+                "source": "Proposed brief",
+                "detail": "The host may support MCP tools alone or also display a sandboxed MCP App."
+              },
+              {
+                "title": "Assumption",
+                "source": "Proposed brief",
+                "detail": "A trusted operator selects which review and recorded ticket an assistant may inspect."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "describe",
+            "to": {
+              "model": "proposal/embed-review",
+              "revision": "1",
+              "item": "compose"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "describe",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "owner"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "compose",
+            "to": {
+              "model": "proposal/embed-review",
+              "revision": "1",
+              "item": "embed"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "compose",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "obligation"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "embed",
+            "to": {
+              "model": "proposal/embed-review",
+              "revision": "1",
+              "item": "read"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "embed",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "effects"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "embed",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "update"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "read",
+            "to": {
+              "model": "proposal/embed-review",
+              "revision": "1",
+              "item": "return"
+            },
+            "kind": "relation",
+            "label": "next"
+          },
+          {
+            "from": "read",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "decide"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "read",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "receipt"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "proposal/embed-review",
+              "revision": "1",
+              "item": "outcome"
+            },
+            "kind": "relation",
+            "label": "intended result"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "play"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          },
+          {
+            "from": "return",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "proof"
+            },
+            "kind": "evidence",
+            "label": "informed by"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "builder",
+        "revision": "1",
+        "title": "Builder · Session briefs",
+        "summary": "How would a worker and an evaluator receive their different assignments?",
+        "owner": "STDO Builder",
+        "items": [
+          {
+            "id": "activation",
+            "title": "A session brief",
+            "kind": "Process",
+            "summary": "Builder prepares a brief for one role and step. Follow the selected frame to see which Method sections it names.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Packet contents",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                "detail": "The brief identifies the subject, basis, instructions, limits and named sections. It gives the reader route without embedding the section bodies."
+              }
+            ]
+          },
+          {
+            "id": "work",
+            "title": "Work assignment",
+            "kind": "Role",
+            "summary": "The work brief names what to produce, permitted places to write and the inputs the work rests on.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Work path",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+                "detail": "For work, Builder uses the work frame and names produced assets and dependencies."
+              }
+            ]
+          },
+          {
+            "id": "judge",
+            "title": "Evaluation assignment",
+            "kind": "Role",
+            "summary": "A declared evaluation gets its own frame, subjects to judge, comparison inputs and places for findings and the verdict.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Evaluation path",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · brief",
+                "detail": "Where an evaluation is requested and declared, its verdict and findings are separate from the worker’s output."
+              }
+            ]
+          },
+          {
+            "id": "require",
+            "title": "Required reading",
+            "kind": "Check",
+            "summary": "This configuration requires access to named Method sections. A failure can stop an attempt before a session starts.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Conditional rule",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · The settings",
+                "detail": "With requireMethodSections enabled, a role naming sections needs a verified release and reader. A role with no named sections needs no reader."
+              }
+            ]
+          },
+          {
+            "id": "owner",
+            "title": "An owner decision",
+            "kind": "Human decision",
+            "summary": "Where the graph asks a user to decide, the user reviews the named subject and inputs. An evaluation does not answer for them.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Who decides",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · INSTRUCTIONS.md · Answer a question",
+                "detail": "A refusal carries a reason. Changed inputs visible to Git prevent reuse of the pending question."
+              }
+            ]
+          },
+          {
+            "id": "unknown",
+            "title": "Was it run?",
+            "kind": "Open question",
+            "summary": "These sources describe a possible session. They contain no observed dispatch, agent reading or owner answer for this investigation.",
+            "basis": "unknown",
+            "evidence": [
+              {
+                "title": "Limit of the evidence",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                "detail": "A packet can name a section without proving that a person or agent applied it. A run-specific record would be needed for that claim."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "activation",
+            "to": {
+              "model": "builder-computation",
+              "revision": "1",
+              "item": "frames"
+            },
+            "kind": "relation",
+            "label": "selects"
+          },
+          {
+            "from": "activation",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "work"
+            },
+            "kind": "relation",
+            "label": "assigns"
+          },
+          {
+            "from": "activation",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "judge"
+            },
+            "kind": "relation",
+            "label": "frames"
+          },
+          {
+            "from": "activation",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "require"
+            },
+            "kind": "relation",
+            "label": "checks"
+          },
+          {
+            "from": "require",
+            "to": {
+              "model": "builder-computation",
+              "revision": "1",
+              "item": "check"
+            },
+            "kind": "relation",
+            "label": "tested by"
+          },
+          {
+            "from": "judge",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "owner"
+            },
+            "kind": "relation",
+            "label": "may precede"
+          },
+          {
+            "from": "owner",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "unknown"
+            },
+            "kind": "relation",
+            "label": "unconfirmed here"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "calculus",
+        "revision": "1",
+        "title": "Shared computational patterns",
+        "summary": "Which patterns recur here, and what would prevent using one in place of another?",
+        "owner": "Multiverse · candidate patterns",
+        "items": [
+          {
+            "id": "update",
+            "title": "Pure update",
+            "kind": "Candidate pattern",
+            "summary": "Given the same state and message, choose the same next state and commands. External results must arrive as inputs.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proposed pattern",
+                "source": "app_builder/specification/requirements/COMPUTATIONAL_PATTERNS.md at 14052d79e · Proposed entries",
+                "detail": "Typed Msg, Update and View describe the separation."
+              },
+              {
+                "title": "Concrete use",
+                "source": "app_builder/build_tenants/main/code/projects/host.ts at 14052d79e · transition",
+                "detail": "Projects selects host commands here. A route step can instead return just a new replay state."
+              }
+            ]
+          },
+          {
+            "id": "commands",
+            "title": "Route a command",
+            "kind": "Candidate pattern",
+            "summary": "Send a declared request to its owning handler. Preserve the observed reply and uncertainty before choosing the next step.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Effect rule",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+                "detail": "A handler interprets the requested effect. It cannot add a decision of its own."
+              },
+              {
+                "title": "Concrete use",
+                "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · interpret",
+                "detail": "The save case passes the project and previous version to storage and sends back the receipt."
+              }
+            ]
+          },
+          {
+            "id": "replay",
+            "title": "Replay messages",
+            "kind": "Candidate pattern",
+            "summary": "Feed recorded inputs through the update in order. Compare the resulting state and commands without reissuing writes.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Proof obligation",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · Msg-replay proof",
+                "detail": "Include injected outcomes and unresolved cases where relevant. Identical destinations alone cannot reproduce a message sequence."
+              },
+              {
+                "title": "Concrete use",
+                "source": "app_builder/build_tenants/main/tests/projects-host.test.ts at 14052d79e · replay",
+                "detail": "The test collects the ordered host commands after successive messages. Its scope is the supplied messages."
+              }
+            ]
+          },
+          {
+            "id": "each",
+            "title": "Ordered traversal",
+            "kind": "Candidate pattern",
+            "summary": "Visit each supplied term and keep results in order. Formatting text and running a reader have different effects.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Builder K5",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · each",
+                "detail": "The installed kit delegates a finite traversal to Effect.forEach. The section check uses it for the reader calls."
+              },
+              {
+                "title": "Contrast with formatting",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/algorithms/brief.js · lines",
+                "detail": "Here sections.map produces a line per term. A pure formatting pass cannot supply the reader observations."
+              }
+            ]
+          },
+          {
+            "id": "decide",
+            "title": "Decide after a read",
+            "kind": "Candidate pattern",
+            "summary": "Use the actual result to choose the next computation. An unanswered question cannot stand in for a successful check.",
+            "basis": "interpreted",
+            "evidence": [
+              {
+                "title": "Builder K6",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/kit/calculus.js · decide",
+                "detail": "The installed implementation uses Effect.flatMap to continue from the supplied result. It sequences effects."
+              },
+              {
+                "title": "Concrete use",
+                "source": "Builder 3.3.3-dev.w52b.g771c83dda8 · src/flows/step.js · session",
+                "detail": "The result of unreadable selects a stop or continuation. This is a Builder control decision, separate from a user’s answer."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "update",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "commands"
+            },
+            "kind": "relation",
+            "label": "can request"
+          },
+          {
+            "from": "replay",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "update"
+            },
+            "kind": "relation",
+            "label": "repeats"
+          },
+          {
+            "from": "replay",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "commands"
+            },
+            "kind": "relation",
+            "label": "compares"
+          },
+          {
+            "from": "each",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "decide"
+            },
+            "kind": "relation",
+            "label": "can provide observations for"
+          },
+          {
+            "from": "decide",
+            "to": {
+              "model": "calculus",
+              "revision": "1",
+              "item": "update"
+            },
+            "kind": "relation",
+            "label": "compare with"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "multiverse",
+        "revision": "1",
+        "title": "Multiverse · Project choices",
+        "summary": "What can a modeller explore safely, and which action asks to change a saved project?",
+        "owner": "Multiverse",
+        "items": [
+          {
+            "id": "ux-route",
+            "title": "UX routes",
+            "kind": "Graph frame",
+            "summary": "Multiverse names the effect rule for both writing and evaluating code. Its design, tests and code also depend on the UX contract.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Work and evaluation",
+                "source": "app_builder/.stdo-builder/graph.json at 14052d79e · write-code → frames",
+                "detail": "Both lists name Effect membrane, State transitions and Continuation and replay in standards/UX.md. These are reading instructions."
+              },
+              {
+                "title": "Shared contract",
+                "source": "app_builder/.stdo-builder/graph.json at 14052d79e · nodes → depends",
+                "detail": "The design, tests and code nodes each name ux-contract."
+              }
+            ]
+          },
+          {
+            "id": "projection",
+            "title": "Which frames include the rule?",
+            "kind": "Section check",
+            "summary": "All eight frames included the effect rule among 13 UX sections each. The reader returned the requested text in three spot checks.",
+            "basis": "derived",
+            "evidence": [
+              {
+                "title": "Four routes, two roles",
+                "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 22 December 2026",
+                "detail": "The Executive checked methodOf for work and evaluation on design, build, tests and code. Three reader calls covered Effect membrane, State transitions and Continuation and replay. No session was dispatched."
+              },
+              {
+                "title": "Remove one rule",
+                "source": "app_builder/examples/build-chain/SOURCES.md · What we checked, 22 December 2026",
+                "detail": "Removing Effect membrane from the frames left State transitions and Continuation and replay. Omitting the release path produced no sections."
+              }
+            ],
+            "requires": [
+              "rule",
+              "response",
+              "terms",
+              "frames"
+            ]
+          },
+          {
+            "id": "obligation",
+            "title": "Keep the project intact",
+            "kind": "Requirement",
+            "summary": "A modeller can explore another route without changing the saved record. Follow Play to inspect a visit, or choose Save to trace a write.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Views and records",
+                "source": "app_builder/specification/requirements/UX.md at 14052d79e · REQ-UX-001",
+                "detail": "Keep local navigation, unsaved changes, pending actions and confirmed records distinct."
+              },
+              {
+                "title": "Play scope",
+                "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Requirement",
+                "detail": "After a trial route the modeller should return to the same project, selection, Back trail and save state."
+              }
+            ]
+          },
+          {
+            "id": "play",
+            "title": "Replay a trail",
+            "kind": "Modeller action",
+            "summary": "The modeller opens Play and picks a visit. Choosing a different connection starts a temporary branch. Closing Play drops it.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Local playback",
+                "source": "app_builder/build_tenants/main/code/projects/play/Play.tsx at 14052d79e · update and usePlayer",
+                "detail": "The player handles its own open, visit and close messages. Closing clears the replay."
+              }
+            ]
+          },
+          {
+            "id": "save",
+            "title": "Save a project",
+            "kind": "Modeller action",
+            "summary": "Outside Play, the modeller presses Save to keep the working view. Following this description in Play only visits the item.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Save control",
+                "source": "app_builder/build_tenants/main/code/projects/Projects.tsx at 14052d79e · Save button",
+                "detail": "The button sends the host a save message."
+              },
+              {
+                "title": "Shortcut guard",
+                "source": "app_builder/build_tenants/main/code/projects/runtime.tsx at 14052d79e · keydown",
+                "detail": "An open dialog blocks the project keyboard shortcuts."
+              }
+            ]
+          },
+          {
+            "id": "answer",
+            "title": "Can replay change a saved project?",
+            "kind": "Conclusion",
+            "summary": "No write occurred on the tested Play route. A branch changes only the replay. Save outside Play asks to write the working project.",
+            "basis": "derived",
+            "evidence": [
+              {
+                "title": "Scope of the check",
+                "source": "app_builder/.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md at 14052d79e · Integrated preview",
+                "detail": "The recorded check concerns local projects on build 1492a2c3fbca. Import can also write. Crash recovery is a separate question."
+              }
+            ],
+            "requires": [
+              "play-step",
+              "storage-check",
+              "save-check"
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "After a crash",
+            "kind": "Open question",
+            "summary": "Which unsaved visits, if any, could return after a browser crash? Reopening a confirmed save does not test that interruption.",
+            "basis": "unknown",
+            "evidence": [
+              {
+                "title": "Limit of the trial",
+                "source": "app_builder/build_tenants/main/tests/projects-play-joint.mjs at 14052d79e · close, retrace and reopen",
+                "detail": "The test deliberately leaves the project and reopens it. It does not terminate the browser mid-edit."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "ux-route",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "obligation"
+            },
+            "kind": "relation",
+            "label": "guides"
+          },
+          {
+            "from": "projection",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "effects"
+            },
+            "kind": "input",
+            "label": "looks for",
+            "input": "rule"
+          },
+          {
+            "from": "projection",
+            "to": {
+              "model": "stdo-computation",
+              "revision": "1",
+              "item": "response"
+            },
+            "kind": "input",
+            "label": "checks the reply from",
+            "input": "response"
+          },
+          {
+            "from": "projection",
+            "to": {
+              "model": "builder-computation",
+              "revision": "1",
+              "item": "method"
+            },
+            "kind": "input",
+            "label": "uses terms from",
+            "input": "terms"
+          },
+          {
+            "from": "projection",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "ux-route"
+            },
+            "kind": "input",
+            "label": "checks",
+            "input": "frames"
+          },
+          {
+            "from": "obligation",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "play"
+            },
+            "kind": "relation",
+            "label": "try Play"
+          },
+          {
+            "from": "obligation",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "save"
+            },
+            "kind": "relation",
+            "label": "choose Save"
+          },
+          {
+            "from": "play",
+            "to": {
+              "model": "multiverse-computation",
+              "revision": "1",
+              "item": "step"
+            },
+            "kind": "relation",
+            "label": "advances with"
+          },
+          {
+            "from": "save",
+            "to": {
+              "model": "multiverse-computation",
+              "revision": "1",
+              "item": "request"
+            },
+            "kind": "relation",
+            "label": "requests"
+          },
+          {
+            "from": "answer",
+            "to": {
+              "model": "multiverse-computation",
+              "revision": "1",
+              "item": "step"
+            },
+            "kind": "input",
+            "label": "depends on",
+            "input": "play-step"
+          },
+          {
+            "from": "answer",
+            "to": {
+              "model": "multiverse-computation",
+              "revision": "1",
+              "item": "probe"
+            },
+            "kind": "input",
+            "label": "uses the check",
+            "input": "storage-check"
+          },
+          {
+            "from": "answer",
+            "to": {
+              "model": "multiverse-computation",
+              "revision": "1",
+              "item": "confirm"
+            },
+            "kind": "input",
+            "label": "compares with",
+            "input": "save-check"
+          },
+          {
+            "from": "answer",
+            "to": {
+              "model": "multiverse",
+              "revision": "1",
+              "item": "limits"
+            },
+            "kind": "relation",
+            "label": "leaves open"
+          }
+        ]
+      },
+      {
+        "format": "multiverse.model/1",
+        "id": "stdo-ux",
+        "revision": "1",
+        "title": "STDO · Interaction rules",
+        "summary": "When may an interaction change something outside the view?",
+        "owner": "STDO Method",
+        "items": [
+          {
+            "id": "effects",
+            "title": "The effect boundary",
+            "kind": "Obligation",
+            "summary": "Who decides what happens when someone presses a control? Trace the rule from STDO into a Builder brief.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Who may perform a command",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+                "detail": "The reducer chooses the command. A handler carries it out at the declared boundary and returns the observed outcome as a typed message."
+              },
+              {
+                "title": "Scope of this link",
+                "source": "app_builder/.stdo-builder/graph.json at 14052d79e · write-code · frames.work and frames.evaluation",
+                "detail": "Both code roles cite this section. The declaration alone leaves the actual session and its verdict unobserved."
+              }
+            ]
+          },
+          {
+            "id": "state",
+            "title": "Choose a command",
+            "kind": "Rule",
+            "summary": "A typed message and the current state determine the next state and commands. A step may need no external action.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Transition contract",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+                "detail": "Each command identifies its effect, input, destination and possible replies. Required correlation keys connect the request and observations."
+              }
+            ]
+          },
+          {
+            "id": "permission",
+            "title": "Permission to change",
+            "kind": "Authority",
+            "summary": "A change to product records needs a permitted action in the product. A button cannot supply that permission.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Admission boundary",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · Product truth and admitted carriers",
+                "detail": "Without a suitable product action the interaction stays blocked until its route or requirement changes."
+              }
+            ]
+          },
+          {
+            "id": "receipt",
+            "title": "A lost reply",
+            "kind": "Failure case",
+            "summary": "After a lost reply, the change may still have happened. Keep the result unknown until there is enough evidence.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Three outcomes",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+                "detail": "Completion, no effect and uncertainty are distinct. A transport failure alone cannot settle which one applies."
+              },
+              {
+                "title": "Recovery before repeating",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+                "detail": "Observe the owning state before a repeat whose safety depends on the result."
+              }
+            ]
+          },
+          {
+            "id": "proof",
+            "title": "What replay proves",
+            "kind": "Evidence rule",
+            "summary": "Replay messages from a known starting state and compare final state and ordered commands. A list of places visited cannot do this alone.",
+            "basis": "observed",
+            "evidence": [
+              {
+                "title": "Evidence required",
+                "source": "stdo://releases/v3.3.3/standards/UX.md · Continuation and replay",
+                "detail": "The Msg-replay proof includes injected inputs and effect replies. Even a reproduced state can still contain an unresolved outcome."
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "effects",
+            "to": {
+              "model": "builder",
+              "revision": "1",
+              "item": "activation"
+            },
+            "kind": "relation",
+            "label": "applies through"
+          },
+          {
+            "from": "effects",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "state"
+            },
+            "kind": "relation",
+            "label": "interprets"
+          },
+          {
+            "from": "effects",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "permission"
+            },
+            "kind": "relation",
+            "label": "requires"
+          },
+          {
+            "from": "effects",
+            "to": {
+              "model": "stdo-computation",
+              "revision": "1",
+              "item": "section"
+            },
+            "kind": "relation",
+            "label": "read by"
+          },
+          {
+            "from": "state",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "receipt"
+            },
+            "kind": "relation",
+            "label": "receives"
+          },
+          {
+            "from": "proof",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "state"
+            },
+            "kind": "relation",
+            "label": "checks"
+          },
+          {
+            "from": "proof",
+            "to": {
+              "model": "stdo-ux",
+              "revision": "1",
+              "item": "receipt"
+            },
+            "kind": "relation",
+            "label": "retains uncertainty about"
+          }
+        ]
+      }
+    ],
+    "project": {
+      "format": "multiverse.project/1",
+      "id": "[\"proposal/embed-review\",\"1\"]",
+      "name": "Review a Multiverse change inside an assistant",
+      "members": [
+        {
+          "model": "proposal/embed-review",
+          "revision": "1",
+          "stamp": "da49bf4b52085dee"
+        },
+        {
+          "model": "builder",
+          "revision": "1",
+          "stamp": "7b92ef255687e3f5"
+        },
+        {
+          "model": "calculus",
+          "revision": "1",
+          "stamp": "9d66997ce9374995"
+        },
+        {
+          "model": "multiverse",
+          "revision": "1",
+          "stamp": "fb76dc76f7fdb751"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "stamp": "9e1e9ba90ff06959"
+        }
+      ],
+      "kept": [],
+      "view": {
+        "query": "",
+        "layer": "map",
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "scrollY": 0,
+        "focus": "location",
+        "active": {
+          "model": "proposal/embed-review",
+          "revision": "1"
+        },
+        "selection": {
+          "model": "proposal/embed-review",
+          "revision": "1",
+          "item": "outcome"
+        }
+      },
+      "trail": [
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/embed-review",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/embed-review",
+            "revision": "1",
+            "item": "describe"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/embed-review",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/embed-review",
+            "revision": "1",
+            "item": "compose"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/embed-review",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/embed-review",
+            "revision": "1",
+            "item": "embed"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/embed-review",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/embed-review",
+            "revision": "1",
+            "item": "read"
+          }
+        },
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": {
+            "model": "proposal/embed-review",
+            "revision": "1"
+          },
+          "selection": {
+            "model": "proposal/embed-review",
+            "revision": "1",
+            "item": "return"
+          }
+        }
+      ]
+    },
+    "id": "7d5083238f73aab4d0a64aa5195813a892088b46551e3a675764fc6056ca8b8e"
+  },
+  "previous": null
+}

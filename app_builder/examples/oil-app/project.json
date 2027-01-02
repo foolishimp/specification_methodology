@@ -1,0 +1,259 @@
+{
+  "format": "multiverse.project/1",
+  "id": "oil-app",
+  "name": "Oil and power",
+  "members": [
+    {
+      "model": "oil-process",
+      "revision": "1",
+      "stamp": "5ba1af24fb5588f4"
+    },
+    {
+      "model": "oil-production",
+      "revision": "1",
+      "stamp": "f9c42d3be0e57626"
+    },
+    {
+      "model": "oil-deals",
+      "revision": "1",
+      "stamp": "0b60b3f2059da394"
+    },
+    {
+      "model": "oil-valuation",
+      "revision": "1",
+      "stamp": "08ba8533498694ce"
+    },
+    {
+      "model": "oil-results",
+      "revision": "1",
+      "stamp": "7234672c7691fa60"
+    },
+    {
+      "model": "oil-delivery",
+      "revision": "1",
+      "stamp": "b9d5bebeb9ac4d61"
+    },
+    {
+      "model": "oil-regulation",
+      "revision": "1",
+      "stamp": "ea2c80041297ab66"
+    },
+    {
+      "model": "oil-accounts",
+      "revision": "1",
+      "stamp": "e0ef392c9e687046"
+    }
+  ],
+  "kept": [
+    {
+      "model": "oil-production",
+      "revision": "1",
+      "item": "stock"
+    },
+    {
+      "model": "oil-results",
+      "revision": "1",
+      "item": "contribution"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "oil-process",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "oil-process",
+      "revision": "1",
+      "item": "application"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-production\",\"1\",\"dispatch\"]-in-[\"dispatch\",\"input\",\"stock\",\"check stock\",\"[\\\"oil-production\\\",\\\"1\\\",\\\"stock\\\"]\"]",
+      "active": {
+        "model": "oil-production",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-production",
+        "revision": "1",
+        "item": "stock"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-delivery\",\"1\",\"acceptance\"]-in-[\"acceptance\",\"input\",\"custody\",\"verify receipt\",\"[\\\"oil-production\\\",\\\"1\\\",\\\"dispatch\\\"]\"]",
+      "active": {
+        "model": "oil-production",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-production",
+        "revision": "1",
+        "item": "dispatch"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-regulation\",\"1\",\"monitor\"]-out-[\"acceptance\",\"relation\",null,\"inspect reporting\",\"[\\\"oil-regulation\\\",\\\"1\\\",\\\"monitor\\\"]\"]",
+      "active": {
+        "model": "oil-delivery",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-delivery",
+        "revision": "1",
+        "item": "acceptance"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-delivery\",\"1\",\"deadline\"]-out-[\"monitor\",\"relation\",null,\"compare terms\",\"[\\\"oil-delivery\\\",\\\"1\\\",\\\"deadline\\\"]\"]",
+      "active": {
+        "model": "oil-regulation",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-regulation",
+        "revision": "1",
+        "item": "monitor"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-deals\",\"1\",\"sale\"]-out-[\"deadline\",\"input\",\"terms\",\"selected event\",\"[\\\"oil-deals\\\",\\\"1\\\",\\\"sale\\\"]\"]",
+      "active": {
+        "model": "oil-delivery",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-delivery",
+        "revision": "1",
+        "item": "deadline"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-deals\",\"1\",\"hedge\"]-out-[\"sale\",\"relation\",null,\"manage risk\",\"[\\\"oil-deals\\\",\\\"1\\\",\\\"hedge\\\"]\"]",
+      "active": {
+        "model": "oil-deals",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-deals",
+        "revision": "1",
+        "item": "sale"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-valuation\",\"1\",\"exposure\"]-in-[\"exposure\",\"input\",\"hedge\",\"cover\",\"[\\\"oil-deals\\\",\\\"1\\\",\\\"hedge\\\"]\"]",
+      "active": {
+        "model": "oil-deals",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-deals",
+        "revision": "1",
+        "item": "hedge"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-results\",\"1\",\"contribution\"]-in-[\"contribution\",\"relation\",null,\"show exposure\",\"[\\\"oil-valuation\\\",\\\"1\\\",\\\"exposure\\\"]\"]",
+      "active": {
+        "model": "oil-valuation",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-valuation",
+        "revision": "1",
+        "item": "exposure"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-accounts\",\"1\",\"batch\"]-in-[\"batch\",\"relation\",null,\"reconcile\",\"[\\\"oil-results\\\",\\\"1\\\",\\\"contribution\\\"]\"]",
+      "active": {
+        "model": "oil-results",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-results",
+        "revision": "1",
+        "item": "contribution"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"oil-process\",\"1\",\"application\"]-in-[\"application\",\"relation\",null,\"prepare accounts\",\"[\\\"oil-accounts\\\",\\\"1\\\",\\\"batch\\\"]\"]",
+      "active": {
+        "model": "oil-accounts",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      }
+    }
+  ]
+}

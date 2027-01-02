@@ -1,0 +1,44 @@
+.pv-feedback{
+  position:relative;flex:none;min-height:36px;padding:7px 11px;
+  color:var(--accent-dark);background:var(--soft);border:1px solid transparent;
+  border-radius:8px;font-size:13px;font-weight:560
+}
+.pv-feedback:hover{border-color:var(--accent)}
+.pv-feedback svg,.pv-note-action svg{width:16px;height:16px}
+.pv-feedback i{
+  position:absolute;top:-2px;right:-2px;width:10px;height:10px;
+  border-radius:50%;border:2px solid var(--surface);background:var(--accent)
+}
+.pv-feedback-dialog{width:min(510px,calc(100vw - 22px));text-align:left;white-space:normal}
+.pv-feedback-dialog h2{display:flex;gap:9px;align-items:center}
+.pv-feedback-dialog h2 svg{width:21px;height:21px;color:var(--accent-dark)}
+.pv-note{padding:18px 24px 22px;line-height:1.5;font-size:13px;font-weight:430}
+.pv-note p{margin:0 0 16px}
+.pv-note .pv-note-pinned{background:var(--pv-warm);color:var(--pv-ochre);padding:10px 12px;border-radius:8px}
+.pv-note label{font-size:14px;font-weight:590;margin:0;color:var(--ink);display:block}
+.pv-note-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px}
+.pv-note :is(textarea,button){scroll-margin-block:78px 12px}
+.pv-note textarea{
+  display:block;width:100%;margin:7px 0 10px;padding:10px 12px;line-height:1.48;
+  font-size:14px;font-weight:400;background:var(--surface);color:var(--ink);
+  resize:vertical;border-radius:9px;border:1px solid var(--pv-text);overflow-wrap:anywhere
+}
+.pv-note textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv-note textarea::placeholder{color:var(--pv-text);opacity:1}
+.pv-note textarea[readonly]{
+  background:var(--surface-2);border-color:var(--edge);font-size:13px;
+  margin-top:3px;font-variant-numeric:tabular-nums
+}
+.pv-note-action{min-height:34px;color:var(--accent-dark);font-size:13px;font-weight:560;gap:6px}
+.pv-note-action:hover:not(:disabled){text-decoration:underline}
+.pv-note .pv-note-status{margin:0 0 14px}
+@media(max-width:799px){
+  .pv-feedback{width:36px;padding:0}
+  .pv-feedback>span{display:none}
+  .pv-feedback svg{width:18px;height:18px}
+}
+@media(max-width:560px){
+  .pv-note{padding:14px}
+  .pv-note textarea:not([readonly]){font-size:16px}
+  .pv-note .btn.primary{padding-inline:10px}
+}

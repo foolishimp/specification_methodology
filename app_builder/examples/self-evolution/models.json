@@ -1,0 +1,585 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "evolution",
+    "revision": "1",
+    "title": "Safe play and change",
+    "summary": "How could the working Multiverse help design its successor without putting real work at risk?",
+    "owner": "Multiverse discussion",
+    "items": [
+      {
+        "id": "safety",
+        "title": "Room to experiment",
+        "kind": "Owner request",
+        "summary": "Try a choice, inspect its consequences and return to the starting point. Challenge the limits before anyone builds it.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "The need",
+            "source": "Jim · Multiverse discussion",
+            "detail": "to safely play and learn, that means i cant break anything, i can saftely do all kinds of things"
+          },
+          {
+            "title": "Scope of this review",
+            "source": "Jim · Multiverse discussion",
+            "detail": "i want to discuss this scope, and red team challenge it before implementing"
+          }
+        ]
+      },
+      {
+        "id": "baseline",
+        "title": "Start with the working copy",
+        "kind": "Design proposal",
+        "summary": "Use today’s Multiverse to model its next version. Keep the working kit, project and observations for comparison.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Map the change here",
+            "source": "Jim · Multiverse discussion",
+            "detail": "but it is part of the self evolution we can map this out within multiverse"
+          },
+          {
+            "title": "A previous cycle",
+            "source": "examples/one-project/SOURCES.md · How this proposal was built",
+            "detail": "The continuation kit prepared the proposal for keeping several applications in one project."
+          }
+        ]
+      },
+      {
+        "id": "basis",
+        "title": "Event sourcing approved",
+        "kind": "Owner decision",
+        "summary": "Jim approved event sourcing as a foundation for Multiverse itself. The event types, safeguards and implementation remain open.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Scope of approval",
+            "source": "Jim · Multiverse discussion",
+            "detail": "event sourcing is fundamental approved"
+          }
+        ]
+      },
+      {
+        "id": "command",
+        "title": "Ask for a change",
+        "kind": "Proposed command",
+        "summary": "A command expresses intent. Name the actor, action, project, branch and expected revision. Refuse a stale request before changing the record.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Example request",
+            "source": "Proposed example · Multiverse",
+            "detail": "“Revise this step” asks to change a proposal. It says nothing about whether the change occurred."
+          }
+        ]
+      },
+      {
+        "id": "event",
+        "title": "Record what happened",
+        "kind": "Proposed event",
+        "summary": "Append the accepted fact to the correct history. Keep its identity, order, cause and model revision. A correction adds another fact and preserves the old one.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Example record",
+            "source": "Proposed example · Multiverse",
+            "detail": "“Step revised” would identify the new revision and its parent. A request sent elsewhere and a confirmed result need separate records. A missing reply leaves the result open."
+          }
+        ]
+      },
+      {
+        "id": "view",
+        "title": "Rebuild the view",
+        "kind": "Proposed projection",
+        "summary": "Fold the ordered events into a view using the pinned rules and recorded inputs. Stop on a gap. Rebuilding must have no access to live handlers.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Test the distinction",
+            "source": "specification/requirements/DELIVERY.md · REQ-BUILD-003",
+            "detail": "Compare the rebuilt view with the saved one. Replaying visits or recorded UI messages alone cannot establish that the application state can be reconstructed."
+          }
+        ]
+      },
+      {
+        "id": "play",
+        "title": "Fork a decision",
+        "kind": "Proposed experiment",
+        "summary": "Start from a known event. Vary one choice in a copy, use simulated replies and recompute what depends on it. Close the branch to return. No branch becomes live.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Limit of undo",
+            "source": "specification/requirements/DELIVERY.md · REQ-RUN-002",
+            "detail": "A player can discard a hypothetical outcome. Returning to an earlier view cannot undo an action that actually happened."
+          }
+        ]
+      },
+      {
+        "id": "cases",
+        "title": "One test, two worlds",
+        "kind": "Proposed comparison",
+        "summary": "Try another return route in Multiverse. Then compare holding a disputed batch with setting one line aside. Neither rehearsal may change the original or deliver a command.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Navigation case",
+            "source": "examples/one-project/flow.json · replay",
+            "detail": "Compare the same saved visit and locate the first different step."
+          },
+          {
+            "title": "Oil case",
+            "source": "examples/one-project/alternatives.json · A and B",
+            "detail": "These alternatives share one parent. Both are proposals. Neither supplies authority to send a financial instruction."
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "title": "Compare the candidate",
+        "kind": "Proposed check",
+        "summary": "Use the same permitted inputs on the stable build and an isolated candidate. Inspect the first difference and any missing evidence before considering adoption.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "What to retain",
+            "source": "specification/PRODUCT.md · Play from reality",
+            "detail": "Keep original observations separate from simulated outcomes. A difference may expose a wrong rule, missing input or mistaken expectation."
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "title": "Keep or change course",
+        "kind": "Owner decision required",
+        "summary": "Return findings to the owner. Keep the stable version unless the owner chooses a reviewed successor. Any real build or deployment needs its own authority.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Feed learning back",
+            "source": "specification/GOALS.md · Epic · Bootstrap Multiverse",
+            "detail": "Use the feedback to propose another revision in Multiverse. A comparison does not adopt its own result."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "safety",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "play"
+        },
+        "kind": "relation",
+        "label": "motivates"
+      },
+      {
+        "from": "baseline",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "basis"
+        },
+        "kind": "relation",
+        "label": "models the change to"
+      },
+      {
+        "from": "basis",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "command"
+        },
+        "kind": "relation",
+        "label": "separates intent from fact"
+      },
+      {
+        "from": "command",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "event"
+        },
+        "kind": "relation",
+        "label": "may lead to"
+      },
+      {
+        "from": "event",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "view"
+        },
+        "kind": "relation",
+        "label": "supplies"
+      },
+      {
+        "from": "view",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "play"
+        },
+        "kind": "relation",
+        "label": "offers a starting point for"
+      },
+      {
+        "from": "play",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "cases"
+        },
+        "kind": "relation",
+        "label": "try both cases"
+      },
+      {
+        "from": "cases",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "compare"
+        },
+        "kind": "relation",
+        "label": "look for a difference"
+      },
+      {
+        "from": "compare",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "decision"
+        },
+        "kind": "relation",
+        "label": "informs"
+      },
+      {
+        "from": "decision",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "baseline"
+        },
+        "kind": "relation",
+        "label": "feeds the next proposal"
+      },
+      {
+        "from": "baseline",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "obligation"
+        },
+        "kind": "evidence",
+        "label": "protects"
+      },
+      {
+        "from": "command",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "permission"
+        },
+        "kind": "evidence",
+        "label": "check permission"
+      },
+      {
+        "from": "event",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "receipt"
+        },
+        "kind": "evidence",
+        "label": "handle a lost reply"
+      },
+      {
+        "from": "view",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "replay"
+        },
+        "kind": "evidence",
+        "label": "contrast message replay"
+      },
+      {
+        "from": "view",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "proof"
+        },
+        "kind": "relation",
+        "label": "what does replay prove?"
+      },
+      {
+        "from": "play",
+        "to": {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "play"
+        },
+        "kind": "relation",
+        "label": "compare today’s Play"
+      },
+      {
+        "from": "cases",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "H"
+        },
+        "kind": "evidence",
+        "label": "change the route"
+      },
+      {
+        "from": "cases",
+        "to": {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "batch"
+        },
+        "kind": "relation",
+        "label": "change the batch decision"
+      },
+      {
+        "from": "decision",
+        "to": {
+          "model": "builder",
+          "revision": "1",
+          "item": "owner"
+        },
+        "kind": "evidence",
+        "label": "who decides?"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "assurance",
+    "revision": "1",
+    "title": "Rules, proofs and trust",
+    "summary": "Which claims could be proved from the executable rules, and what must still be challenged outside them?",
+    "owner": "Multiverse discussion",
+    "items": [
+      {
+        "id": "lean",
+        "title": "One source for rules and proofs",
+        "kind": "Proposed design",
+        "summary": "Define the world’s rules and state transitions in Lean. Run those definitions and check proofs about those same definitions. A second handwritten version could drift.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Intended source",
+            "source": "Jim · Multiverse discussion",
+            "detail": "i wanted world model lean representations as the ultimate assurance and the underlying source code"
+          },
+          {
+            "title": "What would have to match",
+            "source": "Proposed review condition",
+            "detail": "Identify the exact definitions used for both execution and proofs. Reopen every affected claim when the definitions change."
+          }
+        ]
+      },
+      {
+        "id": "proof",
+        "title": "What could we prove?",
+        "kind": "Open proof goals",
+        "summary": "With the same initial state, ordered events, recorded inputs and rule revision, replay should produce the same view. No play transition should request a live action.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Look for a counterexample",
+            "source": "Proposed check · no proof supplied",
+            "detail": "Try a missing event, an unrecorded clock read or a transition that requests delivery. A narrower assumption must be visible alongside the claim."
+          }
+        ]
+      },
+      {
+        "id": "binding",
+        "title": "Which executable ran?",
+        "kind": "Proposed check",
+        "summary": "Trace the checked definitions to the candidate executable. Identify the compiler, runtime and adapters relied on. A proof about one revision cannot cover an unrelated binary.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Comparison to request",
+            "source": "Proposed review condition",
+            "detail": "Change the executable while retaining the old proof record. The owner must see a mismatch before relying on that result."
+          }
+        ]
+      },
+      {
+        "id": "boundary",
+        "title": "Who can act?",
+        "kind": "Proposed safeguard",
+        "summary": "Keep live authority out of play and replay. An independent check at the point of action must verify the caller, operation, exact target and current permission. Deny uncertainty.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Separate the decisions",
+            "source": "specification/requirements/DELIVERY.md · REQ-BUILD-001",
+            "detail": "A proposal, event, proof or imported file cannot supply permission. Real work needs a new authorised request outside the branch."
+          }
+        ]
+      },
+      {
+        "id": "challenge",
+        "title": "Could false history cause work?",
+        "kind": "Security hypothesis",
+        "summary": "Challenge an altered history and a direct request from an unauthorised caller. Check each independently against trusted records at the effect boundary. Require no outside change.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Claim to test",
+            "source": "Jim · Multiverse discussion",
+            "detail": "this should making hacking even more difficult"
+          },
+          {
+            "title": "What would refute it",
+            "source": "Proposed challenge · isolated test doubles only",
+            "detail": "A file that agrees with its own digest may still lack trusted origin. Check for denied requests and inspect the receiving test double for unexpected calls."
+          }
+        ]
+      },
+      {
+        "id": "gap",
+        "title": "Assurance still open",
+        "kind": "Unresolved evidence",
+        "summary": "No Lean implementation, checked proof, verified executable or independent security result accompanies this discussion. Which trusted components remain outside the proof?",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Limit of this map",
+            "source": "Multiverse discussion · proposed scope",
+            "detail": "The model states goals and possible counterexamples. It cannot establish that a system is secure."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "lean",
+        "to": {
+          "model": "assurance",
+          "revision": "1",
+          "item": "proof"
+        },
+        "kind": "relation",
+        "label": "state a proof goal"
+      },
+      {
+        "from": "lean",
+        "to": {
+          "model": "assurance",
+          "revision": "1",
+          "item": "binding"
+        },
+        "kind": "relation",
+        "label": "trace the executable"
+      },
+      {
+        "from": "proof",
+        "to": {
+          "model": "assurance",
+          "revision": "1",
+          "item": "boundary"
+        },
+        "kind": "relation",
+        "label": "check the remaining boundary"
+      },
+      {
+        "from": "binding",
+        "to": {
+          "model": "assurance",
+          "revision": "1",
+          "item": "boundary"
+        },
+        "kind": "relation",
+        "label": "inspect the adapter"
+      },
+      {
+        "from": "boundary",
+        "to": {
+          "model": "assurance",
+          "revision": "1",
+          "item": "challenge"
+        },
+        "kind": "relation",
+        "label": "try to disprove it"
+      },
+      {
+        "from": "challenge",
+        "to": {
+          "model": "assurance",
+          "revision": "1",
+          "item": "gap"
+        },
+        "kind": "relation",
+        "label": "what remains unknown?"
+      },
+      {
+        "from": "lean",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "event"
+        },
+        "kind": "relation",
+        "label": "defines how to interpret"
+      },
+      {
+        "from": "proof",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "view"
+        },
+        "kind": "relation",
+        "label": "reconstruct this view"
+      },
+      {
+        "from": "boundary",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "compare"
+        },
+        "kind": "relation",
+        "label": "report for comparison"
+      },
+      {
+        "from": "challenge",
+        "to": {
+          "model": "evolution",
+          "revision": "1",
+          "item": "cases"
+        },
+        "kind": "relation",
+        "label": "repeat across domains"
+      },
+      {
+        "from": "lean",
+        "to": {
+          "model": "calculus",
+          "revision": "1",
+          "item": "update"
+        },
+        "kind": "evidence",
+        "label": "compare a pure update"
+      },
+      {
+        "from": "boundary",
+        "to": {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "effects"
+        },
+        "kind": "evidence",
+        "label": "inspect the effect rule"
+      }
+    ]
+  }
+]

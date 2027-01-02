@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The way back · A Multiverse canvas study</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --paper:#f8f7f1;--ink:#102b34;--fine:#c6d0cb;--muted:#45606a;--field:#0a222d;
+ --m:#6cead4;--o:#ffb775;--sea:#006658;--rust:#924519;
+ --serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Menlo,Consolas,monospace
+}
+body,h1,h2,h3,h4,p,figure,blockquote,ol,dl,dd{margin:0}
+body{font:17px/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+main{overflow:hidden}
+h1,h2,h3,h4{line-height:1.06}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(3.55rem,6.3vw,6rem)}
+h2{font-size:clamp(2.2rem,4vw,3.8rem)}
+h3{font-size:clamp(1.28rem,2vw,1.63rem);letter-spacing:-.035em;line-height:1.2}
+strong,b{font-weight:650}
+code,.tag,.meta,.mast,.notes,.frameid,dt{font-family:var(--mono);font-weight:500}
+code{font-size:.88em;overflow-wrap:anywhere;letter-spacing:-.015em}
+.tag,.meta,.mast,.notes,.frameid,dt{font-size:.75rem;letter-spacing:.085em;line-height:1.55}
+.tag,.mast,.notes,dt{text-transform:uppercase}
+.tag{font-weight:650;letter-spacing:.14em}
+.wrap{width:min(90%,1272px);margin:auto}
+.defs{width:0;height:0;position:absolute}
+.sky,.night{background:var(--field);color:#fffdf3}
+.sky{background:radial-gradient(ellipse at 72% 11%,#133a42,transparent 48%),linear-gradient(120deg,#081b29,#092634 65%,#162b35);overflow:hidden}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px;border-bottom:1px solid #ffffff30;color:#c4d7d8}
+.brand{display:flex;align-items:center;gap:11px;font-size:.92rem;letter-spacing:.19em;font-weight:600;color:white}
+.brand svg{width:35px;height:34px;color:var(--m)}
+.open{display:grid;grid-template-columns:45fr 55fr;align-items:center;min-height:335px}
+.lede{position:relative;z-index:1;padding:46px 0 52px}
+.lede .tag{color:var(--m);margin-bottom:16px}
+.lede p:last-child{font-size:clamp(1.08rem,1.52vw,1.35rem);line-height:1.43;color:#cee0e2;max-width:29em;margin-top:21px}
+.lede em{color:var(--m)}
+.world{display:block;width:102%;margin-left:1%;overflow:visible}
+.sky footer{border-top:1px solid #ffffff30;display:flex;justify-content:space-between;align-items:center;padding:15px 0 19px;gap:20px;color:#c1d8de;position:relative}
+.sky footer p:first-child{font-size:.92rem}
+.sky footer .meta{white-space:nowrap}
+.sky footer strong{color:white}
+.m{--signal:var(--m);--accent:var(--sea)}
+.o{--signal:var(--o);--accent:var(--rust)}
+.ahead{display:flex;align-items:center;gap:27px;padding:26px 0;border-bottom:1px solid var(--fine)}
+.ahead .tag{color:var(--sea);flex-shrink:0;display:flex;gap:10px;align-items:center}
+.ahead svg{height:21px;width:39px}
+.ahead p{line-height:1.43}
+.part{padding:58px 0}
+.head{display:grid;grid-template-columns:1fr .88fr;align-items:end;gap:30px}
+.head .tag,.showdown .tag{color:var(--sea);margin:0 0 9px}
+.head>p{max-width:37em;color:var(--muted)}
+.dset{margin-top:36px}
+.case{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 0 14px}
+.case h3{display:flex;align-items:center;gap:12px}
+.dot{display:inline-block;flex-shrink:0;width:13px;height:13px;border-radius:50%;background:var(--accent)}
+.o .dot{border-radius:1px;transform:rotate(45deg);width:12px;height:12px}
+.case .meta{color:var(--accent);font-size:.81rem;letter-spacing:0}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px}
+.frame{background:linear-gradient(120deg,#112e39 0%,#0a202d 66%,#122832 100%);overflow:hidden;border-radius:5px;isolation:isolate;color:var(--signal)}
+.frame svg{width:100%;display:block}
+.frame svg text,.world text,.fork text,.clock text{font-family:"Helvetica Neue",Arial,sans-serif}
+.frame svg .ink,.world .ink{font-size:16px;font-weight:600;letter-spacing:-.26px;fill:#fcfff7}
+.frame svg .note,.world .note{font-size:14px;fill:#c2d9e0}
+.frame svg .pin,.world .pin,.clock .pin,.fork .pin{font-family:var(--mono);font-size:12px;letter-spacing:.04em;fill:currentColor}
+.frame svg .cue{font-size:12px;font-family:var(--mono);font-weight:600;letter-spacing:.065em;fill:#e8f1f1}
+.frame svg .signal{fill:currentColor}
+.frameid{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #a9bdc648;padding:10px 15px;gap:4px;color:#e9f7f5;font-size:clamp(.72rem,.9vw,.8rem);letter-spacing:.025em}
+.frameid span:first-child{color:var(--signal);font-weight:bold}
+figcaption{font-size:.98rem;line-height:1.45;color:var(--muted);padding:13px 2px 0}
+figcaption b{color:var(--ink)}
+figcaption code{color:var(--accent)}
+aside.trail{margin-top:29px;display:grid;grid-template-columns:1fr 1fr;gap:18px;color:var(--muted);font-size:.97rem}
+aside.trail p{padding:16px 0 0;border-top:1px solid var(--fine)}
+aside.trail b{color:var(--ink)}
+.listview{background:#e8efec;border-block:1px solid #c7d4d0}
+.jumps{display:grid;grid-template-columns:1fr 1fr;gap:27px;margin-top:35px}
+.jump{border-top:3px solid var(--accent);background:var(--paper);padding:25px 30px}
+.jump h3{display:flex;gap:12px;align-items:center}
+.jump blockquote{font-size:1.16rem;font-family:var(--serif);line-height:1.38;margin:12px 0 17px}
+.jump ol{list-style:none;padding:0;position:relative}
+.jump li{display:grid;grid-template-columns:36px auto;position:relative;column-gap:9px;row-gap:3px;align-items:center;padding:10px 0;line-height:1.32}
+.jump li+li{border-top:1px solid #cad4cb}
+.jump li:last-child{border-bottom:1px solid #cad4cb}
+.jump li span{font:600 .87rem var(--mono);color:var(--accent);grid-row:1 / 3;align-self:start;padding-top:4px}
+.jump li b{font-size:1.05rem}
+.jump li small{color:var(--muted);font-size:.91rem}
+.jump li code{color:var(--accent)}
+.jump p{font-size:.96rem;margin-top:14px;color:var(--muted)}
+.jump p b{color:var(--accent)}
+.jump .route{font:500 .8rem/1.5 var(--mono);color:var(--accent);letter-spacing:0;border-bottom:1px solid var(--fine);padding-bottom:12px;overflow-wrap:anywhere}
+.listfoot{display:grid;grid-template-columns:1fr 1fr;gap:27px;color:var(--muted);margin-top:24px}
+.listfoot b{color:var(--ink)}
+.night{background:radial-gradient(ellipse at 80% 0%,#15434a 0,transparent 65%),var(--field)}
+.pause-line{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;color:#d7e9e7;gap:15px;padding:13px 0 0;margin-top:24px}
+.pause-line .ledger{font-family:var(--mono);font-size:.86rem;letter-spacing:.02em;color:var(--m)}
+.pause-line>svg{display:block;width:100%;height:33px}
+.pause-line b{color:var(--m);font-size:1.12rem;letter-spacing:.03em}
+.night .tag{color:var(--m)}
+.night .head>p{color:#d5e3e2}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:33px;margin:17px 0 25px}
+.cap h3{color:var(--signal);padding:16px 0 12px;border-top:1px solid #8db1bc6b}
+.cap dl{display:grid;grid-template-columns:132px 1fr;gap:12px}
+.cap dd{color:#e5efed;font-size:1rem}
+.cap dt{color:#b1cdd0;padding-top:4px}
+.night .verify{font-size:1.02rem;padding-top:20px;border-top:1px solid #8db1bc6b;color:#c9dedd}
+.verify b{color:white}
+.showdown{display:grid;grid-template-columns:.95fr 1fr;align-items:center;gap:60px}
+.showdown p:not(.tag){margin-top:15px;color:var(--muted)}
+.showdown p b{color:var(--ink)}
+.showdown .tag{color:var(--rust)}
+.fork{display:block;width:100%;max-width:630px;margin:auto}
+.exit{padding:28px 0;display:grid;grid-template-columns:max-content auto;gap:30px;border-block:1px solid #91a69d}
+.exit .tag{color:var(--sea);padding-top:4px}
+.exit p:last-child{max-width:53em}
+.foot{padding:30px 0 38px;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:.93rem;line-height:1.52}
+.foot code{color:var(--ink)}
+@media(max-width:1080px){
+ .wrap{width:93%}
+ .frames{gap:12px}
+ .frameid{padding:9px;font-size:.69rem}
+ .jump{padding:22px}
+ .cap dl{grid-template-columns:110px auto}
+ .showdown{gap:28px}
+ .open{grid-template-columns:42fr 58fr}
+}
+@media(max-width:950px){
+ .head{grid-template-columns:1fr;gap:14px}
+ .head>p{max-width:44em}
+ .frames{grid-template-columns:1fr}
+ .frames figure{display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:center}
+ figcaption{padding:0;font-size:1.02rem}
+ .frameid{font-size:.76rem;padding-inline:13px}
+ .case{align-items:flex-start;flex-direction:column;gap:6px}
+ .cap dl{display:block}
+ .cap dt{margin:11px 0 3px}
+ .jump li{grid-template-columns:25px auto}
+ .world{width:105%;margin:0}
+ .mast{padding-top:18px}
+}
+@media(max-width:770px){
+ .wrap{width:min(90%,600px)}
+ .pause-line{grid-template-columns:1fr auto;gap:2px 12px;margin-top:13px}
+ .pause-line>svg{grid-area:2/1/3/3}
+ .pause-line .ledger{font-size:.78rem}
+ .mast{font-size:.65rem;gap:15px}
+ .brand{font-size:.8rem}
+ .open,.jumps,.listfoot,.showdown,.foot,.cap,aside.trail{grid-template-columns:1fr}
+ .open{min-height:0}
+ .lede{padding:35px 0 7px}
+ .lede p:last-child{margin-top:16px}
+ .world{width:100%;margin:6px auto 12px}
+ .sky footer{display:block;padding-block:15px}
+ .sky footer .meta{margin-top:8px;white-space:normal}
+ .ahead,.exit{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:22px 0}
+ .part{padding:39px 0}
+ .frames{gap:25px}
+ .frames figure{display:block}
+ figcaption{padding:10px 0 0;font-size:1rem}
+ .jump{padding:22px 19px}
+ .listfoot,.foot{gap:14px}
+ .dset{margin-top:29px}
+ .cap{margin:22px 0;gap:22px}
+ .cap dl{display:grid;grid-template-columns:110px 1fr}
+ .cap dt{margin:0}
+ .showdown{gap:22px}
+}
+@media(max-width:485px){
+ .wrap{width:89%}
+ h1{font-size:clamp(2.84rem,12.1vw,3.7rem)}
+ .brand{font-size:.71rem;letter-spacing:.11em;gap:8px}
+ .brand svg{width:26px}
+ .mast{letter-spacing:.035em;line-height:1.35;padding:13px 0}
+ .mast span:last-child{max-width:52%;text-align:right;letter-spacing:.015em}
+ .fork .pin{font-size:15px!important}
+ .frame svg .note{font-size:14.5px}
+ .lede{padding-top:25px}
+ .lede .tag{font-size:.69rem;margin-bottom:10px}
+ .world{width:108%;margin-inline:-4%}
+ .world .note{font-size:17px}
+ .world .ink{font-size:19px}
+ .world .pin{font-size:16px}
+ .cap dl{display:block}
+ .cap dt{margin:11px 0 3px}
+ .frameid{font-size:.72rem}
+ .case .meta{font-size:.74rem}
+ .jump li small code{font-size:.9rem}
+ .foot code{font-size:.83rem}
+ .tag{font-size:.72rem}
+}
+@media print{
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:11pt}
+ .wrap{width:95%}
+ .part{padding:20px 0}
+ .case,h3{break-after:avoid}
+ .frames figure,.jump,.showdown,.cap,.dset,.head,.sky,.exit{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+  <path d="M26 0H0V26" fill="none" stroke="#97bdc8" opacity=".15" stroke-width=".6"/>
+  <circle r="1.3" fill="#9ed7e3" opacity=".34"/>
+ </pattern>
+ <pattern id="mesh" width="44" height="44" patternUnits="userSpaceOnUse">
+  <path d="M0 0H44V44" stroke="#95b5bf" fill="none" opacity=".22" stroke-width=".7"/>
+  <path d="M0 4V0H4M44 40V44H40" fill="none" stroke="#a6c0c8" opacity=".65"/>
+ </pattern>
+ <radialGradient id="pool"><stop stop-color="#4df2cb" stop-opacity=".22"/><stop offset="1" stop-color="#5adac7" stop-opacity="0"/></radialGradient>
+ <radialGradient id="bank"><stop stop-color="#ffac65" stop-opacity=".2"/><stop offset="1" stop-color="#ffa46d" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+ <mask id="edges"><ellipse cx="285" cy="155" rx="344" ry="221" fill="url(#fade)"/></mask>
+ <path id="coast" d="M-141-40Q-151-67-102-70C-66-72-68-47-42-49C-23-51 18-92 67-83Q91-79 104-54C108-47 96-28 119-16Q145-3 131 14C117 35 67 21 55 45Q37 83-1 76C-23 75-36 39-73 43Q-116 49-124 18C-128 1-117-4-141-40Z"/>
+ <g id="range" fill="none" stroke="currentColor" stroke-width=".8">
+  <use href="#coast" transform="scale(1.6)"/><use href="#coast" transform="scale(1.51) rotate(-2)"/>
+  <use href="#coast" transform="scale(1.42) rotate(-3)"/><use href="#coast" transform="scale(1.34) rotate(-4)"/>
+  <use href="#coast" transform="scale(1.26) rotate(-4)"/><use href="#coast" transform="scale(1.18) rotate(-4)" stroke-width="1.1"/>
+  <use href="#coast" transform="scale(1.1) rotate(-3)"/><use href="#coast" transform="scale(1.02) rotate(-2)"/>
+  <use href="#coast" transform="scale(.95) rotate(-2)"/><use href="#coast" transform="scale(.88) rotate(-1)"/>
+  <use href="#coast" transform="scale(.81)" stroke-width="1.5"/><use href="#coast" transform="scale(.74) rotate(1)"/>
+  <use href="#coast" transform="scale(.67) rotate(2)"/><use href="#coast" transform="scale(.60) rotate(2)"/>
+  <use href="#coast" transform="scale(.53) rotate(4)"/><use href="#coast" transform="scale(.46) rotate(4)"/>
+  <use href="#coast" transform="scale(.40) rotate(3)"/><use href="#coast" transform="scale(.34) rotate(1)"/>
+  <use href="#coast" transform="scale(.28)"/><use href="#coast" transform="scale(.22)"/>
+ </g>
+ <g id="ring" fill="none" stroke="currentColor">
+  <circle r="25" opacity=".4" stroke-width=".9"/><circle r="18" stroke-width="1.1" stroke-dasharray="1 4"/>
+  <path d="M-33 0H-22M22 0H33M0-33V-22M0 22V33" stroke-width="1.3"/>
+  <circle r="9" stroke-width="2" fill="#092534"/><circle r="3.5" stroke="none" fill="currentColor"/>
+ </g>
+ <g id="square" fill="none" stroke="currentColor">
+  <use href="#ring"/><path d="M-12 0L0-12L12 0L0 12Z" fill="#092534" stroke-width="2"/><path d="M-5 0L0-5L5 0L0 5Z" fill="currentColor"/>
+ </g>
+ <g id="minor"><circle r="5" fill="#102736" stroke="#b7d0dc" stroke-width="1.3"/><circle r="1.3" fill="#b7d0dc"/></g>
+ <path id="arrow" d="M-6-4L2 0L-6 4Z" fill="currentColor"/>
+ <g id="corner" fill="none" stroke="currentColor">
+  <path d="M0 9V0H9M-7-7H-2M-7-7V-2"/>
+ </g>
+ <g id="scene">
+  <rect width="360" height="223" fill="url(#grid)"/>
+  <g opacity=".15"><use href="#range" transform="translate(307 22) rotate(24) scale(.95)"/><use href="#range" transform="translate(-12 235) rotate(-24)"/></g>
+  <path d="M15 40H345" stroke="#b3e0e6" stroke-opacity=".19"/>
+  <g fill="currentColor"><path d="M247 16H251V28H247ZM254 16H258V28H254Z"/><text x="267" y="27" class="pin">00:21</text></g>
+  <path d="M320 22H344M320 19V25M328 16V28M336 19V25M344 16V28" stroke="currentColor" opacity=".76"/>
+ </g>
+</defs></svg>
+<header class="sky">
+ <div class="wrap">
+  <div class="mast">
+   <span class="brand"><svg aria-hidden="true" viewBox="-2 -2 39 37" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M1 10 17 1 33 10 17 19ZM1 17 17 26 33 17M1 24 17 33 33 24"/><circle cx="17" cy="10" r="2.3" fill="currentColor"/></svg>Multiverse</span>
+   <span>T-018 / Canvas study</span>
+  </div>
+  <div class="open">
+   <div class="lede">
+    <p class="tag">Two routes &nbsp; / &nbsp; Two worlds</p>
+    <h1>The way <em>back.</em></h1>
+    <p>Follow a step to its evidence. Can you return to the exact place and moment you left, even after reopening the project?</p>
+   </div>
+   <svg class="world" viewBox="0 0 562 310" role="img" aria-labelledby="atlasTitle atlasDesc">
+    <title id="atlasTitle">Multiverse and oil, the project overview</title>
+    <desc id="atlasDesc">From the project, a circular marker identifies the self-evolution application at revision 4. A diamond identifies Oil and power at revision B. The lines indicate choices for this walkthrough.</desc>
+    <g mask="url(#edges)">
+     <rect x="-65" y="-68" width="720" height="470" fill="url(#mesh)"/>
+     <ellipse cx="183" cy="90" rx="176" ry="150" fill="url(#pool)"/>
+     <ellipse cx="426" cy="187" rx="147" ry="128" fill="url(#bank)"/>
+     <use href="#range" transform="translate(170 90) rotate(-20) scale(1.12 1.02)" color="#68d4c7" opacity=".38"/>
+     <use href="#range" transform="translate(421 192) rotate(-22) scale(.86 1.06)" color="#ffc08a" opacity=".33"/>
+     <use href="#range" transform="translate(0 323) rotate(15) scale(1.55)" color="#7cb6d1" opacity=".2"/>
+     <path d="M-18 156C96 182 113 285 253 230S457 83 604 122M53 293C192 241 253 38 449 4" stroke="#8fbdc5" fill="none" stroke-dasharray="3 7" opacity=".45"/>
+     <circle cx="85" cy="205" r="90" fill="none" stroke="#e1fdff" opacity=".23"/>
+     <circle cx="85" cy="205" r="69" fill="none" stroke="#e1fdff" opacity=".35" stroke-dasharray="1 6"/>
+    </g>
+    <path d="M85 205C90 135 133 116 182 102" stroke="#72efd8" stroke-width="2.5" fill="none"/>
+    <path d="M85 205C169 133 276 278 409 192" stroke="#ffb679" stroke-width="2.5" fill="none"/>
+    <path d="M85 205L33 155M85 205L34 197M85 205L45 241" stroke="#c1e2e4" fill="none" stroke-dasharray="3 4" opacity=".6"/>
+    <use href="#minor" x="33" y="155"/><use href="#minor" x="34" y="197"/><use href="#minor" x="45" y="241"/>
+    <path d="M71 197L85 189 99 197V213L85 221 71 213Z" stroke="#ffffff" stroke-width="2" fill="#142a35"/><path d="M78 201L85 197 92 201V209L85 213 78 209Z" fill="#fffdf6"/>
+    <g color="#72efd8">
+     <use href="#arrow" transform="translate(116 138) rotate(-44) scale(1.55)"/>
+     <use href="#ring" transform="translate(182 102) scale(1.36)"/>
+     <path d="M211 74L227 58H243" fill="none" stroke="currentColor"/>
+     <text x="253" y="63" class="pin">01  /  REVISION 4</text>
+     <text x="253" y="91" class="ink" style="font-size:22px">Self-evolution</text>
+    </g>
+    <g color="#ffbc80">
+     <use href="#arrow" transform="translate(282 218) rotate(7) scale(1.55)"/>
+     <use href="#square" transform="translate(409 192) scale(1.22)"/>
+     <path d="M434 216L451 234H468" fill="none" stroke="currentColor"/>
+     <text x="495" y="260" class="pin" text-anchor="end">02  /  REVISION B</text>
+     <text x="495" y="286" class="ink" text-anchor="end" style="font-size:22px">Oil and power</text>
+    </g>
+    <path d="M85 226V243L100 258H114" fill="none" stroke="white" opacity=".7"/>
+    <text x="122" y="264" class="ink">Multiverse and oil</text>
+    <text x="122" y="286" class="note">5 applications</text>
+    <g transform="translate(509 66)" color="#adc7cd">
+     <path d="M-17 0H17M0-17V17" stroke="currentColor" stroke-width="1"/><circle r="11" stroke="currentColor" fill="none"/><path d="M-6 7L0-17 6 7 0 4Z" fill="#d3e4e5"/>
+    </g>
+   </svg>
+  </div>
+  <footer>
+   <p><strong>Discussion only.</strong> These stills propose a navigation design. The pause and viewpoints are illustrative.</p>
+   <p class="meta">PROJECT OVERVIEW</p>
+  </footer>
+ </div>
+</header>
+<main><div class="wrap">
+ <div class="ahead">
+  <p class="tag"><svg viewBox="0 0 40 21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 10H37L29 2M37 10L29 18"/></svg>First trial</p>
+  <p><strong>Start with the direct jump.</strong> It shows the return path without motion. Try zoom next if it helps explain the connection.</p>
+ </div>
+ <section class="part" aria-labelledby="cinema">
+  <div class="head">
+   <div><p class="tag">Route A &nbsp; / &nbsp; Cinematic zoom</p><h2 id="cinema">Follow the connection.</h2></div>
+   <p>Begin at the project overview. Move closer to reveal the process, then the selected step and its sources. Keep a trail below every view. The clock stays paused through each change of scale.</p>
+  </div>
+  <article class="dset m">
+   <header class="case"><h3><span class="dot"></span>How can Multiverse improve itself safely?</h3><p class="meta">self-evolution · r4</p></header>
+   <div class="frames">
+    <figure>
+     <div class="frame">
+      <svg viewBox="0 0 360 223" role="img" aria-labelledby="t-m0 d-m0">
+       <title id="t-m0">How can Multiverse improve itself safely? · Application</title>
+       <desc id="d-m0">One intention, three routes comes first in a nine-step proposal. The next step is Keep a baseline.</desc>
+       <use href="#scene"/><text x="16" y="27" class="cue">01 / APPLICATION</text>
+       <ellipse cx="90" cy="122" rx="112" ry="111" fill="url(#pool)"/>
+       <path d="M69 120H308Q332 120 332 144V160Q332 184 308 184H164" fill="none" stroke="#aadec9" stroke-width="1.6"/>
+       <g color="#b7cfcf"><use href="#arrow" x="178" y="120"/><use href="#arrow" transform="translate(332 156) rotate(90)"/><use href="#arrow" transform="translate(199 184) rotate(180)"/></g>
+       <g><use href="#minor" x="208" y="120"/><use href="#minor" x="252" y="120"/><use href="#minor" x="298" y="120"/><use href="#minor" x="302" y="184"/><use href="#minor" x="269" y="184"/><use href="#minor" x="236" y="184"/><use href="#minor" x="203" y="184"/><use href="#minor" x="164" y="184"/></g>
+       <use href="#ring" x="69" y="120"/>
+       <path d="M88 99L110 77H127" fill="none" stroke="currentColor"/>
+       <text x="134" y="73" class="ink">One intention,</text>
+       <text x="134" y="92" class="ink">three routes</text>
+       <text x="16" y="171" class="pin">interaction</text>
+       <text x="16" y="191" class="note">Step 1 of 9</text>
+       <text x="133" y="112" class="pin">next</text>
+       <text x="188" y="148" class="note">Keep a baseline</text>
+       <g><use href="#corner" x="24" y="79"/><use href="#corner" transform="translate(113 161) rotate(180)"/></g>
+      </svg>
+      <div class="frameid"><span>↩ Trail</span><span>Self-evolution · 4</span></div>
+     </div>
+     <figcaption><b>Find the first step.</b> Start at <b>One intention, three routes</b>. The next step in the process is <b>Keep a baseline</b>.</figcaption>
+    </figure>
+    <figure>
+     <div class="frame">
+      <svg viewBox="0 0 360 223" role="img" aria-labelledby="t-m1 d-m1">
+       <title id="t-m1">How can Multiverse improve itself safely? · Step</title>
+       <desc id="d-m1">The selected step cites One typed intention, Preview the queue and What must match? via informed by.</desc>
+       <use href="#scene"/><text x="16" y="27" class="cue">02 / STEP</text>
+       <ellipse cx="262" cy="96" rx="126" ry="110" fill="url(#pool)"/>
+       <path d="M51 119C119 119 156 88 256 88" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+       <path d="M51 119C81 119 99 158 164 158M51 119C94 119 83 192 164 192" fill="none" stroke="#b0cbd2" stroke-width="1.4" stroke-dasharray="4 4"/>
+       <use href="#arrow" x="213" y="91"/>
+       <use href="#ring" transform="translate(51 119) scale(.7)"/><use href="#ring" x="256" y="88"/>
+       <text x="16" y="68" class="pin">interaction</text>
+       <text x="100" y="87" class="note">informed by</text>
+       <text x="294" y="93" class="pin">intent</text>
+       <text x="178" y="136" class="ink">One typed intention</text>
+       <use href="#minor" x="164" y="158"/><text x="178" y="163" class="note">Preview the queue</text>
+       <use href="#minor" x="164" y="192"/><text x="178" y="197" class="note">What must match?</text>
+      </svg>
+      <div class="frameid"><span>↩ Trail</span><span>4 › interaction</span></div>
+     </div>
+     <figcaption><b>Follow the evidence.</b> The modeller and Executive can inspect three sources. Follow <b>informed by</b> to <b>One typed intention</b>.</figcaption>
+    </figure>
+    <figure>
+     <div class="frame">
+      <svg viewBox="0 0 360 223" role="img" aria-labelledby="t-m2 d-m2">
+       <title id="t-m2">How can Multiverse improve itself safely? · Evidence</title>
+       <desc id="d-m2">The source records Jim’s direction on the UX interaction calculus. Its evidence link points to Pure update.</desc>
+       <use href="#scene"/><text x="16" y="27" class="cue">03 / EVIDENCE</text>
+       <ellipse cx="84" cy="103" rx="151" ry="110" fill="url(#pool)"/>
+       <use href="#range" transform="translate(81 107) rotate(-20) scale(.6)" opacity=".4"/>
+       <g transform="translate(82 104)">
+        <circle r="49" fill="#103b42" stroke="currentColor" stroke-opacity=".48"/>
+        <circle r="41" fill="none" stroke="currentColor" stroke-dasharray="2 4"/>
+        <path d="M-17-15H16V8H1L-9 18V8H-17Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="-8" cy="-3" r="2" fill="currentColor"/><circle cy="-3" r="2" fill="currentColor"/><circle cx="8" cy="-3" r="2" fill="currentColor"/>
+       </g>
+       <path d="M122 82H147" stroke="currentColor"/><text x="154" y="86" class="ink">Jim’s direction</text>
+       <text x="154" y="109" class="note">Multiverse discussion</text>
+       <text x="154" y="130" class="pin">intent · interpreted</text>
+       <path d="M83 153C83 195 177 197 302 197" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.7"/><use href="#arrow" x="290" y="197"/><use href="#minor" x="306" y="197"/>
+       <text x="123" y="165" class="note">specialise pure update</text>
+       <text x="205" y="186" class="ink">Pure update</text>
+      </svg>
+      <div class="frameid"><span>↩ Trail</span><span>4 › interaction › intent</span></div>
+     </div>
+     <figcaption><b>Read Jim’s direction.</b> “ux method -&gt; ux interaction calculus as you suggested above”. The proposed interpretation cites <b>Pure update</b> at <code>calculus@1/update</code>.</figcaption>
+    </figure>
+   </div>
+  </article>
+  <article class="dset o">
+   <header class="case"><h3><span class="dot"></span>Oil and power</h3><p class="meta">delivery-review · B</p></header>
+   <div class="frames">
+    <figure>
+     <div class="frame">
+      <svg viewBox="0 0 360 223" role="img" aria-labelledby="t-o0 d-o0">
+       <title id="t-o0">Oil and power · Application</title>
+       <desc id="d-o0">In Oil and power B, Calculate profit comes before Review adjustments, the fourth step.</desc>
+       <use href="#scene"/><text x="16" y="27" class="cue">01 / APPLICATION</text>
+       <ellipse cx="286" cy="122" rx="102" ry="100" fill="url(#bank)"/>
+       <path d="M35 120H288" fill="none" stroke="#c6d2ce" stroke-width="1.6"/>
+       <use href="#minor" x="35" y="120"/><use href="#minor" x="88" y="120"/><use href="#minor" x="141" y="120"/>
+       <g color="#b7cfcf"><use href="#arrow" x="65" y="120"/><use href="#arrow" x="118" y="120"/><use href="#arrow" x="240" y="120"/></g>
+       <use href="#square" x="288" y="120"/>
+       <path d="M266 99L243 76H226" fill="none" stroke="currentColor"/>
+       <text x="218" y="81" text-anchor="end" class="ink">Review adjustments</text>
+       <text x="272" y="176" class="pin">adjust</text>
+       <text x="255" y="196" class="note">Step 4 of 4</text>
+       <text x="193" y="111" class="pin">next</text>
+       <path d="M141 128V146H122" stroke="#c6d2ce" fill="none"/>
+       <text x="16" y="164" class="note">Calculate profit</text>
+       <g><use href="#corner" x="245" y="79"/><use href="#corner" transform="translate(331 161) rotate(180)"/></g>
+      </svg>
+      <div class="frameid"><span>↩ Trail</span><span>Oil and power · B</span></div>
+     </div>
+     <figcaption><b>Find the fourth step.</b> The process leads from <b>Calculate profit</b> to <b>Review adjustments</b>. B sets the disputed delivery aside.</figcaption>
+    </figure>
+    <figure>
+     <div class="frame">
+      <svg viewBox="0 0 360 223" role="img" aria-labelledby="t-o1 d-o1">
+       <title id="t-o1">Oil and power · Step</title>
+       <desc id="d-o1">Review adjustments cites Agree a credit and Ledger proposal via informed by.</desc>
+       <use href="#scene"/><text x="16" y="27" class="cue">02 / STEP</text>
+       <ellipse cx="262" cy="96" rx="126" ry="110" fill="url(#bank)"/>
+       <path d="M51 119C119 119 156 88 256 88" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+       <path d="M51 119C86 119 92 176 164 176" fill="none" stroke="#b0cbd2" stroke-width="1.5" stroke-dasharray="4 4"/>
+       <use href="#arrow" x="213" y="91"/>
+       <use href="#square" transform="translate(51 119) scale(.7)"/><use href="#square" x="256" y="88"/>
+       <text x="16" y="68" class="pin">adjust</text>
+       <text x="100" y="87" class="note">informed by</text>
+       <text x="294" y="93" class="pin">credit</text>
+       <text x="199" y="136" class="ink">Agree a credit</text>
+       <use href="#minor" x="164" y="176"/><text x="178" y="181" class="note">Ledger proposal</text>
+      </svg>
+      <div class="frameid"><span>↩ Trail</span><span>B › adjust</span></div>
+     </div>
+     <figcaption><b>Follow the evidence.</b> The Accounts team has two sources. Follow <b>informed by</b> to <b>Agree a credit</b>. The ledger proposal stays separate.</figcaption>
+    </figure>
+    <figure>
+     <div class="frame">
+      <svg viewBox="0 0 360 223" role="img" aria-labelledby="t-o2 d-o2">
+       <title id="t-o2">Oil and power · Evidence</title>
+       <desc id="d-o2">The Finance team’s commercial decision uses the Delivery rule. The input role is rule.</desc>
+       <use href="#scene"/><text x="16" y="27" class="cue">03 / EVIDENCE</text>
+       <ellipse cx="84" cy="103" rx="151" ry="110" fill="url(#bank)"/>
+       <use href="#range" transform="translate(81 107) rotate(-20) scale(.6)" opacity=".4"/>
+       <g transform="translate(82 104)">
+        <circle r="49" fill="#343436" stroke="currentColor" stroke-opacity=".6"/>
+        <circle r="41" fill="none" stroke="currentColor" stroke-dasharray="2 4"/>
+        <path d="M-14-21H5L15-11V21H-14ZM5-20V-10H15M-7-3H9M-7 4H9M-7 11H3" stroke="currentColor" stroke-width="1.9" fill="none"/>
+       </g>
+       <path d="M122 82H147" stroke="currentColor"/><text x="154" y="86" class="ink">Commercial decision</text>
+       <text x="154" y="109" class="note">Finance team</text>
+       <text x="154" y="130" class="pin">credit · derived</text>
+       <path d="M83 153C83 195 177 197 302 197" fill="none" stroke="currentColor" stroke-width="2"/><use href="#arrow" x="290" y="197"/><use href="#minor" x="306" y="197"/>
+       <text x="123" y="165" class="note">test delivery · input “rule”</text>
+       <text x="203" y="186" class="ink">Delivery rule</text>
+      </svg>
+      <div class="frameid"><span>↩ Trail</span><span>B › adjust › credit</span></div>
+     </div>
+     <figcaption><b>Read the Finance team’s rule.</b> “A missed deadline can trigger review. It cannot assign an adjustment by itself.” The input <code>rule</code> cites <b>Delivery rule</b> at <code>oil-delivery@1/deadline</code>.</figcaption>
+    </figure>
+   </div>
+  </article>
+  <aside class="trail" aria-label="What the lines mean">
+   <p><b>Reading the map.</b> Follow <b>next</b> for process order. Dashed lines cite evidence. A named input such as <b>rule</b> supplies a computation here. Position alone establishes no dependency.</p>
+   <p><b>Returning.</b> Back from the source restores the step and the link that had focus. Another Back restores the application view. A camera move adds no visit. With motion off, show the same stops as stills or a list.</p>
+  </aside>
+ </section>
+</div>
+<section class="part listview" aria-labelledby="direct">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="tag">Route B &nbsp; / &nbsp; Direct jump</p><h2 id="direct">Name the destination.</h2></div>
+   <p>Ask the assistant for a route or choose the same target in the keyboard list. Read the proposed path before leaving. Jump from the selected step to its evidence in one visit, with the origin still in view.</p>
+  </div>
+  <div class="jumps">
+   <article class="jump m">
+    <h3><span class="dot"></span>Self-evolution · 4</h3>
+    <blockquote>“Which source says what my gesture means?”</blockquote>
+    <p class="route">Assistant · 4 / interaction → intent</p>
+    <ol>
+     <li><span>01</span><b>One intention, three routes</b><small><code>self-evolution@4/interaction</code></small></li>
+     <li><span>02</span><b>Informed by → One typed intention</b><small><code>ux-calculus@1/intent</code></small></li>
+     <li><span>03</span><b>Focus on Jim’s direction</b><small>Read the original words and the interpretation. A gesture alone grants no permission.</small></li>
+    </ol>
+    <p><b>↩ Back to interaction</b> · Restore focus to the link for <strong>One typed intention</strong> in revision&nbsp;4.</p>
+   </article>
+   <article class="jump o">
+    <h3><span class="dot"></span>Oil and power · B</h3>
+    <blockquote>“Does a missed deadline give the buyer a credit?”</blockquote>
+    <p class="route">Assistant · B / adjust → credit</p>
+    <ol>
+     <li><span>01</span><b>Review adjustments</b><small><code>delivery-review@B/adjust</code></small></li>
+     <li><span>02</span><b>Informed by → Agree a credit</b><small><code>oil-accounts@1/credit</code></small></li>
+     <li><span>03</span><b>Focus on the Finance team’s evidence</b><small>Review the delivery against its terms. A credit requires explicit authority and an invoice reference.</small></li>
+    </ol>
+    <p><b>↩ Back to adjust</b> · Restore focus to the link for <strong>Agree a credit</strong> in revision&nbsp;B.</p>
+   </article>
+  </div>
+  <div class="listfoot">
+   <p><b>Keyboard, motion off.</b> Tab to the named source in the list. Enter follows the exact link. Announce the destination, revision and evidence heading. Back restores the previous row, scroll position and visible focus.</p>
+   <p><b>Assistant guidance.</b> Preview the same origin, link and destination. Ask the modeller to choose or cancel. Keep a cancelled visit out of history. A change of focus cannot redirect the request. Inspection leaves drafts, bindings and the outside world untouched.</p>
+  </div>
+ </div>
+</section>
+<section class="part night" aria-labelledby="pause">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="tag">Return check &nbsp; / &nbsp; Both routes</p><h2 id="pause">Hold the moment.</h2></div>
+   <p>Imagine a trial paused when a modeller asks to inspect evidence. Try each case separately. Switch from requirements to computation, inspect the cause, then go Back, save the visit and reopen it.</p>
+  </div>
+  <div class="pause-line">
+   <span class="ledger">07 · Inspect evidence</span>
+   <svg viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M2 16H597" stroke="#b6d7d3" stroke-width="1.5" stroke-dasharray="3 9"/>
+    <path d="M2 16H360" stroke="#6cead4" stroke-width="2"/>
+    <path d="M1 11V21M61 11V21M121 11V21M181 11V21M241 11V21M301 11V21" stroke="#6cead4" stroke-width="2"/>
+    <path d="M420 11V21M480 11V21M540 11V21M599 11V21" stroke="#b6d7d3" stroke-width="2"/>
+    <path d="M360 1V31" stroke="#ffffff" stroke-width="2"/>
+    <path d="M350 16L360 6L370 16L360 26Z" fill="#93f3d9" stroke="#112936" stroke-width="2"/>
+   </svg>
+   <span class="ledger"><b>00:21</b> · Paused</span>
+  </div>
+  <div class="cap">
+   <article class="m">
+    <h3>01 &nbsp; Self-evolution · 4</h3>
+    <dl>
+     <dt>Requirement</dt><dd>Keep the selected target fixed when focus moves.</dd>
+     <dt>Computation</dt><dd>Inspect <b>One typed intention</b>. Its evidence link <b>specialise pure update</b> leads to the proposed state and command rule.</dd>
+     <dt>Return</dt><dd>Project → revision 4 → <b>interaction</b>. Keep <b>Preview the queue</b> in view. Focus the <b>One typed intention</b> link.</dd>
+    </dl>
+   </article>
+   <article class="o">
+    <h3>02 &nbsp; Oil and power · B</h3>
+    <dl>
+     <dt>Requirement</dt><dd>Keep human review before posting an adjustment.</dd>
+     <dt>Computation</dt><dd>Inspect <b>Agree a credit</b>. Follow <b>test delivery</b> for the rule and <b>buyer decision</b> for <b>Buyer acceptance</b> at <code>oil-delivery@1/acceptance</code>. Leave the credit undecided.</dd>
+     <dt>Return</dt><dd>Project → revision B → <b>adjust</b>. Keep <b>Ledger proposal</b> in view. Focus the <b>Agree a credit</b> link.</dd>
+    </dl>
+   </article>
+  </div>
+  <p class="verify"><b>Compare before and after.</b> In both sketches keep the computation overlay and the same paused event at 00:21. For the map, try centre (48, 20) at 125% zoom. For the list, try row 1 at the top. Retrace one visit per Back. Flag the first change in the path, pin, selection, kept item, view, focus or time. Reopening starts no work.</p>
+ </div>
+</section>
+<div class="wrap">
+ <section class="part showdown" aria-labelledby="counter">
+  <div>
+   <p class="tag">Counterexample &nbsp; / &nbsp; Two origins</p>
+   <h2 id="counter">Same credit.<br>Different return.</h2>
+   <p>In Oil and power, visit <b>Agree a credit</b> from A, then from B. Both steps have the ID <code>adjust</code>. Both cite <code>oil-accounts@1/credit</code>.</p>
+   <p><b>First predicted failure.</b> Keeping one return address per source would overwrite A’s origin on the second visit. Back from A would show “set one line aside” in place of “hold the batch”.</p>
+   <p>Keep a separate return record for every visit. If the original route is missing or permission changes, stop at the gap. Preserve the intended focus and offer the overview. Never infer a parent from the source.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 465 257" class="fork" role="img" aria-labelledby="forkTitle forkDesc">
+    <title id="forkTitle">Two visits to one credit rule need separate returns</title>
+    <desc id="forkDesc">A starts from review fe4ff2d7e746. B starts from review 36f058bb01a0. Each follows informed by to the same item. Back must follow the individual visit and return to the original review.</desc>
+    <rect width="465" height="257" rx="5" fill="#0a222d"/>
+    <rect width="465" height="257" rx="5" fill="url(#grid)"/>
+    <path d="M170 55H233Q265 55 289 82L311 108M170 201H233Q265 201 289 174L311 148" fill="none" stroke="#ffbc80" stroke-width="2" stroke-dasharray="6 4"/>
+    <use href="#arrow" color="#ffbc80" transform="translate(300 95) rotate(49) scale(1.4)"/>
+    <use href="#arrow" color="#ffbc80" transform="translate(300 161) rotate(-49) scale(1.4)"/>
+    <path d="M316 116C250 118 234 94 175 94M316 140C250 138 234 162 175 162" stroke="#97e4db" fill="none" stroke-width="2"/>
+    <use href="#arrow" color="#97e4db" transform="translate(172 94) rotate(180) scale(1.4)"/>
+    <use href="#arrow" color="#97e4db" transform="translate(172 162) rotate(180) scale(1.4)"/>
+    <g font-size="17" fill="#fffef6" font-weight="600">
+     <text x="18" y="59">Hold the batch</text><text x="18" y="206">Set one line aside</text>
+     <text x="341" y="121">Agree</text><text x="341" y="143">a credit</text>
+    </g>
+    <g class="pin" color="#ffbc80" style="font-size:14px">
+     <text x="18" y="32">A / adjust</text><text x="18" y="180">B / adjust</text>
+     <text x="199" y="37">informed by</text><text x="199" y="231">informed by</text>
+    </g>
+    <g fill="#c6d8df" style="font-size:14px" class="pin" color="#c6d8df"><text x="18" y="83">fe4ff2d7e746</text><text x="18" y="230">36f058bb01a0</text></g>
+    <g font-weight="600" font-size="15" fill="#97e4db"><text x="180" y="86">Back to A</text><text x="180" y="183">Back to B</text></g>
+    <path d="M315 128L324 119L333 128L324 137Z" fill="#ffbc80"/>
+   </svg>
+   <figcaption>Both visits reach revision 1 of <b>Financial adjustments</b>. The dashed lines follow evidence. Each solid return follows its own visit.</figcaption>
+  </figure>
+ </section>
+ <section class="exit" aria-label="Decision for discussion">
+  <p class="tag">Jim’s choice</p>
+  <p><b>Which route deserves a trial?</b> Ask a modeller to name the source, explain the connection and return to the paused step without help. Compare the direct list with the cinematic sequence. Record the first lost location, if any. Jim can choose a follow-up or stop.</p>
+ </section>
+ <footer class="foot">
+  <p><strong>Scope.</strong> This is a storyboard. The current review map discards the visit on close. Persistent return, overlay switching and assistant guidance remain proposals. No usage trial or implementation is claimed.</p>
+  <p><strong>Source.</strong> Multiverse and oil · <code>project.json</code><br>SHA-256 <code>5dcc047c37611b2ed168124652781b3706a00e21b4bb2dc483391daec0f89905</code><br>Self-evolution 4 · <code>83998f53ef06</code> &nbsp; Oil B · <code>36f058bb01a0</code></p>
+ </footer>
+</div>
+</main>
+</body>
+</html>

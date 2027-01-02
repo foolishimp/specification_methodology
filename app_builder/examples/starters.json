@@ -1,0 +1,83 @@
+[
+  {
+    "key": "chain",
+    "question": "Can replay change a saved project?",
+    "provenance": "Real case",
+    "folder": "build-chain"
+  },
+  {
+    "key": "oil-app",
+    "question": "How do we design the path from production to the ledger?",
+    "provenance": "App construction",
+    "folder": "oil-app",
+    "scenario": {"folder":"oil-power","sample":"oil"}
+  },
+  {
+    "key": "stdo",
+    "question": "Who can authorise a task to start?",
+    "project": {
+      "format": "multiverse.project/1",
+      "id": "stdo",
+      "name": "STDO investigation",
+      "members": [
+        {
+          "model": "stdo-method",
+          "revision": "1",
+          "stamp": "0b2a0a62c3da1e1c"
+        },
+        {
+          "model": "stdo-builder",
+          "revision": "1",
+          "stamp": "27c9155979dff342"
+        }
+      ],
+      "kept": [],
+      "view": {
+        "query": "",
+        "layer": "map",
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "scrollY": 0,
+        "focus": "location",
+        "active": {
+          "model": "stdo-method",
+          "revision": "1"
+        },
+        "selection": {
+          "model": "stdo-method",
+          "revision": "1",
+          "item": "work-authority"
+        }
+      },
+      "trail": [
+        {
+          "query": "",
+          "layer": "map",
+          "x": 0,
+          "y": 0,
+          "zoom": 1,
+          "scrollY": 0,
+          "focus": "location",
+          "active": null,
+          "selection": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "recovery",
+    "question": "Why did the trail return without the evidence?",
+    "folder": "project-recovery"
+  },
+  {
+    "key": "roadmap",
+    "question": "Which modules support a shortcut for Back?",
+    "folder": "roadmap"
+  },
+  {
+    "key": "workstreams",
+    "question": "What does the canvas team need from others?",
+    "folder": "workstreams"
+  }
+]

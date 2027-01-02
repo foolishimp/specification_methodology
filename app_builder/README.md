@@ -1,0 +1,123 @@
+# Multiverse
+<a id="stdo-app-builder"></a>
+
+Use **World Builder** to create a model, inspect its evidence and test a hypothesis. Use **App Builder** to assemble an application from selected model results. A world can stand on its own. Creating categories and inferring models from examples are [planned capabilities](specification/requirements/MODELS.md).
+
+**STDO Builder** is the separate application that manages authorised delivery work. The local Multiverse build runs disconnected. Its simulations cannot publish, commission work, approve a payment or contact a live target.
+
+See the proposed [modules](specification/ROADMAP.md#modules) and [roadmap](specification/ROADMAP.md#roadmap) for how Multiverse could let you replay a real case in **Play** and design a system from business rules through to people, services and code.
+
+## Start Multiverse
+<a id="try-the-local-preview"></a>
+
+Use Node.js 22.18 or later and npm. Start the local server from the Multiverse directory.
+
+```sh
+cd build_tenants/main
+npm ci && npm run build && npm start
+```
+
+Open [Multiverse](http://127.0.0.1:4184/). **World Builder** opens the model library. Choose **Open world editor** to start on a blank [canvas](http://127.0.0.1:4184/#world). **Drafts** in the editor and **World drafts** in App Builder open your [saved drafts](http://127.0.0.1:4184/#apps). Stop the server with Ctrl+C.
+
+### Explore a project
+
+Open **World Builder → Projects** or go straight to [Projects](http://127.0.0.1:4184/#projects). Use the two examples to investigate why a requested task might wait.
+
+1. Name your project and choose **Create project**. You can **Save** it empty. Select **STDO Method** and **STDO Builder** and choose **Add 2 models**.
+2. Open either model on the **Map** or in the **List**. Explore an item, choose **Keep** and follow a named connection. Try **Search project** to find a familiar item. Compare its source with the evidence you reach in the other model.
+3. Choose **Save** at the evidence. Wait for **Saved**, close the tab, reopen **Projects** and pick your saved project. Try **Back** to retrace the steps you took.
+
+**Save** keeps this project in the current browser profile and origin. Under **Files**, **Export project** downloads the current view, trail and references. **Export models** downloads the matching model data. Take both files to another browser. Use **Import JSON** for the models, then the project. If a revision is missing, import that exact revision to restore it. You can also [bring your own model](build_tenants/main/code/README.md#import-a-model).
+
+In Projects you can inspect examples and imported models. Use the [world editor](#build-a-world) separately to author a model, simulate it or create an App Builder draft. Exploring the STDO examples starts no work.
+
+### Explore how Multiverse recovers a project
+
+What travels with a saved project when you switch browsers? Explore Multiverse’s own recovery process in two linked models.
+
+1. In **Projects**, choose **Import JSON** for [models.json](examples/project-recovery/models.json), then for [project.json](examples/project-recovery/project.json). Open **Project recovery**.
+2. Start at **Missing evidence**. Follow **uses** to **Match the revision**, then **tested by** to **Letter in Box b**.
+3. Under **Kept**, choose **The saved place**. Follow **proposal** to **A shortcut for Back**. Read the [keyboard observations](scripts/t001-transfer/README.md#keyboard-observations) behind this unrealised requirement. Importing the example adds data only.
+
+To try recovery yourself, use a fresh browser profile. Import only **project.json** and open **Project recovery**. Read which revision is missing, then import **models.json** from that screen to restore the saved place.
+
+### Explore the Multiverse roadmap
+
+Search for **skin** in this data-only snapshot of the [Multiverse roadmap](specification/ROADMAP.md) to explore backgrounds and category icons. Skins and replay are proposed features.
+
+1. In **Projects**, choose **Import JSON** for [models.json](examples/roadmap/models.json), then for [project.json](examples/roadmap/project.json). Open **Multiverse roadmap**.
+2. From **Try direct Back**, follow **tests return in** to **Projects & canvas**.
+3. Under **Kept**, choose **Replay a decision**. Follow **uses** to **Play and replay**.
+
+The arrows show selected relationships. **Evidence** names all the modules that contribute to each step.
+
+### Build a world
+<a id="the-first-user-journey"></a>
+
+On a blank canvas, give **Untitled world** a name and purpose. **Add to canvas** can add a **Measure** with your own unit. Record its claim, source and whether it is observed, assumed or unknown. You can save an incomplete world.
+
+To try an example, start with a fresh [world editor](http://127.0.0.1:4184/#world).
+
+1. Choose **Sample** → **Electrical energy**. In **Algorithms**, inspect how **Power** and **Interval** supply the result. The model uses 5 kW over 3 h. In **Simulation**, step through the calculation to **15 kWh**. Choose **Save** to keep the world on its own.
+2. To reuse that result, choose **Use in App Builder**. Give the draft a name, keep **Electrical energy** selected and choose **Create draft**. This pins the original revision, inputs and result.
+3. Choose **Open source R1**. Select **Power** → **Edit**, change **Value** to 4 and choose **Apply changes**. Choose **Save** and **Compare**. The new revision gives **12 kWh**.
+4. Close the comparison. **Return to workspace** takes you back to the draft. **Rerun** still gives **15 kWh**. Expand **Inputs and operations** to see why.
+
+Revisions and drafts belong to this browser profile and origin. Another port has separate storage. **Open** lists earlier revisions. If verification fails, use the named record to investigate. Verified items remain readable while writes are paused. Clearing site data removes local records.
+
+### Try a research question
+
+Use the [pilot protocol](contracts/POC.md) to choose a question and comparison, capture observations and decide what belongs in the main build. Follow the [handoff](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#canvas-decision) for an example of what the stack and canvas trials taught us.
+
+### Explore the G7 example
+
+The optional [G7 map](http://127.0.0.1:4184/#explore) shows one [gas delivery](specification/requirements/TRADE.md). Search for **Buyer B**, follow **receives** to **Delivery G7** and select **Pin**. Switch to **Calendar**. The same delivery stays in **My context**.
+
+### Compose a payable
+
+On the [G7 canvas](http://127.0.0.1:4184/#canvas), use **Algorithms** and **Compose** to save a **Price fixing** draft. Use **New canvas** for a **Settlement date** draft. **Combine** joins them on one delivery. **Simulation** shows how it feeds both results. Canvas drafts last only until reload or tab close.
+
+### Compare saved runs
+<a id="compare-the-two-previews"></a>
+
+In **App Builder**, choose **Run & save** for the original scenario. Choose **Fork scenario**, record a hypothesis and change the cutoff. Save B, then **Reopen A**. **Runs** keeps both for comparison. To explore models by layer instead, choose **3D stack**.
+
+## Run the checks
+<a id="create-one-local-test-ticket"></a>
+
+After `npm ci`, open a second terminal in `build_tenants/main/`. Install Playwright Chromium once or set `CHROMIUM_PATH` to an existing Chromium executable and skip the install.
+
+```sh
+npx playwright install chromium
+tests/run.sh
+```
+
+The default suite builds the app and runs Node and disconnected browser checks. See the [tests](build_tenants/main/tests/README.md) and [coverage map](build_tenants/main/design/COVERAGE.md) for the scope and outstanding cases.
+
+**Review build** keeps **Submit to STDO Builder** unavailable. The [private ticket experiment](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) required the exact original installation. If a past response was uncertain, inspect the original board before any further action.
+
+## Working in a checkout
+
+The [Product Definition](stdo_app_builder.json) selects the installed STDO basis. For governed work, set `STDO_PREFIX` to the verified private installation and run the following from `app_builder/`. The binding and receipt belong to this checkout.
+
+```sh
+export PATH="${STDO_PREFIX:?select the private installation}/bin:$PATH"
+python3 -B scripts/bind.py "$STDO_PREFIX"
+stdo status --definition stdo_app_builder.json --verify
+stdo-sdlc doctor .
+stdo check-references --definition stdo_app_builder.json
+python3 -B scripts/check_frames.py "$STDO_PREFIX"
+stdo-builder registry .
+stdo-builder show .
+```
+
+If a changed definition makes an existing receipt stale, use `python3 -B scripts/bind.py "$STDO_PREFIX" --refresh /absolute/new/private-backup-dir`. Choose an absent directory outside Git with an existing parent.
+
+Use a dedicated clean checkout of the parent repository for a managed run. Builder switches branches and records commits. Triage the independent QA reports before dispatch. The [pending owner decision](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) belongs to its original isolated checkout.
+
+| Start here | What it covers |
+|---|---|
+| [Goals](specification/GOALS.md) · [Intent](specification/INTENT.md) · [Product](specification/PRODUCT.md) | What the two workspaces should accomplish |
+| [Requirements](specification/requirements/README.md) · [Interactions](contracts/ux/REVIEW.md) · [Risk register](specification/requirements/DECISIONS.md) | Obligations and open decisions |
+| [Project frame](specification/REFERENCE_FRAME_BASIS.md) · [Method guidance](STDO_ANSWERS.md) · [Design](build_tenants/main/design/DESIGN.md) | How the implementation is governed |
+| [Pilot protocol](contracts/POC.md) · [Executive handoff](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md) | How to run a focused experiment and return the result to the main build |

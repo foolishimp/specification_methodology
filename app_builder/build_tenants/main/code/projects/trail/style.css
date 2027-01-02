@@ -1,0 +1,36 @@
+/* T-003 · Keep each stop one touch and keyboard target, including its marker. */
+.pv-dialog.pv-trail{padding:0}
+.pv-trail .pv-visits-help{margin:0 0 14px}
+.pv-trail .pv-visits{padding:0;list-style:none}
+.pv-visits>li{position:relative;padding:4px 0}
+.pv-visits>li:not(:last-child)::before{
+  content:'';position:absolute;left:17px;top:50%;height:100%;width:2px;background:var(--edge)
+}
+.pv-visits .pv-visit{
+  display:grid;grid-template-columns:36px 1fr;gap:12px;position:relative;width:100%;
+  text-align:left;align-items:center;line-height:1.4;border-radius:12px;scroll-margin-top:80px
+}
+.pv-visit-card{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--edge);box-shadow:var(--pv-shadow)
+}
+.pv-visit-icon{
+  display:grid;place-items:center;color:var(--pv-text);background:var(--surface);
+  height:36px;border-radius:50%;border:1px solid var(--edge)
+}
+.pv-visit-detail{overflow-wrap:anywhere}
+.pv-visit-detail b{font-size:15px;letter-spacing:-.2px}
+.pv-visit-detail small{margin-top:3px;font-size:12px}
+.pv-visit-query,.pv-visit-step{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:540}
+.pv-visit-query{margin-top:6px;color:var(--pv-sky)}
+.pv-visit-step{color:var(--accent-dark)}
+.pv-visit-step svg,.pv-visit-query svg{width:15px;height:15px;flex:none}
+.pv-visits [aria-current] .pv-visit-card{background:var(--soft);border-color:transparent;box-shadow:none}
+.pv-visits [aria-current] .pv-visit-icon{color:var(--accent-dark);background:var(--soft);border-color:var(--stack-edge)}
+.pv-visits [data-blocked=true] .pv-visit-icon{color:var(--pv-ochre);background:var(--pv-warm)}
+.pv-visits button:is(:hover,:focus-visible) .pv-visit-card{border-color:var(--accent);background:var(--surface-2)}
+.pv-visits button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){
+  .pv-trail .dialog-body{padding:16px}
+  .pv-visit-card{grid-template-columns:1fr;padding:8px 11px;gap:4px}
+}

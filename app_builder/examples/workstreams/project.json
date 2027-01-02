@@ -1,0 +1,123 @@
+{
+  "format": "multiverse.project/1",
+  "id": "5cde3afd-d9fd-4c65-b1c5-3b6b8529d2b7",
+  "name": "Parallel work",
+  "members": [
+    {
+      "model": "workstreams",
+      "revision": "1",
+      "stamp": "3115cc3f62c1e37c"
+    }
+  ],
+  "kept": [
+    {
+      "model": "workstreams",
+      "revision": "1",
+      "item": "E"
+    },
+    {
+      "model": "workstreams",
+      "revision": "1",
+      "item": "C"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "workstreams",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "workstreams",
+      "revision": "1",
+      "item": "B"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"workstreams\",\"1\"]",
+      "active": null,
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"workstreams\",\"1\",\"E\"]",
+      "active": {
+        "model": "workstreams",
+        "revision": "1"
+      },
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"workstreams\",\"1\",\"C\"]-in-[\"C\",\"relation\",null,\"sends evidence\",\"[\\\"workstreams\\\",\\\"1\\\",\\\"E\\\"]\"]",
+      "active": {
+        "model": "workstreams",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "workstreams",
+        "revision": "1",
+        "item": "E"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"workstreams\",\"1\",\"A\"]-in-[\"A\",\"relation\",null,\"pins subject\",\"[\\\"workstreams\\\",\\\"1\\\",\\\"C\\\"]\"]",
+      "active": {
+        "model": "workstreams",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "workstreams",
+        "revision": "1",
+        "item": "C"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"workstreams\",\"1\",\"B\"]-in-[\"B\",\"relation\",null,\"names targets\",\"[\\\"workstreams\\\",\\\"1\\\",\\\"A\\\"]\"]",
+      "active": {
+        "model": "workstreams",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "workstreams",
+        "revision": "1",
+        "item": "A"
+      }
+    }
+  ]
+}
