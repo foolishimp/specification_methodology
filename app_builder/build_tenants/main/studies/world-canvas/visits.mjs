@@ -18,28 +18,35 @@ export function resolvePosition(s,address,reader){
     cursors:{...s.cursors,[id]:cursor},selected:{...s.selected,[id]:unit}}
   const observed=position(next),{record,event}=read(next)
   const exact=observed.revision===address.revision&&observed.unit===unit&&observed.event===address.event&&
-    (!cursor||!!event&&record.app.id===id)&&(!address.path?.length||validPath(next,address))
+    (!cursor||!!event&&record.app.id===id)&&(!address.path?.length||validPath(next,address))&&
+    (!address.pose?.canvas||resolveCanvas(scene(next),address.pose.canvas))
   if(!policy.rules.return[exact?'exact':'unresolved'])throw Error('The original revision or occurrence is unavailable')
   return next
 }
-function validPath(s,{path,rootRevision,rootApp,rootAppRevision}){
-  const source=scene(s)
+export function resolveCanvas(source,{path,app,revision}){
   const owner=source.owner(path[0])
-  if(!owner||owner.id!==rootApp||owner.revision!==rootAppRevision)return false
+  if(!owner||owner.id!==app||owner.revision!==revision)return
   let u=source.unit(path[0])
-  if(!u||u.model.revision!==rootRevision)return false
+  const chain=[u]
   for(const id of path.slice(1)){
     u=u.model.composition?.units.find(x=>x.id===id)
-    if(!u)return false
+    if(!u)return
+    chain.push(u)
   }
-  return true
+  return {owner,chain,unit:u,key:path.join('/')}
+}
+function validPath(s,{path,rootRevision,rootApp,rootAppRevision}){
+  const hit=resolveCanvas(scene(s),{path,app:rootApp,revision:rootAppRevision})
+  return !!hit&&hit.chain[0].model.revision===rootRevision
 }
 
 export function capture(s,pose,current,question,focus){
   const {unit,app}=read(s)
-  const root=current?.path[0],owner=root&&scene(s).owner(root.id)
-  return {...position(s),pose,question,focus,title:current?.trail??unit?.name??app.name,
-    path:current?.path.map(u=>u.id)??[],rootRevision:root?.model.revision,
+  const scope=pose.canvas&&resolveCanvas(scene(s),pose.canvas)
+  const chain=[...scope?.chain??[],...current?.path??[]]
+  const root=chain[0],owner=root&&scene(s).owner(root.id)
+  return {...position(s),pose,question,focus,title:chain.map(u=>u.name).join(' › ')||unit?.name||app.name,
+    path:chain.map(u=>u.id),rootRevision:root?.model.revision,
     rootApp:owner?.id,rootAppRevision:owner?.revision}
 }
 const key=({focus,...v})=>JSON.stringify(v)

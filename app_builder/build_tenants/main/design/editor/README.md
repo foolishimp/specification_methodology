@@ -110,7 +110,7 @@ In [Projects](http://127.0.0.1:4184/#projects) start **Canvas controls**.
 Follow **What must stay true? → Realised by**. The
 [private example](../../../../examples/canvas-controls/project.json)
 opens [five model records](../../../../examples/canvas-controls/models.json)
-at `mv.canvas.11`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
+at `mv.canvas.12`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
 [revision 2](../../../../examples/canvas-controls/rev-2/project.json),
 [revision 3](../../../../examples/canvas-controls/rev-3/project.json),
 [revision 4](../../../../examples/canvas-controls/rev-4/project.json),
@@ -118,8 +118,9 @@ at `mv.canvas.11`. Saved copies from [revision 1](../../../../examples/canvas-co
 [revision 6](../../../../examples/canvas-controls/rev-6/project.json),
 [revision 7](../../../../examples/canvas-controls/rev-7/project.json),
 [revision 8](../../../../examples/canvas-controls/rev-8/project.json),
-[revision 9](../../../../examples/canvas-controls/rev-9/project.json) and
-[revision 10](../../../../examples/canvas-controls/rev-10/project.json) retain their original sources. Inspect a named input, then follow the incoming link
+[revision 9](../../../../examples/canvas-controls/rev-9/project.json),
+[revision 10](../../../../examples/canvas-controls/rev-10/project.json) and
+[revision 11](../../../../examples/canvas-controls/rev-11/project.json) retain their original sources. Inspect a named input, then follow the incoming link
 from **Compare East with West** back to the decision. The four inputs
 come from `Canvas.inputs`. The example exposes their meaning and evidence.
 Editing a private review copy cannot reconfigure the running editor.
@@ -195,6 +196,24 @@ only the unused zoom ratio to the child under the pointer. For a gap
 within the parent use its nearest child. Commit to that branch for the
 gesture. Reverse through those scales in the opposite order. Stop at
 operations or the chosen depth. No step selects an operation or edits a run.
+
+### A canvas at every occurrence
+
+An open model heading is a private drag handle even before arranging the
+pane. An ordinary closed placement in the main draft retains its editing
+gesture. The viewer can open a placement as the whole canvas. Each entry
+extends the occurrence address and starts a fresh coordinate system.
+Panning, zoom, arrangement and positions belong to that address in this
+pane. Keep the application revision, producer routes, bindings and recorded
+step. At a leaf display its operations in their original execution context.
+
+Return by parent or breadcrumb independently of the finite Back trail.
+Restore the last drawing of that occurrence, including on re-entry.
+Recheck the root and path against the permitted revision. A saved view
+cannot add an occurrence. Do not multiply the camera scales of successive
+canvases. Draw a finite inline preview and resolve the next level on entry.
+The path has no fixed depth. Each real project is finite, with bounded
+reads and the existing execution budget. A cycle is not a new placement.
 
 ### Private layout and recall
 

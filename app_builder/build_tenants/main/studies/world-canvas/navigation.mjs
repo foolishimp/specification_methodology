@@ -15,7 +15,9 @@ function region(unit,x,y,scale,parents){
   const parts=unit.model.composition?.units??[]
   const frame=fit(parts,{w:236,h:148})
   const local={x:-frame.x*frame.k,y:6-frame.y*frame.k,k:frame.k}
-  const children=parts.map(child=>region(child,x+scale*(local.x+child.x*local.k),
+  // Bound only the inline preview. Opening a placement as its own canvas
+  // restarts at unit scale, even beyond the reach of this camera.
+  const children=scale*local.k*maxZoom<1?[]:parts.map(child=>region(child,x+scale*(local.x+child.x*local.k),
     y+scale*(local.y+child.y*local.k),scale*local.k,path))
   return {unit,key,trail,path,x,y,scale,children,local}
 }

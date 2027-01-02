@@ -79,7 +79,7 @@ export function localTargets({apps,root,nodes,app,scales,levels,size,width,layou
   if(nodes){
     for(const n of nodes){
       const id=targetKey(app,['operation',n.id])
-      targets.set(id,{id,name:n.name,base:1,factor:scales[id]??1,parents:[],x:n.x,y:n.y})
+      targets.set(id,{id,name:n.name,base:1,drawBase:n.k??1,factor:scales[id]??1,parents:[],x:n.x,y:n.y})
     }
   }else{
     const rows=apps.flatMap(owner=>owner.units.map(u=>({owner,r:root(u),id:targetKey(owner,u.id)})))

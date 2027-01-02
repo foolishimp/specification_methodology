@@ -10,9 +10,12 @@ export type Blueprint=z.infer<typeof single>|{
   id:string;name:string;skin:'assembly';revision:number;composition:App
 }
 // Exactly one source per definition. Older flat assemblies remain ordinary worlds.
-const definition:z.ZodType<Blueprint>=z.lazy(()=>z.union([single,z.strictObject({
-  id:key,name:title,skin:z.literal('assembly'),revision,composition:machine
-})]))
+// Each pass validates one whole level. validateContents supplies the
+// next machines without nesting the schema parser's call stack.
+const definition:z.ZodType<Blueprint>=z.union([single,z.strictObject({
+  id:key,name:title,skin:z.literal('assembly'),revision,
+  composition:z.custom<App>(v=>!!v&&typeof v==='object')
+})])
 const patch=z.strictObject({node:title,key:title,value:z.string().max(16000)})
 const unit=z.strictObject({id:key,name:title,model:definition,x:z.number().finite(),y:z.number().finite(),changes:z.array(patch)})
 const wireShape=z.strictObject({source:key,output:title,target:key,node:title,port:z.number().int().nonnegative()})
@@ -20,6 +23,28 @@ const machine=z.strictObject({id:key,name:title,revision,units:z.array(unit).max
 export type App=z.infer<typeof machine>
 export type Unit=z.infer<typeof unit>
 export type Wire=z.infer<typeof wireShape>
+
+function validateContents(models:Blueprint[]){
+  const copies=new WeakMap<App,App>()
+  const todo=models.slice()
+  while(todo.length){
+    const model=todo.pop()!
+    if(!('composition' in model))continue
+    const raw=model.composition
+    let copy=copies.get(raw)
+    if(!copy){
+      copy=machine.parse(raw)
+      copies.set(raw,copy)
+      for(const unit of copy.units)todo.push(unit.model)
+    }
+    model.composition=copy
+  }
+}
+function parseApp(input:unknown){
+  const next=machine.parse(input)
+  validateContents(next.units.map(u=>u.model))
+  return next
+}
 export const empty=(id:string,name:string):App=>({id,name,revision:1,units:[],wires:[]})
 
 export function blueprint(id:string) {
@@ -38,13 +63,26 @@ type Graph={
 }
 const compiled=new WeakMap<App,Graph>()
 function composition(app:App):Graph {
-  if(!app.units.length)throw Error('A reusable composition needs a component')
-  let graph=compiled.get(app)
-  if(!graph){
-    graph=assemble(app)
-    compiled.set(app,graph)
+  const ready=compiled.get(app)
+  if(ready)return ready
+  const pending=new Set<App>()
+  const todo=[{app,finish:false}]
+  while(todo.length){
+    const {app:current,finish}=todo.pop()!
+    if(compiled.has(current))continue
+    if(finish){
+      compiled.set(current,assemble(current))
+      pending.delete(current)
+      continue
+    }
+    if(pending.has(current))throw Error('Cyclic model composition')
+    if(!current.units.length)throw Error('A reusable composition needs a component')
+    pending.add(current)
+    todo.push({app:current,finish:true})
+    for(const {model} of current.units)if('composition' in model)
+      todo.push({app:model.composition,finish:false})
   }
-  return graph
+  return compiled.get(app)!
 }
 export function worldOf(model:Blueprint):World {
   return 'composition' in model?composition(model.composition).world:model.world
@@ -82,6 +120,16 @@ function validateGraph(world:World) {
   if (world.nodes.length && !world.outputs.length) throw Error('Select a model output')
 }
 
+// Share the suffix of each operation address across all its containers.
+// Materialise a flat route only when a reader actually asks for one.
+type Route={id:string,next?:Route}
+const paths=new WeakMap<Graph,Record<string,Route>>()
+function routeIds(step:Route|undefined){
+  const ids:string[]=[]
+  for(;step;step=step.next)ids.push(step.id)
+  return ids
+}
+
 // A reference to a supplying operation preserves its address. A placement owns fresh addresses.
 export function assemble(app:App):Graph {
   const worlds=new Map(app.units.map(u=>[u.id,materialize(u)]))
@@ -90,6 +138,7 @@ export function assemble(app:App):Graph {
     throw Error('This application exceeds 64 operations. Start another application on the same canvas.')
   const address:Record<string,Record<string,string>>=Object.create(null)
   const routes:Graph['routes']=Object.create(null)
+  const steps:Record<string,Route>=Object.create(null)
   const lookup=new Map<string,WorldNode>()
   const world={...emptyWorld(app.id),name:app.name,purpose:'Evaluate the declared outputs of '+app.name}
   for (const {id,model} of app.units) {
@@ -103,7 +152,8 @@ export function assemble(app:App):Graph {
     const at=(key:string)=>requireItem(Object.hasOwn(ids,key)?ids[key]:undefined,'Unresolved item '+key)
     for (const n of w.nodes) {
       const copy={...n,id:at(n.id),inputs:n.inputs.map(at)}
-      routes[copy.id]=[id,...(child?child.routes[n.id]:[n.id])]
+      const step=steps[copy.id]={id,next:child?paths.get(child)![n.id]:{id:n.id}}
+      Object.defineProperty(routes,copy.id,{enumerable:true,get:()=>routeIds(step)})
       lookup.set(copy.id,copy)
       world.nodes.push(copy)
     }
@@ -125,11 +175,13 @@ export function assemble(app:App):Graph {
   }
   const checked=World.parse(world)
   validateGraph(checked)
-  return {world:checked,address,routes}
+  const graph={world:checked,address,routes}
+  paths.set(graph,steps)
+  return graph
 }
 
 function change(a:App,changes:Partial<Pick<App,'units'|'wires'|'name'>>) {
-  const next=machine.parse({...a,...changes,revision:a.revision+1})
+  const next=parseApp({...a,...changes,revision:a.revision+1})
   assemble(next)
   return next
 }
@@ -187,7 +239,7 @@ export function connections(a:App,target:string) {
 
 export function duplicate(a:App,id:string,name:string,dx:number,dy:number):App {
   const ids=new Map(a.units.map((u,i)=>[u.id,id+'-u'+(i+1)]))
-  const next=machine.parse({id,name,revision:1,
+  const next=parseApp({id,name,revision:1,
     units:a.units.map(u=>({...u,id:ids.get(u.id),x:u.x+dx,y:u.y+dy})),
     wires:a.wires.map(w=>({...w,source:ids.get(w.source),target:ids.get(w.target)}))})
   assemble(next)
@@ -196,15 +248,15 @@ export function duplicate(a:App,id:string,name:string,dx:number,dy:number):App {
 export function modelFrom(app:App,id:string,name:string):Blueprint {
   if (!app.units.length) throw Error('Place a model first')
   const snapshot={id,name,skin:'assembly',revision:1,composition:app}
-  checkNesting(snapshot)
   const model=definition.parse(snapshot)
+  validateContents([model])
   worldOf(model)
   return model
 }
 export function run(app:App) {
   if (!app.units.length) throw Error('Place a model before running the application')
   const graph=assemble(app)
-  return {app:structuredClone(app),graph,trace:evaluateWorld(graph.world)}
+  return {app:parseApp(app),graph,trace:evaluateWorld(graph.world)}
 }
 export type Run=ReturnType<typeof run>
 export const owner=(r:Run,step:string)=>r.app.units.find(u=>u.id===r.graph.routes[step]?.[0])
@@ -225,23 +277,42 @@ const document=z.strictObject({
   format:z.literal('multiverse.canvas-study/1'),name:title,apps:z.array(machine).min(1),
   library:z.array(definition),runs:z.array(z.strictObject({app:machine,trace:WorldTrace}))
 })
-export function encode(p:Project) {
-  return JSON.stringify({format:'multiverse.canvas-study/1',name:p.name,apps:p.apps,library:p.library,
-    runs:p.runs.map(({app,trace})=>({app,trace}))})
+// The file remains ordinary JSON. Walk the project containers explicitly
+// so native stringify only has to descend into bounded fields such as a
+// single world, its wires or a trace. Preserve field and placement order.
+const containers=new Set(['apps','library','runs','app','units','model','composition'])
+function projectJSON(root:object){
+  const chunks:string[]=[],todo:(()=>void)[]=[],ancestors=new Set<object>()
+  function write(value:object){
+    if(ancestors.has(value))throw Error('Cyclic model composition')
+    ancestors.add(value)
+    const array=Array.isArray(value)
+    chunks.push(array?'[':'{')
+    todo.push(()=>{chunks.push(array?']':'}');ancestors.delete(value)})
+    const entries=Object.entries(value).filter(([,v])=>array||v!==undefined)
+    for(let i=entries.length-1;i>=0;--i){
+      const [key,child]=entries[i]
+      todo.push(()=>{
+        if(i)chunks.push(',')
+        if(!array)chunks.push(JSON.stringify(key),':')
+        if((array||containers.has(key))&&child&&typeof child==='object')write(child)
+        else chunks.push(JSON.stringify(child)??'null')
+      })
+    }
+  }
+  write(root)
+  while(todo.length)todo.pop()!()
+  return chunks.join('')
 }
-// Bound recursive input before parsing it. The graph's 64-operation bound
-// alone cannot bound a chain of one-component wrappers.
-function checkNesting(value:unknown,level=0):void {
-  if(!value||typeof value!=='object')return
-  if(level>64)throw Error('Composition exceeds 64 nested levels')
-  if(Array.isArray(value)){for(const item of value)checkNesting(item,level);return}
-  for(const [k,item] of Object.entries(value))checkNesting(item,level+Number(k==='composition'))
+export function encode(p:Project) {
+  return projectJSON({format:'multiverse.canvas-study/1',name:p.name,apps:p.apps,library:p.library,
+    runs:p.runs.map(({app,trace})=>({app,trace}))})
 }
 // A recorded trace is data for inspection. Reopening never evaluates it.
 export function decode(json:string):Project {
   const raw=JSON.parse(json)
-  checkNesting(raw)
   const {name,apps,library,runs}=document.parse(raw)
+  validateContents([...library,...[...apps,...runs.map(r=>r.app)].flatMap(a=>a.units.map(u=>u.model))])
   const unique=(ids:string[])=>new Set(ids).size===ids.length
   if (!unique(apps.map(a=>a.id)) || !unique(library.map(m=>m.id)) ||
       !unique(apps.flatMap(a=>a.units.map(u=>u.id)))) throw Error('Duplicate project identity')
@@ -252,7 +323,7 @@ export function decode(json:string):Project {
     const key=a.id+':'+a.revision,prior=definitions.get(key)
     if(!prior)definitions.set(key,a)
     else {
-      const content=(app:App)=>JSON.stringify({...app,units:app.units.map(({x,y,...unit})=>unit)})
+      const content=(app:App)=>projectJSON({...app,units:app.units.map(({x,y,...unit})=>unit)})
       if(content(prior)!==content(a))throw Error('Run and recorded definition disagree')
     }
     return assemble(a)

@@ -1,4 +1,4 @@
-import {useLayoutEffect,useRef,useState} from 'react'
+import {useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowUp,Box,Boxes,Component,Focus,Frame,Grid2X2,LayoutGrid,Minus,MousePointer2,Plus,RotateCcw,Scan,Settings,Waypoints,X} from 'lucide-react'
 import {Site} from './art.jsx'
 import {Operations,Interior,layout} from './operations.jsx'
@@ -8,13 +8,14 @@ import {useMapInput} from '../../code/map-input.mjs'
 import {areaDetails,cameraInput,cardWidth,detailMix,drillTarget,drillZoom,enclosing,fingers,fitRegion,interiorAt,logical,overview,physical,regionFor,zoomLimit} from './navigation.mjs'
 import {defaults,loadTuning,localTargets,maxZoom,resizeTarget,targetKey} from './tuning.mjs'
 import {Tuning} from './Tuning.jsx'
-import {wireCentre,moveChild,privateLayout,arrangeVisible,arrangeZone,resizeZone,positionIn,swapTiles} from './arrangement.mjs'
+import {wireCentre,moveChild,privateLayout,arrangeVisible,arrangeOperations,arrangeZone,resizeZone,positionIn,swapTiles} from './arrangement.mjs'
 import policy from '../../design/editor/controls.json' with {type:'json'}
 import {capture,resolvePosition,useVisits} from './visits.mjs'
 import {owner,worldOf} from './candidate/machine.ts'
 import {read} from './workspace.mjs'
 import {scene} from '../../code/observation/editor.mjs'
 import {Instruments} from './instruments.jsx'
+import {frameKey,parentAt,worldFrame,WorldTrail,OpenWorld} from './world-frame.jsx'
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 export function resultFor(unit,record,index) {
@@ -38,12 +39,14 @@ function Links({apps}) {
   </svg>
 }
 
-function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip,zoomId}) {
+function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip,zoomId,enter}) {
   const world=worldOf(unit.model)
-  const output=!nested&&resultFor(unit,record,index)
-  const here=!nested&&record&&owner(record,record.trace.steps[index]?.id)?.id===unit.id
+  const matches=id=>record.graph.routes[id]?.join('/').startsWith(app.prefix+'/'+unit.id+'/')
+  const result=!nested&&record&&app.prefix&&record.graph.world.outputs.find(matches)
+  const output=!nested&&(app.prefix?record?.trace.steps.slice(0,index+1).find(s=>s.id===result):resultFor(unit,record,index))
+  const here=!nested&&record&&(app.prefix?matches(record.trace.steps[index]?.id):owner(record,record.trace.steps[index]?.id)?.id===unit.id)
   const caption=nested?nested.path.at(-2).name:output?.value??(record?'Pending':app.name)
-  return <button className={['building',active?'active':'',selected?'selected':'',here?'here':''].join(' ')}
+  return <><button className={['building',active?'active':'',selected?'selected':'',here?'here':''].join(' ')}
     data-unit={nested?undefined:unit.id} data-app={app.id} data-zoom={nested?.key} data-zoom-id={zoomId}
     aria-label={nested?'Zoom into '+nested.trail:'Inspect '+unit.name+' in '+app.name}
     onClick={nested?()=>zoomInto(nested):undefined}
@@ -60,6 +63,9 @@ function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip,
       <span className="plaque"><strong>{unit.name}</strong>{!nested&&<span>{caption}</span>}</span>
     </>}
   </button>
+    {enter&&<OpenWorld at={unit} name={nested?.trail??unit.name}
+      open={()=>enter(app,nested?nested.path.map(u=>u.id):[unit.id])}/>}
+  </>
 }
 
 function Region({region,selected,context}) {
@@ -75,11 +81,12 @@ function Region({region,selected,context}) {
     transform:offset+'scale('+factor*(slot?.k??1)+')',transformOrigin:unit.x+'px '+unit.y+'px'}}
   const id={'data-zoom-id':target?.id,'data-local':factor!==1||undefined}
   const hint='Drag to move in this pane · Drop on another to swap · Shift + arrows to nudge · Add Option or Alt to swap'
-  const grip=target.holder?{'data-move':target.id,title:unit.name+' · '+hint,'aria-description':hint}:undefined
+  const grip=target.holder?{'data-move':target.id,title:unit.name+' · '+hint,'aria-description':hint}:
+    inside||app.prefix?{'data-free':target.id,title:'Drag to move in this pane · Shift + arrows to nudge'}:undefined
   // The two drawings share a coordinate frame. Only one can accept input.
   return <>
     {!inside&&<div className="layer" {...id} style={{...layer,opacity:1-mix}}>
-      <Building nested={path.length>1?region:null} record={output} {...{unit,app,s,active,zoomInto,selected,index,grip}}/>
+      <Building nested={path.length>1?region:null} record={output} enter={context.enter} {...{unit,app,s,active,zoomInto,selected,index,grip}}/>
     </div>}
     {mix>0&&(inside||!slot)&&<div className="layer" {...id} inert={inside?undefined:''} aria-hidden={!inside||undefined} data-compact={context.screenScale*display<2}
       style={{...layer,opacity:inside?1:mix}}>
@@ -100,7 +107,11 @@ function Contents({region,selected,context,target,grip}){
   const {unit,key,local,children,trail,path}=region
   const {app,record,cursor}=context
   const handle=<ZoneGrip target={target}/>
-  if(!children.length)return <Interior {...context} {...{region,selected,grip,target}}>{handle}</Interior>
+  const open=<OpenWorld name={trail} open={()=>context.enter(app,path.map(u=>u.id))}/>
+  const absolute=app.prefix?app.prefix+'/'+key:key
+  if(!unit.model.composition)return <Interior {...context} {...{region,selected,grip,target,absolute}}>
+    <div className="zone-actions">{open}</div>{handle}
+  </Interior>
   const route=record?.graph.routes[record.trace.steps[cursor.index].id]
   const composition=unit.model.composition
   const units=target?.slots?composition.units.map((u,i)=>({id:u.id,...target.slots[i]})):composition.units
@@ -111,16 +122,19 @@ function Contents({region,selected,context,target,grip}){
       aria-label={'Inspect '+path[0].name+' in '+app.name}>
       {trail} · {unit.model.composition.name} · R{unit.model.composition.revision}
     </button>
-    {(!target.fitId||target.fitId===target.id)&&<div className="zone-actions">
-      <button aria-label={'Arrange to fit in '+trail} title={'Arrange to fit · '+trail}
+    <div className="zone-actions">
+      {children.length>0&&(!target.fitId||target.fitId===target.id)&&<>
+        <button aria-label={'Arrange to fit in '+trail} title={'Arrange to fit · '+trail}
         onClick={()=>context.arrange(target,false)}><LayoutGrid/><span>Arrange to fit</span></button>
-      {target.fitId&&<button aria-label={'Restore layout in '+trail} title={'Restore layout · '+trail}
-        onClick={()=>context.arrange(target,true)}><RotateCcw/></button>}
-    </div>}
+        {target.fitId&&<button aria-label={'Restore layout in '+trail} title={'Restore layout · '+trail}
+          onClick={()=>context.arrange(target,true)}><RotateCcw/></button>}
+      </>}
+      {open}
+    </div>
     <div className="components" style={{transform:'translate('+local.x+'px,'+local.y+'px) scale('+local.k+')'}}>
-      <Links apps={[{id:composition.id,units,wires:layout(app).wires.get(key)??[]}]}/>
+      <Links apps={[{id:composition.id,units,wires:layout(app.origin??app).wires.get(absolute)??[]}]}/>
       {children.map(child=><Region key={child.key} region={child} context={context}
-        selected={selected&&route?.[path.length]===child.unit.id}/>)}
+        selected={selected&&route?.[absolute.split('/').length]===child.unit.id}/>)}
     </div>
     {handle}
   </div>
@@ -148,7 +162,13 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const [drawingLayout,setDrawingLayout]=useState(()=>privateLayout(initial??{}))
   const [preview,previewLayout]=useState(null)
   const shown=preview??drawingLayout
-  const modified=shown.arranged.length>0||Object.keys(shown.sizes).length>0
+  const modified=shown.arranged.length>0||Object.keys(shown.sizes).length>0||Object.keys(shown.centres).length>0
+  const [canvas,setCanvas]=useState(initial?.canvas)
+  const [picked,setPicked]=useState(initial?.picked)
+  const pages=useRef({...initial?.pages})
+  const root=scene(s)
+  const world=useMemo(()=>worldFrame(root,canvas,drawingLayout.centres),[root,canvas,drawingLayout.centres])
+  const {source,scope:opened}=world
   const [{spatial,magnifications},setWorld]=useState(()=>({
     spatial:initial?.camera??{x:0,y:0,k:1},magnifications:initial?.magnifications??{}}))
   const setSpatial=next=>setWorld(v=>({...v,spatial:typeof next==='function'?next(v.spatial):next}))
@@ -181,7 +201,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const container=useRef(null), surface=useRef(null), drag=useRef(null)
   const [size,resize]=useState({w:860,h:580})
   const [detail,setDetail]=useState(initial?.detail??{x:0,y:0,k:1})
-  const deep=s.view==='systems'&&s.expanded
+  const deep=opened?!!world.nodes:s.view==='systems'&&s.expanded
   const [viewCamera,moveCamera]=deep?[detail,setDetail]:[spatial,setSpatial]
   const cam=physical(viewCamera,size)
   const [duration,setDuration]=useState(0)
@@ -195,7 +215,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   }
   const [shadow,shift]=useState(null), [mouse,point]=useState(null)
   const {app,unit,cursor,record,historic}=read(s)
-  const source=scene(s)
+  const ownerApp=opened?.owner??app
   const list=source.extent
   const pageKey=JSON.stringify([source.revision,cam,size])
   const offset=paging?.key===pageKey?paging.offset:0
@@ -222,15 +242,20 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     const a=source.app(id),ids=new Set(units.map(u=>u.id))
     return {...a,units,wires:a.wires.filter(w=>ids.has(w.source)&&ids.has(w.target))}
   })
-  const nodes=deep?layout(app).nodes:[]
+  const packing=shown.packing&&physical(shown.packing,size)
+  const opKey=n=>targetKey(ownerApp,['operation',n.id])
+  const nodes=world.nodes?arrangeOperations(world.nodes,n=>magnifications[opKey(n)]??1,packing,size).map(n=>{
+    const point=shown.centres[opKey(n)]
+    return point?{...n,...point}:n
+  }):deep?layout(app).nodes:[]
   // Older saved views stored one scale for Hold. Keep that interpretation
   // until the viewer takes an occurrence-by-occurrence snapshot.
   const legacy=detailMode==='Hold'&&!keptDetail
   const levels=areaDetails(deep?[]:apps,legacy?'Automatic':detailMode,legacy?legacyHold:viewCamera.k,
     areas,keptDetail,magnifications,tuning)
   // Shift can redirect the very first sample, before a React render.
-  const targets=localTargets({apps,root:regionFor,nodes:deep?nodes:null,app,scales:magnifications,
-    levels,size,width:cardWidth(size),layout:shown,packing:shown.packing&&physical(shown.packing,size)})
+  const targets=localTargets({apps,root:regionFor,nodes:deep?nodes:null,app:ownerApp,scales:magnifications,
+    levels,size,width:cardWidth(size),layout:shown,packing})
   const subject=targets&&Object.keys(magnifications).reverse().map(id=>targets.get(id)).find(Boolean)
   const path=revealing&&!subject?enclosing(apps,cam,levels,targets):[]
   if(revealing&&subject?.r)for(const t of [...subject.parents,subject]){
@@ -264,8 +289,12 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     commitLayout(arrangeZone(drawingLayout,target,restore))
   }
   function arrangeAll(){
-    const roots=apps.flatMap(a=>a.units.map(u=>targetKey(a,u.id)))
+    const roots=deep?[]:apps.flatMap(a=>a.units.map(u=>targetKey(a,u.id)))
     commitLayout(arrangeVisible(drawingLayout,roots,viewCamera))
+  }
+  function moveWorld(target,dx,dy){
+    const point={x:target.x+dx,y:target.y+dy}
+    return {...drawingLayout,centres:{...drawingLayout.centres,[target.id]:point}}
   }
   function privateMove(target,dx,dy,pointer,exchange=false){
     const parent=target.holder
@@ -344,8 +373,10 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     container.current.focus({preventScroll:true})
   }
   const packed=shown.packing&&!brush
-  const visible=shadow||packed?apps.map(a=>({...a,units:a.units.map(u=>{
+  const visible=shadow||packed||preview?apps.map(a=>({...a,units:a.units.map(u=>{
     if(u.id===shadow?.id)return {...u,x:shadow.x,y:shadow.y}
+    const point=preview?.centres[targetKey(a,u.id)]
+    if(point)return {...u,...point}
     const slot=targets.get(targetKey(a,u.id))?.slot
     return slot?{...u,...slot}:u
   })})):apps
@@ -358,7 +389,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const fitAll=()=>{visits.depart();frame()}
   const firstDetail=useRef(initial?.detail&&s.expanded)
   useLayoutEffect(()=>{
-    if(deep&&!firstDetail.current)setDetail(overview(nodes,size,tuning))
+    if(deep&&!opened&&!firstDetail.current)setDetail(overview(nodes,size,tuning))
     firstDetail.current=false
   },[deep,app.id,app.revision])
   function focus(p){
@@ -368,7 +399,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     const point=owner?targets.get(targetKey(owner,p.id))??p:p
     moveCamera(c=>({x:point.x,y:point.y-16,k:clamp(c.k,.68,1.4)}))
   }
-  const drawing=()=>({camera:spatial,relative:true,detail,mode,hud,motion,scroll,tuning,magnifications,...drawingLayout,detailMode,held,
+  const drawing=()=>({canvas,picked,camera:spatial,relative:true,detail,mode,hud,motion,scroll,tuning,magnifications,...drawingLayout,detailMode,held,
     keptDetail,...legacy&&{heldOpen:!!legacyHold,heldScale:legacyHold||undefined},dock,widgets,tray,areas,question})
   function here(){
     const active=document.activeElement?.closest('[data-operation]')
@@ -378,12 +409,12 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     if(ordered)pose.mode='map'
     return capture(s,pose,current,question,operation??'')
   }
-  const visits=useVisits(initial?.visits,here,v=>{
-    const next=resolvePosition(s,v,reader)
-    const p=v.pose
+  function applyView(p){
     pending.current=null
-    firstDetail.current=!!next.expanded
-    restore(next)
+    if(frameKey(canvas)!==frameKey(p.canvas))pages.current[frameKey(canvas)]=drawing()
+    setCanvas(p.canvas);setPicked(p.picked)
+    setPage(null)
+    cancelDrag()
     setDuration(0);setSpatial(p.camera);setDetail(p.detail);setMode(p.mode)
     setMotion(p.motion);setScroll(p.scroll);setDetailMode(p.detailMode)
     setTuning(p.tuning??defaults);setMagnifications(p.magnifications??{})
@@ -392,6 +423,12 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     setDock(p.dock);setHud(p.hud);setQuestion(p.question??'');setAreas(p.areas??{})
     setWidgets(p.widgets??{});showTray(p.tray??!!p.hud?.length)
     raise('tray')
+  }
+  const visits=useVisits(initial?.visits,here,v=>{
+    const next=resolvePosition(s,v,reader)
+    firstDetail.current=!!next.expanded
+    restore(next)
+    applyView(v.pose)
     requestAnimationFrame(()=>{
       const el=container.current
       const op=el&&[...el.querySelectorAll('[data-operation]')].find(n=>n.dataset.operation===v.focus&&!n.closest('[inert]'))
@@ -401,12 +438,41 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   useLayoutEffect(()=>{
     const g=pending.current
     if(!g)return
-    if(g.origin.path.join('/')!==(current?.key??'')){
+    if(g.origin.path.slice(canvas?.path.length??0).join('/')!==(current?.key??'')){
       visits.depart(g.origin)
       pending.current=null
     }else if(performance.now()-g.time>500)pending.current=null
   },[cam.x,cam.y,cam.k,magnifications])
-  const snapshot=()=>({...drawing(),visits:visits.saved})
+  const snapshot=()=>({...drawing(),pages:{...pages.current},visits:visits.saved})
+  function openAt(next){
+    reader.check()
+    const destination=worldFrame(root,next,{})
+    if(destination.missing)return
+    const saved=pages.current[frameKey(next)]
+    const start=overview(destination.nodes??destination.source.extent,size,tuning)
+    visits.depart()
+    applyView(saved?{...saved,canvas:next}:{...drawing(),...privateLayout(),canvas:next,picked:undefined,
+      camera:start,detail:start,mode:'map',magnifications:{},detailMode:'Automatic',
+      areas:{},keptDetail:undefined,heldOpen:false})
+    container.current.focus({preventScroll:true})
+  }
+  function enter(owner,path){
+    openAt({app:owner.id,revision:owner.revision,path:[...canvas?.path??[],...path]})
+  }
+  function upTo(length){openAt(parentAt(canvas,length))}
+  function select(id,unit){
+    if(opened)setPicked(unit)
+    else send({type:'activate',id,unit})
+  }
+  useLayoutEffect(()=>{
+    // A changed revision cannot inherit positions from a different
+    // occurrence. Draft placement always starts on the main canvas.
+    if(canvas&&(world.missing||brush)){
+      const saved=pages.current.root
+      if(saved)applyView({...saved,canvas:undefined})
+      else setCanvas(undefined)
+    }
+  },[world.missing,brush])
   tools.current={frame,focus,snapshot,depart:()=>{pending.current=null;visits.depart()},visit:visits.visit,
     center:()=>({x:cam.x,y:cam.y}),board:reveal=>{
     const el=container.current,pane=el?.closest('[data-pane]')
@@ -480,7 +546,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       boxes:cells.map(c=>c.getBoundingClientRect())}
   }
   function down(e){
-    if(e.target.closest('.map-controls,.placement,.area-list,.instruments,.cluster,.zone-actions'))return
+    if(e.target.closest('.map-controls,.placement,.area-list,.instruments,.cluster,.zone-actions,.open-world,.world-trail'))return
     if(e.pointerType==='touch'){
       touches.current.set(e.pointerId,local(e))
       container.current.setPointerCapture(e.pointerId)
@@ -494,12 +560,13 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     const target=e.button===0&&e.target.closest('[data-unit]')?.dataset
     const at=local(e)
     const primary=!brush&&e.button===0
-    const handle=primary&&e.target.closest('[data-move],[data-resize]')
+    const handle=primary&&e.target.closest('[data-move],[data-resize],[data-free]')
+    const free=handle&&targets.get(handle.dataset.free)
     const child=handle&&targets.get(handle.dataset.move)
     const zone=handle&&targets.get(handle.dataset.resize)
     const tile=primary&&tileAt(e.target,e.shiftKey)
     const op=e.button===0&&e.target.closest('.op-node,[data-zoom]')
-    drag.current={target,at,cam,child,zone,tile,op,pointer:e.pointerId,moved:false}
+    drag.current={target,at,cam,child,zone,tile,op,free,private:!!(child||zone||tile||free),pointer:e.pointerId,moved:false}
     container.current.setPointerCapture(e.pointerId)
     const focusTarget=handle||(tile?op:container.current)
     focusTarget.focus({preventScroll:true})
@@ -521,8 +588,10 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     const dx=(p.x-d.at.x)/d.cam.k,dy=(p.y-d.at.y)/d.cam.k
     if(!d.moved&&Math.hypot(dx,dy)*d.cam.k<4)return
     d.moved=true
-    if(d.child||d.zone||d.tile){
-      if(d.zone){
+    if(d.private){
+      if(d.free){
+        d.next=moveWorld(d.free,dx,dy)
+      }else if(d.zone){
         const scale=d.zone.drawBase*d.zone.factor
         d.next=resizeZone(drawingLayout,d.zone,2*dx/scale,2*dy/scale)
       }else if(d.tile){
@@ -538,7 +607,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       previewLayout(d.next)
       return
     }
-    if(!peer&&!localOnly&&!inside&&!brush&&d.target?.app===app.id&&!historic&&!d.op&&
+    if(!opened&&!peer&&!localOnly&&!inside&&!brush&&d.target?.app===app.id&&!historic&&!d.op&&
       !levels.get(targetKey(app,d.target.unit))?.open){
       const from=app.units.find(u=>u.id===d.target.unit)
       shift({id:from.id,x:Math.round(from.x+dx),y:Math.round(from.y+dy)})
@@ -547,24 +616,27 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   function up(e) {
     touches.current.delete(e.pointerId)
     if(!e.isPrimary||!drag.current)return
-    const {target,moved,op,child,zone,tile,next}=drag.current
+    const {target,moved,op,private:localEdit,next}=drag.current
     drag.current=null
-    if(moved&&(child||zone||tile)){
+    if(moved&&localEdit){
       previewLayout(null)
       commitLayout(next)
     }else if(moved&&shadow)send({type:'move',...shadow})
     if(!moved&&brush)place(unproject(local(e),cam,size))
     else if(!moved&&op?.isConnected)op.click()
-    else if(!moved&&target)send({type:'activate',id:target.app,unit:target.unit})
+    else if(!moved&&target)select(target.app,target.unit)
     shift(null)
   }
   function keyboard(e) {
-    if(drag.current?.child||drag.current?.zone||drag.current?.tile){
+    if(drag.current?.private){
       if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancelDrag()}
       return
     }
     if(e.key==='Escape'&&panel){e.preventDefault();e.stopPropagation();closePanel();return}
-    if(e.target.closest('.map-controls,.placement,.cluster,.area-list,.instruments,.zone-actions'))return
+    if(e.key==='Escape'&&opened&&!e.target.closest('.instruments,input,textarea,select')){
+      e.preventDefault();e.stopPropagation();upTo(canvas.path.length-1);return
+    }
+    if(e.target.closest('.map-controls,.placement,.cluster,.area-list,.instruments,.zone-actions,.open-world,.world-trail'))return
     const target=e.target.closest('[data-unit]')?.dataset
     const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
     const zone=targets.get(e.target.closest('[data-resize]')?.dataset.resize)
@@ -580,13 +652,15 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       const [x,y]=delta
       const child=targets?.get(e.target.closest('.layer[data-zoom-id]')?.dataset.zoomId)
       const tile=e.shiftKey&&tileAt(e.target,true)
+      const free=targets.get(e.target.closest('[data-free]')?.dataset.free)
       if(tile)commitLayout(swapTiles(drawingLayout,tile.parent,tile.ids,tile.from,tile.from+x+y*tile.columns))
+      else if(e.shiftKey&&free)commitLayout(moveWorld(free,x*policy.rules.nudge,y*policy.rules.nudge))
       else if(e.shiftKey&&child?.holder)commitLayout(privateMove(child,x*policy.rules.nudge,y*policy.rules.nudge,null,e.altKey))
-      else if(!peer&&e.shiftKey&&unit&&!historic&&!deep&&!e.target.closest('.components'))send({type:'move',id:unit.id,x:unit.x+x*25,y:unit.y+y*25})
+      else if(!opened&&!peer&&e.shiftKey&&unit&&!historic&&!deep&&!e.target.closest('.components'))send({type:'move',id:unit.id,x:unit.x+x*25,y:unit.y+y*25})
       else setCam(c=>({...c,x:c.x+x*75/c.k,y:c.y+y*75/c.k}))
     } else if(e.key==='Enter'||e.key===' ') {
       if(brush)place({x:cam.x,y:cam.y})
-      else if(target)send({type:'activate',id:target.app,unit:target.unit})
+      else if(target)select(target.app,target.unit)
       else return
     } else if(['+','=','-'].includes(e.key)){
       container.current.focus({preventScroll:true})
@@ -615,8 +689,9 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       <strong>{scope}</strong>
       <p>{view.count} in this area · {app.name} · R{app.revision}</p>
       <ol start={offset+1}>{view.items.map(p=><li key={p.id}>
-        <button onClick={()=>send({type:'activate',id:p.app,unit:p.id})}
-          aria-pressed={unit?.id===p.id}>{p.name} · {p.group} · {p.id}</button>
+        <button onClick={()=>select(p.app,p.id)}
+          aria-pressed={(opened?picked:unit?.id)===p.id}>{p.name} · {p.group} · {p.id}</button>
+        <OpenWorld name={p.name} open={()=>enter(source.app(p.app),[p.id])}/>
         <ComponentList region={regionFor(source.unit(p.id))} zoomInto={zoomInto}/>
       </li>)}</ol>
       <button disabled={!offset} onClick={()=>movePage(Math.max(0,offset-16))}>Previous area page</button>
@@ -624,7 +699,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     </div>:<div className="map-surface" ref={surface}
       style={{'--camera-duration':duration+'ms','--card-width':4*cardWidth(size)+'px'}}>
     <div className="plane" style={{transform:`translate(${center.x-cam.x*cam.k}px,${center.y-cam.y*cam.k}px) scale(${cam.k})`}}>
-      {deep?<Operations {...{nodes,record,cursor,send,app,targets}}/>:<>
+      {deep?<Operations {...{nodes,cursor,send,targets}} app={ownerApp} record={ownerApp.id===app.id?record:null} free={!!opened}/>:<>
       <Links apps={visible}/>
       {view.kind==='summary'&&view.items.map(bucket=><button className="cluster" key={bucket.x+','+bucket.y}
         style={{left:(bucket.x+(bucket.w-1)/2)*256,top:(bucket.y+(bucket.h-1)/2)*192,
@@ -635,18 +710,20 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
         }}>{bucket.count} centres · {bucket.x},{bucket.y} · {bucket.w} × {bucket.h}</button>)}
       {visible.flatMap(a=>a.units.map(u=>({a,u}))).sort((a,b)=>a.u.y-b.u.y).map(({a,u})=>{
         const active=a.id===s.active, c=s.cursors[a.id]
-        const selected=active&&unit?.id===u.id
-        if(revealing||packed)return <Region key={u.id} region={regionFor(packed?source.unit(u.id):u)} selected={selected}
-          context={{app:source.app(a.id),record:active?record:null,cursor:c,send,s,active,zoomInto,levels,targets,arrange,screenScale:cam.k,
+        const selected=opened?picked===u.id:active&&unit?.id===u.id
+        if(revealing||packed||opened)return <Region key={u.id} region={regionFor(packed?source.unit(u.id):u)} selected={selected}
+          context={{app:source.app(a.id),record:active?record:null,cursor:c,send,s,active,zoomInto,levels,targets,arrange,enter,screenScale:cam.k,
             output:active?record:s.project.runs[c?.run],index:active?cursor?.index:c?.index}}/>
-        return <Building key={u.id} unit={u} app={a} active={active} selected={selected} zoomId={targetKey(a,u.id)}
+        return <Building key={u.id} unit={u} app={a} active={active} selected={selected} zoomId={targetKey(a,u.id)} enter={brush?null:enter}
           s={s} record={active?record:s.project.runs[c?.run]} index={active?cursor?.index:c?.index}/>
       })}
       </>}
       {brush&&<div className="building ghost" style={{left:ghost.x,top:ghost.y}}>
         <Site skin={brush.skin} plan={s.plan}/></div>}
     </div></div>}
-    {!list.length&&!ordered&&!brush&&<div className="empty"><Box/><h2>Place your first model</h2>
+    {opened&&<WorldTrail scope={opened} go={upTo}/>}
+    {opened&&deep&&!nodes.length&&<div className="empty" role="status">No operations on the current output paths</div>}
+    {!list.length&&!ordered&&!brush&&!opened&&<div className="empty"><Box/><h2>Place your first model</h2>
       <p>Pick a model below, then choose a spot on the canvas.</p></div>}
     {visits.issue&&<div className="scope-note" role="status">{visits.issue}</div>}
     {!deep&&<Instruments {...{hud,setHud,tray,showTray,raised,raise,widgets,setWidgets,compact:size.w<650||size.h<300,
@@ -682,9 +759,9 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       <button aria-label="Actual size" title="Relative zoom · Reset to 100%" onClick={()=>{setMagnifications({});moveCamera({...viewCamera,k:1})}}>{Math.round(viewCamera.k*100+1e-10)}%</button>
       <button title="Zoom in" aria-label="Zoom in" onClick={()=>zoom(step)}><Plus/></button>
       <button title="Fit all · Frame the project · Home" aria-label="Fit all" onClick={fitAll}><Scan/><span>Fit all</span></button>
-      {!deep&&!ordered&&!brush&&<>
-        <button className="arrange" title="Arrange visible zones and contents at this zoom" aria-label="Arrange to fit"
-          disabled={!apps.length} onClick={arrangeAll}><LayoutGrid/><span>Arrange to fit</span></button>
+      {(!deep||opened)&&!ordered&&!brush&&<>
+        <button className="arrange" title={deep?'Arrange operations by dependency at this zoom':'Arrange visible zones and contents at this zoom'} aria-label="Arrange to fit"
+          disabled={deep?!nodes.length:!apps.length} onClick={arrangeAll}><LayoutGrid/><span>Arrange to fit</span></button>
         {modified&&<button title="Restore original positions and sizes · Keep zoom" aria-label="Restore layout"
           onClick={()=>commitLayout(privateLayout())}><RotateCcw/><span>Restore layout</span></button>}
       </>}
@@ -695,11 +772,12 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
         <button aria-label="Fit region" title={'Fit region · 0 · '+current.trail}
           onClick={()=>zoomInto(current)}><Frame/><span>Fit region</span></button>
       </>}
-      <button title="Find selection" aria-label="Find selection" disabled={!unit} onClick={()=>{visits.depart();focus(deep?
-        nodes.find(n=>n.id===record?.trace.steps[cursor?.index]?.id)??nodes.find(n=>n.unit.id===unit.id):unit)}}><Focus/></button>
+      <button title="Find selection" aria-label="Find selection" disabled={opened?!deep&&!picked:!unit} onClick={()=>{visits.depart();focus(deep?
+        nodes.find(n=>n.id===record?.trace.steps[cursor?.index]?.id)??nodes.find(n=>n.unit.id===unit?.id)??nodes[0]:
+        opened?source.unit(picked):unit)}}><Focus/></button>
       {s.view==='world'&&<button aria-label={s.plan?'Isometric':'Top down'} onClick={()=>send({type:'plan'})}>
         {s.plan?<Box/>:<Grid2X2/>}<span>{s.plan?'Isometric':'Top down'}</span></button>}
-      {s.view==='systems'&&<button aria-label={deep?'Collapse':'Expand operations'} onClick={()=>send({type:'expand'})} disabled={!app.units.length}>
+      {s.view==='systems'&&!opened&&<button aria-label={deep?'Collapse':'Expand operations'} onClick={()=>send({type:'expand'})} disabled={!app.units.length}>
         <Component/><span>{deep?'Collapse':'Expand operations'}</span></button>}
       {!ordered&&<small>{pointerMode?'Zoom a model':scroll==='trackpad'?'Pinch to zoom':
         scroll==='mouse'?'Wheel to zoom':'Scroll to pan · pinch to zoom'} · Shift switches target</small>}

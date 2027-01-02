@@ -5,13 +5,45 @@ import policy from '../../design/editor/controls.json' with {type:'json'}
 export const standardZone={w:208,h:114}
 export const interior=({w,h})=>({width:w-8,height:h-22,centreY:7})
 
-export function privateLayout({arranged=[],positions={},sizes={},packing}={}){
-  return {arranged,positions,sizes,packing}
+export function privateLayout({arranged=[],positions={},sizes={},packing,centres={}}={}){
+  return {arranged,positions,sizes,packing,centres}
 }
 
 export function arrangeVisible({sizes},roots,camera){
   const packing={...camera,roots}
   return privateLayout({sizes,packing,arranged:['pane',...roots]})
+}
+
+// Keep the dependency columns from expand(), closing gaps left by
+// operations that belong to other occurrences in the outer graph.
+export function arrangeOperations(nodes,factor,frame,size){
+  if(!frame||!nodes.length)return nodes
+  const groups=new Map()
+  for(const node of nodes){
+    if(!groups.has(node.x))groups.set(node.x,[])
+    groups.get(node.x).push({node,scale:factor(node)})
+  }
+  const gap=24
+  const columns=[...groups.keys()].sort((a,b)=>a-b).map(x=>{
+    const items=groups.get(x)
+    const w=222*Math.max(...items.map(item=>item.scale))
+    const h=items.reduce((sum,item)=>sum+100*item.scale+gap,-gap)
+    return {items,w,h}
+  })
+  const width=columns.reduce((sum,c)=>sum+c.w+gap,-gap)
+  const height=Math.max(...columns.map(c=>c.h))
+  const k=Math.min(1,Math.max(1,size.w-32)/frame.k/width,Math.max(1,size.h-88)/frame.k/height)
+  let x=frame.x-width*k/2
+  return columns.flatMap(({items,w,h})=>{
+    const centre=x+w*k/2
+    x+=(w+gap)*k
+    let y=frame.y-h*k/2
+    return items.map(({node,scale})=>{
+      const point={...node,x:centre,y:y+50*scale*k,k}
+      y+=(100*scale+gap)*k
+      return point
+    })
+  })
 }
 
 export function arrangeZone(view,target,restore){

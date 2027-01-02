@@ -2,12 +2,12 @@ import Selection
 import Window
 import Lean.Data.Json
 
-/- Local application model mv.canvas.11. The adapter supplies a device reading,
+/- Local application model mv.canvas.12. The adapter supplies a device reading,
    an observed subject and current access. No authority comes from a view. -/
 namespace Multiverse.Controls
 open Lean
 
-def revision := "mv.canvas.11"
+def revision := "mv.canvas.12"
 def model (id : String) : STDO.Ref String := ⟨"Multiverse", "World Canvas", revision, id⟩
 
 namespace Navigation
@@ -307,8 +307,30 @@ structure View where
   positions : String → Positions := fun _ _ => []
   sizes : String → Option Zone := fun _ => none
   frame : Option Frame := none
+  canvas : List String := []
+  centres : String → Option (Rat × Rat) := fun _ => none
   areas : Navigation.Areas := {}
   hud : HUD := {}
+
+-- The host resolves each occurrence in the current authorised revision.
+-- A camera is local to its path, independent of all ancestor scales.
+def openAt (v : View) (route : List String) (camera : Navigation.Camera × Navigation.Camera) :=
+  {v with canvas := route, camera, path := []}
+
+theorem childFrame (v : View) (key : String) (c : Navigation.Camera × Navigation.Camera) :
+    let w := openAt v (v.canvas ++ [key]) c
+    w.canvas.length = v.canvas.length + 1 ∧ w.canvas.dropLast = v.canvas ∧
+    w.camera = c ∧ w.reading = v.reading ∧ w.subject = v.subject := by
+  simp [openAt]
+
+def placeWorld (v : View) (key : String) (p : Rat × Rat) :=
+  {v with centres := fun k => if k = key then some p else v.centres k}
+
+theorem privateCentre (v : View) (key other : String) (p : Rat × Rat) (h : other ≠ key) :
+    let w := placeWorld v key p
+    w.centres key = some p ∧ w.centres other = v.centres other ∧
+    w.camera = v.camera ∧ w.reading = v.reading ∧ w.subject = v.subject := by
+  simp [placeWorld, h]
 
 def useLayout (v : View) (hud : HUD) := {v with hud}
 
@@ -372,6 +394,7 @@ theorem zonePrivate (v : View) (k i : String) (z : Option Zone) (other : i ≠ k
 -- positions are geometry only and carry no authority to read a root.
 def arrangePane (v : View) (frame : Option Frame) : View :=
   {v with frame, arranged := fun k => frame.any fun f => k = "pane" || f.roots.contains k
+          centres := fun _ => none
           positions := fun _ _ => []
           sizes := if frame.isSome then v.sizes else fun _ => none}
 
@@ -421,6 +444,8 @@ theorem independent (s : State) (i j : String) (v : View) (other : i ≠ j) :
 
 inductive Inspect where
   | look (id : String) (camera : Navigation.Camera × Navigation.Camera)
+  | openCanvas (id : String) (route : List String) (camera : Navigation.Camera × Navigation.Camera)
+  | moveWorld (id key : String) (p : Rat × Rat)
   | arrangeInside (id key : String) (enabled : Bool)
   | arrangeVisible (id : String) (frame : Option Frame)
   | sizeInside (id key : String) (z : Option Zone)
@@ -437,6 +462,8 @@ def branch (src dst : String) (axis : Workspace.Axis) : Workspace.Layout → Wor
 
 def inspect (s : State) : Inspect → State
   | .look id c => put s id ((s.views id).map fun v => {v with camera := c})
+  | .openCanvas id route c => put s id ((s.views id).map fun v => openAt v route c)
+  | .moveWorld id k p => put s id ((s.views id).map fun v => placeWorld v k p)
   | .arrangeInside id key on => put s id ((s.views id).map fun v => arrange v key on)
   | .arrangeVisible id frame => put s id ((s.views id).map fun v => arrangePane v frame)
   | .sizeInside id key z => put s id ((s.views id).map fun v => resizeZone v key z)

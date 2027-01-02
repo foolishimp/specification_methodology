@@ -461,3 +461,28 @@ header h1 { font:inherit;letter-spacing:inherit;margin:0;min-width:0 }
   .inside:has(>:nth-child(10)) .op-node { font-size:clamp(10px,calc(72px / var(--cols)),18px) }
   .inside:has(>:nth-child(10)) .op-node small { display:none }
 }
+
+/* The route stays in pane coordinates, outside all model transforms. */
+.world-trail,.world-trail>div,.world-trail span { display:flex;align-items:center;gap:4px }
+.world-trail { position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;
+  max-width:calc(100% - 24px);padding:4px 8px 4px 4px;background:var(--paper);
+  border:1px solid var(--edge);border-radius:10px;box-shadow:var(--shadow);white-space:nowrap }
+.world-trail>div { overflow:auto;scrollbar-width:thin }
+.world-trail button,.world-trail strong { display:block;font-size:13px;max-width:32ch;
+  flex:none;padding:5px 8px;text-overflow:ellipsis;overflow:hidden }
+.world-trail button { color:var(--link) }
+.world-trail>button { display:flex;align-items:center;background:var(--tint);padding:6px }
+.world-trail span>svg { color:var(--sub);width:14px;flex:none }
+.open-world { color:var(--link);background:var(--tint) }
+.open-world.on-site { position:absolute;z-index:2;transform:translate(-50%,-50%);padding:0;
+  width:clamp(12px,26 * var(--px,1px),44px);aspect-ratio:1;justify-content:center;
+  background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--edge);border-radius:24% }
+.open-world.on-site svg.lucide { width:57%;height:57% }
+.assembly:has(>.zone-actions)>button[data-unit] { padding-right:90px }
+.layer[data-compact=true]>.assembly:has(>.zone-actions)>button[data-unit] { padding-right:48px }
+.interior>.zone-actions { top:4px;right:5px }
+.interior>.zone-actions button { width:48px;height:48px;justify-content:center;padding:7px;border-radius:12px }
+.interior>.zone-actions svg.lucide { width:32px;height:32px }
+.interior>button[data-unit] { padding-right:44px }
+[data-free] { cursor:grab }
+[data-free]:active { cursor:grabbing }

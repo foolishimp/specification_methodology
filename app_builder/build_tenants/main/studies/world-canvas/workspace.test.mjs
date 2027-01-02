@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fresh,step,read} from './workspace.mjs'
 import {harbour,nestedHarbour} from './examples.mjs'
-import {encode,decode,worldOf,run,revise} from './candidate/machine.ts'
+import {encode,decode,worldOf,run,revise,modelFrom} from './candidate/machine.ts'
 
 test('one historic application revision cannot name two different recorded definitions',()=>{
   const project=harbour(),source=project.apps[0]
@@ -150,4 +150,29 @@ test('runs remain in history across draft undo and repeated copy placement',()=>
   const again=step(step(copy,{type:'activate',id:'terminal'}),{type:'duplicate',id:'again',name:'Third'})
   const positions=again.project.apps.flatMap(a=>a.units.map(u=>u.x+','+u.y))
   assert.equal(new Set(positions).size,positions.length)
+})
+
+test('recursive canvas files preserve long routes, reject malformed inner definitions and keep execution limits',()=>{
+  let model=harbour().library[0]
+  const wrap=()=>({id:'layer',revision:1,name:'Layer',wires:[],units:[
+    {id:'local',name:'Local',x:0,y:0,model,changes:[]}
+  ]})
+  const depth=2048
+  for(let i=0;i<depth;i++)model={id:'shell',name:'Shell',skin:'assembly',revision:1,composition:wrap()}
+  const app=wrap()
+  const doc={apps:[app],library:[],runs:[],name:'Deep'}
+  const project=decode(encode(doc))
+  const result=run(project.apps[0])
+  assert.equal(result.graph.routes[result.trace.steps[0].id].length,depth+2)
+  assert.deepEqual(decode(encode({...project,runs:[result]})).runs[0].trace,result.trace)
+  let leaf=app
+  for(let i=0;i<depth;i++)leaf=leaf.units[0].model.composition
+  leaf.units[0].model.unexpected=true
+  assert.throws(()=>decode(encode(doc)))
+  delete leaf.units[0].model.unexpected
+  leaf.units=Array.from({length:65},(_,i)=>({...leaf.units[0],id:'unit'+i}))
+  assert.throws(()=>decode(encode(doc)))
+  const cycle=wrap()
+  cycle.units[0].model={...model,composition:cycle}
+  assert.throws(()=>modelFrom(cycle,'loop','Loop'),/Cyclic model composition/)
 })

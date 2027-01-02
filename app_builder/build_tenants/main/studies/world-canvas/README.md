@@ -8,7 +8,7 @@ The [STDO and Builder trial](viewport/README.md) exercises a separate local proc
 
 The [Harbour Works trial](trial/README.md) runs a six-command schedule while panes follow, pin and reconnect. It also measures work and response size through the browser using the static Builder catalogue. See the [T-037 restart instructions](../../../../.ai-workspace/tickets/backlog/T-037-build-and-run-apps-on-one-canvas.md#clean-restart) for the verified installation and open decisions.
 
-The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-zones-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
+The [editor checks](../../../../.ai-workspace/work/T-039-beta4/INTEGRATION.md) cover a bounded World and Systems view, a 16-step timeline, private split layouts, saved places, and the citation and Play journey in Projects. The [current record](trial/evidence-recursive-v4.0.0-beta.4.json) pins the changed sources. The [comparison](compare.mjs) still checks the answers from the [first editor](comparison-editor.json) and [original run](comparison.json).
 
 ## Open the canvas
 
@@ -27,6 +27,27 @@ Open the printed loopback address in a browser. Choose **New world** or reopen a
 3. Open **Timeline**. The columns are the evaluator's ordered steps. Each row belongs to one model instance. Select a step and return to **World**. The time control and inspector keep that position. Replay advances through the recorded results without invoking the evaluator again.
 4. **Duplicate app** preserves the composition and gives the copy fresh identities. Run it, select its wind farm, change Power from 10 to 15 kW and run again. Use **Run history** to inspect the earlier revision. The original terminal retains its own run.
 5. **Save as model** puts a snapshot of the application in the build tray. Create another app and place that model twice. Each placement retains the component identities, revisions, layout, inputs and wires. The old runs stay with the original application. Changing an input in one placement leaves the other alone.
+
+## Open a world as a canvas
+
+Choose **Paired terminals** and run the pair. Click the diagonal arrows
+on **East terminal** to give it the entire pane. You can also open a model
+from its heading or the area list. Pan, zoom and move **Electrical energy**
+in East. Open **Oil P&L** the same way to work with its individual operations.
+Drag operations freely or use **Arrange to fit** to group them by dependency.
+Selecting one takes you to its step in the original run.
+
+Use **Parent canvas** or Escape to go up one level. Use the path across the
+top to jump to an ancestor or **Main canvas**. **Back** follows your visits.
+Reopening East recalls its camera and layout. West and a second pane each
+have their own view. **Save place** keeps these views between sessions.
+Project downloads contain the model and runs without private placements.
+
+Each entry starts a fresh coordinate system. You can repeat the same action
+at every level of a finite composition. The depth of the inline preview
+and the length of Back history do not limit entry. Available memory and
+storage limit real projects. An application can contain up to 64 executable
+operations across all its models.
 
 ## Tune a pane
 
@@ -68,7 +89,7 @@ and try a spread on a model. Press Escape to close it.
 
 | Control | What it does |
 |---|---|
-| **Fit all** or Home | Frame the project overview and clear local magnifications. Keep private sizes and placements. |
+| **Fit all** or Home | Frame the current canvas and clear local magnifications. Keep private sizes and placements. |
 | **Zoom percentage** | Reset zoom to 100%. |
 | **Arrange to fit** in the toolbar | Separate the visible zones and their contents at this zoom. Run it again to repack after manual moves. |
 | **Arrange to fit** in a heading | Repack just that composition and its children. |
@@ -81,8 +102,10 @@ to return that zone to its default size. A split updates the available room.
 
 **Move an element.** Drag a child building or an open card's heading to
 move it within the frame. The first move engages the layout. Drop it near
-the centre of a sibling to exchange places. Arrange the pane first to move
-outer buildings privately. Wires follow the displayed placements.
+the centre of a sibling to exchange places. On the main canvas, zoom in
+and drag a model's heading to move it privately without first arranging
+the pane. Moving an ordinary closed building in the main draft edits its
+position. Wires follow the displayed placements.
 Press Escape before releasing to cancel. With the building or heading
 focused, use **Shift + arrows** to nudge. Add **Option** on Mac or **Alt**
 to exchange with the previous or next child in layout order.

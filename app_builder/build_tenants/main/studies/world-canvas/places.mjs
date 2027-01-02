@@ -23,6 +23,7 @@ const placement=z.strictObject({child:z.string(),centre:z.strictObject({x:z.numb
 const [minW,maxW]=policy.rules.zoneWidth,[minH,maxH]=policy.rules.zoneHeight
 const zone=z.strictObject({w:z.int().min(minW).max(maxW),h:z.int().min(minH).max(maxH)})
 const frame=camera.extend({roots:z.array(z.string()).max(16)})
+const canvas=z.strictObject({app:z.string(),revision:z.int().positive(),path:z.array(z.string()).min(1)})
 const drawing=z.strictObject({camera,relative:z.boolean().optional(),detail:camera.optional(),held:z.int().min(1).max(16).default(16),heldOpen:z.boolean().default(false),
   heldScale:z.number().positive().max(maxZoom).optional(),
   scroll:z.enum(['auto','mouse','trackpad']).optional(),
@@ -30,6 +31,8 @@ const drawing=z.strictObject({camera,relative:z.boolean().optional(),detail:came
   arranged:z.array(z.string()).optional(),
   positions:z.record(z.string(),z.record(z.string(),z.array(placement))).optional(),
   sizes:z.record(z.string(),zone).optional(),packing:frame.optional(),
+  centres:z.record(z.string(),z.strictObject({x:z.number(),y:z.number()})).optional(),
+  canvas:canvas.optional(),picked:z.string().optional(),
   ...instruments,tray:z.boolean().optional(),
   areas:z.record(z.string(),z.enum(['Overview','Minimal','Automatic','Maximum'])).optional(),
   keptDetail:z.array(z.string()).optional(),
@@ -40,10 +43,10 @@ const index=z.int().nonnegative()
 const location=z.strictObject({app:z.string(),revision:index,
   unit:z.string().nullable(),cursor:z.strictObject({run:index,index}).nullable(),event:z.string().nullable(),
   view:z.enum(['world','systems','timeline']),plan:z.boolean(),expanded:z.boolean().default(false)})
-const visit=location.extend({pose:drawing,title:z.string(),path:z.array(z.string()).max(64),rootRevision:index.optional(),
+const visit=location.extend({pose:drawing,title:z.string(),path:z.array(z.string()),rootRevision:index.optional(),
   rootApp:z.string().optional(),rootAppRevision:index.optional(),
   question:z.string().max(240),focus:z.string()})
-const pose=drawing.extend({visits:z.strictObject({trail:z.array(visit).max(policy.rules.historyLimit),
+const pose=drawing.extend({pages:z.record(z.string(),drawing).optional(),visits:z.strictObject({trail:z.array(visit).max(policy.rules.historyLimit),
   kept:z.array(visit),pin:visit.optional()}).optional()})
 const address=location.extend({source:z.string().regex(/^[a-f0-9]{64}$/),pose,
   issued:z.record(z.string(),index).optional()})

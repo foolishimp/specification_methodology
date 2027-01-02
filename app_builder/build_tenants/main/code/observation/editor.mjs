@@ -23,7 +23,7 @@ export function scene(s){
   return previous
 }
 
-function build(apps){
+export function build(apps){
   const byId=new Map(),byUnit=new Map(),entries=[]
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity
   for(const app of apps){
@@ -62,7 +62,10 @@ function build(apps){
     }
     return {...result,bytes:bytes(result)}
   }
-  return {observe,extent,history:new WeakMap(),app:id=>byId.get(id),unit:id=>byUnit.get(id)?.unit,
+  // A committed private move republishes centres, never the application.
+  // Observations still go through the same bounded, revocable reader.
+  const positioned=place=>build(apps.map(app=>({...app,units:app.units.map(u=>place(app,u))})))
+  return {observe,positioned,extent,history:new WeakMap(),app:id=>byId.get(id),unit:id=>byUnit.get(id)?.unit,
     owner:id=>byUnit.get(id)?.app,
     revision:index.revision}
 }
