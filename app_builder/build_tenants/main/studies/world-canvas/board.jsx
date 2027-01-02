@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,ArrowUp,Box,Component,Focus,Frame,Grid2X2,LayoutGrid,Minus,Plus,RotateCcw,Scan,Settings,Waypoints,X} from 'lucide-react'
+import {ArrowLeft,ArrowRight,ArrowUp,Box,Boxes,Component,Focus,Frame,Grid2X2,LayoutGrid,Minus,MousePointer2,Plus,RotateCcw,Scan,Settings,Waypoints,X} from 'lucide-react'
 import {Site} from './art.jsx'
 import {Operations,Interior,layout} from './operations.jsx'
 import {unproject} from './candidate/camera.ts'
@@ -38,13 +38,13 @@ function Links({apps}) {
   </svg>
 }
 
-function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip}) {
+function Building({unit,app,active,selected,s,record,index,nested,zoomInto,grip,zoomId}) {
   const world=worldOf(unit.model)
   const output=!nested&&resultFor(unit,record,index)
   const here=!nested&&record&&owner(record,record.trace.steps[index]?.id)?.id===unit.id
   const caption=nested?nested.path.at(-2).name:output?.value??(record?'Pending':app.name)
   return <button className={['building',active?'active':'',selected?'selected':'',here?'here':''].join(' ')}
-    data-unit={nested?undefined:unit.id} data-app={app.id} data-zoom={nested?.key}
+    data-unit={nested?undefined:unit.id} data-app={app.id} data-zoom={nested?.key} data-zoom-id={zoomId}
     aria-label={nested?'Zoom into '+nested.trail:'Inspect '+unit.name+' in '+app.name}
     onClick={nested?()=>zoomInto(nested):undefined}
     title={unit.name+' · '+app.name+' · '+unit.id} aria-pressed={!!selected}
@@ -150,9 +150,14 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const [panel,setPanel]=useState(false)
   const gear=useRef(null),touchHit=useRef(null)
   const localOnly=tuning.scope==='pointer'
+  const [shifted,previewShift]=useState(false)
+  const other=policy.rules.switchTarget[tuning.scope]
+  const pointerMode=(shifted?other:tuning.scope)==='pointer'
+  const zoomLabel=pointerMode?'Under pointer':'Canvas'
+  const toggleTarget=()=>setTuning(t=>({...t,scope:policy.rules.switchTarget[t.scope]}))
   const closePanel=()=>{setPanel(false);gear.current?.focus({preventScroll:true})}
   function update(next){
-    if(next.scope!==tuning.scope||(!localOnly&&next.freezeParent!==tuning.freezeParent))setMagnifications({})
+    if(!localOnly&&next.freezeParent!==tuning.freezeParent)setMagnifications({})
     setTuning(next)
   }
   const [scroll,setScroll]=useState(()=>initial?.scroll??scrollPreference())
@@ -196,7 +201,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const detailK=detailMode==='Maximum'?Infinity:detailMode==='Hold'&&!keptDetail?legacyHold:
     detailMode==='Automatic'?viewCamera.k:0
   const freeze=tuning.freezeParent&&!deep&&!brush&&detailMode==='Automatic'
-  const revealing=!brush&&!deep&&!ordered&&(freeze||localOnly||regional||detailMix(detailK,tuning)>0)
+  const revealing=!brush&&!deep&&!ordered&&(freeze||Object.keys(magnifications).length>0||regional||detailMix(detailK,tuning)>0)
   const inside=revealing&&interiorAt(detailK,tuning)
   // At close range a visible frame can straddle its centre's index cell.
   const windowSize=revealing?{w:size.w+208*cam.k,h:size.h+114*cam.k}:size
@@ -217,8 +222,8 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
   const legacy=detailMode==='Hold'&&!keptDetail
   const levels=areaDetails(deep?[]:apps,legacy?'Automatic':detailMode,legacy?legacyHold:viewCamera.k,
     areas,keptDetail,magnifications,tuning)
-  const targets=localOnly||freeze||(!deep&&(arranged.length||Object.keys(magnifications).length))?
-    localTargets(apps,regionFor,deep?nodes:null,app,magnifications,arranged,levels,preview??positions):null
+  // Shift can redirect the very first sample, before a React render.
+  const targets=localTargets(apps,regionFor,deep?nodes:null,app,magnifications,arranged,levels,preview??positions)
   const subject=targets&&Object.keys(magnifications).reverse().map(id=>targets.get(id)).find(Boolean)
   const path=revealing&&!subject?enclosing(apps,cam,levels,targets):[]
   if(revealing&&subject?.r)for(const t of [...subject.parents,subject]){
@@ -273,12 +278,12 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     setDuration(0)
     setPositions(next)
   }
-  function drill(id,factor,start,end,ms){
+  function drill(id,factor,start,end,ms,scope){
     const target=targets.get(id)
     if(!target)return true
     if([...target.parents,target].some(t=>levels.get(t.id).mode!=='Automatic'))return false
     remember(ms)
-    setWorld(state=>drillZoom(state,target,factor,start,end,size,tuning))
+    setWorld(state=>drillZoom(state,target,factor,start,end,size,{...tuning,scope}))
     return true
   }
   function localZoom(id,factor,ms){
@@ -424,19 +429,28 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     shift(null)
     previewPositions(null)
   }
-  function destination(id,point){
+  function destination(id,point,scope=tuning.scope){
     const target=targets?.get(id)
-    return freeze&&target?drillTarget(target,point,cam,viewCamera.k,tuning):id
+    return freeze&&target?drillTarget(target,point,cam,viewCamera.k,{...tuning,scope}):id
   }
-  function hit(point,element){
+  function hit(point,element,scope){
     const el=surface.current
     if(!targets||!el)return
     const rect=el.getBoundingClientRect()
     const target=element?.closest?.('[data-zoom-id]')??el.ownerDocument.elementFromPoint(
       rect.left+rect.width/2+point.x,rect.top+rect.height/2+point.y)?.closest('[data-zoom-id]')
-    if(target&&el.contains(target))return destination(target.dataset.zoomId,point)
+    if(target&&el.contains(target))return destination(target.dataset.zoomId,point,scope)
+  }
+  function ownsShift(el){
+    if(brush||el?.closest?.('input,textarea,select,[contenteditable],dialog'))return false
+    const board=container.current,doc=board.ownerDocument
+    const hovered=doc.querySelector('.map-surface:hover')
+    if(hovered)return hovered===surface.current
+    const focused=el?.closest?.('[data-pane]')
+    return focused?focused.contains(board):!!board.closest('[data-active="true"]')
   }
   const input=cameraInput({size,setCamera:setCam,cancel:cancelDrag,limit:ceiling,tuning,target:hit,localZoom,
+    shift:{other,owns:ownsShift,toggle:toggleTarget,preview:previewShift},
     drill:freeze?drill:null,
     preference:scroll,busy:()=>!!drag.current||touches.current.size>0})
   useMapInput(surface,input,deskVisible&&!ordered&&s.view!=='timeline')
@@ -448,7 +462,10 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
     if(e.pointerType==='touch'){
       touches.current.set(e.pointerId,local(e))
       container.current.setPointerCapture(e.pointerId)
-      if(touches.current.size===2)touchHit.current=hit(fingers(touches.current,size))
+      if(touches.current.size===2){
+        const scope=shifted||e.shiftKey?other:tuning.scope
+        touchHit.current={id:hit(fingers(touches.current,size),null,scope),scope}
+      }
       if(touches.current.size>1){drag.current=null;shift(null);previewPositions(null);return}
     }
     if (!e.isPrimary||![0,1].includes(e.button))return
@@ -468,7 +485,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       touches.current.set(e.pointerId,p)
       if(before.d){
         const after=fingers(touches.current,size)
-        if(after.d)input.pinch(before,after,after.d/before.d,touchHit.current)
+        if(after.d)input.pinch(before,after,after.d/before.d,touchHit.current.id,touchHit.current.scope)
         return
       }
     }
@@ -576,7 +593,7 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
         if(revealing)return <Region key={u.id} region={regionFor(u)} selected={selected}
           context={{app:source.app(a.id),record:active?record:null,cursor:c,send,s,active,zoomInto,levels,targets,arrange,screenScale:cam.k,
             output:active?record:s.project.runs[c?.run],index:active?cursor?.index:c?.index}}/>
-        return <Building key={u.id} unit={u} app={a} active={active} selected={selected}
+        return <Building key={u.id} unit={u} app={a} active={active} selected={selected} zoomId={targetKey(a,u.id)}
           s={s} record={active?record:s.project.runs[c?.run]} index={active?cursor?.index:c?.index}/>
       })}
       </>}
@@ -592,9 +609,9 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
       inspect:inspect&&((label)=>inspect({...here(),question:label})),
       locate:p=>{visits.depart();focus(p);setMode('map');container.current.focus({preventScroll:true})}}}/>}
     {panel&&<Tuning front={raised==='tuning'} raise={()=>raise('tuning')}
-      {...{tuning,update,close:closePanel,zoom:Math.round(viewCamera.k*1000*(subject?subject.base*subject.factor:1))/10,subject,
+      {...{tuning,update,close:closePanel,shifted,local:pointerMode,zoom:Math.round(viewCamera.k*1000*(pointerMode&&subject?subject.base*subject.factor:1))/10,subject,
       clear:()=>setMagnifications({}),scroll,changeInput:setScroll,motion,setMotion,detailMode,chooseDetail,deep,
-      reset:()=>{update(defaults);setMotion('Automatic');chooseDetail('Automatic');setScroll('auto')}}}/>}
+      reset:()=>{setMagnifications({});update(defaults);setMotion('Automatic');chooseDetail('Automatic');setScroll('auto')}}}/>}
     <div className="map-controls">
       <button ref={gear} aria-label="Advanced systems" title="Advanced systems · Tune zoom and drill-through"
         aria-expanded={panel} onClick={()=>{if(!panel)raise('tuning');setPanel(!panel)}}><Settings/></button>
@@ -607,6 +624,10 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
           }
           showTray(!tray)
         }}>HUD</button>}
+      {!ordered&&<button className="zoom-target" aria-label={'Zoom target · '+zoomLabel} aria-pressed={pointerMode}
+        data-shift={shifted||undefined} title={zoomLabel+' · Tap Shift to switch · Hold Shift for one pinch or roll'} onClick={toggleTarget}>
+        {pointerMode?<MousePointer2/>:<Boxes/>}<span>{zoomLabel}</span>
+      </button>}
       <button title="Zoom out" aria-label="Zoom out" onClick={()=>zoom(1/step)}><Minus/></button>
       <button aria-label="Actual size" title="Relative zoom · Reset to 100%" onClick={()=>{setMagnifications({});moveCamera({...viewCamera,k:1})}}>{Math.round(viewCamera.k*100+1e-10)}%</button>
       <button title="Zoom in" aria-label="Zoom in" onClick={()=>zoom(step)}><Plus/></button>
@@ -629,8 +650,8 @@ export function Board({s,send,brush,place,cancel,tools,reader,peer=false,initial
         {s.plan?<Box/>:<Grid2X2/>}<span>{s.plan?'Isometric':'Top down'}</span></button>}
       {s.view==='systems'&&<button aria-label={deep?'Collapse':'Expand operations'} onClick={()=>send({type:'expand'})} disabled={!app.units.length}>
         <Component/><span>{deep?'Collapse':'Expand operations'}</span></button>}
-      {!ordered&&<small>{localOnly?'Under pointer · Pinch a model to zoom':scroll==='trackpad'?'Two fingers to pan · pinch to zoom':
-        scroll==='mouse'?'Wheel to zoom · middle drag to pan':'Scroll to pan · wheel or pinch to zoom'}</small>}
+      {!ordered&&<small>{pointerMode?'Zoom a model':scroll==='trackpad'?'Pinch to zoom':
+        scroll==='mouse'?'Wheel to zoom':'Scroll to pan · pinch to zoom'} · Shift switches target</small>}
     </div>
     {brush&&<div className="placement"><span>Place {brush.name}</span>
       <button onClick={()=>place({x:cam.x,y:cam.y})}>At centre</button>

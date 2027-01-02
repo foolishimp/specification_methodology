@@ -1,0 +1,654 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.canvas",
+    "revision": "mv.canvas.9",
+    "title": "01 · Canvas",
+    "summary": "How can two people inspect one calculation without changing its evidence?",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "question",
+        "title": "Can I compare a run without changing it?",
+        "kind": "Purpose",
+        "summary": "I need the overview beside an operation. A colleague may be reading the same run. Keep the evidence fixed, let us choose our own views and give either of us a way to cancel a resize.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "Product · One world, many views",
+            "source": "specification/PRODUCT.md",
+            "detail": "One shared application can support several perspectives. This local candidate applies that promise to the editor."
+          }
+        ]
+      },
+      {
+        "id": "obligation",
+        "title": "A closer look must preserve the run",
+        "kind": "Requirement",
+        "summary": "Reject a view change that seeks another event, alters the draft, starts a calculation or reveals a withheld comparison. Prefer a steady reference point and a keyboard path over animated motion.",
+        "basis": "interpreted",
+        "evidence": [
+          {
+            "title": "REQ-UX-001",
+            "source": "specification/requirements/UX.md",
+            "detail": "Compare the producer, run and step before and after moving. A repeated number alone proves nothing."
+          },
+          {
+            "title": "Model boundary",
+            "source": "specification/requirements/STDO_4.md",
+            "detail": "STDO supplies reference and reading semantics. Multiverse owns the controls. The modeller owns the placed machines and run data."
+          }
+        ]
+      },
+      {
+        "id": "inspect",
+        "title": "One run, independent views",
+        "kind": "Compound world model",
+        "summary": "A viewer can move a camera, copy a permitted view or change a divider. These actions preserve recorded runs. Only A edits the draft. A new pane starts paused at the same reading. Arrange to fit lays out the contents of an open model in one pane. Restore layout returns them to their original positions. The viewer can drag or exchange children inside the fitted frame. Save place remembers those positions in that pane. Focus opens one branch. Maximum adds another. Reuse a named HUD layout without leaving the current reading.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Canvas.inspect · noNewExecution · splitPreserves · denied · sameReading · Canvas.arrangePreserves · restoreLayout · otherLayout · positionPrivate · positionLocal · positionRequiresFit · resetPositions · Navigation.oneBranch · anotherBranch · routeOnly · separateInstruments · privateDisplay · layoutPreserves",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Offline binding",
+            "source": "build_tenants/main/design/editor/controls.json",
+            "detail": "The editor reads the generated choices. The host supplies events, access and pixel geometry. The proof covers the model under these inputs."
+          },
+          {
+            "title": "Arrange to fit · occurrence and pane checks",
+            "source": "build_tenants/main/tests/canvas-tuning.test.ts",
+            "detail": "Fit, move and exchange children. Check wire direction, cancellation, Back, drill-through and private recall in two panes against the same project bytes."
+          },
+          {
+            "title": "Detail levels and independent instruments",
+            "source": "build_tenants/main/tests/canvas-tuning.test.ts",
+            "detail": "Open one occurrence, keep its neighbours compact and compare panes. Reuse a named instrument layout without transferring a question, placement or reading."
+          }
+        ],
+        "requires": [
+          "subject",
+          "camera",
+          "layout",
+          "access"
+        ]
+      },
+      {
+        "id": "try",
+        "title": "Compare East with West",
+        "kind": "Editor check",
+        "summary": "Run Paired terminals. Step 36 belongs to West. Zoom through East to Electrical energy and move to Oil P&L. Split right, split below and resize. The cursor stays on West until an operation is chosen. Compare the downloaded project before and after inspection.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Editor journeys",
+            "source": "build_tenants/main/tests/canvas-navigation.test.ts",
+            "detail": "Separate tests cover sibling travel, four panes, exact project bytes, keyboard travel, touch and simulated Mac gestures."
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "title": "Physical Mac and independent review",
+        "kind": "Assessment",
+        "summary": "Try the same fine movement in Mouse and Trackpad on a Mac. Check pinch anchors in Safari, fast reversal, a narrow split and keyboard access. Return any drift to the Multiverse owner with device, mode and run. Owner acceptance is open.",
+        "basis": "unknown",
+        "evidence": [
+          {
+            "title": "Scope and open cases",
+            "source": "build_tenants/main/design/editor/README.md",
+            "detail": "The local checks cover the named interactions. Named atlas aliases and the complete multi-world journeys still need separate evaluation."
+          }
+        ]
+      },
+      {
+        "id": "visit",
+        "title": "Keep the visit, return to the occurrence",
+        "kind": "Visit rule",
+        "summary": "Keep records where I am without moving me. Back restores my previous route, view, question and reading if it is still available. A refused return cannot substitute the latest answer.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Canvas.keepHere · returnExact · refusedStays · trailBounded",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Editor",
+            "source": "build_tenants/main/studies/world-canvas/visits.mjs",
+            "detail": "Keep and Back use the same application revision, selected placement, nested path and recorded event as a saved layout. The most recent 128 departures stay in this pane."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "question",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "obligation"
+        },
+        "kind": "relation",
+        "label": "What must stay true?"
+      },
+      {
+        "from": "obligation",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "inspect"
+        },
+        "kind": "relation",
+        "label": "Realised by"
+      },
+      {
+        "from": "inspect",
+        "to": {
+          "model": "mv.selection",
+          "revision": "mv.canvas.9",
+          "item": "occurrence"
+        },
+        "kind": "input",
+        "label": "What is being viewed?",
+        "input": "subject"
+      },
+      {
+        "from": "inspect",
+        "to": {
+          "model": "mv.navigation",
+          "revision": "mv.canvas.9",
+          "item": "intent"
+        },
+        "kind": "input",
+        "label": "How should the camera respond?",
+        "input": "camera"
+      },
+      {
+        "from": "inspect",
+        "to": {
+          "model": "mv.workspace",
+          "revision": "mv.canvas.9",
+          "item": "split"
+        },
+        "kind": "input",
+        "label": "Where can I compare it?",
+        "input": "layout"
+      },
+      {
+        "from": "inspect",
+        "to": {
+          "model": "mv.window",
+          "revision": "mv.canvas.9",
+          "item": "disclose"
+        },
+        "kind": "input",
+        "label": "Can I see another copy?",
+        "input": "access"
+      },
+      {
+        "from": "inspect",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "try"
+        },
+        "kind": "evidence",
+        "label": "Test the combined behaviour"
+      },
+      {
+        "from": "try",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "open"
+        },
+        "kind": "relation",
+        "label": "What remains open?"
+      },
+      {
+        "from": "inspect",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "visit"
+        },
+        "kind": "relation",
+        "label": "How can I return?"
+      },
+      {
+        "from": "visit",
+        "to": {
+          "model": "mv.selection",
+          "revision": "mv.canvas.9",
+          "item": "occurrence"
+        },
+        "kind": "relation",
+        "label": "Resolve this exact reading"
+      },
+      {
+        "from": "visit",
+        "to": {
+          "model": "mv.workspace",
+          "revision": "mv.canvas.9",
+          "item": "pin"
+        },
+        "kind": "relation",
+        "label": "Keep the original question"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.selection",
+    "revision": "mv.canvas.9",
+    "title": "02 · Selection",
+    "summary": "What identifies a reading when an application is placed twice?",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "occurrence",
+        "title": "Keep the precise occurrence",
+        "kind": "Identity",
+        "summary": "Keep the application and its revision, placed instance, model reference, run, step and producer. Formal rules, recorded observations and hypothetical alternatives remain distinct. A camera has no authority to change them. Undo restores an earlier draft. A new edit receives a fresh revision so a saved visit can never silently switch branches.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Selection.Subject · runIsMaterial · revisionIsMaterial · newerThanSelected · noReuseAfterUndo",
+            "source": "build_tenants/main/design/editor/Selection.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832"
+          },
+          {
+            "title": "Lean · Canvas.sameSubject",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Check the draft after Undo",
+            "source": "build_tenants/main/tests/observers.mjs",
+            "detail": "Keep the eight-book draft. Undo and enter twelve. Reopening the abandoned visit must fail, even after a private restart."
+          }
+        ]
+      },
+      {
+        "id": "repeat",
+        "title": "Repeat a run with identical inputs",
+        "kind": "Counterexample",
+        "summary": "Two runs can both report 30 kWh for Electrical energy at step 3. The run identities differ. Selecting Oil P&L does not make it the producer of that electricity.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Selection test",
+            "source": "build_tenants/main/tests/canvas-navigation.test.ts",
+            "detail": "Run Harbour Works twice. Compare the cursor and producer, then change an input and reopen the earlier run."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "occurrence",
+        "to": {
+          "model": "mv.selection",
+          "revision": "mv.canvas.9",
+          "item": "repeat"
+        },
+        "kind": "evidence",
+        "label": "Try equal readings"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.navigation",
+    "revision": "mv.canvas.9",
+    "title": "03 · Navigation",
+    "summary": "When should the same movement zoom or pan? What stays under the pointer?",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "intent",
+        "title": "Choose the meaning of a scroll",
+        "kind": "Input rule",
+        "summary": "A vertical roll zooms in Mouse and pans in Trackpad. Auto distinguishes fine scroll from wheel steps. Sideways scroll pans and pinch zooms in every mode. These are viewer choices.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Navigation.interpret · preferenceMatters · pinchIndependent",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "PoC · input selector",
+            "source": "build_tenants/main/studies/navigation-calculus-5/input.mjs",
+            "detail": "wheelIntent classifies a burst. wheelFactor adjusts gain. A fine delta alone cannot identify the device."
+          }
+        ]
+      },
+      {
+        "id": "zoom",
+        "title": "Tune canvas travel or a single occurrence",
+        "kind": "Camera rule",
+        "summary": "Advanced systems sets reveal, first entry, drill-through, depth, fit, limits, input speeds and step size. Canvas keeps the point under the fingers. Under pointer keeps the camera and other placements fixed. With Freeze parent and drill through enabled, only the unused zoom passes to a child at entry. Reverse from the deepest level first.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Navigation.anchored · reverse · resizeRelative · oneTarget · stepEnters · boundedSpread · Navigation.ordered · defaultsReachable · noCameraFallback · otherOccurrence · Navigation.parentFixed · ratioPreserved",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "PoC · geometry",
+            "source": "build_tenants/main/studies/navigation-calculus-5/geometry.mjs",
+            "detail": "Use the atlas reveal curve in each placement. Limit the scale by the room around a nearby centre. Reverse from the scale actually reached."
+          },
+          {
+            "title": "Advanced systems · pane tests",
+            "source": "build_tenants/main/tests/canvas-tuning.test.ts",
+            "detail": "Check independent viewer settings, equal parent bounds, unused zoom, reversal and unchanged project bytes."
+          }
+        ]
+      },
+      {
+        "id": "bind",
+        "title": "Zoom through a placement",
+        "kind": "Editor control",
+        "summary": "Choose a mode beside Fit. Centre a component, use 0 to fit its region, Drill up to its enclosing placement or Home to see the project. List offers keyboard entry.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Gesture binding",
+            "source": "build_tenants/main/studies/world-canvas/navigation.mjs",
+            "detail": "cameraInput consumes the generated input decisions. enclosing follows the visible placement path."
+          },
+          {
+            "title": "Editor",
+            "source": "build_tenants/main/studies/world-canvas/board.jsx",
+            "detail": "Each pane renders its own camera. A toolbar choice or camera move cannot issue Run."
+          }
+        ]
+      },
+      {
+        "id": "events",
+        "title": "Which map gets a pinch?",
+        "kind": "Input ownership",
+        "summary": "The starting map and occurrence own a pinch through changes of drawing. An empty local hit does nothing. Count each sample once. Ignore duplicate wheel signals until release.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Navigation.singlePinch · pinchIndependent",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Shared adapter",
+            "source": "build_tenants/main/code/map-input.mjs",
+            "detail": "WebKit keeps sending a spread to the original button when it leaves the document. Follow that target through release and check that the next gesture works."
+          }
+        ]
+      },
+      {
+        "id": "areas",
+        "title": "Open one placement without opening its twin",
+        "kind": "Representation rule",
+        "summary": "East and West share a model. Choose Maximum for East and Overview for West. The minimap can move the view among permitted centres. Moving the instruments changes no placements.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Navigation.regional",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Instruments",
+            "source": "build_tenants/main/studies/world-canvas/instruments.jsx",
+            "detail": "Area choices use the application revision and placement identity. Use Inherit to return to the pane setting."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "intent",
+        "to": {
+          "model": "mv.navigation",
+          "revision": "mv.canvas.9",
+          "item": "zoom"
+        },
+        "kind": "relation",
+        "label": "Apply the chosen movement"
+      },
+      {
+        "from": "zoom",
+        "to": {
+          "model": "mv.navigation",
+          "revision": "mv.canvas.9",
+          "item": "bind"
+        },
+        "kind": "relation",
+        "label": "Trace the editor binding"
+      },
+      {
+        "from": "bind",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "try"
+        },
+        "kind": "evidence",
+        "label": "Test on East and West"
+      },
+      {
+        "from": "intent",
+        "to": {
+          "model": "mv.navigation",
+          "revision": "mv.canvas.9",
+          "item": "events"
+        },
+        "kind": "relation",
+        "label": "Distinguish browser and map zoom"
+      },
+      {
+        "from": "zoom",
+        "to": {
+          "model": "mv.navigation",
+          "revision": "mv.canvas.9",
+          "item": "areas"
+        },
+        "kind": "relation",
+        "label": "Choose a local representation"
+      },
+      {
+        "from": "events",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "try"
+        },
+        "kind": "evidence",
+        "label": "Test input ownership"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.workspace",
+    "revision": "mv.canvas.9",
+    "title": "04 · Workspace",
+    "summary": "Which pane changes when the viewer splits or resizes a private layout?",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "split",
+        "title": "Split the active pane",
+        "kind": "Layout rule",
+        "summary": "Choose right or below. Split any visible pane into a pair with a fresh identifier. Keep one editor and at most three comparisons. Refuse a fifth view.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Workspace.next · fresh · noFifth · Canvas.splitPreserves",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Editor",
+            "source": "build_tenants/main/studies/world-canvas/desk.jsx",
+            "detail": "Each comparison starts with its own camera. Linking the subject or following time is a separate choice."
+          }
+        ]
+      },
+      {
+        "id": "resize",
+        "title": "Drag, commit or cancel",
+        "kind": "Divider rule",
+        "summary": "Preview a new share from 18 to 82 percent. Release to commit or Escape to undo. Arrows change the share by two percentage points. Enter or a double-click restores equal space. Keep the panes and their readings.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Workspace.bounded · cancelExact · samePanes · Canvas.resizePreserves",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "PoC · split and resize",
+            "source": "build_tenants/main/studies/viewport-history/README.md",
+            "detail": "The viewer owns the arrangement. Keep both axes, keyboard control and cancellation."
+          },
+          {
+            "title": "Editor",
+            "source": "build_tenants/main/studies/world-canvas/panes.jsx",
+            "detail": "The committed tree and the proposed ratio are separate. A minimum drawing area keeps a narrow pane usable."
+          }
+        ]
+      },
+      {
+        "id": "pin",
+        "title": "What did I know then?",
+        "kind": "Observation rule",
+        "summary": "Pin a recorded answer beside the live pane. The frozen question, reading, revision and source remain available when live time changes. Returning to the pin detaches that pane from the live cursor.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Canvas.pinFixed",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          },
+          {
+            "title": "Pinned comparison",
+            "source": "build_tenants/main/studies/world-canvas/desk.jsx",
+            "detail": "Try a 10 kW reading, change the input to 15 kW and run again. Reopen the split and return to the first reading."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "split",
+        "to": {
+          "model": "mv.workspace",
+          "revision": "mv.canvas.9",
+          "item": "resize"
+        },
+        "kind": "relation",
+        "label": "Change the space between views"
+      },
+      {
+        "from": "split",
+        "to": {
+          "model": "mv.window",
+          "revision": "mv.canvas.9",
+          "item": "disclose"
+        },
+        "kind": "relation",
+        "label": "Check before copying"
+      },
+      {
+        "from": "resize",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "try"
+        },
+        "kind": "evidence",
+        "label": "Verify the cursor"
+      },
+      {
+        "from": "pin",
+        "to": {
+          "model": "mv.window",
+          "revision": "mv.canvas.9",
+          "item": "disclose"
+        },
+        "kind": "relation",
+        "label": "Require permission"
+      },
+      {
+        "from": "pin",
+        "to": {
+          "model": "mv.canvas",
+          "revision": "mv.canvas.9",
+          "item": "try"
+        },
+        "kind": "evidence",
+        "label": "Compare two readings"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "mv.window",
+    "revision": "mv.canvas.9",
+    "title": "05 · Window",
+    "summary": "When can the viewer open a second reading?",
+    "owner": "Multiverse",
+    "items": [
+      {
+        "id": "disclose",
+        "title": "Check access on every new reading",
+        "kind": "Authority",
+        "summary": "A grant must be current. A saved address or shared subject supplies no grant. Refuse a stale request and withhold the copy. Keep independent time and camera unless the viewer explicitly follows.",
+        "basis": "derived",
+        "evidence": [
+          {
+            "title": "Lean · Editor.disclose · stale · only_subject",
+            "source": "build_tenants/main/design/editor/Window.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6"
+          },
+          {
+            "title": "Lean · Workspace.staleRefused · Canvas.denied",
+            "source": "build_tenants/main/design/editor/Controls.lean",
+            "detail": "World Canvas · mv.canvas.9 · SHA-256 8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+          }
+        ]
+      },
+      {
+        "id": "refusal",
+        "title": "Revoke access before reopening",
+        "kind": "Counterexample",
+        "summary": "Open a saved split after the comparison grant changes. Restore the permitted view only. Reject a duplicate pane ID or an invalid split ratio.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Two profiles and changed access",
+            "source": "build_tenants/main/tests/observers.mjs",
+            "detail": "The host checks the current local grant and reopens an exact stored revision. This is a browser exercise, with no external access grant."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "disclose",
+        "to": {
+          "model": "mv.window",
+          "revision": "mv.canvas.9",
+          "item": "refusal"
+        },
+        "kind": "evidence",
+        "label": "Try an expired grant"
+      }
+    ]
+  }
+]

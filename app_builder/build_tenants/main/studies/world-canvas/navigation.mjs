@@ -136,7 +136,7 @@ export function drillTarget(target,point,cam,logicalK,t){
   while(target.children.length&&(!t.depth||target.r.path.length<t.depth)){
     const {local,path}=target.r
     const k=Math.max(target.factor,entry(t,path.length)/100/base)
-    const scale=t.scope==='canvas'&&path.length===1?1:k
+    const scale=t.scope==='canvas'&&path.length===1?target.factor:k
     x=(x/scale-local.x)/local.k
     y=(y/scale-local.y)/local.k
     const distance=child=>Math.hypot((child.slot??child.r.unit).x-x,(child.slot??child.r.unit).y-y)
@@ -156,7 +156,7 @@ export function drillZoom(state,target,factor,start=centre,end=start,size,t){
   const branch=[...target.parents,target].slice(0,t.depth||undefined)
   const inward=factor>=1
   const canvas=t.scope==='canvas'
-  let camera=state.spatial,base=canvas?1:camera.k
+  let camera=state.spatial,base=canvas?(state.magnifications[branch[0].id]??1):camera.k
   const scales={...state.magnifications}
   for(const item of inward?branch:branch.reverse()){
     const root=!item.parents.length
@@ -169,7 +169,6 @@ export function drillZoom(state,target,factor,start=centre,end=start,size,t){
       Math.max(requested,Math.min(before,floor))
     if(after!==before){
       if(global){
-        delete scales[item.id]
         camera=logical(transform(physical(camera,size),start,end,after*aperture(size)),size)
       }else{
         delete scales[item.id]
@@ -183,10 +182,10 @@ export function drillZoom(state,target,factor,start=centre,end=start,size,t){
   return {spatial:camera,magnifications:scales}
 }
 
-export function cameraInput({size,setCamera,cancel,busy,limit,preference,tuning=defaults,target,localZoom,drill}){
-  function zoom(factor,start,end,ms,hit){
-    if(hit&&drill&&drill(hit,factor,start,end,ms))return
-    if(tuning.scope==='pointer'&&!policy.rules.localBlankMovesCamera){
+export function cameraInput({size,setCamera,cancel,busy,limit,preference,tuning=defaults,target,localZoom,drill,shift}){
+  function zoom(factor,start,end,ms,hit,scope=tuning.scope){
+    if(hit&&drill&&drill(hit,factor,start,end,ms,scope))return
+    if(scope==='pointer'&&!policy.rules.localBlankMovesCamera){
       if(hit)localZoom(hit,factor,ms)
       return
     }
@@ -195,21 +194,23 @@ export function cameraInput({size,setCamera,cancel,busy,limit,preference,tuning=
   return {
     // Let the PoC adapter measure the burst. The selected application
     // rule resolves an ambiguous vertical reading to the intended action.
-    preference,middle:true,busy,cancel,target,scope:tuning.scope,zoom,
-    pinch:(start,end,factor,hit)=>zoom(factor**(tuning.pinch/100),start,end,0,hit),
-    wheel(e,point,detected,hit){
-      const signal=detected==='pinch'?'pinch':e.shiftKey||e.deltaX?'lateral':detected==='zoom'?'detent':'fine'
+    preference,middle:true,busy,cancel,target,scope:tuning.scope,zoom,shift,
+    pinch:(start,end,factor,hit,scope)=>zoom(factor**(tuning.pinch/100),start,end,0,hit,scope),
+    wheel(e,point,detected,hit,scope=tuning.scope){
+      const signal=detected==='pinch'?'pinch':scope!==tuning.scope?'shiftWheel':
+        e.deltaX?'lateral':detected==='zoom'?'detent':'fine'
       const kind=policy.rules.input[preference][signal]
       const unit=e.deltaMode===1?16:e.deltaMode===2?size.h:1
       if(kind==='pan'){
-        const dx=e.deltaX||(e.shiftKey?e.deltaY:0),dy=e.shiftKey?0:e.deltaY
+        const dx=e.deltaX||0,dy=e.deltaY
         const speed=unit*tuning.pan/100
         setCamera(c=>magnify(c,1,{x:dx*speed,y:dy*speed},centre),0)
       }else{
         const gain=kind==='pinch'?tuning.pinch:tuning.wheel
-        const factor=wheelFactor(e.deltaY*unit,kind,preference)**(gain/100)
+        const delta=signal==='shiftWheel'?(e.deltaY||e.deltaX):e.deltaY
+        const factor=wheelFactor(delta*unit,kind,preference)**(gain/100)
         const duration=kind==='zoom'&&Math.abs(Math.log(factor))>.12?Math.round(tuning.duration*.45):0
-        zoom(factor,point,point,duration,hit)
+        zoom(factor,point,point,duration,hit,scope)
       }
     }
   }

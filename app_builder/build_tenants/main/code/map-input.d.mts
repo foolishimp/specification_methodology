@@ -4,9 +4,10 @@ export function magnifier(camera:Point&{k:number},bound:(value:number)=>number,
   move:(position:Point,zoom:number)=>void,ratio?:()=>number):(p:Point,q:Point,factor:number)=>void
 export function useMapInput(ref:RefObject<Element>,callbacks:{
   scope?:string
-  target?:(point:Point,element:EventTarget|null)=>string|undefined
-  pinch:(from:Point,to:Point,factor:number,hit?:string)=>void
-  wheel?:(event:WheelEvent,point:Point,kind:'pan'|'zoom',hit?:string)=>void
+  shift?:{other:string,owns:(target:EventTarget|null)=>boolean,preview:(pressed:boolean)=>void,toggle:()=>void}
+  target?:(point:Point,element:EventTarget|null,scope?:string)=>string|undefined
+  pinch:(from:Point,to:Point,factor:number,hit?:string,scope?:string)=>void
+  wheel?:(event:WheelEvent,point:Point,kind:'pan'|'zoom',hit?:string,scope?:string)=>void
   busy?:()=>boolean
   cancel?:()=>void
   middle?:boolean

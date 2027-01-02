@@ -264,14 +264,20 @@ header h1 { font:inherit;letter-spacing:inherit;margin:0;min-width:0 }
 .board .map-controls { bottom:0;left:0;right:0;gap:2px;padding:4px;flex-wrap:nowrap;overflow:auto;
   border-radius:0;max-width:100%;border:0;box-shadow:none;border-top:1px solid var(--edge) }
 .map-controls button { flex-shrink:0;white-space:nowrap }
+.zoom-target { color:var(--link) }
+.zoom-target span { width:88px;text-align:left }
+.zoom-target[data-shift] { border:1px dashed var(--accent) }
+.map-controls .zoom-target { padding-inline:6px;gap:5px }
 .map-controls select { flex:none;font-size:inherit;font-weight:560;padding:6px 7px }
-.map-controls small { font-size:12px;white-space:nowrap;margin-left:auto;padding:0 9px }
-@container (max-width:990px) { .map-controls small { display:none } }
-@container (max-width:785px) {
-  .map-controls button span { display:none }
+.map-controls small { min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;white-space:nowrap;margin-left:auto;padding:0 9px }
+@container (max-width:1330px) { .map-controls:has([aria-label="Drill up"]) small { display:none } }
+@container (max-width:1080px) {
+  .map-controls small { display:none }
+  .map-controls button:not(.zoom-target) span { display:none }
   .map-controls button { padding-inline:5px }
   .map-controls select { padding-inline:4px }
 }
+@container (max-width:705px) { .map-controls .zoom-target span { display:none } }
 .board .placement { bottom:50px }
 .area-list { position:absolute;inset:0 0 42px;padding:14px 18px;background:var(--paper);overflow:auto;cursor:auto }
 .area-list ol { padding-left:28px }

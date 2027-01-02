@@ -2,6 +2,14 @@
 
 1 January 2027, Adelaide. Jim requested “fix items 1-6” after a23864bf7. Executive coordination ends here. Direct local Writer on T-039 for the Main tenant, its design, offline application, editor and checks, local evidence, names and isolated trials. Return to Jim for assessment. High effort on grant, identity and execution controls. The optional starter does not apply. Follow the installed beta.4 sources and the [prior trace](TRACE.md). Preserve original evidence and all independent findings. No peer, managed file, release, ticket transition, external effect or fresh intake grant.
 
+## Switch the zoom target with Shift
+
+2 January 2027 · [T-047](../../tickets/backlog/T-047-split-canvas-parity.md). Jim asked for a lasting mode switch. On [the canvas](http://127.0.0.1:4184/canvas.html#nested) point at a pane and tap Shift. [The target changes](shift-target.png) between Canvas and Under pointer. The toolbar and gear use the same choice. A pinch or wheel roll while holding Shift uses the opposite target for that gesture. Sideways scrolling without Shift still pans. Switching targets keeps the local scales. Fit all and Clear local zoom reset them.
+
+The [control model](../../../build_tenants/main/design/editor/Controls.lean) at `mv.canvas.10` passed 59 theorem checks. The [tests](../../../build_tenants/main/tests/canvas-tuning.test.ts) exercise split panes, swapped wheel axes, interrupted presses, saved choices, typing and frozen parents. In a temporary macOS WebKit view the simulated AppKit pinch omitted the Shift flag. With a separate key event, both tap and hold opened East and kept West, the camera, the comparison and step 36 fixed. All twelve samples were consumed, including ten after the original element left the map. Physical keyboard and trackpad use in Safari remains open.
+
+All 774 Main tests passed without skips. The [nine paired checks](../../../build_tenants/main/studies/world-canvas/trial/evidence-shift-v4.0.0-beta.4.json) rejected their controls and replayed successfully. All 92 input hashes matched. The preview served canvas `0c890e112c47efb9`. The [previous review project](../../../examples/canvas-controls/rev-9/project.json) retains its sources. The installed Method remains beta.4.
+
 ## Independent detail and instruments
 
 2 January 2027 · The earlier UX work is checkpointed locally at `ff5e332da`. This Main change continues [T-047](../../tickets/backlog/T-047-split-canvas-parity.md) under T-039. Proposed P1 within that P0 ticket, S3 for lost detail or an obstructed control and S4 for repeated instrument setup. The [induction and comparison](../../../build_tenants/main/design/editor/README.md#detail-and-instruments-in-a-private-pane) use the existing viewer, visit and permitted window.

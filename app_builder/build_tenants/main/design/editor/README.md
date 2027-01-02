@@ -110,14 +110,15 @@ In [Projects](http://127.0.0.1:4184/#projects) start **Canvas controls**.
 Follow **What must stay true? → Realised by**. The
 [private example](../../../../examples/canvas-controls/project.json)
 opens [five model records](../../../../examples/canvas-controls/models.json)
-at `mv.canvas.9`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
+at `mv.canvas.10`. Saved copies from [revision 1](../../../../examples/canvas-controls/rev-1/project.json),
 [revision 2](../../../../examples/canvas-controls/rev-2/project.json),
 [revision 3](../../../../examples/canvas-controls/rev-3/project.json),
 [revision 4](../../../../examples/canvas-controls/rev-4/project.json),
 [revision 5](../../../../examples/canvas-controls/rev-5/project.json),
 [revision 6](../../../../examples/canvas-controls/rev-6/project.json),
-[revision 7](../../../../examples/canvas-controls/rev-7/project.json) and
-[revision 8](../../../../examples/canvas-controls/rev-8/project.json) retain their original sources. Inspect a named input, then follow the incoming link
+[revision 7](../../../../examples/canvas-controls/rev-7/project.json),
+[revision 8](../../../../examples/canvas-controls/rev-8/project.json) and
+[revision 9](../../../../examples/canvas-controls/rev-9/project.json) retain their original sources. Inspect a named input, then follow the incoming link
 from **Compare East with West** back to the decision. The four inputs
 come from `Canvas.inputs`. The example exposes their meaning and evidence.
 Editing a private review copy cannot reconfigure the running editor.
@@ -170,6 +171,14 @@ Keyboard users focus a placement and use + or −. Fit all clears local
 magnifications. Settings apply immediately. Save defaults stores only
 preferences on this device. Save place and Back retain the pane's settings
 and magnifications. Project files and recorded runs carry neither.
+
+**Shift** changes the target in one pane. A standalone tap or the target
+button switches the choice until changed again. A wheel roll or pinch
+with Shift held takes the opposite target for that gesture only. Keep a
+pinch on its starting target through release. Key combinations, text input
+and focus loss cannot commit a switch. Switching preserves both the camera
+and existing local scales. Save defaults uses the chosen target. A held
+modifier belongs to the device and never enters a saved view.
 
 **Freeze parent and drill through** is an opt-in setting for automatic
 detail in either mode. Use Enter model at the root and Drill through

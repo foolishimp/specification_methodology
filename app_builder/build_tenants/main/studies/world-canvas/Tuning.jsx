@@ -35,12 +35,11 @@ function Dial({name,label,tuning,change}){
   </div>
 }
 
-export function Tuning({front,raise,tuning,update,close,zoom,subject,clear,scroll,changeInput,motion,setMotion,
+export function Tuning({front,raise,tuning,update,close,zoom,subject,shifted,local,clear,scroll,changeInput,motion,setMotion,
   detailMode,chooseDetail,deep,reset}){
   const [dock,setDock]=useState({left:false,wide:false})
   const [section,choose]=useState('Levels')
   const [note,report]=useState('')
-  const local=tuning.scope==='pointer'
   function change(patch){report('');update({...tuning,...patch})}
   return <Floating label="Advanced systems" variant="tuning" {...{dock,setDock,front,raise}}>
     <div className="tune-title" data-grip="">
@@ -49,11 +48,12 @@ export function Tuning({front,raise,tuning,update,close,zoom,subject,clear,scrol
         onClick={close} autoFocus><X/></button>
     </div>
     <div className="tune-body">
-      <div className="tuning-scale"><span>Zoom target</span><b>{subject?'Model':'Canvas'} · {zoom}%</b></div>
+      <div className="tuning-scale"><span>{shifted?'Shift held':'Zoom target'}</span><b>{local?'Under pointer':'Canvas'} · {zoom}%</b></div>
       <div className="modes" role="group" aria-label="Zoom target">
         <button aria-pressed={!local} onClick={()=>change({scope:'canvas'})}><Boxes/>Canvas</button>
         <button aria-pressed={local} onClick={()=>change({scope:'pointer'})}><MousePointer2/>Under pointer</button>
       </div>
+      <p className="tuning-hint">Tap Shift to switch. Hold Shift for one pinch or wheel roll on the other target.</p>
       {local||subject?<div className="tuning-hint">
         {subject?<><span>{subject.name}</span>
           <button onClick={clear}>Clear local zoom</button></>:<span>Pinch or wheel over a model, or focus it and use + or −.</span>}

@@ -2,25 +2,25 @@ import Selection
 import Window
 import Lean.Data.Json
 
-/- Local application model mv.canvas.9. The adapter supplies a device reading,
+/- Local application model mv.canvas.10. The adapter supplies a device reading,
    an observed subject and current access. No authority comes from a view. -/
 namespace Multiverse.Controls
 open Lean
 
-def revision := "mv.canvas.9"
+def revision := "mv.canvas.10"
 def model (id : String) : STDO.Ref String := ⟨"Multiverse", "World Canvas", revision, id⟩
 
 namespace Navigation
 
 inductive Mode where | auto | mouse | trackpad
-inductive Signal where | fine | detent | lateral | pinch
+inductive Signal where | fine | detent | lateral | pinch | shiftWheel
 inductive Intent where | pan | zoom | pinch
   deriving DecidableEq
 
--- The device adapter classifies pixel bursts. A horizontal or modified
--- pan and a browser pinch take precedence over the vertical preference.
+-- A Shift roll deliberately zooms even if the device swaps the axes.
 def interpret : Mode → Signal → Intent
   | _, .pinch => .pinch
+  | _, .shiftWheel => .zoom
   | _, .lateral => .pan
   | .mouse, _ => .zoom
   | .trackpad, _ => .pan
@@ -120,6 +120,19 @@ def ordered (start enter child fit leaf : Nat) : Bool :=
 
 theorem defaultsReachable :
     ordered overviewPercent enterPercent enterPercent fitPercent leafPercent = true := by decide
+
+inductive Scope where | canvas | pointer
+
+def switchTarget : Scope → Scope
+  | .canvas => .pointer
+  | .pointer => .canvas
+
+theorem switchBack (s : Scope) : switchTarget (switchTarget s) = s := by cases s <;> rfl
+
+-- Only an unconsumed Shift tap commits the previewed target.
+def releaseShift (s : Scope) (used : Bool) := if used then s else switchTarget s
+theorem shiftGesture (s : Scope) (m : Mode) :
+    releaseShift s true = s ∧ interpret m .shiftWheel = .zoom := by cases m <;> exact ⟨rfl,rfl⟩
 
 inductive ZoomTarget where | canvas | occurrence (id : String) | none
   deriving DecidableEq
@@ -484,10 +497,15 @@ def action : Intent → String
   | .zoom => "zoom"
   | .pinch => "pinch"
 
+def scopeName : Scope → String
+  | .canvas => "canvas"
+  | .pointer => "pointer"
+
 def decisions (m : Mode) := Json.mkObj [
   ("fine", toJson (action (interpret m .fine))),
   ("detent", toJson (action (interpret m .detent))),
   ("lateral", toJson (action (interpret m .lateral))),
+  ("shiftWheel", toJson (action (interpret m .shiftWheel))),
   ("pinch", toJson (action (interpret m .pinch)))]
 
 def subsets : List String → List (List String)
@@ -502,6 +520,8 @@ def controls := Json.mkObj [
     Canvas.inputs.map fun (role, input) => (role,toJson input.localId))),
   ("dials", dials),
   ("freezeParent", toJson freezeParent),
+  ("switchTarget", Json.mkObj ([Scope.canvas, .pointer].map fun s =>
+    (scopeName s, toJson (scopeName (releaseShift s false))))),
   ("localBlankMovesCamera", toJson (decide (target true none = .canvas))),
   ("handoverPercent", toJson handoverPercent),
   ("referenceWidth", toJson referenceWidth),

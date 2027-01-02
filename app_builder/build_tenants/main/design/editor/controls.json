@@ -3,12 +3,12 @@
   "inputs": {
     "Selection": "42ad96e66c6481bb960e5862ae24a8abff11e1b5521b8d2aa0cdc25a70feb832",
     "Window": "8f568b7e5bd53bef60d666f25fa39decc7361649f37e3714327d48ba92a4c3d6",
-    "Controls": "8d265bab44de3d6d76a8a2fd7a7e1f5eaf1d5e7cf630eac84adb76341d357c9d"
+    "Controls": "dd25a2964078916dac63b6980e45beff892b60ad3bbba22d66b4cd57f2d98baa"
   },
   "adapters": {
     "input": "0c77cc75b002d21d5fa34a51c50e66d0961f629e3ce308e9208dc62cfa89af11",
     "geometry": "1ae3227cf062ab95064a92355bc41d34f0ed5673eced8fb821274fc68b8e7f4d",
-    "mapInput": "bcbe6c129b8087e2fa3c5e2066f18aa8f2d8777d397fd8b97988f7cd3bbb265a"
+    "mapInput": "866234ee1436a8bb8dd66dfd5272361cb9ce3b7e00d2444d9f1ae0c8e3b07545"
   },
   "rules": {
     "allowWheel": {
@@ -103,19 +103,22 @@
         "detent": "zoom",
         "fine": "pan",
         "lateral": "pan",
-        "pinch": "pinch"
+        "pinch": "pinch",
+        "shiftWheel": "zoom"
       },
       "mouse": {
         "detent": "zoom",
         "fine": "zoom",
         "lateral": "pan",
-        "pinch": "pinch"
+        "pinch": "pinch",
+        "shiftWheel": "zoom"
       },
       "trackpad": {
         "detent": "pan",
         "fine": "pan",
         "lateral": "pan",
-        "pinch": "pinch"
+        "pinch": "pinch",
+        "shiftWheel": "zoom"
       }
     },
     "instruments": [
@@ -153,13 +156,17 @@
       "exact": true,
       "unresolved": false
     },
-    "revision": "mv.canvas.9",
+    "revision": "mv.canvas.10",
     "slots": [
       "A",
       "B",
       "C",
       "D"
-    ]
+    ],
+    "switchTarget": {
+      "canvas": "pointer",
+      "pointer": "canvas"
+    }
   },
-  "sha256": "9ed72cdc3ec3c8a4d2de40db24b7257e39f345cfc6676ccfcb239f675aeca277"
+  "sha256": "048ca7eed6449a83f1aedb3aaaff4c3039439b5fe22db0fec2e9651f8f5e22b3"
 }

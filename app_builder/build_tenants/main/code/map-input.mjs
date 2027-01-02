@@ -66,7 +66,32 @@ export function useMapInput(ref,callbacks,enabled=true){
       host.removeEventListener('wheel',echo,true)
       native=null
     }
-    const reset=()=>{release();burst=last=null;latest.current.cancel?.()}
+    // A lone Shift switches the chosen pane. A chord or zoom consumes
+    // that tap. WebKit may omit the modifier on gesture events.
+    let shifting=false,tap=false
+    function endShift(){
+      if(shifting)latest.current.shift?.preview(false)
+      shifting=tap=false
+    }
+    if(latest.current.shift){
+      const consume=()=>{tap=false}
+      for(const type of ['pointerdown','wheel','gesturestart'])listen(host,type,consume)
+      listen(host,'keydown',e=>{
+        if(e.key!=='Shift')return endShift()
+        const h=latest.current
+        if(e.repeat||shifting||e.altKey||e.ctrlKey||e.metaKey||native||h.busy?.()||!h.shift.owns(e.target))return
+        shifting=tap=true
+        h.shift.preview(true)
+      })
+      listen(host,'keyup',e=>{
+        if(e.key!=='Shift')return
+        if(tap)latest.current.shift.toggle()
+        endShift()
+      })
+      listen(doc,'visibilitychange',endShift)
+    }
+    const scopeOf=(e,h)=>h.shift&&(shifting||e.shiftKey)?h.shift.other:h.scope
+    const reset=()=>{release();endShift();burst=last=null;latest.current.cancel?.()}
     listen(host,'blur',e=>{if(e.target===host)reset()})
     listen(host,'pagehide',reset)
     listen(el,'pointermove',pointer)
@@ -79,19 +104,19 @@ export function useMapInput(ref,callbacks,enabled=true){
       if(e.metaKey||e.altKey||(!e.ctrlKey&&!h.wheel))return
       e.preventDefault()
       if(!policy.rules.allowWheel[native?'native':'idle']||h.busy?.())return
-      const point=pointer(e)
-      if(!burst||e.timeStamp-burst.time>700||burst.preference!==h.preference)burst={}
+      const point=pointer(e),scope=scopeOf(e,h)
+      if(!burst||e.timeStamp-burst.time>700||burst.preference!==h.preference||burst.scope!==scope)burst={}
       const kind=wheelIntent(e,'auto',burst)
       // Hold one occurrence through a trackpad burst, including when
       // a detail transition replaces the node under the cursor.
-      const held=kind===burst.kind&&e.timeStamp-burst.time<180&&burst.scope===h.scope&&
+      const held=kind===burst.kind&&e.timeStamp-burst.time<180&&
         Math.hypot(point.x-burst.point.x,point.y-burst.point.y)<10
-      const hit=held?burst.hit:h.target?.(point,e.target)
-      burst={time:e.timeStamp,preference:h.preference,fine:kind==='pan'&&!e.shiftKey,kind,hit,point,scope:h.scope}
+      const hit=held?burst.hit:h.target?.(point,e.target,scope)
+      burst={time:e.timeStamp,preference:h.preference,fine:kind==='pan'&&!e.shiftKey,kind,hit,point,scope}
       if(kind==='pinch'){
         const unit=e.deltaMode===1?16:e.deltaMode===2?el.clientHeight:1
-        h.pinch(point,point,wheelFactor(e.deltaY*unit,kind,h.preference),hit)
-      }else h.wheel(e,point,kind,hit)
+        h.pinch(point,point,wheelFactor(e.deltaY*unit,kind,h.preference),hit,scope)
+      }else h.wheel(e,point,kind,hit,scope)
     })
     function gesture(e){
       const type=e.type
@@ -105,8 +130,8 @@ export function useMapInput(ref,callbacks,enabled=true){
       const validScale=Number.isFinite(e.scale)&&e.scale>0
       if(type==='gesturestart'){
         burst=null
-        const point=pointer(e)
-        native={target:e.target,point,scale:validScale?e.scale:1,hit:h.target?.(point,e.target)}
+        const point=pointer(e),scope=scopeOf(e,h)
+        native={target:e.target,point,scale:validScale?e.scale:1,hit:h.target?.(point,e.target,scope),scope}
         for(const sample of samples)native.target.addEventListener(sample,detached,{capture:true,passive:false})
         host.addEventListener('wheel',echo,{capture:true,passive:false})
         return
@@ -121,9 +146,9 @@ export function useMapInput(ref,callbacks,enabled=true){
       if(!validScale)return
       const point=pointer(e)
       if(type==='gesturechange')native={...previous,point,scale:e.scale}
-      h.pinch(previous.point,point,e.scale/previous.scale,previous.hit)
+      h.pinch(previous.point,point,e.scale/previous.scale,previous.hit,previous.scope)
     }
     for(const type of ['gesturestart',...samples])listen(host,type,gesture)
-    return ()=>{release();off.forEach(remove=>remove())}
+    return ()=>{release();endShift();off.forEach(remove=>remove())}
   },[ref,enabled])
 }
